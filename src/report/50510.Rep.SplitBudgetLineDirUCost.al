@@ -198,7 +198,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
     end;
 
     var
-        PSAJobBudgetLine: Record "PSA Job Budget Line";
+        PSAJobBudgetLine: Record "KVSPSA Job Budget Line";
         NoNewLineErr: Label 'It is not possible to create a new budget line at this line.';
         TransferExtendedText: Codeunit "Transfer Extended Text";
         SingleInstanceMgt: Codeunit "Single Instance Mgt";
@@ -215,8 +215,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
         LastErrorText: Text;
         EnterDataErr: Label 'Please enter resource no. and quantity.';
 
-    [Scope('Internal')]
-    procedure SetJobBudgetLine(PSAJobBudgetLinePar: Record "PSA Job Budget Line")
+    internal procedure SetJobBudgetLine(PSAJobBudgetLinePar: Record "KVSPSA Job Budget Line")
     begin
         PSAJobBudgetLine := PSAJobBudgetLinePar;
         PSAJobBudgetLine.TestField(Quantity, 1);
@@ -240,7 +239,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
 
     local procedure CreateNewBudgetLine()
     var
-        NewBudgetLineLoc: Record "PSA Job Budget Line";
+        NewBudgetLineLoc: Record "KVSPSA Job Budget Line";
         NewLineNoLoc: Integer;
     begin
         NewLineNoLoc := GetNewLineNo;
@@ -290,7 +289,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
 
     local procedure GetNewLineNo() NewLineNo: Integer
     var
-        BudgetLineLoc: Record "PSA Job Budget Line";
+        BudgetLineLoc: Record "KVSPSA Job Budget Line";
     begin
         BudgetLineLoc.Get(PSAJobBudgetLine."Job No.", PSAJobBudgetLine."Job Budget Name", PSAJobBudgetLine."Version No.",
           PSAJobBudgetLine."PSP Line No.", PSAJobBudgetLine."Line No.");
@@ -355,7 +354,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
         OldCommentLoc.SetRange("Version No.", PSAJobBudgetLine."Version No.");
         OldCommentLoc.SetRange("Table Line", PSAJobBudgetLine."PSP Line No.");
         OldCommentLoc.SetRange("Budget Line No.", PSAJobBudgetLine."Line No.");
-        if not OldCommentLoc.FindSet(false, false) then begin
+        if not OldCommentLoc.FINDSET(FALSE) then begin
             exit;
         end;
         repeat
@@ -366,7 +365,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
         until OldCommentLoc.Next = 0;
     end;
 
-    local procedure HandleExtTexts(var NewPSAJobBudgetLineVar: Record "PSA Job Budget Line")
+    local procedure HandleExtTexts(var NewPSAJobBudgetLineVar: Record "KVSPSA Job Budget Line")
     var
         OldPSPJobTextLineLoc: Record "PSP Job Text Line";
         NewPSPLineTextLoc: Record "PSP Job Text Line";
@@ -382,7 +381,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
         OldPSPJobTextLineLoc.SetRange("Version No.", PSAJobBudgetLine."Version No.");
         OldPSPJobTextLineLoc.SetRange("Table Line", PSAJobBudgetLine."PSP Line No.");
         OldPSPJobTextLineLoc.SetRange("Budget Line No.", PSAJobBudgetLine."Line No.");
-        if not OldPSPJobTextLineLoc.FindSet(false, false) then begin
+        if not OldPSPJobTextLineLoc.FINDSET(FALSE) then begin
             exit;
         end;
         repeat
@@ -403,7 +402,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
     [TryFunction]
     local procedure FindCost(var NewDirectCostVar: Decimal; var NewCostVar: Decimal; FromDirectCostPar: Boolean)
     var
-        PSAJobBudgetLineTEMPLoc: Record "PSA Job Budget Line" temporary;
+        PSAJobBudgetLineTEMPLoc: Record "KVSPSA Job Budget Line" temporary;
     begin
         LastErrorText := '';
         // Problem? This function should not write to the database, and this behaviour is checked in later versions.

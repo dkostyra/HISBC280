@@ -103,8 +103,8 @@ pageextension 50036 HISpageextension50036 extends "Resource List"
 
                 trigger OnAction()
                 var
-                    rEq: Record Equipment;
-                    fEq: Page "Equipment Card";
+                    rEq: Record HISEquipment;
+                    fEq: Page "HISEquipment Card";
                     txtConfEqNew: Label 'Do you want to create a new Equipment Card for %1 %2?';
                 begin
                     // HIS215.DAKO++
@@ -127,8 +127,8 @@ pageextension 50036 HISpageextension50036 extends "Resource List"
 
                 trigger OnAction()
                 var
-                    fEquipmentList: Page "Equipment List";
-                    rEquipment: Record Equipment;
+                    fEquipmentList: Page "HISEquipment List";
+                    rEquipment: Record HISEquipment;
                 begin
                     rEquipment.SetRange(Responsible, "No.");
                     rEquipment.SetFilter(Status_old, '<>%1', rEquipment.Status_old::scrapped);

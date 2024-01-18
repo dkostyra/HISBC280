@@ -1,8 +1,8 @@
 table 50023 "HISAudit Code"
 {
     Caption = 'Audit Code';
-    DrillDownPageID = "Audit Codes";
-    LookupPageID = "Audit Codes";
+    DrillDownPageID = "HISAudit Codes";
+    LookupPageID = "HISAudit Codes";
 
     fields
     {
@@ -15,7 +15,7 @@ table 50023 "HISAudit Code"
         {
             Caption = 'Audit Type';
             NotBlank = true;
-            TableRelation = "Audit Type".Code;
+            TableRelation = "HISAudit Type".Code;
         }
         field(3; Question; Text[250])
         {
@@ -102,7 +102,7 @@ table 50023 "HISAudit Code"
 
     trigger OnDelete()
     var
-        AuditSeq: Record "Audit Sequence Setup";
+        AuditSeq: Record "HISAudit Sequence Setup";
     begin
     end;
 }

@@ -53,8 +53,7 @@ codeunit 5408910 "HISECMBridge Print"
         ReportLayoutSelection: Record "Report Layout Selection";
         ErrorTextVar: Text;
 
-    [Scope('Internal')]
-    procedure ArchiveOrQueueDoc(var ReportSelectionsVar: Record "Report Selections"; RecordPar: Variant; ActionTypePar: Option Print,Mail,SendToDisk,SendToZip,Post)
+    internal procedure ArchiveOrQueueDoc(var ReportSelectionsVar: Record "Report Selections"; RecordPar: Variant; ActionTypePar: Option Print,Mail,SendToDisk,SendToZip,Post)
     var
         FilePathLoc: Text;
         FileMgt: Codeunit "File Management";
@@ -245,8 +244,7 @@ codeunit 5408910 "HISECMBridge Print"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure QueueDoc(var ReportSelectionsVar: Record "Report Selections"; RecordPar: Variant; ActionTypePar: Option Print,Mail,SendToDisk,SendToZip): Boolean
+    internal procedure QueueDoc(var ReportSelectionsVar: Record "Report Selections"; RecordPar: Variant; ActionTypePar: Option Print,Mail,SendToDisk,SendToZip): Boolean
     var
         RecRefLoc: RecordRef;
         ECMJobLoc: Record "ECMBridge Job";
@@ -387,8 +385,7 @@ codeunit 5408910 "HISECMBridge Print"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveDoc(var ReportSelectionsVar: Record "Report Selections"; RecordPar: Variant; ActionTypePar: Option Print,Mail,SendToDisk,SendToZip): Boolean
+    internal procedure ArchiveDoc(var ReportSelectionsVar: Record "Report Selections"; RecordPar: Variant; ActionTypePar: Option Print,Mail,SendToDisk,SendToZip): Boolean
     var
         RecRefLoc: RecordRef;
         ERR001: Label 'Error while running the report:';
@@ -417,8 +414,7 @@ codeunit 5408910 "HISECMBridge Print"
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure GeneratePdf(var ReportSelectionsVar: Record "Report Selections"; RecordPar: Variant; ActionTypePar: Option Print,Mail,SendToDisk,SendToZip; var FileNamesArrayVar: array[100] of Text[255]): Boolean
+    internal procedure GeneratePdf(var ReportSelectionsVar: Record "Report Selections"; RecordPar: Variant; ActionTypePar: Option Print,Mail,SendToDisk,SendToZip; var FileNamesArrayVar: array[100] of Text[255]): Boolean
     var
         RecRefLoc: RecordRef;
         FieldRefLoc: FieldRef;
@@ -651,8 +647,7 @@ codeunit 5408910 "HISECMBridge Print"
         streamLoc.CopyTo(memoryStreamVar);
     end;
 
-    [Scope('Internal')]
-    procedure Print(TableID: Integer; RecPosition: Text; FldMapHead: Record "Fieldmapping Header"; BatchCode: Code[10]; CRC: Integer; Hash: Text[50]; JobID: Integer; var ReturnedEntryNo: Integer) OK: Boolean
+    internal procedure Print(TableID: Integer; RecPosition: Text; FldMapHead: Record "Fieldmapping Header"; BatchCode: Code[10]; CRC: Integer; Hash: Text[50]; JobID: Integer; var ReturnedEntryNo: Integer) OK: Boolean
     var
         ECMBridgeLoc: Codeunit ECMBridge;
         ECMBridgeSetupLoc: Record "ECMBridge Setup";

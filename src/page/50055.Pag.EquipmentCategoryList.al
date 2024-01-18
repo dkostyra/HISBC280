@@ -17,12 +17,8 @@ page 50055 "HISEquipment Category List"
         {
             repeater(Group)
             {
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
             }
         }
     }

@@ -19,21 +19,11 @@ page 50500 "HISAddition Setup"
             group(General)
             {
                 Caption = 'General';
-                field("Sales Overhead Addition"; "Sales Overhead Addition")
-                {
-                }
-                field("Administr. Overhead Addition"; "Administr. Overhead Addition")
-                {
-                }
-                field("Risk Overhead Addition"; "Risk Overhead Addition")
-                {
-                }
-                field("Interest Overhead Addition"; "Interest Overhead Addition")
-                {
-                }
-                field("Ovrhd Level 1 Not in Unit Cost"; "Ovrhd Level 1 Not in Unit Cost")
-                {
-                }
+                field("Sales Overhead Addition"; "Sales Overhead Addition") { }
+                field("Administr. Overhead Addition"; "Administr. Overhead Addition") { }
+                field("Risk Overhead Addition"; "Risk Overhead Addition") { }
+                field("Interest Overhead Addition"; "Interest Overhead Addition") { }
+                field("Ovrhd Level 1 Not in Unit Cost"; "Ovrhd Level 1 Not in Unit Cost") { }
             }
         }
         area(factboxes)

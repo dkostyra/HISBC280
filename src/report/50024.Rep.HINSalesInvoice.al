@@ -174,9 +174,7 @@ report 50024 "HISHIN - Sales Invoice"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -2048,8 +2046,7 @@ report 50024 "HISHIN - Sales Invoice"
         DocumentDispSingleInstance: Codeunit "Document Disp. SingleInstance";
         OutputMode: Option Default,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML;
 
-    [Scope('Internal')]
-    procedure InitLogInteraction()
+    internal procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractTmplCode(4) <> '';
     end;
@@ -2248,8 +2245,7 @@ report 50024 "HISHIN - Sales Invoice"
         exit(Text004);
     end;
 
-    [Scope('Internal')]
-    procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean; DisplayAsmInfo: Boolean)
+    internal procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean; DisplayAsmInfo: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
         ShowInternalInfo := NewShowInternalInfo;

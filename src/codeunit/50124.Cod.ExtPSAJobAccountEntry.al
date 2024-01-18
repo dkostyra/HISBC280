@@ -12,8 +12,7 @@ codeunit 50124 "HISExt. PSA Job Account Entry"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure GetGenProdPostingGrp(var PSAJobAccountEntryVar: Record "PSA Job Account Entry"): Code[20]
+    internal procedure GetGenProdPostingGrp(var PSAJobAccountEntryVar: Record "PSA Job Account Entry"): Code[20]
     var
         GLAccountLoc: Record "G/L Account";
         ResourceGroupLoc: Record "Resource Group";
@@ -56,8 +55,8 @@ codeunit 50124 "HISExt. PSA Job Account Entry"
                     exit(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
                 end;
             else begin
-                    PSAJobAccountEntryVar.FieldError(Type);
-                end;
+                PSAJobAccountEntryVar.FieldError(Type);
+            end;
         end;
     end;
 }

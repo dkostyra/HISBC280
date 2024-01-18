@@ -18,7 +18,7 @@ table 5056457 "HISAbsent Days Workflow/8"
         }
         field(20; Name; Text[50])
         {
-            CalcFormula = Lookup ("Employee/T".Name WHERE ("No." = FIELD ("Employee No.")));
+            CalcFormula = Lookup("Employee/T".Name WHERE("No." = FIELD("Employee No.")));
             Caption = 'Name';
             Editable = false;
             FieldClass = FlowField;
@@ -34,11 +34,11 @@ table 5056457 "HISAbsent Days Workflow/8"
         field(100; "TA No. Absent Day 1"; Code[10])
         {
             Caption = 'TA No. Absent Day 1';
-            TableRelation = "Time Account/T"."No." WHERE ("Class (Absent Days)" = CONST (Application));
+            TableRelation = "Time Account/T"."No." WHERE("Class (Absent Days)" = CONST(Application));
         }
         field(110; "TA Descr. Absent Day 1"; Text[50])
         {
-            CalcFormula = Lookup ("Time Account/T".Description WHERE ("No." = FIELD ("TA No. Absent Day 1")));
+            CalcFormula = Lookup("Time Account/T".Description WHERE("No." = FIELD("TA No. Absent Day 1")));
             Caption = 'TA Descr. Absent Day 1';
             Editable = false;
             FieldClass = FlowField;
@@ -46,11 +46,11 @@ table 5056457 "HISAbsent Days Workflow/8"
         field(200; "TA No. Absent Day 2"; Code[10])
         {
             Caption = 'TA No. Absent Day 2';
-            TableRelation = "Time Account/T"."No." WHERE ("Class (Absent Days)" = CONST (Application));
+            TableRelation = "Time Account/T"."No." WHERE("Class (Absent Days)" = CONST(Application));
         }
         field(210; "TA Descr. Absent Day 2"; Text[50])
         {
-            CalcFormula = Lookup ("Time Account/T".Description WHERE ("No." = FIELD ("TA No. Absent Day 2")));
+            CalcFormula = Lookup("Time Account/T".Description WHERE("No." = FIELD("TA No. Absent Day 2")));
             Caption = 'TA Descr. Absent Day 2';
             Editable = false;
             FieldClass = FlowField;
@@ -63,13 +63,13 @@ table 5056457 "HISAbsent Days Workflow/8"
         field(510; "Dimension Value"; Code[20])
         {
             Caption = 'Dimension Value';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Code"),
-                                                                      DimensionValue = FIELD ("Dimension Value"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Code"),
+                                                                      DimensionValue = FIELD("Dimension Value"));
         }
         field(520; "Dimension Value Description"; Text[250])
         {
-            CalcFormula = Lookup ("DimensionValue/TM".DimensionDescription WHERE (DimensionCode = FIELD ("Dimension Code"),
-                                                                                 DimensionValue = FIELD ("Dimension Value")));
+            CalcFormula = Lookup("DimensionValue/TM".DimensionDescription WHERE(DimensionCode = FIELD("Dimension Code"),
+                                                                                 DimensionValue = FIELD("Dimension Value")));
             Caption = 'Dimension Value Description';
             Editable = false;
             FieldClass = FlowField;
@@ -141,7 +141,7 @@ table 5056457 "HISAbsent Days Workflow/8"
     var
         GuStdServices: Codeunit "StandardServices/T";
         GuExpServices: Codeunit "ExportServices (L/BDE/Term)/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrSetup2: Record "TempVision Setup Vol.2/T";
         GrEmployee: Record "Employee/T";
         GrEmplFieldLine: Record "Employee Field Line/T";

@@ -52,8 +52,8 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
 
                 trigger OnAction()
                 var
-                    irExcelMapHeader: Record "Excel Mapping Header";
-                    iExcelMapList: Page "Excel Mapping List";
+                    irExcelMapHeader: Record "HISExcel Mapping Header";
+                    iExcelMapList: Page "HISExcel Mapping List";
                     TextErrExcelMap: Label 'No Excel Import/Export Definition found';
                 begin
                     // HIS200.DAKO++

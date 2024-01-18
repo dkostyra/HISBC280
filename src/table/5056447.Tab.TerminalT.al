@@ -79,7 +79,7 @@ table 5056447 "HISTerminal/T"
         field(300; "Access Clocking End Term-No."; Code[10])
         {
             Caption = 'Access Clocking End Term-No.';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Terminal));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Terminal));
         }
         field(305; "Access protected area"; Boolean)
         {
@@ -100,49 +100,49 @@ table 5056447 "HISTerminal/T"
         field(320; "Access Org-Val. from"; Code[20])
         {
             Caption = 'Access Org-Val. from';
-            TableRelation = IF ("Access Org-Form" = CONST (Employee)) "Employee/T"."No."
+            TableRelation = IF ("Access Org-Form" = CONST(Employee)) "Employee/T"."No."
             ELSE
-            IF ("Access Org-Form" = CONST (Department)) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department))
+            IF ("Access Org-Form" = CONST(Department)) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department))
             ELSE
-            IF ("Access Org-Form" = CONST (Division)) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Division))
+            IF ("Access Org-Form" = CONST(Division)) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Division))
             ELSE
-            IF ("Access Org-Form" = CONST (Activity)) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Activity))
+            IF ("Access Org-Form" = CONST(Activity)) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Activity))
             ELSE
-            IF ("Access Org-Form" = CONST (Company)) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Company))
+            IF ("Access Org-Form" = CONST(Company)) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Company))
             ELSE
-            IF ("Access Org-Form" = CONST ("Pay Group")) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST ("Pay Group"))
+            IF ("Access Org-Form" = CONST("Pay Group")) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST("Pay Group"))
             ELSE
-            IF ("Access Org-Form" = CONST ("Group 1")) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST ("Group 1"))
+            IF ("Access Org-Form" = CONST("Group 1")) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST("Group 1"))
             ELSE
-            IF ("Access Org-Form" = CONST ("Group 2")) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST ("Group 2"))
+            IF ("Access Org-Form" = CONST("Group 2")) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST("Group 2"))
             ELSE
-            IF ("Access Org-Form" = CONST ("Group 3")) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST ("Group 3"))
+            IF ("Access Org-Form" = CONST("Group 3")) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST("Group 3"))
             ELSE
-            IF ("Access Org-Form" = CONST ("Time Object")) "Time Object/T"."No.";
+            IF ("Access Org-Form" = CONST("Time Object")) "Time Object/T"."No.";
             ValidateTableRelation = false;
         }
         field(325; "Access Org-Val. until"; Code[20])
         {
             Caption = 'Access Org-Val. until';
-            TableRelation = IF ("Access Org-Form" = CONST (Employee)) "Employee/T"."No."
+            TableRelation = IF ("Access Org-Form" = CONST(Employee)) "Employee/T"."No."
             ELSE
-            IF ("Access Org-Form" = CONST (Department)) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department))
+            IF ("Access Org-Form" = CONST(Department)) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department))
             ELSE
-            IF ("Access Org-Form" = CONST (Division)) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Division))
+            IF ("Access Org-Form" = CONST(Division)) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Division))
             ELSE
-            IF ("Access Org-Form" = CONST (Activity)) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Activity))
+            IF ("Access Org-Form" = CONST(Activity)) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Activity))
             ELSE
-            IF ("Access Org-Form" = CONST (Company)) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Company))
+            IF ("Access Org-Form" = CONST(Company)) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Company))
             ELSE
-            IF ("Access Org-Form" = CONST ("Pay Group")) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST ("Pay Group"))
+            IF ("Access Org-Form" = CONST("Pay Group")) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST("Pay Group"))
             ELSE
-            IF ("Access Org-Form" = CONST ("Group 1")) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST ("Group 1"))
+            IF ("Access Org-Form" = CONST("Group 1")) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST("Group 1"))
             ELSE
-            IF ("Access Org-Form" = CONST ("Group 2")) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST ("Group 2"))
+            IF ("Access Org-Form" = CONST("Group 2")) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST("Group 2"))
             ELSE
-            IF ("Access Org-Form" = CONST ("Group 3")) "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST ("Group 3"))
+            IF ("Access Org-Form" = CONST("Group 3")) "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST("Group 3"))
             ELSE
-            IF ("Access Org-Form" = CONST ("Time Object")) "Time Object/T"."No.";
+            IF ("Access Org-Form" = CONST("Time Object")) "Time Object/T"."No.";
             ValidateTableRelation = false;
         }
         field(330; "Access Org-Group No."; Code[20])
@@ -157,7 +157,7 @@ table 5056447 "HISTerminal/T"
         field(340; "Access Coming+Dept. optional"; Code[10])
         {
             Caption = 'Access Coming+Dept. optional';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(345; "Access Leaving optional"; Boolean)
         {
@@ -174,7 +174,7 @@ table 5056447 "HISTerminal/T"
         field(360; "Ref. Department (B4)"; Code[10])
         {
             Caption = 'Ref. Department (B4)';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(365; "Ref. Department (Own)"; Boolean)
         {
@@ -183,92 +183,92 @@ table 5056447 "HISTerminal/T"
         field(500; "P1 Ref. from Department"; Code[10])
         {
             Caption = 'P1 Ref. from Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(505; "Q1 Ref. to Department"; Code[10])
         {
             Caption = 'Q1 Ref. to Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(510; "P2 Ref. from Department"; Code[10])
         {
             Caption = 'P2 Ref. from Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(515; "Q2 Ref. to Department"; Code[10])
         {
             Caption = 'Q2 Ref. to Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(520; "P3 Ref. from Department"; Code[10])
         {
             Caption = 'P3 Ref. from Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(525; "Q3 Ref. to Department"; Code[10])
         {
             Caption = 'Q3 Ref. to Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(530; "P4 Ref. from Department"; Code[10])
         {
             Caption = 'P4 Ref. from Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(535; "Q4 Ref. to Department"; Code[10])
         {
             Caption = 'Q4 Ref. to Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(540; "P5 Ref. from Department"; Code[10])
         {
             Caption = 'P5 Ref. from Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(545; "Q5 Ref. to Department"; Code[10])
         {
             Caption = 'Q5 Ref. to Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(550; "P6 Ref. from Department"; Code[10])
         {
             Caption = 'P6 Ref. from Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(555; "Q6 Ref. to Department"; Code[10])
         {
             Caption = 'Q6 Ref. to Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(560; "P7 Ref. from Department"; Code[10])
         {
             Caption = 'P7 Ref. from Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(565; "Q7 Ref. to Department"; Code[10])
         {
             Caption = 'Q7 Ref. to Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(570; "P8 Ref. from Department"; Code[10])
         {
             Caption = 'P8 Ref. from Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(575; "Q8 Ref. to Department"; Code[10])
         {
             Caption = 'Q8 Ref. to Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(580; "P9 Ref. from Department"; Code[10])
         {
             Caption = 'P9 Ref. from Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(585; "Q9 Ref. to Department"; Code[10])
         {
             Caption = 'Q9 Ref. to Department';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST (Department));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST(Department));
         }
         field(600; "First Break/Coming to Access"; Boolean)
         {
@@ -348,7 +348,7 @@ table 5056447 "HISTerminal/T"
 
     var
         TgError001: Label 'This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrUserLine2: Record "User Line Vol.2/T";
         GrEmplFieldLine: Record "Employee Field Line/T";
 }

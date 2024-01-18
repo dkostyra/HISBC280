@@ -28,7 +28,7 @@ tableextension 50142 HIStableextension50142 extends "HR Cockpit Setup"
             Caption = 'Default Effort Type Code';
             DataClassification = ToBeClassified;
             Description = 'KVS001.stw';
-            TableRelation = "Effort Type";
+            TableRelation = "HISEffort Type";
         }
     }
 }

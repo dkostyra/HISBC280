@@ -35,7 +35,7 @@ page 50032 "HISAudit Subpage"
 
                     trigger OnAssistEdit()
                     var
-                        rAuditCode: Record "Audit Code";
+                        rAuditCode: Record "HISAudit Code";
                         fAuditHelp: Page "Audit Help Texts";
                     begin
                         rAuditCode.SetRange("Audit Type", "Audit Type");
@@ -79,9 +79,7 @@ page 50032 "HISAudit Subpage"
                         CurrPage.Update;
                     end;
                 }
-                field(Comment; Comment)
-                {
-                }
+                field(Comment; Comment) { }
                 field(Indicator; Indicator)
                 {
                     Visible = false;
@@ -218,8 +216,7 @@ page 50032 "HISAudit Subpage"
         DrawingBitmap.Save(DrawingInStream, DrawingImageFormat.Png);
     end;
 
-    [Scope('Internal')]
-    procedure SetPagelayout(pIsBool: Boolean)
+    internal procedure SetPagelayout(pIsBool: Boolean)
     begin
         bIsBool := pIsBool;
     end;

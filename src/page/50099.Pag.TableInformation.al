@@ -17,24 +17,12 @@ page 50099 "HISTable Information"
         {
             repeater(Group)
             {
-                field("Company Name"; "Company Name")
-                {
-                }
-                field("Table No."; "Table No.")
-                {
-                }
-                field("Table Name"; "Table Name")
-                {
-                }
-                field("No. of Records"; "No. of Records")
-                {
-                }
-                field("Record Size"; "Record Size")
-                {
-                }
-                field("Size (KB)"; "Size (KB)")
-                {
-                }
+                field("Company Name"; "Company Name") { }
+                field("Table No."; "Table No.") { }
+                field("Table Name"; "Table Name") { }
+                field("No. of Records"; "No. of Records") { }
+                field("Record Size"; "Record Size") { }
+                field("Size (KB)"; "Size (KB)") { }
             }
         }
     }

@@ -70,9 +70,7 @@ page 5408912 HISFieldmapping
                         SchemaTypeOnAfterValidate;
                     end;
                 }
-                field(Schema; Schema)
-                {
-                }
+                field(Schema; Schema) { }
                 field("Field No. Schema Extension"; "Field No. Schema Extension")
                 {
                     LookupPageID = "Field";
@@ -103,15 +101,9 @@ page 5408912 HISFieldmapping
                         }
                     }
                 }
-                field(Description; Description)
-                {
-                }
-                field(Hide; Hide)
-                {
-                }
-                field(Disabled; Disabled)
-                {
-                }
+                field(Description; Description) { }
+                field(Hide; Hide) { }
+                field(Disabled; Disabled) { }
                 field("Multiple Archiving"; "Multiple Archiving")
                 {
                     Enabled = MultipleArchivingEnable;
@@ -125,9 +117,7 @@ page 5408912 HISFieldmapping
                 {
                     Enabled = RevisionEnable;
                 }
-                field("Add Business Paper"; "Add Business Paper")
-                {
-                }
+                field("Add Business Paper"; "Add Business Paper") { }
                 field("Business Paper Code"; "Business Paper Code")
                 {
 
@@ -139,9 +129,7 @@ page 5408912 HISFieldmapping
                             "Add Business Paper" := true
                     end;
                 }
-                field("PDF Name Template"; "PDF Name Template")
-                {
-                }
+                field("PDF Name Template"; "PDF Name Template") { }
             }
             group(ECMBridge)
             {
@@ -159,73 +147,45 @@ page 5408912 HISFieldmapping
                 {
                     Enabled = LimitEnable;
                 }
-                field("Fileplan Counter"; "Fileplan Counter")
-                {
-                }
-                field(OpenIndexMask; OpenIndexMask)
-                {
-                }
+                field("Fileplan Counter"; "Fileplan Counter") { }
+                field(OpenIndexMask; OpenIndexMask) { }
             }
             group("SAPERION Direct Access General")
             {
                 Caption = 'SAPERION Direct Access General';
                 Visible = DirectAccessEnable;
-                field(Mask; Mask)
-                {
-                }
-                field("Delayed Archiving"; "Delayed Archiving")
-                {
-                }
+                field(Mask; Mask) { }
+                field("Delayed Archiving"; "Delayed Archiving") { }
                 field("Delayed Processing"; "Delayed Processing")
                 {
                     Enabled = DelayedProcessingEnable;
                 }
-                field("Use Macros"; "Use Macros")
-                {
-                }
-                field("Direct Query"; "Direct Query")
-                {
-                }
-                field("ECMBridge Schema"; "ECMBridge Schema")
-                {
-                }
+                field("Use Macros"; "Use Macros") { }
+                field("Direct Query"; "Direct Query") { }
+                field("ECMBridge Schema"; "ECMBridge Schema") { }
             }
             group("SAPERION Direct Access Extended")
             {
                 Caption = 'SAPERION Direct Access Extended';
                 Visible = DirectAccessEnable;
-                field("Next Mapping No."; "Next Mapping No.")
-                {
-                }
-                field("Cursor Export"; "Cursor Export")
-                {
-                }
-                field(Filename; Filename)
-                {
-                }
-                field(Mode; Mode)
-                {
-                }
-                field("Only Search Data"; "Only Search Data")
-                {
-                }
-                field("Query Mask"; "Query Mask")
-                {
-                }
-                field("Use MediaData"; "Use MediaData")
-                {
-                }
+                field("Next Mapping No."; "Next Mapping No.") { }
+                field("Cursor Export"; "Cursor Export") { }
+                field(Filename; Filename) { }
+                field(Mode; Mode) { }
+                field("Only Search Data"; "Only Search Data") { }
+                field("Query Mask"; "Query Mask") { }
+                field("Use MediaData"; "Use MediaData") { }
             }
             part(Lines; "Fieldmapping Subform")
             {
                 Enabled = FieldmapEnable;
-                SubPageLink = "Entry No." = FIELD ("Entry No.");
+                SubPageLink = "Entry No." = FIELD("Entry No.");
                 Visible = ECMBridgeEnable;
             }
             part(LinesDA; "Fieldmapping Subform DA")
             {
                 Enabled = FieldmapEnable;
-                SubPageLink = "Entry No." = FIELD ("Entry No.");
+                SubPageLink = "Entry No." = FIELD("Entry No.");
                 Visible = DirectAccessEnable;
             }
             group(Extended)
@@ -236,15 +196,9 @@ page 5408912 HISFieldmapping
                 {
                     Editable = false;
                 }
-                field("Changed by"; "Changed by")
-                {
-                }
-                field("Changed at"; "Changed at")
-                {
-                }
-                field("Changed on"; "Changed on")
-                {
-                }
+                field("Changed by"; "Changed by") { }
+                field("Changed at"; "Changed at") { }
+                field("Changed on"; "Changed on") { }
             }
         }
     }
@@ -378,8 +332,7 @@ page 5408912 HISFieldmapping
         ECMBridgeEnable: Boolean;
         DirectAccessEnable: Boolean;
 
-    [Scope('Internal')]
-    procedure CreateLines()
+    internal procedure CreateLines()
     var
         SaperionField: Record "ECMBridge Schema Field";
         FldMapLine: Record "Fieldmapping Line";
@@ -409,8 +362,7 @@ page 5408912 HISFieldmapping
         end;
     end;
 
-    [Scope('Internal')]
-    procedure DeleteEmptyLines()
+    internal procedure DeleteEmptyLines()
     var
         FldMapLine: Record "Fieldmapping Line";
     begin
@@ -422,8 +374,7 @@ page 5408912 HISFieldmapping
         FldMapLine.Reset;
     end;
 
-    [Scope('Internal')]
-    procedure UpdateControls()
+    internal procedure UpdateControls()
     begin
         if ("Multiple Archiving" = "Multiple Archiving"::Yes) or ("Multiple Archiving" = "Multiple Archiving"::Ask) then
             RevisionEnable := true

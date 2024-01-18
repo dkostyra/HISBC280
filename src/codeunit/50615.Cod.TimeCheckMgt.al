@@ -93,8 +93,7 @@ codeunit 50615 "HISTime Check Mgt."
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetDefaultValues(ResNoPar: Code[20]; var StartTimeVar: Time; var EndTimeVar: Time; var BreakVar: Decimal)
+    internal procedure GetDefaultValues(ResNoPar: Code[20]; var StartTimeVar: Time; var EndTimeVar: Time; var BreakVar: Decimal)
     var
         TimeCheckSetupLoc: Record "Time Check Setup";
         ResourceLoc: Record Resource;
@@ -133,8 +132,7 @@ codeunit 50615 "HISTime Check Mgt."
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CopyLastZDEtoZDE(NoPar: Code[20]; DatePar: Date)
+    internal procedure CopyLastZDEtoZDE(NoPar: Code[20]; DatePar: Date)
     var
         ZDEHeaderLoc: Record "ZDE-Header";
         ZDELineLoc: Record "ZDE-Line";
@@ -161,7 +159,7 @@ codeunit 50615 "HISTime Check Mgt."
         end;
         NextLineNoLoc := NextLineNoLoc + 10000;
 
-        TEMPZDELineLoc.FindSet(false, false);
+        TEMPZDELineLoc.FINDSET(FALSE);
         repeat
             //HIS281.DAKO++
             if TestJobNoForTimeRecording(TEMPZDELineLoc."Job No.") then begin
@@ -187,7 +185,7 @@ codeunit 50615 "HISTime Check Mgt."
                 NextLineNoLoc := NextLineNoLoc + 10000;
                 // HIS281.DAKO++
             end;
-            // HIS281.DAKO--
+        // HIS281.DAKO--
         until TEMPZDELineLoc.Next = 0;
     end;
 
@@ -223,7 +221,7 @@ codeunit 50615 "HISTime Check Mgt."
             SourcePostedZDELineLoc.Reset;
             SourcePostedZDELineLoc.SetRange("ZDE No.", LastPostedZDEHeaderLoc."No.");
             SourcePostedZDELineLoc.SetRange(Date, LastPostedZDEHeaderLoc.Date);
-            SourcePostedZDELineLoc.FindSet(false, false);
+            SourcePostedZDELineLoc.FINDSET(FALSE);
             repeat
                 ZDELineBufferVar.TransferFields(SourcePostedZDELineLoc);
                 ZDELineBufferVar."Job No." := SourcePostedZDELineLoc."Job No.";
@@ -233,7 +231,7 @@ codeunit 50615 "HISTime Check Mgt."
             SourceZDELineLoc.Reset;
             SourceZDELineLoc.SetRange("ZDE No.", LastZDEHeaderLoc."No.");
             SourceZDELineLoc.SetRange(Date, LastZDEHeaderLoc.Date);
-            if not SourceZDELineLoc.FindSet(false, false) then begin
+            if not SourceZDELineLoc.FINDSET(FALSE) then begin
                 Error(C_KVS_FinishOldZDEFirstErr, LastZDEHeaderLoc.Date);
             end;
             repeat

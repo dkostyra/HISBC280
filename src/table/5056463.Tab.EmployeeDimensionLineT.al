@@ -21,8 +21,8 @@ table 5056463 "HISEmployee Dimension Line/T"
         {
             Caption = 'Dimension Value';
             NotBlank = true;
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Code"),
-                                                                      DimensionValue = FIELD ("Dimension Value"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Code"),
+                                                                      DimensionValue = FIELD("Dimension Value"));
         }
         field(4; "Line No."; Integer)
         {
@@ -30,15 +30,15 @@ table 5056463 "HISEmployee Dimension Line/T"
         }
         field(100; Name; Text[50])
         {
-            CalcFormula = Lookup ("Employee/T".Name WHERE ("No." = FIELD ("Employee No.")));
+            CalcFormula = Lookup("Employee/T".Name WHERE("No." = FIELD("Employee No.")));
             Caption = 'Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(110; "Dimension Value Description"; Text[250])
         {
-            CalcFormula = Lookup ("DimensionValue/TM".DimensionDescription WHERE (DimensionCode = FIELD ("Dimension Code"),
-                                                                                 DimensionValue = FIELD ("Dimension Value")));
+            CalcFormula = Lookup("DimensionValue/TM".DimensionDescription WHERE(DimensionCode = FIELD("Dimension Code"),
+                                                                                 DimensionValue = FIELD("Dimension Value")));
             Caption = 'Dimension Value Description';
             Editable = false;
             FieldClass = FlowField;
@@ -128,7 +128,7 @@ table 5056463 "HISEmployee Dimension Line/T"
 
     var
         GuStdServices: Codeunit "StandardServices/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrSetup2: Record "TempVision Setup Vol.2/T";
 }
 

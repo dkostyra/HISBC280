@@ -1,8 +1,8 @@
 table 50503 "HISSupplement Number"
 {
     Caption = 'Supplement Number';
-    DrillDownPageID = "Supplement Numbers";
-    LookupPageID = "Supplement Numbers";
+    DrillDownPageID = "HISSupplement Numbers";
+    LookupPageID = "HISSupplement Numbers";
 
     fields
     {

@@ -146,94 +146,94 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
         FilePlanActive: Boolean;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
-        //trigger OnAfterGetCurrRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        if SocialListeningSetupVisible then
-          SocialListeningMgt.GetVendFactboxVisibility(Rec,SocialListeningSetupVisible,SocialListeningVisible);
+    //trigger OnAfterGetCurrRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    if SocialListeningSetupVisible then
+      SocialListeningMgt.GetVendFactboxVisibility(Rec,SocialListeningSetupVisible,SocialListeningVisible);
 
-        #4..8
+    #4..8
 
-        // Contextual Power BI FactBox: send data to filter the report in the FactBox
-        CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",false,PowerBIVisible);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..11
+    // Contextual Power BI FactBox: send data to filter the report in the FactBox
+    CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",false,PowerBIVisible);
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..11
 
-        // START ECM001.stw
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Modification on "OnInit".
-
-        //trigger OnInit()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetVendorNoVisibilityOnFactBoxes;
-        CurrPage."Power BI Report FactBox".PAGE.InitFactBox(CurrPage.ObjectId(false),CurrPage.Caption,PowerBIVisible);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        SetVendorNoVisibilityOnFactBoxes;
-        CurrPage."Power BI Report FactBox".PAGE.InitFactBox(CurrPage.ObjectId(false),CurrPage.Caption,PowerBIVisible);
-        // HIS.DAKO++
-        SetVendorFilter;
-        // HIS.DAKO--
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Modification on "OnInit".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnInit()
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetVendorNoVisibilityOnFactBoxes;
+    CurrPage."Power BI Report FactBox".PAGE.InitFactBox(CurrPage.ObjectId(false),CurrPage.Caption,PowerBIVisible);
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    SetVendorNoVisibilityOnFactBoxes;
+    CurrPage."Power BI Report FactBox".PAGE.InitFactBox(CurrPage.ObjectId(false),CurrPage.Caption,PowerBIVisible);
+    // HIS.DAKO++
+    SetVendorFilter;
+    // HIS.DAKO--
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetRange("Date Filter",0D,WorkDate);
-        with SocialListeningSetup do
-          SocialListeningSetupVisible := Get and "Show on Customers" and "Accept License Agreement" and ("Solution ID" <> '');
-        #4..9
-        if ContiniaLicenseMgt.HasLicenseAccessToDC then
-          DCFactBoxVisible := CDCAboutDocumentCapture.IsDCUsedInCompany(CompanyName);
-        //<DC>
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..12
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Vendor,2);
-        // STOP ECM001.stw
-        */
-        //end;
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetRange("Date Filter",0D,WorkDate);
+    with SocialListeningSetup do
+      SocialListeningSetupVisible := Get and "Show on Customers" and "Accept License Agreement" and ("Solution ID" <> '');
+    #4..9
+    if ContiniaLicenseMgt.HasLicenseAccessToDC then
+      DCFactBoxVisible := CDCAboutDocumentCapture.IsDCUsedInCompany(CompanyName);
+    //<DC>
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..12
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Vendor,2);
+    // STOP ECM001.stw
+    */
+    //end;
 
     local procedure _KVSF_()
     begin
@@ -241,14 +241,14 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
 
     local procedure GetAttributes() pAttribs: Text
     var
-        AssignedAttributeLoc: Record "Assigned Attribute";
+        AssignedAttributeLoc: Record "HISAssigned Attribute";
     begin
         // START KVS001.stw
         pAttribs := '';
         AssignedAttributeLoc.SetRange("Table No.", DATABASE::Vendor);
         AssignedAttributeLoc.SetRange(Reference, "No.");
         AssignedAttributeLoc.SetRange("Sub Reference", 0);
-        if not AssignedAttributeLoc.FindSet(false, false) then
+        if not AssignedAttributeLoc.FINDSET(FALSE) then
             exit;
 
         repeat

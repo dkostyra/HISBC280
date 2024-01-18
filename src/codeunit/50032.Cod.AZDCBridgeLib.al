@@ -48,14 +48,12 @@ codeunit 50032 HISAZDCBridgeLib
         DocumentValue."Value (Text)" := InvoiceNo;
     end;
 
-    [Scope('Internal')]
-    procedure GetAdvanceDocTypeFieldCode(): Code[20]
+    internal procedure GetAdvanceDocTypeFieldCode(): Code[20]
     begin
         exit('ADVANCEDOCTYPE');
     end;
 
-    [Scope('Internal')]
-    procedure GetApplyToInvoiceNoFieldCode(): Code[20]
+    internal procedure GetApplyToInvoiceNoFieldCode(): Code[20]
     begin
         exit('ADVANCEAPPLYTO');
     end;
@@ -448,8 +446,7 @@ codeunit 50032 HISAZDCBridgeLib
         until PurchaseLine.Next = 0;
     end;
 
-    [Scope('Internal')]
-    procedure CreateNewAdvancePlanningEntry(Document: Record "CDC Document"; VendorNo: Code[20]; OrderNo: Code[20]; ShowNewEntryRequiredMessage: Boolean; var AdvancePlanningEntry: Record "Advance Planning Entry"): Boolean
+    internal procedure CreateNewAdvancePlanningEntry(Document: Record "CDC Document"; VendorNo: Code[20]; OrderNo: Code[20]; ShowNewEntryRequiredMessage: Boolean; var AdvancePlanningEntry: Record "Advance Planning Entry"): Boolean
     var
         PurchaseHeader: Record "Purchase Header";
         LastAdvancePlanningEntry: Record "Advance Planning Entry";

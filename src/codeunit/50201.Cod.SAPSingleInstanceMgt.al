@@ -17,26 +17,22 @@ codeunit 50201 "HISSAP Single Instance Mgt"
         HideIBANCheckDialog: Boolean;
         HideHRInsertConfirm: Boolean;
 
-    [Scope('Internal')]
-    procedure SetHideDialogForIBANCheck(HideDialogPar: Boolean)
+    internal procedure SetHideDialogForIBANCheck(HideDialogPar: Boolean)
     begin
         HideIBANCheckDialog := HideDialogPar;
     end;
 
-    [Scope('Internal')]
-    procedure GetHideDialogForIBANCheck(): Boolean
+    internal procedure GetHideDialogForIBANCheck(): Boolean
     begin
         exit(HideIBANCheckDialog);
     end;
 
-    [Scope('Internal')]
-    procedure SetHideHRCockpitInsertConfirm(HideConfirmDialogPar: Boolean)
+    internal procedure SetHideHRCockpitInsertConfirm(HideConfirmDialogPar: Boolean)
     begin
         HideHRInsertConfirm := HideConfirmDialogPar;
     end;
 
-    [Scope('Internal')]
-    procedure GetHideHRCockpitInsertConfirm(): Boolean
+    internal procedure GetHideHRCockpitInsertConfirm(): Boolean
     begin
         exit(HideHRInsertConfirm);
     end;

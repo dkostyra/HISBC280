@@ -10,57 +10,23 @@ page 50092 "HISGoldEd Import Sheet"
         {
             repeater(Group)
             {
-                field("Entry No."; Index)
-                {
-                }
-                field(ATK_Nummer; Organisationseinheit)
-                {
-                }
-                field(ATK_Datum; Projektnummer)
-                {
-                }
-                field(ATK_Kunde; Nachtragsnummer)
-                {
-                }
-                field(ATK_Kommission; Kostenstelle)
-                {
-                }
-                field("ATK_Währung"; Startdatum)
-                {
-                }
-                field(ATK_Wert; Enddatum)
-                {
-                }
-                field("ATK_Materialkosten Ist"; "GK-Zuschlag Stunden")
-                {
-                }
-                field("ATK_Arbeitskosten Ist"; "GK-Zuschlag Material")
-                {
-                }
-                field(ATP_Posnum; Sorting)
-                {
-                }
-                field(ATP_Menge; "Hierarchy1 Description")
-                {
-                }
-                field(ATP_Einheit; "Hierarchy2 Description")
-                {
-                }
-                field(ATP_Artikelnummer; "Parent Sorting")
-                {
-                }
-                field("ATP_Bezeichnung 1"; "ATP_Bezeichnung 1")
-                {
-                }
-                field("ATP_Bezeichnung 2"; "ATP_Bezeichnung 2")
-                {
-                }
-                field(ATP_Wert; ATP_Wert)
-                {
-                }
-                field("Line Type"; "Line Type")
-                {
-                }
+                field("Entry No."; Index) { }
+                field(ATK_Nummer; Organisationseinheit) { }
+                field(ATK_Datum; Projektnummer) { }
+                field(ATK_Kunde; Nachtragsnummer) { }
+                field(ATK_Kommission; Kostenstelle) { }
+                field("ATK_Währung"; Startdatum) { }
+                field(ATK_Wert; Enddatum) { }
+                field("ATK_Materialkosten Ist"; "GK-Zuschlag Stunden") { }
+                field("ATK_Arbeitskosten Ist"; "GK-Zuschlag Material") { }
+                field(ATP_Posnum; Sorting) { }
+                field(ATP_Menge; "Hierarchy1 Description") { }
+                field(ATP_Einheit; "Hierarchy2 Description") { }
+                field(ATP_Artikelnummer; "Parent Sorting") { }
+                field("ATP_Bezeichnung 1"; "ATP_Bezeichnung 1") { }
+                field("ATP_Bezeichnung 2"; "ATP_Bezeichnung 2") { }
+                field(ATP_Wert; ATP_Wert) { }
+                field("Line Type"; "Line Type") { }
             }
         }
     }

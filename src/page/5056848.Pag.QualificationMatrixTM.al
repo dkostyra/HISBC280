@@ -735,8 +735,7 @@ page 5056848 "HISQualification Matrix/TM"
         TgText011: Label 'From';
         TgText012: Label 'To';
 
-    [Scope('Internal')]
-    procedure TitleInit()
+    internal procedure TitleInit()
     var
         LiI: Integer;
     begin
@@ -754,8 +753,7 @@ page 5056848 "HISQualification Matrix/TM"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure InitVariablesVisibleDecimal()
+    internal procedure InitVariablesVisibleDecimal()
     begin
         Clear(GbVisibleDecimal1);
         Clear(GbVisibleDecimal2);
@@ -789,8 +787,7 @@ page 5056848 "HISQualification Matrix/TM"
         Clear(GbVisibleDecimal30);
     end;
 
-    [Scope('Internal')]
-    procedure SetVariablesVisibleDecimal()
+    internal procedure SetVariablesVisibleDecimal()
     var
         LrPropertyGroup: Record "PropertyGroup/TM";
         LrPrGroupLine: Record "PropertyGroupLine/TM";
@@ -927,15 +924,14 @@ page 5056848 "HISQualification Matrix/TM"
                             GbVisibleDecimal30 := true;
                         end;
                     else begin
-                            //do nothing
-                        end;
+                        //do nothing
+                    end;
                 end;
             until LrPrGroupLine.Next = 0;
         end;
     end;
 
-    [Scope('Internal')]
-    procedure SetColumnCaption(PtText: Text[50]): Text[50]
+    internal procedure SetColumnCaption(PtText: Text[50]): Text[50]
     begin
         if PtText = '' then begin
             PtText := '.';
@@ -944,8 +940,7 @@ page 5056848 "HISQualification Matrix/TM"
         exit(PtText);
     end;
 
-    [Scope('Internal')]
-    procedure Fill()
+    internal procedure Fill()
     var
         LbLoop: Boolean;
     begin
@@ -1147,8 +1142,7 @@ page 5056848 "HISQualification Matrix/TM"
         if Rec.Find('-') then;
     end;
 
-    [Scope('Internal')]
-    procedure FindCurrentDimension(PcEmplNo: Code[20]; PcDimensionCode: Code[20]; PcDimensionValue: Code[20]): Boolean
+    internal procedure FindCurrentDimension(PcEmplNo: Code[20]; PcDimensionCode: Code[20]; PcDimensionValue: Code[20]): Boolean
     var
         LbFound: Boolean;
         LbLoop: Boolean;

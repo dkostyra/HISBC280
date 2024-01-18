@@ -17,15 +17,9 @@ page 50011 HISAttributes
         {
             repeater(Group)
             {
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field("Description 2"; "Description 2")
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
+                field("Description 2"; "Description 2") { }
             }
         }
     }

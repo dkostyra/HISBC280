@@ -82,8 +82,7 @@ page 50073 "HISSelect Doc. Capt. Line"
         PurchaseLine: Record "Purchase Line";
         Document: Record "CDC Document";
 
-    [Scope('Internal')]
-    procedure SetVariables(NewPurchaseLine: Record "Purchase Line"; NewDocument: Record "CDC Document")
+    internal procedure SetVariables(NewPurchaseLine: Record "Purchase Line"; NewDocument: Record "CDC Document")
     begin
         PurchaseLine := NewPurchaseLine;
         Document := NewDocument;
@@ -91,8 +90,7 @@ page 50073 "HISSelect Doc. Capt. Line"
         CurrPage.DocLines.PAGE.SetDocument(Document);
     end;
 
-    [Scope('Internal')]
-    procedure GetSelectedLineNo(): Integer
+    internal procedure GetSelectedLineNo(): Integer
     var
         TempDocumentLineLoc: Record "CDC Temp. Document Line" temporary;
     begin

@@ -10,15 +10,9 @@ page 50096 "HISVendor Notes Sub"
         {
             repeater(Group)
             {
-                field(BlobText; BlobText)
-                {
-                }
-                field(Created; Created)
-                {
-                }
-                field("User ID"; "User ID")
-                {
-                }
+                field(BlobText; BlobText) { }
+                field(Created; Created) { }
+                field("User ID"; "User ID") { }
             }
         }
     }
@@ -43,8 +37,7 @@ page 50096 "HISVendor Notes Sub"
         VendorRecID: RecordID;
         ViewOption: Option All,Vendor,Document,"Record";
 
-    [Scope('Internal')]
-    procedure SetVendor(VendorNo: Code[20])
+    internal procedure SetVendor(VendorNo: Code[20])
     begin
         if Vendor.Get(VendorNo) then
             VendorRecID := Vendor.RecordId

@@ -273,16 +273,14 @@ page 5408933 HISArchivingByButton
         EcmBridgeSetup: Record "ECMBridge Setup";
         IsScanActive: Boolean;
 
-    [Scope('Internal')]
-    procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer)
+    internal procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer)
     begin
         TableID := ECMBridge.GetTableID(TableNamePar);
         RecPosition := RecPositionPar;
         FieldMapNo := FieldMapNoPar;
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveAction()
+    internal procedure ArchiveAction()
     var
         RecRefLoc: RecordRef;
     begin
@@ -305,22 +303,19 @@ page 5408933 HISArchivingByButton
         end;
     end;
 
-    [Scope('Internal')]
-    procedure HasFiles(): Boolean
+    internal procedure HasFiles(): Boolean
     begin
         //001.HAG/mf start
         // EXIT(CurrPage.NavBridgeAddin.HasFiles);
         //001.HAG/mf end
     end;
 
-    [Scope('Internal')]
-    procedure ClearFiles()
+    internal procedure ClearFiles()
     begin
         CurrPage.NavBridgeAddin.ClearFiles;
     end;
 
-    [Scope('Internal')]
-    procedure ChangeRecord(): Boolean
+    internal procedure ChangeRecord(): Boolean
     begin
         //001.HAG/mf start
         /*

@@ -677,8 +677,7 @@ codeunit 5050292 "HISCRK Internal Upgrade"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure SetHideDialog(pHideDialog: Boolean)
+    internal procedure SetHideDialog(pHideDialog: Boolean)
     begin
         HideDialog := pHideDialog;
     end;

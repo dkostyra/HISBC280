@@ -11,7 +11,7 @@ report 50093 "HIS Copy User Metadata"
         dataitem(UserMetadata; "User Metadata")
         {
             CalcFields = "Page Metadata Delta";
-            DataItemTableView = SORTING ("User SID", "Page ID", "Personalization ID");
+            DataItemTableView = SORTING("User SID", "Page ID", "Personalization ID");
 
             trigger OnAfterGetRecord()
             var
@@ -161,8 +161,7 @@ report 50093 "HIS Copy User Metadata"
         FromUserId: Text[1024];
         DeleteOldMetaData: Boolean;
 
-    [Scope('Internal')]
-    procedure LookupUser(var Text: Text[1024]): Boolean
+    internal procedure LookupUser(var Text: Text[1024]): Boolean
     var
         UserMgt: Codeunit "User Management";
         UserName: Code[50];
@@ -176,8 +175,7 @@ report 50093 "HIS Copy User Metadata"
         exit(false);
     end;
 
-    [Scope('Internal')]
-    procedure LookupProfile(var Text: Text[1024]): Boolean
+    internal procedure LookupProfile(var Text: Text[1024]): Boolean
     var
         "Profile": Record "Profile";
     begin

@@ -51,10 +51,10 @@ page 67449 "Sales Advance Cred.M. Subform"
     MultipleNewLines = true;
     PageType = ListPart;
     SourceTable = "Sales Line";
-    SourceTableView = SORTING ("Document Type", "Document No.", "Line No.")
-                      WHERE ("Document Type" = CONST ("Credit Memo"),
-                            Advance = CONST (true),
-                            "Advance Document Type" = CONST ("AdvCredit Memo"));
+    SourceTableView = SORTING("Document Type", "Document No.", "Line No.")
+                      WHERE("Document Type" = CONST("Credit Memo"),
+                            Advance = CONST(true),
+                            "Advance Document Type" = CONST("AdvCredit Memo"));
 
     layout
     {
@@ -451,8 +451,7 @@ page 67449 "Sales Advance Cred.M. Subform"
         CODEUNIT.Run(CODEUNIT::"Sales-Disc. (Yes/No)", Rec);
     end;
 
-    [Scope('Internal')]
-    procedure CalcInvDisc()
+    internal procedure CalcInvDisc()
     begin
         CODEUNIT.Run(CODEUNIT::"Sales-Calc. Discount", Rec);
     end;
@@ -467,8 +466,7 @@ page 67449 "Sales Advance Cred.M. Subform"
             UpdateForm(true);
     end;
 
-    [Scope('Internal')]
-    procedure UpdateForm(SetSaveRecord: Boolean)
+    internal procedure UpdateForm(SetSaveRecord: Boolean)
     begin
         CurrPage.Update(SetSaveRecord);
     end;
@@ -529,8 +527,7 @@ page 67449 "Sales Advance Cred.M. Subform"
         //stop psa04.rd
     end;
 
-    [Scope('Internal')]
-    procedure _KFWF_()
+    internal procedure _KFWF_()
     begin
     end;
 
@@ -543,8 +540,7 @@ page 67449 "Sales Advance Cred.M. Subform"
         // Stop kfw04.MS
     end;
 
-    [Scope('Internal')]
-    procedure _PSAF_()
+    internal procedure _PSAF_()
     begin
     end;
 

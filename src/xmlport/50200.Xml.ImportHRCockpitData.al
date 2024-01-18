@@ -96,9 +96,7 @@ xmlport 50200 "HISImport HR Cockpit Data"
                 {
                     FieldValidate = no;
                 }
-                fieldelement(Street2; IncHrDataLine."Address 2")
-                {
-                }
+                fieldelement(Street2; IncHrDataLine."Address 2") { }
                 fieldelement(PostCode; IncHrDataLine."Post Code")
                 {
                     FieldValidate = no;
@@ -245,7 +243,7 @@ xmlport 50200 "HISImport HR Cockpit Data"
     end;
 
     var
-        SAPInterfaceSetup: Record "SAP Interface Setup";
+        SAPInterfaceSetup: Record "HISSAP Interface Setup";
         IncHRDataHeader: Record "Incoming HR Cockpit Data Hdr.";
         LastLineNo: Integer;
         IncHRHeaderNo: Integer;
@@ -267,8 +265,7 @@ xmlport 50200 "HISImport HR Cockpit Data"
         exit(DMY2Date(DayLoc, MonthLoc, YearLoc));
     end;
 
-    [Scope('Internal')]
-    procedure ReturnNewEntryNo(): Integer
+    internal procedure ReturnNewEntryNo(): Integer
     begin
         exit(IncHRDataHeader."Entry No.");
     end;

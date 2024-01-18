@@ -54,8 +54,8 @@ pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
 
                 trigger OnAction()
                 var
-                    rEq: Record Equipment;
-                    fEq: Page "Equipment Card";
+                    rEq: Record HISEquipment;
+                    fEq: Page "HISEquipment Card";
                     txtConfEqNew: Label 'Do you want to create a new Equipment Card for %1 %2?';
                 begin
                     // HIS215.DAKO++

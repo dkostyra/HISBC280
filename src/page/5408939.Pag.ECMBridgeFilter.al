@@ -23,15 +23,9 @@ page 5408939 "HISECMBridge Filter"
         {
             group(Allgemein)
             {
-                field("Entry No."; "Entry No.")
-                {
-                }
-                field(Name; Name)
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Entry No."; "Entry No.") { }
+                field(Name; Name) { }
+                field(Description; Description) { }
             }
             group(Zuordnung)
             {
@@ -48,7 +42,7 @@ page 5408939 "HISECMBridge Filter"
             part("Filter Items"; "ECMBridge Filter Subform")
             {
                 Caption = 'Filter Items';
-                SubPageLink = "Entry No." = FIELD ("Entry No.");
+                SubPageLink = "Entry No." = FIELD("Entry No.");
             }
         }
     }

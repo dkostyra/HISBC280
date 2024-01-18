@@ -18,7 +18,7 @@ page 67436 "HISVend.Advance Ledger Entries"
     PageType = List;
     SaveValues = true;
     SourceTable = "Vendor Ledger Entry";
-    SourceTableView = SORTING ("Vendor No.", "Advance Document Type", Advance, "Adv. Source Type", "Adv. Source No.", "Posting Date");
+    SourceTableView = SORTING("Vendor No.", "Advance Document Type", Advance, "Adv. Source Type", "Adv. Source No.", "Posting Date");
 
     layout
     {
@@ -230,8 +230,7 @@ page 67436 "HISVend.Advance Ledger Entries"
             LookupOKOnPush;
     end;
 
-    [Scope('Internal')]
-    procedure GetVendLedgEntry(var VendLedgEntry: Record "Vendor Ledger Entry")
+    internal procedure GetVendLedgEntry(var VendLedgEntry: Record "Vendor Ledger Entry")
     begin
         // start az05.mz
         // VendLedgEntry.COPY(Rec);
@@ -239,7 +238,7 @@ page 67436 "HISVend.Advance Ledger Entries"
             repeat
                 Mark(true);
                 VendLedgEntry.Copy(Rec);
-                //vendLedgEntry.MARK(TRUE);
+            //vendLedgEntry.MARK(TRUE);
             until Next = 0;
         end;
         // stop az05.mz

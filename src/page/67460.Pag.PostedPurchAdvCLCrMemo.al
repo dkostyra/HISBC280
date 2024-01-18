@@ -51,9 +51,9 @@ page 67460 "HISPosted Purch. Adv.CLCr.Memo"
     PageType = Document;
     RefreshOnActivate = true;
     SourceTable = "Purch. Cr. Memo Hdr.";
-    SourceTableView = SORTING (Advance, "Advance Document Type", "No.")
-                      WHERE (Advance = CONST (false),
-                            "Advance Document Type" = CONST ("AdvClos. Credit Memo"));
+    SourceTableView = SORTING(Advance, "Advance Document Type", "No.")
+                      WHERE(Advance = CONST(false),
+                            "Advance Document Type" = CONST("AdvClos. Credit Memo"));
 
     layout
     {
@@ -178,7 +178,7 @@ page 67460 "HISPosted Purch. Adv.CLCr.Memo"
             part(PurchCrMemoLines; "Posted Purch. AdvCLCr.M. Subf.")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Document No." = FIELD ("No.");
+                SubPageLink = "Document No." = FIELD("No.");
             }
             group(Invoicing)
             {
@@ -358,7 +358,7 @@ page 67460 "HISPosted Purch. Adv.CLCr.Memo"
                     Promoted = true;
                     PromotedCategory = Process;
                     RunObject = Page "Purch. Credit Memo Statistics";
-                    RunPageLink = "No." = FIELD ("No.");
+                    RunPageLink = "No." = FIELD("No.");
                     ShortCutKey = 'F7';
                 }
                 action("Co&mments")
@@ -367,8 +367,8 @@ page 67460 "HISPosted Purch. Adv.CLCr.Memo"
                     Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Purch. Comment Sheet";
-                    RunPageLink = "Document Type" = CONST ("Posted Credit Memo"),
-                                  "No." = FIELD ("No.");
+                    RunPageLink = "Document Type" = CONST("Posted Credit Memo"),
+                                  "No." = FIELD("No.");
                 }
                 action("&Dimensions")
                 {
@@ -383,19 +383,17 @@ page 67460 "HISPosted Purch. Adv.CLCr.Memo"
                         // STOP PSA003.stw
                     end;
                 }
-                separator(Action1140000)
-                {
-                }
+                separator(Action1140000) { }
                 action(PostedPurchDocBeginningText)
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = '&Beginning Text';
                     Image = BeginningText;
                     RunObject = Page "Posted Purchase Document Text";
-                    RunPageLink = "Document Type" = CONST ("Credit Memo"),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("Previous Text");
+                    RunPageLink = "Document Type" = CONST("Credit Memo"),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("Previous Text");
                 }
                 action(PostedPurchDocEndingText)
                 {
@@ -403,10 +401,10 @@ page 67460 "HISPosted Purch. Adv.CLCr.Memo"
                     Caption = '&Ending Text';
                     Image = EndingText;
                     RunObject = Page "Posted Purchase Document Text";
-                    RunPageLink = "Document Type" = CONST ("Credit Memo"),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("After Text");
+                    RunPageLink = "Document Type" = CONST("Credit Memo"),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("After Text");
                 }
             }
         }

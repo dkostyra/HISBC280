@@ -36,30 +36,14 @@ page 50067 "HISGuarantor Card"
                             CurrPage.Update;
                     end;
                 }
-                field(Name; Name)
-                {
-                }
-                field("Insurance No."; "Insurance No.")
-                {
-                }
-                field("Credit Line"; "Credit Line")
-                {
-                }
-                field("Possible Types of Guarantee"; "Possible Types of Guarantee")
-                {
-                }
-                field(Conditions; Conditions)
-                {
-                }
-                field("Request by"; "Request by")
-                {
-                }
-                field("Online Url"; "Online Url")
-                {
-                }
-                field("E-Mail"; "E-Mail")
-                {
-                }
+                field(Name; Name) { }
+                field("Insurance No."; "Insurance No.") { }
+                field("Credit Line"; "Credit Line") { }
+                field("Possible Types of Guarantee"; "Possible Types of Guarantee") { }
+                field(Conditions; Conditions) { }
+                field("Request by"; "Request by") { }
+                field("Online Url"; "Online Url") { }
+                field("E-Mail"; "E-Mail") { }
             }
             part(QueryPart; HitlistByPart)
             {

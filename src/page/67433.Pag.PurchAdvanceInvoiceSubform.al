@@ -52,7 +52,7 @@ page 67433 "Purch.Advance Invoice Subform"
     MultipleNewLines = true;
     PageType = ListPart;
     SourceTable = "Purchase Line";
-    SourceTableView = WHERE ("Document Type" = FILTER (Invoice));
+    SourceTableView = WHERE("Document Type" = FILTER(Invoice));
 
     layout
     {
@@ -452,8 +452,7 @@ page 67433 "Purch.Advance Invoice Subform"
         CODEUNIT.Run(CODEUNIT::"Purch.-Disc. (Yes/No)", Rec);
     end;
 
-    [Scope('Internal')]
-    procedure CalcInvDisc()
+    internal procedure CalcInvDisc()
     begin
         CODEUNIT.Run(CODEUNIT::"Purch.-Calc.Discount", Rec);
     end;
@@ -468,8 +467,7 @@ page 67433 "Purch.Advance Invoice Subform"
             UpdateForm(true);
     end;
 
-    [Scope('Internal')]
-    procedure UpdateForm(SetSaveRecord: Boolean)
+    internal procedure UpdateForm(SetSaveRecord: Boolean)
     begin
         CurrPage.Update(SetSaveRecord);
     end;
@@ -483,8 +481,7 @@ page 67433 "Purch.Advance Invoice Subform"
             CurrPage.SaveRecord;
     end;
 
-    [Scope('Internal')]
-    procedure _KFW_()
+    internal procedure _KFW_()
     begin
     end;
 
@@ -497,8 +494,7 @@ page 67433 "Purch.Advance Invoice Subform"
         // Stop kfw05.MS
     end;
 
-    [Scope('Internal')]
-    procedure _PSAF_()
+    internal procedure _PSAF_()
     begin
     end;
 

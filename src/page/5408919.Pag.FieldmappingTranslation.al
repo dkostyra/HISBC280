@@ -29,12 +29,8 @@ page 5408919 "HISFieldmapping Translation"
                 {
                     Visible = FieldmappingNoVisible;
                 }
-                field("Language Code"; "Language Code")
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Language Code"; "Language Code") { }
+                field(Description; Description) { }
             }
         }
     }

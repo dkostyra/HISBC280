@@ -10,42 +10,18 @@ page 50110 "HISaWf To-Do Cockpit"
         {
             repeater(Group)
             {
-                field("No."; "No.")
-                {
-                }
-                field("Date"; Date)
-                {
-                }
-                field(Status; Status)
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field("Employee Code"; "Employee Code")
-                {
-                }
-                field(Priority; Priority)
-                {
-                }
-                field(Comment; Comment)
-                {
-                }
-                field("Contact Name"; "Contact Name")
-                {
-                }
-                field("Team Name"; "Team Name")
-                {
-                }
-                field("Employee Name"; "Employee Name")
-                {
-                }
-                field("Contact Company No."; "Contact Company No.")
-                {
-                }
-                field("Contact Company Name"; "Contact Company Name")
-                {
-                }
+                field("No."; "No.") { }
+                field("Date"; Date) { }
+                field(Status; Status) { }
+                field(Description; Description) { }
+                field("Employee Code"; "Employee Code") { }
+                field(Priority; Priority) { }
+                field(Comment; Comment) { }
+                field("Contact Name"; "Contact Name") { }
+                field("Team Name"; "Team Name") { }
+                field("Employee Name"; "Employee Name") { }
+                field("Contact Company No."; "Contact Company No.") { }
+                field("Contact Company Name"; "Contact Company Name") { }
             }
         }
     }

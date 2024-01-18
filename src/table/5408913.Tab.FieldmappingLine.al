@@ -48,7 +48,7 @@ table 5408913 "HISFieldmapping Line"
         field(30; "Table ID"; Integer)
         {
             Caption = 'Table ID';
-            TableRelation = Object.ID WHERE (Type = CONST (Table));
+            TableRelation = Object.ID WHERE(Type = CONST(Table));
         }
         field(40; Schema; Text[250])
         {
@@ -58,12 +58,12 @@ table 5408913 "HISFieldmapping Line"
         field(50; "Schema Field No."; Integer)
         {
             Caption = 'Schema Field No.';
-            TableRelation = "ECMBridge Schema Field"."No." WHERE ("Schema Name" = FIELD (Schema));
+            TableRelation = "ECMBridge Schema Field"."No." WHERE("Schema Name" = FIELD(Schema));
         }
         field(60; "Schema Field Name"; Text[250])
         {
-            CalcFormula = Lookup ("ECMBridge Schema Field".Name WHERE ("Schema Name" = FIELD (Schema),
-                                                                      "No." = FIELD ("Schema Field No.")));
+            CalcFormula = Lookup("ECMBridge Schema Field".Name WHERE("Schema Name" = FIELD(Schema),
+                                                                      "No." = FIELD("Schema Field No.")));
             Caption = 'Schema Field Name';
             Editable = false;
             FieldClass = FlowField;
@@ -91,8 +91,8 @@ table 5408913 "HISFieldmapping Line"
         }
         field(80; "NAV Field Caption"; Text[80])
         {
-            CalcFormula = Lookup (Field."Field Caption" WHERE (TableNo = FIELD ("Table ID"),
-                                                              "No." = FIELD ("NAV Field No.")));
+            CalcFormula = Lookup(Field."Field Caption" WHERE(TableNo = FIELD("Table ID"),
+                                                              "No." = FIELD("NAV Field No.")));
             Caption = 'NAV Field Caption';
             Editable = false;
             FieldClass = FlowField;
@@ -100,7 +100,7 @@ table 5408913 "HISFieldmapping Line"
         field(90; "Alternative Value"; Text[50])
         {
             Caption = 'Alternative Value';
-            TableRelation = "Fieldmapping Function" WHERE ("Schema Type" = FIELD ("Schema Type"));
+            TableRelation = "Fieldmapping Function" WHERE("Schema Type" = FIELD("Schema Type"));
             ValidateTableRelation = false;
 
             trigger OnValidate()
@@ -194,8 +194,7 @@ table 5408913 "HISFieldmapping Line"
         FldMapHead: Record "Fieldmapping Header";
         "Fields": Record "Field";
 
-    [Scope('Internal')]
-    procedure LogChanges()
+    internal procedure LogChanges()
     begin
         "Changed by" := CopyStr(UserId, 1, 50);
         "Changed at" := Today;

@@ -22,15 +22,9 @@ page 5408943 "HISDocType Translation"
         {
             repeater(Group)
             {
-                field("Table ID"; "Table ID")
-                {
-                }
-                field("Document Type"; "Document Type")
-                {
-                }
-                field("Schema Extension"; "Schema Extension")
-                {
-                }
+                field("Table ID"; "Table ID") { }
+                field("Document Type"; "Document Type") { }
+                field("Schema Extension"; "Schema Extension") { }
             }
         }
     }

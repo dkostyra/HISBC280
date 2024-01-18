@@ -207,7 +207,7 @@ xmlport 50202 "HISImport General Ledger Data"
     end;
 
     var
-        SAPInterfaceSetup: Record "SAP Interface Setup";
+        SAPInterfaceSetup: Record "HISSAP Interface Setup";
         LastLineNo: Integer;
         HISMgt: Codeunit "HIS Management";
         iCounter: Integer;

@@ -255,50 +255,50 @@ table 5408911 "HISECMBridge Setup"
         field(700; FieldMapNoInv; Integer)
         {
             Caption = 'Fieldmapping no. post. invoice';
-            TableRelation = "Fieldmapping Header"."Entry No." WHERE ("Schema Type" = CONST (SAPERION),
-                                                                     "Action Object" = CONST (Report));
+            TableRelation = "Fieldmapping Header"."Entry No." WHERE("Schema Type" = CONST(SAPERION),
+                                                                     "Action Object" = CONST(Report));
         }
         field(710; FieldMapNoShip; Integer)
         {
             Caption = 'Fieldmapping no. post. shipment';
-            TableRelation = "Fieldmapping Header"."Entry No." WHERE ("Schema Type" = CONST (SAPERION),
-                                                                     "Action Object" = CONST (Report));
+            TableRelation = "Fieldmapping Header"."Entry No." WHERE("Schema Type" = CONST(SAPERION),
+                                                                     "Action Object" = CONST(Report));
         }
         field(720; FieldMapNoCrMemo; Integer)
         {
             Caption = 'Fieldmapping no. post. cr. memo';
-            TableRelation = "Fieldmapping Header"."Entry No." WHERE ("Schema Type" = CONST (SAPERION),
-                                                                     "Action Object" = CONST (Report));
+            TableRelation = "Fieldmapping Header"."Entry No." WHERE("Schema Type" = CONST(SAPERION),
+                                                                     "Action Object" = CONST(Report));
         }
         field(730; FieldMapNoRetReceipt; Integer)
         {
             Caption = 'Fieldmapping no. post. return receipt';
-            TableRelation = "Fieldmapping Header"."Entry No." WHERE ("Schema Type" = CONST (SAPERION),
-                                                                     "Action Object" = CONST (Report));
+            TableRelation = "Fieldmapping Header"."Entry No." WHERE("Schema Type" = CONST(SAPERION),
+                                                                     "Action Object" = CONST(Report));
         }
         field(740; FieldMapNoDropSH; Integer)
         {
             Caption = 'Fieldmapping no. sales header';
-            TableRelation = "Fieldmapping Header"."Entry No." WHERE ("Schema Type" = CONST (SAPERION),
-                                                                     "Action Object" = CONST (Report));
+            TableRelation = "Fieldmapping Header"."Entry No." WHERE("Schema Type" = CONST(SAPERION),
+                                                                     "Action Object" = CONST(Report));
         }
         field(750; FieldMapNoDropCont; Integer)
         {
             Caption = 'Fieldmapping no. contacts';
-            TableRelation = "Fieldmapping Header"."Entry No." WHERE ("Schema Type" = CONST (SAPERION),
-                                                                     "Action Object" = CONST (Report));
+            TableRelation = "Fieldmapping Header"."Entry No." WHERE("Schema Type" = CONST(SAPERION),
+                                                                     "Action Object" = CONST(Report));
         }
         field(760; FieldMapNoDropCust; Integer)
         {
             Caption = 'Fieldmapping no. customers';
-            TableRelation = "Fieldmapping Header"."Entry No." WHERE ("Schema Type" = CONST (SAPERION),
-                                                                     "Action Object" = CONST (Report));
+            TableRelation = "Fieldmapping Header"."Entry No." WHERE("Schema Type" = CONST(SAPERION),
+                                                                     "Action Object" = CONST(Report));
         }
         field(770; FieldMapNoDropPH; Integer)
         {
             Caption = 'Fieldmapping no. purchase header';
-            TableRelation = "Fieldmapping Header"."Entry No." WHERE ("Schema Type" = CONST (SAPERION),
-                                                                     "Action Object" = CONST (Report));
+            TableRelation = "Fieldmapping Header"."Entry No." WHERE("Schema Type" = CONST(SAPERION),
+                                                                     "Action Object" = CONST(Report));
         }
         field(780; "Saperion Printer"; Text[250])
         {
@@ -579,16 +579,16 @@ table 5408911 "HISECMBridge Setup"
             Caption = 'FieldMap Leistungsnachweis query';
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO ECM Merge';
-            TableRelation = "Fieldmapping Header"."Entry No." WHERE ("Schema Type" = CONST (ECMBridge),
-                                                                     "Action Type" = CONST (Query),
-                                                                     "Action Object" = CONST (Index));
+            TableRelation = "Fieldmapping Header"."Entry No." WHERE("Schema Type" = CONST(ECMBridge),
+                                                                     "Action Type" = CONST(Query),
+                                                                     "Action Object" = CONST(Index));
         }
         field(61102; FieldMappingEDIFiles; Integer)
         {
             Caption = 'Field Mapping EDI Files';
             Description = 'KVS001.stw';
-            TableRelation = "Fieldmapping Header"."Entry No." WHERE ("Action Type" = CONST (Archive),
-                                                                     "Schema Type" = CONST (ECMBridge));
+            TableRelation = "Fieldmapping Header"."Entry No." WHERE("Action Type" = CONST(Archive),
+                                                                     "Schema Type" = CONST(ECMBridge));
         }
         field(61103; ArchiveEDIFiles; Boolean)
         {
@@ -674,25 +674,25 @@ table 5408911 "HISECMBridge Setup"
         {
             Caption = 'FieldMap AdvPlan Contract';
             DataClassification = CustomerContent;
-            TableRelation = "Fieldmapping Header" WHERE ("Action Type" = CONST (Archive),
-                                                         "Action Object" = CONST (Index),
-                                                         "Table ID" = CONST (67420));
+            TableRelation = "Fieldmapping Header" WHERE("Action Type" = CONST(Archive),
+                                                         "Action Object" = CONST(Index),
+                                                         "Table ID" = CONST(67420));
         }
         field(95014; FieldMapAdvPlanInvoice; Integer)
         {
             Caption = 'FieldMap AdvPlan Invoice';
             DataClassification = CustomerContent;
-            TableRelation = "Fieldmapping Header" WHERE ("Action Type" = CONST (Archive),
-                                                         "Action Object" = CONST (Index),
-                                                         "Table ID" = CONST (67420));
+            TableRelation = "Fieldmapping Header" WHERE("Action Type" = CONST(Archive),
+                                                         "Action Object" = CONST(Index),
+                                                         "Table ID" = CONST(67420));
         }
         field(95015; FieldMapGlobalSearch; Integer)
         {
             Caption = 'Fieldmapping global search';
             DataClassification = CustomerContent;
-            TableRelation = "Fieldmapping Header" WHERE ("Action Type" = CONST (Query),
-                                                         "Action Object" = CONST (Index),
-                                                         "Table ID" = CONST (167));
+            TableRelation = "Fieldmapping Header" WHERE("Action Type" = CONST(Query),
+                                                         "Action Object" = CONST(Index),
+                                                         "Table ID" = CONST(167));
         }
     }
 
@@ -731,8 +731,7 @@ table 5408911 "HISECMBridge Setup"
         SessionManagement: Codeunit "ECMBridge Session Management";
         Text002: Label 'Please check tenantname. If worng, archiving will be incorrect';
 
-    [Scope('Internal')]
-    procedure LogChanges()
+    internal procedure LogChanges()
     begin
         "Changed by" := CopyStr(UserId, 1, 50);
         "Changed at" := Today;
@@ -740,8 +739,7 @@ table 5408911 "HISECMBridge Setup"
         Modify;
     end;
 
-    [Scope('Internal')]
-    procedure ImportWatermarkPrimary()
+    internal procedure ImportWatermarkPrimary()
     var
         tempBlobLoc: Record TempBlob temporary;
     begin
@@ -750,8 +748,7 @@ table 5408911 "HISECMBridge Setup"
         Modify;
     end;
 
-    [Scope('Internal')]
-    procedure ImportWatermarkLinked()
+    internal procedure ImportWatermarkLinked()
     var
         tempBlobLoc: Record TempBlob temporary;
     begin
@@ -760,8 +757,7 @@ table 5408911 "HISECMBridge Setup"
         Modify;
     end;
 
-    [Scope('Internal')]
-    procedure ImportBuisnesspaper()
+    internal procedure ImportBuisnesspaper()
     var
         tempBlobLoc: Record TempBlob temporary;
     begin
@@ -793,14 +789,12 @@ table 5408911 "HISECMBridge Setup"
         exit(Text)
     end;
 
-    [Scope('Internal')]
-    procedure SetInstanceId()
+    internal procedure SetInstanceId()
     begin
         InstanceId := GetInstanceId;
     end;
 
-    [Scope('Internal')]
-    procedure IsInstanceIdValid(): Boolean
+    internal procedure IsInstanceIdValid(): Boolean
     begin
         exit(InstanceId = GetInstanceId);
     end;

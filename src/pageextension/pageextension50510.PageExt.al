@@ -148,7 +148,7 @@ pageextension 50510 HISpageextension50510 extends "CockpitMessageInBox/TM"
 
     var
         GuToolServices: Codeunit "ToolServices/TM";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrSetup2: Record "TempVision Setup Vol.2/T";
         GrSetup3: Record "TempVision Setup Vol.3/T";
 

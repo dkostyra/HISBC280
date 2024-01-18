@@ -37,7 +37,7 @@ tableextension 50008 HIStableextension50008 extends Vendor
         }
         field(50100; "HISNo. of Attributes"; Integer)
         {
-            CalcFormula = Count("Assigned Attribute" WHERE("Table No." = CONST(23),
+            CalcFormula = Count("HISAssigned Attribute" WHERE("Table No." = CONST(23),
                                                             Reference = FIELD("No.")));
             Caption = 'No. of Attributes';
             Description = 'HIS';
@@ -46,8 +46,8 @@ tableextension 50008 HIStableextension50008 extends Vendor
 
             trigger OnLookup()
             var
-                rAssAttribute: Record "Assigned Attribute";
-                pAssAttributes: Page "Assigned Attributes";
+                rAssAttribute: Record "HISAssigned Attribute";
+                pAssAttributes: Page "HISAssigned Attributes";
             begin
                 //HIS027.dako++
                 rAssAttribute.FilterGroup := 2;
@@ -98,10 +98,10 @@ tableextension 50008 HIStableextension50008 extends Vendor
 
             trigger OnValidate()
             var
-                SanctionCheckMgtLoc: Codeunit "Sanction Check Mgt.";
+                SanctionCheckMgtLoc: Codeunit "HISSanction Check Mgt.";
             begin
                 // START KVS001.stw
-                if "Skip Sanction Check" <> xRec."Skip Sanction Check" then begin
+                if "HISSkip Sanction Check" <> xRec."HISSkip Sanction Check" then begin
                     if Maintenance = Maintenance::"Maintenance Completed" then
                         FieldError(Maintenance);
                     SanctionCheckMgtLoc.InitVendSanctionCheckStatus(Rec);

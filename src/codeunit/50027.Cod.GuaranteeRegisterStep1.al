@@ -19,8 +19,7 @@ codeunit 50027 "HISGuarantee Register Step1"
     var
         Document: Record "CDC Document";
 
-    [Scope('Internal')]
-    procedure ArchiveDocument()
+    internal procedure ArchiveDocument()
     var
         ecmBridgeLoc: Codeunit ECMBridge;
         returnParamLoc: Text;

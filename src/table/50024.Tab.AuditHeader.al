@@ -3,8 +3,8 @@ table 50024 "HISAudit Header"
     // HIS.DAKO: New Field "Salesperson/Purchaser Code"
 
     Caption = 'Audit Header';
-    DrillDownPageID = "Audit List";
-    LookupPageID = "Audit List";
+    DrillDownPageID = "HISAudit List";
+    LookupPageID = "HISAudit List";
 
     fields
     {
@@ -30,13 +30,13 @@ table 50024 "HISAudit Header"
         field(3; "Audit Type Code"; Code[20])
         {
             Caption = 'Audit Type Code';
-            TableRelation = "Audit Type".Code;
+            TableRelation = "HISAudit Type".Code;
 
             trigger OnValidate()
             var
-                AuditType: Record "Audit Type";
-                AuditCode: Record "Audit Code";
-                AuditLine: Record "Audit Line";
+                AuditType: Record "HISAudit Type";
+                AuditCode: Record "HISAudit Code";
+                AuditLine: Record "HISAudit Line";
             begin
                 if not IsTemporary then begin
                     TestField(Status, Status::Open);
@@ -264,16 +264,16 @@ table 50024 "HISAudit Header"
                                             end;
                                         "Audit Type"::Contact:
                                             begin
-                                                if PurchInvHeader."Company Contact No." = '' then
+                                                if PurchInvHeader."HISCompany Contact No." = '' then
                                                     if Contact.Get(PurchInvHeader."Buy-from Contact No.") then
                                                         if Contact.Type = Contact.Type::Person then
-                                                            PurchInvHeader."Company Contact No." := Contact."Company No."
+                                                            PurchInvHeader."HISCompany Contact No." := Contact."Company No."
                                                         else
-                                                            PurchInvHeader."Company Contact No." := Contact."No.";
-                                                "Audit Reference" := PurchInvHeader."Company Contact No.";
+                                                            PurchInvHeader."HISCompany Contact No." := Contact."No.";
+                                                "Audit Reference" := PurchInvHeader."HISCompany Contact No.";
                                             end;
                                     end;  // CASE
-                                    "Job No." := PurchInvHeader."aWF - Project No.";
+                                    "Job No." := PurchInvHeader."HISaWF - Project No.";
                                     if "Job No." = '' then
                                         JobNo := PurchInvHeader."KVSPSAJob No.";
                                 end;
@@ -281,8 +281,8 @@ table 50024 "HISAudit Header"
                                 "Document Date" := PurchInvHeader."Document Date";
                                 "Salesperson/Purchaser Code" := PurchInvHeader."Purchaser Code";
                                 if Location.Get(PurchInvHeader."Location Code") then
-                                    if Location."Responsible No." <> '' then
-                                        "Responsible Resource No." := Location."Responsible No.";
+                                    if Location."HISResponsible No." <> '' then
+                                        "Responsible Resource No." := Location."HISResponsible No.";
                                 if "Audit Type" = "Audit Type"::Contact then
                                     if Job.Get("Job No.") then
                                         "Responsible Resource No." := Job."Person Responsible";
@@ -303,16 +303,16 @@ table 50024 "HISAudit Header"
                                             end;
                                         "Audit Type"::Contact:
                                             begin
-                                                if PurchHeader."Company Contact No." = '' then
+                                                if PurchHeader."HISCompany Contact No." = '' then
                                                     if Contact.Get(PurchHeader."Buy-from Contact No.") then
                                                         if Contact.Type = Contact.Type::Person then
-                                                            PurchHeader."Company Contact No." := Contact."Company No."
+                                                            PurchHeader."HISCompany Contact No." := Contact."Company No."
                                                         else
-                                                            PurchHeader."Company Contact No." := Contact."No.";
-                                                "Audit Reference" := PurchHeader."Company Contact No.";
+                                                            PurchHeader."HISCompany Contact No." := Contact."No.";
+                                                "Audit Reference" := PurchHeader."HISCompany Contact No.";
                                             end;
                                     end;  // CASE
-                                    JobNo := PurchHeader."aWF - Project No.";
+                                    JobNo := PurchHeader."HISaWF - Project No.";
                                     if "Job No." = '' then
                                         "Job No." := PurchHeader."KVSPSAJob No.";
                                 end;
@@ -321,8 +321,8 @@ table 50024 "HISAudit Header"
                                 "Salesperson/Purchaser Code" := PurchHeader."Purchaser Code";
 
                                 if Location.Get(PurchHeader."Location Code") then
-                                    if Location."Responsible No." <> '' then
-                                        "Responsible Resource No." := Location."Responsible No.";
+                                    if Location."HISResponsible No." <> '' then
+                                        "Responsible Resource No." := Location."HISResponsible No.";
                                 if "Audit Type" = "Audit Type"::Contact then
                                     if Job.Get("Job No.") then
                                         "Responsible Resource No." := Job."Person Responsible";
@@ -344,16 +344,16 @@ table 50024 "HISAudit Header"
                                             end;
                                         "Audit Type"::Contact:
                                             begin
-                                                if PurchHeader."Company Contact No." = '' then
+                                                if PurchHeader."HISCompany Contact No." = '' then
                                                     if Contact.Get(PurchHeader."Buy-from Contact No.") then
                                                         if Contact.Type = Contact.Type::Person then
-                                                            PurchHeader."Company Contact No." := Contact."Company No."
+                                                            PurchHeader."HISCompany Contact No." := Contact."Company No."
                                                         else
-                                                            PurchHeader."Company Contact No." := Contact."No.";
-                                                "Audit Reference" := PurchHeader."Company Contact No.";
+                                                            PurchHeader."HISCompany Contact No." := Contact."No.";
+                                                "Audit Reference" := PurchHeader."HISCompany Contact No.";
                                             end;
                                     end;  // CASE
-                                    JobNo := PurchHeader."aWF - Project No.";
+                                    JobNo := PurchHeader."HISaWF - Project No.";
                                     if "Job No." = '' then
                                         "Job No." := PurchHeader."KVSPSAJob No.";
                                 end;
@@ -362,8 +362,8 @@ table 50024 "HISAudit Header"
                                 "Salesperson/Purchaser Code" := PurchHeader."Purchaser Code";
 
                                 if Location.Get(PurchHeader."Location Code") then
-                                    if Location."Responsible No." <> '' then
-                                        "Responsible Resource No." := Location."Responsible No.";
+                                    if Location."HISResponsible No." <> '' then
+                                        "Responsible Resource No." := Location."HISResponsible No.";
                                 if "Audit Type" = "Audit Type"::Contact then
                                     if Job.Get("Job No.") then
                                         "Responsible Resource No." := Job."Person Responsible";
@@ -384,16 +384,16 @@ table 50024 "HISAudit Header"
                                             end;
                                         "Audit Type"::Contact:
                                             begin
-                                                if PurchHeader."Company Contact No." = '' then
+                                                if PurchHeader."HISCompany Contact No." = '' then
                                                     if Contact.Get(PurchHeader."Buy-from Contact No.") then
                                                         if Contact.Type = Contact.Type::Person then
-                                                            PurchHeader."Company Contact No." := Contact."Company No."
+                                                            PurchHeader."HISCompany Contact No." := Contact."Company No."
                                                         else
-                                                            PurchHeader."Company Contact No." := Contact."No.";
-                                                "Audit Reference" := PurchHeader."Company Contact No.";
+                                                            PurchHeader."HISCompany Contact No." := Contact."No.";
+                                                "Audit Reference" := PurchHeader."HISCompany Contact No.";
                                             end;
                                     end;  // CASE
-                                    JobNo := PurchHeader."aWF - Project No.";
+                                    JobNo := PurchHeader."HISaWF - Project No.";
                                     if "Job No." = '' then
                                         "Job No." := PurchHeader."KVSPSAJob No.";
                                 end;
@@ -402,8 +402,8 @@ table 50024 "HISAudit Header"
                                 "Salesperson/Purchaser Code" := PurchHeader."Purchaser Code";
 
                                 if Location.Get(PurchHeader."Location Code") then
-                                    if Location."Responsible No." <> '' then
-                                        "Responsible Resource No." := Location."Responsible No.";
+                                    if Location."HISResponsible No." <> '' then
+                                        "Responsible Resource No." := Location."HISResponsible No.";
                                 if "Audit Type" = "Audit Type"::Contact then
                                     if Job.Get("Job No.") then
                                         "Responsible Resource No." := Job."Person Responsible";
@@ -435,8 +435,8 @@ table 50024 "HISAudit Header"
                                 "Salesperson/Purchaser Code" := PurchRcptHeader."Purchaser Code";
                                 "Document Date" := PurchRcptHeader."Document Date";
                                 if Location.Get(PurchRcptHeader."Location Code") then
-                                    if Location."Responsible No." <> '' then
-                                        "Responsible Resource No." := Location."Responsible No.";
+                                    if Location."HISResponsible No." <> '' then
+                                        "Responsible Resource No." := Location."HISResponsible No.";
                                 if "Audit Type" = "Audit Type"::Contact then
                                     if Job.Get("Job No.") then
                                         "Responsible Resource No." := Job."Person Responsible";
@@ -556,8 +556,8 @@ table 50024 "HISAudit Header"
             trigger OnValidate()
             var
                 AuditHeader: Record "HISAudit Header";
-                AuditLine: Record "Audit Line";
-                AuditCode: Record "Audit Code";
+                AuditLine: Record "HISAudit Line";
+                AuditCode: Record "HISAudit Code";
                 dRating: Decimal;
                 dAverage: Decimal;
                 dSumProd: Decimal;
@@ -747,7 +747,7 @@ table 50024 "HISAudit Header"
 
     trigger OnDelete()
     var
-        rAuditLine: Record "Audit Line";
+        rAuditLine: Record "HISAudit Line";
     begin
         TestField(Status, Status::Open);
         rAuditLine.SetRange("Audit No.", "No.");
@@ -777,9 +777,9 @@ table 50024 "HISAudit Header"
     var
         cMail: Codeunit "SMTP Mail";
         MessageText: Text[250];
-        AuditType: Record "Audit Type";
-        AuditLine: Record "Audit Line";
-        AuditCode: Record "Audit Code";
+        AuditType: Record "HISAudit Type";
+        AuditLine: Record "HISAudit Line";
+        AuditCode: Record "HISAudit Code";
         SendMail: Boolean;
         tSubject: Text[250];
         txtSubject: Label 'Audit %1 for %2 %3 treshold undercut (%4)';
@@ -907,7 +907,7 @@ table 50024 "HISAudit Header"
 
     local procedure IsOnlyBoolean(): Boolean
     var
-        AuditCode: Record "Audit Code";
+        AuditCode: Record "HISAudit Code";
     begin
         AuditCode.SetRange(Code, "Audit Type Code");
         AuditCode.SetRange("YesNo Question", false);

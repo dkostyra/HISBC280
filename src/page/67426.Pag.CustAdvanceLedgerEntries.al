@@ -23,8 +23,8 @@ page 67426 "HISCust.Advance Ledger Entries"
     PageType = List;
     SaveValues = true;
     SourceTable = "Cust. Ledger Entry";
-    SourceTableView = SORTING ("Customer No.", "Advance Document Type", Advance, "Adv. Source Type", "Adv. Source No.", "Posting Date")
-                      WHERE ("Advance Document Type" = FILTER (<> " "));
+    SourceTableView = SORTING("Customer No.", "Advance Document Type", Advance, "Adv. Source Type", "Adv. Source No.", "Posting Date")
+                      WHERE("Advance Document Type" = FILTER(<> " "));
 
     layout
     {
@@ -265,7 +265,7 @@ page 67426 "HISCust.Advance Ledger Entries"
                             ClearMarks;
                         end else begin
                             ClearMarks;
-                            if FindSet(false, false) then
+                            if FINDSET(FALSE) then
                                 repeat
                                     CalcFields("Amount Paid", "Amount Closing");
                                     if ("Amount Paid" - "Amount Closing" - SalesAdvMgt.CalcRealAmt(Rec)) < 0 then
@@ -324,10 +324,10 @@ page 67426 "HISCust.Advance Ledger Entries"
                 Caption = 'Real. Invoices';
                 Image = Invoice;
                 RunObject = Page "Posted Sales Invoices";
-                RunPageLink = "Real. Adv.Invoice Entry No." = FIELD ("Entry No.");
+                RunPageLink = "Real. Adv.Invoice Entry No." = FIELD("Entry No.");
                 RunPageMode = View;
-                RunPageView = SORTING ("Real. Adv.Invoice Entry No.")
-                              WHERE ("Real. Adv.Invoice Entry No." = FILTER (<> 0));
+                RunPageView = SORTING("Real. Adv.Invoice Entry No.")
+                              WHERE("Real. Adv.Invoice Entry No." = FILTER(<> 0));
             }
             action(RealCredMemo)
             {
@@ -335,10 +335,10 @@ page 67426 "HISCust.Advance Ledger Entries"
                 Caption = 'Real. Credit Memos';
                 Image = CreditMemo;
                 RunObject = Page "Posted Sales Credit Memos";
-                RunPageLink = "Real. Adv.Invoice Entry No." = FIELD ("Entry No.");
+                RunPageLink = "Real. Adv.Invoice Entry No." = FIELD("Entry No.");
                 RunPageMode = View;
-                RunPageView = SORTING ("Real. Adv.Invoice Entry No.")
-                              WHERE ("Real. Adv.Invoice Entry No." = FILTER (<> 0));
+                RunPageView = SORTING("Real. Adv.Invoice Entry No.")
+                              WHERE("Real. Adv.Invoice Entry No." = FILTER(<> 0));
             }
         }
     }
@@ -371,8 +371,7 @@ page 67426 "HISCust.Advance Ledger Entries"
         PaidNotComplClosedAmt: Decimal;
         PaintPaidNotComplClosedAmt: Boolean;
 
-    [Scope('Internal')]
-    procedure GetCustLedgEntry(var CustLedgEntry: Record "Cust. Ledger Entry")
+    internal procedure GetCustLedgEntry(var CustLedgEntry: Record "Cust. Ledger Entry")
     begin
         // start az05.mz
         // CustLedgEntry.COPY(Rec);
@@ -380,7 +379,7 @@ page 67426 "HISCust.Advance Ledger Entries"
             repeat
                 Mark(true);
                 CustLedgEntry.Copy(Rec);
-                //CustLedgEntry.MARK(TRUE);
+            //CustLedgEntry.MARK(TRUE);
             until Next = 0;
         end;
         // stop az05.mz

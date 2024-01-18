@@ -41,27 +41,13 @@ page 5408922 "HISArchiving History"
                 {
                     Visible = false;
                 }
-                field(UID; UID)
-                {
-                }
-                field("Archiving Date"; "Archiving Date")
-                {
-                }
-                field("Archiving Time"; "Archiving Time")
-                {
-                }
-                field(Type; Type)
-                {
-                }
-                field("User ID"; "User ID")
-                {
-                }
-                field(Success; Success)
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field(UID; UID) { }
+                field("Archiving Date"; "Archiving Date") { }
+                field("Archiving Time"; "Archiving Time") { }
+                field(Type; Type) { }
+                field("User ID"; "User ID") { }
+                field(Success; Success) { }
+                field(Description; Description) { }
             }
         }
     }

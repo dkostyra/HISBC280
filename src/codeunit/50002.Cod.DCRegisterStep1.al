@@ -1,5 +1,7 @@
-codeunit 50002 "HISDC Register Step1"
+codeunit 59999 "HISDC Register Step1"
 {
+    /* TODO ECM : Reintegration with new ECM AND DMS App
+
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -34,8 +36,7 @@ codeunit 50002 "HISDC Register Step1"
         ECMBridgeSetup: Record "ECMBridge Setup";
         AdvancePlanningEntryPosition: Text[1024];
 
-    [Scope('Internal')]
-    procedure ArchiveDocument(var DocumentVar: Record "CDC Document")
+  internal procedure ArchiveDocument(var DocumentVar: Record "CDC Document")
     var
         PurchHeaderLoc: Record "Purchase Header";
         FieldmappingHeaderLoc: Record "Fieldmapping Header";
@@ -197,6 +198,8 @@ codeunit 50002 "HISDC Register Step1"
         if EmailFileName <> '' then
             IndexArchivingLoc.AddFile(EmailFileName);
         DmsIdLoc := IndexArchivingLoc.SaveAndGetId;
+
     end;
+    */
 }
 

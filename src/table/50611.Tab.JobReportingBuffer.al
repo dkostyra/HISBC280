@@ -19,7 +19,7 @@ table 50611 "HISJob Reporting Buffer"
         field(10; "Effort Type Code"; Code[20])
         {
             Caption = 'Effort Type Code';
-            TableRelation = "Effort Type";
+            TableRelation = "HISEffort Type";
 
             trigger OnValidate()
             var

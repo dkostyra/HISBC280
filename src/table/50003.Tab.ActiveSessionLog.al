@@ -43,34 +43,34 @@ table 50003 "HISActive Session Log"
         }
         field(8; "Avg. Limited User"; Decimal)
         {
-            CalcFormula = Average ("Active Session Log"."No. Limited User" WHERE (Date = FIELD (Date),
-                                                                                 Company = FIELD (Company),
-                                                                                 Identation = CONST (1)));
+            CalcFormula = Average("HISActive Session Log"."No. Limited User" WHERE(Date = FIELD(Date),
+                                                                                 Company = FIELD(Company),
+                                                                                 Identation = CONST(1)));
             Caption = 'Avg. Limited User';
             Editable = false;
             FieldClass = FlowField;
         }
         field(9; "Avg. Full User"; Decimal)
         {
-            CalcFormula = Average ("Active Session Log"."No. Full User" WHERE (Date = FIELD (Date),
-                                                                              Company = FIELD (Company),
-                                                                              Identation = CONST (1)));
+            CalcFormula = Average("HISActive Session Log"."No. Full User" WHERE(Date = FIELD(Date),
+                                                                              Company = FIELD(Company),
+                                                                              Identation = CONST(1)));
             Caption = 'Avg. Full User';
             FieldClass = FlowField;
         }
         field(10; "Max. Limited User"; Decimal)
         {
-            CalcFormula = Max ("Active Session Log"."No. Limited User" WHERE (Date = FIELD ("Date Filter"),
-                                                                             Company = FIELD (Company),
-                                                                             Identation = CONST (1)));
+            CalcFormula = Max("HISActive Session Log"."No. Limited User" WHERE(Date = FIELD("Date Filter"),
+                                                                             Company = FIELD(Company),
+                                                                             Identation = CONST(1)));
             Caption = 'Max. Limited User';
             FieldClass = FlowField;
         }
         field(11; "Max Full User"; Decimal)
         {
-            CalcFormula = Max ("Active Session Log"."No. Full User" WHERE (Date = FIELD ("Date Filter"),
-                                                                          Company = FIELD (Company),
-                                                                          Identation = CONST (1)));
+            CalcFormula = Max("HISActive Session Log"."No. Full User" WHERE(Date = FIELD("Date Filter"),
+                                                                          Company = FIELD(Company),
+                                                                          Identation = CONST(1)));
             Caption = 'Max. Full User';
             FieldClass = FlowField;
         }

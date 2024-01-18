@@ -20,23 +20,15 @@ page 50051 "HISEPlan Mapping Entries"
                 {
                     Visible = false;
                 }
-                field(Type; Type)
-                {
-                }
+                field(Type; Type) { }
                 field("Field Index"; "Field Index")
                 {
                     DrillDownPageID = "Fields Lookup";
                     LookupPageID = "Fields Lookup";
                 }
-                field("Field Value"; "Field Value")
-                {
-                }
-                field("New Field Value"; "New Field Value")
-                {
-                }
-                field("Source Table No."; "Source Table No.")
-                {
-                }
+                field("Field Value"; "Field Value") { }
+                field("New Field Value"; "New Field Value") { }
+                field("Source Table No."; "Source Table No.") { }
             }
         }
     }
@@ -58,8 +50,7 @@ page 50051 "HISEPlan Mapping Entries"
     var
         gType: Option Item,BOM;
 
-    [Scope('Internal')]
-    procedure Set(pType: Option Item,BOM)
+    internal procedure Set(pType: Option Item,BOM)
     begin
         gType := pType;
     end;

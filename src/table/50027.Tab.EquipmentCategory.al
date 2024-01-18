@@ -1,8 +1,8 @@
 table 50027 "HISEquipment Category"
 {
     Caption = 'Equipment Category';
-    DrillDownPageID = "Equipment Category List";
-    LookupPageID = "Equipment Category List";
+    DrillDownPageID = "HISEquipment Category List";
+    LookupPageID = "HISEquipment Category List";
 
     fields
     {

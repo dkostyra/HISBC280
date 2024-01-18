@@ -49,15 +49,9 @@ pageextension 50258 HISpageextension50258 extends "Work Package"
                 {
                     Description = 'KVS New';
                 }
-                field("HISWork Status"; "Work Status")
-                {
-                }
-                field("HISHierarchy 1"; "Hierarchy 1")
-                {
-                }
-                field("HISHierarchy 2"; "Hierarchy 2")
-                {
-                }
+                field("HISWork Status"; "Work Status") { }
+                field("HISHierarchy 1"; "Hierarchy 1") { }
+                field("HISHierarchy 2"; "Hierarchy 2") { }
             }
         }
     }

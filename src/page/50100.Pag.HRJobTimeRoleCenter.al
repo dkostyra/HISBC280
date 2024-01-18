@@ -18,29 +18,23 @@ page 50100 "HISHR Job Time Role Center"
             group(Control50005)
             {
                 ShowCaption = false;
-                part(Control50004; "HR Job Time Activities")
-                {
-                }
-                systempart(Control50003; MyNotes)
-                {
-                }
+                part(Control50004; "HR Job Time Activities") { }
+                systempart(Control50003; MyNotes) { }
             }
             group(Control50002)
             {
                 ShowCaption = false;
                 part(LastMonth; "Job Time Web Calendar")
                 {
-                    SubPageView = SORTING (Number)
-                                  WHERE (Number = CONST (-1));
+                    SubPageView = SORTING(Number)
+                                  WHERE(Number = CONST(-1));
                 }
                 part(CurrentMonth; "Job Time Web Calendar")
                 {
-                    SubPageView = SORTING (Number)
-                                  WHERE (Number = CONST (0));
+                    SubPageView = SORTING(Number)
+                                  WHERE(Number = CONST(0));
                 }
-                part(Control50007; "aWF - To-do Activities")
-                {
-                }
+                part(Control50007; "aWF - To-do Activities") { }
             }
         }
     }

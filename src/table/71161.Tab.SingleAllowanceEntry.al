@@ -8,8 +8,8 @@ table 71161 "HISSingle Allowance Entry"
     // 00         10.02.12 sk     created
 
     Caption = 'Single Allowance Entry';
-    DrillDownPageID = "Single Allowance Entries";
-    LookupPageID = "Single Allowance Entries";
+    DrillDownPageID = "HISSingle Allowance Entries";
+    LookupPageID = "HISSingle Allowance Entries";
 
     fields
     {

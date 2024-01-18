@@ -15,7 +15,7 @@ report 50074 "HISX 2 Excel2"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING (Number) WHERE (Number = CONST (1));
+            DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
 
             trigger OnAfterGetRecord()
             var
@@ -261,7 +261,7 @@ report 50074 "HISX 2 Excel2"
 
     trigger OnPostReport()
     var
-        ExMap: Record "Excel Mapping";
+        ExMap: Record "HISExcel Mapping";
     begin
         if not bImport then begin
             //
@@ -313,7 +313,7 @@ report 50074 "HISX 2 Excel2"
         MainTableNo: Integer;
         MainFieldNo: Integer;
         ReportNo: Integer;
-        ExMapHeader: Record "Excel Mapping Header";
+        ExMapHeader: Record "HISExcel Mapping Header";
         RowRangeSTart: Integer;
         RowRangeEnd: Integer;
         bImport: Boolean;
@@ -439,7 +439,7 @@ report 50074 "HISX 2 Excel2"
 
     local procedure InsertMappedField(var pColumnNo: Integer; pRowNo: Integer; bHeadline: Boolean; pKey1: Text[250]; pKey2: Text[250]; pKey3: Text[250]; pKey4: Text[250]): Boolean
     var
-        ExMap: Record "Excel Mapping";
+        ExMap: Record "HISExcel Mapping";
         RecRef: RecordRef;
         FieldRef: FieldRef;
         FieldType: Text[30];
@@ -451,8 +451,8 @@ report 50074 "HISX 2 Excel2"
         RefFieldRef2: FieldRef;
         RefFieldRef3: FieldRef;
         RefFieldRef4: FieldRef;
-        RefExMap: Record "Excel Mapping";
-        TempExMap: Record "Excel Mapping";
+        RefExMap: Record "HISExcel Mapping";
+        TempExMap: Record "HISExcel Mapping";
         tKey1: Text[250];
         tKey2: Text[250];
         tKey3: Text[250];
@@ -631,7 +631,7 @@ report 50074 "HISX 2 Excel2"
 
     local procedure InsertMappedDetails(var pColumnNo: Integer; var pRowNo: Integer; bHeadline: Boolean; pKey1: Text[250]; pKey2: Text[250]; pKey3: Text[250]; pKey4: Text[250]; pSourceTable: Integer; MainRowNo: Integer): Boolean
     var
-        ExMap: Record "Excel Mapping";
+        ExMap: Record "HISExcel Mapping";
         RecRef: RecordRef;
         FieldRef: FieldRef;
         FieldType: Text[30];
@@ -643,8 +643,8 @@ report 50074 "HISX 2 Excel2"
         RefFieldRef2: FieldRef;
         RefFieldRef3: FieldRef;
         RefFieldRef4: FieldRef;
-        RefExMap: Record "Excel Mapping";
-        TempExMap: Record "Excel Mapping";
+        RefExMap: Record "HISExcel Mapping";
+        TempExMap: Record "HISExcel Mapping";
         tKey1: Text[250];
         tKey2: Text[250];
         tKey3: Text[250];
@@ -870,8 +870,7 @@ report 50074 "HISX 2 Excel2"
         NextColumn := 1;
     end;
 
-    [Scope('Internal')]
-    procedure SetMainTable(pTableNo: Integer; pFieldNo: Integer; pReportNo: Integer; pImport: Boolean; pParameter: Text[50]; pParameterCaption: Text[100])
+    internal procedure SetMainTable(pTableNo: Integer; pFieldNo: Integer; pReportNo: Integer; pImport: Boolean; pParameter: Text[50]; pParameterCaption: Text[100])
     begin
         ExMapHeader.Get(pReportNo);
         ExMapHeader.CalcFields("Parameter Field Name", "Date Filter Field Name");
@@ -887,8 +886,8 @@ report 50074 "HISX 2 Excel2"
 
     local procedure ImportFields()
     var
-        ExMap: Record "Excel Mapping";
-        TempExMap: Record "Excel Mapping";
+        ExMap: Record "HISExcel Mapping";
+        TempExMap: Record "HISExcel Mapping";
         RecRef: RecordRef;
         FieldRef: FieldRef;
         FieldType: Text[30];
@@ -1154,25 +1153,25 @@ report 50074 "HISX 2 Excel2"
                                                 end;
                                             end;
                                         else begin
-                                                if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
-                                                    lOldTxt := '';
+                                            if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
+                                                lOldTxt := '';
+                                                if ExMap.Validation then
+                                                    FieldRef.Validate(lOldTxt)
+                                                else
+                                                    FieldRef.Value := lOldTxt;
+                                                NoOfChangedFields += 1;
+                                            end else begin
+                                                ValueVariant := FieldRef.Value;
+                                                lOldTxt := ValueVariant;
+                                                if ExcelBuf."Cell Value as Text" <> lOldTxt then begin
                                                     if ExMap.Validation then
-                                                        FieldRef.Validate(lOldTxt)
+                                                        FieldRef.Validate(ExcelBuf."Cell Value as Text")
                                                     else
-                                                        FieldRef.Value := lOldTxt;
+                                                        FieldRef.Value := Format(ExcelBuf."Cell Value as Text");
                                                     NoOfChangedFields += 1;
-                                                end else begin
-                                                    ValueVariant := FieldRef.Value;
-                                                    lOldTxt := ValueVariant;
-                                                    if ExcelBuf."Cell Value as Text" <> lOldTxt then begin
-                                                        if ExMap.Validation then
-                                                            FieldRef.Validate(ExcelBuf."Cell Value as Text")
-                                                        else
-                                                            FieldRef.Value := Format(ExcelBuf."Cell Value as Text");
-                                                        NoOfChangedFields += 1;
-                                                    end;
                                                 end;
                                             end;
+                                        end;
                                     end;//CASE
                                     RecRef.Modify;
                                 end;
@@ -1194,9 +1193,9 @@ report 50074 "HISX 2 Excel2"
         BeginInt: Integer;
         DataColumn: Integer;
         OptStr: Text[30];
-        ExMap: Record "Excel Mapping";
-        ExMap2: Record "Excel Mapping";
-        TempExMap: Record "Excel Mapping";
+        ExMap: Record "HISExcel Mapping";
+        ExMap2: Record "HISExcel Mapping";
+        TempExMap: Record "HISExcel Mapping";
         NoOfRec: Integer;
         RecRefIsOpen: Boolean;
         RecRef: RecordRef;
@@ -1466,19 +1465,19 @@ report 50074 "HISX 2 Excel2"
                                         end;
                                     end;
                                 else begin
-                                        //ValueVariant := FieldRef.VALUE;
-                                        //lOldTxt := ValueVariant;
-                                        //IF CurrCellValueText <> lOldTxt THEN BEGIN
-                                        if StrLen(CurrCellValueText) > FieldRef.Length then
-                                            CurrCellValueText := CopyStr(CurrCellValueText, 1, FieldRef.Length);
+                                    //ValueVariant := FieldRef.VALUE;
+                                    //lOldTxt := ValueVariant;
+                                    //IF CurrCellValueText <> lOldTxt THEN BEGIN
+                                    if StrLen(CurrCellValueText) > FieldRef.Length then
+                                        CurrCellValueText := CopyStr(CurrCellValueText, 1, FieldRef.Length);
 
-                                        if ExMap.Validation then
-                                            FieldRef.Validate(CurrCellValueText)
-                                        else
-                                            FieldRef.Value := Format(CurrCellValueText);
-                                        NoOfChangedFields += 1;
-                                        //END;
-                                    end;
+                                    if ExMap.Validation then
+                                        FieldRef.Validate(CurrCellValueText)
+                                    else
+                                        FieldRef.Value := Format(CurrCellValueText);
+                                    NoOfChangedFields += 1;
+                                    //END;
+                                end;
                             end;//CASE
                         end;
                     end;
@@ -1518,7 +1517,7 @@ report 50074 "HISX 2 Excel2"
 
     local procedure AssignKeyValuesToRecRef(var pRecRef: RecordRef; pCurrRow: Integer)
     var
-        ExMap: Record "Excel Mapping";
+        ExMap: Record "HISExcel Mapping";
         FieldRef: FieldRef;
         FieldType: Text[30];
         CurrValueText: Text[100];
@@ -1628,17 +1627,17 @@ report 50074 "HISX 2 Excel2"
                                     end;
                                 end;
                             else begin
-                                    if StrLen(CurrValueText) > FieldRef.Length then
-                                        CurrValueText := CopyStr(CurrValueText, 1, FieldRef.Length);
+                                if StrLen(CurrValueText) > FieldRef.Length then
+                                    CurrValueText := CopyStr(CurrValueText, 1, FieldRef.Length);
 
-                                    if ExMap.Validation then
-                                        FieldRef.Validate(CurrValueText)
-                                    else
-                                        FieldRef.Value := Format(CurrValueText);
-                                    NoOfChangedFields += 1;
-                                    KeyValues[KeyNo] := CurrValueText;
-                                    //END;
-                                end;
+                                if ExMap.Validation then
+                                    FieldRef.Validate(CurrValueText)
+                                else
+                                    FieldRef.Value := Format(CurrValueText);
+                                NoOfChangedFields += 1;
+                                KeyValues[KeyNo] := CurrValueText;
+                                //END;
+                            end;
                         end;//CASE
                         KeyNo += 1;
                     end;
@@ -1648,7 +1647,7 @@ report 50074 "HISX 2 Excel2"
 
     local procedure GetKeyValues(var pKey1: Text[100]; var pKey2: Text[100]; var pKey3: Text[100]; var pKey4: Text[100]; var pExcelBuf: Record "Excel Buffer"): Boolean
     var
-        ExMap: Record "Excel Mapping";
+        ExMap: Record "HISExcel Mapping";
         rExcelBuf: Record "Excel Buffer" temporary;
         ColumnFilter: Text[50];
         FieldFilter: Text[50];
@@ -1738,7 +1737,7 @@ report 50074 "HISX 2 Excel2"
         tKey3: Text[250];
         tKey4: Text[250];
         tKey5: Text[250];
-        pRefExMap: Record "Excel Mapping";
+        pRefExMap: Record "HISExcel Mapping";
     begin
         if pExMap."Related to Position" <> 0 then begin
 
@@ -1870,7 +1869,7 @@ report 50074 "HISX 2 Excel2"
         RefRecRef.Close;
     end;
 
-    local procedure GetRecRef(pExMap: Record "Excel Mapping"; pExcelBuf: Record "Excel Buffer"): Text[250]
+    local procedure GetRecRef(pExMap: Record "HISExcel Mapping"; pExcelBuf: Record "Excel Buffer"): Text[250]
     var
         OldExcelBuf: Record "Excel Buffer" temporary;
         CellValue: Text[250];
@@ -1892,9 +1891,9 @@ report 50074 "HISX 2 Excel2"
         EnterCell(pRow, lColumn, Format(pRecID), false, false, false, 0, '');
     end;
 
-    local procedure WriteFormula(pExMap: Record "Excel Mapping"; pRowNo: Integer; pMainRowNo: Integer; pBeginRowNo: Integer; pEndRowNo: Integer)
+    local procedure WriteFormula(pExMap: Record "HISExcel Mapping"; pRowNo: Integer; pMainRowNo: Integer; pBeginRowNo: Integer; pEndRowNo: Integer)
     var
-        lExMap: Record "Excel Mapping";
+        lExMap: Record "HISExcel Mapping";
         lColNo: Integer;
         lMainRowNo: Integer;
     begin
@@ -1914,10 +1913,10 @@ report 50074 "HISX 2 Excel2"
         end;
     end;
 
-    local procedure WriteFieldsRelatedToDetail(pRecRef: RecordRef; pExMap: Record "Excel Mapping"; pRowNo: Integer)
+    local procedure WriteFieldsRelatedToDetail(pRecRef: RecordRef; pExMap: Record "HISExcel Mapping"; pRowNo: Integer)
     var
         lRecID: RecordID;
-        lExMap: Record "Excel Mapping";
+        lExMap: Record "HISExcel Mapping";
         lRecRef: RecordRef;
         tKey1: Text[250];
         tKey2: Text[250];
@@ -1984,8 +1983,7 @@ report 50074 "HISX 2 Excel2"
             until lExMap.Next = 0;
     end;
 
-    [Scope('Internal')]
-    procedure GetSheetsNames(FileName: Text)
+    internal procedure GetSheetsNames(FileName: Text)
     var
         SheetNames: DotNet ArrayList;
         SheetName: Text[250];
@@ -2045,7 +2043,7 @@ report 50074 "HISX 2 Excel2"
 
     local procedure IsRelatedToDetail(pExMap: Record "Excel Mapping"): Boolean
     var
-        lExMap: Record "Excel Mapping";
+        lExMap: Record "HISExcel Mapping";
     begin
         lExMap.SetRange("Report No.", pExMap."Report No.");
         lExMap.SetRange(Position, pExMap."Related to Position");
@@ -2057,7 +2055,7 @@ report 50074 "HISX 2 Excel2"
 
     local procedure AddTotals()
     var
-        ExMap: Record "Excel Mapping";
+        ExMap: Record "HISExcel Mapping";
         SumColID: Integer;
     begin
 
@@ -2074,7 +2072,7 @@ report 50074 "HISX 2 Excel2"
 
     local procedure HideColumns()
     var
-        lExMap: Record "Excel Mapping";
+        lExMap: Record "HISExcel Mapping";
     begin
         lExMap.SetRange("Report No.", ExMapHeader."Nr.");
         lExMap.SetRange("Hide Column", true);
@@ -2088,8 +2086,7 @@ report 50074 "HISX 2 Excel2"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure OpenFile(WindowTitle: Text[50]; DefaultFileName: Text; DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt; FilterString: Text[250]; "Action": Option Open,Save): Text
+    internal procedure OpenFile(WindowTitle: Text[50]; DefaultFileName: Text; DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt; FilterString: Text[250]; "Action": Option Open,Save): Text
     var
         [RunOnClient]
         FileDialog: DotNet FileDialog;
@@ -2150,8 +2147,7 @@ report 50074 "HISX 2 Excel2"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetFilterString(FileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt): Text[255]
+    internal procedure GetFilterString(FileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt): Text[255]
     begin
         case FileType of
             FileType::Text:
@@ -2203,7 +2199,7 @@ report 50074 "HISX 2 Excel2"
 
     local procedure GetRecIDCol(): Integer
     var
-        lExMap: Record "Excel Mapping";
+        lExMap: Record "HISExcel Mapping";
     begin
         lExMap.SetRange("Report No.", ExMapHeader."Nr.");
         if lExMap.FindLast then
@@ -2212,7 +2208,7 @@ report 50074 "HISX 2 Excel2"
             exit(0);
     end;
 
-    local procedure ConvertDate(pExMap: Record "Excel Mapping"; pTextValue: Text[100]) NewDate: Date
+    local procedure ConvertDate(pExMap: Record "HISExcel Mapping"; pTextValue: Text[100]) NewDate: Date
     var
         IntDay: Integer;
         IntMonth: Integer;

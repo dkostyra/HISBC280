@@ -9,14 +9,12 @@ codeunit 50053 "HISECM Single Instance"
     var
         SuppressECM: Boolean;
 
-    [Scope('Internal')]
-    procedure SetSuppressECM(SuppressECMPar: Boolean)
+    internal procedure SetSuppressECM(SuppressECMPar: Boolean)
     begin
         SuppressECM := SuppressECMPar;
     end;
 
-    [Scope('Internal')]
-    procedure GetSuppressECM(): Boolean
+    internal procedure GetSuppressECM(): Boolean
     begin
         exit(SuppressECM);
     end;

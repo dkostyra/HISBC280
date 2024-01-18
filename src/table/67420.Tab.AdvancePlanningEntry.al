@@ -151,11 +151,11 @@ table 67420 "HISAdvance Planning Entry"
         {
             Caption = 'Source No.';
             Editable = false;
-            TableRelation = IF ("Source Type" = CONST (Sales)) "Sales Header"."No." WHERE ("Document Type" = CONST (Order))
+            TableRelation = IF ("Source Type" = CONST(Sales)) "Sales Header"."No." WHERE("Document Type" = CONST(Order))
             ELSE
-            IF ("Source Type" = CONST (Job)) Job
+            IF ("Source Type" = CONST(Job)) Job
             ELSE
-            IF ("Source Type" = CONST (Purchase)) "Purchase Header"."No." WHERE ("Document Type" = CONST (Order));
+            IF ("Source Type" = CONST(Purchase)) "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
             ValidateTableRelation = false;
 
             trigger OnValidate()
@@ -171,11 +171,11 @@ table 67420 "HISAdvance Planning Entry"
         field(4; "Source Line No."; Integer)
         {
             Caption = 'Source Line No.';
-            TableRelation = IF ("Source Type" = CONST (Sales)) "Sales Line"."Line No." WHERE ("Document Type" = CONST (Order),
-                                                                                           "Document No." = FIELD ("Source No."))
+            TableRelation = IF ("Source Type" = CONST(Sales)) "Sales Line"."Line No." WHERE("Document Type" = CONST(Order),
+                                                                                           "Document No." = FIELD("Source No."))
             ELSE
-            IF ("Source Type" = CONST (Purchase)) "Purchase Line"."Line No." WHERE ("Document Type" = CONST (Order),
-                                                                                                                                                                     "Document No." = FIELD ("Source No."));
+            IF ("Source Type" = CONST(Purchase)) "Purchase Line"."Line No." WHERE("Document Type" = CONST(Order),
+                                                                                                                                                                     "Document No." = FIELD("Source No."));
 
             trigger OnValidate()
             begin
@@ -187,11 +187,11 @@ table 67420 "HISAdvance Planning Entry"
         {
             Caption = 'Source Account No.';
             Editable = false;
-            TableRelation = IF ("Source Type" = CONST (Sales)) Customer
+            TableRelation = IF ("Source Type" = CONST(Sales)) Customer
             ELSE
-            IF ("Source Type" = CONST (Job)) Customer
+            IF ("Source Type" = CONST(Job)) Customer
             ELSE
-            IF ("Source Type" = CONST (Purchase)) Vendor;
+            IF ("Source Type" = CONST(Purchase)) Vendor;
             ValidateTableRelation = false;
 
             trigger OnValidate()
@@ -314,7 +314,7 @@ table 67420 "HISAdvance Planning Entry"
         }
         field(13; "Refer to Sales"; Boolean)
         {
-            CalcFormula = Exist ("Sales Line" WHERE ("Entry No. Planning Entry" = FIELD ("Entry No.")));
+            CalcFormula = Exist("Sales Line" WHERE("Entry No. Planning Entry" = FIELD("Entry No.")));
             Caption = 'Refer to Sales';
             Editable = false;
             FieldClass = FlowField;
@@ -324,11 +324,11 @@ table 67420 "HISAdvance Planning Entry"
             Caption = '(Advance) Invoice No.';
             Description = 'PSA Caption changed';
             Editable = false;
-            TableRelation = IF ("Source Type" = CONST (Sales)) "Sales Invoice Header"
+            TableRelation = IF ("Source Type" = CONST(Sales)) "Sales Invoice Header"
             ELSE
-            IF ("Source Type" = CONST (Job)) "Sales Invoice Header"
+            IF ("Source Type" = CONST(Job)) "Sales Invoice Header"
             ELSE
-            IF ("Source Type" = CONST (Purchase)) "Purch. Inv. Header";
+            IF ("Source Type" = CONST(Purchase)) "Purch. Inv. Header";
             ValidateTableRelation = false;
 
             trigger OnLookup()
@@ -341,7 +341,7 @@ table 67420 "HISAdvance Planning Entry"
         field(15; "Job No."; Code[20])
         {
             Caption = 'Job No.';
-            TableRelation = Job WHERE (Status = CONST (Open));
+            TableRelation = Job WHERE(Status = CONST(Open));
 
             trigger OnValidate()
             begin
@@ -353,7 +353,7 @@ table 67420 "HISAdvance Planning Entry"
         {
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
-            TableRelation = "Dimension Value".Code WHERE ("Global Dimension No." = CONST (1));
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
 
             trigger OnValidate()
             begin
@@ -364,7 +364,7 @@ table 67420 "HISAdvance Planning Entry"
         {
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
-            TableRelation = "Dimension Value".Code WHERE ("Global Dimension No." = CONST (2));
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
 
             trigger OnValidate()
             begin
@@ -411,7 +411,7 @@ table 67420 "HISAdvance Planning Entry"
         }
         field(21; "Refer to Purchase"; Boolean)
         {
-            CalcFormula = Exist ("Purchase Line" WHERE ("Entry No. Planning Entry" = FIELD ("Entry No.")));
+            CalcFormula = Exist("Purchase Line" WHERE("Entry No. Planning Entry" = FIELD("Entry No.")));
             Caption = 'Refer to Purchase';
             Editable = false;
             FieldClass = FlowField;
@@ -448,7 +448,7 @@ table 67420 "HISAdvance Planning Entry"
             Caption = 'G/L Account No.';
             DataClassification = ToBeClassified;
             Description = 'HIS126.DAKO';
-            TableRelation = "G/L Account" WHERE ("Direct Posting" = CONST (true));
+            TableRelation = "G/L Account" WHERE("Direct Posting" = CONST(true));
 
             trigger OnValidate()
             begin
@@ -463,7 +463,7 @@ table 67420 "HISAdvance Planning Entry"
         }
         field(50001; "Posting Date"; Date)
         {
-            CalcFormula = Lookup ("Sales Invoice Header"."Posting Date" WHERE ("No." = FIELD ("Advance Invoice No.")));
+            CalcFormula = Lookup("Sales Invoice Header"."Posting Date" WHERE("No." = FIELD("Advance Invoice No.")));
             Caption = 'Sales Inv. Posting Date';
             Description = 'HIS126.DAKO';
             Editable = false;
@@ -480,15 +480,15 @@ table 67420 "HISAdvance Planning Entry"
             Caption = 'Customer Reference No.';
             DataClassification = ToBeClassified;
             Description = 'HIS126.DAKO';
-            TableRelation = IF ("Source Type" = CONST (Job)) "Customer Reference"."Customer Reference No." WHERE ("Job No." = FIELD ("Source No."),
-                                                                                                               Treated = CONST (false));
+            TableRelation = IF ("Source Type" = CONST(Job)) "Customer Reference"."Customer Reference No." WHERE("Job No." = FIELD("Source No."),
+                                                                                                               Treated = CONST(false));
             ValidateTableRelation = false;
 
             trigger OnLookup()
             var
                 rJob: Record Job;
-                rCustRef: Record "Customer Reference";
-                fCustRef: Page "Customer References";
+                rCustRef: Record "HISCustomer Reference";
+                fCustRef: Page "HISCustomer References";
             begin
                 // HIS126.DAKO++
                 rJob.Get("Job No.");
@@ -516,9 +516,9 @@ table 67420 "HISAdvance Planning Entry"
         }
         field(50004; "Remaining Amount"; Decimal)
         {
-            CalcFormula = Sum ("Detailed Cust. Ledg. Entry"."Net Amount (LCY)" WHERE ("Document Type" = CONST (Invoice),
-                                                                                     "Document No." = FIELD ("Advance Invoice No."),
-                                                                                     "Adv. Source No." = FIELD ("Source No.")));
+            CalcFormula = Sum("Detailed Cust. Ledg. Entry"."Net Amount (LCY)" WHERE("Document Type" = CONST(Invoice),
+                                                                                     "Document No." = FIELD("Advance Invoice No."),
+                                                                                     "Adv. Source No." = FIELD("Source No.")));
             Caption = 'Remaining Amunt (net) Sales';
             Description = 'HIS146.DAKO';
             Editable = false;
@@ -533,7 +533,7 @@ table 67420 "HISAdvance Planning Entry"
         }
         field(50006; "Purch. Inv. Posting Date"; Date)
         {
-            CalcFormula = Lookup ("Purch. Inv. Header"."Posting Date" WHERE ("No." = FIELD ("Advance Invoice No.")));
+            CalcFormula = Lookup("Purch. Inv. Header"."Posting Date" WHERE("No." = FIELD("Advance Invoice No.")));
             Caption = 'Purch. Inv. Posting Date';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -541,9 +541,9 @@ table 67420 "HISAdvance Planning Entry"
         }
         field(50007; "Purchase Remaining Amount"; Decimal)
         {
-            CalcFormula = Sum ("Detailed Vendor Ledg. Entry"."Net Amount (LCY)" WHERE ("Document Type" = CONST (Invoice),
-                                                                                      "Document No." = FIELD ("Advance Invoice No."),
-                                                                                      "Adv. Source No." = FIELD ("Source No.")));
+            CalcFormula = Sum("Detailed Vendor Ledg. Entry"."Net Amount (LCY)" WHERE("Document Type" = CONST(Invoice),
+                                                                                      "Document No." = FIELD("Advance Invoice No."),
+                                                                                      "Adv. Source No." = FIELD("Source No.")));
             Caption = 'Remaining Amunt (net) Purch.';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -570,21 +570,21 @@ table 67420 "HISAdvance Planning Entry"
             Caption = 'Guarantee Statement No.';
             DataClassification = ToBeClassified;
             Description = 'HIS317.DAKO';
-            TableRelation = IF ("Source Type" = CONST (Sales)) "Guarantee Statement" WHERE (Type = CONST (Customer),
-                                                                                         "Cust. Vend. No." = FIELD ("Source Account No."),
-                                                                                         "Job No." = FIELD ("Job No."))
+            TableRelation = IF ("Source Type" = CONST(Sales)) "Guarantee Statement" WHERE(Type = CONST(Customer),
+                                                                                         "Cust. Vend. No." = FIELD("Source Account No."),
+                                                                                         "Job No." = FIELD("Job No."))
             ELSE
-            IF ("Source Type" = CONST (Purchase)) "Guarantee Statement" WHERE (Type = CONST (Vendor),
-                                                                                                                                                              "Cust. Vend. No." = FIELD ("Source Account No."),
-                                                                                                                                                              "Job No." = FIELD ("Job No."))
+            IF ("Source Type" = CONST(Purchase)) "Guarantee Statement" WHERE(Type = CONST(Vendor),
+                                                                                                                                                              "Cust. Vend. No." = FIELD("Source Account No."),
+                                                                                                                                                              "Job No." = FIELD("Job No."))
             ELSE
-            IF ("Source Type" = CONST (Job)) "Guarantee Statement" WHERE (Type = CONST (Customer),
-                                                                                                                                                                                                                              "Cust. Vend. No." = FIELD ("Source Account No."),
-                                                                                                                                                                                                                              "Job No." = FIELD ("Job No."));
+            IF ("Source Type" = CONST(Job)) "Guarantee Statement" WHERE(Type = CONST(Customer),
+                                                                                                                                                                                                                              "Cust. Vend. No." = FIELD("Source Account No."),
+                                                                                                                                                                                                                              "Job No." = FIELD("Job No."));
         }
         field(50021; "Guarantee Statement Status"; Option)
         {
-            CalcFormula = Lookup ("Guarantee Statement".Status WHERE ("No." = FIELD ("Guarantee Statement No.")));
+            CalcFormula = Lookup("Guarantee Statement".Status WHERE("No." = FIELD("Guarantee Statement No.")));
             Caption = 'Guarantee Statement Status';
             Description = 'HIS317.DAKO';
             Editable = false;
@@ -594,7 +594,7 @@ table 67420 "HISAdvance Planning Entry"
         }
         field(90000; "Job No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Advance Planning Entry"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("Advance Planning Entry"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -622,7 +622,7 @@ table 67420 "HISAdvance Planning Entry"
         {
             Caption = 'Step Code';
             Editable = false;
-            TableRelation = Step.Code WHERE ("Job No." = FIELD ("Job No."));
+            TableRelation = Step.Code WHERE("Job No." = FIELD("Job No."));
         }
         field(5025890; "Source Work Package Code"; Code[20])
         {
@@ -632,7 +632,7 @@ table 67420 "HISAdvance Planning Entry"
 
             trigger OnValidate()
             var
-                PSPLine: Record "PSA Job PSP Line";
+                PSPLine: Record KVSPSAJobPSPLine;
             begin
             end;
         }
@@ -652,7 +652,7 @@ table 67420 "HISAdvance Planning Entry"
         {
             Caption = 'Source Step Code';
             Editable = false;
-            TableRelation = Step.Code WHERE ("Job No." = FIELD ("Job No."));
+            TableRelation = Step.Code WHERE("Job No." = FIELD("Job No."));
         }
         field(5025894; "Source Subtype"; Option)
         {
@@ -687,13 +687,13 @@ table 67420 "HISAdvance Planning Entry"
         }
         field(5025896; "Source Invoicing Type"; Option)
         {
-            CalcFormula = Lookup ("PSA Job PSP Line"."Invoicing Type" WHERE (Active = CONST (true),
-                                                                            "Job No." = FIELD ("Job No."),
-                                                                            Type = CONST ("Work Package"),
-                                                                            "No." = FIELD ("Source Work Package Code"),
-                                                                            "Phase Code" = FIELD ("Source Phase Code"),
-                                                                            "Task Code" = FIELD ("Source Task Code"),
-                                                                            "Step Code" = FIELD ("Source Step Code")));
+            CalcFormula = Lookup("PSA Job PSP Line"."Invoicing Type" WHERE(Active = CONST(true),
+                                                                            "Job No." = FIELD("Job No."),
+                                                                            Type = CONST("Work Package"),
+                                                                            "No." = FIELD("Source Work Package Code"),
+                                                                            "Phase Code" = FIELD("Source Phase Code"),
+                                                                            "Task Code" = FIELD("Source Task Code"),
+                                                                            "Step Code" = FIELD("Source Step Code")));
             Caption = 'Source Invoicing Type';
             Editable = false;
             FieldClass = FlowField;
@@ -702,13 +702,13 @@ table 67420 "HISAdvance Planning Entry"
         }
         field(5025897; "Is Milestone"; Boolean)
         {
-            CalcFormula = Lookup ("PSA Job PSP Line".Milestone WHERE ("Job No." = FIELD ("Job No."),
-                                                                     Active = CONST (true),
-                                                                     Type = CONST ("Work Package"),
-                                                                     "No." = FIELD ("Source Work Package Code"),
-                                                                     "Phase Code" = FIELD ("Source Phase Code"),
-                                                                     "Task Code" = FIELD ("Source Task Code"),
-                                                                     "Step Code" = FIELD ("Source Step Code")));
+            CalcFormula = Lookup("PSA Job PSP Line".Milestone WHERE("Job No." = FIELD("Job No."),
+                                                                     Active = CONST(true),
+                                                                     Type = CONST("Work Package"),
+                                                                     "No." = FIELD("Source Work Package Code"),
+                                                                     "Phase Code" = FIELD("Source Phase Code"),
+                                                                     "Task Code" = FIELD("Source Task Code"),
+                                                                     "Step Code" = FIELD("Source Step Code")));
             Caption = 'Source PSP Line Is Milestone';
             Description = 'PSA026.stw';
             Editable = false;
@@ -716,8 +716,8 @@ table 67420 "HISAdvance Planning Entry"
         }
         field(5025898; "In Invoice Suggestion"; Boolean)
         {
-            CalcFormula = Exist ("Invoice Suggestion Line" WHERE ("Job Ledger Entry No." = FIELD ("Entry No."),
-                                                                 "Invoice Source" = CONST ("Advanced Plan")));
+            CalcFormula = Exist("Invoice Suggestion Line" WHERE("Job Ledger Entry No." = FIELD("Entry No."),
+                                                                 "Invoice Source" = CONST("Advanced Plan")));
             Caption = 'In Invoice Suggestion';
             Description = 'PSA026.stw';
             Editable = false;
@@ -733,17 +733,17 @@ table 67420 "HISAdvance Planning Entry"
             Caption = 'Posted Closure Inv. No.';
             Description = 'PSA029.psc';
             Editable = false;
-            TableRelation = IF ("Source Type" = CONST (Sales)) "Sales Invoice Header"
+            TableRelation = IF ("Source Type" = CONST(Sales)) "Sales Invoice Header"
             ELSE
-            IF ("Source Type" = CONST (Job)) "Sales Invoice Header"
+            IF ("Source Type" = CONST(Job)) "Sales Invoice Header"
             ELSE
-            IF ("Source Type" = CONST (Purchase)) "Purch. Inv. Header";
+            IF ("Source Type" = CONST(Purchase)) "Purch. Inv. Header";
             ValidateTableRelation = false;
         }
         field(5026322; Canceled; Boolean)
         {
-            CalcFormula = Exist ("HOAI - Adv. Payment Mapping" WHERE ("Adv. Planning Entry No." = FIELD ("Entry No."),
-                                                                     "Invoicing Status" = CONST (Canceled)));
+            CalcFormula = Exist("HOAI - Adv. Payment Mapping" WHERE("Adv. Planning Entry No." = FIELD("Entry No."),
+                                                                     "Invoicing Status" = CONST(Canceled)));
             Caption = 'Canceled';
             Description = 'PSA029.psc';
             Editable = false;
@@ -890,8 +890,7 @@ table 67420 "HISAdvance Planning Entry"
         C_HIS_GLAccNotForPlanningTypeAdvanceErr: Label 'You can''t use G/L Account No. for Planing Type Advance Invoice.';
         JobsSetup: Record "Jobs Setup";
 
-    [Scope('Internal')]
-    procedure GetBaseAmount(var ActBaseAmount: Decimal)
+    internal procedure GetBaseAmount(var ActBaseAmount: Decimal)
     var
         SalesHeaderLoc: Record "Sales Header";
         SalesLineLoc: Record "Sales Line";
@@ -971,8 +970,7 @@ table 67420 "HISAdvance Planning Entry"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CreateDim()
+    internal procedure CreateDim()
     var
         TableID: array[10] of Integer;
         No: array[10] of Code[20];
@@ -1038,14 +1036,12 @@ table 67420 "HISAdvance Planning Entry"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure ValidateShortcutDimCode(FieldNumberPar: Integer; var ShortcutDimCodeVar: Code[20])
+    internal procedure ValidateShortcutDimCode(FieldNumberPar: Integer; var ShortcutDimCodeVar: Code[20])
     begin
         DimMgt.ValidateShortcutDimValues(FieldNumberPar, ShortcutDimCodeVar, "Dimension Set ID");
     end;
 
-    [Scope('Internal')]
-    procedure CheckPlanningSum()
+    internal procedure CheckPlanningSum()
     var
         AdvancePlanningEntryLoc: Record "Advance Planning Entry";
         PlanningSumLoc: Decimal;
@@ -1085,7 +1081,7 @@ table 67420 "HISAdvance Planning Entry"
         PlanningSumLoc := 0;
         ActRecInsertedLoc := false;
 
-        if AdvancePlanningEntryLoc.FindSet(false, false) then begin
+        if AdvancePlanningEntryLoc.FINDSET(FALSE) then begin
             repeat
                 if AdvancePlanningEntryLoc."Entry No." = "Entry No." then begin
                     PlanningSumLoc := PlanningSumLoc + "Adv. Amount";
@@ -1137,8 +1133,7 @@ table 67420 "HISAdvance Planning Entry"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure ChangePriceInclVAT(SourceTypePar: Option Sales,Job,Purchase; SourceNoPar: Code[20]; NewPriceInclVATPar: Boolean)
+    internal procedure ChangePriceInclVAT(SourceTypePar: Option Sales,Job,Purchase; SourceNoPar: Code[20]; NewPriceInclVATPar: Boolean)
     var
         AdvPlanEntryLoc: Record "Advance Planning Entry";
     begin
@@ -1171,8 +1166,7 @@ table 67420 "HISAdvance Planning Entry"
         // stop az08.mz
     end;
 
-    [Scope('Internal')]
-    procedure GetSourceNoInfo()
+    internal procedure GetSourceNoInfo()
     var
         SalesHeaderLoc: Record "Sales Header";
         JobLoc: Record Job;
@@ -1210,8 +1204,7 @@ table 67420 "HISAdvance Planning Entry"
         // stop az08.mz
     end;
 
-    [Scope('Internal')]
-    procedure ShowDimensions()
+    internal procedure ShowDimensions()
     begin
         "Dimension Set ID" :=
           DimMgt.EditDimensionSet2(
@@ -1223,11 +1216,10 @@ table 67420 "HISAdvance Planning Entry"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure CalcWarningText(var WarningTextVar: Text[250]): Boolean
+    internal procedure CalcWarningText(var WarningTextVar: Text[250]): Boolean
     var
         jobLoc: Record Job;
-        PSPLineLoc: Record "PSA Job PSP Line";
+        PSPLineLoc: Record KVSPSAJobPSPLine;
         salesHeaderLoc: Record "Sales Header";
         purchHeaderLoc: Record "Purchase Header";
     begin
@@ -1336,8 +1328,7 @@ table 67420 "HISAdvance Planning Entry"
         // stop psa03.ms
     end;
 
-    [Scope('Internal')]
-    procedure GetActivitySingleLine()
+    internal procedure GetActivitySingleLine()
     var
         _PSALoc_: Boolean;
         AdvPlanLoc: Record "Advance Planning Entry";
@@ -1352,8 +1343,7 @@ table 67420 "HISAdvance Planning Entry"
         // STOP PSA021.stw
     end;
 
-    [Scope('Internal')]
-    procedure GetSourceActivitySingleLine()
+    internal procedure GetSourceActivitySingleLine()
     var
         _PSALoc_: Boolean;
         GetActivityLoc: Codeunit "Get Activity Management";
@@ -1419,8 +1409,7 @@ table 67420 "HISAdvance Planning Entry"
         // STOP PSA024.stw
     end;
 
-    [Scope('Internal')]
-    procedure SetSkipMessage(SkipMessagePar: Boolean)
+    internal procedure SetSkipMessage(SkipMessagePar: Boolean)
     begin
         // START PSA026.stw
         SkipMessage := SkipMessagePar;
@@ -1465,8 +1454,7 @@ table 67420 "HISAdvance Planning Entry"
         // STOP PSA026.stw
     end;
 
-    [Scope('Internal')]
-    procedure CheckPaymentPlanTotal(MessageTypePar: Option OnlyDiff,Confirm,Verbose)
+    internal procedure CheckPaymentPlanTotal(MessageTypePar: Option OnlyDiff,Confirm,Verbose)
     begin
         // START PSA026.stw
         TestField("Job No.");
@@ -1474,12 +1462,11 @@ table 67420 "HISAdvance Planning Entry"
         // STOP PSA026.stw
     end;
 
-    [Scope('Internal')]
-    procedure CheckPaymentPlanTotalMultiple(var AdvancePlanningEntryVar: Record "Advance Planning Entry")
+    internal procedure CheckPaymentPlanTotalMultiple(var AdvancePlanningEntryVar: Record "Advance Planning Entry")
     begin
         // START PSA026.stw
         with AdvancePlanningEntryVar do begin
-            FindSet(false, false);
+            FINDSET(FALSE);
             repeat
                 TestField("Job No.");
                 AdvancePaymentPlanMgt.CheckJobSalesTotalInPaymentPlan("Job No.", 0); // Only Differences
@@ -1488,8 +1475,7 @@ table 67420 "HISAdvance Planning Entry"
         // STOP PSA026.stw
     end;
 
-    [Scope('Internal')]
-    procedure IsCorrectedBy(): Integer
+    internal procedure IsCorrectedBy(): Integer
     var
         CorrectingAdvPayEntryLoc: Record "Advance Planning Entry";
     begin
@@ -2071,8 +2057,7 @@ table 67420 "HISAdvance Planning Entry"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure FromAdvancePlanningEntryToAdvancePlanningEntry(FromAdvancePlanningEntry: Record "Advance Planning Entry"; WithValidation: Boolean)
+    internal procedure FromAdvancePlanningEntryToAdvancePlanningEntry(FromAdvancePlanningEntry: Record "Advance Planning Entry"; WithValidation: Boolean)
     begin
         // START KVS003.stw
         if WithValidation then begin

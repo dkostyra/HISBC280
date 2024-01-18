@@ -39,12 +39,11 @@ table 50039 "HISInsurance Text Line"
     {
     }
 
-    [Scope('Internal')]
-    procedure EditText()
+    internal procedure EditText()
     var
-        OneEditorMgtLoc: Codeunit "Editor Mgt.";
+        OneEditorMgtLoc: Codeunit KVSKBAEditorMgt;
     begin
-        OneEditorMgtLoc.TextEditInsurance(Rec);
+        OneEditorMgtLoc.RunEditor() //   TextEditInsurance(Rec);
     end;
 }
 

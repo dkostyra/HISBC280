@@ -1134,7 +1134,7 @@ tableextension 50038 HIStableextension50038 extends Job
     procedure ShowPSPWithBudgetSales(OnlyOpenPSPLinesPar: Boolean)
     var
         PSPHeaderLoc: Record "PSA Job PSP-Header";
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         // DAKO++
         CalcFields("Active Job Budget Name", "Active Version No.");
@@ -1168,7 +1168,7 @@ tableextension 50038 HIStableextension50038 extends Job
     procedure ShowPSPSales()
     var
         PSPHeaderLoc: Record "PSA Job PSP-Header";
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         // DAKO++
         CalcFields("Active Job Budget Name", "Active Version No.");

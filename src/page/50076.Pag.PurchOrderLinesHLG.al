@@ -5,8 +5,8 @@ page 50076 "HISPurch. Order Lines HLG"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "Purchase Line";
-    SourceTableView = SORTING ("Document Type", "Document No.", "Line No.")
-                      WHERE ("Document Type" = CONST (Order));
+    SourceTableView = SORTING("Document Type", "Document No.", "Line No.")
+                      WHERE("Document Type" = CONST(Order));
 
     layout
     {
@@ -19,7 +19,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 {
                     Caption = 'Document No. Filter';
                     Lookup = true;
-                    TableRelation = "Purchase Header"."No." WHERE ("Document Type" = CONST (Order));
+                    TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
 
                     trigger OnValidate()
                     begin
@@ -63,9 +63,7 @@ page 50076 "HISPurch. Order Lines HLG"
             }
             repeater(Group)
             {
-                field("Buy-from Vendor No."; "Buy-from Vendor No.")
-                {
-                }
+                field("Buy-from Vendor No."; "Buy-from Vendor No.") { }
                 field("Buy-from Vendor Name"; VendorName)
                 {
                     Caption = 'Buy-from Vendor Name';
@@ -86,15 +84,9 @@ page 50076 "HISPurch. Order Lines HLG"
                 {
                     Editable = false;
                 }
-                field("Location Code"; "Location Code")
-                {
-                }
-                field("Expected Receipt Date"; "Expected Receipt Date")
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Location Code"; "Location Code") { }
+                field("Expected Receipt Date"; "Expected Receipt Date") { }
+                field(Description; Description) { }
                 field("Description 2"; "Description 2")
                 {
                     Visible = false;
@@ -107,9 +99,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 {
                     Editable = false;
                 }
-                field("Outstanding Quantity"; "Outstanding Quantity")
-                {
-                }
+                field("Outstanding Quantity"; "Outstanding Quantity") { }
                 field("Direct Unit Cost"; "Direct Unit Cost")
                 {
                     Editable = false;
@@ -123,9 +113,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 {
                     Visible = false;
                 }
-                field(Amount; Amount)
-                {
-                }
+                field(Amount; Amount) { }
                 field("Amount Including VAT"; "Amount Including VAT")
                 {
                     Visible = false;
@@ -142,9 +130,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 {
                     Visible = false;
                 }
-                field("Job No."; "Job No.")
-                {
-                }
+                field("Job No."; "Job No.") { }
                 field("Outstanding Amount"; "Outstanding Amount")
                 {
                     Visible = false;
@@ -157,19 +143,13 @@ page 50076 "HISPurch. Order Lines HLG"
                 {
                     Visible = false;
                 }
-                field("Quantity Received"; "Quantity Received")
-                {
-                }
-                field("Quantity Invoiced"; "Quantity Invoiced")
-                {
-                }
+                field("Quantity Received"; "Quantity Received") { }
+                field("Quantity Invoiced"; "Quantity Invoiced") { }
                 field("Pay-to Vendor No."; "Pay-to Vendor No.")
                 {
                     Visible = false;
                 }
-                field("Vendor Item No."; "Vendor Item No.")
-                {
-                }
+                field("Vendor Item No."; "Vendor Item No.") { }
                 field("Gen. Bus. Posting Group"; "Gen. Bus. Posting Group")
                 {
                     Editable = false;
@@ -211,47 +191,25 @@ page 50076 "HISPurch. Order Lines HLG"
                     Editable = false;
                     Visible = false;
                 }
-                field("Variant Code"; "Variant Code")
-                {
-                }
+                field("Variant Code"; "Variant Code") { }
                 field("Unit of Measure Code"; "Unit of Measure Code")
                 {
                     Editable = false;
                 }
-                field("Cross-Reference No."; "Cross-Reference No.")
-                {
-                }
-                field("Planned Receipt Date"; "Planned Receipt Date")
-                {
-                }
-                field("Order Date"; "Order Date")
-                {
-                }
-                field("Requested Receipt Date"; "Requested Receipt Date")
-                {
-                }
-                field("Promised Receipt Date"; "Promised Receipt Date")
-                {
-                }
-                field("Receipt not later than"; "Receipt not later than")
-                {
-                }
-                field("Guarantee Statement No."; "Guarantee Statement No.")
-                {
-                }
+                field("Cross-Reference No."; "Cross-Reference No.") { }
+                field("Planned Receipt Date"; "Planned Receipt Date") { }
+                field("Order Date"; "Order Date") { }
+                field("Requested Receipt Date"; "Requested Receipt Date") { }
+                field("Promised Receipt Date"; "Promised Receipt Date") { }
+                field("Receipt not later than"; "Receipt not later than") { }
+                field("Guarantee Statement No."; "Guarantee Statement No.") { }
                 field("Guarantee Statement Status"; "Guarantee Statement Status")
                 {
                     Editable = false;
                 }
-                field("Customer Reference"; "Customer Reference")
-                {
-                }
-                field("Work Package Code"; "Work Package Code")
-                {
-                }
-                field("Job Description"; "Job Description")
-                {
-                }
+                field("Customer Reference"; "Customer Reference") { }
+                field("Work Package Code"; "Work Package Code") { }
+                field("Job Description"; "Job Description") { }
                 field("Job Account No."; "Job Account No.")
                 {
                     Visible = false;
@@ -261,9 +219,7 @@ page 50076 "HISPurch. Order Lines HLG"
                     Editable = false;
                     Visible = false;
                 }
-                field("To-Do No."; "To-Do No.")
-                {
-                }
+                field("To-Do No."; "To-Do No.") { }
                 field("Phase Code"; "Phase Code")
                 {
                     Visible = false;
@@ -286,8 +242,8 @@ page 50076 "HISPurch. Order Lines HLG"
         {
             part(Control50057; "Purchase Order Subform")
             {
-                SubPageLink = "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("Document No.");
+                SubPageLink = "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("Document No.");
             }
         }
     }
@@ -502,8 +458,8 @@ page 50076 "HISPurch. Order Lines HLG"
 
                     trigger OnAction()
                     var
-                        rEq: Record Equipment;
-                        fEq: Page "Equipment Card";
+                        rEq: Record HISEquipment;
+                        fEq: Page "HISEquipment Card";
                         txtConfEqNew: Label 'Do you want to create a new Equipment Card for %1 %2?';
                         i: Integer;
                     begin
@@ -754,8 +710,7 @@ page 50076 "HISPurch. Order Lines HLG"
         UpdateInvDiscountQst: Label 'One or more lines have been invoiced. The discount distributed to invoiced lines will not be taken into account.\\Do you want to update the invoice discount?';
         VendorName: Text[100];
 
-    [Scope('Internal')]
-    procedure ApproveCalcInvDisc()
+    internal procedure ApproveCalcInvDisc()
     begin
         CODEUNIT.Run(CODEUNIT::"Purch.-Disc. (Yes/No)", Rec);
     end;
@@ -794,8 +749,7 @@ page 50076 "HISPurch. Order Lines HLG"
             UpdateForm(true);
     end;
 
-    [Scope('Internal')]
-    procedure ShowTracking()
+    internal procedure ShowTracking()
     var
         TrackingForm: Page "Order Tracking";
     begin
@@ -815,14 +769,12 @@ page 50076 "HISPurch. Order Lines HLG"
         SalesOrder.Run;
     end;
 
-    [Scope('Internal')]
-    procedure UpdateForm(SetSaveRecord: Boolean)
+    internal procedure UpdateForm(SetSaveRecord: Boolean)
     begin
         CurrPage.Update(SetSaveRecord);
     end;
 
-    [Scope('Internal')]
-    procedure SetUpdateAllowed(UpdateAllowed: Boolean)
+    internal procedure SetUpdateAllowed(UpdateAllowed: Boolean)
     begin
         UpdateAllowedVar := UpdateAllowed;
     end;
@@ -880,8 +832,7 @@ page 50076 "HISPurch. Order Lines HLG"
         CurrPage.SaveRecord;
     end;
 
-    [Scope('Internal')]
-    procedure _KFWF_()
+    internal procedure _KFWF_()
     begin
     end;
 
@@ -976,8 +927,7 @@ page 50076 "HISPurch. Order Lines HLG"
         // Stop kfw04.MS
     end;
 
-    [Scope('Internal')]
-    procedure _PSAF_()
+    internal procedure _PSAF_()
     begin
     end;
 

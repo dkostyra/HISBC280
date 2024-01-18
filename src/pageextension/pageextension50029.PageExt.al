@@ -15,7 +15,7 @@ pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 2021-12-07  stw     255          New Field: "Finish Entry"
+    // 001 2021-12-07  stw     255          New Field: HISFinishEntry
     //                         284          Add Workflow SubPage + Code to Load.
     // 
     // ---------------------------------------------------------------
@@ -63,7 +63,7 @@ pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
         //end;
         addafter(Status)
         {
-            field("HISFinish Entry"; "Finish Entry")
+            field("HISFinish Entry"; HISFinishEntry)
             {
                 Description = 'KVS New';
             }
@@ -118,7 +118,7 @@ pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
                 Caption = 'Workflow Tasks';
                 Description = 'KVS New';
                 Enabled = ToDoGrpEnabled;
-                SubPageView = WHERE ("Show Record" = CONST (true));
+                SubPageView = WHERE("Show Record" = CONST(true));
                 Visible = ToDoGrpEnabled;
             }
             part(QueryPart; HitlistByPart)
@@ -207,145 +207,145 @@ pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
         LastEntryNoBuffer: Integer;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
-        //trigger OnAfterGetCurrRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetControlAppearance;
-        CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
-        CurrPage.ApprovalFactBox.PAGE.UpdateApprovalEntriesFromSourceRecord(RecordId);
-        ShowWorkflowStatus := CurrPage.WorkflowStatus.PAGE.SetFilterOnWorkflowRecord(RecordId);
+    //trigger OnAfterGetCurrRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetControlAppearance;
+    CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+    CurrPage.ApprovalFactBox.PAGE.UpdateApprovalEntriesFromSourceRecord(RecordId);
+    ShowWorkflowStatus := CurrPage.WorkflowStatus.PAGE.SetFilterOnWorkflowRecord(RecordId);
 
-        // START KFW023.stw
-        SetRecordIDInFactBoxes;
-        // STOP KFW023.stw
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..8
+    // START KFW023.stw
+    SetRecordIDInFactBoxes;
+    // STOP KFW023.stw
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..8
 
-        //Start HIS019.dako
-        CurrPage.WorkflowNotes.PAGE.Loadrec(Rec);
-        CurrPage.WorkflowNotes.PAGE.Update(false);
-        //Stop HIS019.dako
-        */
-        //end;
-
-
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
-
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CalculateCurrentShippingOption;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        CalculateCurrentShippingOption;
-
-        // START KVS001.stw
-        LoadExpandedView;
-        // STOP KVS001.stw
-
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        */
-        //end;
+    //Start HIS019.dako
+    CurrPage.WorkflowNotes.PAGE.Loadrec(Rec);
+    CurrPage.WorkflowNotes.PAGE.Update(false);
+    //Stop HIS019.dako
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnModifyRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnModifyRecord(): Boolean
-        //begin
-        /*
-        // START ECM001.stw
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction;
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    CalculateCurrentShippingOption;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    CalculateCurrentShippingOption;
 
+    // START KVS001.stw
+    LoadExpandedView;
+    // STOP KVS001.stw
 
-        //Unsupported feature: Code Insertion on "OnNextRecord".
-
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnModifyRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnModifyRecord(): Boolean
+    //begin
+    /*
+    // START ECM001.stw
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction;
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetDocNoVisible;
-        IsOfficeAddin := OfficeMgt.IsAvailable;
-        IsSaaS := PermissionManager.SoftwareAsAService;
-        #4..18
-        SetRange("Advance Document Type","Advance Document Type"::" ");
-        FilterGroup(0);
-        // stop AZ01.dg + az02.mz
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..21
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction();
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",1);
-        // STOP ECM001.stw
 
-        // START KVS001.stw
-        PurchasesPayablesSetupLoc.Get;
-        ToDoGrpEnabled := PurchasesPayablesSetupLoc."Show Workflows Credit Memo";
-        // STOP KVS001.stw
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        // HIS.DAKO++
-        SetVendorFilter;
-        // HIS.DAKO--
-        */
-        //end;
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
+
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetDocNoVisible;
+    IsOfficeAddin := OfficeMgt.IsAvailable;
+    IsSaaS := PermissionManager.SoftwareAsAService;
+    #4..18
+    SetRange("Advance Document Type","Advance Document Type"::" ");
+    FilterGroup(0);
+    // stop AZ01.dg + az02.mz
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..21
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",1);
+    // STOP ECM001.stw
+
+    // START KVS001.stw
+    PurchasesPayablesSetupLoc.Get;
+    ToDoGrpEnabled := PurchasesPayablesSetupLoc."Show Workflows Credit Memo";
+    // STOP KVS001.stw
+
+    // HIS.DAKO++
+    SetVendorFilter;
+    // HIS.DAKO--
+    */
+    //end;
 
     local procedure _KVSF_()
     begin

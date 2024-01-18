@@ -57,8 +57,8 @@ page 67456 "Posted Purchase Adv. Invoice"
     PageType = Document;
     RefreshOnActivate = true;
     SourceTable = "Purch. Inv. Header";
-    SourceTableView = SORTING (Advance, "No.")
-                      WHERE (Advance = CONST (true));
+    SourceTableView = SORTING(Advance, "No.")
+                      WHERE(Advance = CONST(true));
 
     layout
     {
@@ -192,7 +192,7 @@ page 67456 "Posted Purchase Adv. Invoice"
             part(PurchInvLines; "Posted Purch. Adv.Inv. Subf.")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Document No." = FIELD ("No.");
+                SubPageLink = "Document No." = FIELD("No.");
             }
             group(Invoicing)
             {
@@ -389,7 +389,7 @@ page 67456 "Posted Purchase Adv. Invoice"
                     Promoted = true;
                     PromotedCategory = Process;
                     RunObject = Page "Purchase Invoice Statistics";
-                    RunPageLink = "No." = FIELD ("No.");
+                    RunPageLink = "No." = FIELD("No.");
                     ShortCutKey = 'F7';
                 }
                 action("Co&mments")
@@ -398,8 +398,8 @@ page 67456 "Posted Purchase Adv. Invoice"
                     Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Purch. Comment Sheet";
-                    RunPageLink = "Document Type" = CONST ("Posted Invoice"),
-                                  "No." = FIELD ("No.");
+                    RunPageLink = "Document Type" = CONST("Posted Invoice"),
+                                  "No." = FIELD("No.");
                 }
                 action(Dimensions)
                 {
@@ -414,19 +414,17 @@ page 67456 "Posted Purchase Adv. Invoice"
                         // STOP PSA003.stw
                     end;
                 }
-                separator(Action1140004)
-                {
-                }
+                separator(Action1140004) { }
                 action(PostedPurchDocBeginningText)
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = '&Beginning Text';
                     Image = BeginningText;
                     RunObject = Page "Posted Purchase Document Text";
-                    RunPageLink = "Document Type" = CONST (Invoice),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("Previous Text");
+                    RunPageLink = "Document Type" = CONST(Invoice),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("Previous Text");
                 }
                 action(PostedPurchDocEndingText)
                 {
@@ -434,10 +432,10 @@ page 67456 "Posted Purchase Adv. Invoice"
                     Caption = '&Ending Text';
                     Image = EndingText;
                     RunObject = Page "Posted Purchase Document Text";
-                    RunPageLink = "Document Type" = CONST (Invoice),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("After Text");
+                    RunPageLink = "Document Type" = CONST(Invoice),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("After Text");
                 }
             }
         }

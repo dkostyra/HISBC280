@@ -195,8 +195,7 @@ page 5056852 "HISPermission User Lines Sub/T"
         TgError002: Label 'Record not existing';
         TgError999: Label 'Modifying not allowed for this user';
 
-    [Scope('Internal')]
-    procedure Def(PcUserNo: Code[50])
+    internal procedure Def(PcUserNo: Code[50])
     begin
         GcUserNo := PcUserNo;
     end;

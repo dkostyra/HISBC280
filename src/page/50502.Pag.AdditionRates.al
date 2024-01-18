@@ -12,7 +12,7 @@ page 50502 "HISAddition Rates"
     Caption = 'Addition Rates';
     PageType = List;
     SourceTable = "Addition Rate";
-    SourceTableView = WHERE ("Job No." = FILTER (''));
+    SourceTableView = WHERE("Job No." = FILTER(''));
 
     layout
     {
@@ -21,24 +21,12 @@ page 50502 "HISAddition Rates"
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("Responsibility Center"; "Responsibility Center")
-                {
-                }
-                field("Addition Code"; "Addition Code")
-                {
-                }
-                field("Gen. Product Posting Group"; "Gen. Product Posting Group")
-                {
-                }
-                field("Starting Date"; "Starting Date")
-                {
-                }
-                field("Ending Date"; "Ending Date")
-                {
-                }
-                field("Addition %"; "Addition %")
-                {
-                }
+                field("Responsibility Center"; "Responsibility Center") { }
+                field("Addition Code"; "Addition Code") { }
+                field("Gen. Product Posting Group"; "Gen. Product Posting Group") { }
+                field("Starting Date"; "Starting Date") { }
+                field("Ending Date"; "Ending Date") { }
+                field("Addition %"; "Addition %") { }
             }
         }
         area(factboxes)

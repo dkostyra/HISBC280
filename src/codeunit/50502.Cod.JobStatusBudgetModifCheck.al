@@ -93,8 +93,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeModificationBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; RunTrigger: Boolean)
+    internal procedure CheckUserPermissionBeforeModificationBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; RunTrigger: Boolean)
     var
         RealxRec: Record "PSA Job Budget Entry";
         RecordRefLoc: RecordRef;
@@ -149,7 +148,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeInsertEvent', '', false, false)]
-    local procedure CheckUserPermissionBeforeInsertPSPLine(var Rec: Record "PSA Job PSP Line"; RunTrigger: Boolean)
+    local procedure CheckUserPermissionBeforeInsertPSPLine(var Rec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
     begin
         if ModificationIsNotAllowedPSPLine(Rec) then begin
             Error(C_KVS_PSPLineError, Rec.GetLineNoAndUniquePos);
@@ -157,17 +156,16 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeDeleteEvent', '', false, false)]
-    local procedure CheckUserPermissionBeforeDeletePSPLine(var Rec: Record "PSA Job PSP Line"; RunTrigger: Boolean)
+    local procedure CheckUserPermissionBeforeDeletePSPLine(var Rec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
     begin
         if ModificationIsNotAllowedPSPLine(Rec) then begin
             Error(C_KVS_PSPLineError, Rec.GetLineNoAndUniquePos);
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeModificationPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; RunTrigger: Boolean)
+    internal procedure CheckUserPermissionBeforeModificationPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
     var
-        RealxRec: Record "PSA Job PSP Line";
+        RealxRec: Record KVSPSAJobPSPLine;
         RecordRefLoc: RecordRef;
         RealxRecRefLoc: RecordRef;
         FieldRefLoc: FieldRef;
@@ -241,7 +239,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeInsertEvent', '', false, false)]
-    local procedure CheckUserPermissionBeforeInsertBudgetline(var Rec: Record "PSA Job Budget Line"; RunTrigger: Boolean)
+    local procedure CheckUserPermissionBeforeInsertBudgetline(var Rec: Record "KVSPSA Job Budget Line"; RunTrigger: Boolean)
     begin
         if ModificationIsNotAllowedBudgetLine(Rec) then begin
             Error(C_KVS_BudgetLineError, Rec.GetLineNoAndUniquePos);
@@ -249,17 +247,16 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeDeleteEvent', '', false, false)]
-    local procedure CheckUserPermissionBeforeDeleteBudgetLine(var Rec: Record "PSA Job Budget Line"; RunTrigger: Boolean)
+    local procedure CheckUserPermissionBeforeDeleteBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; RunTrigger: Boolean)
     begin
         if ModificationIsNotAllowedBudgetLine(Rec) then begin
             Error(C_KVS_BudgetLineError, Rec.GetLineNoAndUniquePos);
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeModificationBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; RunTrigger: Boolean)
+    internal procedure CheckUserPermissionBeforeModificationBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; RunTrigger: Boolean)
     var
-        RealxRec: Record "PSA Job Budget Line";
+        RealxRec: Record "KVSPSA Job Budget Line";
         RecordRefLoc: RecordRef;
         RealxRecRefLoc: RecordRef;
         FieldRefLoc: FieldRef;
@@ -328,7 +325,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         end;
     end;
 
-    local procedure ModificationIsNotAllowedPSPLine(var PSAJobPSPLineVar: Record "PSA Job PSP Line"): Boolean
+    local procedure ModificationIsNotAllowedPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Boolean
     begin
         with PSAJobPSPLineVar do begin
             if IsTemporary then begin
@@ -344,7 +341,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         end;
     end;
 
-    local procedure ModificationIsNotAllowedBudgetLine(var PSAJobBudgetLineVar: Record "PSA Job Budget Line"): Boolean
+    local procedure ModificationIsNotAllowedBudgetLine(var PSAJobBudgetLineVar: Record "KVSPSA Job Budget Line"): Boolean
     begin
         with PSAJobBudgetLineVar do begin
             if IsTemporary then begin
@@ -400,8 +397,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Quantity (Base)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateQuantityBaseInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateQuantityBaseInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Quantity (Base)") then begin
@@ -421,8 +417,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Total Cost (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateTotalCostLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateTotalCostLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Total Cost (LCY)") then begin
@@ -442,8 +437,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Total Price (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateTotalPriceLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateTotalPriceLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Total Price (LCY)") then begin
@@ -463,8 +457,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Line Discount %', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateLineDiscountInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateLineDiscountInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Line Discount %") then begin
@@ -484,8 +477,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Line Discount Amount (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateLineDiscountAmountLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateLineDiscountAmountLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Line Discount Amount (LCY)") then begin
@@ -505,8 +497,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Quantity', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateQuantityInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateQuantityInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo(Quantity) then begin
@@ -526,8 +517,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Total Price (ICY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateTotalPriceICYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateTotalPriceICYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Total Price (ICY)") then begin
@@ -547,8 +537,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Line Discount Amount (ICY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateLineDiscountAmountICYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateLineDiscountAmountICYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Line Discount Amount (ICY)") then begin
@@ -568,8 +557,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Overhead Level 1 (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateOverheadLevel1LCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateOverheadLevel1LCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Overhead Level 1 (LCY)") then begin
@@ -589,8 +577,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Overhead Level 2 (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateOverheadLevel2LCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateOverheadLevel2LCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Overhead Level 2 (LCY)") then begin
@@ -610,8 +597,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Administration Overhead (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateAdministrationOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateAdministrationOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Administration Overhead (LCY)") then begin
@@ -631,8 +617,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Sales Overhead (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateSalesOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateSalesOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Sales Overhead (LCY)") then begin
@@ -652,8 +637,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Risk Overhead (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateRiskOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateRiskOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Risk Overhead (LCY)") then begin
@@ -673,8 +657,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Interest Overhead (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateInterestOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateInterestOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Interest Overhead (LCY)") then begin
@@ -694,8 +677,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Total Cost with Overhead (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateTotalCostwithOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateTotalCostwithOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Total Cost with Overhead (LCY)") then begin
@@ -715,8 +697,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Type', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateTypeInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateTypeInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo(Type) then begin
@@ -736,8 +717,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'No.', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateNoInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateNoInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("No.") then begin
@@ -757,8 +737,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Quantity', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateQuantityInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateQuantityInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo(Quantity) then begin
@@ -778,8 +757,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Direct Unit Cost (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateDirectUnitCostLCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateDirectUnitCostLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Direct Unit Cost (LCY)") then begin
@@ -799,8 +777,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Unit Cost (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateUnitCostLCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateUnitCostLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Unit Cost (LCY)") then begin
@@ -820,8 +797,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Unit Price (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateUnitPriceLCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateUnitPriceLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Unit Price (LCY)") then begin
@@ -841,8 +817,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Manual Unit Price', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateManualUnitPriceInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateManualUnitPriceInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Manual Unit Price") then begin
@@ -862,8 +837,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Total Cost (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateTotalCostLCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateTotalCostLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Total Cost (LCY)") then begin
@@ -883,8 +857,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Total Price (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateTotalPriceLCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateTotalPriceLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Total Price (LCY)") then begin
@@ -904,8 +877,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Invoicing Quantity', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateInvoicingQuantityInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateInvoicingQuantityInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Invoicing Quantity") then begin
@@ -925,8 +897,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Manual Invoicing Quantity', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateManualInvoicingQuantityInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateManualInvoicingQuantityInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Manual Invoicing Quantity") then begin
@@ -946,8 +917,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Invoicing Unit of Measure Code', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateInvoicingUnitofMeasureCodeInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateInvoicingUnitofMeasureCodeInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Invoicing Unit of Measure Code") then begin
@@ -967,8 +937,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Unit of Measure Code', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateUnitofMeasureCodeInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateUnitofMeasureCodeInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Unit of Measure Code") then begin
@@ -988,8 +957,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Line Discount %', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateLineDiscountInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateLineDiscountInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Line Discount %") then begin
@@ -1009,8 +977,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Line Discount Amount (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateLineDiscountAmountLCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateLineDiscountAmountLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Line Discount Amount (LCY)") then begin
@@ -1030,8 +997,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Cost Factor', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateCostFactorInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateCostFactorInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Cost Factor") then begin
@@ -1051,8 +1017,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Status', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateStatusInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateStatusInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo(Status) then begin
@@ -1074,8 +1039,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Unit Price (ICY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateUnitPriceICYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateUnitPriceICYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Unit Price (ICY)") then begin
@@ -1095,8 +1059,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Total Price (ICY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateTotalPriceICYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateTotalPriceICYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Total Price (ICY)") then begin
@@ -1116,8 +1079,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Line Discount Amount (ICY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateLineDiscountAmountICYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateLineDiscountAmountICYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Line Discount Amount (ICY)") then begin
@@ -1137,8 +1099,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Overhead Level 1 (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidatePSPOverheadLevel1LCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidatePSPOverheadLevel1LCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("PSP Overhead Level 1 (LCY)") then begin
@@ -1158,8 +1119,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Overhead Level 2 (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidatePSPOverheadLevel2LCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidatePSPOverheadLevel2LCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("PSP Overhead Level 2 (LCY)") then begin
@@ -1179,8 +1139,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Administration Oh. (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidatePSPAdministrationOhLCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidatePSPAdministrationOhLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("PSP Administration Oh. (LCY)") then begin
@@ -1200,8 +1159,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Sales Overhead (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidatePSPSalesOverheadLCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidatePSPSalesOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("PSP Sales Overhead (LCY)") then begin
@@ -1221,8 +1179,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Risk Overhead (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidatePSPRiskOverheadLCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidatePSPRiskOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("PSP Risk Overhead (LCY)") then begin
@@ -1242,8 +1199,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Interest Overhead (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidatePSPInterestOverheadLCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidatePSPInterestOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("PSP Interest Overhead (LCY)") then begin
@@ -1263,8 +1219,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Total Cost with Oh. (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidatePSPTotalCostwithOhLCYInPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidatePSPTotalCostwithOhLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("PSP Total Cost with Oh. (LCY)") then begin
@@ -1284,8 +1239,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Type', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateTypeInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateTypeInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo(Type) then begin
@@ -1305,8 +1259,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'No.', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateNoInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateNoInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("No.") then begin
@@ -1326,8 +1279,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Direct Unit Cost (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateDirectUnitCostLCYInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateDirectUnitCostLCYInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Direct Unit Cost (LCY)") then begin
@@ -1347,8 +1299,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Unit Cost (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateUnitCostLCYInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateUnitCostLCYInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Unit Cost (LCY)") then begin
@@ -1368,8 +1319,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Unit Price (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateUnitPriceLCYInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateUnitPriceLCYInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Unit Price (LCY)") then begin
@@ -1389,8 +1339,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Line Discount %', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateLineDiscountInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateLineDiscountInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Line Discount %") then begin
@@ -1410,8 +1359,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Invoicing Type', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateInvoicingTypeInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateInvoicingTypeInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Invoicing Type") then begin
@@ -1431,8 +1379,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Invoicing Qty. per UOM', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateInvoicingQtyperUOMInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateInvoicingQtyperUOMInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Invoicing Qty. per UOM") then begin
@@ -1452,8 +1399,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Invoicing Unit Cost (LCY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateInvoicingUnitCostLCYInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateInvoicingUnitCostLCYInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Invoicing Unit Cost (LCY)") then begin
@@ -1473,8 +1419,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Invoicing Unit of Measure Code', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateInvoicingUnitofMeasureCodeInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateInvoicingUnitofMeasureCodeInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Invoicing Unit of Measure Code") then begin
@@ -1494,8 +1439,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Invoicing Qty. %', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateInvoicingQtyInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateInvoicingQtyInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Invoicing Qty. %") then begin
@@ -1515,8 +1459,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Sales Price in FCY', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateSalesPriceinFCYInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateSalesPriceinFCYInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Sales Price in FCY") then begin
@@ -1536,8 +1479,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Unit Price (ICY)', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateUnitPriceICYInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateUnitPriceICYInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Unit Price (ICY)") then begin
@@ -1557,8 +1499,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Sales Unit Cost', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidateSalesUnitCostInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateSalesUnitCostInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Sales Unit Cost") then begin
@@ -1578,8 +1519,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Purch. Unit Price', false, false)]
-    [Scope('Internal')]
-    procedure CheckUserPermissionBeforeValidatePurchUnitPriceInBudgetLine(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidatePurchUnitPriceInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Purch. Unit Price") then begin

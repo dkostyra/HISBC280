@@ -31,7 +31,7 @@ report 50105 "Build up Individual Commission"
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING ("No.") WHERE ("Final Invoice Created" = CONST (true));
+            DataItemTableView = SORTING("No.") WHERE("Final Invoice Created" = CONST(true));
             RequestFilterFields = "No.", "Person Responsible", Status, "Closing Date";
 
             trigger OnAfterGetRecord()
@@ -203,14 +203,12 @@ report 50105 "Build up Individual Commission"
         inpComPercent: Decimal;
         inpProdComGrp: Code[20];
 
-    [Scope('Internal')]
-    procedure SetCurrentJnlBatch(comJnlBatchPar: Record "Commission Journal Batch")
+    internal procedure SetCurrentJnlBatch(comJnlBatchPar: Record "Commission Journal Batch")
     begin
         ComJnlBatch := comJnlBatchPar;
     end;
 
-    [Scope('Internal')]
-    procedure SetDate(dateFilterTextPar: Text[250])
+    internal procedure SetDate(dateFilterTextPar: Text[250])
     var
         TextManagementLoc: Codeunit TextManagement;
         glAccLoc: Record "G/L Account";

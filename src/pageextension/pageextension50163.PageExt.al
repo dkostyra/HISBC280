@@ -15,7 +15,7 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 2021-11-30  stw     286          New Field "Finish Entry"
+    // 001 2021-11-30  stw     286          New Field HISFinishEntry
     // 
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
@@ -63,7 +63,7 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
         }
         addafter(Amount)
         {
-            field("HISFinish Entry"; "Finish Entry")
+            field("HISFinish Entry"; HISFinishEntry)
             {
                 Description = 'KVS New';
             }
@@ -90,71 +90,71 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
         GeneralLib: Codeunit "General Lib";
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
-        //trigger OnAfterGetCurrRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetControlAppearance;
-        CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+    //trigger OnAfterGetCurrRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetControlAppearance;
+    CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
 
-        // Contextual Power BI FactBox: send data to filter the report in the FactBox: (SourceTableFildToCompare,QueryName/FieldName)
-        CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",false,PowerBIVisible);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..5
+    // Contextual Power BI FactBox: send data to filter the report in the FactBox: (SourceTableFildToCompare,QueryName/FieldName)
+    CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",false,PowerBIVisible);
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..5
 
-        // START ECM001.stw
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
-
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetSecurityFilterOnRespCenter;
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        JobQueueActive := PurchasesPayablesSetup.JobQueueActive;
 
-        CopyBuyFromVendorFilter;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..5
+    //Unsupported feature: Code Modification on "OnOpenPage".
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
-        // STOP ECM001.stw
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetSecurityFilterOnRespCenter;
 
-        // HIS.DAKO++
-        SetVendorFilter;
-        // HIS.DAKO--
-        */
-        //end;
+    JobQueueActive := PurchasesPayablesSetup.JobQueueActive;
+
+    CopyBuyFromVendorFilter;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..5
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
+    // STOP ECM001.stw
+
+    // HIS.DAKO++
+    SetVendorFilter;
+    // HIS.DAKO--
+    */
+    //end;
 
     local procedure _HIS_()
     begin

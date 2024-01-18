@@ -4,7 +4,7 @@ page 50078 "HISInsurance Text"
     Caption = 'Insurance Text';
     PageType = ListPart;
     SourceTable = "Insurance Text Line";
-    SourceTableView = SORTING ("Table No.", Code, "Line No.")
+    SourceTableView = SORTING("Table No.", Code, "Line No.")
                       ORDER(Ascending);
 
     layout
@@ -13,9 +13,7 @@ page 50078 "HISInsurance Text"
         {
             repeater(Group)
             {
-                field("Text"; Text)
-                {
-                }
+                field("Text"; Text) { }
             }
         }
     }

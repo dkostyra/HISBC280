@@ -45,9 +45,7 @@ pageextension 50638 HISpageextension50638 extends "CDC Template Card"
                 {
                     Description = 'KVS';
                 }
-                field("HISTransfer Qty. from Order Conf."; "Transfer Qty. from Order Conf.")
-                {
-                }
+                field("HISTransfer Qty. from Order Conf."; "Transfer Qty. from Order Conf.") { }
             }
         }
     }

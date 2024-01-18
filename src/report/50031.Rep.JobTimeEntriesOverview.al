@@ -32,15 +32,9 @@ report 50031 "HISJob Time Entries Overview"
             {
                 DataItemLink = "No." = FIELD("Resource No.");
                 RequestFilterFields = "No.";
-                column(No_Res; "No.")
-                {
-                }
-                column(Type_Res; Type)
-                {
-                }
-                column(Name_Res; Name)
-                {
-                }
+                column(No_Res; "No.") { }
+                column(Type_Res; Type) { }
+                column(Name_Res; Name) { }
             }
 
             trigger OnAfterGetRecord()
@@ -59,7 +53,7 @@ report 50031 "HISJob Time Entries Overview"
                 DeptFilter := '';
                 UserLine.SetRange("User No.", UserId);
                 UserLine.SetRange("Org-Form 1", UserLine."Org-Form 1"::Department);
-                if UserLine.FindSet(false, false) then begin
+                if UserLine.FINDSET(FALSE) then begin
                     repeat
                         if DeptFilter = '' then begin
                             DeptFilter := StrSubstNo('%1..%2', UserLine."Org-Value from 1", UserLine."Org-Value to 1")

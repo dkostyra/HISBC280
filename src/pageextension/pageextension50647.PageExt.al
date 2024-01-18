@@ -5,7 +5,7 @@ pageextension 50647 HISpageextension50647 extends "CDC Purchase Credit Memos"
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 2021-11-23  stw     286          New Field "Finish Entry"
+    // 001 2021-11-23  stw     286          New Field HISFinishEntry
     // 
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
@@ -32,7 +32,7 @@ pageextension 50647 HISpageextension50647 extends "CDC Purchase Credit Memos"
         }
         addafter("Applies-to Doc. Type")
         {
-            field("HISFinish Entry"; "Finish Entry")
+            field("HISFinish Entry"; HISFinishEntry)
             {
                 Description = 'KVS New';
             }

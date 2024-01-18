@@ -21,59 +21,29 @@ page 50201 "HISIncoming SAP G/L Data List"
         {
             repeater(Group)
             {
-                field("Transaction No."; "Transaction No.")
-                {
-                }
+                field("Transaction No."; "Transaction No.") { }
                 field("Line No."; "Line No.")
                 {
                     Editable = false;
                 }
-                field("Qty. Errors"; "Qty. Errors")
-                {
-                }
-                field(Status; Status)
-                {
-                }
+                field("Qty. Errors"; "Qty. Errors") { }
+                field(Status; Status) { }
                 field("Accounting Unit"; "Accounting Unit")
                 {
                     Editable = false;
                 }
-                field("Document Date"; "Document Date")
-                {
-                }
-                field("Posting Date"; "Posting Date")
-                {
-                }
-                field("G/L Account"; "G/L Account")
-                {
-                }
-                field("Fiscal Year"; "Fiscal Year")
-                {
-                }
-                field("Fiscal Period"; "Fiscal Period")
-                {
-                }
-                field("Accounting Period"; "Accounting Period")
-                {
-                }
-                field("Cost Center"; "Cost Center")
-                {
-                }
-                field("Currency Code"; "Currency Code")
-                {
-                }
-                field("Amount (LCY)"; "Amount (LCY)")
-                {
-                }
-                field("Amount Base (LCY)"; "Amount Base (LCY)")
-                {
-                }
-                field("Posting Description"; "Posting Description")
-                {
-                }
-                field("Created on/at"; "Created on/at")
-                {
-                }
+                field("Document Date"; "Document Date") { }
+                field("Posting Date"; "Posting Date") { }
+                field("G/L Account"; "G/L Account") { }
+                field("Fiscal Year"; "Fiscal Year") { }
+                field("Fiscal Period"; "Fiscal Period") { }
+                field("Accounting Period"; "Accounting Period") { }
+                field("Cost Center"; "Cost Center") { }
+                field("Currency Code"; "Currency Code") { }
+                field("Amount (LCY)"; "Amount (LCY)") { }
+                field("Amount Base (LCY)"; "Amount Base (LCY)") { }
+                field("Posting Description"; "Posting Description") { }
+                field("Created on/at"; "Created on/at") { }
             }
         }
     }
@@ -90,7 +60,7 @@ page 50201 "HISIncoming SAP G/L Data List"
                 PromotedCategory = Category4;
                 PromotedIsBig = true;
                 RunObject = Page "SAP Inc. G/L Data Error Log";
-                RunPageLink = "G/L Data Transaction No." = FIELD ("Transaction No.");
+                RunPageLink = "G/L Data Transaction No." = FIELD("Transaction No.");
             }
         }
         area(processing)

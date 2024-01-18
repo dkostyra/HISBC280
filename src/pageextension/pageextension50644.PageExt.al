@@ -7,7 +7,7 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
     // ---------------------------------------------------------------
     // 001 2021-11-23  stw     0255         Fields added:
     //                                       - "Job No."
-    //                                       - "Finish Entry"
+    //                                       - HISFinishEntry
     //                         0279         Field added: "Purchase Order Type"
     //                         284          Add Workflow SubPage + Code to Load.
     //                         552          Add FilePlan
@@ -37,7 +37,7 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
     // 004 HIS174  2021-01-22  DAKO    200043145    New Field "Gen. Bus. Posting Group"
     // 005 HIS267  2021-05-25  DAKO    200050745    New Field "Payment Bank Code"
     // 006 HIS     2021-11-10  DAKO    (stw 552)    Add FilePlan
-    // 006 HIS375  2022-01-27  DAKO    HIS375       New page Actions "Finish Entry", "Edit", Action Group "Approval" Visible=FALSE
+    // 006 HIS375  2022-01-27  DAKO    HIS375       New page Actions HISFinishEntry, "Edit", Action Group "Approval" Visible=FALSE
     // 007 HIS390  2022-02-10  DAKO    200066614    New Page Action "Equipment"
     // 008 HIS     2023-02-14  DAKO    200090812    New Page Action Carry out Position Numbering
     layout
@@ -80,7 +80,7 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
             {
                 Description = 'KVS New';
             }
-            field(HISControl50014; "Finish Entry")
+            field(HISControl50014; HISFinishEntry)
             {
                 Description = 'KVS New';
             }
@@ -117,21 +117,11 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
                 {
                     Editable = false;
                 }
-                field("HISaWF Amount"; "aWF Amount")
-                {
-                }
-                field("HISaWF Status Code"; "aWF Status Code")
-                {
-                }
-                field("HISaWF Status Name"; "aWF Status Name")
-                {
-                }
-                field("HISaWF Work Package Code"; "aWF Work Package Code")
-                {
-                }
-                field("HISaWF Part Project Leader"; "aWF Part Project Leader")
-                {
-                }
+                field("HISaWF Amount"; "aWF Amount") { }
+                field("HISaWF Status Code"; "aWF Status Code") { }
+                field("HISaWF Status Name"; "aWF Status Name") { }
+                field("HISaWF Work Package Code"; "aWF Work Package Code") { }
+                field("HISaWF Part Project Leader"; "aWF Part Project Leader") { }
             }
         }
         addafter("Prices Including VAT")
@@ -161,7 +151,7 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
             {
                 Caption = 'Workflow Tasks';
                 Enabled = ToDoGrpEnabled;
-                SubPageView = WHERE ("Show Record" = CONST (true));
+                SubPageView = WHERE("Show Record" = CONST(true));
                 Visible = ToDoGrpEnabled;
             }
         }
@@ -219,7 +209,7 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
                     begin
                         // HIS.DAKO++
                         if bFinishEntry then begin
-                            Validate("Finish Entry", true);
+                            Validate(HISFinishEntry, true);
                             Modify;
                         end;
                         // HIS.DAKO--
@@ -240,7 +230,7 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
                             TestField(Status, Status::Open);
                             if not CurrPage.Editable then
                                 Error(HIS_EditModeFirstErr);
-                            Validate("Finish Entry", false);
+                            Validate(HISFinishEntry, false);
                         end;
                         // HIS.DAKO--
                     end;
@@ -360,8 +350,8 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
 
                 trigger OnAction()
                 var
-                    irEq: Record Equipment;
-                    ifEq: Page "Equipment List";
+                    irEq: Record HISEquipment;
+                    ifEq: Page "HISEquipment List";
                     irPurchLine: Record "Purchase Line";
                     irPurchLineRel: Record "CDC Purchase Line Relationship";
                 begin
@@ -407,181 +397,181 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
         HIS_EditModeFirstErr: Label 'Please switch to Edit Mode first.';
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CalculateCurrentShippingAndPayToOption;
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    CalculateCurrentShippingAndPayToOption;
 
-        ApprovalFlowCode := PurchHeaderDCInfo.GetApprovalFlowCode(Rec);
-        ApprovalFlowCodeEditable := CurrPage.Editable;
-        UpdateAmounts;
-        EnableFields;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..6
-        // START KVS001.stw
-        LoadExpandedView;
-        // STOP KVS001.stw
+    ApprovalFlowCode := PurchHeaderDCInfo.GetApprovalFlowCode(Rec);
+    ApprovalFlowCodeEditable := CurrPage.Editable;
+    UpdateAmounts;
+    EnableFields;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..6
+    // START KVS001.stw
+    LoadExpandedView;
+    // STOP KVS001.stw
 
-        // START ECM001.stw
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Modification on "OnInit".
-
-        //trigger OnInit()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        JobQueuesUsed := PurchasesPayablesSetup.JobQueueActive;
-        SetExtDocNoMandatoryCondition;
-        ShowShippingOptionsWithLocation := ApplicationAreaMgmtFacade.IsLocationEnabled or ApplicationAreaMgmtFacade.IsAllDisabled;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..3
-
-        // HIS375.DAKO++
-        PurchasesPayablesSetup.Get();
-        bFinishEntry := PurchasesPayablesSetup."Use Finish Entry";
-        // HIS375.DAKO--
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnNextRecord".
+    //Unsupported feature: Code Modification on "OnInit".
 
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger OnInit()
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    JobQueuesUsed := PurchasesPayablesSetup.JobQueueActive;
+    SetExtDocNoMandatoryCondition;
+    ShowShippingOptionsWithLocation := ApplicationAreaMgmtFacade.IsLocationEnabled or ApplicationAreaMgmtFacade.IsAllDisabled;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..3
 
-
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
-
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    // HIS375.DAKO++
+    PurchasesPayablesSetup.Get();
+    bFinishEntry := PurchasesPayablesSetup."Use Finish Entry";
+    // HIS375.DAKO--
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetDocNoVisible;
-
-        if not DCSetup.Get then
-        #4..18
-
-        ShowApproval := DCApprovalsBridge.IsPurchApprovalEnabledDocType("Document Type");
-        ActivateFields;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..21
-
-        // START KVS001.stw
-        PurchasesPayablesSetupLoc.Get;
-        ToDoGrpEnabled := PurchasesPayablesSetupLoc."Show Workflows Invoice";
-        // STOP KVS001.stw
-
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "Post(PROCEDURE 4)".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //procedure Post();
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        if ApplicationAreaMgmtFacade.IsFoundationEnabled then
-          LinesInstructionMgt.PurchaseCheckAllLinesHaveQuantityAssigned(Rec);
-
-        #4..16
-          PurchInvHeader.SetRange("Pre-Assigned No.","No.");
-          PurchInvHeader.SetRange("Order No.",'');
-          if PurchInvHeader.FindFirst then
-            PAGE.Run(PAGE::"Posted Purchase Invoice",PurchInvHeader);
-        end else
-          if InstructionMgt.IsEnabled(InstructionMgt.ShowPostedConfirmationMessageCode) then
-            ShowPostedConfirmationMessage;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..19
-            // START KVS003.stw
-            // PAGE.RUN(PAGE::"Posted Purchase Invoice",PurchInvHeader);
-            OpenPostedPurchInvoice(PurchInvHeader);
-            // STOP KVS003.stw
-        #21..23
-        */
-        //end;
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "ShowPostedConfirmationMessage(PROCEDURE 13)".
+    //Unsupported feature: Code Modification on "OnOpenPage".
 
-        //procedure ShowPostedConfirmationMessage();
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        PurchInvHeader.SetRange("Pre-Assigned No.","No.");
-        PurchInvHeader.SetRange("Order No.",'');
-        if PurchInvHeader.FindFirst then
-          if InstructionMgt.ShowConfirm(StrSubstNo(OpenPostedPurchaseInvQst,PurchInvHeader."No."),
-               InstructionMgt.ShowPostedConfirmationMessageCode)
-          then
-            PAGE.Run(PAGE::"Posted Purchase Invoice",PurchInvHeader);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..6
-            // START KVS003.stw
-            // PAGE.RUN(PAGE::"Posted Purchase Invoice",PurchInvHeader);
-            OpenPostedPurchInvoice(PurchInvHeader);
-            // STOP KVS003.stw
-        */
-        //end;
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetDocNoVisible;
+
+    if not DCSetup.Get then
+    #4..18
+
+    ShowApproval := DCApprovalsBridge.IsPurchApprovalEnabledDocType("Document Type");
+    ActivateFields;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..21
+
+    // START KVS001.stw
+    PurchasesPayablesSetupLoc.Get;
+    ToDoGrpEnabled := PurchasesPayablesSetupLoc."Show Workflows Invoice";
+    // STOP KVS001.stw
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
+    // STOP ECM001.stw
+    */
+    //end;
+
+
+    //Unsupported feature: Code Modification on "Post(PROCEDURE 4)".
+
+    //procedure Post();
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    if ApplicationAreaMgmtFacade.IsFoundationEnabled then
+      LinesInstructionMgt.PurchaseCheckAllLinesHaveQuantityAssigned(Rec);
+
+    #4..16
+      PurchInvHeader.SetRange("Pre-Assigned No.","No.");
+      PurchInvHeader.SetRange("Order No.",'');
+      if PurchInvHeader.FindFirst then
+        PAGE.Run(PAGE::"Posted Purchase Invoice",PurchInvHeader);
+    end else
+      if InstructionMgt.IsEnabled(InstructionMgt.ShowPostedConfirmationMessageCode) then
+        ShowPostedConfirmationMessage;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..19
+        // START KVS003.stw
+        // PAGE.RUN(PAGE::"Posted Purchase Invoice",PurchInvHeader);
+        OpenPostedPurchInvoice(PurchInvHeader);
+        // STOP KVS003.stw
+    #21..23
+    */
+    //end;
+
+
+    //Unsupported feature: Code Modification on "ShowPostedConfirmationMessage(PROCEDURE 13)".
+
+    //procedure ShowPostedConfirmationMessage();
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    PurchInvHeader.SetRange("Pre-Assigned No.","No.");
+    PurchInvHeader.SetRange("Order No.",'');
+    if PurchInvHeader.FindFirst then
+      if InstructionMgt.ShowConfirm(StrSubstNo(OpenPostedPurchaseInvQst,PurchInvHeader."No."),
+           InstructionMgt.ShowPostedConfirmationMessageCode)
+      then
+        PAGE.Run(PAGE::"Posted Purchase Invoice",PurchInvHeader);
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..6
+        // START KVS003.stw
+        // PAGE.RUN(PAGE::"Posted Purchase Invoice",PurchInvHeader);
+        OpenPostedPurchInvoice(PurchInvHeader);
+        // STOP KVS003.stw
+    */
+    //end;
 
     local procedure _KVSF_()
     begin

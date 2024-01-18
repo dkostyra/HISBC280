@@ -11,12 +11,8 @@ xmlport 50049 "HISImport/Export Roles KVS"
             {
                 RequestFilterFields = "Role ID";
                 XmlName = 'UserRole';
-                fieldelement(RoleID; "Permission Set"."Role ID")
-                {
-                }
-                fieldelement(Name; "Permission Set".Name)
-                {
-                }
+                fieldelement(RoleID; "Permission Set"."Role ID") { }
+                fieldelement(Name; "Permission Set".Name) { }
             }
         }
     }

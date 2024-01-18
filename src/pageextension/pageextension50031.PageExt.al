@@ -285,7 +285,7 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
 
                 trigger OnAction()
                 var
-                    EquipmentLoc: Record Equipment;
+                    EquipmentLoc: Record HISEquipment;
                 begin
                     // HIS215.DAKO++
                     EquipmentLoc.InsertFromPurchOrder(Rec);
@@ -318,19 +318,19 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnNewRecord".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnNewRecord".
 
-        //trigger (Variable: ApplicationAreaMgmtFacade)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger (Variable: ApplicationAreaMgmtFacade)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        //Unsupported feature: Property Modification (Name) on "OnAfterValidateShortcutDimCode(PROCEDURE 27).PurchaseLine(Parameter 1000)".
+    //Unsupported feature: Property Modification (Name) on "OnAfterValidateShortcutDimCode(PROCEDURE 27).PurchaseLine(Parameter 1000)".
 
 
-        //Unsupported feature: Property Modification (Name) on "OnAfterValidateShortcutDimCode(PROCEDURE 27).ShortcutDimCode(Parameter 1001)".
+    //Unsupported feature: Property Modification (Name) on "OnAfterValidateShortcutDimCode(PROCEDURE 27).ShortcutDimCode(Parameter 1001)".
 
 }
 

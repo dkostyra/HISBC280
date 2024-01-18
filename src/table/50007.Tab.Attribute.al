@@ -1,15 +1,8 @@
 table 50007 HISAttribute
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS027  2019-11-12  DAKO    100046691/947 New.
-
     Caption = 'Attribute';
-    DrillDownPageID = Attributes;
-    LookupPageID = Attributes;
+    DrillDownPageID = HISAttributes;
+    LookupPageID = HISAttributes;
 
     fields
     {

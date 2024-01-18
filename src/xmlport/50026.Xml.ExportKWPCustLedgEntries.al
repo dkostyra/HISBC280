@@ -24,10 +24,8 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
             tableelement("Export KWP"; "Export KWP")
             {
                 XmlName = 'ExportKWP';
-                SourceTableView = SORTING ("Export No.", "Invoice No.") ORDER(Ascending) WHERE (Exported = CONST (false));
-                fieldelement(Kontonummer; "Export KWP"."Account No.")
-                {
-                }
+                SourceTableView = SORTING("Export No.", "Invoice No.") ORDER(Ascending) WHERE(Exported = CONST(false));
+                fieldelement(Kontonummer; "Export KWP"."Account No.") { }
                 textelement(invno)
                 {
                     XmlName = 'Rechnungsnummer';
@@ -57,18 +55,10 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
                         DueDate := DateFormat("Export KWP"."Due Date");
                     end;
                 }
-                fieldelement(Gegenkonto; "Export KWP"."Bal. Account No.")
-                {
-                }
-                fieldelement(BetragSoll; "Export KWP"."Debit Amount")
-                {
-                }
-                fieldelement(BetragHaben; "Export KWP"."Credit Amount")
-                {
-                }
-                fieldelement(Saldo; "Export KWP"."Remaining Amount")
-                {
-                }
+                fieldelement(Gegenkonto; "Export KWP"."Bal. Account No.") { }
+                fieldelement(BetragSoll; "Export KWP"."Debit Amount") { }
+                fieldelement(BetragHaben; "Export KWP"."Credit Amount") { }
+                fieldelement(Saldo; "Export KWP"."Remaining Amount") { }
                 textelement(shsaldo)
                 {
                     XmlName = 'SHSaldo';
@@ -130,9 +120,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
                         txtDummy5 := TextFormat(txtDummy5);
                     end;
                 }
-                fieldelement(Faellig; "Export KWP"."Days Overdue")
-                {
-                }
+                fieldelement(Faellig; "Export KWP"."Days Overdue") { }
                 textelement(docno)
                 {
                     XmlName = 'Belegnummer';
@@ -164,9 +152,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
                             Descr := EmptyText;
                     end;
                 }
-                fieldelement(UstSatz; "Export KWP"."VAT Percent")
-                {
-                }
+                fieldelement(UstSatz; "Export KWP"."VAT Percent") { }
                 textelement(txtdummy7)
                 {
                     XmlName = 'Vorlauf';
@@ -182,9 +168,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
                 {
                     XmlName = 'BSNummer';
                 }
-                fieldelement(AusgleichsKZ; "Export KWP"."Balance Indicator")
-                {
-                }
+                fieldelement(AusgleichsKZ; "Export KWP"."Balance Indicator") { }
 
                 trigger OnAfterGetRecord()
                 begin
@@ -242,8 +226,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
         txtDummy8 := '';
     end;
 
-    [Scope('Internal')]
-    procedure SetExportID(ExportID: Integer)
+    internal procedure SetExportID(ExportID: Integer)
     begin
         GlobalExportID := ExportID;
     end;

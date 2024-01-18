@@ -64,15 +64,9 @@ report 50078 "HIS Payment Advice"
                 DataItemLink = "Gen. Journal Template" = FIELD("Journal Template Name"), "Gen. Journal Batch" = FIELD("Journal Batch Name");
                 DataItemTableView = SORTING("Gen. Journal Template", "Gen. Journal Batch", "Gen. Journal Line");
                 RequestFilterFields = "Gen. Journal Line", "Account No.", "Print Payment Advice";
-                column(Payment_Proposal_Head_Gen__Journal_Template; "Gen. Journal Template")
-                {
-                }
-                column(Payment_Proposal_Head_Gen__Journal_Batch; "Gen. Journal Batch")
-                {
-                }
-                column(Payment_Proposal_Head_Gen__Journal_Line; "Gen. Journal Line")
-                {
-                }
+                column(Payment_Proposal_Head_Gen__Journal_Template; "Gen. Journal Template") { }
+                column(Payment_Proposal_Head_Gen__Journal_Batch; "Gen. Journal Batch") { }
+                column(Payment_Proposal_Head_Gen__Journal_Line; "Gen. Journal Line") { }
                 dataitem(PageLoop; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -847,8 +841,7 @@ report 50078 "HIS Payment Advice"
         SEPAFooterText: Label 'This letter was generated automatically and is valid without a signature.';
         SEPAHeaderText: ;
 
-    [Scope('Internal')]
-    procedure hFormat(InVar: Variant; ClassRight: Boolean): Text[200]
+    internal procedure hFormat(InVar: Variant; ClassRight: Boolean): Text[200]
     begin
         if ClassRight then
             exit('<td class="dec">' + Format(InVar) + '</td>')
@@ -856,14 +849,12 @@ report 50078 "HIS Payment Advice"
             exit('<td>' + Format(InVar) + '</td>');
     end;
 
-    [Scope('Internal')]
-    procedure hDecimal(InVar: Decimal): Text[80]
+    internal procedure hDecimal(InVar: Decimal): Text[80]
     begin
         exit('<td class="dec">' + Format(InVar, 0, '<Precision,2><Sign><Integer Thousand><Decimals>') + '</td>');
     end;
 
-    [Scope('Internal')]
-    procedure hHeader()
+    internal procedure hHeader()
     begin
         HTMLFile.Write(DOCTYPE);
         HTMLFile.Write('<html>');
@@ -891,15 +882,13 @@ report 50078 "HIS Payment Advice"
         HTMLFile.Write('<body>');
     end;
 
-    [Scope('Internal')]
-    procedure hFooter()
+    internal procedure hFooter()
     begin
         HTMLFile.Write('</body>');
         HTMLFile.Write('</html>');
     end;
 
-    [Scope('Internal')]
-    procedure hPageHeader()
+    internal procedure hPageHeader()
     var
         i: Integer;
     begin
@@ -963,8 +952,7 @@ report 50078 "HIS Payment Advice"
         HTMLFile.Write(Line);
     end;
 
-    [Scope('Internal')]
-    procedure hPageFooter()
+    internal procedure hPageFooter()
     begin
         if not hDone then begin
             Line := '<tr>' +
@@ -992,8 +980,7 @@ report 50078 "HIS Payment Advice"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure HTML(TextVar: Text[1000]) ExitStr: Text[1024]
+    internal procedure HTML(TextVar: Text[1000]) ExitStr: Text[1024]
     var
         i: Integer;
         Pos: Integer;
@@ -1064,8 +1051,7 @@ report 50078 "HIS Payment Advice"
         ExitStr := TextVar;
     end;
 
-    [Scope('Internal')]
-    procedure SetData(PDF_PaymentProposal: Record "OPP Payment Proposal"; PDF_PaymentProposalHead: Record "OPP Payment Proposal Head"; PDF_FaxNr: Boolean)
+    internal procedure SetData(PDF_PaymentProposal: Record "OPP Payment Proposal"; PDF_PaymentProposalHead: Record "OPP Payment Proposal Head"; PDF_FaxNr: Boolean)
     begin
         "OPP Payment Proposal" := PDF_PaymentProposal;
         "OPP Payment Proposal Head" := PDF_PaymentProposalHead;

@@ -35,12 +35,8 @@ page 50204 "HISIncoming HR Data Error List"
                 {
                     Visible = false;
                 }
-                field("Inc. HR Data Accounting Unit"; "Inc. HR Data Accounting Unit")
-                {
-                }
-                field("Inc. HR Data Line No."; "Inc. HR Data Line No.")
-                {
-                }
+                field("Inc. HR Data Accounting Unit"; "Inc. HR Data Accounting Unit") { }
+                field("Inc. HR Data Line No."; "Inc. HR Data Line No.") { }
             }
         }
     }

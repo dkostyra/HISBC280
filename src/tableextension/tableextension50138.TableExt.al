@@ -93,7 +93,7 @@ tableextension 50138 HIStableextension50138 extends "KVSPSA Job BudgetLine Templ
             Caption = 'Effort Type Code';
             DataClassification = ToBeClassified;
             Description = 'KVS001.stw';
-            TableRelation = "Effort Type";
+            TableRelation = "HISEffort Type";
         }
     }
 }

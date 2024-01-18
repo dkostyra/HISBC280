@@ -234,7 +234,7 @@ report 50081 "HIS Purchase - Order"
                         trigger OnAfterGetRecord()
                         begin
                             if Number = 1 then
-                                PurchLine.FindSet(false, false)
+                                PurchLine.FINDSET(FALSE)
                             else
                                 PurchLine.Next;
                             DocLine := PurchLine;
@@ -410,7 +410,7 @@ report 50081 "HIS Purchase - Order"
                         trigger OnAfterGetRecord()
                         begin
                             if Number = 1 then begin
-                                if not PrepmtInvBuf.FindSet(false, false) then
+                                if not PrepmtInvBuf.FINDSET(FALSE) then
                                     CurrReport.Break;
                             end else
                                 if PrepmtInvBuf.Next = 0 then
@@ -939,8 +939,7 @@ report 50081 "HIS Purchase - Order"
         [InDataSet]
         isWebClient: Boolean;
 
-    [Scope('Internal')]
-    procedure InitializeRequest(NoOfCopiesFrom: Integer; ShowInternalInfoFrom: Boolean; ArchiveDocumentFrom: Boolean; LogInteractionFrom: Boolean; PrintFrom: Boolean)
+    internal procedure InitializeRequest(NoOfCopiesFrom: Integer; ShowInternalInfoFrom: Boolean; ArchiveDocumentFrom: Boolean; LogInteractionFrom: Boolean; PrintFrom: Boolean)
     begin
         NoOfCopies := NoOfCopiesFrom;
         ShowInternalInfo := ShowInternalInfoFrom;
@@ -949,27 +948,23 @@ report 50081 "HIS Purchase - Order"
         PrintOutput := PrintFrom;
     end;
 
-    [Scope('Internal')]
-    procedure SetProcessingMode(ModePar: Option)
+    internal procedure SetProcessingMode(ModePar: Option)
     begin
         ProcessingMode := ModePar;
     end;
 
-    [Scope('Internal')]
-    procedure SetOutputMode(ModePar: Option)
+    internal procedure SetOutputMode(ModePar: Option)
     begin
         // Default,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML
         OutputMode := ModePar;
     end;
 
-    [Scope('Internal')]
-    procedure SetOutFileName(OutFilePar: Text)
+    internal procedure SetOutFileName(OutFilePar: Text)
     begin
         OutputFileName := OutFilePar;
     end;
 
-    [Scope('Internal')]
-    procedure PrintReport(OutputModePar: Option Default,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML; SalesHeaderPar: RecordRef; FileNamePar: Text)
+    internal procedure PrintReport(OutputModePar: Option Default,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML; SalesHeaderPar: RecordRef; FileNamePar: Text)
     begin
         ReportPrint.SetProcessingMode(ProcessingMode::Print);
         ReportPrint.SetOutputMode(OutputModePar);
@@ -977,21 +972,18 @@ report 50081 "HIS Purchase - Order"
         ReportPrint.Print('', '', SalesHeaderPar);
     end;
 
-    [Scope('Internal')]
-    procedure InitLogInteraction()
+    internal procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractTmplCode(13) <> '';
     end;
 
-    [Scope('Internal')]
-    procedure GetOutputMode() OutputModeLoc: Text
+    internal procedure GetOutputMode() OutputModeLoc: Text
     begin
         OutputModeLoc := Format(OutputMode);
         exit(OutputModeLoc);
     end;
 
-    [Scope('Internal')]
-    procedure InitOptions(OptionNamePar: Text)
+    internal procedure InitOptions(OptionNamePar: Text)
     begin
         // start kfw002.tmi + kfw005.tmi
         // Initialize Option settings

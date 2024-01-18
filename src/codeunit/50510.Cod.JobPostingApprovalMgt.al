@@ -16,8 +16,7 @@ codeunit 50510 "HISJob Posting Approval Mgt."
     begin
     end;
 
-    [Scope('Internal')]
-    procedure IsJobPostingAllowed(JobNoPar: Code[20]; PostingDatePar: Date)
+    internal procedure IsJobPostingAllowed(JobNoPar: Code[20]; PostingDatePar: Date)
     var
         JobLoc: Record Job;
         C_NoPostingAllowedErr: Label 'For the job %1 no further postings after %2 are allowed.';
@@ -50,7 +49,7 @@ codeunit 50510 "HISJob Posting Approval Mgt."
             PurchaseLineLoc.SetRange("Document Type", Rec."Document Type");
             PurchaseLineLoc.SetRange("Document No.", Rec."No.");
             PurchaseLineLoc.SetFilter("Job No.", '<>%1', '');
-            if PurchaseLineLoc.FindSet(false, false) then begin
+            if PurchaseLineLoc.FINDSET(FALSE) then begin
                 repeat
                     IsJobPostingAllowed(PurchaseLineLoc."Job No.", Rec."Posting Date");
                 until PurchaseLineLoc.Next = 0;
@@ -115,8 +114,7 @@ codeunit 50510 "HISJob Posting Approval Mgt."
         IsJobPostingAllowed(Rec."Job No./Customer", Rec."Departure Date");
     end;
 
-    [Scope('Internal')]
-    procedure IsJobDeactivated(JobNoPar: Code[20])
+    internal procedure IsJobDeactivated(JobNoPar: Code[20])
     var
         UserSetup: Record "User Setup";
         JobLoc: Record Job;

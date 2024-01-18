@@ -19,40 +19,20 @@ page 50207 "HISPayroll Data Buffer List"
         {
             repeater(Group)
             {
-                field("Line No."; "Line No.")
-                {
-                }
-                field("Pay Type"; "Pay Type")
-                {
-                }
-                field("Employee No."; "Employee No.")
-                {
-                }
-                field("Date"; Date)
-                {
-                }
-                field(Value; Value)
-                {
-                }
-                field(Cancelled; Cancelled)
-                {
-                }
-                field("Cancel Date"; "Cancel Date")
-                {
-                }
-                field("Cancel Time"; "Cancel Time")
-                {
-                }
-                field("In Period"; "In Period")
-                {
-                }
+                field("Line No."; "Line No.") { }
+                field("Pay Type"; "Pay Type") { }
+                field("Employee No."; "Employee No.") { }
+                field("Date"; Date) { }
+                field(Value; Value) { }
+                field(Cancelled; Cancelled) { }
+                field("Cancel Date"; "Cancel Date") { }
+                field("Cancel Time"; "Cancel Time") { }
+                field("In Period"; "In Period") { }
                 field("Record Origin"; "Record Origin")
                 {
                     Editable = false;
                 }
-                field(Comment; Comment)
-                {
-                }
+                field(Comment; Comment) { }
             }
         }
     }

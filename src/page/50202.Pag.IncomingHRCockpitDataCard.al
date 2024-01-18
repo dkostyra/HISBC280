@@ -23,26 +23,16 @@ page 50202 "Incoming HR Cockpit Data Card"
         {
             group(Allgemein)
             {
-                field("Entry No."; "Entry No.")
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field(Status; Status)
-                {
-                }
-                field("Qty. Errors"; "Qty. Errors")
-                {
-                }
-                field("Created on/at"; "Created on/at")
-                {
-                }
+                field("Entry No."; "Entry No.") { }
+                field(Description; Description) { }
+                field(Status; Status) { }
+                field("Qty. Errors"; "Qty. Errors") { }
+                field("Created on/at"; "Created on/at") { }
             }
             part(Control50006; "Incoming HR Cockpit Data Subf.")
             {
-                SubPageLink = "Inc. G/L Data Header Entry No." = FIELD ("Entry No.");
-                SubPageView = SORTING ("Inc. G/L Data Header Entry No.", "Line No.");
+                SubPageLink = "Inc. G/L Data Header Entry No." = FIELD("Entry No.");
+                SubPageView = SORTING("Inc. G/L Data Header Entry No.", "Line No.");
             }
         }
     }
@@ -59,7 +49,7 @@ page 50202 "Incoming HR Cockpit Data Card"
                 PromotedCategory = Category4;
                 PromotedIsBig = true;
                 RunObject = Page "Incoming HR Data Error List";
-                RunPageLink = "Inc. HR Data Header Entry No." = FIELD ("Entry No.");
+                RunPageLink = "Inc. HR Data Header Entry No." = FIELD("Entry No.");
             }
         }
         area(processing)

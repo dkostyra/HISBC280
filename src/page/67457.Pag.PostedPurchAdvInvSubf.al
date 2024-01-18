@@ -235,26 +235,22 @@ page 67457 "Posted Purch. Adv.Inv. Subf."
         [InDataSet]
         PrintBold: Boolean;
 
-    [Scope('Internal')]
-    procedure _ShowDimensions()
+    internal procedure _ShowDimensions()
     begin
         Rec.ShowDimensions;
     end;
 
-    [Scope('Internal')]
-    procedure ShowDimensions()
+    internal procedure ShowDimensions()
     begin
         Rec.ShowDimensions;
     end;
 
-    [Scope('Internal')]
-    procedure _ShowItemTrackingLines()
+    internal procedure _ShowItemTrackingLines()
     begin
         Rec.ShowItemTrackingLines;
     end;
 
-    [Scope('Internal')]
-    procedure ShowItemTrackingLines()
+    internal procedure ShowItemTrackingLines()
     begin
         Rec.ShowItemTrackingLines;
     end;
@@ -283,13 +279,11 @@ page 67457 "Posted Purch. Adv.Inv. Subf."
         //stop psa05.rd
     end;
 
-    [Scope('Internal')]
-    procedure _KFW_()
+    internal procedure _KFW_()
     begin
     end;
 
-    [Scope('Internal')]
-    procedure ShowPostPurchDocText(positionPar: Option Beginning,Ending)
+    internal procedure ShowPostPurchDocText(positionPar: Option Beginning,Ending)
     begin
         // Start kfw03.MS
         PurchasePostLib.ShowPostPurchDocTextLines(

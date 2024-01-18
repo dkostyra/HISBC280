@@ -22,13 +22,13 @@ tableextension 50003 HIStableextension50003 extends Location
             trigger OnValidate()
             begin
                 // START HIS001.stw
-                CalcFields("Responsible Name");
+                CalcFields("HISResponsible Name");
                 // STOP HIS001.stw
             end;
         }
         field(50001; "HISResponsible Name"; Text[100])
         {
-            CalcFormula = Lookup (Resource.Name WHERE ("No." = FIELD ("Responsible No.")));
+            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISResponsible No.")));
             Caption = 'Responsible Name';
             Editable = false;
             FieldClass = FlowField;
@@ -41,14 +41,14 @@ tableextension 50003 HIStableextension50003 extends Location
 
             trigger OnValidate()
             var
-                Equipment: Record Equipment;
+                Equipment: Record HISEquipment;
             begin
                 // START HIS001.stw
-                CalcFields("Whse. Clerk Name");
+                CalcFields("HISWhse. Clerk Name");
                 // STOP HIS001.stw
 
                 Equipment.SetRange("Location Code", Code);
-                Equipment.SetRange(Responsible, xRec."Whse. Clerk No.");
+                Equipment.SetRange(Responsible, xRec."HISWhse. Clerk No.");
                 Equipment.SetRange(Status, Equipment.Status::ready);
                 if Equipment.FindSet(true) then begin
                     repeat
@@ -60,7 +60,7 @@ tableextension 50003 HIStableextension50003 extends Location
         }
         field(50003; "HISWhse. Clerk Name"; Text[100])
         {
-            CalcFormula = Lookup (Resource.Name WHERE ("No." = FIELD ("Whse. Clerk No.")));
+            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISWhse. Clerk No.")));
             Caption = 'Warehouse Clerk Name';
             Editable = false;
             FieldClass = FlowField;

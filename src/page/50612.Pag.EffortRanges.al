@@ -18,15 +18,9 @@ page 50612 "HISEffort Ranges"
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field(Sequence; Sequence)
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
+                field(Sequence; Sequence) { }
             }
         }
         area(factboxes)

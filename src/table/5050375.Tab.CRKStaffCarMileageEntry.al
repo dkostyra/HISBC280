@@ -45,7 +45,7 @@ table 5050375 "HISCRK Staff Car Mileage Entry"
         field(4000; "Staff Car"; Code[20])
         {
             Caption = 'Staff Car';
-            TableRelation = "CRK Voucher Type" WHERE (Category = CONST ("Staff Car"));
+            TableRelation = "CRK Voucher Type" WHERE(Category = CONST("Staff Car"));
         }
         field(4010; "Drive Type"; Option)
         {
@@ -55,7 +55,7 @@ table 5050375 "HISCRK Staff Car Mileage Entry"
         }
         field(4020; "Staff Car Description"; Text[50])
         {
-            CalcFormula = Lookup ("CRK Voucher Type".Description WHERE ("No." = FIELD ("Staff Car")));
+            CalcFormula = Lookup("CRK Voucher Type".Description WHERE("No." = FIELD("Staff Car")));
             Caption = 'Staff Car Description';
             Editable = false;
             FieldClass = FlowField;
@@ -105,8 +105,7 @@ table 5050375 "HISCRK Staff Car Mileage Entry"
         "Created By" := CopyStr(UserId(), 1, MaxStrLen("Created By"));
     end;
 
-    [Scope('Internal')]
-    procedure InsertNewEntryFromPartAccountLine(pPartAccountLine: Record "CRK Part Account Line"; pPosted: Boolean)
+    internal procedure InsertNewEntryFromPartAccountLine(pPartAccountLine: Record "CRK Part Account Line"; pPosted: Boolean)
     var
         lOtherTableHooks: Codeunit "CRK Other Table Hooks";
     begin

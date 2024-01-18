@@ -26,54 +26,22 @@ page 5408960 "HISECMBridge Job List"
         {
             repeater(Group)
             {
-                field("No."; "No.")
-                {
-                }
-                field(Company; Company)
-                {
-                }
-                field(DocumentID; DocumentID)
-                {
-                }
-                field(Definition; Definition)
-                {
-                }
-                field(FieldmappingNo; FieldmappingNo)
-                {
-                }
-                field(IsRevision; IsRevision)
-                {
-                }
-                field(Status; Status)
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field(DMSUID; DMSUID)
-                {
-                }
-                field(MultipleArchiving; MultipleArchiving)
-                {
-                }
-                field("Table Name"; "Table Name")
-                {
-                }
-                field("Record Position"; "Record Position")
-                {
-                }
-                field(CreationDate; CreationDate)
-                {
-                }
-                field(CreationTime; CreationTime)
-                {
-                }
-                field(User; User)
-                {
-                }
-                field(ServerUrl; ServerUrl)
-                {
-                }
+                field("No."; "No.") { }
+                field(Company; Company) { }
+                field(DocumentID; DocumentID) { }
+                field(Definition; Definition) { }
+                field(FieldmappingNo; FieldmappingNo) { }
+                field(IsRevision; IsRevision) { }
+                field(Status; Status) { }
+                field(Description; Description) { }
+                field(DMSUID; DMSUID) { }
+                field(MultipleArchiving; MultipleArchiving) { }
+                field("Table Name"; "Table Name") { }
+                field("Record Position"; "Record Position") { }
+                field(CreationDate; CreationDate) { }
+                field(CreationTime; CreationTime) { }
+                field(User; User) { }
+                field(ServerUrl; ServerUrl) { }
             }
         }
     }

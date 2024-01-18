@@ -20,43 +20,21 @@ page 50801 "HISOutline Agreements"
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("No."; "No.")
-                {
-                }
-                field("AZ No."; "AZ No.")
-                {
-                }
-                field("BM No."; "BM No.")
-                {
-                }
-                field("Agreement Partner Type"; "Agreement Partner Type")
-                {
-                }
-                field("Customer No."; "Customer No.")
-                {
-                }
+                field("No."; "No.") { }
+                field("AZ No."; "AZ No.") { }
+                field("BM No."; "BM No.") { }
+                field("Agreement Partner Type"; "Agreement Partner Type") { }
+                field("Customer No."; "Customer No.") { }
                 field("Customer Name"; "Customer Name")
                 {
                     Visible = false;
                 }
-                field("Budget Volume"; "Budget Volume")
-                {
-                }
-                field("Max. Bonus %"; "Max. Bonus %")
-                {
-                }
-                field("Total Stock (LCY)"; "Total Stock (LCY)")
-                {
-                }
-                field("Accruals (LCY)"; "Accruals (LCY)")
-                {
-                }
-                field("Invoiced (LCY)"; "Invoiced (LCY)")
-                {
-                }
-                field("Ending Date"; "Ending Date")
-                {
-                }
+                field("Budget Volume"; "Budget Volume") { }
+                field("Max. Bonus %"; "Max. Bonus %") { }
+                field("Total Stock (LCY)"; "Total Stock (LCY)") { }
+                field("Accruals (LCY)"; "Accruals (LCY)") { }
+                field("Invoiced (LCY)"; "Invoiced (LCY)") { }
+                field("Ending Date"; "Ending Date") { }
             }
         }
         area(factboxes)

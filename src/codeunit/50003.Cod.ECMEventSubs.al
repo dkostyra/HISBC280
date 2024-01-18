@@ -1,5 +1,6 @@
-codeunit 50003 "HISECM EventSubs"
+codeunit 59998 "HISECM EventSubs"
 {
+    /* TODO ECM
     // ---------------------------------------------------------------
     // KUMAvision AG
     // ---------------------------------------------------------------
@@ -50,12 +51,12 @@ codeunit 50003 "HISECM EventSubs"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 80, 'OnAfterPostSalesDoc', '', false, true)]
-    [Scope('Internal')]
-    procedure OnAfterPostSalesDocAssignCertificateOfAchievement(var SalesHeader: Record "Sales Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; SalesShptHdrNo: Code[20]; RetRcpHdrNo: Code[20]; SalesInvHdrNo: Code[20]; SalesCrMemoHdrNo: Code[20])
+    internal procedure OnAfterPostSalesDocAssignCertificateOfAchievement(var SalesHeader: Record "Sales Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; SalesShptHdrNo: Code[20]; RetRcpHdrNo: Code[20]; SalesInvHdrNo: Code[20]; SalesCrMemoHdrNo: Code[20])
     begin
         //start KVS001.mfe
         AssignCertificateOfAchievement(SalesHeader, SalesInvHdrNo);
         //stop KVS001.mfe
     end;
+    */
 }
 

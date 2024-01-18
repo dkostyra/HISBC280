@@ -46,9 +46,7 @@ report 50047 "HISHWS_Phys. Invt. Recording"
             dataitem(PageCounter; "Integer")
             {
                 DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
-                column(COMPANYNAME; CompanyName)
-                {
-                }
+                column(COMPANYNAME; CompanyName) { }
                 column(OrderNo2_Hdr; PstPhyInvtRecHdr."Order No.")
                 {
                     IncludeCaption = true;

@@ -38,9 +38,7 @@ page 50006 "HISPurchase Line Relationships"
                 {
                     Importance = Promoted;
                 }
-                field("Related Line No."; "Related Line No.")
-                {
-                }
+                field("Related Line No."; "Related Line No.") { }
                 field("Suppress Matched Error"; "Suppress Matched Error")
                 {
                     Importance = Additional;

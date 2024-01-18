@@ -63,7 +63,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
 
     local procedure CreateUpdateForecastEntries(var JobForecastHeaderVar: Record "Job Forecast Header"; WithReleasePar: Boolean)
     var
-        JobForecastLineLoc: Record "Job Forecast Line";
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
         JobForecastDetailLineLoc: Record "Job Forecast Detail Line";
     begin
         if WithReleasePar then begin
@@ -79,7 +79,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         JobForecastLineLoc.SetRange("Job Forecast No.", JobForecastHeaderVar."No.");
         JobForecastLineLoc.SetRange(Type, JobForecastLineLoc.Type::"Work Package");
         JobForecastLineLoc.SetFilter("Work Package Code", '<>%1', '');
-        if JobForecastLineLoc.FindSet(true, false) then begin
+        if JobForecastLineLoc.FINDSET(TRUE) then begin
             repeat
                 if JobForecastLineLoc."PSP Calculation" then begin
                     CreateJobAccEntryFromPSP(JobForecastHeaderVar, JobForecastLineLoc);
@@ -87,7 +87,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
                     JobForecastDetailLineLoc.Reset;
                     JobForecastDetailLineLoc.SetRange("Job Forecast No.", JobForecastHeaderVar."No.");
                     JobForecastDetailLineLoc.SetRange("Job Forecast Line No.", JobForecastLineLoc."Line No.");
-                    if JobForecastDetailLineLoc.FindSet(true, false) then begin
+                    if JobForecastDetailLineLoc.FINDSET(TRUE) then begin
                         repeat
                             CreateJobAccEntryFromBudgetEntry(JobForecastHeaderVar, JobForecastDetailLineLoc);
                         until JobForecastDetailLineLoc.Next = 0;
@@ -97,7 +97,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         end;
     end;
 
-    local procedure CreateJobAccEntryFromPSP(var JobForecastHeaderVar: Record "Job Forecast Header"; var JobForecastLineVar: Record "Job Forecast Line")
+    local procedure CreateJobAccEntryFromPSP(var JobForecastHeaderVar: Record "Job Forecast Header"; var JobForecastLineVar: Record "KVSPSAJob Forecast Line")
     var
         JobForecastEntryLoc: Record "Job Forecast Entry";
     begin

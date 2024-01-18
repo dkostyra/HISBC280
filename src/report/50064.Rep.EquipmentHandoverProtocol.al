@@ -21,9 +21,7 @@ report 50064 "HISEquipment Handover Protocol"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(PageLoop; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -264,7 +262,7 @@ report 50064 "HISEquipment Handover Protocol"
         ShowSpareParts: Boolean;
         ShowTests: Boolean;
         ShowKFZ: Boolean;
-        EqSpareParts: Record "Equipment Spare Part";
-        EqCheckEntry: Record "Equipment Check Entry";
+        EqSpareParts: Record "HISEquipment Spare Part";
+        EqCheckEntry: Record "HISEquipment Check Entry";
 }
 

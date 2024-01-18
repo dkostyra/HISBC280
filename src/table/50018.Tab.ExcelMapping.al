@@ -78,8 +78,8 @@ table 50018 "HISExcel Mapping"
 
             trigger OnValidate()
             var
-                ExHeader: Record "Excel Mapping Header";
-                lExMap: Record "Excel Mapping";
+                ExHeader: Record "HISExcel Mapping Header";
+                lExMap: Record "HISExcel Mapping";
             begin
                 ExHeader.Get("Report No.");
                 if "Source Table No." = ExHeader."Main Table No." then begin
@@ -232,7 +232,7 @@ table 50018 "HISExcel Mapping"
 
             trigger OnValidate()
             var
-                lExMap: Record "Excel Mapping";
+                lExMap: Record "HISExcel Mapping";
             begin
                 if "Related to Position" = 0 then
                     Indent := 0;
@@ -399,7 +399,7 @@ table 50018 "HISExcel Mapping"
 
     local procedure LookUpRelated(): Integer
     var
-        lExMap: Record "Excel Mapping";
+        lExMap: Record "HISExcel Mapping";
         lRecRef: RecordRef;
         lFieldRef: FieldRef;
         VarRecRef: Variant;

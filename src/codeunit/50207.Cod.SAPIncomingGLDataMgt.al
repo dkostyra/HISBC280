@@ -11,12 +11,12 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
 
     trigger OnRun()
     var
-        SAPGLDataBufferLoc: Record "SAP G/L Data Buffer";
+        SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
     begin
         SAPGLDataBufferLoc.Reset;
         SAPGLDataBufferLoc.SetRange(Status, SAPGLDataBufferLoc.Status::Imported);
         SAPGLDataBufferLoc.SetRange("Line No.", 10000);
-        if SAPGLDataBufferLoc.FindSet(false, false) then begin
+        if SAPGLDataBufferLoc.FINDSET(FALSE) then begin
             repeat
                 TransferData(SAPGLDataBufferLoc."Transaction No.");
             until SAPGLDataBufferLoc.Next = 0;
@@ -33,12 +33,11 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         C_DataAlreadyTransferedErr: Label 'The record ist already transfered.';
         C_ErrorsFoundMsg: Label 'At least one incorrect data record was found for transaction %1. Transactions can only be transferred completely without errors.';
 
-    [Scope('Internal')]
-    procedure TransferData(IncGLDataNoPar: Code[10])
+    internal procedure TransferData(IncGLDataNoPar: Code[10])
     var
-        SAPGLDataBufferLoc: Record "SAP G/L Data Buffer";
-        SAPGLDataBufferLoc2: Record "SAP G/L Data Buffer";
-        SAPInterfaceSetupLoc: Record "SAP Interface Setup";
+        SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
+        SAPGLDataBufferLoc2: Record "HISSAP G/L Data Buffer";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         UserSetupLoc: Record "User Setup";
         GenJournalLineLoc: Record "Gen. Journal Line";
     begin
@@ -61,7 +60,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         if not CheckGLData(IncGLDataNoPar) then begin
             exit;
         end;
-        if SAPGLDataBufferLoc.FindSet(false, false) then begin
+        if SAPGLDataBufferLoc.FINDSET(FALSE) then begin
             SAPGLDataBufferLoc2.SetRange("Transaction No.", SAPGLDataBufferLoc."Transaction No.");
             SAPGLDataBufferLoc2.SetRange(Status, SAPGLDataBufferLoc2.Status::Error);
             if not SAPGLDataBufferLoc2.IsEmpty then begin
@@ -74,10 +73,9 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CheckGLData(IncGLDataNoPar: Code[10]): Boolean
+    internal procedure CheckGLData(IncGLDataNoPar: Code[10]): Boolean
     var
-        SAPGLDataBufferLoc: Record "SAP G/L Data Buffer";
+        SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
         SAPIncGLDataErrorLogLoc: Record "SAP Inc. G/L Data Error Log";
     begin
         if IncGLDataNoPar <> '' then begin
@@ -91,7 +89,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
             SAPIncGLDataErrorLogLoc.DeleteAll(false);
         end;
         SAPGLDataBufferLoc.SetFilter(Status, '%1|%2|%3', SAPGLDataBufferLoc.Status::Imported, SAPGLDataBufferLoc.Status::Error, SAPGLDataBufferLoc.Status::"Error in Transfer");
-        if SAPGLDataBufferLoc.FindSet(false, false) then begin
+        if SAPGLDataBufferLoc.FINDSET(FALSE) then begin
             CheckGLDataTableRel(IncGLDataNoPar, SAPGLDataBufferLoc);
         end;
         exit(SAPGLDataBufferLoc.Status = SAPGLDataBufferLoc.Status::Imported);
@@ -99,7 +97,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
 
     local procedure CheckGLDataTableRel(IncGLDataNoPar: Code[10]; var SAPGLDataBufferVar: Record "SAP G/L Data Buffer")
     var
-        SAPInterfaceSetupLoc: Record "SAP Interface Setup";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         GLAccountLoc: Record "G/L Account";
         DimensionValueLoc: Record "Dimension Value";
         GLSetupLoc: Record "General Ledger Setup";
@@ -135,7 +133,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         until SAPGLDataBufferVar.Next = 0;
     end;
 
-    local procedure SetErrorMessage(var SAPGLDataBufferVar: Record "SAP G/L Data Buffer"; ErrorTypePar: Option "0","1","2","3"; TableNamePar: Text)
+    local procedure SetErrorMessage(var SAPGLDataBufferVar: Record "HISSAP G/L Data Buffer"; ErrorTypePar: Option "0","1","2","3"; TableNamePar: Text)
     var
         SAPIncGLDataErrorLogLoc: Record "SAP Inc. G/L Data Error Log";
         LineNoLoc: Integer;
@@ -177,9 +175,9 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         SAPIncGLDataErrorLogLoc.Insert(false);
     end;
 
-    local procedure FillGenJnlLine(var SAPGLDataBufferVar: Record "SAP G/L Data Buffer"; var GenJournalLineVar: Record "Gen. Journal Line")
+    local procedure FillGenJnlLine(var SAPGLDataBufferVar: Record "HISSAP G/L Data Buffer"; var GenJournalLineVar: Record "Gen. Journal Line")
     var
-        SAPInterfaceSetupLoc: Record "SAP Interface Setup";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         GenJournalLineLoc: Record "Gen. Journal Line";
         DimensionValueLoc: Record "Dimension Value";
         GLSetupLoc: Record "General Ledger Setup";
@@ -241,11 +239,10 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         exit(CODEUNIT.Run(CODEUNIT::"Gen. Jnl.-Post Batch", GenJournalLineVar))
     end;
 
-    [Scope('Internal')]
-    procedure IgnoreErrorLog(var SAPGLDataBufferVar: Record "SAP G/L Data Buffer")
+    internal procedure IgnoreErrorLog(var SAPGLDataBufferVar: Record "SAP G/L Data Buffer")
     var
         GLDataErrorLogLoc: Record "SAP Inc. G/L Data Error Log";
-        SAPGLDataBufferLoc: Record "SAP G/L Data Buffer";
+        SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
     begin
         if SAPGLDataBufferVar.Status = SAPGLDataBufferVar.Status::Error then begin
             GLDataErrorLogLoc.SetRange("G/L Data Transaction No.", SAPGLDataBufferVar."Transaction No.");
@@ -254,7 +251,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
                     GLDataErrorLogLoc.DeleteAll(false);
                     SAPGLDataBufferLoc.SetRange("Transaction No.", SAPGLDataBufferVar."Transaction No.");
                     SAPGLDataBufferLoc.SetRange("Line No.");
-                    SAPGLDataBufferLoc.FindSet(false, false);
+                    SAPGLDataBufferLoc.FINDSET(FALSE);
                     SAPGLDataBufferLoc.Status := SAPGLDataBufferLoc.Status::Ignored;
                     SAPGLDataBufferLoc.ModifyAll(Status, SAPGLDataBufferLoc.Status::Ignored, true);
                 end;

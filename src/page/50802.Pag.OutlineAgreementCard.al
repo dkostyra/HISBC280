@@ -27,12 +27,8 @@ page 50802 "HISOutline Agreement Card"
                         end;
                     end;
                 }
-                field("Agreement Partner Type"; "Agreement Partner Type")
-                {
-                }
-                field("Customer No."; "Customer No.")
-                {
-                }
+                field("Agreement Partner Type"; "Agreement Partner Type") { }
+                field("Customer No."; "Customer No.") { }
                 field("Customer Name"; "Customer Name")
                 {
                     Caption = 'Partner Name';
@@ -42,29 +38,19 @@ page 50802 "HISOutline Agreement Card"
             group("External Document Nos.")
             {
                 Caption = 'External Document Nos.';
-                field("AZ No."; "AZ No.")
-                {
-                }
-                field("BM No."; "BM No.")
-                {
-                }
+                field("AZ No."; "AZ No.") { }
+                field("BM No."; "BM No.") { }
             }
             group("Contract Details")
             {
                 Caption = 'Contract Details';
-                field("Budget Volume"; "Budget Volume")
-                {
-                }
+                field("Budget Volume"; "Budget Volume") { }
                 field("Currency Code"; "Currency Code")
                 {
                     Importance = Additional;
                 }
-                field("Max. Bonus %"; "Max. Bonus %")
-                {
-                }
-                field("Ending Date"; "Ending Date")
-                {
-                }
+                field("Max. Bonus %"; "Max. Bonus %") { }
+                field("Ending Date"; "Ending Date") { }
             }
             group(Usage)
             {

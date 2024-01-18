@@ -28,34 +28,18 @@ page 5408918 "HISArchiving Job"
             repeater(Control1000000000)
             {
                 ShowCaption = false;
-                field("Entry No."; "Entry No.")
-                {
-                }
-                field("Fieldmapping No."; "Fieldmapping No.")
-                {
-                }
+                field("Entry No."; "Entry No.") { }
+                field("Fieldmapping No."; "Fieldmapping No.") { }
                 field("Table ID"; "Table ID")
                 {
                     LookupPageID = "Object";
                 }
-                field("Record Position"; "Record Position")
-                {
-                }
-                field("Action Type"; "Action Type")
-                {
-                }
-                field("Action Object"; "Action Object")
-                {
-                }
-                field(State; State)
-                {
-                }
-                field("User ID"; "User ID")
-                {
-                }
-                field("Archive History Entry No."; "Archive History Entry No.")
-                {
-                }
+                field("Record Position"; "Record Position") { }
+                field("Action Type"; "Action Type") { }
+                field("Action Object"; "Action Object") { }
+                field(State; State) { }
+                field("User ID"; "User ID") { }
+                field("Archive History Entry No."; "Archive History Entry No.") { }
             }
         }
     }

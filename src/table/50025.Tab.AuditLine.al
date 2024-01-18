@@ -25,7 +25,7 @@ table 50025 "HISAudit Line"
 
             trigger OnValidate()
             var
-                AuditCode: Record "Audit Code";
+                AuditCode: Record "HISAudit Code";
                 dFactor: Decimal;
                 msgPercent: Decimal;
             begin
@@ -107,7 +107,7 @@ table 50025 "HISAudit Line"
         }
         field(11; "Min. Value"; Decimal)
         {
-            CalcFormula = Lookup("Audit Code"."Min. Value" WHERE(Code = FIELD("Audit Code"),
+            CalcFormula = Lookup("HISAudit Code"."Min. Value" WHERE(Code = FIELD("Audit Code"),
                                                                   "Audit Type" = FIELD("Audit Type")));
             Caption = 'Min. Value';
             DecimalPlaces = 0 : 2;
@@ -116,7 +116,7 @@ table 50025 "HISAudit Line"
         }
         field(12; "Max. Value"; Decimal)
         {
-            CalcFormula = Lookup("Audit Code"."Max. Value" WHERE("Audit Type" = FIELD("Audit Type"),
+            CalcFormula = Lookup("HISAudit Code"."Max. Value" WHERE("Audit Type" = FIELD("Audit Type"),
                                                                   Code = FIELD("Audit Code")));
             Caption = 'Max. Value';
             DecimalPlaces = 0 : 2;
@@ -130,7 +130,7 @@ table 50025 "HISAudit Line"
 
             trigger OnValidate()
             var
-                AuditCode: Record "Audit Code";
+                AuditCode: Record "HISAudit Code";
             begin
                 AuditCode.Get("Audit Code", "Audit Type");
                 if "Full Points" then begin
@@ -154,7 +154,7 @@ table 50025 "HISAudit Line"
 
             trigger OnValidate()
             var
-                AuditCode: Record "Audit Code";
+                AuditCode: Record "HISAudit Code";
             begin
                 AuditCode.Get("Audit Code", "Audit Type");
                 if AuditCode."YesNo Question" then begin

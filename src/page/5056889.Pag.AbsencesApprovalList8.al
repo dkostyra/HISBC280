@@ -526,7 +526,7 @@ page 5056889 "HISAbsences Approval List/8"
         GfApplMake: Page "Create Absences Appl./T";
         GuStdServices: Codeunit "StandardServices/T";
         GuSoftTermServices: Codeunit "SoftTerminalServices/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrSetup2: Record "TempVision Setup Vol.2/T";
         GrUserLine: Record "User Line Vol.1/T";
         GrEmployee: Record "Employee/T";
@@ -548,8 +548,7 @@ page 5056889 "HISAbsences Approval List/8"
         GbTimeAccVisible: Boolean;
         GbMatrixVisible: Boolean;
 
-    [Scope('Internal')]
-    procedure Def(PcDefEmplNo: Code[20])
+    internal procedure Def(PcDefEmplNo: Code[20])
     begin
         GcDefEmplNo := PcDefEmplNo;
     end;

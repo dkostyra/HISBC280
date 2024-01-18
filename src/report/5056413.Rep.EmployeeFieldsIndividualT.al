@@ -82,27 +82,13 @@ report 5056413 "Employee Fields Individual/T"
             {
                 DataItemLink = "Employee No." = FIELD("No.");
                 RequestFilterFields = "Empl. Field No.", "Decimal Value (Hrs/Day/Curr)", "Period Begin", "Period End", "Soft-Terminal Message";
-                column(EmplFieldLineT_EmplNo; "Employee Field Line/T"."Employee No.")
-                {
-                }
-                column(EmplFieldLineT_EmplFieldNo; "Employee Field Line/T"."Empl. Field No.")
-                {
-                }
-                column(EmplFieldLineT_LineNo; "Employee Field Line/T"."Line No.")
-                {
-                }
-                column(EmplFieldLineT_DecimalValue; "Employee Field Line/T"."Decimal Value (Hrs/Day/Curr)")
-                {
-                }
-                column(EmplFieldLineT_PeriodBegin; "Employee Field Line/T"."Period Begin")
-                {
-                }
-                column(EmplFieldLineT_PeriodEnd; "Employee Field Line/T"."Period End")
-                {
-                }
-                column(EmplFieldLineT_SoftTerminalMessage; "Employee Field Line/T"."Soft-Terminal Message")
-                {
-                }
+                column(EmplFieldLineT_EmplNo; "Employee Field Line/T"."Employee No.") { }
+                column(EmplFieldLineT_EmplFieldNo; "Employee Field Line/T"."Empl. Field No.") { }
+                column(EmplFieldLineT_LineNo; "Employee Field Line/T"."Line No.") { }
+                column(EmplFieldLineT_DecimalValue; "Employee Field Line/T"."Decimal Value (Hrs/Day/Curr)") { }
+                column(EmplFieldLineT_PeriodBegin; "Employee Field Line/T"."Period Begin") { }
+                column(EmplFieldLineT_PeriodEnd; "Employee Field Line/T"."Period End") { }
+                column(EmplFieldLineT_SoftTerminalMessage; "Employee Field Line/T"."Soft-Terminal Message") { }
 
                 trigger OnAfterGetRecord()
                 begin

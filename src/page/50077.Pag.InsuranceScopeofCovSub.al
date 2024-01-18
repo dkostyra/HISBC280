@@ -4,7 +4,7 @@ page 50077 "HISInsurance Scope of Cov. Sub"
     Caption = 'Insurance Scope of Cov. Sub';
     PageType = ListPart;
     SourceTable = "Insurance Scope of Coverage";
-    SourceTableView = SORTING (Code, "Line No.");
+    SourceTableView = SORTING(Code, "Line No.");
 
     layout
     {
@@ -12,12 +12,8 @@ page 50077 "HISInsurance Scope of Cov. Sub"
         {
             repeater(Group)
             {
-                field(Description; Description)
-                {
-                }
-                field(Sum; Sum)
-                {
-                }
+                field(Description; Description) { }
+                field(Sum; Sum) { }
             }
         }
     }

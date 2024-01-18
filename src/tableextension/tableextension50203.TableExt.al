@@ -177,13 +177,13 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             Caption = 'Customer Reference';
             DataClassification = ToBeClassified;
             Description = 'HIS126.DAKO';
-            TableRelation = "Customer Reference"."Customer Reference No.";
+            TableRelation = "HISCustomer Reference"."Customer Reference No.";
 
             trigger OnLookup()
             var
                 rJob: Record Job;
-                rCustRef: Record "Customer Reference";
-                fCustRef: Page "Customer References";
+                rCustRef: Record "HISCustomer Reference";
+                fCustRef: Page "HISCustomer References";
             begin
                 // HIS126.DAKO++
                 rJob.Get("Job No.");
@@ -646,7 +646,7 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
-            TableRelation = "Effort Type";
+            TableRelation = "HISEffort Type";
         }
         field(50615; "HISCommitment w. OH Lvl 1 (LCY)"; Decimal)
         {

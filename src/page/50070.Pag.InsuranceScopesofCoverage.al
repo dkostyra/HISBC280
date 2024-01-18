@@ -9,15 +9,9 @@ page 50070 "Insurance Scopes of Coverage"
         {
             repeater(Group)
             {
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field(Sum; Sum)
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
+                field(Sum; Sum) { }
             }
         }
     }

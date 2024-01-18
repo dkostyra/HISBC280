@@ -41,66 +41,26 @@ report 50006 "Directory Folder Constr. Mgt."
             dataitem(StaticDocData; "Integer")
             {
                 DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
-                column(Picture_CompInfo; CompanyInformation.Picture)
-                {
-                }
-                column(PageCaption; C_PageLbl)
-                {
-                }
-                column(ReportCaption; C_ReportCaptionLbl)
-                {
-                }
-                column(OrderCaption; C_OrderLbl)
-                {
-                }
-                column(ProdReportCaption; C_ProductionReportLbl)
-                {
-                }
-                column(InvCopyCaption; C_InvCopyLbl)
-                {
-                }
-                column(TimesheetsCaption; C_TimesheetsLbl)
-                {
-                }
-                column(AssemblyInstrSheetCaption; C_AssemblyInstrSheetLbl)
-                {
-                }
-                column(OrderOpeningCaption; C_OrderOpeningLbl)
-                {
-                }
-                column(RequestCalcOfferCaption; C_RequestCalculationOfferLbl)
-                {
-                }
-                column(ScopeOfPerfCaption; C_ScopeOfPerformanceLbl)
-                {
-                }
-                column(AttachmentsCaption; C_AttachmentsLbl)
-                {
-                }
-                column(MaterialForScopeOfPerfCaption; C_MaterialForScopeOfPerformanceLbl)
-                {
-                }
-                column(GenCorrespondenceCaption; C_GeneralCorrespondenceLbl)
-                {
-                }
-                column(MaterialWithoutCalcCaption; C_MaterialWithouCalculationLbl)
-                {
-                }
-                column(QuoteNoCaption; C_QuoteNoLbl)
-                {
-                }
-                column(DescriptionCaption; C_DescriptionLbl)
-                {
-                }
-                column(OrderNoCaption; C_OrderNoLbl)
-                {
-                }
-                column(ProjectManagerCaption; C_ProjectManagerLbl)
-                {
-                }
-                column(ContactPersonCustCaption; C_ContactPersonCustLbl)
-                {
-                }
+                column(Picture_CompInfo; CompanyInformation.Picture) { }
+                column(PageCaption; C_PageLbl) { }
+                column(ReportCaption; C_ReportCaptionLbl) { }
+                column(OrderCaption; C_OrderLbl) { }
+                column(ProdReportCaption; C_ProductionReportLbl) { }
+                column(InvCopyCaption; C_InvCopyLbl) { }
+                column(TimesheetsCaption; C_TimesheetsLbl) { }
+                column(AssemblyInstrSheetCaption; C_AssemblyInstrSheetLbl) { }
+                column(OrderOpeningCaption; C_OrderOpeningLbl) { }
+                column(RequestCalcOfferCaption; C_RequestCalculationOfferLbl) { }
+                column(ScopeOfPerfCaption; C_ScopeOfPerformanceLbl) { }
+                column(AttachmentsCaption; C_AttachmentsLbl) { }
+                column(MaterialForScopeOfPerfCaption; C_MaterialForScopeOfPerformanceLbl) { }
+                column(GenCorrespondenceCaption; C_GeneralCorrespondenceLbl) { }
+                column(MaterialWithoutCalcCaption; C_MaterialWithouCalculationLbl) { }
+                column(QuoteNoCaption; C_QuoteNoLbl) { }
+                column(DescriptionCaption; C_DescriptionLbl) { }
+                column(OrderNoCaption; C_OrderNoLbl) { }
+                column(ProjectManagerCaption; C_ProjectManagerLbl) { }
+                column(ContactPersonCustCaption; C_ContactPersonCustLbl) { }
             }
         }
     }

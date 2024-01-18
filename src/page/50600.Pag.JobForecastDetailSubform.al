@@ -37,18 +37,10 @@ page 50600 "HISJob Forecast Detail Subform"
                     Editable = false;
                     Visible = false;
                 }
-                field(Type; Type)
-                {
-                }
-                field("No."; "No.")
-                {
-                }
-                field("Effort Type Code"; "Effort Type Code")
-                {
-                }
-                field("To-Do No."; "To-Do No.")
-                {
-                }
+                field(Type; Type) { }
+                field("No."; "No.") { }
+                field("Effort Type Code"; "Effort Type Code") { }
+                field("To-Do No."; "To-Do No.") { }
                 field(Description; Description)
                 {
                     Editable = false;
@@ -309,48 +301,20 @@ page 50600 "HISJob Forecast Detail Subform"
                         CurrPage.Update(false);
                     end;
                 }
-                field("FC Overhead Level 1 (LCY)"; "FC Overhead Level 1 (LCY)")
-                {
-                }
-                field("FC Overhead Level 2 (LCY)"; "FC Overhead Level 2 (LCY)")
-                {
-                }
-                field("FC Administration Oh. (LCY)"; "FC Administration Oh. (LCY)")
-                {
-                }
-                field("FC Sales Overhead (LCY)"; "FC Sales Overhead (LCY)")
-                {
-                }
-                field("FC Risk Overhead (LCY)"; "FC Risk Overhead (LCY)")
-                {
-                }
-                field("FC Interest Overhead (LCY)"; "FC Interest Overhead (LCY)")
-                {
-                }
-                field("FC Total Cost with Oh. (LCY)"; "FC Total Cost with Oh. (LCY)")
-                {
-                }
-                field("Usg. Overhead Level 1 (LCY)"; "Usg. Overhead Level 1 (LCY)")
-                {
-                }
-                field("Usg. Overhead Level 2 (LCY)"; "Usg. Overhead Level 2 (LCY)")
-                {
-                }
-                field("Usg. Administration Oh. (LCY)"; "Usg. Administration Oh. (LCY)")
-                {
-                }
-                field("Usg. Sales Overhead (LCY)"; "Usg. Sales Overhead (LCY)")
-                {
-                }
-                field("Usg. Risk Overhead (LCY)"; "Usg. Risk Overhead (LCY)")
-                {
-                }
-                field("Usg. Interest Overhead (LCY)"; "Usg. Interest Overhead (LCY)")
-                {
-                }
-                field("Usg. Total Cost with Oh. (LCY)"; "Usg. Total Cost with Oh. (LCY)")
-                {
-                }
+                field("FC Overhead Level 1 (LCY)"; "FC Overhead Level 1 (LCY)") { }
+                field("FC Overhead Level 2 (LCY)"; "FC Overhead Level 2 (LCY)") { }
+                field("FC Administration Oh. (LCY)"; "FC Administration Oh. (LCY)") { }
+                field("FC Sales Overhead (LCY)"; "FC Sales Overhead (LCY)") { }
+                field("FC Risk Overhead (LCY)"; "FC Risk Overhead (LCY)") { }
+                field("FC Interest Overhead (LCY)"; "FC Interest Overhead (LCY)") { }
+                field("FC Total Cost with Oh. (LCY)"; "FC Total Cost with Oh. (LCY)") { }
+                field("Usg. Overhead Level 1 (LCY)"; "Usg. Overhead Level 1 (LCY)") { }
+                field("Usg. Overhead Level 2 (LCY)"; "Usg. Overhead Level 2 (LCY)") { }
+                field("Usg. Administration Oh. (LCY)"; "Usg. Administration Oh. (LCY)") { }
+                field("Usg. Sales Overhead (LCY)"; "Usg. Sales Overhead (LCY)") { }
+                field("Usg. Risk Overhead (LCY)"; "Usg. Risk Overhead (LCY)") { }
+                field("Usg. Interest Overhead (LCY)"; "Usg. Interest Overhead (LCY)") { }
+                field("Usg. Total Cost with Oh. (LCY)"; "Usg. Total Cost with Oh. (LCY)") { }
                 field("Usg. Total Cost wo. Oh"; UsgTotalCostwoOh)
                 {
                     BlankZero = true;

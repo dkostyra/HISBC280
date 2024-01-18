@@ -10,12 +10,8 @@ page 50116 "HISSupplement Numbers"
         {
             repeater(Group)
             {
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
             }
         }
     }

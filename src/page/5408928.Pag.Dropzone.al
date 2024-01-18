@@ -80,8 +80,7 @@ page 5408928 HISDropzone
         EcmBridgeSetup: Record "ECMBridge Setup";
         EcmBridgeActive: Boolean;
 
-    [Scope('Internal')]
-    procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer)
+    internal procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer)
     begin
         //KVS001, start
         if not EcmBridgeActive then

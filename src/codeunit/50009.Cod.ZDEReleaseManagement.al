@@ -60,8 +60,7 @@ codeunit 50009 "HISZDE Release Management"
         exit(TempVisionSetupVol3T."HÖR/PubHolApproval");
     end;
 
-    [Scope('Internal')]
-    procedure CheckBaseCalenderChange(PostingDatePar: Date): Boolean
+    internal procedure CheckBaseCalenderChange(PostingDatePar: Date): Boolean
     var
         DateLoc: Record Date;
         ResourcesSetupLoc: Record "Resources Setup";
@@ -96,7 +95,7 @@ codeunit 50009 "HISZDE Release Management"
 
         // filter time acocunts according to new setup field
         TimeAccountLoc.SetRange("Class (Individual)", TempVisionSetupVol3T."HÖR/TAClassIndividual");
-        if TimeAccountLoc.FindSet(false, false) then begin
+        if TimeAccountLoc.FINDSET(FALSE) then begin
             EmployeeFieldLineLoc.SetRange("W/Employee No.", EmployeeLoc."No.");
             EmployeeFieldLineLoc.SetRange("W/From Date", PostingDatePar);
             EmployeeFieldLineLoc.SetRange("W/Status Appl. Management", EmployeeFieldLineLoc."W/Status Appl. Management"::Approved);
@@ -115,15 +114,13 @@ codeunit 50009 "HISZDE Release Management"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026243, 'OnAfterModifyEvent', '', false, false)]
-    [Scope('Internal')]
-    procedure Sub_T5026243_OnAfterModify(var Rec: Record "ZDE-Line"; var xRec: Record "ZDE-Line"; RunTrigger: Boolean)
+    internal procedure Sub_T5026243_OnAfterModify(var Rec: Record "ZDE-Line"; var xRec: Record "ZDE-Line"; RunTrigger: Boolean)
     begin
         CalcZDEHEaderBreakTime(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, 5026243, 'OnAfterDeleteEvent', '', false, false)]
-    [Scope('Internal')]
-    procedure Sub_T5026243_OnAfterDelete(var Rec: Record "ZDE-Line"; RunTrigger: Boolean)
+    internal procedure Sub_T5026243_OnAfterDelete(var Rec: Record "ZDE-Line"; RunTrigger: Boolean)
     begin
         CalcZDEHEaderBreakTime(Rec);
     end;

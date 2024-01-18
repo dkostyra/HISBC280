@@ -369,9 +369,9 @@ ENU=Time Sheet List';
     var
         TECueDevicesLoc: Record "CRK Cue";
         IncHRDataErrorLogLoc: Record "Incoming HR Data Error Log";
-        SAPGLDataBufferLoc: Record "SAP G/L Data Buffer";
+        SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
         SAPIncGLDataErrorLogLoc: Record "SAP Inc. G/L Data Error Log";
-        TVSetupV1Loc: Record "TempVision Setup Vol.1/T";
+        TVSetupV1Loc: Record TempVisionSetupVol1TVX;
     begin
         TVSetupV1Loc.Get('1');
         TimeSheetHeader.SetFilter("Starting Date", '>=%1', CalcDate('<-7D>', TVSetupV1Loc."GE/Begin of Current Period"));

@@ -156,807 +156,273 @@ report 5056409 "HISShift Scheduling Annual/T"
             dataitem(Ganzzahl1; "Integer")
             {
                 DataItemTableView = SORTING(Number) ORDER(Ascending);
-                column(Employee_T__Name; "Employee/T".Name)
-                {
-                }
-                column(Employee_T___ID_No__; "Employee/T"."ID No.")
-                {
-                }
-                column(Employee_T___No__; "Employee/T"."No.")
-                {
-                }
-                column(GtYear_Control1113500037; GtYear)
-                {
-                }
-                column(GrVarRec__Boolean_1__Control1113500048; GrVarRec."Boolean 1")
-                {
-                }
-                column(GrVarRec__Shorttext_1_; GrVarRec."Shorttext 1")
-                {
-                }
-                column(GtmValue_1_GiZ_; GtmValue[1, GiZ])
-                {
-                }
-                column(GtmValue_2_GiZ_; GtmValue[2, GiZ])
-                {
-                }
-                column(GtmValue_3_GiZ_; GtmValue[3, GiZ])
-                {
-                }
-                column(GtmValue_4_GiZ_; GtmValue[4, GiZ])
-                {
-                }
-                column(GtmValue_5_GiZ_; GtmValue[5, GiZ])
-                {
-                }
-                column(GtmValue_6_GiZ_; GtmValue[6, GiZ])
-                {
-                }
-                column(GtmValue_7_GiZ_; GtmValue[7, GiZ])
-                {
-                }
-                column(GtmValue_8_GiZ_; GtmValue[8, GiZ])
-                {
-                }
-                column(GtmValue_9_GiZ_; GtmValue[9, GiZ])
-                {
-                }
-                column(GtmValue_10_GiZ_; GtmValue[10, GiZ])
-                {
-                }
-                column(GtmValue_11_GiZ_; GtmValue[11, GiZ])
-                {
-                }
-                column(GtmValue_12_GiZ_; GtmValue[12, GiZ])
-                {
-                }
-                column(GtmValue_13_GiZ_; GtmValue[13, GiZ])
-                {
-                }
-                column(GtmValue_14_GiZ_; GtmValue[14, GiZ])
-                {
-                }
-                column(GtmValue_15_GiZ_; GtmValue[15, GiZ])
-                {
-                }
-                column(GtmValue_16_GiZ_; GtmValue[16, GiZ])
-                {
-                }
-                column(GtmValue_17_GiZ_; GtmValue[17, GiZ])
-                {
-                }
-                column(GtmValue_18_GiZ_; GtmValue[18, GiZ])
-                {
-                }
-                column(GtmValue_19_GiZ_; GtmValue[19, GiZ])
-                {
-                }
-                column(GtmValue_20_GiZ_; GtmValue[20, GiZ])
-                {
-                }
-                column(GtmValue_21_GiZ_; GtmValue[21, GiZ])
-                {
-                }
-                column(GtmValue_22_GiZ_; GtmValue[22, GiZ])
-                {
-                }
-                column(GtmValue_23_GiZ_; GtmValue[23, GiZ])
-                {
-                }
-                column(GtmValue_24_GiZ_; GtmValue[24, GiZ])
-                {
-                }
-                column(GtmValue_25_GiZ_; GtmValue[25, GiZ])
-                {
-                }
-                column(GtmValue_26_GiZ_; GtmValue[26, GiZ])
-                {
-                }
-                column(GtmValue_27_GiZ_; GtmValue[27, GiZ])
-                {
-                }
-                column(GtmValue_28_GiZ_; GtmValue[28, GiZ])
-                {
-                }
-                column(GtmValue_29_GiZ_; GtmValue[29, GiZ])
-                {
-                }
-                column(GtmValue_30_GiZ_; GtmValue[30, GiZ])
-                {
-                }
-                column(GtmValue_31_GiZ_; GtmValue[31, GiZ])
-                {
-                }
-                column(GtmHEXColor_31_GiZ_; GtmHEXColor[31, GiZ])
-                {
-                }
-                column(GtmHEXColor_25_GiZ_; GtmHEXColor[25, GiZ])
-                {
-                }
-                column(GtmHEXColor_30_GiZ_; GtmHEXColor[30, GiZ])
-                {
-                }
-                column(GtmHEXColor_29_GiZ_; GtmHEXColor[29, GiZ])
-                {
-                }
-                column(GtmHEXColor_24_GiZ_; GtmHEXColor[24, GiZ])
-                {
-                }
-                column(GtmHEXColor_28_GiZ_; GtmHEXColor[28, GiZ])
-                {
-                }
-                column(GtmHEXColor_27_GiZ_; GtmHEXColor[27, GiZ])
-                {
-                }
-                column(GtmHEXColor_26_GiZ_; GtmHEXColor[26, GiZ])
-                {
-                }
-                column(GtmHEXColor_23_GiZ_; GtmHEXColor[23, GiZ])
-                {
-                }
-                column(GtmHEXColor_22_GiZ_; GtmHEXColor[22, GiZ])
-                {
-                }
-                column(GtmHEXColor_20_GiZ_; GtmHEXColor[20, GiZ])
-                {
-                }
-                column(GtmHEXColor_19_GiZ_; GtmHEXColor[19, GiZ])
-                {
-                }
-                column(GtmHEXColor_21_GiZ_; GtmHEXColor[21, GiZ])
-                {
-                }
-                column(GtmHEXColor_18_GiZ_; GtmHEXColor[18, GiZ])
-                {
-                }
-                column(GtmHEXColor_17_GiZ_; GtmHEXColor[17, GiZ])
-                {
-                }
-                column(GtmHEXColor_15_GiZ_; GtmHEXColor[15, GiZ])
-                {
-                }
-                column(GtmHEXColor_16_GiZ_; GtmHEXColor[16, GiZ])
-                {
-                }
-                column(GtmHEXColor_14_GiZ_; GtmHEXColor[14, GiZ])
-                {
-                }
-                column(GtmHEXColor_13_GiZ_; GtmHEXColor[13, GiZ])
-                {
-                }
-                column(GtmHEXColor_12_GiZ_; GtmHEXColor[12, GiZ])
-                {
-                }
-                column(GtmHEXColor_10_GiZ_; GtmHEXColor[10, GiZ])
-                {
-                }
-                column(GtmHEXColor_11_GiZ_; GtmHEXColor[11, GiZ])
-                {
-                }
-                column(GtmHEXColor_9_GiZ_; GtmHEXColor[9, GiZ])
-                {
-                }
-                column(GtmHEXColor_8_GiZ_; GtmHEXColor[8, GiZ])
-                {
-                }
-                column(GtmHEXColor_5_GiZ_; GtmHEXColor[5, GiZ])
-                {
-                }
-                column(GtmHEXColor_7_GiZ_; GtmHEXColor[7, GiZ])
-                {
-                }
-                column(GtmHEXColor_6_GiZ_; GtmHEXColor[6, GiZ])
-                {
-                }
-                column(GtmHEXColor_4_GiZ_; GtmHEXColor[4, GiZ])
-                {
-                }
-                column(GtmHEXColor_3_GiZ_; GtmHEXColor[3, GiZ])
-                {
-                }
-                column(GtmHEXColor_2_GiZ_; GtmHEXColor[2, GiZ])
-                {
-                }
-                column(GtmHEXColor_1_GiZ_; GtmHEXColor[1, GiZ])
-                {
-                }
-                column(GrVarRec__Shorttext_2_; GrVarRec."Shorttext 2")
-                {
-                }
-                column(GrVarRec__Integer_1_; GrVarRec."Integer 1")
-                {
-                }
-                column(FORMAT_TODAY_0_4_; Format(Today, 0, 4))
-                {
-                }
-                column(TgPage001_________FORMAT_CurrReport_PAGENO_; TgPage001 + ' ' + Format(CurrReport.PageNo))
-                {
-                }
-                column(GtmKey_1_2_; GtmKey[1, 2])
-                {
-                }
-                column(GtmKey_1_3_; GtmKey[1, 3])
-                {
-                }
-                column(GtmKey_2_3_; GtmKey[2, 3])
-                {
-                }
-                column(GtmKey_2_2_; GtmKey[2, 2])
-                {
-                }
-                column(GtmKey_4_3_; GtmKey[4, 3])
-                {
-                }
-                column(GtmKey_4_2_; GtmKey[4, 2])
-                {
-                }
-                column(GtmKey_3_3_; GtmKey[3, 3])
-                {
-                }
-                column(GtmKey_3_2_; GtmKey[3, 2])
-                {
-                }
-                column(GtmKey_8_3_; GtmKey[8, 3])
-                {
-                }
-                column(GtmKey_8_2_; GtmKey[8, 2])
-                {
-                }
-                column(GtmKey_7_3_; GtmKey[7, 3])
-                {
-                }
-                column(GtmKey_7_2_; GtmKey[7, 2])
-                {
-                }
-                column(GtmKey_6_3_; GtmKey[6, 3])
-                {
-                }
-                column(GtmKey_6_2_; GtmKey[6, 2])
-                {
-                }
-                column(GtmKey_5_3_; GtmKey[5, 3])
-                {
-                }
-                column(GtmKey_5_2_; GtmKey[5, 2])
-                {
-                }
-                column(GtmKey_9_3_; GtmKey[9, 3])
-                {
-                }
-                column(GtmKey_10_3_; GtmKey[10, 3])
-                {
-                }
-                column(GtmKey_10_2_; GtmKey[10, 2])
-                {
-                }
-                column(GtmKey_12_3_; GtmKey[12, 3])
-                {
-                }
-                column(GtmKey_12_2_; GtmKey[12, 2])
-                {
-                }
-                column(GtmKey_11_2_; GtmKey[11, 2])
-                {
-                }
-                column(GtmKey_16_3_; GtmKey[16, 3])
-                {
-                }
-                column(GtmKey_15_3_; GtmKey[15, 3])
-                {
-                }
-                column(GtmKey_15_2_; GtmKey[15, 2])
-                {
-                }
-                column(GtmKey_14_3_; GtmKey[14, 3])
-                {
-                }
-                column(GtmKey_14_2_; GtmKey[14, 2])
-                {
-                }
-                column(GtmKey_13_3_; GtmKey[13, 3])
-                {
-                }
-                column(GtmKey_13_2_; GtmKey[13, 2])
-                {
-                }
-                column(GtmKey_9_2_; GtmKey[9, 2])
-                {
-                }
-                column(GtmKey_11_3_; GtmKey[11, 3])
-                {
-                }
-                column(GtmKey_16_2_; GtmKey[16, 2])
-                {
-                }
-                column(GtmKey_17_3_; GtmKey[17, 3])
-                {
-                }
-                column(GtmKey_18_3_; GtmKey[18, 3])
-                {
-                }
-                column(GtmKey_18_2_; GtmKey[18, 2])
-                {
-                }
-                column(GtmKey_20_3_; GtmKey[20, 3])
-                {
-                }
-                column(GtmKey_20_2_; GtmKey[20, 2])
-                {
-                }
-                column(GtmKey_19_2_; GtmKey[19, 2])
-                {
-                }
-                column(GtmKey_24_3_; GtmKey[24, 3])
-                {
-                }
-                column(GtmKey_23_3_; GtmKey[23, 3])
-                {
-                }
-                column(GtmKey_23_2_; GtmKey[23, 2])
-                {
-                }
-                column(GtmKey_22_3_; GtmKey[22, 3])
-                {
-                }
-                column(GtmKey_22_2_; GtmKey[22, 2])
-                {
-                }
-                column(GtmKey_21_3_; GtmKey[21, 3])
-                {
-                }
-                column(GtmKey_21_2_; GtmKey[21, 2])
-                {
-                }
-                column(GtmKey_17_2_; GtmKey[17, 2])
-                {
-                }
-                column(GtmKey_19_3_; GtmKey[19, 3])
-                {
-                }
-                column(GtmKey_24_2_; GtmKey[24, 2])
-                {
-                }
-                column(GtmKey_32_3_; GtmKey[32, 3])
-                {
-                }
-                column(GtmKey_32_2_; GtmKey[32, 2])
-                {
-                }
-                column(GtmKey_31_3_; GtmKey[31, 3])
-                {
-                }
-                column(GtmKey_31_2_; GtmKey[31, 2])
-                {
-                }
-                column(GtmKey_30_3_; GtmKey[30, 3])
-                {
-                }
-                column(GtmKey_30_2_; GtmKey[30, 2])
-                {
-                }
-                column(GtmKey_29_3_; GtmKey[29, 3])
-                {
-                }
-                column(GtmKey_29_2_; GtmKey[29, 2])
-                {
-                }
-                column(GtmKey_28_3_; GtmKey[28, 3])
-                {
-                }
-                column(GtmKey_28_2_; GtmKey[28, 2])
-                {
-                }
-                column(GtmKey_27_3_; GtmKey[27, 3])
-                {
-                }
-                column(GtmKey_27_2_; GtmKey[27, 2])
-                {
-                }
-                column(GtmKey_26_3_; GtmKey[26, 3])
-                {
-                }
-                column(GtmKey_26_2_; GtmKey[26, 2])
-                {
-                }
-                column(GtmKey_25_3_; GtmKey[25, 3])
-                {
-                }
-                column(GtmKey_25_2_; GtmKey[25, 2])
-                {
-                }
-                column(GtmKey_40_3_; GtmKey[40, 3])
-                {
-                }
-                column(GtmKey_40_2_; GtmKey[40, 2])
-                {
-                }
-                column(GtmKey_39_3_; GtmKey[39, 3])
-                {
-                }
-                column(GtmKey_39_2_; GtmKey[39, 2])
-                {
-                }
-                column(GtmKey_38_3_; GtmKey[38, 3])
-                {
-                }
-                column(GtmKey_38_2_; GtmKey[38, 2])
-                {
-                }
-                column(GtmKey_37_3_; GtmKey[37, 3])
-                {
-                }
-                column(GtmKey_37_2_; GtmKey[37, 2])
-                {
-                }
-                column(GtmKey_36_3_; GtmKey[36, 3])
-                {
-                }
-                column(GtmKey_36_2_; GtmKey[36, 2])
-                {
-                }
-                column(GtmKey_35_3_; GtmKey[35, 3])
-                {
-                }
-                column(GtmKey_35_2_; GtmKey[35, 2])
-                {
-                }
-                column(GtmKey_34_3_; GtmKey[34, 3])
-                {
-                }
-                column(GtmKey_34_2_; GtmKey[34, 2])
-                {
-                }
-                column(GtmKey_33_3_; GtmKey[33, 3])
-                {
-                }
-                column(GtmKey_33_2_; GtmKey[33, 2])
-                {
-                }
-                column(GtmKey_1_4_; GtmKey[1, 4])
-                {
-                }
-                column(GtmKey_2_4_; GtmKey[2, 4])
-                {
-                }
-                column(GtmKey_4_4_; GtmKey[4, 4])
-                {
-                }
-                column(GtmKey_3_4_; GtmKey[3, 4])
-                {
-                }
-                column(GtmKey_8_4_; GtmKey[8, 4])
-                {
-                }
-                column(GtmKey_7_4_; GtmKey[7, 4])
-                {
-                }
-                column(GtmKey_6_4_; GtmKey[6, 4])
-                {
-                }
-                column(GtmKey_5_4_; GtmKey[5, 4])
-                {
-                }
-                column(GtmKey_16_4_; GtmKey[16, 4])
-                {
-                }
-                column(GtmKey_15_4_; GtmKey[15, 4])
-                {
-                }
-                column(GtmKey_14_4_; GtmKey[14, 4])
-                {
-                }
-                column(GtmKey_12_4_; GtmKey[12, 4])
-                {
-                }
-                column(GtmKey_11_4_; GtmKey[11, 4])
-                {
-                }
-                column(GtmKey_10_4_; GtmKey[10, 4])
-                {
-                }
-                column(GtmKey_9_4_; GtmKey[9, 4])
-                {
-                }
-                column(GtmKey_32_4_; GtmKey[32, 4])
-                {
-                }
-                column(GtmKey_31_4_; GtmKey[31, 4])
-                {
-                }
-                column(GtmKey_30_4_; GtmKey[30, 4])
-                {
-                }
-                column(GtmKey_29_4_; GtmKey[29, 4])
-                {
-                }
-                column(GtmKey_28_4_; GtmKey[28, 4])
-                {
-                }
-                column(GtmKey_27_4_; GtmKey[27, 4])
-                {
-                }
-                column(GtmKey_26_4_; GtmKey[26, 4])
-                {
-                }
-                column(GtmKey_25_4_; GtmKey[25, 4])
-                {
-                }
-                column(GtmKey_20_4_; GtmKey[20, 4])
-                {
-                }
-                column(GtmKey_19_4_; GtmKey[19, 4])
-                {
-                }
-                column(GtmKey_24_4_; GtmKey[24, 4])
-                {
-                }
-                column(GtmKey_23_4_; GtmKey[23, 4])
-                {
-                }
-                column(GtmKey_22_4_; GtmKey[22, 4])
-                {
-                }
-                column(GtmKey_21_4_; GtmKey[21, 4])
-                {
-                }
-                column(GtmKey_18_4_; GtmKey[18, 4])
-                {
-                }
-                column(GtmKey_17_4_; GtmKey[17, 4])
-                {
-                }
-                column(GtmKey_40_4_; GtmKey[40, 4])
-                {
-                }
-                column(GtmKey_39_4_; GtmKey[39, 4])
-                {
-                }
-                column(GtmKey_38_4_; GtmKey[38, 4])
-                {
-                }
-                column(GtmKey_37_4_; GtmKey[37, 4])
-                {
-                }
-                column(GtmKey_35_4_; GtmKey[35, 4])
-                {
-                }
-                column(GtmKey_34_4_; GtmKey[34, 4])
-                {
-                }
-                column(GtmKey_33_4_; GtmKey[33, 4])
-                {
-                }
-                column(GtmKey_13_4_; GtmKey[13, 4])
-                {
-                }
-                column(GtmKey_36_4_; GtmKey[36, 4])
-                {
-                }
-                column(GtmKey_32_1_; GtmKey[32, 1])
-                {
-                }
-                column(GtmKey_31_1_; GtmKey[31, 1])
-                {
-                }
-                column(GtmKey_30_1_; GtmKey[30, 1])
-                {
-                }
-                column(GtmKey_29_1_; GtmKey[29, 1])
-                {
-                }
-                column(GtmKey_27_1_; GtmKey[27, 1])
-                {
-                }
-                column(GtmKey_26_1_; GtmKey[26, 1])
-                {
-                }
-                column(GtmKey_25_1_; GtmKey[25, 1])
-                {
-                }
-                column(GtmKey_18_1_; GtmKey[18, 1])
-                {
-                }
-                column(GtmKey_19_1_; GtmKey[19, 1])
-                {
-                }
-                column(GtmKey_20_1_; GtmKey[20, 1])
-                {
-                }
-                column(GtmKey_23_1_; GtmKey[23, 1])
-                {
-                }
-                column(GtmKey_24_1_; GtmKey[24, 1])
-                {
-                }
-                column(GtmKey_22_1_; GtmKey[22, 1])
-                {
-                }
-                column(GtmKey_21_1_; GtmKey[21, 1])
-                {
-                }
-                column(GtmKey_17_1_; GtmKey[17, 1])
-                {
-                }
-                column(GtmKey_8_1_; GtmKey[8, 1])
-                {
-                }
-                column(GtmKey_7_1_; GtmKey[7, 1])
-                {
-                }
-                column(GtmKey_16_1_; GtmKey[16, 1])
-                {
-                }
-                column(GtmKey_15_1_; GtmKey[15, 1])
-                {
-                }
-                column(GtmKey_6_1_; GtmKey[6, 1])
-                {
-                }
-                column(GtmKey_14_1_; GtmKey[14, 1])
-                {
-                }
-                column(GtmKey_5_1_; GtmKey[5, 1])
-                {
-                }
-                column(GtmKey_13_1_; GtmKey[13, 1])
-                {
-                }
-                column(GtmKey_4_1_; GtmKey[4, 1])
-                {
-                }
-                column(GtmKey_12_1_; GtmKey[12, 1])
-                {
-                }
-                column(GtmKey_3_1_; GtmKey[3, 1])
-                {
-                }
-                column(GtmKey_2_1_; GtmKey[2, 1])
-                {
-                }
-                column(GtmKey_10_1_; GtmKey[10, 1])
-                {
-                }
-                column(GtmKey_1_1_; GtmKey[1, 1])
-                {
-                }
-                column(GtmKey_9_1_; GtmKey[9, 1])
-                {
-                }
-                column(GtmKey_33_1_; GtmKey[33, 1])
-                {
-                }
-                column(GtmKey_34_1_; GtmKey[34, 1])
-                {
-                }
-                column(GtmKey_35_1_; GtmKey[35, 1])
-                {
-                }
-                column(GtmKey_36_1_; GtmKey[36, 1])
-                {
-                }
-                column(GtmKey_37_1_; GtmKey[37, 1])
-                {
-                }
-                column(GtmKey_38_1_; GtmKey[38, 1])
-                {
-                }
-                column(GtmKey_39_1_; GtmKey[39, 1])
-                {
-                }
-                column(GtmKey_40_1_; GtmKey[40, 1])
-                {
-                }
-                column(GtmKey_11_1_; GtmKey[11, 1])
-                {
-                }
-                column(GtmKey_28_1_; GtmKey[28, 1])
-                {
-                }
-                column(V1Caption_Control1113500041; V1Caption_Control1113500041Lbl)
-                {
-                }
-                column(V2Caption_Control1113500118; V2Caption_Control1113500118Lbl)
-                {
-                }
-                column(V3Caption_Control1113500119; V3Caption_Control1113500119Lbl)
-                {
-                }
-                column(V5Caption_Control1113500120; V5Caption_Control1113500120Lbl)
-                {
-                }
-                column(V4Caption_Control1113500121; V4Caption_Control1113500121Lbl)
-                {
-                }
-                column(V9Caption_Control1113500122; V9Caption_Control1113500122Lbl)
-                {
-                }
-                column(V8Caption_Control1113500123; V8Caption_Control1113500123Lbl)
-                {
-                }
-                column(V7Caption_Control1113500124; V7Caption_Control1113500124Lbl)
-                {
-                }
-                column(V6Caption_Control1113500125; V6Caption_Control1113500125Lbl)
-                {
-                }
-                column(V17Caption_Control1113500126; V17Caption_Control1113500126Lbl)
-                {
-                }
-                column(V16Caption_Control1113500127; V16Caption_Control1113500127Lbl)
-                {
-                }
-                column(V15Caption_Control1113500128; V15Caption_Control1113500128Lbl)
-                {
-                }
-                column(V14Caption_Control1113500129; V14Caption_Control1113500129Lbl)
-                {
-                }
-                column(V13Caption_Control1113500130; V13Caption_Control1113500130Lbl)
-                {
-                }
-                column(V12Caption_Control1113500131; V12Caption_Control1113500131Lbl)
-                {
-                }
-                column(V11Caption_Control1113500132; V11Caption_Control1113500132Lbl)
-                {
-                }
-                column(V10Caption_Control1113500133; V10Caption_Control1113500133Lbl)
-                {
-                }
-                column(V25Caption_Control1113500134; V25Caption_Control1113500134Lbl)
-                {
-                }
-                column(V24Caption_Control1113500135; V24Caption_Control1113500135Lbl)
-                {
-                }
-                column(V23Caption_Control1113500136; V23Caption_Control1113500136Lbl)
-                {
-                }
-                column(V22Caption_Control1113500137; V22Caption_Control1113500137Lbl)
-                {
-                }
-                column(V21Caption_Control1113500138; V21Caption_Control1113500138Lbl)
-                {
-                }
-                column(V20Caption_Control1113500139; V20Caption_Control1113500139Lbl)
-                {
-                }
-                column(V19Caption_Control1113500140; V19Caption_Control1113500140Lbl)
-                {
-                }
-                column(V18Caption_Control1113500141; V18Caption_Control1113500141Lbl)
-                {
-                }
-                column(V26Caption_Control1113500142; V26Caption_Control1113500142Lbl)
-                {
-                }
-                column(V28Caption_Control1113500143; V28Caption_Control1113500143Lbl)
-                {
-                }
-                column(V27Caption_Control1113500144; V27Caption_Control1113500144Lbl)
-                {
-                }
-                column(V29Caption_Control1113500145; V29Caption_Control1113500145Lbl)
-                {
-                }
-                column(V30Caption_Control1113500148; V30Caption_Control1113500148Lbl)
-                {
-                }
-                column(V31Caption_Control1113500149; V31Caption_Control1113500149Lbl)
-                {
-                }
-                column(Ident_Nr__Caption_Control1113500000; ID_No_Caption_Control1113500000Lbl)
-                {
-                }
-                column(Pers__Nr__Caption_Control1113500001; Empl_No_Caption_Control1113500001Lbl)
-                {
-                }
-                column(Name_Caption_Control1113500038; Name_Caption_Control1113500038Lbl)
-                {
-                }
-                column(Ganzzahl1_Number; Number)
-                {
-                }
+                column(Employee_T__Name; "Employee/T".Name) { }
+                column(Employee_T___ID_No__; "Employee/T"."ID No.") { }
+                column(Employee_T___No__; "Employee/T"."No.") { }
+                column(GtYear_Control1113500037; GtYear) { }
+                column(GrVarRec__Boolean_1__Control1113500048; GrVarRec."Boolean 1") { }
+                column(GrVarRec__Shorttext_1_; GrVarRec."Shorttext 1") { }
+                column(GtmValue_1_GiZ_; GtmValue[1, GiZ]) { }
+                column(GtmValue_2_GiZ_; GtmValue[2, GiZ]) { }
+                column(GtmValue_3_GiZ_; GtmValue[3, GiZ]) { }
+                column(GtmValue_4_GiZ_; GtmValue[4, GiZ]) { }
+                column(GtmValue_5_GiZ_; GtmValue[5, GiZ]) { }
+                column(GtmValue_6_GiZ_; GtmValue[6, GiZ]) { }
+                column(GtmValue_7_GiZ_; GtmValue[7, GiZ]) { }
+                column(GtmValue_8_GiZ_; GtmValue[8, GiZ]) { }
+                column(GtmValue_9_GiZ_; GtmValue[9, GiZ]) { }
+                column(GtmValue_10_GiZ_; GtmValue[10, GiZ]) { }
+                column(GtmValue_11_GiZ_; GtmValue[11, GiZ]) { }
+                column(GtmValue_12_GiZ_; GtmValue[12, GiZ]) { }
+                column(GtmValue_13_GiZ_; GtmValue[13, GiZ]) { }
+                column(GtmValue_14_GiZ_; GtmValue[14, GiZ]) { }
+                column(GtmValue_15_GiZ_; GtmValue[15, GiZ]) { }
+                column(GtmValue_16_GiZ_; GtmValue[16, GiZ]) { }
+                column(GtmValue_17_GiZ_; GtmValue[17, GiZ]) { }
+                column(GtmValue_18_GiZ_; GtmValue[18, GiZ]) { }
+                column(GtmValue_19_GiZ_; GtmValue[19, GiZ]) { }
+                column(GtmValue_20_GiZ_; GtmValue[20, GiZ]) { }
+                column(GtmValue_21_GiZ_; GtmValue[21, GiZ]) { }
+                column(GtmValue_22_GiZ_; GtmValue[22, GiZ]) { }
+                column(GtmValue_23_GiZ_; GtmValue[23, GiZ]) { }
+                column(GtmValue_24_GiZ_; GtmValue[24, GiZ]) { }
+                column(GtmValue_25_GiZ_; GtmValue[25, GiZ]) { }
+                column(GtmValue_26_GiZ_; GtmValue[26, GiZ]) { }
+                column(GtmValue_27_GiZ_; GtmValue[27, GiZ]) { }
+                column(GtmValue_28_GiZ_; GtmValue[28, GiZ]) { }
+                column(GtmValue_29_GiZ_; GtmValue[29, GiZ]) { }
+                column(GtmValue_30_GiZ_; GtmValue[30, GiZ]) { }
+                column(GtmValue_31_GiZ_; GtmValue[31, GiZ]) { }
+                column(GtmHEXColor_31_GiZ_; GtmHEXColor[31, GiZ]) { }
+                column(GtmHEXColor_25_GiZ_; GtmHEXColor[25, GiZ]) { }
+                column(GtmHEXColor_30_GiZ_; GtmHEXColor[30, GiZ]) { }
+                column(GtmHEXColor_29_GiZ_; GtmHEXColor[29, GiZ]) { }
+                column(GtmHEXColor_24_GiZ_; GtmHEXColor[24, GiZ]) { }
+                column(GtmHEXColor_28_GiZ_; GtmHEXColor[28, GiZ]) { }
+                column(GtmHEXColor_27_GiZ_; GtmHEXColor[27, GiZ]) { }
+                column(GtmHEXColor_26_GiZ_; GtmHEXColor[26, GiZ]) { }
+                column(GtmHEXColor_23_GiZ_; GtmHEXColor[23, GiZ]) { }
+                column(GtmHEXColor_22_GiZ_; GtmHEXColor[22, GiZ]) { }
+                column(GtmHEXColor_20_GiZ_; GtmHEXColor[20, GiZ]) { }
+                column(GtmHEXColor_19_GiZ_; GtmHEXColor[19, GiZ]) { }
+                column(GtmHEXColor_21_GiZ_; GtmHEXColor[21, GiZ]) { }
+                column(GtmHEXColor_18_GiZ_; GtmHEXColor[18, GiZ]) { }
+                column(GtmHEXColor_17_GiZ_; GtmHEXColor[17, GiZ]) { }
+                column(GtmHEXColor_15_GiZ_; GtmHEXColor[15, GiZ]) { }
+                column(GtmHEXColor_16_GiZ_; GtmHEXColor[16, GiZ]) { }
+                column(GtmHEXColor_14_GiZ_; GtmHEXColor[14, GiZ]) { }
+                column(GtmHEXColor_13_GiZ_; GtmHEXColor[13, GiZ]) { }
+                column(GtmHEXColor_12_GiZ_; GtmHEXColor[12, GiZ]) { }
+                column(GtmHEXColor_10_GiZ_; GtmHEXColor[10, GiZ]) { }
+                column(GtmHEXColor_11_GiZ_; GtmHEXColor[11, GiZ]) { }
+                column(GtmHEXColor_9_GiZ_; GtmHEXColor[9, GiZ]) { }
+                column(GtmHEXColor_8_GiZ_; GtmHEXColor[8, GiZ]) { }
+                column(GtmHEXColor_5_GiZ_; GtmHEXColor[5, GiZ]) { }
+                column(GtmHEXColor_7_GiZ_; GtmHEXColor[7, GiZ]) { }
+                column(GtmHEXColor_6_GiZ_; GtmHEXColor[6, GiZ]) { }
+                column(GtmHEXColor_4_GiZ_; GtmHEXColor[4, GiZ]) { }
+                column(GtmHEXColor_3_GiZ_; GtmHEXColor[3, GiZ]) { }
+                column(GtmHEXColor_2_GiZ_; GtmHEXColor[2, GiZ]) { }
+                column(GtmHEXColor_1_GiZ_; GtmHEXColor[1, GiZ]) { }
+                column(GrVarRec__Shorttext_2_; GrVarRec."Shorttext 2") { }
+                column(GrVarRec__Integer_1_; GrVarRec."Integer 1") { }
+                column(FORMAT_TODAY_0_4_; Format(Today, 0, 4)) { }
+                column(TgPage001_________FORMAT_CurrReport_PAGENO_; TgPage001 + ' ' + Format(CurrReport.PageNo)) { }
+                column(GtmKey_1_2_; GtmKey[1, 2]) { }
+                column(GtmKey_1_3_; GtmKey[1, 3]) { }
+                column(GtmKey_2_3_; GtmKey[2, 3]) { }
+                column(GtmKey_2_2_; GtmKey[2, 2]) { }
+                column(GtmKey_4_3_; GtmKey[4, 3]) { }
+                column(GtmKey_4_2_; GtmKey[4, 2]) { }
+                column(GtmKey_3_3_; GtmKey[3, 3]) { }
+                column(GtmKey_3_2_; GtmKey[3, 2]) { }
+                column(GtmKey_8_3_; GtmKey[8, 3]) { }
+                column(GtmKey_8_2_; GtmKey[8, 2]) { }
+                column(GtmKey_7_3_; GtmKey[7, 3]) { }
+                column(GtmKey_7_2_; GtmKey[7, 2]) { }
+                column(GtmKey_6_3_; GtmKey[6, 3]) { }
+                column(GtmKey_6_2_; GtmKey[6, 2]) { }
+                column(GtmKey_5_3_; GtmKey[5, 3]) { }
+                column(GtmKey_5_2_; GtmKey[5, 2]) { }
+                column(GtmKey_9_3_; GtmKey[9, 3]) { }
+                column(GtmKey_10_3_; GtmKey[10, 3]) { }
+                column(GtmKey_10_2_; GtmKey[10, 2]) { }
+                column(GtmKey_12_3_; GtmKey[12, 3]) { }
+                column(GtmKey_12_2_; GtmKey[12, 2]) { }
+                column(GtmKey_11_2_; GtmKey[11, 2]) { }
+                column(GtmKey_16_3_; GtmKey[16, 3]) { }
+                column(GtmKey_15_3_; GtmKey[15, 3]) { }
+                column(GtmKey_15_2_; GtmKey[15, 2]) { }
+                column(GtmKey_14_3_; GtmKey[14, 3]) { }
+                column(GtmKey_14_2_; GtmKey[14, 2]) { }
+                column(GtmKey_13_3_; GtmKey[13, 3]) { }
+                column(GtmKey_13_2_; GtmKey[13, 2]) { }
+                column(GtmKey_9_2_; GtmKey[9, 2]) { }
+                column(GtmKey_11_3_; GtmKey[11, 3]) { }
+                column(GtmKey_16_2_; GtmKey[16, 2]) { }
+                column(GtmKey_17_3_; GtmKey[17, 3]) { }
+                column(GtmKey_18_3_; GtmKey[18, 3]) { }
+                column(GtmKey_18_2_; GtmKey[18, 2]) { }
+                column(GtmKey_20_3_; GtmKey[20, 3]) { }
+                column(GtmKey_20_2_; GtmKey[20, 2]) { }
+                column(GtmKey_19_2_; GtmKey[19, 2]) { }
+                column(GtmKey_24_3_; GtmKey[24, 3]) { }
+                column(GtmKey_23_3_; GtmKey[23, 3]) { }
+                column(GtmKey_23_2_; GtmKey[23, 2]) { }
+                column(GtmKey_22_3_; GtmKey[22, 3]) { }
+                column(GtmKey_22_2_; GtmKey[22, 2]) { }
+                column(GtmKey_21_3_; GtmKey[21, 3]) { }
+                column(GtmKey_21_2_; GtmKey[21, 2]) { }
+                column(GtmKey_17_2_; GtmKey[17, 2]) { }
+                column(GtmKey_19_3_; GtmKey[19, 3]) { }
+                column(GtmKey_24_2_; GtmKey[24, 2]) { }
+                column(GtmKey_32_3_; GtmKey[32, 3]) { }
+                column(GtmKey_32_2_; GtmKey[32, 2]) { }
+                column(GtmKey_31_3_; GtmKey[31, 3]) { }
+                column(GtmKey_31_2_; GtmKey[31, 2]) { }
+                column(GtmKey_30_3_; GtmKey[30, 3]) { }
+                column(GtmKey_30_2_; GtmKey[30, 2]) { }
+                column(GtmKey_29_3_; GtmKey[29, 3]) { }
+                column(GtmKey_29_2_; GtmKey[29, 2]) { }
+                column(GtmKey_28_3_; GtmKey[28, 3]) { }
+                column(GtmKey_28_2_; GtmKey[28, 2]) { }
+                column(GtmKey_27_3_; GtmKey[27, 3]) { }
+                column(GtmKey_27_2_; GtmKey[27, 2]) { }
+                column(GtmKey_26_3_; GtmKey[26, 3]) { }
+                column(GtmKey_26_2_; GtmKey[26, 2]) { }
+                column(GtmKey_25_3_; GtmKey[25, 3]) { }
+                column(GtmKey_25_2_; GtmKey[25, 2]) { }
+                column(GtmKey_40_3_; GtmKey[40, 3]) { }
+                column(GtmKey_40_2_; GtmKey[40, 2]) { }
+                column(GtmKey_39_3_; GtmKey[39, 3]) { }
+                column(GtmKey_39_2_; GtmKey[39, 2]) { }
+                column(GtmKey_38_3_; GtmKey[38, 3]) { }
+                column(GtmKey_38_2_; GtmKey[38, 2]) { }
+                column(GtmKey_37_3_; GtmKey[37, 3]) { }
+                column(GtmKey_37_2_; GtmKey[37, 2]) { }
+                column(GtmKey_36_3_; GtmKey[36, 3]) { }
+                column(GtmKey_36_2_; GtmKey[36, 2]) { }
+                column(GtmKey_35_3_; GtmKey[35, 3]) { }
+                column(GtmKey_35_2_; GtmKey[35, 2]) { }
+                column(GtmKey_34_3_; GtmKey[34, 3]) { }
+                column(GtmKey_34_2_; GtmKey[34, 2]) { }
+                column(GtmKey_33_3_; GtmKey[33, 3]) { }
+                column(GtmKey_33_2_; GtmKey[33, 2]) { }
+                column(GtmKey_1_4_; GtmKey[1, 4]) { }
+                column(GtmKey_2_4_; GtmKey[2, 4]) { }
+                column(GtmKey_4_4_; GtmKey[4, 4]) { }
+                column(GtmKey_3_4_; GtmKey[3, 4]) { }
+                column(GtmKey_8_4_; GtmKey[8, 4]) { }
+                column(GtmKey_7_4_; GtmKey[7, 4]) { }
+                column(GtmKey_6_4_; GtmKey[6, 4]) { }
+                column(GtmKey_5_4_; GtmKey[5, 4]) { }
+                column(GtmKey_16_4_; GtmKey[16, 4]) { }
+                column(GtmKey_15_4_; GtmKey[15, 4]) { }
+                column(GtmKey_14_4_; GtmKey[14, 4]) { }
+                column(GtmKey_12_4_; GtmKey[12, 4]) { }
+                column(GtmKey_11_4_; GtmKey[11, 4]) { }
+                column(GtmKey_10_4_; GtmKey[10, 4]) { }
+                column(GtmKey_9_4_; GtmKey[9, 4]) { }
+                column(GtmKey_32_4_; GtmKey[32, 4]) { }
+                column(GtmKey_31_4_; GtmKey[31, 4]) { }
+                column(GtmKey_30_4_; GtmKey[30, 4]) { }
+                column(GtmKey_29_4_; GtmKey[29, 4]) { }
+                column(GtmKey_28_4_; GtmKey[28, 4]) { }
+                column(GtmKey_27_4_; GtmKey[27, 4]) { }
+                column(GtmKey_26_4_; GtmKey[26, 4]) { }
+                column(GtmKey_25_4_; GtmKey[25, 4]) { }
+                column(GtmKey_20_4_; GtmKey[20, 4]) { }
+                column(GtmKey_19_4_; GtmKey[19, 4]) { }
+                column(GtmKey_24_4_; GtmKey[24, 4]) { }
+                column(GtmKey_23_4_; GtmKey[23, 4]) { }
+                column(GtmKey_22_4_; GtmKey[22, 4]) { }
+                column(GtmKey_21_4_; GtmKey[21, 4]) { }
+                column(GtmKey_18_4_; GtmKey[18, 4]) { }
+                column(GtmKey_17_4_; GtmKey[17, 4]) { }
+                column(GtmKey_40_4_; GtmKey[40, 4]) { }
+                column(GtmKey_39_4_; GtmKey[39, 4]) { }
+                column(GtmKey_38_4_; GtmKey[38, 4]) { }
+                column(GtmKey_37_4_; GtmKey[37, 4]) { }
+                column(GtmKey_35_4_; GtmKey[35, 4]) { }
+                column(GtmKey_34_4_; GtmKey[34, 4]) { }
+                column(GtmKey_33_4_; GtmKey[33, 4]) { }
+                column(GtmKey_13_4_; GtmKey[13, 4]) { }
+                column(GtmKey_36_4_; GtmKey[36, 4]) { }
+                column(GtmKey_32_1_; GtmKey[32, 1]) { }
+                column(GtmKey_31_1_; GtmKey[31, 1]) { }
+                column(GtmKey_30_1_; GtmKey[30, 1]) { }
+                column(GtmKey_29_1_; GtmKey[29, 1]) { }
+                column(GtmKey_27_1_; GtmKey[27, 1]) { }
+                column(GtmKey_26_1_; GtmKey[26, 1]) { }
+                column(GtmKey_25_1_; GtmKey[25, 1]) { }
+                column(GtmKey_18_1_; GtmKey[18, 1]) { }
+                column(GtmKey_19_1_; GtmKey[19, 1]) { }
+                column(GtmKey_20_1_; GtmKey[20, 1]) { }
+                column(GtmKey_23_1_; GtmKey[23, 1]) { }
+                column(GtmKey_24_1_; GtmKey[24, 1]) { }
+                column(GtmKey_22_1_; GtmKey[22, 1]) { }
+                column(GtmKey_21_1_; GtmKey[21, 1]) { }
+                column(GtmKey_17_1_; GtmKey[17, 1]) { }
+                column(GtmKey_8_1_; GtmKey[8, 1]) { }
+                column(GtmKey_7_1_; GtmKey[7, 1]) { }
+                column(GtmKey_16_1_; GtmKey[16, 1]) { }
+                column(GtmKey_15_1_; GtmKey[15, 1]) { }
+                column(GtmKey_6_1_; GtmKey[6, 1]) { }
+                column(GtmKey_14_1_; GtmKey[14, 1]) { }
+                column(GtmKey_5_1_; GtmKey[5, 1]) { }
+                column(GtmKey_13_1_; GtmKey[13, 1]) { }
+                column(GtmKey_4_1_; GtmKey[4, 1]) { }
+                column(GtmKey_12_1_; GtmKey[12, 1]) { }
+                column(GtmKey_3_1_; GtmKey[3, 1]) { }
+                column(GtmKey_2_1_; GtmKey[2, 1]) { }
+                column(GtmKey_10_1_; GtmKey[10, 1]) { }
+                column(GtmKey_1_1_; GtmKey[1, 1]) { }
+                column(GtmKey_9_1_; GtmKey[9, 1]) { }
+                column(GtmKey_33_1_; GtmKey[33, 1]) { }
+                column(GtmKey_34_1_; GtmKey[34, 1]) { }
+                column(GtmKey_35_1_; GtmKey[35, 1]) { }
+                column(GtmKey_36_1_; GtmKey[36, 1]) { }
+                column(GtmKey_37_1_; GtmKey[37, 1]) { }
+                column(GtmKey_38_1_; GtmKey[38, 1]) { }
+                column(GtmKey_39_1_; GtmKey[39, 1]) { }
+                column(GtmKey_40_1_; GtmKey[40, 1]) { }
+                column(GtmKey_11_1_; GtmKey[11, 1]) { }
+                column(GtmKey_28_1_; GtmKey[28, 1]) { }
+                column(V1Caption_Control1113500041; V1Caption_Control1113500041Lbl) { }
+                column(V2Caption_Control1113500118; V2Caption_Control1113500118Lbl) { }
+                column(V3Caption_Control1113500119; V3Caption_Control1113500119Lbl) { }
+                column(V5Caption_Control1113500120; V5Caption_Control1113500120Lbl) { }
+                column(V4Caption_Control1113500121; V4Caption_Control1113500121Lbl) { }
+                column(V9Caption_Control1113500122; V9Caption_Control1113500122Lbl) { }
+                column(V8Caption_Control1113500123; V8Caption_Control1113500123Lbl) { }
+                column(V7Caption_Control1113500124; V7Caption_Control1113500124Lbl) { }
+                column(V6Caption_Control1113500125; V6Caption_Control1113500125Lbl) { }
+                column(V17Caption_Control1113500126; V17Caption_Control1113500126Lbl) { }
+                column(V16Caption_Control1113500127; V16Caption_Control1113500127Lbl) { }
+                column(V15Caption_Control1113500128; V15Caption_Control1113500128Lbl) { }
+                column(V14Caption_Control1113500129; V14Caption_Control1113500129Lbl) { }
+                column(V13Caption_Control1113500130; V13Caption_Control1113500130Lbl) { }
+                column(V12Caption_Control1113500131; V12Caption_Control1113500131Lbl) { }
+                column(V11Caption_Control1113500132; V11Caption_Control1113500132Lbl) { }
+                column(V10Caption_Control1113500133; V10Caption_Control1113500133Lbl) { }
+                column(V25Caption_Control1113500134; V25Caption_Control1113500134Lbl) { }
+                column(V24Caption_Control1113500135; V24Caption_Control1113500135Lbl) { }
+                column(V23Caption_Control1113500136; V23Caption_Control1113500136Lbl) { }
+                column(V22Caption_Control1113500137; V22Caption_Control1113500137Lbl) { }
+                column(V21Caption_Control1113500138; V21Caption_Control1113500138Lbl) { }
+                column(V20Caption_Control1113500139; V20Caption_Control1113500139Lbl) { }
+                column(V19Caption_Control1113500140; V19Caption_Control1113500140Lbl) { }
+                column(V18Caption_Control1113500141; V18Caption_Control1113500141Lbl) { }
+                column(V26Caption_Control1113500142; V26Caption_Control1113500142Lbl) { }
+                column(V28Caption_Control1113500143; V28Caption_Control1113500143Lbl) { }
+                column(V27Caption_Control1113500144; V27Caption_Control1113500144Lbl) { }
+                column(V29Caption_Control1113500145; V29Caption_Control1113500145Lbl) { }
+                column(V30Caption_Control1113500148; V30Caption_Control1113500148Lbl) { }
+                column(V31Caption_Control1113500149; V31Caption_Control1113500149Lbl) { }
+                column(Ident_Nr__Caption_Control1113500000; ID_No_Caption_Control1113500000Lbl) { }
+                column(Pers__Nr__Caption_Control1113500001; Empl_No_Caption_Control1113500001Lbl) { }
+                column(Name_Caption_Control1113500038; Name_Caption_Control1113500038Lbl) { }
+                column(Ganzzahl1_Number; Number) { }
 
                 trigger OnAfterGetRecord()
                 begin
@@ -1501,7 +967,7 @@ report 5056409 "HISShift Scheduling Annual/T"
     var
         TgPage001: Label 'Page';
         GuStdServices: Codeunit "StandardServices/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrTimeAcc: Record "Time Account/T";
         GrTimeAcc1: Record "Time Account/T";
         GrDate: Record Date;
@@ -1671,14 +1137,12 @@ report 5056409 "HISShift Scheduling Annual/T"
         Name_Caption_Control1113500038Lbl: Label 'Name:';
         Objekt_5056409CaptionLbl: Label 'Object 5056328';
 
-    [Scope('Internal')]
-    procedure Def(PcPersNr: Code[20])
+    internal procedure Def(PcPersNr: Code[20])
     begin
         GcEmplNo := PcPersNr;
     end;
 
-    [Scope('Internal')]
-    procedure Fill(): Boolean
+    internal procedure Fill(): Boolean
     var
         LiI: Integer;
         LbFlag: Boolean;
@@ -1895,8 +1359,7 @@ report 5056409 "HISShift Scheduling Annual/T"
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure OutputWeekday()
+    internal procedure OutputWeekday()
     begin
         GrDate.Reset;
         GrDate.SetRange(GrDate."Period Start", GdDate);

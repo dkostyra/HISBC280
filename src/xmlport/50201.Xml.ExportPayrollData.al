@@ -31,12 +31,8 @@ xmlport 50201 "HISExport Payroll Data"
             {
                 XmlName = 'PayrollDataBuff';
                 SourceTableView = SORTING("Line No.") WHERE(Value = FILTER(<> 0));
-                fieldelement(PayType; PayrollDataBuff."Pay Type")
-                {
-                }
-                fieldelement(EmplNo; PayrollDataBuff."Employee No.")
-                {
-                }
+                fieldelement(PayType; PayrollDataBuff."Pay Type") { }
+                fieldelement(EmplNo; PayrollDataBuff."Employee No.") { }
                 textelement(dateout)
                 {
                     XmlName = 'Date';

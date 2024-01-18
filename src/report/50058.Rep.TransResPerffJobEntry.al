@@ -19,7 +19,7 @@ report 50058 "Trans. Res. Perf. f. Job Entry"
     {
         dataitem("Job Ledger Entry"; "Job Ledger Entry")
         {
-            DataItemTableView = SORTING ("Entry Type", Type, "No.", "Posting Date");
+            DataItemTableView = SORTING("Entry Type", Type, "No.", "Posting Date");
             RequestFilterFields = "No.", "Resource Group No.", "Posting Date";
 
             trigger OnAfterGetRecord()
@@ -132,8 +132,7 @@ report 50058 "Trans. Res. Perf. f. Job Entry"
         RefUnitPostingSetupExists: Boolean;
         RefUnitPostingSetup: Record "Ref. Unit Posting Setup";
 
-    [Scope('Internal')]
-    procedure ActJournal(var ProjAccJnlLine3: Record "Project Account Journal Line")
+    internal procedure ActJournal(var ProjAccJnlLine3: Record "Project Account Journal Line")
     begin
         ProjAccJnlLine2 := ProjAccJnlLine3;
         ProjAccJnlTemplate2.Get(ProjAccJnlLine3."Journal Template Name");
@@ -145,8 +144,7 @@ report 50058 "Trans. Res. Perf. f. Job Entry"
             LastData := 0;
     end;
 
-    [Scope('Internal')]
-    procedure WithoutJournal()
+    internal procedure WithoutJournal()
     begin
         ProjAccJnlTemplate2.SetRange(Type, 0);
         if not ProjAccJnlTemplate2.Find('-') then begin
@@ -161,8 +159,7 @@ report 50058 "Trans. Res. Perf. f. Job Entry"
         SystCreatedEntry := true;
     end;
 
-    [Scope('Internal')]
-    procedure InsertProjJournalLine(var SourceType: Option " ",Resource,"Machine Centers","Work Centers",,,,,,,,,,"Performance Type","Job Ledger Entry")
+    internal procedure InsertProjJournalLine(var SourceType: Option " ",Resource,"Machine Centers","Work Centers",,,,,,,,,,"Performance Type","Job Ledger Entry")
     var
         WorkType: Record "Work Type";
     begin
@@ -253,8 +250,7 @@ report 50058 "Trans. Res. Perf. f. Job Entry"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure InsertPerformanceSourceValues()
+    internal procedure InsertPerformanceSourceValues()
     begin
         with ProjAccJnlLine do begin
             if (CostRatePerfSource."Ref. Unit Type" <> CostRatePerfSource."Ref. Unit Type"::"Reference Unit") or

@@ -153,8 +153,7 @@ page 50109 "HISFilePlan Line"
         ECMManagement: Codeunit "ECM Management";
         FilePlanActive: Boolean;
 
-    [Scope('Internal')]
-    procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoQueryPar: Integer; FieldMapNoArcPar: Integer; ForceInit: Boolean; ContextIdPar: Text)
+    internal procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoQueryPar: Integer; FieldMapNoArcPar: Integer; ForceInit: Boolean; ContextIdPar: Text)
     var
         CategoryLoc: Text[250];
     begin
@@ -168,8 +167,7 @@ page 50109 "HISFilePlan Line"
             Initialised := false;
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveActionFileplan()
+    internal procedure ArchiveActionFileplan()
     var
         RecRefLoc: RecordRef;
         FieldMappingHeaderLoc: Record "Fieldmapping Header";
@@ -212,8 +210,7 @@ page 50109 "HISFilePlan Line"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CheckDefaultMapping(): Boolean
+    internal procedure CheckDefaultMapping(): Boolean
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         TableIDLoc: Integer;
@@ -234,8 +231,7 @@ page 50109 "HISFilePlan Line"
             exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure IsActive(): Boolean
+    internal procedure IsActive(): Boolean
     begin
         exit(EcmBridgeActive);
     end;

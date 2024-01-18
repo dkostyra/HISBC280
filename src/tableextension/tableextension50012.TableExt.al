@@ -172,13 +172,13 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
             Caption = 'Customer Reference';
             DataClassification = ToBeClassified;
             Description = 'HIS126.DAKO';
-            TableRelation = "Customer Reference"."Customer Reference No.";
+            TableRelation = "HISCustomer Reference"."Customer Reference No.";
 
             trigger OnLookup()
             var
                 rJob: Record Job;
-                rCustRef: Record "Customer Reference";
-                fCustRef: Page "Customer References";
+                rCustRef: Record "HISCustomer Reference";
+                fCustRef: Page "HISCustomer References";
             begin
                 // HIS126.DAKO++
                 rJob.Get("Job No.");

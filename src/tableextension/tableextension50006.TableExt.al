@@ -72,15 +72,13 @@ tableextension 50006 HIStableextension50006 extends Customer
 
             trigger OnValidate()
             var
-                SanctionCheckMgt: Codeunit "Sanction Check Mgt.";
+                SanctionCheckMgt: Codeunit "HISSanction Check Mgt.";
             begin
-                // START KVS001.stw
-                if "Skip Sanction Check" <> xRec."Skip Sanction Check" then begin
-                    if Maintenance = Maintenance::"Maintenance Completed" then
-                        FieldError(Maintenance);
+                if Rec."HISSkip Sanction Check" <> xRec."HISSkip Sanction Check" then begin
+                    if Rec.KVSKBAMaintenance = Rec.KVSKBAMaintenance::"Maintenance Completed" then
+                        FieldError(KVSKBAMaintenance);
                     SanctionCheckMgt.InitCustSanctionCheckStatus(Rec);
                 end;
-                // STOP KVS001.stw
             end;
         }
     }

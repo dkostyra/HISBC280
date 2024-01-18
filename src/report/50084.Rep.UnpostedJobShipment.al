@@ -1544,8 +1544,7 @@ report 50084 "HIS Unposted Job - Shipment"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure SetTypeOfPrint(TypeOfPrintPar: Option Lieferschein,Fertigmeldung,"Auftragsbestätigung")
+    internal procedure SetTypeOfPrint(TypeOfPrintPar: Option Lieferschein,Fertigmeldung,"Auftragsbestätigung")
     begin
         // start kvs001.nu
         TypeOfPrint := TypeOfPrintPar;

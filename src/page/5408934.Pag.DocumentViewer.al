@@ -61,16 +61,14 @@ page 5408934 HISDocumentViewer
         EcmBridgeAddinInitialized: Boolean;
         SessionManager: Codeunit "ECMBridge Session Management";
 
-    [Scope('Internal')]
-    procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer)
+    internal procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer)
     begin
         TableNames := TableNamePar;
         RecPosition := RecPositionPar;
         FieldMapNoQuery := FieldMapNoPar;
     end;
 
-    [Scope('Internal')]
-    procedure Show()
+    internal procedure Show()
     var
         RecRefLoc: RecordRef;
     begin
@@ -89,8 +87,7 @@ page 5408934 HISDocumentViewer
         //001,HAG/kh,End
     end;
 
-    [Scope('Internal')]
-    procedure CheckDefaultMapping(): Boolean
+    internal procedure CheckDefaultMapping(): Boolean
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         TableIDLoc: Integer;

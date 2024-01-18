@@ -34,8 +34,7 @@ page 50068 "HISQuantity Enter"
         InputText: Text[250];
         txtInputText: Label 'Please enter a Quantity';
 
-    [Scope('Internal')]
-    procedure SetQuantity(pQuantity: Decimal; pInputText: Text[250])
+    internal procedure SetQuantity(pQuantity: Decimal; pInputText: Text[250])
     begin
         QtyToCreate := pQuantity;
         InputText := pInputText;
@@ -43,8 +42,7 @@ page 50068 "HISQuantity Enter"
             InputText := txtInputText;
     end;
 
-    [Scope('Internal')]
-    procedure GetQuantity(): Decimal
+    internal procedure GetQuantity(): Decimal
     begin
         exit(QtyToCreate);
     end;

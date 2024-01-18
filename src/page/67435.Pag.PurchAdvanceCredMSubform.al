@@ -46,7 +46,7 @@ page 67435 "Purch.Advance Cred.M. Subform"
     MultipleNewLines = true;
     PageType = ListPart;
     SourceTable = "Purchase Line";
-    SourceTableView = WHERE ("Document Type" = FILTER ("Credit Memo"));
+    SourceTableView = WHERE("Document Type" = FILTER("Credit Memo"));
 
     layout
     {
@@ -420,32 +420,27 @@ page 67435 "Purch.Advance Cred.M. Subform"
         [InDataSet]
         PrintBold: Boolean;
 
-    [Scope('Internal')]
-    procedure ApproveCalcInvDisc()
+    internal procedure ApproveCalcInvDisc()
     begin
         CODEUNIT.Run(CODEUNIT::"Purch.-Disc. (Yes/No)", Rec);
     end;
 
-    [Scope('Internal')]
-    procedure CalcInvDisc()
+    internal procedure CalcInvDisc()
     begin
         CODEUNIT.Run(CODEUNIT::"Purch.-Calc.Discount", Rec);
     end;
 
-    [Scope('Internal')]
-    procedure ExplodeBOM()
+    internal procedure ExplodeBOM()
     begin
         CODEUNIT.Run(CODEUNIT::"Purch.-Explode BOM", Rec);
     end;
 
-    [Scope('Internal')]
-    procedure GetReceipt()
+    internal procedure GetReceipt()
     begin
         CODEUNIT.Run(CODEUNIT::"Purch.-Get Receipt", Rec);
     end;
 
-    [Scope('Internal')]
-    procedure InsertExtendedText(Unconditionally: Boolean)
+    internal procedure InsertExtendedText(Unconditionally: Boolean)
     begin
         if TransferExtendedText.PurchCheckIfAnyExtText(Rec, Unconditionally) then begin
             CurrPage.SaveRecord;
@@ -455,37 +450,31 @@ page 67435 "Purch.Advance Cred.M. Subform"
             UpdateForm(true);
     end;
 
-    [Scope('Internal')]
-    procedure ShowDimensions()
+    internal procedure ShowDimensions()
     begin
         Rec.ShowDimensions;
     end;
 
-    [Scope('Internal')]
-    procedure ItemChargeAssgnt()
+    internal procedure ItemChargeAssgnt()
     begin
         Rec.ShowItemChargeAssgnt;
     end;
 
-    [Scope('Internal')]
-    procedure OpenItemTrackingLines()
+    internal procedure OpenItemTrackingLines()
     begin
         Rec.OpenItemTrackingLines;
     end;
 
-    [Scope('Internal')]
-    procedure UpdateForm(SetSaveRecord: Boolean)
+    internal procedure UpdateForm(SetSaveRecord: Boolean)
     begin
         CurrPage.Update(SetSaveRecord);
     end;
 
-    [Scope('Internal')]
-    procedure "--PSA-"()
+    internal procedure "--PSA-"()
     begin
     end;
 
-    [Scope('Internal')]
-    procedure ShowExtText("Header/Footer": Option Headline,ExtText)
+    internal procedure ShowExtText("Header/Footer": Option Headline,ExtText)
     begin
         ShowPurchDocText("Header/Footer");
     end;
@@ -538,13 +527,11 @@ page 67435 "Purch.Advance Cred.M. Subform"
         //stop psa02.rd
     end;
 
-    [Scope('Internal')]
-    procedure _KFW_()
+    internal procedure _KFW_()
     begin
     end;
 
-    [Scope('Internal')]
-    procedure ShowPurchDocText(positionPar: Option Beginning,Ending)
+    internal procedure ShowPurchDocText(positionPar: Option Beginning,Ending)
     begin
         // Start kfw05.MS
         PurchaseLib.ShowPurchDocTextLines(

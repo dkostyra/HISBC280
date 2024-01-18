@@ -66,30 +66,14 @@ report 50020 "HISAssembly Disposition List"
             {
                 DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
                 DataItemTableView = SORTING("Document Type", "Document No.", "Line No.");
-                column(No_AssemblyLine; "No.")
-                {
-                }
-                column(Desc_AssemblyLine; Description)
-                {
-                }
-                column(Qtyper_AssemblyLine; "Quantity per")
-                {
-                }
-                column(UOMCode_AssemblyLine; "Unit of Measure Code")
-                {
-                }
-                column(RemainingQty_AssemblyLine; "Remaining Quantity")
-                {
-                }
-                column(DueDate_AssemblyLine; Format("Due Date"))
-                {
-                }
-                column(BinCode_BinContent; BinContent."Bin Code")
-                {
-                }
-                column(Desc2_AssemblyLine; "Description 2")
-                {
-                }
+                column(No_AssemblyLine; "No.") { }
+                column(Desc_AssemblyLine; Description) { }
+                column(Qtyper_AssemblyLine; "Quantity per") { }
+                column(UOMCode_AssemblyLine; "Unit of Measure Code") { }
+                column(RemainingQty_AssemblyLine; "Remaining Quantity") { }
+                column(DueDate_AssemblyLine; Format("Due Date")) { }
+                column(BinCode_BinContent; BinContent."Bin Code") { }
+                column(Desc2_AssemblyLine; "Description 2") { }
 
                 trigger OnAfterGetRecord()
                 begin
@@ -113,24 +97,12 @@ report 50020 "HISAssembly Disposition List"
             {
                 DataItemLink = "No." = FIELD("No.");
                 DataItemTableView = SORTING("No.", Type, "Line No.") ORDER(Ascending) WHERE(Type = CONST("Spare Part"));
-                column(SP_ItemNo; "Item No.")
-                {
-                }
-                column(SP_LocationCode; "Bin Code")
-                {
-                }
-                column(SP_ItemDescr; "Item Description")
-                {
-                }
-                column(SP_ItemDescr2; "Item Description 2")
-                {
-                }
-                column(SP_Quantity; Quantity)
-                {
-                }
-                column(SP_TotalQty; "Total Quantity")
-                {
-                }
+                column(SP_ItemNo; "Item No.") { }
+                column(SP_LocationCode; "Bin Code") { }
+                column(SP_ItemDescr; "Item Description") { }
+                column(SP_ItemDescr2; "Item Description 2") { }
+                column(SP_Quantity; Quantity) { }
+                column(SP_TotalQty; "Total Quantity") { }
             }
             dataitem(Packing; "Assembly Spare Part")
             {
@@ -144,9 +116,7 @@ report 50020 "HISAssembly Disposition List"
                 {
                     IncludeCaption = true;
                 }
-                column(PA_UOM; Packing."Unit of Measure")
-                {
-                }
+                column(PA_UOM; Packing."Unit of Measure") { }
                 column(PA_Dimension; Dimension)
                 {
                     IncludeCaption = true;

@@ -44,8 +44,7 @@ page 5408956 "HISECMBridge FieldList"
     {
     }
 
-    [Scope('Internal')]
-    procedure AddField(FieldnamePar: Text[50]; FieldvaluePar: Text[1024])
+    internal procedure AddField(FieldnamePar: Text[50]; FieldvaluePar: Text[1024])
     begin
         Init;
         SetRange(Name, FieldnamePar);
@@ -62,14 +61,12 @@ page 5408956 "HISECMBridge FieldList"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure Reset()
+    internal procedure Reset()
     begin
         DeleteAll;
     end;
 
-    [Scope('Internal')]
-    procedure Refresh()
+    internal procedure Refresh()
     begin
         CurrPage.Update;
     end;

@@ -137,9 +137,7 @@ report 50032 "HISHWS Order Confirmation"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -1845,8 +1843,7 @@ report 50032 "HISHWS Order Confirmation"
         _HISV_: Integer;
         CompanyLocation: Record "Company Location";
 
-    [Scope('Internal')]
-    procedure InitializeRequest(NoOfCopiesFrom: Integer; ShowInternalInfoFrom: Boolean; ArchiveDocumentFrom: Boolean; LogInteractionFrom: Boolean; PrintFrom: Boolean; DisplayAsmInfo: Boolean)
+    internal procedure InitializeRequest(NoOfCopiesFrom: Integer; ShowInternalInfoFrom: Boolean; ArchiveDocumentFrom: Boolean; LogInteractionFrom: Boolean; PrintFrom: Boolean; DisplayAsmInfo: Boolean)
     begin
         NoOfCopies := NoOfCopiesFrom;
         ShowInternalInfo := ShowInternalInfoFrom;

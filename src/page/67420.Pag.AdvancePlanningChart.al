@@ -318,9 +318,7 @@ page 67420 "HISAdvance Planning Chart"
                         PAGE.RunModal(PAGE::"Customer Ledger Entries", CustLEntry);
                     end;
                 }
-                field("Purch. Inv. Posting Date"; "Purch. Inv. Posting Date")
-                {
-                }
+                field("Purch. Inv. Posting Date"; "Purch. Inv. Posting Date") { }
                 field("Remaining Amount (LCY) Purch"; CalcRemainingAmtLCYPurch)
                 {
                     Caption = 'Remaining Amount Purchase (LCY)';
@@ -434,9 +432,7 @@ page 67420 "HISAdvance Planning Chart"
                 {
                     Description = 'HIS New';
                 }
-                field("Advance Credit Memo No."; "Advance Credit Memo No.")
-                {
-                }
+                field("Advance Credit Memo No."; "Advance Credit Memo No.") { }
             }
             group(Control67451)
             {
@@ -714,11 +710,11 @@ page 67420 "HISAdvance Planning Chart"
                     Caption = 'Sales Adv.Inv. View';
                     Image = View;
                     RunObject = Page "Advance Sales Invoices";
-                    RunPageLink = "Adv. Source No." = FIELD ("Source No.");
-                    RunPageView = SORTING ("Document Type", "Bill-to Customer No.")
-                                  WHERE ("Document Type" = CONST (Invoice),
-                                        Advance = CONST (true),
-                                        "Advance Document Type" = CONST (AdvInvoice));
+                    RunPageLink = "Adv. Source No." = FIELD("Source No.");
+                    RunPageView = SORTING("Document Type", "Bill-to Customer No.")
+                                  WHERE("Document Type" = CONST(Invoice),
+                                        Advance = CONST(true),
+                                        "Advance Document Type" = CONST(AdvInvoice));
                 }
                 action("Purch. Adv. Invoice View")
                 {
@@ -726,10 +722,10 @@ page 67420 "HISAdvance Planning Chart"
                     Caption = 'Purch. Adv. Invoice View';
                     Image = View;
                     RunObject = Page "Advance Purchase Invoices";
-                    RunPageLink = "Adv. Source No." = FIELD ("Source No.");
-                    RunPageView = SORTING ("Document Type", "Pay-to Vendor No.")
-                                  WHERE ("Document Type" = CONST (Invoice),
-                                        "Advance Document Type" = CONST (AdvInvoice));
+                    RunPageLink = "Adv. Source No." = FIELD("Source No.");
+                    RunPageView = SORTING("Document Type", "Pay-to Vendor No.")
+                                  WHERE("Document Type" = CONST(Invoice),
+                                        "Advance Document Type" = CONST(AdvInvoice));
                 }
             }
         }
@@ -1030,24 +1026,21 @@ page 67420 "HISAdvance Planning Chart"
         HISNoModificationAllowedErr: Label 'It is not allowed to modify this record.';
         HISEnterNoOfCopiesTxt: Label 'Enter quantity of copies';
 
-    [Scope('Internal')]
-    procedure SalesPlan(SalesHeader: Record "Sales Header")
+    internal procedure SalesPlan(SalesHeader: Record "Sales Header")
     begin
         SalesHead2 := SalesHeader;
         SourceType2 := SourceType2::Sales;
         NotComplete := true;
     end;
 
-    [Scope('Internal')]
-    procedure PurchasePlan(PurchaseHeader: Record "Purchase Header")
+    internal procedure PurchasePlan(PurchaseHeader: Record "Purchase Header")
     begin
         PurchHead2 := PurchaseHeader;
         SourceType2 := SourceType2::Purchase;
         NotComplete := true;
     end;
 
-    [Scope('Internal')]
-    procedure JobPlan(Job: Record Job)
+    internal procedure JobPlan(Job: Record Job)
     begin
         Job2 := Job;
         SourceType2 := SourceType2::Job;
@@ -1188,8 +1181,7 @@ page 67420 "HISAdvance Planning Chart"
         PlanningTypeVisible := (ShowTotalBalance) and (ShowBalance);
     end;
 
-    [Scope('Internal')]
-    procedure CalcBalance(var AdvPlanEntry: Record "Advance Planning Entry"; LastAdvPlanEntry: Record "Advance Planning Entry"; var Balance: Decimal; var TotalBalance: Decimal; var ShowBalance: Boolean; var ShowTotalBalance: Boolean)
+    internal procedure CalcBalance(var AdvPlanEntry: Record "Advance Planning Entry"; LastAdvPlanEntry: Record "Advance Planning Entry"; var Balance: Decimal; var TotalBalance: Decimal; var ShowBalance: Boolean; var ShowTotalBalance: Boolean)
     var
         TempAdvPlanEntry: Record "Advance Planning Entry";
     begin

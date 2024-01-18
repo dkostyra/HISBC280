@@ -1,15 +1,8 @@
 table 50019 "HISDimension Mapping"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2020-03-19  stw     1085         Created By Customer
-
     Caption = 'Dimensionsmapping';
-    DrillDownPageID = "Dimension Mapping List";
-    LookupPageID = "Dimension Mapping List";
+    DrillDownPageID = "HISDimension Mapping List";
+    LookupPageID = "HISDimension Mapping List";
 
     fields
     {
@@ -46,7 +39,7 @@ table 50019 "HISDimension Mapping"
         field(14; "Job Cost Center"; Code[20])
         {
             Caption = 'Kostenstelle';
-            TableRelation = "Dimension Value".Code WHERE ("Global Dimension No." = CONST (1));
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
         }
         field(15; "Dimension Code"; Code[20])
         {
@@ -58,12 +51,12 @@ table 50019 "HISDimension Mapping"
         {
             Caption = 'Dimensionswertcode';
             NotBlank = true;
-            TableRelation = "Dimension Value".Code WHERE ("Dimension Code" = FIELD ("Dimension Code"));
+            TableRelation = "Dimension Value".Code WHERE("Dimension Code" = FIELD("Dimension Code"));
         }
         field(17; "Dimension Value Name"; Text[50])
         {
-            CalcFormula = Lookup ("Dimension Value".Name WHERE ("Dimension Code" = FIELD ("Dimension Code"),
-                                                               Code = FIELD ("Dimension Value Code")));
+            CalcFormula = Lookup("Dimension Value".Name WHERE("Dimension Code" = FIELD("Dimension Code"),
+                                                               Code = FIELD("Dimension Value Code")));
             Caption = 'Dimensionswert Name';
             Editable = false;
             FieldClass = FlowField;
@@ -77,13 +70,13 @@ table 50019 "HISDimension Mapping"
         field(21; "Responsible Code"; Code[20])
         {
             Caption = 'Verantwortlicher Code';
-            TableRelation = IF ("Responsible Type" = CONST (Vendor)) Vendor."No."
+            TableRelation = IF ("Responsible Type" = CONST(Vendor)) Vendor."No."
             ELSE
-            IF ("Responsible Type" = CONST (Customer)) Customer."No."
+            IF ("Responsible Type" = CONST(Customer)) Customer."No."
             ELSE
-            IF ("Responsible Type" = CONST (Resource)) Resource."No."
+            IF ("Responsible Type" = CONST(Resource)) Resource."No."
             ELSE
-            IF ("Responsible Type" = CONST (Contact)) Contact."No.";
+            IF ("Responsible Type" = CONST(Contact)) Contact."No.";
 
             trigger OnValidate()
             var

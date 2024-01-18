@@ -32,7 +32,7 @@ tableextension 50047 HIStableextension50047 extends "Gen. Product Posting Group"
                     ItemLoc.Reset;
                     ItemLoc.SetRange("Gen. Prod. Posting Group", Code);
                     ItemLoc.SetFilter("Indirect Cost %", '<>0');
-                    if ItemLoc.FindSet(false, false) then begin
+                    if ItemLoc.FINDSET(FALSE) then begin
                         if not Confirm(KVS_UpdateItemsQst, false, TableCaption, Code) then begin
                             Error('');
                         end;

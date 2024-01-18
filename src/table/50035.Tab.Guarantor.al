@@ -1,8 +1,8 @@
 table 50035 HISGuarantor
 {
     Caption = 'Guarantor';
-    DrillDownPageID = Guarantors;
-    LookupPageID = Guarantors;
+    DrillDownPageID = HISGuarantors;
+    LookupPageID = HISGuarantors;
 
     fields
     {
@@ -68,8 +68,8 @@ table 50035 HISGuarantor
     begin
         if "No." = '' then begin
             GLSetup.Get;
-            GLSetup.TestField("Guarantor Nos.");
-            NoSeriesMgt.InitSeries(GLSetup."Guarantor Nos.", xRec."No. Series", 0D, "No.", "No. Series");
+            GLSetup.TestField("HISGuarantor Nos.");
+            NoSeriesMgt.InitSeries(GLSetup."HISGuarantor Nos.", xRec."No. Series", 0D, "No.", "No. Series");
         end;
     end;
 
@@ -77,18 +77,17 @@ table 50035 HISGuarantor
         NoSeriesMgt: Codeunit NoSeriesManagement;
         GLSetup: Record "General Ledger Setup";
 
-    [Scope('Internal')]
-    procedure AssistEdit(OldGuarantor: Record Guarantor): Boolean
+    internal procedure AssistEdit(OldGuarantor: Record HISGuarantor): Boolean
     var
-        Guarantor: Record Guarantor;
+        Guarantor: Record HISGuarantor;
     begin
         with Guarantor do begin
             Guarantor := Rec;
             GLSetup.Get;
-            GLSetup.TestField("Guarantor Nos.");
-            if NoSeriesMgt.SelectSeries(GLSetup."Guarantor Nos.", OldGuarantor."No. Series", "No. Series") then begin
+            GLSetup.TestField("HISGuarantor Nos.");
+            if NoSeriesMgt.SelectSeries(GLSetup."HISGuarantor Nos.", OldGuarantor."No. Series", "No. Series") then begin
                 GLSetup.Get;
-                GLSetup.TestField("Guarantor Nos.");
+                GLSetup.TestField("HISGuarantor Nos.");
                 NoSeriesMgt.SetSeries("No.");
                 Rec := Guarantor;
                 exit(true);

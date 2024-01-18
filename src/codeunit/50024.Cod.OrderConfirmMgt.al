@@ -268,7 +268,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
 
         // Build Document Lines to find the best fitting one
         Document.BuildTempLinesTable(TempDocumentLineLoc);
-        if not TempDocumentLineLoc.FindSet(true, false) then
+        if not TempDocumentLineLoc.FINDSET(TRUE) then
             exit;
         repeat
             TempDocumentLineLoc.UpdateTranslInfo;
@@ -324,7 +324,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
         PurchDocMatchLoc.SetRange("Document No.", DocumentNoPar);
         DocLineNoVar := 0;
 
-        if not TempDocumentLineVar.FindSet(false, false) then
+        if not TempDocumentLineVar.FINDSET(FALSE) then
             exit(false);
 
         repeat
@@ -340,8 +340,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
         exit(DocLineNoVar <> 0);
     end;
 
-    [Scope('Internal')]
-    procedure GetOrderNoFilter(var DocumentVar: Record "CDC Document"; var IsValidVar: Boolean; AddErrorAsCommentPar: Boolean) Result: Text
+    internal procedure GetOrderNoFilter(var DocumentVar: Record "CDC Document"; var IsValidVar: Boolean; AddErrorAsCommentPar: Boolean) Result: Text
     var
         PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
         DocumentCommentLoc: Record "CDC Document Comment";
@@ -351,7 +350,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     begin
         // By order match
         PurchDocMatchLoc.SetRange("Document No.", DocumentVar."No.");
-        if PurchDocMatchLoc.FindSet(false, false) then begin
+        if PurchDocMatchLoc.FINDSET(FALSE) then begin
             repeat
                 if StrPos(Result, PurchDocMatchLoc."Purch. Doc. No.") = 0 then begin
                     if Result <> '' then

@@ -11,9 +11,9 @@ page 50022 "HISExcel Mapping List"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "Excel Mapping Header";
-    SourceTableView = SORTING ("Nr.")
+    SourceTableView = SORTING("Nr.")
                       ORDER(Ascending)
-                      WHERE (Status = CONST (Released));
+                      WHERE(Status = CONST(Released));
 
     layout
     {
@@ -29,12 +29,8 @@ page 50022 "HISExcel Mapping List"
                 {
                     Editable = false;
                 }
-                field("Main Table Description"; "Main Table Description")
-                {
-                }
-                field("Date Filter"; "Date Filter")
-                {
-                }
+                field("Main Table Description"; "Main Table Description") { }
+                field("Date Filter"; "Date Filter") { }
                 field("View Formula"; "View Formula")
                 {
                     Editable = false;

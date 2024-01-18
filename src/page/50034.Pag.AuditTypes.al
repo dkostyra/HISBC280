@@ -18,36 +18,16 @@ page 50034 "HISAudit Types"
         {
             repeater(Group)
             {
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field(Type; Type)
-                {
-                }
-                field("Area"; Area)
-                {
-                }
-                field("Document Type"; "Document Type")
-                {
-                }
-                field("Document No. Filter"; "Document No. Filter")
-                {
-                }
-                field("Every Document"; "Every Document")
-                {
-                }
-                field("Job Status"; "Job Status")
-                {
-                }
-                field("Job Date Reference"; "Job Date Reference")
-                {
-                }
-                field("Job No. Filter"; "Job No. Filter")
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
+                field(Type; Type) { }
+                field("Area"; Area) { }
+                field("Document Type"; "Document Type") { }
+                field("Document No. Filter"; "Document No. Filter") { }
+                field("Every Document"; "Every Document") { }
+                field("Job Status"; "Job Status") { }
+                field("Job Date Reference"; "Job Date Reference") { }
+                field("Job No. Filter"; "Job No. Filter") { }
                 field("Timespan after Job finished"; "Timespan after Job finished")
                 {
                     Caption = 'Timespan';
@@ -61,36 +41,16 @@ page 50034 "HISAudit Types"
                             TestField(Type, Type::Contact);
                     end;
                 }
-                field("Job Contacts"; "Job Contacts")
-                {
-                }
-                field(Mandatory; Mandatory)
-                {
-                }
-                field(Optional; Optional)
-                {
-                }
-                field("Relevant to Assessment"; "Relevant to Assessment")
-                {
-                }
-                field(Standard; Standard)
-                {
-                }
-                field("No. of Audit Codes"; "No. of Audit Codes")
-                {
-                }
-                field("No. of Sequences"; "No. of Sequences")
-                {
-                }
-                field("No. of Audts"; "No. of Audts")
-                {
-                }
-                field("Mail Recipient"; "Mail Recipient")
-                {
-                }
-                field("Job Queue Processing"; "Job Queue Processing")
-                {
-                }
+                field("Job Contacts"; "Job Contacts") { }
+                field(Mandatory; Mandatory) { }
+                field(Optional; Optional) { }
+                field("Relevant to Assessment"; "Relevant to Assessment") { }
+                field(Standard; Standard) { }
+                field("No. of Audit Codes"; "No. of Audit Codes") { }
+                field("No. of Sequences"; "No. of Sequences") { }
+                field("No. of Audts"; "No. of Audts") { }
+                field("Mail Recipient"; "Mail Recipient") { }
+                field("Job Queue Processing"; "Job Queue Processing") { }
                 field("Job Audit"; "Job Audit")
                 {
                     Visible = false;
@@ -111,9 +71,9 @@ page 50034 "HISAudit Types"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Audit List";
-                RunPageLink = "Audit Type" = FIELD (Type);
+                RunPageLink = "Audit Type" = FIELD(Type);
                 RunPageOnRec = false;
-                RunPageView = SORTING ("Audit Type Code", "Audit Type", "Audit Reference");
+                RunPageView = SORTING("Audit Type Code", "Audit Type", "Audit Reference");
             }
             action(Codes)
             {
@@ -123,8 +83,8 @@ page 50034 "HISAudit Types"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Audit Codes";
-                RunPageLink = "Audit Type" = FIELD (Code);
-                RunPageView = SORTING (Code, "Audit Type")
+                RunPageLink = "Audit Type" = FIELD(Code);
+                RunPageView = SORTING(Code, "Audit Type")
                               ORDER(Ascending);
             }
             action("Sequenz Setup")
@@ -135,17 +95,17 @@ page 50034 "HISAudit Types"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Audit Sequence";
-                RunPageLink = "Audit Type" = FIELD (Type),
-                              "Audit Type Code" = FIELD (Code);
-                RunPageView = SORTING ("Audit Type", "Audit Type Code", "Audit Reference");
+                RunPageLink = "Audit Type" = FIELD(Type),
+                              "Audit Type Code" = FIELD(Code);
+                RunPageView = SORTING("Audit Type", "Audit Type Code", "Audit Reference");
             }
             action("Work Package Filter Setup")
             {
                 Caption = 'Work Package Filter Setup';
                 Image = FilterLines;
                 RunObject = Page "Audit Work Package Filters";
-                RunPageLink = "Audit Code" = FIELD (Code);
-                RunPageView = SORTING ("Audit Code", "Work Package Code");
+                RunPageLink = "Audit Code" = FIELD(Code);
+                RunPageView = SORTING("Audit Code", "Work Package Code");
             }
             action(Refresh)
             {

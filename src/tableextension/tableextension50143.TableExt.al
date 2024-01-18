@@ -44,9 +44,9 @@ tableextension 50143 HIStableextension50143 extends "HR Cockpit"
     {
         modify("Employee No.")
         {
-            TableRelation = IF ("Employee Type" = CONST (Internal)) Employee
+            TableRelation = IF ("Employee Type" = CONST(Internal)) Employee
             ELSE
-            IF ("Employee Type" = CONST (External)) Resource;
+            IF ("Employee Type" = CONST(External)) Resource;
             Description = 'KVS: Changed Tablerelation';
         }
         modify("Organization Value from 1")
@@ -59,9 +59,9 @@ tableextension 50143 HIStableextension50143 extends "HR Cockpit"
         }
         modify("Resource No.")
         {
-            TableRelation = IF ("Employee Type" = CONST (Internal)) Resource WHERE (Type = FILTER (Person))
+            TableRelation = IF ("Employee Type" = CONST(Internal)) Resource WHERE(Type = FILTER(Person))
             ELSE
-            IF ("Employee Type" = CONST (External)) Resource WHERE (Type = FILTER (Extern));
+            IF ("Employee Type" = CONST(External)) Resource WHERE(Type = FILTER(Extern));
             Description = 'KVS: Changed Tablerelation';
         }
 
@@ -242,7 +242,7 @@ tableextension 50143 HIStableextension50143 extends "HR Cockpit"
             Caption = 'Effort Type Code';
             DataClassification = ToBeClassified;
             Description = 'KVS001.stw';
-            TableRelation = "Effort Type";
+            TableRelation = "HISEffort Type";
         }
     }
 
@@ -907,7 +907,7 @@ tableextension 50143 HIStableextension50143 extends "HR Cockpit"
 
     local procedure CheckSAPInterfaceActive(): Boolean
     var
-        SAPInterfaceSetupLoc: Record "SAP Interface Setup";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
     begin
         // Start KVS008.LUDU
         if not HideInsertConfirm then begin

@@ -60,7 +60,7 @@ page 5056849 "HISPermission Role Card/T"
             part(Control9; "Permission Role Lines Sub/T")
             {
                 ApplicationArea = All;
-                SubPageLink = "Permission Role No." = FIELD ("Permission Role No.");
+                SubPageLink = "Permission Role No." = FIELD("Permission Role No.");
             }
         }
     }
@@ -344,8 +344,7 @@ page 5056849 "HISPermission Role Card/T"
         TgError001: Label 'This permission role cannot be modified';
         TgError999: Label 'Modifying not allowed for this user';
 
-    [Scope('Internal')]
-    procedure PermissionChangePage()
+    internal procedure PermissionChangePage()
     begin
         GrPermRoleLine.Reset;
         GrPermRoleLine.SetRange(GrPermRoleLine."Permission Role No.", Rec."Permission Role No.");
@@ -359,8 +358,7 @@ page 5056849 "HISPermission Role Card/T"
         PermissionTransferToUser;
     end;
 
-    [Scope('Internal')]
-    procedure PermissionChangeReport()
+    internal procedure PermissionChangeReport()
     begin
         GrPermRoleLine.Reset;
         GrPermRoleLine.SetRange(GrPermRoleLine."Permission Role No.", Rec."Permission Role No.");
@@ -374,8 +372,7 @@ page 5056849 "HISPermission Role Card/T"
         PermissionTransferToUser;
     end;
 
-    [Scope('Internal')]
-    procedure PermissionDefault()
+    internal procedure PermissionDefault()
     begin
         GrPermRoleLine.Reset;
         GrPermRoleLine.SetRange(GrPermRoleLine."Permission Role No.", Rec."Permission Role No.");
@@ -387,8 +384,7 @@ page 5056849 "HISPermission Role Card/T"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure PermissionTransferToUser()
+    internal procedure PermissionTransferToUser()
     begin
         if Confirm(TgText003, false) then begin
             GrUserLine.Reset;
@@ -408,8 +404,7 @@ page 5056849 "HISPermission Role Card/T"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure PermissionSyncToUser()
+    internal procedure PermissionSyncToUser()
     var
         LiLineNumber: Integer;
     begin
@@ -461,8 +456,7 @@ page 5056849 "HISPermission Role Card/T"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure TransferToPermissionRole()
+    internal procedure TransferToPermissionRole()
     var
         LiLineNumber: Integer;
         LcUserID: Code[50];

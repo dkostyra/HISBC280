@@ -10,7 +10,7 @@ page 50019 "HISDimension Mapping Card"
     Caption = 'Dimensionsmapping Karte';
     PageType = Card;
     SourceTable = "Dimension Mapping";
-    SourceTableView = SORTING ("Dimension Code", "Dimension Value Code")
+    SourceTableView = SORTING("Dimension Code", "Dimension Value Code")
                       ORDER(Ascending);
 
     layout
@@ -23,15 +23,9 @@ page 50019 "HISDimension Mapping Card"
                 {
                     Caption = 'Kennung';
                 }
-                field(Description; Description)
-                {
-                }
-                field("Dimension Code"; "Dimension Code")
-                {
-                }
-                field("Dimension Value Code"; "Dimension Value Code")
-                {
-                }
+                field(Description; Description) { }
+                field("Dimension Code"; "Dimension Code") { }
+                field("Dimension Value Code"; "Dimension Value Code") { }
                 field("Dimension Value Name"; "Dimension Value Name")
                 {
                     Editable = false;
@@ -39,9 +33,7 @@ page 50019 "HISDimension Mapping Card"
             }
             group(Zuordnung)
             {
-                field("Job No."; "Job No.")
-                {
-                }
+                field("Job No."; "Job No.") { }
                 field("Job Description"; "Job Description")
                 {
                     Editable = false;
@@ -50,12 +42,8 @@ page 50019 "HISDimension Mapping Card"
                 {
                     Editable = false;
                 }
-                field("Responsible Type"; "Responsible Type")
-                {
-                }
-                field("Responsible Code"; "Responsible Code")
-                {
-                }
+                field("Responsible Type"; "Responsible Type") { }
+                field("Responsible Code"; "Responsible Code") { }
                 field("Responsible Name"; "Responsible Name")
                 {
                     Editable = false;

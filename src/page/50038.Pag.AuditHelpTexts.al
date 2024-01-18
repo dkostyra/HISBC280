@@ -18,12 +18,8 @@ page 50038 "HISAudit Help Texts"
         {
             repeater(Group)
             {
-                field(Question; Question)
-                {
-                }
-                field("Help Text"; "Help Text")
-                {
-                }
+                field(Question; Question) { }
+                field("Help Text"; "Help Text") { }
             }
         }
     }

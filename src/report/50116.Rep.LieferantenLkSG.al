@@ -12,15 +12,9 @@ report 50116 "HISLieferanten LkSG"
             }
             dataitem(Vendor; Vendor)
             {
-                column(Vend_No; Vendor."No.")
-                {
-                }
-                column(Vend_Name; Vendor.Name)
-                {
-                }
-                column(Vend_NetChange; Vendor."Net Change (LCY)")
-                {
-                }
+                column(Vend_No; Vendor."No.") { }
+                column(Vend_Name; Vendor.Name) { }
+                column(Vend_NetChange; Vendor."Net Change (LCY)") { }
 
                 trigger OnAfterGetRecord()
                 begin

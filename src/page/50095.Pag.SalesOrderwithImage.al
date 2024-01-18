@@ -166,7 +166,7 @@ page 50095 "HISSales Order with Image"
     PromotedActionCategories = 'New,Process,Report,Approve,Release,Posting,Prepare,Order,Request Approval,History,Print/Send,Navigate';
     RefreshOnActivate = true;
     SourceTable = "Sales Header";
-    SourceTableView = WHERE ("Document Type" = FILTER (Order));
+    SourceTableView = WHERE("Document Type" = FILTER(Order));
 
     layout
     {
@@ -502,7 +502,7 @@ page 50095 "HISSales Order with Image"
                 ApplicationArea = Basic, Suite;
                 Editable = DynamicEditable;
                 Enabled = "Sell-to Customer No." <> '';
-                SubPageLink = "Document No." = FIELD ("No.");
+                SubPageLink = "Document No." = FIELD("No.");
                 UpdatePropagation = Both;
             }
             group("Invoice Details")
@@ -1168,24 +1168,24 @@ page 50095 "HISSales Order with Image"
             part(CaptureUI; "CDC Client Addin - Sales.")
             {
                 Caption = 'Document';
-                SubPageLink = "No." = FIELD ("No.");
-                SubPageView = SORTING ("Document Type", "No.")
-                              WHERE ("Document Type" = CONST (Order));
+                SubPageLink = "No." = FIELD("No.");
+                SubPageView = SORTING("Document Type", "No.")
+                              WHERE("Document Type" = CONST(Order));
             }
             part("Attached Documents"; "Document Attachment Factbox")
             {
                 ApplicationArea = All;
                 Caption = 'Attachments';
-                SubPageLink = "Table ID" = CONST (36),
-                              "No." = FIELD ("No."),
-                              "Document Type" = FIELD ("Document Type");
+                SubPageLink = "Table ID" = CONST(36),
+                              "No." = FIELD("No."),
+                              "Document Type" = FIELD("Document Type");
             }
             part(Control35; "Pending Approval FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "Table ID" = CONST (36),
-                              "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("No.");
+                SubPageLink = "Table ID" = CONST(36),
+                              "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("No.");
                 Visible = OpenApprovalEntriesExistForCurrUser;
             }
             part(RecLinkDropBox; "File Repository TKFW CardPart")
@@ -1201,48 +1201,48 @@ page 50095 "HISSales Order with Image"
             part(Control1903720907; "Sales Hist. Sell-to FactBox")
             {
                 ApplicationArea = Basic, Suite;
-                SubPageLink = "No." = FIELD ("Sell-to Customer No.");
+                SubPageLink = "No." = FIELD("Sell-to Customer No.");
             }
             part(Control1902018507; "Customer Statistics FactBox")
             {
                 ApplicationArea = Basic, Suite;
-                SubPageLink = "No." = FIELD ("Bill-to Customer No.");
+                SubPageLink = "No." = FIELD("Bill-to Customer No.");
                 Visible = false;
             }
             part(Control1900316107; "Customer Details FactBox")
             {
                 ApplicationArea = Basic, Suite;
-                SubPageLink = "No." = FIELD ("Sell-to Customer No.");
+                SubPageLink = "No." = FIELD("Sell-to Customer No.");
             }
             part(Control5048796; "Sales Doc. Info Factbox")
             {
                 ApplicationArea = KVSBasic;
                 Description = 'KFW';
-                SubPageLink = "Document Type" = FIELD ("Document Type"),
-                              "No." = FIELD ("No.");
+                SubPageLink = "Document Type" = FIELD("Document Type"),
+                              "No." = FIELD("No.");
                 Visible = true;
             }
             part(Control1906127307; "Sales Line FactBox")
             {
                 ApplicationArea = Suite;
                 Provider = SalesLines;
-                SubPageLink = "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("Document No."),
-                              "Line No." = FIELD ("Line No.");
+                SubPageLink = "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("Document No."),
+                              "Line No." = FIELD("Line No.");
             }
             part(Control5048761; "Sales Line Profit Factbox")
             {
                 ApplicationArea = KVSBasic;
                 Provider = SalesLines;
-                SubPageLink = "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("Document No."),
-                              "Line No." = FIELD ("Line No.");
+                SubPageLink = "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("Document No."),
+                              "Line No." = FIELD("Line No.");
             }
             part(Control1901314507; "Item Invoicing FactBox")
             {
                 ApplicationArea = Basic, Suite;
                 Provider = SalesLines;
-                SubPageLink = "No." = FIELD ("No.");
+                SubPageLink = "No." = FIELD("No.");
             }
             part(ApprovalFactBox; "Approval FactBox")
             {
@@ -1259,20 +1259,20 @@ page 50095 "HISSales Order with Image"
             {
                 ApplicationArea = Basic, Suite;
                 Provider = SalesLines;
-                SubPageLink = "No." = FIELD ("No.");
+                SubPageLink = "No." = FIELD("No.");
                 Visible = false;
             }
             part(Control1901796907; "Item Warehouse FactBox")
             {
                 ApplicationArea = Basic, Suite;
                 Provider = SalesLines;
-                SubPageLink = "No." = FIELD ("No.");
+                SubPageLink = "No." = FIELD("No.");
                 Visible = false;
             }
             part(Control1907234507; "Sales Hist. Bill-to FactBox")
             {
                 ApplicationArea = Basic, Suite;
-                SubPageLink = "No." = FIELD ("Bill-to Customer No.");
+                SubPageLink = "No." = FIELD("Bill-to Customer No.");
                 Visible = false;
             }
             part(Control5048797; "Sales Doc. Line Info Factbox")
@@ -1280,9 +1280,9 @@ page 50095 "HISSales Order with Image"
                 ApplicationArea = KVSBasic;
                 Description = 'KFW';
                 Provider = SalesLines;
-                SubPageLink = "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("Document No."),
-                              "Line No." = FIELD ("Line No.");
+                SubPageLink = "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("Document No."),
+                              "Line No." = FIELD("Line No.");
                 Visible = true;
             }
             part(WorkflowStatus; "Workflow Status FactBox")
@@ -1378,8 +1378,8 @@ page 50095 "HISSales Order with Image"
                     Promoted = true;
                     PromotedCategory = Category12;
                     RunObject = Page "Customer Card";
-                    RunPageLink = "No." = FIELD ("Sell-to Customer No."),
-                                  "Date Filter" = FIELD ("Date Filter");
+                    RunPageLink = "No." = FIELD("Sell-to Customer No."),
+                                  "Date Filter" = FIELD("Date Filter");
                     ShortCutKey = 'Shift+F7';
                     ToolTip = 'View or edit detailed information about the customer on the sales document.';
                 }
@@ -1427,9 +1427,9 @@ page 50095 "HISSales Order with Image"
                     Promoted = true;
                     PromotedCategory = Category8;
                     RunObject = Page "Sales Comment Sheet";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0);
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "No." = FIELD("No."),
+                                  "Document Line No." = CONST(0);
                     ToolTip = 'View or add comments for the record.';
                 }
                 action("Order &Flow Entries")
@@ -1441,10 +1441,10 @@ page 50095 "HISSales Order with Image"
                     Promoted = true;
                     PromotedCategory = Category10;
                     RunObject = Page "Order Flow Entries";
-                    RunPageLink = "Order Doc. No." = FIELD ("No.");
-                    RunPageView = SORTING ("Order Table No.", "Order Doc. Type", "Order Doc. No.", "Order Line No.", "Order Subline No.", Date)
-                                  WHERE ("Order Table No." = CONST (37),
-                                        "Order Doc. Type" = CONST (1));
+                    RunPageLink = "Order Doc. No." = FIELD("No.");
+                    RunPageView = SORTING("Order Table No.", "Order Doc. Type", "Order Doc. No.", "Order Line No.", "Order Subline No.", Date)
+                                  WHERE("Order Table No." = CONST(37),
+                                        "Order Doc. Type" = CONST(1));
                 }
                 action("Sales Lines Min. Profit")
                 {
@@ -1486,10 +1486,10 @@ page 50095 "HISSales Order with Image"
                         Promoted = true;
                         PromotedCategory = Process;
                         RunObject = Page "Sales Document Text";
-                        RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                      "Document No." = FIELD ("No."),
-                                      "Document Line No." = CONST (0),
-                                      Position = CONST ("Previous Text");
+                        RunPageLink = "Document Type" = FIELD("Document Type"),
+                                      "Document No." = FIELD("No."),
+                                      "Document Line No." = CONST(0),
+                                      Position = CONST("Previous Text");
                     }
                     action(SalesDocEndingText)
                     {
@@ -1499,10 +1499,10 @@ page 50095 "HISSales Order with Image"
                         Promoted = true;
                         PromotedCategory = Process;
                         RunObject = Page "Sales Document Text";
-                        RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                      "Document No." = FIELD ("No."),
-                                      "Document Line No." = CONST (0),
-                                      Position = CONST ("After Text");
+                        RunPageLink = "Document Type" = FIELD("Document Type"),
+                                      "Document No." = FIELD("No."),
+                                      "Document Line No." = CONST(0),
+                                      Position = CONST("After Text");
                     }
                 }
                 action(DocAttach)
@@ -1557,8 +1557,8 @@ page 50095 "HISSales Order with Image"
                     Promoted = true;
                     PromotedCategory = Category12;
                     RunObject = Page "Posted Sales Shipments";
-                    RunPageLink = "Order No." = FIELD ("No.");
-                    RunPageView = SORTING ("Order No.");
+                    RunPageLink = "Order No." = FIELD("No.");
+                    RunPageView = SORTING("Order No.");
                     ToolTip = 'View related posted sales shipments.';
                 }
                 action(Invoices)
@@ -1569,8 +1569,8 @@ page 50095 "HISSales Order with Image"
                     Promoted = true;
                     PromotedCategory = Category12;
                     RunObject = Page "Posted Sales Invoices";
-                    RunPageLink = "Order No." = FIELD ("No.");
-                    RunPageView = SORTING ("Order No.");
+                    RunPageLink = "Order No." = FIELD("No.");
+                    RunPageView = SORTING("Order No.");
                     ToolTip = 'View a list of ongoing sales invoices for the order.';
                 }
             }
@@ -1584,9 +1584,9 @@ page 50095 "HISSales Order with Image"
                     Caption = 'In&vt. Put-away/Pick Lines';
                     Image = PickLines;
                     RunObject = Page "Warehouse Activity List";
-                    RunPageLink = "Source Document" = CONST ("Sales Order"),
-                                  "Source No." = FIELD ("No.");
-                    RunPageView = SORTING ("Source Document", "Source No.", "Location Code");
+                    RunPageLink = "Source Document" = CONST("Sales Order"),
+                                  "Source No." = FIELD("No.");
+                    RunPageView = SORTING("Source Document", "Source No.", "Location Code");
                     ToolTip = 'View items that are inbound or outbound on inventory put-away or inventory pick documents for the transfer order.';
                 }
                 action("Warehouse Shipment Lines")
@@ -1595,10 +1595,10 @@ page 50095 "HISSales Order with Image"
                     Caption = 'Warehouse Shipment Lines';
                     Image = ShipmentLines;
                     RunObject = Page "Whse. Shipment Lines";
-                    RunPageLink = "Source Type" = CONST (37),
-                                  "Source Subtype" = FIELD ("Document Type"),
-                                  "Source No." = FIELD ("No.");
-                    RunPageView = SORTING ("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                    RunPageLink = "Source Type" = CONST(37),
+                                  "Source Subtype" = FIELD("Document Type"),
+                                  "Source No." = FIELD("No.");
+                    RunPageView = SORTING("Source Type", "Source Subtype", "Source No.", "Source Line No.");
                     ToolTip = 'View ongoing warehouse shipments for the document, in advanced warehouse configurations.';
                 }
                 action(CreateJobShipment)
@@ -1624,8 +1624,8 @@ page 50095 "HISSales Order with Image"
                     Caption = 'Prepa&yment Invoices';
                     Image = PrepaymentInvoice;
                     RunObject = Page "Posted Sales Invoices";
-                    RunPageLink = "Prepayment Order No." = FIELD ("No.");
-                    RunPageView = SORTING ("Prepayment Order No.");
+                    RunPageLink = "Prepayment Order No." = FIELD("No.");
+                    RunPageView = SORTING("Prepayment Order No.");
                     ToolTip = 'View related posted sales invoices that involve a prepayment. ';
                 }
                 action(PagePostedSalesPrepaymentCrMemos)
@@ -1634,13 +1634,11 @@ page 50095 "HISSales Order with Image"
                     Caption = 'Prepayment Credi&t Memos';
                     Image = PrepaymentCreditMemo;
                     RunObject = Page "Posted Sales Credit Memos";
-                    RunPageLink = "Prepayment Order No." = FIELD ("No.");
-                    RunPageView = SORTING ("Prepayment Order No.");
+                    RunPageLink = "Prepayment Order No." = FIELD("No.");
+                    RunPageView = SORTING("Prepayment Order No.");
                     ToolTip = 'View related posted sales credit memos that involve a prepayment. ';
                 }
-                separator(Action67420)
-                {
-                }
+                separator(Action67420) { }
                 action("Advance Planning")
                 {
                     ApplicationArea = KVSAZBase;
@@ -1663,11 +1661,11 @@ page 50095 "HISSales Order with Image"
                     Caption = 'Adv. Cust.Ledger Entries';
                     Image = CustomerLedger;
                     RunObject = Page "Cust.Advance Ledger Entries";
-                    RunPageLink = "Customer No." = FIELD ("Bill-to Customer No."),
-                                  "Adv. Source Type" = CONST (Sales),
-                                  "Adv. Source No." = FIELD ("No.");
-                    RunPageView = SORTING ("Customer No.", "Advance Document Type", Advance, "Adv. Source Type", "Adv. Source No.", "Posting Date")
-                                  WHERE ("Advance Document Type" = FILTER (<> " "));
+                    RunPageLink = "Customer No." = FIELD("Bill-to Customer No."),
+                                  "Adv. Source Type" = CONST(Sales),
+                                  "Adv. Source No." = FIELD("No.");
+                    RunPageView = SORTING("Customer No.", "Advance Document Type", Advance, "Adv. Source Type", "Adv. Source No.", "Posting Date")
+                                  WHERE("Advance Document Type" = FILTER(<> " "));
                 }
                 action("Ad&v. Statistic")
                 {
@@ -3084,8 +3082,7 @@ page 50095 "HISSales Order with Image"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure _KFWF_()
+    internal procedure _KFWF_()
     begin
     end;
 

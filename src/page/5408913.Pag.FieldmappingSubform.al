@@ -88,24 +88,12 @@ page 5408913 "HISFieldmapping Subform"
                     DrillDown = true;
                     Lookup = true;
                 }
-                field(Editfield; Editfield)
-                {
-                }
-                field(Displayfield; Displayfield)
-                {
-                }
-                field(IsKeyField; IsKeyField)
-                {
-                }
-                field(IsFilterField; IsFilterField)
-                {
-                }
-                field(SortDirection; SortDirection)
-                {
-                }
-                field(SortOrder; SortOrder)
-                {
-                }
+                field(Editfield; Editfield) { }
+                field(Displayfield; Displayfield) { }
+                field(IsKeyField; IsKeyField) { }
+                field(IsFilterField; IsFilterField) { }
+                field(SortDirection; SortDirection) { }
+                field(SortOrder; SortOrder) { }
             }
         }
     }

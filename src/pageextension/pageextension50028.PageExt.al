@@ -15,7 +15,7 @@ pageextension 50028 HISpageextension50028 extends "Purchase Invoice"
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 2021-12-07  stw     239          New Field: "Finish Entry"
+    // 001 2021-12-07  stw     239          New Field: HISFinishEntry
     //                         284          Add Workflow SubPage + Code to Load.
     // 
     // ---------------------------------------------------------------
@@ -36,7 +36,7 @@ pageextension 50028 HISpageextension50028 extends "Purchase Invoice"
     // 009 HIS174  2021-01-22  DAKO    200043145    New Field "Gen. Bus. Posting Group"
     // 010 HIS166  2021-01-07  DAKO    HIS166       New field "Audit Mandatory"
     // 011 HIS174  2021-01-22  DAKO    200043145    New Field "Gen. Bus. Posting Group"
-    // 012 HIS375  2022-01-12  DAKO    HIS375       New page Actions "Finish Entry", "Edit"
+    // 012 HIS375  2022-01-12  DAKO    HIS375       New page Actions HISFinishEntry, "Edit"
     // 013 HIS390  2022-02-09  DAKO    200066614    New PageAction "Equipment"
     // 014 HIS     2022-08-31  DAKO    HIS          Some Fact Boxes visible = FALSE
     // 015 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
@@ -83,7 +83,7 @@ pageextension 50028 HISpageextension50028 extends "Purchase Invoice"
         }
         addafter(Status)
         {
-            field(HISControl50016; "Finish Entry")
+            field(HISControl50016; HISFinishEntry)
             {
                 Description = 'KVS New';
                 Enabled = bFinishEntry;
@@ -167,7 +167,7 @@ pageextension 50028 HISpageextension50028 extends "Purchase Invoice"
             {
                 Caption = 'Workflow Tasks';
                 Enabled = ToDoGrpEnabled;
-                SubPageView = WHERE ("Show Record" = CONST (true));
+                SubPageView = WHERE("Show Record" = CONST(true));
                 Visible = ToDoGrpEnabled;
             }
             part(QueryPart; HitlistByPart)
@@ -228,9 +228,7 @@ pageextension 50028 HISpageextension50028 extends "Purchase Invoice"
                 Caption = 'Edit';
                 Enabled = bFinishEntry;
                 Visible = bFinishEntry;
-                separator(Action50027)
-                {
-                }
+                separator(Action50027) { }
                 action("HISFinish Entry")
                 {
                     Caption = 'Finish Entry';
@@ -244,7 +242,7 @@ pageextension 50028 HISpageextension50028 extends "Purchase Invoice"
                     begin
                         // HIS.DAKO++
                         if bFinishEntry then begin
-                            Validate("Finish Entry", true);
+                            Validate(HISFinishEntry, true);
                             Modify;
                         end;
                         // HIS.DAKO--
@@ -265,14 +263,12 @@ pageextension 50028 HISpageextension50028 extends "Purchase Invoice"
                             TestField(Status, Status::Open);
                             if not CurrPage.Editable then
                                 Error(HIS_EditModeFirstErr);
-                            Validate("Finish Entry", false);
+                            Validate(HISFinishEntry, false);
                         end;
                         // HIS.DAKO--
                     end;
                 }
-                separator(Action50024)
-                {
-                }
+                separator(Action50024) { }
             }
             group(HISDMS)
             {
@@ -341,8 +337,8 @@ pageextension 50028 HISpageextension50028 extends "Purchase Invoice"
 
                 trigger OnAction()
                 var
-                    irEq: Record Equipment;
-                    ifEq: Page "Equipment List";
+                    irEq: Record HISEquipment;
+                    ifEq: Page "HISEquipment List";
                     irPurchLine: Record "Purchase Line";
                     irPurchLineRel: Record "CDC Purchase Line Relationship";
                 begin
@@ -391,183 +387,183 @@ pageextension 50028 HISpageextension50028 extends "Purchase Invoice"
         HIS_EditModeFirstErr: Label 'Please switch to Edit Mode first';
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
-        //trigger OnAfterGetCurrRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
-        CurrPage.ApprovalFactBox.PAGE.UpdateApprovalEntriesFromSourceRecord(RecordId);
-        ShowWorkflowStatus := CurrPage.WorkflowStatus.PAGE.SetFilterOnWorkflowRecord(RecordId);
-        SetControlAppearance;
+    //trigger OnAfterGetCurrRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+    CurrPage.ApprovalFactBox.PAGE.UpdateApprovalEntriesFromSourceRecord(RecordId);
+    ShowWorkflowStatus := CurrPage.WorkflowStatus.PAGE.SetFilterOnWorkflowRecord(RecordId);
+    SetControlAppearance;
 
-        // START KFW028.stw
-        SetRecordIDInFactBoxes;
-        // STOP KFW028.stw
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..8
+    // START KFW028.stw
+    SetRecordIDInFactBoxes;
+    // STOP KFW028.stw
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..8
 
-        //Start HIS019.dako
-        CurrPage.WorkflowNotes.PAGE.Loadrec(Rec);
-        CurrPage.WorkflowNotes.PAGE.Update(false);
-        //Stop HIS019.dako
-        */
-        //end;
-
-
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
-
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CalculateCurrentShippingAndPayToOption;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        CalculateCurrentShippingAndPayToOption;
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-
-        // START KVS001.stw
-        LoadExpandedView;
-        // STOP KVS001.stw
-        */
-        //end;
+    //Start HIS019.dako
+    CurrPage.WorkflowNotes.PAGE.Loadrec(Rec);
+    CurrPage.WorkflowNotes.PAGE.Update(false);
+    //Stop HIS019.dako
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnInit".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger (Variable: ApplicationAreaMgmtFacade)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    CalculateCurrentShippingAndPayToOption;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    CalculateCurrentShippingAndPayToOption;
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
 
-
-        //Unsupported feature: Code Modification on "OnInit".
-
-        //trigger OnInit()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        JobQueuesUsed := PurchasesPayablesSetup.JobQueueActive;
-        SetExtDocNoMandatoryCondition;
-        ShowShippingOptionsWithLocation := ApplicationAreaMgmtFacade.IsLocationEnabled or ApplicationAreaMgmtFacade.IsAllDisabled;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..3
-        // HIS375.DAKO++
-        PurchasesPayablesSetup.Get();
-        bFinishEntry := PurchasesPayablesSetup."Use Finish Entry";
-        // HIS375.DAKO--
-        */
-        //end;
+    // START KVS001.stw
+    LoadExpandedView;
+    // STOP KVS001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnModifyRecord".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnInit".
 
-        //trigger OnModifyRecord(): Boolean
-        //begin
-        /*
-        // START ECM001.stw
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction;
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger (Variable: ApplicationAreaMgmtFacade)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnNextRecord".
+    //Unsupported feature: Code Modification on "OnInit".
 
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
-
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnInit()
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    JobQueuesUsed := PurchasesPayablesSetup.JobQueueActive;
+    SetExtDocNoMandatoryCondition;
+    ShowShippingOptionsWithLocation := ApplicationAreaMgmtFacade.IsLocationEnabled or ApplicationAreaMgmtFacade.IsAllDisabled;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..3
+    // HIS375.DAKO++
+    PurchasesPayablesSetup.Get();
+    bFinishEntry := PurchasesPayablesSetup."Use Finish Entry";
+    // HIS375.DAKO--
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnModifyRecord".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetDocNoVisible;
-        IsOfficeAddin := OfficeMgt.IsAvailable;
-        CreateIncomingDocFromEmailAttachment := OfficeMgt.OCRAvailable;
-        #4..21
-        SetRange("Advance Document Type","Advance Document Type"::" ");
-        FilterGroup(0);
-        // stop AZ01.dg + az02.mz
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..24
-
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",1);
-        // STOP ECM001.stw
-
-        // START KVS001.stw
-        PurchasesPayablesSetupLoc.Get;
-        ToDoGrpEnabled := PurchasesPayablesSetupLoc."Show Workflows Invoice";
-        // STOP KVS001.stw
-
-        // HIS.DAKO++
-        SetVendorFilter;
-        // HIS.DAKO--
-        */
-        //end;
-
-        //Unsupported feature: Variable Insertion (Variable: ApplicationAreaMgmtFacade) (VariableCollection) on "Post(PROCEDURE 4)".
+    //trigger OnModifyRecord(): Boolean
+    //begin
+    /*
+    // START ECM001.stw
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction;
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Variable Insertion (Variable: OfficeMgt) (VariableCollection) on "SetControlAppearance(PROCEDURE 5)".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
+
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction();
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
+
+
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
+
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetDocNoVisible;
+    IsOfficeAddin := OfficeMgt.IsAvailable;
+    CreateIncomingDocFromEmailAttachment := OfficeMgt.OCRAvailable;
+    #4..21
+    SetRange("Advance Document Type","Advance Document Type"::" ");
+    FilterGroup(0);
+    // stop AZ01.dg + az02.mz
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..24
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",1);
+    // STOP ECM001.stw
+
+    // START KVS001.stw
+    PurchasesPayablesSetupLoc.Get;
+    ToDoGrpEnabled := PurchasesPayablesSetupLoc."Show Workflows Invoice";
+    // STOP KVS001.stw
+
+    // HIS.DAKO++
+    SetVendorFilter;
+    // HIS.DAKO--
+    */
+    //end;
+
+    //Unsupported feature: Variable Insertion (Variable: ApplicationAreaMgmtFacade) (VariableCollection) on "Post(PROCEDURE 4)".
+
+
+    //Unsupported feature: Variable Insertion (Variable: OfficeMgt) (VariableCollection) on "SetControlAppearance(PROCEDURE 5)".
 
 
     local procedure _KVSF_()

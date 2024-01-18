@@ -29,7 +29,7 @@ page 5408950 "HISECMBridge Delete Documents"
                 field(Category; Category)
                 {
                     Caption = 'Category';
-                    TableRelation = "ECMBridge Schema".Name WHERE ("Schema Type" = CONST (ECMBridge));
+                    TableRelation = "ECMBridge Schema".Name WHERE("Schema Type" = CONST(ECMBridge));
                 }
             }
             group(Datumsbegrenzung)
@@ -98,9 +98,7 @@ page 5408950 "HISECMBridge Delete Documents"
                         end;
                     end;
                 }
-                field(FilterValue; FilterValue)
-                {
-                }
+                field(FilterValue; FilterValue) { }
             }
         }
     }

@@ -46,7 +46,7 @@ report 50063 "HISWrite Budget Change Log"
     }
 
     var
-        BudgetEntry: Record "Job Budget Change Log";
-        PSPLine: Record "PSA Job PSP Line";
+        BudgetEntry: Record "HISJob Budget Change Log";
+        PSPLine: Record KVSPSAJobPSPLine;
 }
 

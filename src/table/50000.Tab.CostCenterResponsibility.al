@@ -88,7 +88,7 @@ table 50000 "HISCost Center Responsibility"
             Caption = 'Release Limit Code';
             DataClassification = CustomerContent;
             Description = 'HIS091.dako';
-            TableRelation = "Release Limit";
+            TableRelation = "HISRelease Limit";
 
             trigger OnValidate()
             var

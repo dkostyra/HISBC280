@@ -21,27 +21,13 @@ page 50400 "HISJob Shipment Pallet Line"
         {
             repeater(Group)
             {
-                field(Position; Position)
-                {
-                }
-                field(Quantity; Quantity)
-                {
-                }
-                field("Unit of Measure Code"; "Unit of Measure Code")
-                {
-                }
-                field("Unit of Measure"; "Unit of Measure")
-                {
-                }
-                field(Measures; Measures)
-                {
-                }
-                field(Weight; Weight)
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field(Position; Position) { }
+                field(Quantity; Quantity) { }
+                field("Unit of Measure Code"; "Unit of Measure Code") { }
+                field("Unit of Measure"; "Unit of Measure") { }
+                field(Measures; Measures) { }
+                field(Weight; Weight) { }
+                field(Description; Description) { }
             }
         }
     }

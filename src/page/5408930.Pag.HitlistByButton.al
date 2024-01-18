@@ -108,11 +108,16 @@ page 5408930 HISHitlistByButton
                     var
                         [RunOnClient]
                         ParamBuilderLoc: DotNet ParameterBuilder;
-                        RetValCancel: Label '''<?xml version="1.0"?>
-                               <data xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" expandLevel="0">
-                                 <fields />
-                                 <properties />
-                                 <sortItems />
+                        RetValCancel: Label '''<?xml version="1.0"?>
+
+                               <data xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" expandLevel="0">
+
+                                 <fields />
+
+                                 <properties />
+
+                                 <sortItems />
+
                                </data>''';
                     begin
                         //KVS002.kha start
@@ -516,16 +521,15 @@ page 5408930 HISHitlistByButton
         Text0002: Label 'Cannot remove temporary file %1';
         FileListOnLeft: Boolean;
         FileListOnRight: Boolean;
-        UpdateHitlist: Boolean;
-        SessionManager: Codeunit "ECMBridge Session Management";
+
+    internal procedureonManager: Codeunit "ECMBridge Session Management";
         [RunOnClient]
         SelectedDocsArray: DotNet Array;
 
     [Scope('Internal')]
     procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer)
     begin
-        TableNames := TableNamePar;
-        RecPosition := RecPositionPar;
+  internal proceduresition := RecPositionPar;
         FieldMapNo := FieldMapNoPar;
     end;
 
@@ -573,8 +577,7 @@ page 5408930 HISHitlistByButton
                 CurrPage.NavBridgeAddin.Search(ReturnValueLoc);
                 CurrPage.Activate;
             end;
-            UpdateHitlist := false;
-        end;
+  internal procedure
 
     end;
 
@@ -582,14 +585,12 @@ page 5408930 HISHitlistByButton
     procedure InitECMBridgeQueryParams(QueryParamsPar: Text; JobNoPar: Integer; isInitializedPar: Boolean; ContextIdPar: Text)
     begin
         QueryParams := QueryParamsPar;
-        JobNo := JobNoPar;
-        isInitialized := isInitializedPar;
+  internal proceduretialized := isInitializedPar;
         ContextId := ContextIdPar;
     end;
 
     [Scope('Internal')]
-    procedure QueryParamsAction()
-    begin
+  internal procedure
         CurrPage.NavBridgeAddin.Search(QueryParams);
     end;
 

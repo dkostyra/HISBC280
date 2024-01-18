@@ -189,9 +189,9 @@ table 67421 "Advance Closing Cred.M. Entry"
         field(67430; "C/V Ledg. Entry No. Adv. Pay."; Integer)
         {
             Caption = 'Cust./Vend. Ledg. Entry No. Adv. Pay.';
-            TableRelation = IF ("Entry Sourcetype" = CONST (Customer)) "Cust. Ledger Entry"
+            TableRelation = IF ("Entry Sourcetype" = CONST(Customer)) "Cust. Ledger Entry"
             ELSE
-            IF ("Entry Sourcetype" = CONST (Vendor)) "Vendor Ledger Entry";
+            IF ("Entry Sourcetype" = CONST(Vendor)) "Vendor Ledger Entry";
         }
         field(67431; "Adv. Payment Amount"; Decimal)
         {
@@ -218,9 +218,9 @@ table 67421 "Advance Closing Cred.M. Entry"
         field(67435; "C/V Ledg. Entry No. Adv. Inv."; Integer)
         {
             Caption = 'Cust./Vend. Ledg. Entry No. Adv. Inv.';
-            TableRelation = IF ("Entry Sourcetype" = CONST (Customer)) "Cust. Ledger Entry"
+            TableRelation = IF ("Entry Sourcetype" = CONST(Customer)) "Cust. Ledger Entry"
             ELSE
-            IF ("Entry Sourcetype" = CONST (Vendor)) "Vendor Ledger Entry";
+            IF ("Entry Sourcetype" = CONST(Vendor)) "Vendor Ledger Entry";
         }
         field(67436; "Entry Sourcetype"; Option)
         {
@@ -293,8 +293,7 @@ table 67421 "Advance Closing Cred.M. Entry"
         _KVS_: Integer;
         SingleInstanceMgt: Codeunit "Single Instance Mgt";
 
-    [Scope('Internal')]
-    procedure CreateClCMEntryFromSalesLine(AdvInvCustLedgEntry: Record "Cust. Ledger Entry"; SalesLine: Record "Sales Line"; SHCurrFactor: Decimal)
+    internal procedure CreateClCMEntryFromSalesLine(AdvInvCustLedgEntry: Record "Cust. Ledger Entry"; SalesLine: Record "Sales Line"; SHCurrFactor: Decimal)
     var
         DtldCustLedgEntryLoc: Record "Detailed Cust. Ledg. Entry";
     begin
@@ -381,8 +380,7 @@ table 67421 "Advance Closing Cred.M. Entry"
         // stop az02.mz + az07.mz + az08.mz
     end;
 
-    [Scope('Internal')]
-    procedure CreateClCMEntryFromPurchLine(AdvInvVendLedgEntry: Record "Vendor Ledger Entry"; PurchLine: Record "Purchase Line"; SHCurrFactor: Decimal)
+    internal procedure CreateClCMEntryFromPurchLine(AdvInvVendLedgEntry: Record "Vendor Ledger Entry"; PurchLine: Record "Purchase Line"; SHCurrFactor: Decimal)
     var
         DtldVendLedgEntryLoc: Record "Detailed Vendor Ledg. Entry";
     begin
@@ -470,8 +468,7 @@ table 67421 "Advance Closing Cred.M. Entry"
         // stop az02.mz + az07.mz + az08.mz
     end;
 
-    [Scope('Internal')]
-    procedure InsertClCMEntryFromSalesLine(var AdvInvCustLedgEntry: Record "Cust. Ledger Entry"; var SalesLine: Record "Sales Line"; SHCurrFactor: Decimal)
+    internal procedure InsertClCMEntryFromSalesLine(var AdvInvCustLedgEntry: Record "Cust. Ledger Entry"; var SalesLine: Record "Sales Line"; SHCurrFactor: Decimal)
     var
         AdvInvCustLedgEntryLoc: Record "Cust. Ledger Entry";
         AdvPayDtldCustLedgEntryLoc: Record "Detailed Cust. Ledg. Entry";
@@ -687,8 +684,7 @@ table 67421 "Advance Closing Cred.M. Entry"
         // stop az02.mz
     end;
 
-    [Scope('Internal')]
-    procedure InsertClCMEntryFromPurchLine(var AdvInvVendLedgEntry: Record "Vendor Ledger Entry"; var PurchLine: Record "Purchase Line"; SHCurrFactor: Decimal)
+    internal procedure InsertClCMEntryFromPurchLine(var AdvInvVendLedgEntry: Record "Vendor Ledger Entry"; var PurchLine: Record "Purchase Line"; SHCurrFactor: Decimal)
     var
         PurchSetupLoc: Record "Purchases & Payables Setup";
         AdvInvVendLedgEntryLoc: Record "Vendor Ledger Entry";
@@ -913,8 +909,7 @@ table 67421 "Advance Closing Cred.M. Entry"
         // stop az02.mz
     end;
 
-    [Scope('Internal')]
-    procedure UpdateClCMEntryFromSalesLine(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
+    internal procedure UpdateClCMEntryFromSalesLine(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
     var
         AdvClCMEntry: Record "Advance Closing Cred.M. Entry";
         AdvInvCustLedgEntry: Record "Cust. Ledger Entry";
@@ -1011,8 +1006,7 @@ table 67421 "Advance Closing Cred.M. Entry"
         //  stop az02.mz
     end;
 
-    [Scope('Internal')]
-    procedure UpdateClCMEntryFromPurchLine(PurchHeader: Record "Purchase Header"; PurchLine: Record "Purchase Line")
+    internal procedure UpdateClCMEntryFromPurchLine(PurchHeader: Record "Purchase Header"; PurchLine: Record "Purchase Line")
     var
         AdvClCMEntry: Record "Advance Closing Cred.M. Entry";
         AdvInvVendLedgEntry: Record "Vendor Ledger Entry";
@@ -1108,8 +1102,7 @@ table 67421 "Advance Closing Cred.M. Entry"
         // stop az02.mz
     end;
 
-    [Scope('Internal')]
-    procedure UpdateWhilePostSalesDoc(ClCMSalesLine: Record "Sales Line")
+    internal procedure UpdateWhilePostSalesDoc(ClCMSalesLine: Record "Sales Line")
     var
         AdvClCredMemoEntry2: Record "Advance Closing Cred.M. Entry";
         OrigSalesLineLoc: Record "Sales Line";
@@ -1164,8 +1157,7 @@ table 67421 "Advance Closing Cred.M. Entry"
         // stop az04.mz
     end;
 
-    [Scope('Internal')]
-    procedure UpdateWhilePostPurchDoc(ClCMPurchLine: Record "Purchase Line")
+    internal procedure UpdateWhilePostPurchDoc(ClCMPurchLine: Record "Purchase Line")
     var
         AdvClCredMemoEntry2: Record "Advance Closing Cred.M. Entry";
         OrigPurchLineLoc: Record "Purchase Line";
@@ -1224,8 +1216,7 @@ table 67421 "Advance Closing Cred.M. Entry"
         // stop az04.mz
     end;
 
-    [Scope('Internal')]
-    procedure GetFactorOfAdvLine(typePar: Option Sales,Purchase; custLedgEntryPar: Record "Cust. Ledger Entry"; vendLedgEntryPar: Record "Vendor Ledger Entry"; lineNoPar: Integer) FactorRetV: Decimal
+    internal procedure GetFactorOfAdvLine(typePar: Option Sales,Purchase; custLedgEntryPar: Record "Cust. Ledger Entry"; vendLedgEntryPar: Record "Vendor Ledger Entry"; lineNoPar: Integer) FactorRetV: Decimal
     var
         salesInvHeaderLoc: Record "Sales Invoice Header";
         salesInvLineLoc: Record "Sales Invoice Line";

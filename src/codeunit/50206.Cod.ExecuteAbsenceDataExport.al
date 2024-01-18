@@ -29,10 +29,10 @@ codeunit 50206 "HISExecute Absence Data Export"
         D_ParameterError: Label 'Der Parameter DateRangePar muss einen Wert enthalten.';
         Text001: Label 'Es konnte kein Periodenende berechnet werden.';
 
-    procedure ExportAbsenceData(AccUnitPar: Code[10]; EmployeeNoPar: Code[10]; StartDatePar: Text; DateRangePar: Text; var ExportAbsenceDataVar: XMLport "Export Absence Data"): Boolean
+    procedure ExportAbsenceData(AccUnitPar: Code[10]; EmployeeNoPar: Code[10]; StartDatePar: Text; DateRangePar: Text; var ExportAbsenceDataVar: XMLport "HISExport Absence Data"): Boolean
     var
-        SAPInterfaceSetupLoc: Record "SAP Interface Setup";
-        SAPAbsenceExportBufferLoc: Record "SAP Absence Export Buffer";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
+        SAPAbsenceExportBufferLoc: Record "HISSAP Absence Export Buffer";
         UserSetupLoc: Record "User Setup";
         DateLoc: Date;
         DayLoc: Integer;
@@ -107,7 +107,7 @@ codeunit 50206 "HISExecute Absence Data Export"
         SAPAbsenceExportBufferLoc.SetFilter("To Date", '%1..', DateFrom);
         SAPAbsenceExportBufferLoc.SetFilter("From Date", '..%1', DateTo);
         //HIS030.dako--
-        if SAPAbsenceExportBufferLoc.FindSet(false, false) then begin
+        if SAPAbsenceExportBufferLoc.FINDSET(FALSE) then begin
             ExportAbsenceDataVar.SetTableView(SAPAbsenceExportBufferLoc);
             if ExportAbsenceDataVar.Export then begin
                 HISMgt.InsertSAPProtocol('ABSDATA', 1, 0, StrSubstNo('%1 Records exported', SAPAbsenceExportBufferLoc.Count), 0);  //HIS030.dako++

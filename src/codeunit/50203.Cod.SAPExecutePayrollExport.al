@@ -18,9 +18,9 @@ codeunit 50203 "HISSAP Execute Payroll Export"
         C_XMLError: Label 'The imported XML structure could not be transfered.';
         C_NoRecordsFoundError: Label 'No records found for export';
 
-    procedure ExportPayrollData(AccUnitPar: Code[10]; DatePar: Text; var ExportPayrollDataVar: XMLport "Export Payroll Data"): Boolean
+    procedure ExportPayrollData(AccUnitPar: Code[10]; DatePar: Text; var ExportPayrollDataVar: XMLport "HISExport Payroll Data"): Boolean
     var
-        SAPInterfaceSetupLoc: Record "SAP Interface Setup";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         SAPPayrollDataExpBufferLoc: Record "SAP Payroll Data Exp. Buffer";
         UserSetupLoc: Record "User Setup";
         DateLoc: Date;
@@ -63,7 +63,7 @@ codeunit 50203 "HISSAP Execute Payroll Export"
         DateLoc := DMY2Date(DayLoc, MonthLoc, YearLoc);
 
         SAPPayrollDataExpBufferLoc.SetRange("In Period", DateLoc);
-        if SAPPayrollDataExpBufferLoc.FindSet(false, false) then begin
+        if SAPPayrollDataExpBufferLoc.FINDSET(FALSE) then begin
             ExportPayrollDataVar.SetTableView(SAPPayrollDataExpBufferLoc);
             if ExportPayrollDataVar.Export then begin
                 exit(true);

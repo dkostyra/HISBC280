@@ -40,60 +40,24 @@ report 5005352 "Phys. Invt. Order - Test_old"
             dataitem(PageCounter; "Integer")
             {
                 DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
-                column("USERID"; UserId)
-                {
-                }
-                column(COMPANYNAME; CompanyName)
-                {
-                }
-                column(CurrReport_PAGENO; CurrReport.PageNo)
-                {
-                }
-                column(FORMAT_TODAY_0_4_; Format(Today, 0, 4))
-                {
-                }
-                column(Phys__Inventory_Order_Header___Posting_Date_; Format("Phys. Invt. Order Header"."Posting Date"))
-                {
-                }
-                column(Phys__Inventory_Order_Header___No__; "Phys. Invt. Order Header"."No.")
-                {
-                }
-                column(Phys__Inventory_Order_Header__Status; "Phys. Invt. Order Header".Status)
-                {
-                }
-                column(Phys__Inventory_Order_Header___Person_Responsible_; "Phys. Invt. Order Header"."Person Responsible")
-                {
-                }
-                column(Phys__Inventory_Order_Header__Description; "Phys. Invt. Order Header".Description)
-                {
-                }
-                column(ShowDim; ShowDim)
-                {
-                }
-                column(PageCounter_Number; Number)
-                {
-                }
-                column(CurrReport_PAGENOCaption; CurrReport_PAGENOCaptionLbl)
-                {
-                }
-                column(Phys__Inventory_Order_Header___TestCaption; Phys__Inventory_Order_Header___TestCaptionLbl)
-                {
-                }
-                column(Phys__Inventory_Order_Header___Posting_Date_Caption; Phys__Inventory_Order_Header___Posting_Date_CaptionLbl)
-                {
-                }
-                column(Phys__Inventory_Order_Header___No__Caption; "Phys. Invt. Order Header".FieldCaption("No."))
-                {
-                }
-                column(Phys__Inventory_Order_Header__StatusCaption; "Phys. Invt. Order Header".FieldCaption(Status))
-                {
-                }
-                column(Phys__Inventory_Order_Header___Person_Responsible_Caption; "Phys. Invt. Order Header".FieldCaption("Person Responsible"))
-                {
-                }
-                column(Phys__Inventory_Order_Header__DescriptionCaption; "Phys. Invt. Order Header".FieldCaption(Description))
-                {
-                }
+                column("USERID"; UserId) { }
+                column(COMPANYNAME; CompanyName) { }
+                column(CurrReport_PAGENO; CurrReport.PageNo) { }
+                column(FORMAT_TODAY_0_4_; Format(Today, 0, 4)) { }
+                column(Phys__Inventory_Order_Header___Posting_Date_; Format("Phys. Invt. Order Header"."Posting Date")) { }
+                column(Phys__Inventory_Order_Header___No__; "Phys. Invt. Order Header"."No.") { }
+                column(Phys__Inventory_Order_Header__Status; "Phys. Invt. Order Header".Status) { }
+                column(Phys__Inventory_Order_Header___Person_Responsible_; "Phys. Invt. Order Header"."Person Responsible") { }
+                column(Phys__Inventory_Order_Header__Description; "Phys. Invt. Order Header".Description) { }
+                column(ShowDim; ShowDim) { }
+                column(PageCounter_Number; Number) { }
+                column(CurrReport_PAGENOCaption; CurrReport_PAGENOCaptionLbl) { }
+                column(Phys__Inventory_Order_Header___TestCaption; Phys__Inventory_Order_Header___TestCaptionLbl) { }
+                column(Phys__Inventory_Order_Header___Posting_Date_Caption; Phys__Inventory_Order_Header___Posting_Date_CaptionLbl) { }
+                column(Phys__Inventory_Order_Header___No__Caption; "Phys. Invt. Order Header".FieldCaption("No.")) { }
+                column(Phys__Inventory_Order_Header__StatusCaption; "Phys. Invt. Order Header".FieldCaption(Status)) { }
+                column(Phys__Inventory_Order_Header___Person_Responsible_Caption; "Phys. Invt. Order Header".FieldCaption("Person Responsible")) { }
+                column(Phys__Inventory_Order_Header__DescriptionCaption; "Phys. Invt. Order Header".FieldCaption(Description)) { }
                 dataitem(HeaderErrorCounter; "Integer")
                 {
                     DataItemTableView = SORTING(Number);

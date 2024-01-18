@@ -27,15 +27,9 @@ page 5408938 "HISECMBridge Filter List"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.")
-                {
-                }
-                field(Name; Name)
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Entry No."; "Entry No.") { }
+                field(Name; Name) { }
+                field(Description; Description) { }
             }
         }
     }
@@ -49,8 +43,7 @@ page 5408938 "HISECMBridge Filter List"
         CurrPage.LookupMode := true;
     end;
 
-    [Scope('Internal')]
-    procedure SetUser()
+    internal procedure SetUser()
     begin
         SetRange(User, UserId);
     end;

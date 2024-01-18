@@ -52,12 +52,8 @@ page 50089 "HISAudit To-Dos"
                 {
                     Editable = false;
                 }
-                field("Document Date"; "Document Date")
-                {
-                }
-                field(Amount; Amount)
-                {
-                }
+                field("Document Date"; "Document Date") { }
+                field(Amount; Amount) { }
                 field("Responsible Resource No."; "Responsible Resource No.")
                 {
                     Editable = false;
@@ -66,15 +62,9 @@ page 50089 "HISAudit To-Dos"
                 {
                     Editable = false;
                 }
-                field("Relevant to Assessment"; "Relevant to Assessment")
-                {
-                }
-                field(Optional; Optional)
-                {
-                }
-                field(Mandatory; Mandatory)
-                {
-                }
+                field("Relevant to Assessment"; "Relevant to Assessment") { }
+                field(Optional; Optional) { }
+                field(Mandatory; Mandatory) { }
                 field("Existing Audit"; AuditNo)
                 {
                     Caption = 'Existing Audit';
@@ -136,7 +126,7 @@ page 50089 "HISAudit To-Dos"
 
     trigger OnAfterGetRecord()
     var
-        rAuditType: Record "Audit Type";
+        rAuditType: Record "HISAudit Type";
     begin
         if rAuditType.Get("Audit Type Code") then
             AuditNo := AuditMgt.GetExistingAudit(rAuditType,
@@ -159,8 +149,7 @@ page 50089 "HISAudit To-Dos"
         AuditNo: Integer;
         AuditTypeCode: Code[20];
 
-    [Scope('Internal')]
-    procedure SetAuditType(pAuditTypeCode: Code[20])
+    internal procedure SetAuditType(pAuditTypeCode: Code[20])
     begin
         AuditTypeCode := pAuditTypeCode;
     end;

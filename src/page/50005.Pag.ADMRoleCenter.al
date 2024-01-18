@@ -17,28 +17,16 @@ page 50005 "HIS ADM Role Center"
             group(Control1900724808)
             {
                 ShowCaption = false;
-                part(Control1900699908; "ES Activities")
-                {
-                }
-                part("Session Log"; "Session Log")
-                {
-                }
+                part(Control1900699908; "ES Activities") { }
+                part("Session Log"; "Session Log") { }
             }
             group(Control1900724708)
             {
                 ShowCaption = false;
-                part(Control1906259808; "ES Roles and Logins FactBox")
-                {
-                }
-                part(Control1900585008; "ES FLADS FactBox")
-                {
-                }
-                part(Control1000000003; "JQ Status Log")
-                {
-                }
-                systempart(Control1901377608; MyNotes)
-                {
-                }
+                part(Control1906259808; "ES Roles and Logins FactBox") { }
+                part(Control1900585008; "ES FLADS FactBox") { }
+                part(Control1000000003; "JQ Status Log") { }
+                systempart(Control1901377608; MyNotes) { }
             }
         }
     }
@@ -203,56 +191,56 @@ page 50005 "HIS ADM Role Center"
                     Caption = 'Table Relations';
                     Image = Track;
                     RunObject = Page "ES Relations";
-                    RunPageLink = Type = CONST ("Table Relation");
+                    RunPageLink = Type = CONST("Table Relation");
                 }
                 action(Flowfields)
                 {
                     Caption = 'Flowfields';
                     Image = Track;
                     RunObject = Page "ES Relations";
-                    RunPageLink = Type = CONST (Flowfield);
+                    RunPageLink = Type = CONST(Flowfield);
                 }
                 action("Source Tables")
                 {
                     Caption = 'Source Tables';
                     Image = Track;
                     RunObject = Page "ES Relations";
-                    RunPageLink = Type = CONST ("Source Table");
+                    RunPageLink = Type = CONST("Source Table");
                 }
                 action("Data Items")
                 {
                     Caption = 'Data Items';
                     Image = Track;
                     RunObject = Page "ES Relations";
-                    RunPageLink = Type = CONST ("Data Item");
+                    RunPageLink = Type = CONST("Data Item");
                 }
                 action(Permissions)
                 {
                     Caption = 'Permissions';
                     Image = Track;
                     RunObject = Page "ES Relations";
-                    RunPageLink = Type = CONST (Permission);
+                    RunPageLink = Type = CONST(Permission);
                 }
                 action("Data Per Company")
                 {
                     Caption = 'Data Per Company';
                     Image = Track;
                     RunObject = Page "ES Relations";
-                    RunPageLink = Type = CONST ("Data Per Company");
+                    RunPageLink = Type = CONST("Data Per Company");
                 }
                 action(PagePartID)
                 {
                     Caption = 'PagePartID';
                     Image = Track;
                     RunObject = Page "ES Relations";
-                    RunPageLink = Type = CONST (PagePartID);
+                    RunPageLink = Type = CONST(PagePartID);
                 }
                 action(Manual)
                 {
                     Caption = 'Manual';
                     Image = Track;
                     RunObject = Page "ES Relations";
-                    RunPageLink = Type = CONST (Manual);
+                    RunPageLink = Type = CONST(Manual);
                 }
                 action(Variables)
                 {
@@ -265,32 +253,30 @@ page 50005 "HIS ADM Role Center"
                     Caption = 'Global Variable';
                     Image = Track;
                     RunObject = Page "ES Variables";
-                    RunPageLink = "Reference Type" = CONST ("Global Variable");
+                    RunPageLink = "Reference Type" = CONST("Global Variable");
                 }
                 action("Local Variable")
                 {
                     Caption = 'Local Variable';
                     Image = Track;
                     RunObject = Page "ES Variables";
-                    RunPageLink = "Reference Type" = CONST ("Local Variable");
+                    RunPageLink = "Reference Type" = CONST("Local Variable");
                 }
                 action(Parameter)
                 {
                     Caption = 'Parameter';
                     Image = Track;
                     RunObject = Page "ES Variables";
-                    RunPageLink = "Variable is a Parameter" = CONST (true);
+                    RunPageLink = "Variable is a Parameter" = CONST(true);
                 }
                 action("Return Value")
                 {
                     Caption = 'Return Value';
                     Image = Track;
                     RunObject = Page "ES Variables";
-                    RunPageLink = "Return Value" = CONST (true);
+                    RunPageLink = "Return Value" = CONST(true);
                 }
-                separator(Action1240520031)
-                {
-                }
+                separator(Action1240520031) { }
                 action(Users)
                 {
                     Caption = 'Users';
@@ -303,9 +289,7 @@ page 50005 "HIS ADM Role Center"
                     Image = Components;
                     RunObject = Page "ES Role Details";
                 }
-                separator(Action1240520032)
-                {
-                }
+                separator(Action1240520032) { }
                 action("Restore Points")
                 {
                     Caption = 'Restore Points';
@@ -349,9 +333,7 @@ page 50005 "HIS ADM Role Center"
                     Image = FilterLines;
                     RunObject = Page "ES User Filters";
                 }
-                separator(Action1240520105)
-                {
-                }
+                separator(Action1240520105) { }
                 action(Action1240520107)
                 {
                     Caption = 'Relations';
@@ -363,42 +345,42 @@ page 50005 "HIS ADM Role Center"
                     Caption = 'Editable';
                     Image = Track;
                     RunObject = Page "ES FLADS Relations";
-                    RunPageView = WHERE (Type = CONST (Editable));
+                    RunPageView = WHERE(Type = CONST(Editable));
                 }
                 action(OnLookup)
                 {
                     Caption = 'OnLookup';
                     Image = Track;
                     RunObject = Page "ES FLADS Relations";
-                    RunPageView = WHERE (Type = CONST (OnLookup));
+                    RunPageView = WHERE(Type = CONST(OnLookup));
                 }
                 action("Source Table")
                 {
                     Caption = 'Source Table';
                     Image = Track;
                     RunObject = Page "ES FLADS Relations";
-                    RunPageView = WHERE (Type = CONST ("Source Table"));
+                    RunPageView = WHERE(Type = CONST("Source Table"));
                 }
                 action("Data Item")
                 {
                     Caption = 'Data Item';
                     Image = Track;
                     RunObject = Page "ES FLADS Relations";
-                    RunPageView = WHERE (Type = CONST ("Data Item"));
+                    RunPageView = WHERE(Type = CONST("Data Item"));
                 }
                 action(Action1240520077)
                 {
                     Caption = 'PagePartID';
                     Image = Track;
                     RunObject = Page "ES FLADS Relations";
-                    RunPageView = WHERE (Type = CONST (PagePartID));
+                    RunPageView = WHERE(Type = CONST(PagePartID));
                 }
                 action("Field Level and Data Security Changes")
                 {
                     Caption = 'Field Level and Data Security Changes';
                     Image = Track;
                     RunObject = Page "ES FLADS Relations";
-                    RunPageView = WHERE (Type = CONST ("FLADS Change"));
+                    RunPageView = WHERE(Type = CONST("FLADS Change"));
                 }
                 action(Controls)
                 {
@@ -454,9 +436,7 @@ page 50005 "HIS ADM Role Center"
                     Image = EntriesList;
                     RunObject = Page "ES Live Object Informations";
                 }
-                separator(Action1240520038)
-                {
-                }
+                separator(Action1240520038) { }
                 action("Live Companies")
                 {
                     Caption = 'Live Companies';

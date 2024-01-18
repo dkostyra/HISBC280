@@ -21,7 +21,7 @@ table 50001 "HISFA Posting Type Dimensions"
         {
             Caption = 'Dimension Value Code';
             NotBlank = true;
-            TableRelation = "Dimension Value".Code WHERE ("Dimension Code" = FIELD ("Dimension Code"));
+            TableRelation = "Dimension Value".Code WHERE("Dimension Code" = FIELD("Dimension Code"));
 
             trigger OnValidate()
             begin
@@ -67,10 +67,9 @@ table 50001 "HISFA Posting Type Dimensions"
     var
         DimValue: Record "Dimension Value";
 
-    [Scope('Internal')]
-    procedure AssignFAPostingDim(FaPostingTypePar: Option; FaReclassEntryPar: Boolean; var ActDimSetIDVar: Integer)
+    internal procedure AssignFAPostingDim(FaPostingTypePar: Option; FaReclassEntryPar: Boolean; var ActDimSetIDVar: Integer)
     var
-        faPostingDimLoc: Record "FA Posting Type Dimensions";
+        faPostingDimLoc: Record "HISFA Posting Type Dimensions";
         tempDimSetEntryLoc: Record "Dimension Set Entry" temporary;
         DimSetEntry: Record "Dimension Set Entry";
         dimMgtLoc: Codeunit DimensionManagement;

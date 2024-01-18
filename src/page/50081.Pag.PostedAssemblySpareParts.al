@@ -7,9 +7,9 @@ page 50081 "HISPosted Assembly Spare Parts"
     ModifyAllowed = false;
     PageType = ListPart;
     SourceTable = "Posted Assembly Spare Part";
-    SourceTableView = SORTING ("No.", Type, "Line No.")
+    SourceTableView = SORTING("No.", Type, "Line No.")
                       ORDER(Ascending)
-                      WHERE (Type = CONST ("Spare Part"));
+                      WHERE(Type = CONST("Spare Part"));
 
     layout
     {
@@ -17,18 +17,10 @@ page 50081 "HISPosted Assembly Spare Parts"
         {
             repeater(Group)
             {
-                field("Item No."; "Item No.")
-                {
-                }
-                field("Bin Code"; "Bin Code")
-                {
-                }
-                field("Item Description"; "Item Description")
-                {
-                }
-                field("Item Description 2"; "Item Description 2")
-                {
-                }
+                field("Item No."; "Item No.") { }
+                field("Bin Code"; "Bin Code") { }
+                field("Item Description"; "Item Description") { }
+                field("Item Description 2"; "Item Description 2") { }
                 field(Quantity; Quantity)
                 {
 

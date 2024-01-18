@@ -119,8 +119,7 @@ codeunit 50103 "HISExt. Purchase Line"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure UpdateIndirectUnitCost(var PurchaseLineVar: Record "Purchase Line"; WithModifyPar: Boolean)
+    internal procedure UpdateIndirectUnitCost(var PurchaseLineVar: Record "Purchase Line"; WithModifyPar: Boolean)
     var
         GLAccountLoc: Record "G/L Account";
         ItemLoc: Record Item;
@@ -171,8 +170,7 @@ codeunit 50103 "HISExt. Purchase Line"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetFAPostingDim(var PurchaseLineVar: Record "Purchase Line")
+    internal procedure GetFAPostingDim(var PurchaseLineVar: Record "Purchase Line")
     var
         FaPostingDimLoc: Record "FA Posting Type Dimensions";
         DimensionManagement: Codeunit DimensionManagement;
@@ -247,13 +245,12 @@ codeunit 50103 "HISExt. Purchase Line"
         PurchaseHeader.TestField(Status, PurchaseHeader.Status::Open);
         PurchasesPayablesSetupLoc.Get;
         if PurchasesPayablesSetupLoc."Use Finish Entry" then
-            PurchaseHeader.TestField("Finish Entry", false);
+            PurchaseHeader.TestField(HISFinishEntry, false);
         // HIS375.DAKO--
     end;
 
     [EventSubscriber(ObjectType::Table, 39, 'OnAfterModifyEvent', '', false, false)]
-    [Scope('Internal')]
-    procedure SendPromisedReceiptMail(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; RunTrigger: Boolean)
+    internal procedure SendPromisedReceiptMail(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; RunTrigger: Boolean)
     var
         cMail: Codeunit "SMTP Mail";
         MessageText: Text;

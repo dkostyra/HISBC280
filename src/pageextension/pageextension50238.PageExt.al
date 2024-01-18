@@ -165,7 +165,7 @@ pageextension 50238 HISpageextension50238 extends "HR Cockpit Card"
         {
             part(Control50009; "HR Cockpit FactBox")
             {
-                SubPageLink = "Employee No." = FIELD ("Employee No.");
+                SubPageLink = "Employee No." = FIELD("Employee No.");
             }
         }
     }
@@ -206,70 +206,70 @@ pageextension 50238 HISpageextension50238 extends "HR Cockpit Card"
         C_HIS_CreateExternalUserQst: Label 'Do you want to create or modify an external emlpoyee?''';
 
 
-        //Unsupported feature: Code Modification on "OnInit".
+    //Unsupported feature: Code Modification on "OnInit".
 
-        //trigger OnInit()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        ShowTEFields := true;
-        ShowTVFields := true;
-        EditableInNewOnly := true;
-        EditableInUpdateOnly := true;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..4
+    //trigger OnInit()
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    ShowTEFields := true;
+    ShowTVFields := true;
+    EditableInNewOnly := true;
+    EditableInUpdateOnly := true;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..4
 
-        // START KVS001.stw
-        ShowAWFFields := true;
-        // Stop KVS001.LUDU
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnNewRecord".
-
-        //trigger OnNewRecord(BelowxRec: Boolean)
-        //begin
-        /*
-        // HIS240.DAKO++
-        if Confirm(C_HIS_CreateExternalUserQst) then
-          "Employee Type" := "Employee Type"::External;
-        // HIS240.DAKO--
-        */
-        //end;
+    // START KVS001.stw
+    ShowAWFFields := true;
+    // Stop KVS001.LUDU
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNewRecord".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        HRSetupLoc.Get;
-        ShowTEFields := HRSetupLoc."Use Comsol TP";
-        ShowTVFields := HRSetupLoc."Use Tempvision";
-        #4..6
+    //trigger OnNewRecord(BelowxRec: Boolean)
+    //begin
+    /*
+    // HIS240.DAKO++
+    if Confirm(C_HIS_CreateExternalUserQst) then
+      "Employee Type" := "Employee Type"::External;
+    // HIS240.DAKO--
+    */
+    //end;
 
-        ResPricesMand := CreateHRSetup."Res. Prices Mandatory";
-        //stop psa005.mr
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..9
 
-        // START KVS001.stw
-        CheckSAPInterfaceActive;
-        ShowAWFFields := HRSetupLoc."Use Agiles Workflow";
-        // STOP KVS001.stw
-        */
-        //end;
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    HRSetupLoc.Get;
+    ShowTEFields := HRSetupLoc."Use Comsol TP";
+    ShowTVFields := HRSetupLoc."Use Tempvision";
+    #4..6
+
+    ResPricesMand := CreateHRSetup."Res. Prices Mandatory";
+    //stop psa005.mr
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..9
+
+    // START KVS001.stw
+    CheckSAPInterfaceActive;
+    ShowAWFFields := HRSetupLoc."Use Agiles Workflow";
+    // STOP KVS001.stw
+    */
+    //end;
 
     local procedure _KVSF_()
     begin
@@ -277,7 +277,7 @@ pageextension 50238 HISpageextension50238 extends "HR Cockpit Card"
 
     local procedure CheckSAPInterfaceActive()
     var
-        SAPInterfaceSetupLoc: Record "SAP Interface Setup";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
     begin
         // START KVS001.stw
         SAPInterfaceSetupLoc.Get;

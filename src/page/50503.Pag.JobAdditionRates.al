@@ -11,7 +11,7 @@ page 50503 "HISJob Addition Rates"
     Caption = 'Job Addition Rates';
     PageType = List;
     SourceTable = "Addition Rate";
-    SourceTableView = WHERE ("Job No." = FILTER (<> ''));
+    SourceTableView = WHERE("Job No." = FILTER(<> ''));
 
     layout
     {
@@ -29,24 +29,12 @@ page 50503 "HISJob Addition Rates"
                     Editable = false;
                     Visible = false;
                 }
-                field("Addition Code"; "Addition Code")
-                {
-                }
-                field("Gen. Product Posting Group"; "Gen. Product Posting Group")
-                {
-                }
-                field("Starting Date"; "Starting Date")
-                {
-                }
-                field("Ending Date"; "Ending Date")
-                {
-                }
-                field("Addition %"; "Addition %")
-                {
-                }
-                field("Default Addition %"; "Default Addition %")
-                {
-                }
+                field("Addition Code"; "Addition Code") { }
+                field("Gen. Product Posting Group"; "Gen. Product Posting Group") { }
+                field("Starting Date"; "Starting Date") { }
+                field("Ending Date"; "Ending Date") { }
+                field("Addition %"; "Addition %") { }
+                field("Default Addition %"; "Default Addition %") { }
             }
         }
         area(factboxes)

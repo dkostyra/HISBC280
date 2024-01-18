@@ -83,8 +83,7 @@ table 5050373 "HISCRK Payroll Transfer Entry"
         "Transferred by" := CopyStr(UserId(), 1, MaxStrLen("Transferred by"));
     end;
 
-    [Scope('Internal')]
-    procedure InsertNewEntry(pPayrollVersion: Option ,Napa,Others,"None"; pPostedAccountNo: Code[20]; pNoOfMCertificateTransferred: Integer)
+    internal procedure InsertNewEntry(pPayrollVersion: Option ,Napa,Others,"None"; pPostedAccountNo: Code[20]; pNoOfMCertificateTransferred: Integer)
     var
         lOtherTableHooks: Codeunit "CRK Other Table Hooks";
     begin

@@ -157,9 +157,7 @@ report 50080 "HIS Master Document"
             dataitem(MasterCopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; Number)
-                {
-                }
+                column(OutputNo; Number) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -1327,8 +1325,7 @@ report 50080 "HIS Master Document"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure InitMaster(ReportIDPar: Integer; NoOfCopiesPar: Integer; PrintOnNotePar: Boolean; ShowInternalInfoPar: Boolean)
+    internal procedure InitMaster(ReportIDPar: Integer; NoOfCopiesPar: Integer; PrintOnNotePar: Boolean; ShowInternalInfoPar: Boolean)
     begin
         tmpDocHeaderBuffer.DeleteAll;
         tmpDocLineBuffer.DeleteAll;
@@ -1342,8 +1339,7 @@ report 50080 "HIS Master Document"
         // stop kfw002.tmi
     end;
 
-    [Scope('Internal')]
-    procedure AddDocHeader(DocHeaderPar: Record "Document Header Buffer")
+    internal procedure AddDocHeader(DocHeaderPar: Record "Document Header Buffer")
     begin
         with tmpDocHeaderBuffer do begin
             Init;
@@ -1364,8 +1360,7 @@ report 50080 "HIS Master Document"
         DocVATInfoEntry_No := 0;
     end;
 
-    [Scope('Internal')]
-    procedure UpdateDocHeader(DocHeaderPar: Record "Document Header Buffer")
+    internal procedure UpdateDocHeader(DocHeaderPar: Record "Document Header Buffer")
     begin
         with tmpDocHeaderBuffer do begin
             if Get(DocHeaderPar."Doc Scope", DocHeaderPar."Doc Type", DocHeaderPar."No.", DocHeaderPar."Doc. No. Occurrence", DocHeaderPar."Version No.")
@@ -1391,8 +1386,7 @@ report 50080 "HIS Master Document"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure AddDocHeading(DocHeaderPar: Record "Document Header Buffer"; TypePar: Option; Col1ValuePar: Text[100]; Col1FormatPar: Text[100]; Col2ValuePar: Text[100]; Col2FormatPar: Text[100]; Col3ValuePar: Text[100]; Col3FormatPar: Text[100]; Col4ValuePar: Text[100]; Col4FormatPar: Text[100]; Col5ValuePar: Text[100]; Col5FormatPar: Text[100])
+    internal procedure AddDocHeading(DocHeaderPar: Record "Document Header Buffer"; TypePar: Option; Col1ValuePar: Text[100]; Col1FormatPar: Text[100]; Col2ValuePar: Text[100]; Col2FormatPar: Text[100]; Col3ValuePar: Text[100]; Col3FormatPar: Text[100]; Col4ValuePar: Text[100]; Col4FormatPar: Text[100]; Col5ValuePar: Text[100]; Col5FormatPar: Text[100])
     begin
         with tmpDocHeadingBuffer do begin
             Init;
@@ -1423,8 +1417,7 @@ report 50080 "HIS Master Document"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure AddDocHeaderLine(DocHeaderPar: Record "Document Header Buffer"; TextPar: Text; FormatPar: Text; TextTypePar: Option)
+    internal procedure AddDocHeaderLine(DocHeaderPar: Record "Document Header Buffer"; TextPar: Text; FormatPar: Text; TextTypePar: Option)
     begin
         with tmpDocHeaderLineBuffer do begin
             DocHeaderLine_No += 1;
@@ -1437,8 +1430,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure AddDocLine_LongText(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; LineTypePar: Option; TextPar: Text; FormatPar: Text; TextTypePar: Option)
+    internal procedure AddDocLine_LongText(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; LineTypePar: Option; TextPar: Text; FormatPar: Text; TextTypePar: Option)
     begin
         with tmpDocLineBuffer do begin
             DocLine_EntryNo += 1;
@@ -1453,8 +1445,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure AddDocLine_LongTextDetail(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; DetailLineNoPar: Integer; LineTypePar: Option; TextPar: Text; FormatPar: Text; TextTypePar: Option)
+    internal procedure AddDocLine_LongTextDetail(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; DetailLineNoPar: Integer; LineTypePar: Option; TextPar: Text; FormatPar: Text; TextTypePar: Option)
     begin
         // Add a details DocLine including DetailsLineNo (for ServiceDocs)
         // start zpe020.tmi
@@ -1473,8 +1464,7 @@ report 50080 "HIS Master Document"
         // stop zpe020.tmi
     end;
 
-    [Scope('Internal')]
-    procedure AddDocLine_Text(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; LineTypePar: Option; TextPar: Text[250]; FormatPar: Text)
+    internal procedure AddDocLine_Text(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; LineTypePar: Option; TextPar: Text[250]; FormatPar: Text)
     begin
         with tmpDocLineBuffer do begin
             DocLine_EntryNo += 1;
@@ -1488,8 +1478,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure AddDocLine(var DocHeaderVal: Record "Document Header Buffer"; DocLinePar: Record "Document Line Buffer")
+    internal procedure AddDocLine(var DocHeaderVal: Record "Document Header Buffer"; DocLinePar: Record "Document Line Buffer")
     begin
         with tmpDocLineBuffer do begin
             DocLine_EntryNo += 1;
@@ -1518,8 +1507,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure AddDocFooterLine(DocHeaderPar: Record "Document Header Buffer"; TextPar: Text; FormatPar: Text; TextTypePar: Option)
+    internal procedure AddDocFooterLine(DocHeaderPar: Record "Document Header Buffer"; TextPar: Text; FormatPar: Text; TextTypePar: Option)
     begin
         with tmpDocFooterLineBuffer do begin
             DocFooterLine_No += 1;
@@ -1532,8 +1520,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure AddDocPrepaymentLine(DocLinePar: Record "Document Line Buffer")
+    internal procedure AddDocPrepaymentLine(DocLinePar: Record "Document Line Buffer")
     begin
         with tmpDocLineBuffer do begin
             DocLine_EntryNo += 1;
@@ -1544,8 +1531,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure AddItemTrackingHeading(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; FormatPar: Text[250]; LotNoCaptionPar: Text[50]; SerialNoCaptionPar: Text[50]; QuantityCaptionPar: Text[30])
+    internal procedure AddItemTrackingHeading(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; FormatPar: Text[250]; LotNoCaptionPar: Text[50]; SerialNoCaptionPar: Text[50]; QuantityCaptionPar: Text[30])
     begin
         with tmpDocLineBuffer do begin
             DocLine_EntryNo += 1;
@@ -1561,8 +1547,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure AddItemTrackingLine(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; FormatPar: Text[250]; PositionNoPar: Code[20]; DescriptionPar: Text[250]; ItemNoPar: Code[20]; LotNoPar: Code[50]; SerialNoPar: Code[50]; QuantityPar: Decimal; SortTrigger1Par: Text[30])
+    internal procedure AddItemTrackingLine(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; FormatPar: Text[250]; PositionNoPar: Code[20]; DescriptionPar: Text[250]; ItemNoPar: Code[20]; LotNoPar: Code[50]; SerialNoPar: Code[50]; QuantityPar: Decimal; SortTrigger1Par: Text[30])
     begin
         with tmpDocLineBuffer do begin
             DocLine_EntryNo += 1;
@@ -1582,8 +1567,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CheckAndAddDocTextBuffer(DocHeaderPar: Record "Document Header Buffer"; DocPosPar: Option; LineFormatPar: Text; var TextBufferVar: Text; TextPar: Text; FormattedTextPar: Text; LastLinePar: Boolean; NewBlockPar: Boolean; HasFormattedTextPar: Boolean): Boolean
+    internal procedure CheckAndAddDocTextBuffer(DocHeaderPar: Record "Document Header Buffer"; DocPosPar: Option; LineFormatPar: Text; var TextBufferVar: Text; TextPar: Text; FormattedTextPar: Text; LastLinePar: Boolean; NewBlockPar: Boolean; HasFormattedTextPar: Boolean): Boolean
     begin
         if TextPar <> '' then begin
             if TextBufferVar <> '' then begin
@@ -1616,8 +1600,7 @@ report 50080 "HIS Master Document"
         exit(false)
     end;
 
-    [Scope('Internal')]
-    procedure CheckAndAddLineTextBuffer(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; LinePosPar: Option; LineFormatPar: Text; var TextBufferVar: Text; TextPar: Text; FormattedTextPar: Text; LastLinePar: Boolean; NewBlockPar: Boolean; HasFormattedTextPar: Boolean): Boolean
+    internal procedure CheckAndAddLineTextBuffer(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; LinePosPar: Option; LineFormatPar: Text; var TextBufferVar: Text; TextPar: Text; FormattedTextPar: Text; LastLinePar: Boolean; NewBlockPar: Boolean; HasFormattedTextPar: Boolean): Boolean
     begin
         if TextPar <> '' then begin
             if TextBufferVar <> '' then begin
@@ -1644,8 +1627,7 @@ report 50080 "HIS Master Document"
         exit(false);
     end;
 
-    [Scope('Internal')]
-    procedure CheckAndAddDetailLineTextBuffer(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; DetailLineNoPar: Integer; LinePosPar: Option; LineFormatPar: Text; var TextBufferVar: Text; TextPar: Text; FormattedTextPar: Text; LastLinePar: Boolean; NewBlockPar: Boolean; HasFormattedTextPar: Boolean): Boolean
+    internal procedure CheckAndAddDetailLineTextBuffer(DocHeaderPar: Record "Document Header Buffer"; TableTypePar: Option; LineNoPar: Integer; DetailLineNoPar: Integer; LinePosPar: Option; LineFormatPar: Text; var TextBufferVar: Text; TextPar: Text; FormattedTextPar: Text; LastLinePar: Boolean; NewBlockPar: Boolean; HasFormattedTextPar: Boolean): Boolean
     begin
         // Collect and add detail line texts for DetailLines (for ServiceDocs)
         // start zpe020.tmi
@@ -1675,14 +1657,12 @@ report 50080 "HIS Master Document"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure AddDocTotalText(DocHeaderPar: Record "Document Header Buffer"; TypePar: Option; TextPar: Text[250])
+    internal procedure AddDocTotalText(DocHeaderPar: Record "Document Header Buffer"; TypePar: Option; TextPar: Text[250])
     begin
         AddDocTotal(DocHeaderPar, TypePar, TextPar, 0, '', 0D);
     end;
 
-    [Scope('Internal')]
-    procedure AddDocTotal(DocHeaderPar: Record "Document Header Buffer"; TypePar: Option; TextPar: Text[250]; AmountPar: Decimal; CurrencyPar: Code[10]; DatePar: Date)
+    internal procedure AddDocTotal(DocHeaderPar: Record "Document Header Buffer"; TypePar: Option; TextPar: Text[250]; AmountPar: Decimal; CurrencyPar: Code[10]; DatePar: Date)
     begin
         with tmpDocTotalBuffer do begin
             Init;
@@ -1705,8 +1685,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure AddDocTotalFormattedText(DocHeaderPar: Record "Document Header Buffer"; TypePar: Option; TextPar: Text)
+    internal procedure AddDocTotalFormattedText(DocHeaderPar: Record "Document Header Buffer"; TypePar: Option; TextPar: Text)
     begin
         with tmpDocTotalBuffer do begin
             Init;
@@ -1731,8 +1710,7 @@ report 50080 "HIS Master Document"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure AddDocVATLine(DocHeaderPar: Record "Document Header Buffer"; VATIdentifierPar: Code[20]; VATPercentPar: Decimal; VATAmountPar: Decimal; VATBasePar: Decimal; LineAmountPar: Decimal; InvDiscBaseAmountPar: Decimal; InvDiscAmountPar: Decimal)
+    internal procedure AddDocVATLine(DocHeaderPar: Record "Document Header Buffer"; VATIdentifierPar: Code[20]; VATPercentPar: Decimal; VATAmountPar: Decimal; VATBasePar: Decimal; LineAmountPar: Decimal; InvDiscBaseAmountPar: Decimal; InvDiscAmountPar: Decimal)
     begin
         with tmpDocVATInfoBuffer do begin
             Init;
@@ -1763,8 +1741,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure AddDocVATLineLCY(DocHeaderPar: Record "Document Header Buffer"; VATIdentifierPar: Code[20]; VATPercentPar: Decimal; ExchangeRatePar: Text[250]; VATBasePar: Decimal; VATAmountPar: Decimal)
+    internal procedure AddDocVATLineLCY(DocHeaderPar: Record "Document Header Buffer"; VATIdentifierPar: Code[20]; VATPercentPar: Decimal; ExchangeRatePar: Text[250]; VATBasePar: Decimal; VATAmountPar: Decimal)
     begin
         with tmpDocVATInfoBuffer do begin
             Init;
@@ -1796,8 +1773,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure AddDocVATClause(DocHeaderPar: Record "Document Header Buffer"; VATIdentifierPar: Code[20]; VATClauseCodePar: Code[20]; VATAmountPar: Decimal; DescriptionPar: Text[250]; Description2Par: Text[250])
+    internal procedure AddDocVATClause(DocHeaderPar: Record "Document Header Buffer"; VATIdentifierPar: Code[20]; VATClauseCodePar: Code[20]; VATAmountPar: Decimal; DescriptionPar: Text[250]; Description2Par: Text[250])
     var
         exitFunctionLoc: Boolean;
     begin
@@ -1831,8 +1807,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure AddDocPrepaymentVATLine(DocHeaderPar: Record "Document Header Buffer"; VATIdentifierPar: Code[20]; VATPercentPar: Decimal; VATAmountPar: Decimal; VATBasePar: Decimal; LineAmountPar: Decimal; InvDiscBaseAmountPar: Decimal; InvDiscAmountPar: Decimal)
+    internal procedure AddDocPrepaymentVATLine(DocHeaderPar: Record "Document Header Buffer"; VATIdentifierPar: Code[20]; VATPercentPar: Decimal; VATAmountPar: Decimal; VATBasePar: Decimal; LineAmountPar: Decimal; InvDiscBaseAmountPar: Decimal; InvDiscAmountPar: Decimal)
     begin
         with tmpDocVATInfoBuffer do begin
             Init;
@@ -1863,8 +1838,7 @@ report 50080 "HIS Master Document"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure GetPrinterDevice(ReportIDPar: Integer): Text
+    internal procedure GetPrinterDevice(ReportIDPar: Integer): Text
     var
         PrinterName: Text;
         [RunOnClient]
@@ -1901,14 +1875,12 @@ report 50080 "HIS Master Document"
         exit(PrinterName);
     end;
 
-    [Scope('Internal')]
-    procedure GetOutFileName(ExtensionPar: Text[10]) FileNameRet: Text[250]
+    internal procedure GetOutFileName(ExtensionPar: Text[10]) FileNameRet: Text[250]
     begin
         FileNameRet := StrSubstNo(C_KFW_OutFileName, ClientReportID, ExtensionPar);
     end;
 
-    [Scope('Internal')]
-    procedure GetServerPathFileName(ReportIDPar: Integer; LanguageCodePar: Code[10]; DocNoPar: Code[20]) PathLoc: Text[250]
+    internal procedure GetServerPathFileName(ReportIDPar: Integer; LanguageCodePar: Code[10]; DocNoPar: Code[20]) PathLoc: Text[250]
     var
         generateFilenameLoc: Report "Doc. Disp. Generate Filename";
     begin
@@ -1923,8 +1895,7 @@ report 50080 "HIS Master Document"
         exit(PathLoc);
     end;
 
-    [Scope('Internal')]
-    procedure GetReportID(ReportID: Text): Integer
+    internal procedure GetReportID(ReportID: Text): Integer
     var
         ObjectTableLoc: Record "Object";
     begin
@@ -1940,8 +1911,7 @@ report 50080 "HIS Master Document"
         exit(0);
     end;
 
-    [Scope('Internal')]
-    procedure GetTableID(TableVariantPar: Variant): Integer
+    internal procedure GetTableID(TableVariantPar: Variant): Integer
     var
         TableVariantRecRefLoc: RecordRef;
     begin
@@ -1955,14 +1925,12 @@ report 50080 "HIS Master Document"
         exit(TableVariantRecRefLoc.Number);
     end;
 
-    [Scope('Internal')]
-    procedure GetPrintStatus(): Boolean
+    internal procedure GetPrintStatus(): Boolean
     begin
         exit(PrintSuccessfull);
     end;
 
-    [Scope('Internal')]
-    procedure ValidateOutputMode(var OutputModeVar: Option Default,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML; var ShowPrinterSelectionVar: Boolean; var SelectedPrinterVar: Text)
+    internal procedure ValidateOutputMode(var OutputModeVar: Option Default,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML; var ShowPrinterSelectionVar: Boolean; var SelectedPrinterVar: Text)
     begin
         // Set OutputMode to Preview, if not set
         if OutputModeVar = OutputModeVar::Default then begin
@@ -1990,8 +1958,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure RunArchiveManagement(DocHeaderPar: Variant; ArchiveDocumentPar: Boolean; LogInteractionPar: Boolean; UsagePar: Option "S.Quote","S.Order","S.Invoice","S.Cr.Memo","S.Test","P.Quote","P.Order","P.Invoice","P.Cr.Memo","P.Receipt","P.Ret.Shpt.","P.Test","B.Stmt","B.Recon.Test","B.Check",Reminder,"Fin.Charge","Rem.Test","F.C.Test","Prod. Order","S.Blanket","P.Blanket",M1,M2,M3,M4,Inv1,Inv2,Inv3,"SM.Quote","SM.Order","SM.Invoice","SM.Credit Memo","SM.Contract Quote","SM.Contract","SM.Test","S.Return","P.Return","S.Shipment","S.Ret.Rcpt.","S.Work Order","Invt. Period Test","SM.Shipment","S.Test Prepmt.","P.Test Prepmt.","S.Arch. Quote","S.Arch. Order","P.Arch. Quote","P.Arch. Order","S. Arch. Return Order","P. Arch. Return Order","Asm. Order","P.Assembly Order","S.Order Pick Instruction",,,,,,,"S.Prof.Inv.",,,,,,,,,,,,,,,,,,,,,,,,,"C.Statement","V.Remittance")
+    internal procedure RunArchiveManagement(DocHeaderPar: Variant; ArchiveDocumentPar: Boolean; LogInteractionPar: Boolean; UsagePar: Option "S.Quote","S.Order","S.Invoice","S.Cr.Memo","S.Test","P.Quote","P.Order","P.Invoice","P.Cr.Memo","P.Receipt","P.Ret.Shpt.","P.Test","B.Stmt","B.Recon.Test","B.Check",Reminder,"Fin.Charge","Rem.Test","F.C.Test","Prod. Order","S.Blanket","P.Blanket",M1,M2,M3,M4,Inv1,Inv2,Inv3,"SM.Quote","SM.Order","SM.Invoice","SM.Credit Memo","SM.Contract Quote","SM.Contract","SM.Test","S.Return","P.Return","S.Shipment","S.Ret.Rcpt.","S.Work Order","Invt. Period Test","SM.Shipment","S.Test Prepmt.","P.Test Prepmt.","S.Arch. Quote","S.Arch. Order","P.Arch. Quote","P.Arch. Order","S. Arch. Return Order","P. Arch. Return Order","Asm. Order","P.Assembly Order","S.Order Pick Instruction",,,,,,,"S.Prof.Inv.",,,,,,,,,,,,,,,,,,,,,,,,,"C.Statement","V.Remittance")
     var
         ArchiveManagementLoc: Codeunit ArchiveManagement;
         DocHeaderRecRefLoc: RecordRef;
@@ -2114,8 +2081,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure RunSegManagement(DocHeaderPar: Variant; LogInteractionPar: Boolean; UsagePar: Option "S.Quote","S.Order","S.Invoice","S.Cr.Memo","S.Test","P.Quote","P.Order","P.Invoice","P.Cr.Memo","P.Receipt","P.Ret.Shpt.","P.Test","B.Stmt","B.Recon.Test","B.Check",Reminder,"Fin.Charge","Rem.Test","F.C.Test","Prod. Order","S.Blanket","P.Blanket",M1,M2,M3,M4,Inv1,Inv2,Inv3,"SM.Quote","SM.Order","SM.Invoice","SM.Credit Memo","SM.Contract Quote","SM.Contract","SM.Test","S.Return","P.Return","S.Shipment","S.Ret.Rcpt.","S.Work Order","Invt. Period Test","SM.Shipment","S.Test Prepmt.","P.Test Prepmt.","S.Arch. Quote","S.Arch. Order","P.Arch. Quote","P.Arch. Order","S. Arch. Return Order","P. Arch. Return Order","Asm. Order","P.Assembly Order","S.Order Pick Instruction",,,,,,,"S.Prof.Inv.",,,,,,,,,,,,,,,,,,,,,,,,,"C.Statement","V.Remittance")
+    internal procedure RunSegManagement(DocHeaderPar: Variant; LogInteractionPar: Boolean; UsagePar: Option "S.Quote","S.Order","S.Invoice","S.Cr.Memo","S.Test","P.Quote","P.Order","P.Invoice","P.Cr.Memo","P.Receipt","P.Ret.Shpt.","P.Test","B.Stmt","B.Recon.Test","B.Check",Reminder,"Fin.Charge","Rem.Test","F.C.Test","Prod. Order","S.Blanket","P.Blanket",M1,M2,M3,M4,Inv1,Inv2,Inv3,"SM.Quote","SM.Order","SM.Invoice","SM.Credit Memo","SM.Contract Quote","SM.Contract","SM.Test","S.Return","P.Return","S.Shipment","S.Ret.Rcpt.","S.Work Order","Invt. Period Test","SM.Shipment","S.Test Prepmt.","P.Test Prepmt.","S.Arch. Quote","S.Arch. Order","P.Arch. Quote","P.Arch. Order","S. Arch. Return Order","P. Arch. Return Order","Asm. Order","P.Assembly Order","S.Order Pick Instruction",,,,,,,"S.Prof.Inv.",,,,,,,,,,,,,,,,,,,,,,,,,"C.Statement","V.Remittance")
     var
         SegManagementLoc: Codeunit SegManagement;
         DocHeaderRecRefLoc: RecordRef;
@@ -2443,8 +2409,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetSalesPurchPersonInfo(PrintSalesPurchPersonPar: Option "Salesperson Code1","Salesperson Code2"; SalesPurchPersonCodePar: Code[20]; SalesPurchPersonCode2Par: Code[20]; AssignedUserIDPar: Code[50]; var SalesPurchPersonNameVar: Text[50]; var SalesPurchPerson2NameVar: Text[50]; var PhoneNoVar: Text[30]; var FaxNoVar: Text[30]; var EmailVar: Text[80])
+    internal procedure GetSalesPurchPersonInfo(PrintSalesPurchPersonPar: Option "Salesperson Code1","Salesperson Code2"; SalesPurchPersonCodePar: Code[20]; SalesPurchPersonCode2Par: Code[20]; AssignedUserIDPar: Code[50]; var SalesPurchPersonNameVar: Text[50]; var SalesPurchPerson2NameVar: Text[50]; var PhoneNoVar: Text[30]; var FaxNoVar: Text[30]; var EmailVar: Text[80])
     var
         SalesPurchPersonLoc: Record "Salesperson/Purchaser";
         AssignedUserLoc: Record "User Setup";
@@ -2504,8 +2469,7 @@ report 50080 "HIS Master Document"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetDefaultReportOption(ReportIDPar: Integer; OptionPar: Text[50]; ParameterNamePar: Text[50]): Text
+    internal procedure GetDefaultReportOption(ReportIDPar: Integer; OptionPar: Text[50]; ParameterNamePar: Text[50]): Text
     var
         InStreamLoc: InStream;
         ParameterNameLoc: Text[50];
@@ -2536,7 +2500,7 @@ report 50080 "HIS Master Document"
                 SetRange("Object Type", "Object Type"::Report);
                 SetRange("Company Name", CompanyName);
                 SetRange("User Name", UserId);
-                if FindSet(false, false) then begin
+                if FINDSET(FALSE) then begin
                     CalcFields("Option Data");
                     if "Option Data".HasValue then begin
                         "Option Data".CreateInStream(InStreamLoc, TEXTENCODING::UTF8);
@@ -2550,8 +2514,7 @@ report 50080 "HIS Master Document"
         exit(GetOptionValue(DefaultParameters, OptionPar));
     end;
 
-    [Scope('Internal')]
-    procedure GetOptionValue(ParametersPar: Text; OptionPar: Text[50]): Text
+    internal procedure GetOptionValue(ParametersPar: Text; OptionPar: Text[50]): Text
     var
         StartPosLoc: Integer;
         EndPosLoc: Integer;
@@ -2577,8 +2540,7 @@ report 50080 "HIS Master Document"
         exit(OptionValueLoc);
     end;
 
-    [Scope('Internal')]
-    procedure SaveDefaultReportSettings(ReportIDPar: Integer; SettingsPar: Text): Boolean
+    internal procedure SaveDefaultReportSettings(ReportIDPar: Integer; SettingsPar: Text): Boolean
     var
         ObjectOptionsLoc: Record "Object Options";
         OutStreamLoc: OutStream;
@@ -2604,7 +2566,7 @@ report 50080 "HIS Master Document"
             //    SETRANGE("Object Type","Object Type"::Report);
             //    SETRANGE("Company Name",COMPANYNAME);
             //    SETRANGE("User Name",USERID);
-            //    IF FINDSET(FALSE,FALSE) THEN BEGIN
+            //    IF FINDSET(FALSE) THEN BEGIN
             //      CLEAR("Option Data");
             //      "Option Data".CREATEOUTSTREAM(OutStreamLoc,TEXTENCODING::UTF8);
             //      OutStreamLoc.WRITETEXT(SettingsPar);
@@ -2631,8 +2593,7 @@ report 50080 "HIS Master Document"
         exit(false);
     end;
 
-    [Scope('Internal')]
-    procedure GetLastSettingName(): Text[50]
+    internal procedure GetLastSettingName(): Text[50]
     begin
         // Retrieve name of LastReportSettings
         // start zpe022.tmi
@@ -2640,8 +2601,7 @@ report 50080 "HIS Master Document"
         // stop zpe022.tmi
     end;
 
-    [Scope('Internal')]
-    procedure SaveReportSettings(ReportIDPar: Integer; SettingsPar: Text; ParamSetName: Text[50]): Boolean
+    internal procedure SaveReportSettings(ReportIDPar: Integer; SettingsPar: Text; ParamSetName: Text[50]): Boolean
     var
         ObjectOptionsLoc: Record "Object Options";
         OutStreamLoc: OutStream;
@@ -2656,7 +2616,7 @@ report 50080 "HIS Master Document"
                 SetRange("Object Type", "Object Type"::Report);
                 SetRange("Company Name", CompanyName);
                 SetRange("User Name", UserId);
-                if FindSet(false, false) then begin
+                if FINDSET(FALSE) then begin
                     Clear("Option Data");
                     "Option Data".CreateOutStream(OutStreamLoc, TEXTENCODING::UTF8);
                     OutStreamLoc.WriteText(SettingsPar);
@@ -2682,8 +2642,7 @@ report 50080 "HIS Master Document"
         // stop zpe022.tmi
     end;
 
-    [Scope('Internal')]
-    procedure ProcessOutputFile(OutFilePathPar: Text; ReportFormatPar: ReportFormat)
+    internal procedure ProcessOutputFile(OutFilePathPar: Text; ReportFormatPar: ReportFormat)
     var
         fileMgtLoc: Codeunit "File Management";
         outFileLoc: Text[250];

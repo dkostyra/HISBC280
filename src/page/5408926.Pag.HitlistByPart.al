@@ -421,8 +421,7 @@ page 5408926 HISHitlistByPart
         EcmBridgeActive: Boolean;
         EcmBridgeSetup: Record "ECMBridge Setup";
 
-    [Scope('Internal')]
-    procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer; ContextIdPar: Text)
+    internal procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer; ContextIdPar: Text)
     begin
         //KVS001, start
         if not EcmBridgeActive then
@@ -434,8 +433,7 @@ page 5408926 HISHitlistByPart
         ContextId := ContextIdPar;
     end;
 
-    [Scope('Internal')]
-    procedure QueryAction()
+    internal procedure QueryAction()
     var
         RecRefLoc: RecordRef;
         ReturnValueLoc: Text;
@@ -472,8 +470,7 @@ page 5408926 HISHitlistByPart
         //003.HAG/kh, end
     end;
 
-    [Scope('Internal')]
-    procedure IsActive(): Boolean
+    internal procedure IsActive(): Boolean
     begin
         //KVS001, start
         exit(EcmBridgeActive);

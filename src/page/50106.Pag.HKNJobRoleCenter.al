@@ -23,9 +23,7 @@ page 50106 "HISHKN Job Role Center"
                     AccessByPermission = TableData "Resource-Job Planning" = R;
                     Description = 'KVS New';
                 }
-                part(Control5025864; "HKN Job Activities")
-                {
-                }
+                part(Control5025864; "HKN Job Activities") { }
             }
             group(Control1900724708)
             {
@@ -34,27 +32,13 @@ page 50106 "HISHKN Job Role Center"
                 {
                     Visible = false;
                 }
-                part(Control5025875; "Job Controling List Part")
-                {
-                }
-                part(Control5025863; "My Jobs")
-                {
-                }
-                part(Control5025877; "My Job-Budget ToDos")
-                {
-                }
-                part(Control5025861; "My Customers")
-                {
-                }
-                part(Control5025862; "My Resources")
-                {
-                }
-                part(Control50003; "aWF - To-do Activities")
-                {
-                }
-                systempart(Control5025860; MyNotes)
-                {
-                }
+                part(Control5025875; "Job Controling List Part") { }
+                part(Control5025863; "My Jobs") { }
+                part(Control5025877; "My Job-Budget ToDos") { }
+                part(Control5025861; "My Customers") { }
+                part(Control5025862; "My Resources") { }
+                part(Control50003; "aWF - To-do Activities") { }
+                systempart(Control5025860; MyNotes) { }
                 part(Control5025889; "BI Browser")
                 {
                     Visible = false;
@@ -120,27 +104,27 @@ page 50106 "HISHKN Job Role Center"
             {
                 Caption = 'Planned and Quoted';
                 RunObject = Page "Job List";
-                RunPageView = WHERE (Status = FILTER (Quote | Planning));
+                RunPageView = WHERE(Status = FILTER(Quote | Planning));
             }
             action("On Order")
             {
                 Caption = 'On Order';
                 Image = Document;
                 RunObject = Page "Job List";
-                RunPageView = WHERE (Status = FILTER (Open));
+                RunPageView = WHERE(Status = FILTER(Open));
             }
             action(Completed)
             {
                 Caption = 'Completed';
                 RunObject = Page "Job List";
-                RunPageView = WHERE (Status = FILTER (Completed));
+                RunPageView = WHERE(Status = FILTER(Completed));
             }
             action(Lost)
             {
                 Caption = 'Lost';
                 Description = 'KVS New';
                 RunObject = Page "Job List";
-                RunPageView = WHERE (Status = FILTER (Lost));
+                RunPageView = WHERE(Status = FILTER(Lost));
             }
             action("Main Jobs")
             {
@@ -266,13 +250,13 @@ page 50106 "HISHKN Job Role Center"
                 {
                     Caption = 'Arch. Sales Quotes';
                     RunObject = Page "Sales List Archive";
-                    RunPageView = WHERE ("Document Type" = CONST (Quote));
+                    RunPageView = WHERE("Document Type" = CONST(Quote));
                 }
                 action("Arch. Sales Orders")
                 {
                     Caption = 'Arch. Sales Orders';
                     RunObject = Page "Sales List Archive";
-                    RunPageView = WHERE ("Document Type" = CONST (Order));
+                    RunPageView = WHERE("Document Type" = CONST(Order));
                 }
                 action("Posted Sales Invoices")
                 {
@@ -347,20 +331,18 @@ page 50106 "HISHKN Job Role Center"
                     Caption = 'Purchase Credit Memos';
                     RunObject = Page "Purchase Credit Memos";
                 }
-                separator(Action5025873)
-                {
-                }
+                separator(Action5025873) { }
                 action("Arch. Purchase Quotes")
                 {
                     Caption = 'Arch. Purchase Quotes';
                     RunObject = Page "Purchase List Archive";
-                    RunPageView = WHERE ("Document Type" = CONST (Quote));
+                    RunPageView = WHERE("Document Type" = CONST(Quote));
                 }
                 action("Arch. Purchase Orders")
                 {
                     Caption = 'Arch. Purchase Orders';
                     RunObject = Page "Purchase List Archive";
-                    RunPageView = WHERE ("Document Type" = CONST (Order));
+                    RunPageView = WHERE("Document Type" = CONST(Order));
                 }
                 action("Post. Purchase Invoices")
                 {
@@ -377,9 +359,7 @@ page 50106 "HISHKN Job Role Center"
                     Caption = 'Post. Purchase Receipts';
                     RunObject = Page "Posted Purchase Receipts";
                 }
-                separator(Action5025874)
-                {
-                }
+                separator(Action5025874) { }
                 action("Advance Purchase Invoices")
                 {
                     Caption = 'Advance Purchase Invoices';

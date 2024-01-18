@@ -45,8 +45,8 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
         }
         modify("Job No.")
         {
-            TableRelation = Job."No." WHERE (Blocked = FILTER (" " | Times),
-                                             Status = FILTER (<> Completed & <> Lost));
+            TableRelation = Job."No." WHERE(Blocked = FILTER(" " | Times),
+                                             Status = FILTER(<> Completed & <> Lost));
             Description = 'KVS Extend Table Relation';
         }
         modify("Indirect Cost %")
@@ -224,34 +224,34 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
         }
         field(50001; "HISOrder Line Relationship"; Integer)
         {
-            CalcFormula = Count ("CDC Purchase Line Relationship" WHERE ("Related Document Type" = FIELD ("Document Type"),
-                                                                        "Related Document No." = FIELD ("Document No."),
-                                                                        "Related Line No." = FIELD ("Line No.")));
+            CalcFormula = Count("CDC Purchase Line Relationship" WHERE("Related Document Type" = FIELD("Document Type"),
+                                                                        "Related Document No." = FIELD("Document No."),
+                                                                        "Related Line No." = FIELD("Line No.")));
             Caption = 'Related Document Lines';
             Description = 'HIS012.DAKO';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = "CDC Purchase Line Relationship" WHERE ("Related Document Type" = FIELD ("Document Type"),
-                                                                    "Related Document No." = FIELD ("Document No."),
-                                                                    "Related Line No." = FIELD ("Line No."));
+            TableRelation = "CDC Purchase Line Relationship" WHERE("Related Document Type" = FIELD("Document Type"),
+                                                                    "Related Document No." = FIELD("Document No."),
+                                                                    "Related Line No." = FIELD("Line No."));
         }
         field(50002; "HISInvoice Line Relationship"; Integer)
         {
-            CalcFormula = Count ("CDC Purchase Line Relationship" WHERE ("Document Type" = FIELD ("Document Type"),
-                                                                        "Document No." = FIELD ("Document No."),
-                                                                        "Document Line No." = FIELD ("Line No.")));
+            CalcFormula = Count("CDC Purchase Line Relationship" WHERE("Document Type" = FIELD("Document Type"),
+                                                                        "Document No." = FIELD("Document No."),
+                                                                        "Document Line No." = FIELD("Line No.")));
             Caption = 'Related Document Lines';
             Description = 'HIS012.DAKO';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = "CDC Purchase Line Relationship" WHERE ("Document Type" = FIELD ("Document Type"),
-                                                                    "Document No." = FIELD ("Document No."),
-                                                                    "Document Line No." = FIELD ("Line No."));
+            TableRelation = "CDC Purchase Line Relationship" WHERE("Document Type" = FIELD("Document Type"),
+                                                                    "Document No." = FIELD("Document No."),
+                                                                    "Document Line No." = FIELD("Line No."));
         }
         field(50005; "HISPurch. Account"; Code[20])
         {
-            CalcFormula = Lookup ("General Posting Setup"."Purch. Account" WHERE ("Gen. Bus. Posting Group" = FIELD ("Gen. Bus. Posting Group"),
-                                                                                 "Gen. Prod. Posting Group" = FIELD ("Gen. Prod. Posting Group")));
+            CalcFormula = Lookup("General Posting Setup"."Purch. Account" WHERE("Gen. Bus. Posting Group" = FIELD("Gen. Bus. Posting Group"),
+                                                                                 "Gen. Prod. Posting Group" = FIELD("Gen. Prod. Posting Group")));
             Caption = 'Purch. Account';
             Description = 'HIS226.DAKO';
             Editable = false;
@@ -283,14 +283,14 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
             Caption = 'Guarantee Statement No.';
             DataClassification = ToBeClassified;
             Description = 'HIS317.DAKO';
-            TableRelation = "Guarantee Statement"."No." WHERE (Type = CONST (Vendor),
-                                                               "Cust. Vend. No." = FIELD ("Buy-from Vendor No."),
-                                                               "Job No." = FIELD ("Job No."),
-                                                               "Order No." = FIELD ("Document No."));
+            TableRelation = "Guarantee Statement"."No." WHERE(Type = CONST(Vendor),
+                                                               "Cust. Vend. No." = FIELD("Buy-from Vendor No."),
+                                                               "Job No." = FIELD("Job No."),
+                                                               "Order No." = FIELD("Document No."));
         }
         field(50021; "HISGuarantee Statement Status"; Option)
         {
-            CalcFormula = Lookup ("Guarantee Statement".Status WHERE ("No." = FIELD ("Guarantee Statement No.")));
+            CalcFormula = Lookup("Guarantee Statement".Status WHERE("No." = FIELD("Guarantee Statement No.")));
             Caption = 'Guarantee Statement Status';
             Description = 'HIS317.DAKO';
             Editable = false;
@@ -310,7 +310,7 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
         }
         field(50031; "HISCauser of Demand Name"; Text[80])
         {
-            CalcFormula = Lookup (User."Full Name" WHERE ("User Name" = FIELD ("Causer of Demand")));
+            CalcFormula = Lookup(User."Full Name" WHERE("User Name" = FIELD("Causer of Demand")));
             Caption = 'Causer of Demand Name';
             Description = 'HIS259.DAKO';
             Editable = false;
@@ -321,13 +321,13 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
             Caption = 'Customer Reference';
             DataClassification = CustomerContent;
             Description = 'HIS146';
-            TableRelation = "Customer Reference"."Customer Reference No.";
+            TableRelation = "HISCustomer Reference"."Customer Reference No.";
 
             trigger OnLookup()
             var
                 rJob: Record Job;
-                rCustRef: Record "Customer Reference";
-                fCustRef: Page "Customer References";
+                rCustRef: Record "HISCustomer Reference";
+                fCustRef: Page "HISCustomer References";
             begin
                 // HIS126.DAKO++
                 rJob.Get("Job No.");
@@ -367,7 +367,7 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Purchase Line"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("Purchase Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

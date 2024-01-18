@@ -95,7 +95,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         OrderNoFilter := OrderConfirmMgt.GetOrderNoFilter(Document, OrderNoFound, false);
         PurchHeader.SetRange("Document Type", PurchHeader."Document Type"::Order);
         PurchHeader.SetFilter("No.", OrderNoFilter);
-        if not PurchHeader.FindSet(true, false) then
+        if not PurchHeader.FINDSET(TRUE) then
             Error(DocNotRegistableNoOrderFounderr, Document."No.", OrderNoFilter);
 
         OrderConfDate := PurchDocMgt.GetDocumentDate(Document);
@@ -123,7 +123,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         if not FieldRule.IsEmpty then
             FieldRule.ModifyAll("Created from Master Template", false);
 
-        PurchHeader.FindSet(true, false);
+        PurchHeader.FINDSET(TRUE);
         repeat
             // PERFORM AFTER STEP 1
             Commit;
@@ -191,12 +191,12 @@ codeunit 50026 "HISOrder Confirm. - Register"
 
             PurchLine.SetRange("Document Type", PurchHeader."Document Type");
             PurchLine.SetRange("Document No.", PurchHeader."No.");
-            if PurchLine.FindSet(true, false) then
+            if PurchLine.FINDSET(TRUE) then
                 repeat
                     QtyToInvoice := 0;
                     PurchDocMatch.SetRange("Purch. Line No.", PurchLine."Line No.");
 
-                    if PurchDocMatch.FindSet(false, false) then begin
+                    if PurchDocMatch.FINDSET(FALSE) then begin
                         FirstPurchDocMatch := PurchDocMatch;
 
                         repeat
@@ -318,7 +318,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         // Start KVS001.psc
         PurchDocMatchLoc.SetRange("Document No.", DocumentPar."No.");
         PurchDocMatchLoc.SetRange("Purch. Doc. No.", PurchaseHeaderPar."No.");
-        if PurchDocMatchLoc.FindSet(false, false) then begin
+        if PurchDocMatchLoc.FINDSET(FALSE) then begin
             repeat
                 PurchaseLineLoc.Get(PurchaseLineLoc."Document Type"::Order, PurchDocMatchLoc."Purch. Doc. No.", PurchDocMatchLoc."Purch. Line No.");
                 CreateSingleOrderConfirmationLine(PurchaseLineLoc);
@@ -328,7 +328,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
             PurchaseLineLoc.SetRange("Document No.", PurchaseHeaderPar."No.");
             PurchaseLineLoc.SetFilter(Type, '<>%1', PurchaseLineLoc.Type::" ");
             PurchaseLineLoc.SetFilter("No.", '<>%1', '');
-            if not PurchaseLineLoc.FindSet(false, false) then
+            if not PurchaseLineLoc.FINDSET(FALSE) then
                 exit;
 
             repeat
@@ -383,8 +383,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure CreateMatchVarianceLine(var PurchHeader: Record "Purchase Header"; Document: Record "CDC Document"; Amount: Decimal; Description: Text[250])
+    internal procedure CreateMatchVarianceLine(var PurchHeader: Record "Purchase Header"; Document: Record "CDC Document"; Amount: Decimal; Description: Text[250])
     var
         Template: Record "CDC Template";
         PurchLine: Record "Purchase Line";
@@ -412,8 +411,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         // Stop KVS001.psc
     end;
 
-    [Scope('Internal')]
-    procedure CreateHeaderAmounts(var Document: Record "CDC Document"; var PurchHeader: Record "Purchase Header"; LinesRecognised: Boolean; Description: Text[250])
+    internal procedure CreateHeaderAmounts(var Document: Record "CDC Document"; var PurchHeader: Record "Purchase Header"; LinesRecognised: Boolean; Description: Text[250])
     var
         Template: Record "CDC Template";
         DataTrans: Record "CDC Data Translation";
@@ -443,8 +441,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
             until Field.Next = 0;
     end;
 
-    [Scope('Internal')]
-    procedure CreatePurchLine(var Document: Record "CDC Document"; var PurchHeader: Record "Purchase Header"; "Field": Record "CDC Template Field"; Amount: Decimal; Description: Text[250]; CreateIfNoAccountNo: Boolean)
+    internal procedure CreatePurchLine(var Document: Record "CDC Document"; var PurchHeader: Record "Purchase Header"; "Field": Record "CDC Template Field"; Amount: Decimal; Description: Text[250]; CreateIfNoAccountNo: Boolean)
     var
         PurchLine: Record "Purchase Line";
         DataTransl: Record "CDC Data Translation";
@@ -497,7 +494,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
 
             IsHeadingLine := true;
             PurchLine.SetFilter("Line No.", '>%1', FirstLineNo);
-            if PurchLine.FindSet(true, false) then
+            if PurchLine.FINDSET(TRUE) then
                 repeat
                     if not IsHeadingLine then begin
                         case true of
@@ -560,8 +557,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure TransferDates(var PurchHeader: Record "Purchase Header"; Template: Record "CDC Template"; Document: Record "CDC Document"; IsInvoice: Boolean)
+    internal procedure TransferDates(var PurchHeader: Record "Purchase Header"; Template: Record "CDC Template"; Document: Record "CDC Document"; IsInvoice: Boolean)
     var
         PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
         DueDate: Date;
@@ -578,8 +574,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
             PurchHeader.Validate("Due Date", WorkDate);
     end;
 
-    [Scope('Internal')]
-    procedure TransferPurchHeader(var PurchHeader: Record "Purchase Header"; Document: Record "CDC Document")
+    internal procedure TransferPurchHeader(var PurchHeader: Record "Purchase Header"; Document: Record "CDC Document")
     var
         CaptureMgt: Codeunit "CDC Capture Management";
         RecRef: RecordRef;
@@ -589,8 +584,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         RecRef.SetTable(PurchHeader);
     end;
 
-    [Scope('Internal')]
-    procedure TransferPurchLine(var PurchLine: Record "Purchase Line"; Document: Record "CDC Document"; DocumentLineNo: Integer)
+    internal procedure TransferPurchLine(var PurchLine: Record "Purchase Line"; Document: Record "CDC Document"; DocumentLineNo: Integer)
     var
         CaptureMgt: Codeunit "CDC Capture Management";
         RecRef: RecordRef;
@@ -612,8 +606,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         Document.Modify;
     end;
 
-    [Scope('Internal')]
-    procedure HandleVariance(var Template: Record "CDC Template"; var PurchHeader: Record "Purchase Header") SkipNextStep: Boolean
+    internal procedure HandleVariance(var Template: Record "CDC Template"; var PurchHeader: Record "Purchase Header") SkipNextStep: Boolean
     var
         PurchLine: Record "Purchase Line";
         TempPurchLine: Record "Purchase Line" temporary;
@@ -623,14 +616,14 @@ codeunit 50026 "HISOrder Confirm. - Register"
             PurchLine.SetRange("Document No.", PurchHeader."No.");
             PurchLine.SetRange("No.", Template."Variance Posting Account");
             PurchLine.SetFilter("Outstanding Quantity", '<>%1', 0);
-            if PurchLine.FindSet(true, false) then begin
+            if PurchLine.FINDSET(TRUE) then begin
                 repeat
                     PurchLine.Validate("Qty. to Receive", PurchLine."Outstanding Quantity");
                     PurchLine.Modify(true);
                 until PurchLine.Next = 0;
 
                 PurchLine.SetFilter("No.", '<>%1', Template."Variance Posting Account");
-                if PurchLine.FindSet(true, false) then
+                if PurchLine.FINDSET(TRUE) then
                     repeat
                         if PurchLine."Qty. to Receive" <> 0 then begin
                             TempPurchLine := PurchLine;
@@ -661,14 +654,14 @@ codeunit 50026 "HISOrder Confirm. - Register"
                 PurchLine.SetRange("Document No.", PurchHeader."No.");
                 PurchLine.SetRange("No.", Template."Variance Posting Account");
                 PurchLine.SetFilter("Outstanding Quantity", '<>%1', 0);
-                if PurchLine.FindSet(true, false) then begin
+                if PurchLine.FINDSET(TRUE) then begin
                     repeat
                         PurchLine.Validate("Return Qty. to Ship", PurchLine."Outstanding Quantity");
                         PurchLine.Modify(true);
                     until PurchLine.Next = 0;
 
                     PurchLine.SetFilter("No.", '<>%1', Template."Variance Posting Account");
-                    if PurchLine.FindSet(true, false) then
+                    if PurchLine.FINDSET(TRUE) then
                         repeat
                             if PurchLine."Return Qty. to Ship" <> 0 then begin
                                 TempPurchLine := PurchLine;
@@ -694,8 +687,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
             end;
     end;
 
-    [Scope('Internal')]
-    procedure GetNextLineNo(PurchHeader: Record "Purchase Header"): Integer
+    internal procedure GetNextLineNo(PurchHeader: Record "Purchase Header"): Integer
     var
         PurchLine: Record "Purchase Line";
     begin
@@ -707,8 +699,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
             exit(10000);
     end;
 
-    [Scope('Internal')]
-    procedure TransferLineDim(var Document: Record "CDC Document"; LineNo: Integer; var PurchLine: Record "Purchase Line"; var LineTrans: Record "CDC Data Translation")
+    internal procedure TransferLineDim(var Document: Record "CDC Document"; LineNo: Integer; var PurchLine: Record "Purchase Line"; var LineTrans: Record "CDC Data Translation")
     var
         GLSetup: Record "General Ledger Setup";
         DataTranslDim: Record "CDC Data Translation Dimension";
@@ -767,8 +758,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure UpdateDimension(DimSetID: Integer; DimCode: Code[20]; DimValueCode: Code[20]): Integer
+    internal procedure UpdateDimension(DimSetID: Integer; DimCode: Code[20]; DimValueCode: Code[20]): Integer
     var
         DimSetEntry: Record "Dimension Set Entry" temporary;
         DimMgt: Codeunit DimensionManagement;

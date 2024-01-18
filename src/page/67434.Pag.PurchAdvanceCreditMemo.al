@@ -61,7 +61,7 @@ page 67434 "HISPurch.Advance Credit Memo"
     PromotedActionCategories = 'New,Process,Report,Approve';
     RefreshOnActivate = true;
     SourceTable = "Purchase Header";
-    SourceTableView = WHERE ("Document Type" = FILTER ("Credit Memo"));
+    SourceTableView = WHERE("Document Type" = FILTER("Credit Memo"));
 
     layout
     {
@@ -190,7 +190,7 @@ page 67434 "HISPurch.Advance Credit Memo"
             part(PurchLines; "Purch.Advance Cred.M. Subform")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Document No." = FIELD ("No.");
+                SubPageLink = "Document No." = FIELD("No.");
             }
             group("Invoice Details")
             {
@@ -443,34 +443,34 @@ page 67434 "HISPurch.Advance Credit Memo"
             part(Control1906354007; "Approval FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Table ID" = CONST (38),
-                              "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("No."),
-                              Status = CONST (Open);
+                SubPageLink = "Table ID" = CONST(38),
+                              "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("No."),
+                              Status = CONST(Open);
                 Visible = false;
             }
             part(Control1901138007; "Vendor Details FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Buy-from Vendor No.");
+                SubPageLink = "No." = FIELD("Buy-from Vendor No.");
                 Visible = false;
             }
             part(Control1904651607; "Vendor Statistics FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Buy-from Vendor No.");
+                SubPageLink = "No." = FIELD("Buy-from Vendor No.");
                 Visible = true;
             }
             part(Control1903435607; "Vendor Hist. Buy-from FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Buy-from Vendor No.");
+                SubPageLink = "No." = FIELD("Buy-from Vendor No.");
                 Visible = true;
             }
             part(Control1906949207; "Vendor Hist. Pay-to FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Pay-to Vendor No.");
+                SubPageLink = "No." = FIELD("Pay-to Vendor No.");
                 Visible = false;
             }
             systempart(Control1900383207; Links)
@@ -525,7 +525,7 @@ page 67434 "HISPurch.Advance Credit Memo"
                     Caption = 'Card';
                     Image = EditLines;
                     RunObject = Page "Vendor Card";
-                    RunPageLink = "No." = FIELD ("Buy-from Vendor No.");
+                    RunPageLink = "No." = FIELD("Buy-from Vendor No.");
                     ShortCutKey = 'Shift+F7';
                 }
                 action("Co&mments")
@@ -534,8 +534,8 @@ page 67434 "HISPurch.Advance Credit Memo"
                     Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Purch. Comment Sheet";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "No." = FIELD ("No.");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "No." = FIELD("No.");
                 }
                 action(Dimensions)
                 {
@@ -609,23 +609,21 @@ page 67434 "HISPurch.Advance Credit Memo"
                     Promoted = true;
                     PromotedCategory = Category4;
                     RunObject = Page "Approval Comments";
-                    RunPageLink = "Table ID" = CONST (38),
-                                  "Document Type" = FIELD ("Document Type"),
-                                  "Document No." = FIELD ("No.");
+                    RunPageLink = "Table ID" = CONST(38),
+                                  "Document Type" = FIELD("Document Type"),
+                                  "Document No." = FIELD("No.");
                 }
-                separator(Action1140007)
-                {
-                }
+                separator(Action1140007) { }
                 action(PurchDocBeginningText)
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = '&Beginning Text';
                     Image = BeginningText;
                     RunObject = Page "Purchase Document Text";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("Previous Text");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("Previous Text");
                 }
                 action(PurchDocEndingText)
                 {
@@ -633,10 +631,10 @@ page 67434 "HISPurch.Advance Credit Memo"
                     Caption = '&Ending Text';
                     Image = EndingText;
                     RunObject = Page "Purchase Document Text";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("After Text");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("After Text");
                 }
             }
         }
@@ -646,9 +644,7 @@ page 67434 "HISPurch.Advance Credit Memo"
             {
                 Caption = 'F&unctions';
                 Image = "Action";
-                separator(Action1140000)
-                {
-                }
+                separator(Action1140000) { }
                 action("Copy Document")
                 {
                     ApplicationArea = KVSAZBase;
@@ -664,9 +660,7 @@ page 67434 "HISPurch.Advance Credit Memo"
                         Clear(CopyPurchDoc);
                     end;
                 }
-                separator(Action1140001)
-                {
-                }
+                separator(Action1140001) { }
                 action("Get Adv. Invoice")
                 {
                     ApplicationArea = KVSAZBase;
@@ -683,9 +677,7 @@ page 67434 "HISPurch.Advance Credit Memo"
                         ApplieSelectionCreditMemo;
                     end;
                 }
-                separator(Action1140004)
-                {
-                }
+                separator(Action1140004) { }
                 action("Re&lease")
                 {
                     ApplicationArea = KVSAZBase;
@@ -713,9 +705,7 @@ page 67434 "HISPurch.Advance Credit Memo"
                         ReleasePurchDoc.PerformManualReopen(Rec);
                     end;
                 }
-                separator(Action5025850)
-                {
-                }
+                separator(Action5025850) { }
                 action("E&valuate Subtotals")
                 {
                     ApplicationArea = KVSAZBase;

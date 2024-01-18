@@ -77,7 +77,7 @@ page 67424 "Sales Adv.Closing Credit Memo"
     PromotedActionCategories = 'New,Process,Report,Approve,Release,Posting,Prepare,Invoice,Request Approval';
     RefreshOnActivate = true;
     SourceTable = "Sales Header";
-    SourceTableView = WHERE ("Document Type" = FILTER ("Credit Memo"));
+    SourceTableView = WHERE("Document Type" = FILTER("Credit Memo"));
 
     layout
     {
@@ -234,7 +234,7 @@ page 67424 "Sales Adv.Closing Credit Memo"
             part(SalesLines; "Sales Adv.Closing C.M.Subform")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Document No." = FIELD ("No.");
+                SubPageLink = "Document No." = FIELD("No.");
             }
             group("Credit Memo Details")
             {
@@ -300,9 +300,7 @@ page 67424 "Sales Adv.Closing Credit Memo"
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Company Location Code"; "Company Location Code")
-                {
-                }
+                field("Company Location Code"; "Company Location Code") { }
             }
             group(Billing)
             {
@@ -394,43 +392,43 @@ page 67424 "Sales Adv.Closing Credit Memo"
             part(Control1903720907; "Sales Hist. Sell-to FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Sell-to Customer No.");
+                SubPageLink = "No." = FIELD("Sell-to Customer No.");
                 Visible = false;
             }
             part(Control1907234507; "Sales Hist. Bill-to FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Sell-to Customer No.");
+                SubPageLink = "No." = FIELD("Sell-to Customer No.");
                 Visible = false;
             }
             part(Control1902018507; "Customer Statistics FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Bill-to Customer No.");
+                SubPageLink = "No." = FIELD("Bill-to Customer No.");
                 Visible = true;
             }
             part(Control1900316107; "Customer Details FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Sell-to Customer No.");
+                SubPageLink = "No." = FIELD("Sell-to Customer No.");
                 Visible = true;
             }
             part(Control1906127307; "Sales Line FactBox")
             {
                 ApplicationArea = KVSAZBase;
                 Provider = SalesLines;
-                SubPageLink = "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("Document No."),
-                              "Line No." = FIELD ("Line No.");
+                SubPageLink = "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("Document No."),
+                              "Line No." = FIELD("Line No.");
                 Visible = false;
             }
             part(Control1906354007; "Approval FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Table ID" = CONST (36),
-                              "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("No."),
-                              Status = CONST (Open);
+                SubPageLink = "Table ID" = CONST(36),
+                              "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("No."),
+                              Status = CONST(Open);
                 Visible = false;
             }
             systempart(Control1900383207; Links)
@@ -485,7 +483,7 @@ page 67424 "Sales Adv.Closing Credit Memo"
                     Caption = 'Card';
                     Image = EditLines;
                     RunObject = Page "Customer Card";
-                    RunPageLink = "No." = FIELD ("Sell-to Customer No.");
+                    RunPageLink = "No." = FIELD("Sell-to Customer No.");
                     ShortCutKey = 'Shift+F7';
                 }
                 action("Co&mments")
@@ -494,8 +492,8 @@ page 67424 "Sales Adv.Closing Credit Memo"
                     Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Sales Comment Sheet";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "No." = FIELD ("No.");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "No." = FIELD("No.");
                 }
                 action(Dimensions)
                 {
@@ -510,19 +508,17 @@ page 67424 "Sales Adv.Closing Credit Memo"
                         // STOP PSA004.stw
                     end;
                 }
-                separator(Action1140005)
-                {
-                }
+                separator(Action1140005) { }
                 action(SalesDocBeginningText)
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = '&Beginning Text';
                     Image = BeginningText;
                     RunObject = Page "Sales Document Text";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("Previous Text");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("Previous Text");
                 }
                 action(SalesDocEndingText)
                 {
@@ -530,10 +526,10 @@ page 67424 "Sales Adv.Closing Credit Memo"
                     Caption = '&Ending Text';
                     Image = EndingText;
                     RunObject = Page "Sales Document Text";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("After Text");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("After Text");
                 }
             }
         }
@@ -593,9 +589,7 @@ page 67424 "Sales Adv.Closing Credit Memo"
                         Clear(CopySalesDoc);
                     end;
                 }
-                separator(Action5025850)
-                {
-                }
+                separator(Action5025850) { }
                 action("E&valuate Subtotals")
                 {
                     ApplicationArea = KVSAZBase;
@@ -762,8 +756,7 @@ page 67424 "Sales Adv.Closing Credit Memo"
         [InDataSet]
         QueryActive: Boolean;
 
-    [Scope('Internal')]
-    procedure InitializeForm(ServMgtDoc: Boolean)
+    internal procedure InitializeForm(ServMgtDoc: Boolean)
     begin
         ServMgtDocument := ServMgtDoc;
     end;

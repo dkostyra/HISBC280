@@ -20,25 +20,15 @@ page 50611 "HISEffort Types"
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field("Effort Source"; "Effort Source")
-                {
-                }
-                field(Sequence; Sequence)
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
+                field("Effort Source"; "Effort Source") { }
+                field(Sequence; Sequence) { }
                 field("Print Amount Only"; "Print Amount Only")
                 {
                     ToolTip = 'Is used mainly for the purpose of hiding the travel costs quantities/prices.';
                 }
-                field("Use Diff. in Rem Budget"; "Use Diff. in Rem Budget")
-                {
-                }
+                field("Use Diff. in Rem Budget"; "Use Diff. in Rem Budget") { }
             }
         }
         area(factboxes)

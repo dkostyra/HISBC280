@@ -12,8 +12,7 @@ codeunit 50123 "HISExt. Work Package"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure GetProductPostingGrp(var WorkPackageVar: Record "Work Package"): Code[20]
+    internal procedure GetProductPostingGrp(var WorkPackageVar: Record "Work Package"): Code[20]
     var
         ItemLoc: Record Item;
         ResourceLoc: Record Resource;

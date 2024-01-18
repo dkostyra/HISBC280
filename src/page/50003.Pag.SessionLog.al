@@ -11,7 +11,7 @@ page 50003 "HISSession Log"
     Editable = false;
     PageType = List;
     SourceTable = "Active Session Log";
-    SourceTableView = SORTING (Company, Date)
+    SourceTableView = SORTING(Company, Date)
                       ORDER(Ascending);
 
     layout
@@ -23,12 +23,8 @@ page 50003 "HISSession Log"
                 IndentationColumn = Identation;
                 IndentationControls = Company;
                 ShowAsTree = true;
-                field(Company; Company)
-                {
-                }
-                field("Company Code"; "Company Code")
-                {
-                }
+                field(Company; Company) { }
+                field("Company Code"; "Company Code") { }
                 field("No. Limited User"; "No. Limited User")
                 {
                     BlankZero = true;
@@ -39,12 +35,8 @@ page 50003 "HISSession Log"
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                 }
-                field("Date"; Date)
-                {
-                }
-                field("Time"; Time)
-                {
-                }
+                field("Date"; Date) { }
+                field("Time"; Time) { }
                 field("Avg. Limited User"; "Avg. Limited User")
                 {
                     BlankZero = true;

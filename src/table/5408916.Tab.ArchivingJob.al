@@ -15,7 +15,7 @@ table 5408916 "HISArchiving Job"
         field(30; "Table ID"; Integer)
         {
             Caption = 'Table Id';
-            TableRelation = Object.ID WHERE (Type = CONST (Table));
+            TableRelation = Object.ID WHERE(Type = CONST(Table));
         }
         field(40; "Record Position"; Text[250])
         {
@@ -72,8 +72,8 @@ table 5408916 "HISArchiving Job"
         field(160; "Archive History Entry No."; Integer)
         {
             Caption = 'Archive history entry no.';
-            TableRelation = "Archive History"."Entry No." WHERE ("Table ID" = FIELD ("Table ID"),
-                                                                 "Record Position" = FIELD ("Record Position"));
+            TableRelation = "Archive History"."Entry No." WHERE("Table ID" = FIELD("Table ID"),
+                                                                 "Record Position" = FIELD("Record Position"));
         }
         field(170; "Delayed Processing"; Boolean)
         {
@@ -99,8 +99,7 @@ table 5408916 "HISArchiving Job"
         Text0003: Label 'ECMBridge Direct Access mit Fehler beendet';
         Text0004: Label 'ECMBridge Direct Access mit ok beendet';
 
-    [Scope('Internal')]
-    procedure CreateJob(FieldMapNo: Integer; TableID: Integer; RecPosition: Text[1024]; ActionObject: Integer; ActionType: Integer; Filename: Text[250]; BatchCode: Code[10]; UserId: Code[50]) JobID: Integer
+    internal procedure CreateJob(FieldMapNo: Integer; TableID: Integer; RecPosition: Text[1024]; ActionObject: Integer; ActionType: Integer; Filename: Text[250]; BatchCode: Code[10]; UserId: Code[50]) JobID: Integer
     var
         ArchivingJobLoc: Record "Archiving Job";
         FldMapHeadLoc: Record "Fieldmapping Header";
@@ -138,8 +137,7 @@ table 5408916 "HISArchiving Job"
         exit(ArchivingJobLoc."Entry No.");
     end;
 
-    [Scope('Internal')]
-    procedure ProcessJob(JobEntryNo: Integer; var Document: Record "ECMBridge Document") OK: Boolean
+    internal procedure ProcessJob(JobEntryNo: Integer; var Document: Record "ECMBridge Document") OK: Boolean
     var
         ECMBridgeLoc: Codeunit ECMBridge;
         ArchivingJobLoc: Record "Archiving Job";

@@ -5,7 +5,7 @@ pageextension 50646 HISpageextension50646 extends "CDC Purchase Invoices"
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 2021-11-23  stw     286          New Field "Finish Entry"
+    // 001 2021-11-23  stw     286          New Field HISFinishEntry
     // 
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
@@ -69,7 +69,7 @@ pageextension 50646 HISpageextension50646 extends "CDC Purchase Invoices"
         }
         addafter("Requested Receipt Date")
         {
-            field("HISFinish Entry"; "Finish Entry")
+            field("HISFinish Entry"; HISFinishEntry)
             {
                 Description = 'KVS New';
             }
@@ -101,9 +101,9 @@ pageextension 50646 HISpageextension50646 extends "CDC Purchase Invoices"
 
                 trigger OnAction()
                 var
-                    irEq: Record Equipment;
+                    irEq: Record HISEquipment;
                     irPurchLineRel: Record "CDC Purchase Line Relationship";
-                    ifEQ: Page "Equipment List";
+                    ifEQ: Page "HISEquipment List";
                 begin
                     // HIS.DAKO++
                     irPurchLineRel.SetRange("Document Type", irPurchLineRel."Document Type"::Invoice);
@@ -153,23 +153,23 @@ pageextension 50646 HISpageextension50646 extends "CDC Purchase Invoices"
         PreviewPostingEnabled: Boolean;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
-        //trigger OnAfterGetCurrRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        EnableFields;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        // HIS050.dako++
-        SetControlAppearance;
-        // HIS050.dako--
-        */
-        //end;
+    //trigger OnAfterGetCurrRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    EnableFields;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    // HIS050.dako++
+    SetControlAppearance;
+    // HIS050.dako--
+    */
+    //end;
 
     local procedure SetControlAppearance()
     var

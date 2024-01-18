@@ -31,11 +31,11 @@ table 50210 "HISSanction Data Protocol"
         field(12; "No."; Code[20])
         {
             Caption = 'No.';
-            TableRelation = IF (Type = CONST (Customer)) Customer
+            TableRelation = IF (Type = CONST(Customer)) Customer
             ELSE
-            IF (Type = CONST (Vendor)) Vendor
+            IF (Type = CONST(Vendor)) Vendor
             ELSE
-            IF (Type = CONST (Contact)) Contact;
+            IF (Type = CONST(Contact)) Contact;
             ValidateTableRelation = false;
         }
         field(13; "Out. Action"; Option)
@@ -131,8 +131,8 @@ table 50210 "HISSanction Data Protocol"
                             "Inc. Response" := "Inc. Response"::Block;
                         end
                     else begin
-                            "Inc. Response" := "Inc. Response"::" ";
-                        end;
+                        "Inc. Response" := "Inc. Response"::" ";
+                    end;
                 end;
             end;
         }
@@ -293,7 +293,7 @@ table 50210 "HISSanction Data Protocol"
     trigger OnInsert()
     var
         NoSeriesMgtLoc: Codeunit NoSeriesManagement;
-        SAPInterfaceSetupLoc: Record "SAP Interface Setup";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
     begin
         SAPInterfaceSetupLoc.Get;
         SAPInterfaceSetupLoc.TestField("Sanction check active");

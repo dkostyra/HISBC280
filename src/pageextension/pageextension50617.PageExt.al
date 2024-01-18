@@ -2242,24 +2242,12 @@ pageextension 50617 HISpageextension50617 extends "TempVision Setup Vol.3/T"
             group("Hörmann")
             {
                 Caption = 'Hörmann';
-                field("HÖR/DATEVConsultantNo"; "HÖR/DATEVConsultantNo")
-                {
-                }
-                field("HÖR/DATEVCompanyNo"; "HÖR/DATEVCompanyNo")
-                {
-                }
-                field("HÖR/PubHolApproval"; "HÖR/PubHolApproval")
-                {
-                }
-                field("HÖR/TAClassIndividual"; "HÖR/TAClassIndividual")
-                {
-                }
-                field("HISGE/Export Agiles"; "GE/Export Agiles")
-                {
-                }
-                field("HISGE/Agiles Superior"; "GE/Agiles Superior")
-                {
-                }
+                field("HÖR/DATEVConsultantNo"; "HÖR/DATEVConsultantNo") { }
+                field("HÖR/DATEVCompanyNo"; "HÖR/DATEVCompanyNo") { }
+                field("HÖR/PubHolApproval"; "HÖR/PubHolApproval") { }
+                field("HÖR/TAClassIndividual"; "HÖR/TAClassIndividual") { }
+                field("HISGE/Export Agiles"; "GE/Export Agiles") { }
+                field("HISGE/Agiles Superior"; "GE/Agiles Superior") { }
             }
         }
         moveafter("GE/Description"; "Soft-Terminal")
@@ -2365,7 +2353,7 @@ pageextension 50617 HISpageextension50617 extends "TempVision Setup Vol.3/T"
     }
 
     var
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
 
     var
         GuCloudConnect: Codeunit "CloudConnect/T";
@@ -2396,57 +2384,57 @@ pageextension 50617 HISpageextension50617 extends "TempVision Setup Vol.3/T"
         TgError999: Label 'Modifying not allowed for this user';
 
 
-        //Unsupported feature: Code Insertion on "OnDeleteRecord".
+    //Unsupported feature: Code Insertion on "OnDeleteRecord".
 
-        //trigger OnDeleteRecord(): Boolean
-        //begin
-        /*
-        if GoPermissionType = GoPermissionType::read then begin
-          Error(TgError999);
-        end;
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnModifyRecord".
-
-        //trigger OnModifyRecord(): Boolean
-        //begin
-        /*
-        if GoPermissionType = GoPermissionType::read then begin
-          Error(TgError999);
-        end;
-        */
-        //end;
+    //trigger OnDeleteRecord(): Boolean
+    //begin
+    /*
+    if GoPermissionType = GoPermissionType::read then begin
+      Error(TgError999);
+    end;
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnModifyRecord".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        if GuiAllowed then begin
-          GuStdServices.TvUserAccessCheck('F5056846');
-        end;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        GrSetup.Get('1');
+    //trigger OnModifyRecord(): Boolean
+    //begin
+    /*
+    if GoPermissionType = GoPermissionType::read then begin
+      Error(TgError999);
+    end;
+    */
+    //end;
 
-        if GuiAllowed then begin
-          GuStdServices.TvUserPermissionCheckPage(CurrPage.ObjectId(false),GoPermissionType);
-          if GoPermissionType = GoPermissionType::read then begin
-            CurrPage.Editable(false);
-            GbPermissionEnabled := false;
-          end else begin
-            GbPermissionEnabled := true;
-          end;
-        end;
-        */
-        //end;
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    if GuiAllowed then begin
+      GuStdServices.TvUserAccessCheck('F5056846');
+    end;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    GrSetup.Get('1');
+
+    if GuiAllowed then begin
+      GuStdServices.TvUserPermissionCheckPage(CurrPage.ObjectId(false),GoPermissionType);
+      if GoPermissionType = GoPermissionType::read then begin
+        CurrPage.Editable(false);
+        GbPermissionEnabled := false;
+      end else begin
+        GbPermissionEnabled := true;
+      end;
+    end;
+    */
+    //end;
 
     procedure CheckFDCVarLen(var PiFDCPos: Integer)
     begin

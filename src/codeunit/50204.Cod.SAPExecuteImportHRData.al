@@ -18,7 +18,7 @@ codeunit 50204 "HISSAP Execute Import HR Data"
     procedure RunImport(var AccUnitPar: Code[10]; var ImportHRCockpitDataVar: XMLport "Import HR Cockpit Data"): Boolean
     var
         SAPIncomingHRCockpitDataLoc: Codeunit "SAP Incoming HR Cockpit Data";
-        SAPInterfaceSetupLoc: Record "SAP Interface Setup";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         UserSetupLoc: Record "User Setup";
     begin
         SAPInterfaceSetupLoc.Get;

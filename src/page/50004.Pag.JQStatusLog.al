@@ -18,33 +18,15 @@ page 50004 "HISJQ Status Log"
         {
             repeater(Group)
             {
-                field("Company Name"; "Company Name")
-                {
-                }
-                field("Object Type"; "Object Type")
-                {
-                }
-                field("Object ID"; "Object ID")
-                {
-                }
-                field("Job Queue Description"; "Job Queue Description")
-                {
-                }
-                field(Status; Status)
-                {
-                }
-                field("Entry Date"; "Entry Date")
-                {
-                }
-                field("Entry Time"; "Entry Time")
-                {
-                }
-                field("Earliest Start Date/Time"; "Earliest Start Date/Time")
-                {
-                }
-                field("Error Text"; "Error Text")
-                {
-                }
+                field("Company Name"; "Company Name") { }
+                field("Object Type"; "Object Type") { }
+                field("Object ID"; "Object ID") { }
+                field("Job Queue Description"; "Job Queue Description") { }
+                field(Status; Status) { }
+                field("Entry Date"; "Entry Date") { }
+                field("Entry Time"; "Entry Time") { }
+                field("Earliest Start Date/Time"; "Earliest Start Date/Time") { }
+                field("Error Text"; "Error Text") { }
             }
         }
     }

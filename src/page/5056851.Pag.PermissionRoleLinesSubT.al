@@ -338,8 +338,7 @@ page 5056851 "HISPermission Role Lines Sub/T"
         TgError003: Label 'Record not existing';
         TgError999: Label 'Modifying not allowed for this user';
 
-    [Scope('Internal')]
-    procedure TransferLineToPermissionUserLine()
+    internal procedure TransferLineToPermissionUserLine()
     var
         LiLineNumber: Integer;
         LcUserID: Code[50];

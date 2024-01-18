@@ -107,8 +107,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         Text0044: Label 'Archiving is deactivated!\Please check ECMBridge Setup';
         ECMBridgeQuery: DotNet Query;
 
-    [Scope('Internal')]
-    procedure ArchivingActive() OK: Boolean
+    internal procedure ArchivingActive() OK: Boolean
     var
         ArchiveSetupLoc: Record "ECMBridge Setup";
     begin
@@ -248,8 +247,7 @@ codeunit 5408908 "HISECMBridge Serverside"
             Message(Text0033, FMtoCheck);
     end;
 
-    [Scope('Internal')]
-    procedure GetDocType(RecRefPar: RecordRef; SchemaPar: Text[250]; TableIDPar: Integer; DocTypeFieldNoPar: Integer) DocType: Text[250]
+    internal procedure GetDocType(RecRefPar: RecordRef; SchemaPar: Text[250]; TableIDPar: Integer; DocTypeFieldNoPar: Integer) DocType: Text[250]
     var
         FirstStrLoc: Text[80];
         DocTypeGerLoc: Text[250];
@@ -317,8 +315,7 @@ codeunit 5408908 "HISECMBridge Serverside"
 
     end;
 
-    [Scope('Internal')]
-    procedure GetECMSetup()
+    internal procedure GetECMSetup()
     begin
         InitECMBridge;
         ECMBridgeConfig := ECMBridgeConfig.Configuration(ClientSession);
@@ -334,8 +331,7 @@ codeunit 5408908 "HISECMBridge Serverside"
             Error(Text0024);
     end;
 
-    [Scope('Internal')]
-    procedure GetTableID("Table Name": Text[250]) TableID: Integer
+    internal procedure GetTableID("Table Name": Text[250]) TableID: Integer
     var
         "Object": Record "Object";
     begin
@@ -354,8 +350,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetTableName(TableID: Integer) TableName: Text[250]
+    internal procedure GetTableName(TableID: Integer) TableName: Text[250]
     var
         "Object": Record "Object";
     begin
@@ -365,8 +360,7 @@ codeunit 5408908 "HISECMBridge Serverside"
             exit('');
     end;
 
-    [Scope('Internal')]
-    procedure InitECMBridge() ok: Text
+    internal procedure InitECMBridge() ok: Text
     begin
         //020.KVS/kh, start
         //IF NOT ArchivingActive THEN
@@ -386,8 +380,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         //020.KVS/kh, end
     end;
 
-    [Scope('Internal')]
-    procedure IsFlowField(TableID: Integer; FieldID: Integer): Boolean
+    internal procedure IsFlowField(TableID: Integer; FieldID: Integer): Boolean
     var
         "Field": Record "Field";
     begin
@@ -395,8 +388,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         exit(Field.Class = Field.Class::FlowField);
     end;
 
-    [Scope('Internal')]
-    procedure PerformMapping(ActionTypePar: Option Archive,"Query",Category; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) RetValToAddin: Text
+    internal procedure PerformMapping(ActionTypePar: Option Archive,"Query",Category; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) RetValToAddin: Text
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         TableIDLoc: Integer;
@@ -456,8 +448,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         RetValToAddin := StartArchiveOrQuery(TableIDLoc, FldMapHeadLoc, RecPositionPar, CategoryLoc);
     end;
 
-    [Scope('Internal')]
-    procedure PerformMappingActionObject(ActionTypePar: Option Archive,"Query",Category; ActionObjectPar: Option Index,"Report",Scan,File,Image,Tray,"Print Document","Store Incoming","Update Incoming","Show Document","Incoming Documents","Check Document"; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) RetValToAddin: Text
+    internal procedure PerformMappingActionObject(ActionTypePar: Option Archive,"Query",Category; ActionObjectPar: Option Index,"Report",Scan,File,Image,Tray,"Print Document","Store Incoming","Update Incoming","Show Document","Incoming Documents","Check Document"; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) RetValToAddin: Text
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         TableIDLoc: Integer;
@@ -511,8 +502,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         RetValToAddin := StartArchiveOrQuery(TableIDLoc, FldMapHeadLoc, RecPositionPar, CategoryLoc);
     end;
 
-    [Scope('Internal')]
-    procedure PerformMappingAktenplan(ActionTypePar: Option Archive,"Query",Category; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer; CategoryPar: Text[1024]) RetValToAddin: Text
+    internal procedure PerformMappingAktenplan(ActionTypePar: Option Archive,"Query",Category; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer; CategoryPar: Text[1024]) RetValToAddin: Text
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         TableIDLoc: Integer;
@@ -574,8 +564,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         exit(FldMapHeadLoc.FindFirst);
     end;
 
-    [Scope('Internal')]
-    procedure PerformDefaultMapping(ActionTypePar: Option Archive,"Query",Category; TableNamePar: Text[250]; RecPositionPar: Text[1024]) RetValToAddin: Text
+    internal procedure PerformDefaultMapping(ActionTypePar: Option Archive,"Query",Category; TableNamePar: Text[250]; RecPositionPar: Text[1024]) RetValToAddin: Text
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         TableIDLoc: Integer;
@@ -595,8 +584,7 @@ codeunit 5408908 "HISECMBridge Serverside"
             RetValToAddin := StartArchiveOrQuery(TableIDLoc, FldMapHeadLoc, RecPositionPar, CategoryLoc);
     end;
 
-    [Scope('Internal')]
-    procedure PerformDefaultMappingAktenplan(ActionTypePar: Option Archive,"Query",Category; TableNamePar: Text[250]; RecPositionPar: Text[1024]; CategoryPar: Text[1024]) RetValToAddin: Text
+    internal procedure PerformDefaultMappingAktenplan(ActionTypePar: Option Archive,"Query",Category; TableNamePar: Text[250]; RecPositionPar: Text[1024]; CategoryPar: Text[1024]) RetValToAddin: Text
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         TableIDLoc: Integer;
@@ -614,8 +602,7 @@ codeunit 5408908 "HISECMBridge Serverside"
             RetValToAddin := StartArchiveOrQuery(TableIDLoc, FldMapHeadLoc, RecPositionPar, CategoryPar);
     end;
 
-    [Scope('Internal')]
-    procedure PerformDefaultMappingBericht(TableNamePar: Text[250]; RecPositionPar: Text[1024]) RetValToAddin: Text
+    internal procedure PerformDefaultMappingBericht(TableNamePar: Text[250]; RecPositionPar: Text[1024]) RetValToAddin: Text
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         TableIDLoc: Integer;
@@ -635,8 +622,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         // 022.KVS/mf stop
     end;
 
-    [Scope('Internal')]
-    procedure PerformMappingBericht(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) RetValToAddin: Text
+    internal procedure PerformMappingBericht(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) RetValToAddin: Text
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         TableIDLoc: Integer;
@@ -657,8 +643,7 @@ codeunit 5408908 "HISECMBridge Serverside"
             Error(Text0022, TableIDLoc, FldMapHeadLoc."Action Type"::Archive);
     end;
 
-    [Scope('Internal')]
-    procedure SendCompany(): Text
+    internal procedure SendCompany(): Text
     var
         ECMBridgeConnectLoc: DotNet Connect;
         IdentityManagementLoc: Codeunit "Identity Management";
@@ -730,8 +715,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         //020.KVS/kh, end
     end;
 
-    [Scope('Internal')]
-    procedure StartArchiveOrQuery(TableIDPar: Integer; FldMapHeadPar: Record "Fieldmapping Header"; RecPositionPar: Text[1024]; CategoryPar: Text[1024]) RetValToAddin: Text
+    internal procedure StartArchiveOrQuery(TableIDPar: Integer; FldMapHeadPar: Record "Fieldmapping Header"; RecPositionPar: Text[1024]; CategoryPar: Text[1024]) RetValToAddin: Text
     var
         FldValArrayLoc: array[100] of Text;
         SchemaFldNameArrayLoc: array[100] of Text;
@@ -880,8 +864,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         RetValToAddin := ECMBridgeParamBuilder.GetParameterString;
     end;
 
-    [Scope('Internal')]
-    procedure GetContextId(ObjectIdPar: Text): Text
+    internal procedure GetContextId(ObjectIdPar: Text): Text
     begin
         if ObjectIdPar = '' then
             exit(UserId)
@@ -889,8 +872,7 @@ codeunit 5408908 "HISECMBridge Serverside"
             exit(UserId + '_' + ObjectIdPar);
     end;
 
-    [Scope('Internal')]
-    procedure GetFileUrl(SearchStringPar: Text): Text
+    internal procedure GetFileUrl(SearchStringPar: Text): Text
     var
         NoOfDocLoc: Integer;
         FileUrlLoc: Text;
@@ -910,8 +892,7 @@ codeunit 5408908 "HISECMBridge Serverside"
                 Error(Text0024);
     end;
 
-    [Scope('Internal')]
-    procedure GetDocumentFilter() RetValToAddIn: Text
+    internal procedure GetDocumentFilter() RetValToAddIn: Text
     var
         FilterLoc: Record "ECMBridge Filter";
         FilterNoLoc: Integer;
@@ -975,8 +956,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         RetValToAddIn := ParamBuilderLoc.GetParameterString;
     end;
 
-    [Scope('Internal')]
-    procedure GetDynamicFilter(FilterValuesPar: Text; FieldMapNoPar: Integer) RetValToAddIn: Text
+    internal procedure GetDynamicFilter(FilterValuesPar: Text; FieldMapNoPar: Integer) RetValToAddIn: Text
     var
         FilterLoc: Record "ECMBridge Filter";
         FilterNoLoc: Integer;
@@ -1053,8 +1033,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         RetValToAddIn := ParamBuilder.GetParameterString;
     end;
 
-    [Scope('Internal')]
-    procedure SelectDocumentFilter() FilterNo: Integer
+    internal procedure SelectDocumentFilter() FilterNo: Integer
     var
         TempStandardTextLoc: Record "Standard Text" temporary;
         IntegerLoc: Integer;
@@ -1085,8 +1064,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetCompanyName(): Text
+    internal procedure GetCompanyName(): Text
     begin
         if ECMBridgeSetup.Get then begin
             if ECMBridgeSetup."Company Name" <> '' then begin
@@ -1097,8 +1075,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         exit(CompanyName);
     end;
 
-    [Scope('Internal')]
-    procedure CheckFieldmappingExsistForPage(tableNoPar: Integer): Boolean
+    internal procedure CheckFieldmappingExsistForPage(tableNoPar: Integer): Boolean
     var
         fieldmappingHeaderLoc: Record "Fieldmapping Header";
     begin
@@ -1138,8 +1115,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         exit(true)
     end;
 
-    [Scope('Internal')]
-    procedure ViewDocument(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer)
+    internal procedure ViewDocument(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer)
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         TableIDLoc: Integer;
@@ -1200,8 +1176,7 @@ codeunit 5408908 "HISECMBridge Serverside"
             Message(Text0032);
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveFile(FileNamePar: Text[250]; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) DocumentId: Text
+    internal procedure ArchiveFile(FileNamePar: Text[250]; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) DocumentId: Text
     var
         ParameterStringLoc: Text;
         IndexArchivingLoc: DotNet IndexArchiving;
@@ -1214,16 +1189,14 @@ codeunit 5408908 "HISECMBridge Serverside"
         DocumentId := IndexArchivingLoc.Save;
     end;
 
-    [Scope('Internal')]
-    procedure GetClientSession(): Text
+    internal procedure GetClientSession(): Text
     begin
         //026.KVS/kh start
         exit(ClientSession);
         //026.KVS/kh end
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveReport(FileNamePar: array[100] of Text[255]; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) DocumentId: Text
+    internal procedure ArchiveReport(FileNamePar: array[100] of Text[255]; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) DocumentId: Text
     var
         ParameterStringLoc: Text;
         IndexArchivingLoc: DotNet IndexArchivingSilent;
@@ -1247,8 +1220,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         // 022.KVS/mf stop
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveReportFromStream(FileNamePar: array[100] of Text[250]; FileStreamPar: array[100] of DotNet MemoryStream; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) DocumentId: Text
+    internal procedure ArchiveReportFromStream(FileNamePar: array[100] of Text[250]; FileStreamPar: array[100] of DotNet MemoryStream; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) DocumentId: Text
     var
         ParameterStringLoc: Text;
         [RunOnClient]
@@ -1273,8 +1245,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         // 008.KVS/kh stop
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveReportAndGetId(FileNamePar: array[100] of Text[255]; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) DocumentId: Text
+    internal procedure ArchiveReportAndGetId(FileNamePar: array[100] of Text[255]; TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer) DocumentId: Text
     var
         ParameterStringLoc: Text;
         IndexArchivingLoc: DotNet IndexArchiving;
@@ -1310,8 +1281,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CheckNUpdateBarocdeDoc(TablenamePar: Text[250]; RecPositionPar: Text[250]; FieldmappingNrPar: Integer; arrayRecFieldNoPar: array[10] of Text[20]; FieldNameVorgangPar: Text[50]) ReturnValue: Boolean
+    internal procedure CheckNUpdateBarocdeDoc(TablenamePar: Text[250]; RecPositionPar: Text[250]; FieldmappingNrPar: Integer; arrayRecFieldNoPar: array[10] of Text[20]; FieldNameVorgangPar: Text[50]) ReturnValue: Boolean
     var
         QueryLoc: DotNet Query;
         ECMBridgeParamBuilderLoc: DotNet ParameterBuilder;
@@ -1471,8 +1441,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         // KVS001.mfe stop
     end;
 
-    [Scope('Internal')]
-    procedure GetDefaultFieldmapNo(ActionTypePar: Option Archive,"Query",Category; TableNamePar: Text[250]): Integer
+    internal procedure GetDefaultFieldmapNo(ActionTypePar: Option Archive,"Query",Category; TableNamePar: Text[250]): Integer
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         TableIDLoc: Integer;
@@ -1487,8 +1456,7 @@ codeunit 5408908 "HISECMBridge Serverside"
             exit(FldMapHeadLoc."Entry No.");
     end;
 
-    [Scope('Internal')]
-    procedure InStreamToMemoryStream(inStreamPar: InStream; var memoryStreamVar: DotNet MemoryStream)
+    internal procedure InStreamToMemoryStream(inStreamPar: InStream; var memoryStreamVar: DotNet MemoryStream)
     var
         streamLoc: DotNet Stream;
     begin
@@ -1499,8 +1467,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         // 008.KVS/kh stop
     end;
 
-    [Scope('Internal')]
-    procedure BuildFilename(RecPosition: Text[1024]) Filename: Text[1024]
+    internal procedure BuildFilename(RecPosition: Text[1024]) Filename: Text[1024]
     var
         Pos: Integer;
         TempString: Text;
@@ -1523,13 +1490,11 @@ codeunit 5408908 "HISECMBridge Serverside"
         Filename := Filename + '.pdf';
     end;
 
-    [Scope('Internal')]
-    procedure "*********************Functions for Print Portal*********************"()
+    internal procedure "*********************Functions for Print Portal*********************"()
     begin
     end;
 
-    [Scope('Internal')]
-    procedure SetIndexFields(TableNamePar: Text[250]; RecPositionPar: Text[1024]; isChainedPrintingPar: Boolean; isPDFPar: Boolean): Text[100]
+    internal procedure SetIndexFields(TableNamePar: Text[250]; RecPositionPar: Text[1024]; isChainedPrintingPar: Boolean; isPDFPar: Boolean): Text[100]
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         FldMapLineLoc: Record "Fieldmapping Line";
@@ -1555,8 +1520,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         //014.HAG/kh end
     end;
 
-    [Scope('Internal')]
-    procedure SetIndexFieldsExt(TableNamePar: Text[250]; RecPositionPar: Text[1024]; isChainedPrintingPar: Boolean; isPDFPar: Boolean; FieldMapNoReportPar: Integer; FieldMapNoChainedPrintingPar: Integer; ShowHitlistChainedPrintingPar: Boolean): Text[100]
+    internal procedure SetIndexFieldsExt(TableNamePar: Text[250]; RecPositionPar: Text[1024]; isChainedPrintingPar: Boolean; isPDFPar: Boolean; FieldMapNoReportPar: Integer; FieldMapNoChainedPrintingPar: Integer; ShowHitlistChainedPrintingPar: Boolean): Text[100]
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         FldMapLineLoc: Record "Fieldmapping Line";
@@ -1745,8 +1709,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure SearchLinkedDocs(TableIDPar: Integer; JobNoPar: Integer; RecPositionPar: Text[1024]; FieldMapNoChainedPrintingPar: Integer; ShowHitlistChainedPrintingPar: Boolean)
+    internal procedure SearchLinkedDocs(TableIDPar: Integer; JobNoPar: Integer; RecPositionPar: Text[1024]; FieldMapNoChainedPrintingPar: Integer; ShowHitlistChainedPrintingPar: Boolean)
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         RecRefLoc: RecordRef;
@@ -1803,8 +1766,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure SetLinkedDocs(JobNoPar: Integer; SelectedDocsArrayPar: DotNet Array)
+    internal procedure SetLinkedDocs(JobNoPar: Integer; SelectedDocsArrayPar: DotNet Array)
     var
         ECMBridgeLinkedDocLoc: Record "ECMBridge Linked Doc";
         ECMBridgeLinkedDocLoc2: Record "ECMBridge Linked Doc";
@@ -1829,8 +1791,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetDocID(TableNamePar: Text[250]; RecPositionPar: Text[1024]): Text
+    internal procedure GetDocID(TableNamePar: Text[250]; RecPositionPar: Text[1024]): Text
     var
         ECMBridgeJobLoc: Record "ECMBridge Job";
         ECMBridgeLinkedDocLoc: Record "ECMBridge Linked Doc";
@@ -1872,8 +1833,7 @@ codeunit 5408908 "HISECMBridge Serverside"
         exit(DelChr(CreateGuid, '=', '{-}'));
     end;
 
-    [Scope('Internal')]
-    procedure GetOptionValue(TableIDPar: Integer; FieldIDPar: Integer; RecPositionPar: Text[1024]) OptionText: Text[250]
+    internal procedure GetOptionValue(TableIDPar: Integer; FieldIDPar: Integer; RecPositionPar: Text[1024]) OptionText: Text[250]
     var
         RecRefLoc: RecordRef;
         FldRefLoc: FieldRef;
@@ -1896,8 +1856,7 @@ codeunit 5408908 "HISECMBridge Serverside"
                 exit('');
     end;
 
-    [Scope('Internal')]
-    procedure NormalizeDate(date: Date): Text[10]
+    internal procedure NormalizeDate(date: Date): Text[10]
     var
         day: Text[10];
         month: Text[10];

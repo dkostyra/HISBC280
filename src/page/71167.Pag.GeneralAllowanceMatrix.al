@@ -236,8 +236,7 @@ page 71167 "HISGeneral Allowance Matrix"
         [InDataSet]
         Field12Visible: Boolean;
 
-    [Scope('Internal')]
-    procedure Load(var MatrixColumns1: array[32] of Text[1024]; var MatrixRecords1: array[12] of Record "Report Period"; ReportID: Integer; LengthOfCurrSet: Integer)
+    internal procedure Load(var MatrixColumns1: array[32] of Text[1024]; var MatrixRecords1: array[12] of Record "Report Period"; ReportID: Integer; LengthOfCurrSet: Integer)
     begin
         CopyArray(MATRIX_ColumnCaption, MatrixColumns1, 1);
         CopyArray(MatrixRecords, MatrixRecords1, 1);
@@ -270,8 +269,7 @@ page 71167 "HISGeneral Allowance Matrix"
         exit(MatrixRecord.Next(Steps));
     end;
 
-    [Scope('Internal')]
-    procedure SetVisible()
+    internal procedure SetVisible()
     begin
         Field1Visible := MATRIX_CurrSetLength >= 1;
         Field2Visible := MATRIX_CurrSetLength >= 2;
@@ -287,8 +285,7 @@ page 71167 "HISGeneral Allowance Matrix"
         Field12Visible := MATRIX_CurrSetLength >= 12;
     end;
 
-    [Scope('Internal')]
-    procedure UpdateGenAllow(MATRIX_ColumnOrdinal: Integer)
+    internal procedure UpdateGenAllow(MATRIX_ColumnOrdinal: Integer)
     var
         GLBudgEntry2: Record "G/L Budget Entry";
         ChangeLogMgt: Codeunit "Change Log Management";

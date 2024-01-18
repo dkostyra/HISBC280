@@ -17,18 +17,10 @@ page 50054 "HISEquipment Spare Parts Sub"
         {
             repeater(Group)
             {
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field(Quantity; Quantity)
-                {
-                }
-                field(Hidden; Hidden)
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
+                field(Quantity; Quantity) { }
+                field(Hidden; Hidden) { }
             }
         }
     }
@@ -42,8 +34,7 @@ page 50054 "HISEquipment Spare Parts Sub"
         Quantity := 1;
     end;
 
-    [Scope('Internal')]
-    procedure HideHiddenSpareParts(Hide: Boolean)
+    internal procedure HideHiddenSpareParts(Hide: Boolean)
     begin
         if Hide then begin
             FilterGroup(2);

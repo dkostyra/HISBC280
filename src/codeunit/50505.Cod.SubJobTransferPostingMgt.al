@@ -28,7 +28,7 @@ codeunit 50505 "Sub Job Transfer Posting Mgt."
         WorkPackageLoc.Reset;
         WorkPackageLoc.SetCurrentKey("Check Usage On Closing Invoice");
         WorkPackageLoc.SetRange("Check Usage On Closing Invoice", true);
-        if not WorkPackageLoc.FindSet(false, false) then begin
+        if not WorkPackageLoc.FINDSET(FALSE) then begin
             exit;
         end;
 
@@ -39,7 +39,7 @@ codeunit 50505 "Sub Job Transfer Posting Mgt."
 
     local procedure CheckWorkPackageInPSPLines(JobNoPar: Code[20]; WorkPackageCodePar: Code[20])
     var
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         PSAJobPSPLineLoc.Reset;
         PSAJobPSPLineLoc.SetRange("Job No.", JobNoPar);
@@ -47,7 +47,7 @@ codeunit 50505 "Sub Job Transfer Posting Mgt."
         PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
         PSAJobPSPLineLoc.SetRange("No.", WorkPackageCodePar);
         PSAJobPSPLineLoc.SetAutoCalcFields("Usage Total Cost (LCY)");
-        if not PSAJobPSPLineLoc.FindSet(false, false) then begin
+        if not PSAJobPSPLineLoc.FINDSET(FALSE) then begin
             exit;
         end;
 
@@ -56,7 +56,7 @@ codeunit 50505 "Sub Job Transfer Posting Mgt."
         until PSAJobPSPLineLoc.Next = 0;
     end;
 
-    local procedure CheckUsageInPSPLine(var PSAJobPSPLineVar: Record "PSA Job PSP Line")
+    local procedure CheckUsageInPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
     var
         DifferenceLoc: Decimal;
     begin

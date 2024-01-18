@@ -24,9 +24,7 @@ xmlport 50203 "HISExport Absence Data"
             tableelement(absenceexportbuffer; "SAP Absence Export Buffer")
             {
                 XmlName = 'AbsenceExportBuffer';
-                fieldelement(EmployeeNo; AbsenceExportBuffer."Employee No.")
-                {
-                }
+                fieldelement(EmployeeNo; AbsenceExportBuffer."Employee No.") { }
                 textelement(startdateout)
                 {
                     XmlName = 'StartDate';
@@ -45,12 +43,8 @@ xmlport 50203 "HISExport Absence Data"
                         EndDateOut := MyFormatDate(AbsenceExportBuffer."To Date");
                     end;
                 }
-                fieldelement(AbsenceReason; AbsenceExportBuffer."Cause of Absence Code")
-                {
-                }
-                fieldelement(DayCount; AbsenceExportBuffer."Day Count")
-                {
-                }
+                fieldelement(AbsenceReason; AbsenceExportBuffer."Cause of Absence Code") { }
+                fieldelement(DayCount; AbsenceExportBuffer."Day Count") { }
 
                 trigger OnAfterGetRecord()
                 begin

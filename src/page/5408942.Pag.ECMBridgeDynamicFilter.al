@@ -174,8 +174,7 @@ page 5408942 "HISECMBridge Dynamic Filter"
         Visible9: Boolean;
         Visible10: Boolean;
 
-    [Scope('Internal')]
-    procedure InitField(DataType: Text[20]; Id: Text[50]; Caption: Text[50]; Value: Text[250]): Integer
+    internal procedure InitField(DataType: Text[20]; Id: Text[50]; Caption: Text[50]; Value: Text[250]): Integer
     begin
         if CurrIndex < 10 then begin
             CurrIndex += 1;
@@ -187,8 +186,7 @@ page 5408942 "HISECMBridge Dynamic Filter"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetField(Index: Integer): Text[250]
+    internal procedure GetField(Index: Integer): Text[250]
     var
         Value: Text;
     begin
@@ -200,8 +198,7 @@ page 5408942 "HISECMBridge Dynamic Filter"
         exit(Value);
     end;
 
-    [Scope('Internal')]
-    procedure GetFieldName(Index: Integer): Text[250]
+    internal procedure GetFieldName(Index: Integer): Text[250]
     var
         Value: Text;
     begin
@@ -213,8 +210,7 @@ page 5408942 "HISECMBridge Dynamic Filter"
         exit(Value);
     end;
 
-    [Scope('Internal')]
-    procedure GetFieldId(Index: Integer): Text[250]
+    internal procedure GetFieldId(Index: Integer): Text[250]
     var
         Value: Text;
     begin
@@ -226,8 +222,7 @@ page 5408942 "HISECMBridge Dynamic Filter"
         exit(Value);
     end;
 
-    [Scope('Internal')]
-    procedure GetFieldType(Index: Integer): Text[250]
+    internal procedure GetFieldType(Index: Integer): Text[250]
     var
         Value: Text;
     begin
@@ -239,8 +234,7 @@ page 5408942 "HISECMBridge Dynamic Filter"
         exit(Value);
     end;
 
-    [Scope('Internal')]
-    procedure SetVisible(Index: Integer)
+    internal procedure SetVisible(Index: Integer)
     begin
         case Index of
             1:
@@ -266,8 +260,7 @@ page 5408942 "HISECMBridge Dynamic Filter"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure ValidateFilterValue(indexPar: Integer)
+    internal procedure ValidateFilterValue(indexPar: Integer)
     var
         int64Loc: BigInteger;
         dateLoc: Date;

@@ -61,9 +61,9 @@ codeunit 50005 "HIS Management"
     begin
         // HIS060.dako++
         prPurchHeader.CalcFields(Amount);
-        prPurchHeader."aWF Amount" := prPurchHeader.Amount;
+        prPurchHeader."HISaWF Amount" := prPurchHeader.Amount;
         // HIS145.dako++
-        prPurchHeader.Validate("aWF Work Package Code", GetWorkPackage(prPurchHeader));
+        prPurchHeader.Validate("HISaWF Work Package Code", GetWorkPackage(prPurchHeader));
         // HIS145.dako--
         prPurchHeader.Modify;
         // HIS060.dako--
@@ -76,7 +76,7 @@ codeunit 50005 "HIS Management"
         //HIS034.dako--
         lJobNo := GetJobNo(prPurchHeader, lMultiple);
 
-        if (lJobNo = '') and (prPurchHeader."aWF - Project No." = '') then begin
+        if (lJobNo = '') and (prPurchHeader."HISaWF - Project No." = '') then begin
             Commit;
             exit;
         end;
@@ -86,8 +86,8 @@ codeunit 50005 "HIS Management"
             //HIS029.dako++
             if GuiAllowed then
                 if not Confirm(ConfirmWorkflowQst, true) then begin
-                    prPurchHeader."aWF - Project No." := '';
-                    prPurchHeader."aWF - Responsibility Center" := '';
+                    prPurchHeader."HISaWF - Project No." := '';
+                    prPurchHeader."HISaWF - Responsibility Center" := '';
                     prPurchHeader.Modify;
                     Commit;
                     exit;
@@ -103,12 +103,12 @@ codeunit 50005 "HIS Management"
         if lMultiple = false then begin
             if prPurchHeader."KVSPSAJob No." = '' then begin
                 prPurchHeader.Validate("KVSPSAJob No.", lJobNo);
-                prPurchHeader."aWF - Project No." := lJobNo;
-                prPurchHeader."aWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
+                prPurchHeader."HISaWF - Project No." := lJobNo;
+                prPurchHeader."HISaWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
                 prPurchHeader.Modify;
             end else begin
-                prPurchHeader."aWF - Project No." := lJobNo;
-                prPurchHeader."aWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
+                prPurchHeader."HISaWF - Project No." := lJobNo;
+                prPurchHeader."HISaWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
                 prPurchHeader.Modify;
             end;
             Commit;
@@ -143,12 +143,12 @@ codeunit 50005 "HIS Management"
                 until lPurchLine.Next = 0;
             //prPurchHeader.VALIDATE("Job No.",'');   //HIS032.dako-d
             prPurchHeader."KVSPSAJob No." := '';            //HIS032.dako-i
-            prPurchHeader."aWF - Project No." := lJobNo;
-            prPurchHeader."aWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
+            prPurchHeader."HISaWF - Project No." := lJobNo;
+            prPurchHeader."HISaWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
             prPurchHeader.Modify;
             lPurchLine.Reset;
             lTempPurchLine.SetRange("Qty. Received (Base)", 0);       //HIS032.dako-i
-            if lTempPurchLine.FindSet(false, false) then
+            if lTempPurchLine.FINDSET(FALSE) then
                 repeat
                     lPurchLine.Get(lTempPurchLine."Document Type", lTempPurchLine."Document No.", lTempPurchLine."Line No.");
                     lPurchLine.Validate("Job No.", lTempPurchLine."Job No.");
@@ -480,7 +480,7 @@ codeunit 50005 "HIS Management"
         rSalesLine: Record "Sales Line";
         CustRef: Code[30];
         ErrCustRef: Label 'Field Customer Reference must be equal for each Sales Line of the Document (%1 <> %2).';
-        rCustRef: Record "Customer Reference";
+        rCustRef: Record "HISCustomer Reference";
         ErrNoCustRefFound: Label 'Active Customer Reference %1 was not found.';
         JobNo: Code[20];
     begin
@@ -516,7 +516,7 @@ codeunit 50005 "HIS Management"
     procedure CreateAudit(pAuditType: Option " ",Vendor,Customer,Job,Contact; pAuditReference: Code[20]; pDocumentType: Option " ","Purchase Rcpt.","Purchase Invoice","Sales Shipment","Sales Invoice","Posted Purch. Invoice","Posted Sales Invoice"; pDocumentNo: Code[20]; pAuditTypeCode: Code[20])
     var
         AuditHeader: Record "HISAudit Header";
-        AuditType: Record "Audit Type";
+        AuditType: Record "HISAudit Type";
         txtNoStdAuditType: Label 'No Standard Audit Type found for Type %1.';
         AuditCard: Page "Audit Card";
         txtAuditDescription: Label 'Audit %1 for %2 %3 %4';
@@ -602,7 +602,7 @@ codeunit 50005 "HIS Management"
     procedure CheckMandatoryAuditPurchase(pPurchHeader: Record "Purchase Header")
     var
         AuditHeader: Record "HISAudit Header";
-        AuditType: Record "Audit Type";
+        AuditType: Record "HISAudit Type";
         NewAuditMgt: Codeunit "New Audit Management";
     begin
         if pPurchHeader."Document Type" = pPurchHeader."Document Type"::Order then begin
@@ -612,7 +612,7 @@ codeunit 50005 "HIS Management"
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader."Purchase Order Type" <> AuditType."Purchase Order Type" then
                         exit;
-                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", 8, pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."aWF - Project No.");
+                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", 8, pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
             end;
         end;
 
@@ -623,7 +623,7 @@ codeunit 50005 "HIS Management"
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader."Purchase Order Type" <> AuditType."Purchase Order Type" then
                         exit;
-                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", 2, pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."aWF - Project No.");
+                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", 2, pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
             end;
         end;
 
@@ -637,7 +637,7 @@ codeunit 50005 "HIS Management"
             IF AuditHeader.Status = AuditHeader.Status::Released THEN
               CreateAudit(1,pPurchHeader."Buy-from Vendor No.",2,pPurchHeader."No.",'')
             ELSE
-              AuditHeader.SetResponsible(pPurchHeader."aWF - Project No.");
+              AuditHeader.SetResponsible(pPurchHeader."HISaWF - Project No.");
           END ELSE
             //CreateAudit(1,pPurchHeader."Buy-from Vendor No.",2,pPurchHeader."No.");
             ERROR(ErrAuditMandatory);
@@ -697,7 +697,7 @@ codeunit 50005 "HIS Management"
                 Reset;
                 SetRange("KVSPSAJob No.", JobPar."No.");
                 SetRange(Status, Status::Open);
-                if FindSet(true, false) then begin
+                if FINDSET(TRUE) then begin
                     repeat
                         SalesHeader.SetHideValidationDialog(true);
                         OldDimensionSetIDLoc := "Dimension Set ID";
@@ -736,7 +736,7 @@ codeunit 50005 "HIS Management"
                 Reset;
                 SetRange("KVSPSAJob No.", JobPar."No.");
                 SetRange(Status, Status::Open);
-                if FindSet(true, false) then begin
+                if FINDSET(TRUE) then begin
                     repeat
                         PurchaseHeader.SetHideValidationDialog(true);
                         OldDimensionSetIDLoc := "Dimension Set ID";

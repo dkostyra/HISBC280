@@ -86,10 +86,9 @@ table 50033 "HISJob Budget Change Log"
     {
     }
 
-    [Scope('Internal')]
     procedure InsertNewRecord(ChangeLogEntry: Record "Change Log Entry")
     var
-        JobBudEntry: Record "Job Budget Change Log";
+        JobBudEntry: Record "HISJob Budget Change Log";
         RecRef: RecordRef;
         JobPSPLine: Record "KVSPSAJobPSPLine";
         KeyString: Text[250];
@@ -121,7 +120,7 @@ table 50033 "HISJob Budget Change Log"
                     //"Total Price (LCY)" := JobPSPLine."Total Price (LCY)";
                     Active := JobPSPLine.Active;
                     "Work Status" := JobPSPLine."Work Status";
-                    "Customer Reference" := JobPSPLine."Customer Reference";
+                    "Customer Reference" := JobPSPLine."HISCustomer Reference";
                     if ChangeLogEntry.GetLocalOldValue <> '' then begin
                         Evaluate(DecOldValue, ChangeLogEntry.GetLocalOldValue);
                         "Old Value" := Format(DecOldValue, 0); //,'<Sign><Integer><Decimals>');

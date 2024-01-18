@@ -20,30 +20,14 @@ page 71163 "HISInvoice Receipt List"
             repeater(Control1000000000)
             {
                 ShowCaption = false;
-                field(Status; Status)
-                {
-                }
-                field("No."; "No.")
-                {
-                }
-                field("Receipt Date"; "Receipt Date")
-                {
-                }
-                field("Vendor No."; "Vendor No.")
-                {
-                }
-                field("Invoice Date"; "Invoice Date")
-                {
-                }
-                field("Ext. Document No."; "Ext. Document No.")
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field("Invoice Amount Gross"; "Invoice Amount Gross")
-                {
-                }
+                field(Status; Status) { }
+                field("No."; "No.") { }
+                field("Receipt Date"; "Receipt Date") { }
+                field("Vendor No."; "Vendor No.") { }
+                field("Invoice Date"; "Invoice Date") { }
+                field("Ext. Document No."; "Ext. Document No.") { }
+                field(Description; Description) { }
+                field("Invoice Amount Gross"; "Invoice Amount Gross") { }
             }
         }
     }

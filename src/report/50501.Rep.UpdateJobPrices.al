@@ -71,21 +71,11 @@ report 50501 "HISUpdate Job Prices"
                 {
                     IncludeCaption = true;
                 }
-                column(NewDirectUnitCost_JLE; NewDirectUnitCost)
-                {
-                }
-                column(NewUnitCost_JLE; NewUnitCost)
-                {
-                }
-                column(NewTotalCost_JLE; NewTotalCost)
-                {
-                }
-                column(StatusTxt_JLE; TestTxt)
-                {
-                }
-                column(PriceChanged_JLE; "Total Cost" <> NewTotalCost)
-                {
-                }
+                column(NewDirectUnitCost_JLE; NewDirectUnitCost) { }
+                column(NewUnitCost_JLE; NewUnitCost) { }
+                column(NewTotalCost_JLE; NewTotalCost) { }
+                column(StatusTxt_JLE; TestTxt) { }
+                column(PriceChanged_JLE; "Total Cost" <> NewTotalCost) { }
 
                 trigger OnAfterGetRecord()
                 var

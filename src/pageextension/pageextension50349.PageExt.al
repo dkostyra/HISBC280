@@ -1715,7 +1715,7 @@ pageextension 50349 HISpageextension50349 extends "Vacante1/T"
 
     var
         GuStdServices: Codeunit "StandardServices/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrSetup2: Record "TempVision Setup Vol.2/T";
         TgText001: Label 'All fields in the User Table (beside the Org-Form) are only processed in the first record (Line No. 10000)';
         TgText002: Label 'You only can copy records with the Line No. 10000';
@@ -1744,58 +1744,58 @@ pageextension 50349 HISpageextension50349 extends "Vacante1/T"
         TgError999: Label 'Modifying not allowed for this user';
 
 
-        //Unsupported feature: Code Insertion on "OnDeleteRecord".
+    //Unsupported feature: Code Insertion on "OnDeleteRecord".
 
-        //trigger OnDeleteRecord(): Boolean
-        //begin
-        /*
-        if GoPermissionType = GoPermissionType::read then begin
-          Error(TgError999);
-        end;
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnModifyRecord".
-
-        //trigger OnModifyRecord(): Boolean
-        //begin
-        /*
-        if GoPermissionType = GoPermissionType::read then begin
-          Error(TgError999);
-        end;
-        */
-        //end;
+    //trigger OnDeleteRecord(): Boolean
+    //begin
+    /*
+    if GoPermissionType = GoPermissionType::read then begin
+      Error(TgError999);
+    end;
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnModifyRecord".
 
-        //trigger OnOpenPage()
-        //begin
-        /*
-        GuStdServices.TvUserPermissionCheckPage(CurrPage.ObjectId(false),GoPermissionType);
-        if GoPermissionType = GoPermissionType::read then begin
-          CurrPage.Editable(false);
-          GbPermissionEnabled := false;
-        end else begin
-          GbPermissionEnabled := true;
-        end;
+    //trigger OnModifyRecord(): Boolean
+    //begin
+    /*
+    if GoPermissionType = GoPermissionType::read then begin
+      Error(TgError999);
+    end;
+    */
+    //end;
 
-        if GcUserNo <> '' then begin
-          Rec.Reset;
-          FilterGroup(4);
-          Rec.SetRange(Rec."User No.",GcUserNo);
-          Rec.SetRange(Rec."Line No.",10000);
-          if not Rec.Find('-') then begin
-            Rec.Init;
-            Rec."User No." := GcUserNo;
-            Rec."Line No." := 10000;
-            Rec.Insert;
-          end;
-          FilterGroup(0);
-        end;
-        */
-        //end;
+
+    //Unsupported feature: Code Insertion on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //begin
+    /*
+    GuStdServices.TvUserPermissionCheckPage(CurrPage.ObjectId(false),GoPermissionType);
+    if GoPermissionType = GoPermissionType::read then begin
+      CurrPage.Editable(false);
+      GbPermissionEnabled := false;
+    end else begin
+      GbPermissionEnabled := true;
+    end;
+
+    if GcUserNo <> '' then begin
+      Rec.Reset;
+      FilterGroup(4);
+      Rec.SetRange(Rec."User No.",GcUserNo);
+      Rec.SetRange(Rec."Line No.",10000);
+      if not Rec.Find('-') then begin
+        Rec.Init;
+        Rec."User No." := GcUserNo;
+        Rec."Line No." := 10000;
+        Rec.Insert;
+      end;
+      FilterGroup(0);
+    end;
+    */
+    //end;
 
     procedure Def(PcUserNo: Code[50])
     begin

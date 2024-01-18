@@ -122,7 +122,7 @@ pageextension 50375 HISpageextension50375 extends "Time Account Group Card/T"
     //Variable type has not been exported.
 
     var
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
 
     var
         GoPermissionType: Option "read/write",read,blocked;
@@ -132,84 +132,84 @@ pageextension 50375 HISpageextension50375 extends "Time Account Group Card/T"
         TgError999: Label 'Modifying not allowed for this user';
 
 
-        //Unsupported feature: Code Modification on "OnClosePage".
+    //Unsupported feature: Code Modification on "OnClosePage".
 
-        //trigger OnClosePage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        GrVarRec.Reset;
-        if GrVarRec.Find('-') then begin
-          repeat
-            GrVarRec.DeleteAll;
-          until GrVarRec.Next = 0;
-        end;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        GrVarRec.Reset;
-        if GrVarRec.Find('-') then begin
-          GrVarRec.DeleteAll;
-        end;
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnDeleteRecord".
-
-        //trigger OnDeleteRecord(): Boolean
-        //begin
-        /*
-        if GoPermissionType = GoPermissionType::read then begin
-          Error(TgError999);
-        end;
-        */
-        //end;
+    //trigger OnClosePage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    GrVarRec.Reset;
+    if GrVarRec.Find('-') then begin
+      repeat
+        GrVarRec.DeleteAll;
+      until GrVarRec.Next = 0;
+    end;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    GrVarRec.Reset;
+    if GrVarRec.Find('-') then begin
+      GrVarRec.DeleteAll;
+    end;
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnModifyRecord".
+    //Unsupported feature: Code Insertion on "OnDeleteRecord".
 
-        //trigger OnModifyRecord(): Boolean
-        //begin
-        /*
-        if GoPermissionType = GoPermissionType::read then begin
-          Error(TgError999);
-        end;
-        */
-        //end;
+    //trigger OnDeleteRecord(): Boolean
+    //begin
+    /*
+    if GoPermissionType = GoPermissionType::read then begin
+      Error(TgError999);
+    end;
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnModifyRecord".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        GuStdServices.TvUserAccessCheck('F5056322');
+    //trigger OnModifyRecord(): Boolean
+    //begin
+    /*
+    if GoPermissionType = GoPermissionType::read then begin
+      Error(TgError999);
+    end;
+    */
+    //end;
 
-        if GcTAGrNo <> '' then begin
-          Reset;
-        #5..17
-          end;
-        end;
-        FilterGroup(0);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        GuStdServices.TvUserPermissionCheckPage(CurrPage.ObjectId(false),GoPermissionType);
-        if GoPermissionType = GoPermissionType::read then begin
-          CurrPage.Editable(false);
-          GbPermissionEnabled := false;
-        end else begin
-          GbPermissionEnabled := true;
-        end;
-        #2..20
-        */
-        //end;
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    GuStdServices.TvUserAccessCheck('F5056322');
+
+    if GcTAGrNo <> '' then begin
+      Reset;
+    #5..17
+      end;
+    end;
+    FilterGroup(0);
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    GuStdServices.TvUserPermissionCheckPage(CurrPage.ObjectId(false),GoPermissionType);
+    if GoPermissionType = GoPermissionType::read then begin
+      CurrPage.Editable(false);
+      GbPermissionEnabled := false;
+    end else begin
+      GbPermissionEnabled := true;
+    end;
+    #2..20
+    */
+    //end;
 
     procedure SetupCreate()
     begin

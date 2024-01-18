@@ -40,8 +40,8 @@ pageextension 50629 HISpageextension50629 extends "OPP Cash Book Journal"
 
                 trigger OnAction()
                 var
-                    irExcelMappingHeader: Record "Excel Mapping Header";
-                    iExcelMappingList: Page "Excel Mapping List";
+                    irExcelMappingHeader: Record "HISExcel Mapping Header";
+                    iExcelMappingList: Page "HISExcel Mapping List";
                 begin
                     // HIS200.DAKO++
                     irExcelMappingHeader.FilterGroup(0);

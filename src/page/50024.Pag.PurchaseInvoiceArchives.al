@@ -29,7 +29,7 @@ page 50024 "HISPurchase Invoice Archives"
     Editable = false;
     PageType = List;
     SourceTable = "Purchase Header Archive";
-    SourceTableView = WHERE ("Document Type" = CONST (Invoice));
+    SourceTableView = WHERE("Document Type" = CONST(Invoice));
 
     layout
     {
@@ -38,37 +38,19 @@ page 50024 "HISPurchase Invoice Archives"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
-                {
-                }
-                field("Version No."; "Version No.")
-                {
-                }
-                field("Date Archived"; "Date Archived")
-                {
-                }
-                field("Time Archived"; "Time Archived")
-                {
-                }
-                field("Archived By"; "Archived By")
-                {
-                }
-                field("Interaction Exist"; "Interaction Exist")
-                {
-                }
-                field("Buy-from Vendor No."; "Buy-from Vendor No.")
-                {
-                }
+                field("No."; "No.") { }
+                field("Version No."; "Version No.") { }
+                field("Date Archived"; "Date Archived") { }
+                field("Time Archived"; "Time Archived") { }
+                field("Archived By"; "Archived By") { }
+                field("Interaction Exist"; "Interaction Exist") { }
+                field("Buy-from Vendor No."; "Buy-from Vendor No.") { }
                 field("Order Address Code"; "Order Address Code")
                 {
                     Visible = false;
                 }
-                field("Buy-from Vendor Name"; "Buy-from Vendor Name")
-                {
-                }
-                field("Vendor Authorization No."; "Vendor Authorization No.")
-                {
-                }
+                field("Buy-from Vendor Name"; "Buy-from Vendor Name") { }
+                field("Vendor Authorization No."; "Vendor Authorization No.") { }
                 field("Buy-from Post Code"; "Buy-from Post Code")
                 {
                     Visible = false;
@@ -214,11 +196,11 @@ page 50024 "HISPurchase Invoice Archives"
                     Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Purch. Archive Comment Sheet";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  "Doc. No. Occurrence" = FIELD ("Doc. No. Occurrence"),
-                                  "Version No." = FIELD ("Version No.");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  "Doc. No. Occurrence" = FIELD("Doc. No. Occurrence"),
+                                  "Version No." = FIELD("Version No.");
                 }
             }
         }

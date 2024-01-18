@@ -14,12 +14,8 @@ page 50086 "HISUser Responsibilities"
                 {
                     Visible = false;
                 }
-                field("Responsibility Center"; "Responsibility Center")
-                {
-                }
-                field("Responsibility Center Name"; "Responsibility Center Name")
-                {
-                }
+                field("Responsibility Center"; "Responsibility Center") { }
+                field("Responsibility Center Name"; "Responsibility Center Name") { }
             }
         }
     }
@@ -31,8 +27,7 @@ page 50086 "HISUser Responsibilities"
     var
         gEditable: Boolean;
 
-    [Scope('Internal')]
-    procedure SetEditable(bEditable: Boolean)
+    internal procedure SetEditable(bEditable: Boolean)
     begin
         gEditable := bEditable;
         CurrPage.Editable(gEditable);

@@ -5,7 +5,7 @@ page 5050367 "HISCRK Rate Stage"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "CRK Rate Stage";
-    SourceTableView = SORTING ("TE Voucher Type", "Expenses Group", "TE Country", "Valid From", "Duration (Hours)", Distance, "Voucher Type Driving", "Regular Worktime", "Day Of Journey", "Time of Departure", "Kilometer Private Car Total", "Kilometer Staff Car Total", Step, "Travel Days", Difference, "Maximum Days");
+    SourceTableView = SORTING("TE Voucher Type", "Expenses Group", "TE Country", "Valid From", "Duration (Hours)", Distance, "Voucher Type Driving", "Regular Worktime", "Day Of Journey", "Time of Departure", "Kilometer Private Car Total", "Kilometer Staff Car Total", Step, "Travel Days", Difference, "Maximum Days");
 
     layout
     {
@@ -126,13 +126,11 @@ page 5050367 "HISCRK Rate Stage"
     {
     }
 
-    [Scope('Internal')]
-    procedure FillTable()
+    internal procedure FillTable()
     begin
     end;
 
-    [Scope('Internal')]
-    procedure Tableupdate()
+    internal procedure Tableupdate()
     begin
     end;
 }

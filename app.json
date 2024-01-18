@@ -100,9 +100,14 @@
       "publisher": "KUMAVISION AG",
       "version": "23.1.157.0",
       "id": "bff07a0c-ab47-4ad9-ba73-aceb7366d1a7"
+    },
+    {
+      "id": "1cfb3eb7-f5f1-4738-949e-c2931c31ccc8",
+      "name": "Aptean Advanced Workflow Base Application",
+      "publisher": "Aptean",
+      "version": "21.0.26.230311"
     }
-
-
+  
   ],
   "screenshots": [],
   "platform": "1.0.0.0",

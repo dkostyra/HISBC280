@@ -129,9 +129,9 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
             {
                 Caption = 'Budget Lines';
                 Provider = JobForecastLines;
-                SubPageLink = "Job Forecast No." = FIELD ("Job Forecast No."),
-                              "Job Forecast Line No." = FIELD ("Line No.");
-                SubPageView = SORTING ("Job Forecast No.", "Job Forecast Line No.", "Detail Line No.");
+                SubPageLink = "Job Forecast No." = FIELD("Job Forecast No."),
+                              "Job Forecast Line No." = FIELD("Line No.");
+                SubPageView = SORTING("Job Forecast No.", "Job Forecast Line No.", "Detail Line No.");
             }
         }
     }
@@ -166,8 +166,8 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
 
                 trigger OnAction()
                 var
-                    irExcelMapHeader: Record "Excel Mapping Header";
-                    iExcelMapList: Page "Excel Mapping List";
+                    irExcelMapHeader: Record "HISExcel Mapping Header";
+                    iExcelMapList: Page "HISExcel Mapping List";
                 begin
                     // HIS105.DAKO++
                     irExcelMapHeader.FilterGroup(0);
@@ -213,20 +213,20 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
         C_HIS_NoExcelMappingErr: Label 'No Excel Mapping Definitions found.';
 
 
-        //Unsupported feature: Code Insertion on "OnAfterGetRecord".
+    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //begin
-        /*
-        // HIS.DAKO++
-        StyleBudget := GetStyleText("Budget Status");
-        StyleAppointment := GetStyleText("Appointment Status");
-        StyleQuality := GetStyleText("Quality Status");
-        StyleResource := GetStyleText("Resource Status");
-        StyleRisk := GetStyleText("Risk Status");
-        // HIS.DAKO--
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //begin
+    /*
+    // HIS.DAKO++
+    StyleBudget := GetStyleText("Budget Status");
+    StyleAppointment := GetStyleText("Appointment Status");
+    StyleQuality := GetStyleText("Quality Status");
+    StyleResource := GetStyleText("Resource Status");
+    StyleRisk := GetStyleText("Risk Status");
+    // HIS.DAKO--
+    */
+    //end;
 
     local procedure GetStyleText(pStatus: Integer): Text[50]
     begin

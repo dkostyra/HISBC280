@@ -150,9 +150,7 @@ report 50100 "HISHLA - Order"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -2029,8 +2027,7 @@ report 50100 "HISHLA - Order"
         DocumentDispSingleInstance: Codeunit "Document Disp. SingleInstance";
         OutputMode: Option Default,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML;
 
-    [Scope('Internal')]
-    procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewArchiveDocument: Boolean; NewLogInteraction: Boolean)
+    internal procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewArchiveDocument: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
         ShowInternalInfo := NewShowInternalInfo;
@@ -2079,7 +2076,7 @@ report 50100 "HISHLA - Order"
     var
         rPurchLine: Record "Purchase Line";
         rWorkPackage: Record "Work Package";
-        rPSPLine: Record "PSA Job PSP Line";
+        rPSPLine: Record KVSPSAJobPSPLine;
     begin
         rPurchLine.SetRange("Document Type", pPurchHeader."Document Type");
         rPurchLine.SetRange("Document No.", pPurchHeader."No.");

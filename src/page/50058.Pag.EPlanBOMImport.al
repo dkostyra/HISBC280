@@ -29,12 +29,8 @@ page 50058 "HISEPlan BOM Import"
                         CurrPage.Update;
                     end;
                 }
-                field("Starting Date"; "Starting Date")
-                {
-                }
-                field("Function Group"; "Function Group")
-                {
-                }
+                field("Starting Date"; "Starting Date") { }
+                field("Function Group"; "Function Group") { }
                 field("Work Package Code"; "Work Package Code")
                 {
                     TableRelation = "Work Package".Code;
@@ -44,12 +40,8 @@ page 50058 "HISEPlan BOM Import"
                         CurrPage.Update;
                     end;
                 }
-                field("Work Package Mapped"; "Work Package Mapped")
-                {
-                }
-                field(PartNumber; PartNumber)
-                {
-                }
+                field("Work Package Mapped"; "Work Package Mapped") { }
+                field(PartNumber; PartNumber) { }
                 field(ErpNumber; ErpNumber)
                 {
 
@@ -58,9 +50,7 @@ page 50058 "HISEPlan BOM Import"
                         CurrPage.Update;
                     end;
                 }
-                field("Item Description"; "Item Description")
-                {
-                }
+                field("Item Description"; "Item Description") { }
                 field("Variant Code"; "Variant Code")
                 {
 
@@ -69,37 +59,19 @@ page 50058 "HISEPlan BOM Import"
                         CurrPage.Update;
                     end;
                 }
-                field(Amount; Amount)
-                {
-                }
-                field("Group Amount"; "Group Amount")
-                {
-                }
-                field("Total Group Quantity"; "Total Group Quantity")
-                {
-                }
-                field("Qty. Available"; "Qty. Available")
-                {
-                }
+                field(Amount; Amount) { }
+                field("Group Amount"; "Group Amount") { }
+                field("Total Group Quantity"; "Total Group Quantity") { }
+                field("Qty. Available"; "Qty. Available") { }
                 field("Take Over Qty."; "Take Over Qty.")
                 {
                     Editable = false;
                 }
-                field(Length; Length)
-                {
-                }
-                field(DeviceName; DeviceName)
-                {
-                }
-                field(Discontinued; Discontinued)
-                {
-                }
-                field(Direction; Direction)
-                {
-                }
-                field(Treated; Treated)
-                {
-                }
+                field(Length; Length) { }
+                field(DeviceName; DeviceName) { }
+                field(Discontinued; Discontinued) { }
+                field(Direction; Direction) { }
+                field(Treated; Treated) { }
                 field("Creation DateTime"; "Creation DateTime")
                 {
                     Visible = false;
@@ -112,38 +84,22 @@ page 50058 "HISEPlan BOM Import"
                 {
                     Visible = false;
                 }
-                field("Ship-to Vendor No."; "Ship-to Vendor No.")
-                {
-                }
-                field("Ship-to Vendor Address"; "Ship-to Vendor Address")
-                {
-                }
-                field("Ship-to Customer No."; "Ship-to Customer No.")
-                {
-                }
-                field("Ship-to Customer Address"; "Ship-to Customer Address")
-                {
-                }
-                field("Ship-to Job Address"; "Ship-to Job Address")
-                {
-                }
+                field("Ship-to Vendor No."; "Ship-to Vendor No.") { }
+                field("Ship-to Vendor Address"; "Ship-to Vendor Address") { }
+                field("Ship-to Customer No."; "Ship-to Customer No.") { }
+                field("Ship-to Customer Address"; "Ship-to Customer Address") { }
+                field("Ship-to Job Address"; "Ship-to Job Address") { }
                 field("Matching Budget Line found"; "Matching Budget Line found")
                 {
                     Editable = false;
                 }
-                field("No. of Check Entries"; "No. of Check Entries")
-                {
-                }
-                field("No. of Errors"; "No. of Errors")
-                {
-                }
+                field("No. of Check Entries"; "No. of Check Entries") { }
+                field("No. of Errors"; "No. of Errors") { }
                 field("Ignore Error"; "Ignore Error")
                 {
                     Visible = false;
                 }
-                field("Last Error"; "Last Error")
-                {
-                }
+                field("Last Error"; "Last Error") { }
             }
         }
     }
@@ -208,7 +164,7 @@ page 50058 "HISEPlan BOM Import"
                 PromotedCategory = "Report";
                 PromotedIsBig = true;
                 RunObject = Page "EPlan Log Entries";
-                RunPageView = SORTING ("Entry No.")
+                RunPageView = SORTING("Entry No.")
                               ORDER(Ascending);
             }
             action("Eplan Field Mapping")

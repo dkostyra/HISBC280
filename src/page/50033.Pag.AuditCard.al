@@ -26,36 +26,16 @@ page 50033 "HISAudit Card"
             group(General)
             {
                 Caption = 'General';
-                field("No."; Rec."No.")
-                {
-                }
-                field(Description; Rec.Description)
-                {
-                }
-                field("Audit Type Code"; Rec."Audit Type Code")
-                {
-                }
-                field("Audit Type"; Rec."Audit Type")
-                {
-                }
-                field("Audit Reference"; Rec."Audit Reference")
-                {
-                }
-                field("Reference Name"; Rec."Reference Name")
-                {
-                }
-                field("Job No."; Rec."Job No.")
-                {
-                }
-                field("Job Description"; Rec."Job Description")
-                {
-                }
-                field("Document Type"; Rec."Document Type")
-                {
-                }
-                field("Document No."; Rec."Document No.")
-                {
-                }
+                field("No."; Rec."No.") { }
+                field(Description; Rec.Description) { }
+                field("Audit Type Code"; Rec."Audit Type Code") { }
+                field("Audit Type"; Rec."Audit Type") { }
+                field("Audit Reference"; Rec."Audit Reference") { }
+                field("Reference Name"; Rec."Reference Name") { }
+                field("Job No."; Rec."Job No.") { }
+                field("Job Description"; Rec."Job Description") { }
+                field("Document Type"; Rec."Document Type") { }
+                field("Document No."; Rec."Document No.") { }
                 field(GetPostedDocNo; Rec.GetPostedDocNo)
                 {
                     Caption = 'Posted Invoice No.';
@@ -82,19 +62,13 @@ page 50033 "HISAudit Card"
                         end;
                     end;
                 }
-                field("Responsible Resource No."; Rec."Responsible Resource No.")
-                {
-                }
-                field(Status; Rec.Status)
-                {
-                }
+                field("Responsible Resource No."; Rec."Responsible Resource No.") { }
+                field(Status; Rec.Status) { }
                 field(Rating; Rec.Rating)
                 {
                     Editable = false;
                 }
-                field("Average Rating"; Rec."Average Rating")
-                {
-                }
+                field("Average Rating"; Rec."Average Rating") { }
             }
             part(AuditSubpage; "Audit Subpage")
             {
@@ -165,8 +139,8 @@ page 50033 "HISAudit Card"
 
                 trigger OnAction()
                 var
-                    irExcelMapHeader: Record "Excel Mapping Header";
-                    iExcelMapList: Page "Excel Mapping List";
+                    irExcelMapHeader: Record "HISExcel Mapping Header";
+                    iExcelMapList: Page "HISExcel Mapping List";
                 begin
                     // HIS114.DAKO++
                     Rec.FilterGroup(0);
@@ -292,7 +266,7 @@ page 50033 "HISAudit Card"
 
     local procedure IsOnlyBoolean(): Boolean
     var
-        AuditCode: Record "Audit Code";
+        AuditCode: Record "HISAudit Code";
     begin
         AuditCode.SetRange("Audit Type", Rec."Audit Type Code");
         AuditCode.SetRange("YesNo Question", false);

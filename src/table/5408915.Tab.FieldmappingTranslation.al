@@ -51,8 +51,7 @@ table 5408915 "HISFieldmapping Translation"
     {
     }
 
-    [Scope('Internal')]
-    procedure LookUpLanguage()
+    internal procedure LookUpLanguage()
     var
         WinLan: Record "Windows Language";
     begin

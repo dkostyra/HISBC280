@@ -27,9 +27,7 @@ page 5408941 "HISECMBridge Filter Select"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field(Description; Description)
-                {
-                }
+                field(Description; Description) { }
             }
         }
     }

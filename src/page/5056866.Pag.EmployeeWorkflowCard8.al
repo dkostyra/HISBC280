@@ -216,8 +216,7 @@ page 5056866 "HISEmployee Workflow Card/8"
         TgError998: Label 'Date invalid';
         TgError999: Label 'Modifying not allowed for this user';
 
-    [Scope('Internal')]
-    procedure NewLineNumber() RiLineNumber: Integer
+    internal procedure NewLineNumber() RiLineNumber: Integer
     begin
         RiLineNumber := 0;
         GrEmplWorkflowLine8.Reset;

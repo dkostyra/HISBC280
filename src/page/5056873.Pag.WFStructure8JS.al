@@ -86,8 +86,7 @@ page 5056873 "HISWF-Structure/8 JS"
         TgField018: Label 'Timeout Management';
         TgError999: Label 'Modifying not allowed for this user';
 
-    [Scope('Internal')]
-    procedure InitAddIn()
+    internal procedure InitAddIn()
     begin
         //InitAddIn
 
@@ -117,8 +116,7 @@ page 5056873 "HISWF-Structure/8 JS"
         CurrPage.AddIn.Create();
     end;
 
-    [Scope('Internal')]
-    procedure RunPage(index: Integer; data: Text)
+    internal procedure RunPage(index: Integer; data: Text)
     var
         LiPageID: Integer;
     begin

@@ -74,7 +74,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
 
                 trigger OnDrillDown()
                 var
-                    PSAJobBudgetLineLoc: Record "PSA Job Budget Line";
+                    PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
                 begin
                     //start psa08.ms
                     SetJobBudgetFilter(PSAJobBudgetLineLoc);
@@ -315,8 +315,8 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 Caption = 'Prices';
                 Image = Price;
                 RunObject = Page "Purchase Prices";
-                RunPageLink = "Item No." = FIELD ("No.");
-                RunPageView = SORTING ("Item No.");
+                RunPageLink = "Item No." = FIELD("No.");
+                RunPageView = SORTING("Item No.");
                 ToolTip = 'View or set up different prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
             }
             action("HISLine Discounts")
@@ -325,8 +325,8 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 Caption = 'Line Discounts';
                 Image = LineDiscount;
                 RunObject = Page "Purchase Line Discounts";
-                RunPageLink = "Item No." = FIELD ("No.");
-                RunPageView = SORTING ("Item No.");
+                RunPageLink = "Item No." = FIELD("No.");
+                RunPageView = SORTING("Item No.");
                 ToolTip = 'View or set up different discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
             }
         }
@@ -338,8 +338,8 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 Caption = 'Prices';
                 Image = Price;
                 RunObject = Page "Sales Prices";
-                RunPageLink = "Item No." = FIELD ("No.");
-                RunPageView = SORTING ("Item No.");
+                RunPageLink = "Item No." = FIELD("No.");
+                RunPageView = SORTING("Item No.");
                 ToolTip = 'View or set up different prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
             }
             action(HISSales_LineDiscounts)
@@ -348,9 +348,9 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 Caption = 'Line Discounts';
                 Image = LineDiscount;
                 RunObject = Page "Sales Line Discounts";
-                RunPageLink = Type = CONST (Item),
-                              Code = FIELD ("No.");
-                RunPageView = SORTING (Type, Code);
+                RunPageLink = Type = CONST(Item),
+                              Code = FIELD("No.");
+                RunPageView = SORTING(Type, Code);
                 ToolTip = 'View or set up different discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
             }
         }
@@ -370,109 +370,109 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         ConfirmDuplicate: Label 'Item with Description %1 or Vendor Item No. %2 already exists. Do you want to continue?';
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
-        //trigger OnAfterGetCurrRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CreateItemFromTemplate;
-        EnableControls;
-        if CRMIntegrationEnabled then begin
-        #4..16
-        EnabledApprovalWorkflowsExist := WorkflowManagement.EnabledWorkflowExist(DATABASE::Item,EventFilter);
+    //trigger OnAfterGetCurrRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    CreateItemFromTemplate;
+    EnableControls;
+    if CRMIntegrationEnabled then begin
+    #4..16
+    EnabledApprovalWorkflowsExist := WorkflowManagement.EnabledWorkflowExist(DATABASE::Item,EventFilter);
 
-        CurrPage.ItemAttributesFactbox.PAGE.LoadItemAttributesData("No.");
+    CurrPage.ItemAttributesFactbox.PAGE.LoadItemAttributesData("No.");
 
-        // START KFW027.stw
-        SetRecordIDInFactBoxes;
-        #23..26
-          CurrPage.ComplianceStatus.PAGE.SetRecordVariant(Rec);
-        end;
-        // stop zpe-002.mkl
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..19
-        NoOfDuplicates := CalcDuplicates;
-        #20..29
-        */
-        //end;
-
-
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
-
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // start KFW026.dde
-        ActivateFields;
-        // stop KFW026.dde
-
-        // start KFW026.dde + KFW025.wme
-        if Maintenance = Maintenance::"Maintenance Completed" then begin
-          CurrPage.Editable(false);
-        end else begin
-          CurrPage.Editable(true);
-        end;
-        // stop KFW026.dde + KFW025.wme
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..5
-        CurrPage.Editable := Maintenance <> Maintenance::"Maintenance Completed";
-        // stop KFW026.dde + KFW025.wme
-
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        */
-        //end;
+    // START KFW027.stw
+    SetRecordIDInFactBoxes;
+    #23..26
+      CurrPage.ComplianceStatus.PAGE.SetRecordVariant(Rec);
+    end;
+    // stop zpe-002.mkl
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..19
+    NoOfDuplicates := CalcDuplicates;
+    #20..29
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    // start KFW026.dde
+    ActivateFields;
+    // stop KFW026.dde
+
+    // start KFW026.dde + KFW025.wme
+    if Maintenance = Maintenance::"Maintenance Completed" then begin
+      CurrPage.Editable(false);
+    end else begin
+      CurrPage.Editable(true);
+    end;
+    // stop KFW026.dde + KFW025.wme
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..5
+    CurrPage.Editable := Maintenance <> Maintenance::"Maintenance Completed";
+    // stop KFW026.dde + KFW025.wme
+
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
-        EnableControls;
-        SetNoFieldVisible;
-        #4..11
-        // start zpe-002.mkl
-        IsComplianceActive := ModuleMgtZPE.IsComplianceActive;
-        // stop zpe-002.mkl
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..14
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Item,2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::Item,1);
-        // STO PECM001.stw
-        */
-        //end;
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
+    EnableControls;
+    SetNoFieldVisible;
+    #4..11
+    // start zpe-002.mkl
+    IsComplianceActive := ModuleMgtZPE.IsComplianceActive;
+    // stop zpe-002.mkl
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..14
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Item,2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::Item,1);
+    // STO PECM001.stw
+    */
+    //end;
 }
 

@@ -190,9 +190,9 @@ table 71157 "HISInvoice Receipt"
         {
             Caption = 'Document No.';
             Editable = false;
-            TableRelation = IF ("Creation Type" = CONST (Invoice)) "Purchase Header"."No." WHERE ("Document Type" = CONST (Invoice))
+            TableRelation = IF ("Creation Type" = CONST(Invoice)) "Purchase Header"."No." WHERE("Document Type" = CONST(Invoice))
             ELSE
-            IF ("Creation Type" = CONST ("Credit Memo")) "Purchase Header"."No." WHERE ("Document Type" = CONST ("Credit Memo"));
+            IF ("Creation Type" = CONST("Credit Memo")) "Purchase Header"."No." WHERE("Document Type" = CONST("Credit Memo"));
             //This property is currently not supported
             //TestTableRelation = false;
         }
@@ -200,9 +200,9 @@ table 71157 "HISInvoice Receipt"
         {
             Caption = 'Posted Document No.';
             Editable = false;
-            TableRelation = IF ("Creation Type" = CONST (Invoice)) "Purch. Inv. Header"."No."
+            TableRelation = IF ("Creation Type" = CONST(Invoice)) "Purch. Inv. Header"."No."
             ELSE
-            IF ("Creation Type" = CONST ("Credit Memo")) "Purch. Cr. Memo Hdr."."No.";
+            IF ("Creation Type" = CONST("Credit Memo")) "Purch. Cr. Memo Hdr."."No.";
             //This property is currently not supported
             //TestTableRelation = false;
         }
@@ -242,7 +242,7 @@ table 71157 "HISInvoice Receipt"
         {
             Caption = 'Journal Batch Name';
             Editable = false;
-            TableRelation = "Gen. Journal Batch".Name WHERE ("Journal Template Name" = FIELD ("Journal Template Name"));
+            TableRelation = "Gen. Journal Batch".Name WHERE("Journal Template Name" = FIELD("Journal Template Name"));
         }
         field(18; "Creation Type"; Option)
         {
@@ -294,8 +294,8 @@ table 71157 "HISInvoice Receipt"
         }
         field(24; Comment; Boolean)
         {
-            CalcFormula = Exist ("Purch. Comment Line" WHERE ("Document Type" = CONST ("Invoice Receipt"),
-                                                             "No." = FIELD ("No.")));
+            CalcFormula = Exist("Purch. Comment Line" WHERE("Document Type" = CONST("Invoice Receipt"),
+                                                             "No." = FIELD("No.")));
             Caption = 'Comment';
             Editable = false;
             FieldClass = FlowField;
@@ -304,13 +304,13 @@ table 71157 "HISInvoice Receipt"
         {
             CaptionClass = '1,1,1';
             Caption = 'Global Dimension 1 Code';
-            TableRelation = "Dimension Value".Code WHERE ("Global Dimension No." = CONST (1));
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
         }
         field(26; "Global Dimension 2 Code"; Code[20])
         {
             CaptionClass = '1,1,2';
             Caption = 'Global Dimension 2 Code';
-            TableRelation = "Dimension Value".Code WHERE ("Global Dimension No." = CONST (2));
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
         }
         field(27; "Entry Date"; Date)
         {
@@ -485,8 +485,7 @@ table 71157 "HISInvoice Receipt"
         DimMgt: Codeunit DimensionManagement;
         DocDate: Date;
 
-    [Scope('Internal')]
-    procedure AssistEdit(OldInvReceipt: Record "Invoice Receipt"): Boolean
+    internal procedure AssistEdit(OldInvReceipt: Record "Invoice Receipt"): Boolean
     begin
         PurchSetup.Get;
         PurchSetup.TestField("Invoice Receipt Nos.");
@@ -498,8 +497,7 @@ table 71157 "HISInvoice Receipt"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure Navigate()
+    internal procedure Navigate()
     var
         NavigatePage: Page Navigate;
     begin
@@ -507,8 +505,7 @@ table 71157 "HISInvoice Receipt"
         NavigatePage.Run;
     end;
 
-    [Scope('Internal')]
-    procedure CreateDim(Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20]; Type3: Integer; No3: Code[20]; Type4: Integer; No4: Code[20]; Type5: Integer; No5: Code[20])
+    internal procedure CreateDim(Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20]; Type3: Integer; No3: Code[20]; Type4: Integer; No4: Code[20]; Type5: Integer; No5: Code[20])
     var
         SourceCodeSetup: Record "Source Code Setup";
         TableID: array[10] of Integer;
@@ -551,8 +548,7 @@ table 71157 "HISInvoice Receipt"
         // Stop GL02.sst
     end;
 
-    [Scope('Internal')]
-    procedure ShowDimensions()
+    internal procedure ShowDimensions()
     var
         OldDimSetID: Integer;
     begin

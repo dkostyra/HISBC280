@@ -63,21 +63,11 @@ page 5408907 "HISECMBridge Setup"
             group(General)
             {
                 Caption = 'General';
-                field("Archiving Active"; "Archiving Active")
-                {
-                }
-                field(URL; URL)
-                {
-                }
-                field("Enhanced Security"; "Enhanced Security")
-                {
-                }
-                field("Primary Language"; "Primary Language")
-                {
-                }
-                field("Company Name"; "Company Name")
-                {
-                }
+                field("Archiving Active"; "Archiving Active") { }
+                field(URL; URL) { }
+                field("Enhanced Security"; "Enhanced Security") { }
+                field("Primary Language"; "Primary Language") { }
+                field("Company Name"; "Company Name") { }
                 field(InstanceId; InstanceId)
                 {
                     Visible = false;
@@ -86,15 +76,9 @@ page 5408907 "HISECMBridge Setup"
             group(Authentication)
             {
                 Caption = 'Authentication';
-                field("NAV Authentication"; "NAV Authentication")
-                {
-                }
-                field("Use Windows User"; "Use Windows User")
-                {
-                }
-                field("Login on NAV Start"; "Login on NAV Start")
-                {
-                }
+                field("NAV Authentication"; "NAV Authentication") { }
+                field("Use Windows User"; "Use Windows User") { }
+                field("Login on NAV Start"; "Login on NAV Start") { }
                 field("NAV Authentication Simple"; "NAV Authentication Simple")
                 {
                     Description = 'KVS New';
@@ -114,34 +98,18 @@ page 5408907 "HISECMBridge Setup"
                 {
                     Visible = false;
                 }
-                field("Fileplan Expansion Level"; "Fileplan Expansion Level")
-                {
-                }
-                field("Fileplan Counter"; "Fileplan Counter")
-                {
-                }
-                field(AllowDocsOnlyAtLeaveLevel; AllowDocsOnlyAtLeaveLevel)
-                {
-                }
-                field(DisassembleEMail; DisassembleEMail)
-                {
-                }
-                field("Primary Key"; "Primary Key")
-                {
-                }
+                field("Fileplan Expansion Level"; "Fileplan Expansion Level") { }
+                field("Fileplan Counter"; "Fileplan Counter") { }
+                field(AllowDocsOnlyAtLeaveLevel; AllowDocsOnlyAtLeaveLevel) { }
+                field(DisassembleEMail; DisassembleEMail) { }
+                field("Primary Key"; "Primary Key") { }
             }
             group("Document Processing")
             {
                 Caption = 'Document Processing';
-                field(InternalDocumentProcessing; InternalDocumentProcessing)
-                {
-                }
-                field(PrintPath; PrintPath)
-                {
-                }
-                field(DatabaseCode; DatabaseCode)
-                {
-                }
+                field(InternalDocumentProcessing; InternalDocumentProcessing) { }
+                field(PrintPath; PrintPath) { }
+                field(DatabaseCode; DatabaseCode) { }
             }
             group("Scan Defaults")
             {
@@ -150,77 +118,35 @@ page 5408907 "HISECMBridge Setup"
                 {
                     Enabled = false;
                 }
-                field(ScanType; ScanType)
-                {
-                }
-                field(ScanResolution; ScanResolution)
-                {
-                }
-                field(ScanEnterFilename; ScanEnterFilename)
-                {
-                }
+                field(ScanType; ScanType) { }
+                field(ScanResolution; ScanResolution) { }
+                field(ScanEnterFilename; ScanEnterFilename) { }
             }
             group("SAPERION Direct Access General")
             {
                 Caption = 'SAPERION Direct Access General';
-                field("SAPERION Direct Access Active"; "SAPERION Direct Access Active")
-                {
-                }
-                field(License; License)
-                {
-                }
-                field("Company Name Direct Access"; "Company Name Direct Access")
-                {
-                }
-                field("Barcode Nos."; "Barcode Nos.")
-                {
-                }
-                field("Document Nos."; "Document Nos.")
-                {
-                }
-                field("Data Separator"; "Data Separator")
-                {
-                }
-                field("Hide Structure Window"; "Hide Structure Window")
-                {
-                }
-                field(PDFPath; PDFPath)
-                {
-                }
-                field("CSF Path"; "CSF Path")
-                {
-                }
-                field("Saperion Printer"; "Saperion Printer")
-                {
-                }
+                field("SAPERION Direct Access Active"; "SAPERION Direct Access Active") { }
+                field(License; License) { }
+                field("Company Name Direct Access"; "Company Name Direct Access") { }
+                field("Barcode Nos."; "Barcode Nos.") { }
+                field("Document Nos."; "Document Nos.") { }
+                field("Data Separator"; "Data Separator") { }
+                field("Hide Structure Window"; "Hide Structure Window") { }
+                field(PDFPath; PDFPath) { }
+                field("CSF Path"; "CSF Path") { }
+                field("Saperion Printer"; "Saperion Printer") { }
             }
             group("SAPERION Direct Access Document printing control")
             {
                 Caption = 'SAPERION Direct Access Document printing control';
-                field(ArchivePostedInvoice; ArchivePostedInvoice)
-                {
-                }
-                field(FieldMapNoInv; FieldMapNoInv)
-                {
-                }
-                field(ArchivePostedShipment; ArchivePostedShipment)
-                {
-                }
-                field(FieldMapNoShip; FieldMapNoShip)
-                {
-                }
-                field(ArchivePostedCrMemo; ArchivePostedCrMemo)
-                {
-                }
-                field(FieldMapNoCrMemo; FieldMapNoCrMemo)
-                {
-                }
-                field(ArchivePostedRetReceipt; ArchivePostedRetReceipt)
-                {
-                }
-                field(FieldMapNoRetReceipt; FieldMapNoRetReceipt)
-                {
-                }
+                field(ArchivePostedInvoice; ArchivePostedInvoice) { }
+                field(FieldMapNoInv; FieldMapNoInv) { }
+                field(ArchivePostedShipment; ArchivePostedShipment) { }
+                field(FieldMapNoShip; FieldMapNoShip) { }
+                field(ArchivePostedCrMemo; ArchivePostedCrMemo) { }
+                field(FieldMapNoCrMemo; FieldMapNoCrMemo) { }
+                field(ArchivePostedRetReceipt; ArchivePostedRetReceipt) { }
+                field(FieldMapNoRetReceipt; FieldMapNoRetReceipt) { }
                 field(FieldMapInvLedgerEntriesQry; FieldMapInvLedgerEntriesQry)
                 {
                     Description = 'KVS NEw';
@@ -350,55 +276,25 @@ page 5408907 "HISECMBridge Setup"
             group("Fieldmappings Hörmann")
             {
                 Caption = 'Fieldmappings Hörmann';
-                field(FieldMapInvLedgerEntries; FieldMapInvLedgerEntries)
-                {
-                }
-                field("Archive Post. Ledg. Entries"; "Archive Post. Ledg. Entries")
-                {
-                }
-                field("Barcode Travel Document"; "Barcode Travel Document")
-                {
-                }
-                field(FieldMapInvIncDoc; FieldMapInvIncDoc)
-                {
-                }
-                field(FieldMapCrMemoIncDoc; FieldMapCrMemoIncDoc)
-                {
-                }
-                field(FieldMapPurchInvPosting; FieldMapPurchInvPosting)
-                {
-                }
-                field(FieldMapPurchCrMemoPosting; FieldMapPurchCrMemoPosting)
-                {
-                }
-                field(FieldMapCustBarFlag; FieldMapCustBarFlag)
-                {
-                }
-                field(FieldMapVendorBarFlag; FieldMapVendorBarFlag)
-                {
-                }
-                field(FieldMapPurchPDFInvPosting; FieldMapPurchPDFInvPosting)
-                {
-                }
-                field(FieldMapPurchPDFCMPosting; FieldMapPurchPDFCMPosting)
-                {
-                }
-                field(FieldMapPurchPDFInvPosting2; FieldMapPurchPDFInvPosting2)
-                {
-                }
-                field(FieldMapPurchPDFCMPosting2; FieldMapPurchPDFCMPosting2)
-                {
-                }
+                field(FieldMapInvLedgerEntries; FieldMapInvLedgerEntries) { }
+                field("Archive Post. Ledg. Entries"; "Archive Post. Ledg. Entries") { }
+                field("Barcode Travel Document"; "Barcode Travel Document") { }
+                field(FieldMapInvIncDoc; FieldMapInvIncDoc) { }
+                field(FieldMapCrMemoIncDoc; FieldMapCrMemoIncDoc) { }
+                field(FieldMapPurchInvPosting; FieldMapPurchInvPosting) { }
+                field(FieldMapPurchCrMemoPosting; FieldMapPurchCrMemoPosting) { }
+                field(FieldMapCustBarFlag; FieldMapCustBarFlag) { }
+                field(FieldMapVendorBarFlag; FieldMapVendorBarFlag) { }
+                field(FieldMapPurchPDFInvPosting; FieldMapPurchPDFInvPosting) { }
+                field(FieldMapPurchPDFCMPosting; FieldMapPurchPDFCMPosting) { }
+                field(FieldMapPurchPDFInvPosting2; FieldMapPurchPDFInvPosting2) { }
+                field(FieldMapPurchPDFCMPosting2; FieldMapPurchPDFCMPosting2) { }
                 field(FieldMapAdvPlanContract; FieldMapAdvPlanContract)
                 {
                     Caption = 'FieldMap AdvPlan Contract';
                 }
-                field(FieldMapAdvPlanInvoice; FieldMapAdvPlanInvoice)
-                {
-                }
-                field(FieldMapGlobalSearch; FieldMapGlobalSearch)
-                {
-                }
+                field(FieldMapAdvPlanInvoice; FieldMapAdvPlanInvoice) { }
+                field(FieldMapGlobalSearch; FieldMapGlobalSearch) { }
             }
             group("Group for role center")
             {

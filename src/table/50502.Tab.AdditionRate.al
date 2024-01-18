@@ -98,7 +98,7 @@ table 50502 "HISAddition Rate"
         }
         field(90000; "Job No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Addition Rate"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("Addition Rate"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Editable = false;
             FieldClass = FlowField;
@@ -194,8 +194,7 @@ table 50502 "HISAddition Rate"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure UpdateDefaultRate()
+    internal procedure UpdateDefaultRate()
     var
         AdditionRateLoc: Record "Addition Rate";
     begin

@@ -437,8 +437,8 @@ pageextension 50038 HISpageextension50038 extends "Job List"
                     Description = 'HIS New';
                     Image = InsuranceRegisters;
                     RunObject = Page "Guarantee Statement List";
-                    RunPageLink = "Job No." = FIELD (FILTER ("No."));
-                    RunPageView = SORTING ("No.");
+                    RunPageLink = "Job No." = FIELD(FILTER("No."));
+                    RunPageView = SORTING("No.");
                 }
                 action(HISLinkedJobs)
                 {
@@ -470,8 +470,8 @@ pageextension 50038 HISpageextension50038 extends "Job List"
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
                     RunObject = Page "Job Addition Rates";
-                    RunPageLink = "Job No." = FIELD ("No.");
-                    RunPageView = SORTING ("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
+                    RunPageLink = "Job No." = FIELD("No.");
+                    RunPageView = SORTING("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
                     Visible = false;
                 }
             }
@@ -519,8 +519,8 @@ pageextension 50038 HISpageextension50038 extends "Job List"
 
                     trigger OnAction()
                     var
-                        irExcelMapHeader: Record "Excel Mapping Header";
-                        iExcelMapList: Page "Excel Mapping List";
+                        irExcelMapHeader: Record "HISExcel Mapping Header";
+                        iExcelMapList: Page "HISExcel Mapping List";
                     begin
                         // HIS105.DAKO++
                         FilterGroup(0);
@@ -660,16 +660,16 @@ pageextension 50038 HISpageextension50038 extends "Job List"
         HLGFieldVisible: Boolean;
 
 
-        //Unsupported feature: Code Insertion on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //begin
-        /*
-        // HIS.DAKO++
-        SetHLGFieldsVisible;
-        // HIS.DAKO--
-        */
-        //end;
+    //trigger OnOpenPage()
+    //begin
+    /*
+    // HIS.DAKO++
+    SetHLGFieldsVisible;
+    // HIS.DAKO--
+    */
+    //end;
 
     local procedure _HIS_()
     begin

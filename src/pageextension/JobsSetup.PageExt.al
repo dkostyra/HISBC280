@@ -1,4 +1,4 @@
-pageextension 50088 HISpageextension50088 extends "Jobs Setup"
+pageextension 50088 HISJobsSetup extends "Jobs Setup"
 {
     // ---------------------------------------------------------------
     // KUMAVISION
@@ -90,23 +90,17 @@ pageextension 50088 HISpageextension50088 extends "Jobs Setup"
                 {
                     Description = 'HIS';
                 }
-                field("HISAdv. Payment Term from Job"; "Adv. Payment Term from Job")
-                {
-                }
+                field("HISAdv. Payment Term from Job"; "Adv. Payment Term from Job") { }
                 field("HISUse HLG Job Fields"; "Use HLG Job Fields")
                 {
                     Description = 'HIS';
                 }
-                field("HISNo Quote Check Job finish"; "No Quote Check Job finish")
-                {
-                }
+                field("HISNo Quote Check Job finish"; "No Quote Check Job finish") { }
                 field("HISAbsence repl. from last abs."; "Absence repl. from last abs.")
                 {
                     Description = 'HIS';
                 }
-                field("HISGoldEd Job Template Code"; "GoldEd Job Template Code")
-                {
-                }
+                field("HISGoldEd Job Template Code"; "GoldEd Job Template Code") { }
             }
         }
     }

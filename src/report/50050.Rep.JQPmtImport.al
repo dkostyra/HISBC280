@@ -46,8 +46,7 @@ report 50050 "HISJQ Pmt. Import"
         OPPTriggerMgt: Codeunit "OPP Trigger Management";
         Text001: Label '%1: No such Directory.';
 
-    [Scope('Internal')]
-    procedure ImportDirectories(SetupDir: Boolean; RecNo: Integer)
+    internal procedure ImportDirectories(SetupDir: Boolean; RecNo: Integer)
     var
         PmtImportDir: Record "OPP Pmt. Import Directory";
         LicInfo: Codeunit "OPP License Information";

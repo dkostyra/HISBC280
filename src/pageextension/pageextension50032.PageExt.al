@@ -113,7 +113,7 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
 
                 trigger OnAction()
                 var
-                    rEq: Record Equipment;
+                    rEq: Record HISEquipment;
                     txtConfEqNew: Label 'Do you want to create a new Equipment Card for %1 %2?';
                 begin
                     // HIS390.DAKO++

@@ -36,9 +36,7 @@ pageextension 50217 HISpageextension50217 extends "Posted Job Shipment"
                 {
                     Description = 'KVS New';
                 }
-                field("HISShipment Date"; "Shipment Date")
-                {
-                }
+                field("HISShipment Date"; "Shipment Date") { }
                 field("HISYour order"; "Your order")
                 {
                     Description = 'KVS New';
@@ -56,8 +54,8 @@ pageextension 50217 HISpageextension50217 extends "Posted Job Shipment"
             {
                 Caption = 'Pallet allocation';
                 Description = 'KVS New';
-                SubPageLink = "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("No.");
+                SubPageLink = "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("No.");
             }
         }
     }
