@@ -17,9 +17,7 @@ page 50210 "HISSanction Data Protocol"
         {
             repeater(Group)
             {
-                field("Transaction No."; "Transaction No.")
-                {
-                }
+                field("Transaction No."; "Transaction No.") { }
                 field("Date/Time"; "Date/Time")
                 {
                     Editable = false;
@@ -32,18 +30,10 @@ page 50210 "HISSanction Data Protocol"
                 {
                     Editable = false;
                 }
-                field("Out. Name"; "Out. Name")
-                {
-                }
-                field("Out. City"; "Out. City")
-                {
-                }
-                field("Out. Country Code"; "Out. Country Code")
-                {
-                }
-                field("Out. Address"; "Out. Address")
-                {
-                }
+                field("Out. Name"; "Out. Name") { }
+                field("Out. City"; "Out. City") { }
+                field("Out. Country Code"; "Out. Country Code") { }
+                field("Out. Address"; "Out. Address") { }
                 field("Inc. Response"; "Inc. Response")
                 {
                     Editable = false;
@@ -56,12 +46,8 @@ page 50210 "HISSanction Data Protocol"
                 {
                     Editable = false;
                 }
-                field("Release Reason"; "Release Reason")
-                {
-                }
-                field("Release given"; "Release given")
-                {
-                }
+                field("Release Reason"; "Release Reason") { }
+                field("Release given"; "Release given") { }
                 field("Release given by"; "Release given by")
                 {
                     Editable = false;
@@ -198,8 +184,8 @@ page 50210 "HISSanction Data Protocol"
                     RecRefLoc.Open(DATABASE::Vendor);
                 end;
             else begin
-                    exit;
-                end;
+                exit;
+            end;
         end;
         FieldRefLoc := RecRefLoc.Field(1);
 

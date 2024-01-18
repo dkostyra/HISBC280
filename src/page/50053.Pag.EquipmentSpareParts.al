@@ -9,8 +9,8 @@ page 50053 "HISEquipment Spare Parts"
 
     PageType = List;
     SourceTable = "Equipment Spare Part";
-    SourceTableView = SORTING ("Equipment No.", Code)
-                      WHERE ("Equipment No." = CONST (0));
+    SourceTableView = SORTING("Equipment No.", Code)
+                      WHERE("Equipment No." = CONST(0));
 
     layout
     {
@@ -18,12 +18,8 @@ page 50053 "HISEquipment Spare Parts"
         {
             repeater(Group)
             {
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
             }
         }
     }

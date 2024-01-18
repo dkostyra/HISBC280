@@ -115,9 +115,7 @@ report 50211 "HISPurchase - Quote HIS"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -1207,8 +1205,7 @@ report 50211 "HISPurchase - Quote HIS"
         _PSA_: Boolean;
         JobNoCaptionLbl: Label 'Job No.';
 
-    [Scope('Internal')]
-    procedure IntializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewArchiveDocument: Boolean; NewLogInteraction: Boolean)
+    internal procedure IntializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewArchiveDocument: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
         ShowInternalInfo := NewShowInternalInfo;

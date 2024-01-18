@@ -23,7 +23,7 @@ table 5056458 "HISAbsent Days Workflow Line/8"
         }
         field(110; "Approver Name"; Text[50])
         {
-            CalcFormula = Lookup ("Employee/T".Name WHERE ("No." = FIELD ("Approver No.")));
+            CalcFormula = Lookup("Employee/T".Name WHERE("No." = FIELD("Approver No.")));
             Caption = 'Approver Name';
             Editable = false;
             FieldClass = FlowField;
@@ -126,6 +126,6 @@ table 5056458 "HISAbsent Days Workflow Line/8"
 
     var
         GuStdServices: Codeunit "StandardServices/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
 }
 

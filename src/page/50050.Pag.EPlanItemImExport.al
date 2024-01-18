@@ -29,15 +29,9 @@ page 50050 "HISEPlan Item Im-/Export"
                         CurrPage.Update;
                     end;
                 }
-                field("Vendor Item No."; "Vendor Item No.")
-                {
-                }
-                field("Description 2"; "Description 2")
-                {
-                }
-                field("Vendor Short"; "Vendor Short")
-                {
-                }
+                field("Vendor Item No."; "Vendor Item No.") { }
+                field("Description 2"; "Description 2") { }
+                field("Vendor Short"; "Vendor Short") { }
                 field(Vendor; Vendor)
                 {
 
@@ -46,21 +40,11 @@ page 50050 "HISEPlan Item Im-/Export"
                         CurrPage.Update;
                     end;
                 }
-                field("EPlan Description"; "EPlan Description")
-                {
-                }
-                field("EPlan Description ENU"; "EPlan Description ENU")
-                {
-                }
-                field("Eplan Description 2"; "Eplan Description 2")
-                {
-                }
-                field("Eplan Description 2 ENU"; "Eplan Description 2 ENU")
-                {
-                }
-                field("Spare Part"; "Spare Part")
-                {
-                }
+                field("EPlan Description"; "EPlan Description") { }
+                field("EPlan Description ENU"; "EPlan Description ENU") { }
+                field("Eplan Description 2"; "Eplan Description 2") { }
+                field("Eplan Description 2 ENU"; "Eplan Description 2 ENU") { }
+                field("Spare Part"; "Spare Part") { }
                 field("Unit of Measure"; "Unit of Measure")
                 {
 
@@ -69,21 +53,11 @@ page 50050 "HISEPlan Item Im-/Export"
                         CurrPage.Update;
                     end;
                 }
-                field(Blocked; Blocked)
-                {
-                }
-                field("No. of Errors"; "No. of Errors")
-                {
-                }
-                field("Ignore Error"; "Ignore Error")
-                {
-                }
-                field(Direction; Direction)
-                {
-                }
-                field(Treated; Treated)
-                {
-                }
+                field(Blocked; Blocked) { }
+                field("No. of Errors"; "No. of Errors") { }
+                field("Ignore Error"; "Ignore Error") { }
+                field(Direction; Direction) { }
+                field(Treated; Treated) { }
             }
         }
     }
@@ -188,7 +162,7 @@ page 50050 "HISEPlan Item Im-/Export"
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Category4;
                 RunObject = Page "EPlan Log Entries";
-                RunPageView = SORTING ("Entry No.")
+                RunPageView = SORTING("Entry No.")
                               ORDER(Ascending);
             }
             action("Eplan Field Mapping")

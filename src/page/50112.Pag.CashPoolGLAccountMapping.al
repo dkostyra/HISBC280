@@ -18,18 +18,10 @@ page 50112 "CashPool G/L Account Mapping"
             }
             repeater(Group)
             {
-                field("G/L Account Request"; "G/L Account Request")
-                {
-                }
-                field("G/L Account Request Name"; "G/L Account Request Name")
-                {
-                }
-                field("G/L Account Liability"; "G/L Account Liability")
-                {
-                }
-                field("G/L Account Liability Name"; "G/L Account Liability Name")
-                {
-                }
+                field("G/L Account Request"; "G/L Account Request") { }
+                field("G/L Account Request Name"; "G/L Account Request Name") { }
+                field("G/L Account Liability"; "G/L Account Liability") { }
+                field("G/L Account Liability Name"; "G/L Account Liability Name") { }
                 field("Request Balance"; CalcRequestBalance)
                 {
                     Caption = 'Request Balance';

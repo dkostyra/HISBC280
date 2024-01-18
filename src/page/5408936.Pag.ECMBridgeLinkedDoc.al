@@ -24,18 +24,10 @@ page 5408936 "HISECMBridge Linked Doc"
         {
             repeater(Group)
             {
-                field(JobNo; JobNo)
-                {
-                }
-                field(LineNo; LineNo)
-                {
-                }
-                field(Type; Type)
-                {
-                }
-                field(ID; ID)
-                {
-                }
+                field(JobNo; JobNo) { }
+                field(LineNo; LineNo) { }
+                field(Type; Type) { }
+                field(ID; ID) { }
             }
         }
     }

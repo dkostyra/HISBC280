@@ -10,7 +10,7 @@ page 50030 "HISEquipment List"
     ModifyAllowed = true;
     PageType = List;
     SourceTable = Equipment;
-    SourceTableView = SORTING ("Equipment No.");
+    SourceTableView = SORTING("Equipment No.");
 
     layout
     {
@@ -18,40 +18,20 @@ page 50030 "HISEquipment List"
         {
             repeater(Group)
             {
-                field("Equipment No."; "Equipment No.")
-                {
-                }
-                field(Type; Type)
-                {
-                }
-                field("No."; "No.")
-                {
-                }
+                field("Equipment No."; "Equipment No.") { }
+                field(Type; Type) { }
+                field("No."; "No.") { }
                 field("Resource Name"; "Resource Name")
                 {
                     Visible = false;
                 }
-                field("Dimension Code"; "Dimension Code")
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field("Serial No."; "Serial No.")
-                {
-                }
-                field(Manufacturer; Manufacturer)
-                {
-                }
-                field("Serial No. Manufacturer"; "Serial No. Manufacturer")
-                {
-                }
-                field("Tool Type"; "Tool Type")
-                {
-                }
-                field(Model; Model)
-                {
-                }
+                field("Dimension Code"; "Dimension Code") { }
+                field(Description; Description) { }
+                field("Serial No."; "Serial No.") { }
+                field(Manufacturer; Manufacturer) { }
+                field("Serial No. Manufacturer"; "Serial No. Manufacturer") { }
+                field("Tool Type"; "Tool Type") { }
+                field(Model; Model) { }
                 field("Category Code"; "Category Code")
                 {
                     Editable = false;
@@ -61,48 +41,20 @@ page 50030 "HISEquipment List"
                     Editable = false;
                     Visible = false;
                 }
-                field("Location Code"; "Location Code")
-                {
-                }
-                field("Belongs to Equipment No."; "Belongs to Equipment No.")
-                {
-                }
-                field(Responsible; Responsible)
-                {
-                }
-                field("Responsible Name"; "Responsible Name")
-                {
-                }
-                field("Responsible from"; "Responsible from")
-                {
-                }
-                field("Responsible to"; "Responsible to")
-                {
-                }
-                field("Agiles Substitute No."; "Agiles Substitute No.")
-                {
-                }
-                field("Agiles Substitute Name"; "Agiles Substitute Name")
-                {
-                }
-                field("Cost Center Code"; "Cost Center Code")
-                {
-                }
-                field("Test Mandatory"; "Test Mandatory")
-                {
-                }
-                field("Test Overdue"; "Test Overdue")
-                {
-                }
-                field("Latest Test Date"; "Latest Test Date")
-                {
-                }
-                field("Latest Test Result"; "Latest Test Result")
-                {
-                }
-                field("Next Test Date"; "Next Test Date")
-                {
-                }
+                field("Location Code"; "Location Code") { }
+                field("Belongs to Equipment No."; "Belongs to Equipment No.") { }
+                field(Responsible; Responsible) { }
+                field("Responsible Name"; "Responsible Name") { }
+                field("Responsible from"; "Responsible from") { }
+                field("Responsible to"; "Responsible to") { }
+                field("Agiles Substitute No."; "Agiles Substitute No.") { }
+                field("Agiles Substitute Name"; "Agiles Substitute Name") { }
+                field("Cost Center Code"; "Cost Center Code") { }
+                field("Test Mandatory"; "Test Mandatory") { }
+                field("Test Overdue"; "Test Overdue") { }
+                field("Latest Test Date"; "Latest Test Date") { }
+                field("Latest Test Result"; "Latest Test Result") { }
+                field("Next Test Date"; "Next Test Date") { }
                 field(GetNextTestType; GetNextTestType)
                 {
                     Caption = 'Next Test Type';
@@ -111,78 +63,30 @@ page 50030 "HISEquipment List"
                 {
                     Visible = false;
                 }
-                field(Status; Status)
-                {
-                }
-                field("Block Reason"; "Block Reason")
-                {
-                }
-                field("Item Category Code"; "Item Category Code")
-                {
-                }
-                field("Item Category Description"; "Item Category Description")
-                {
-                }
-                field("Product Group Code"; "Product Group Code")
-                {
-                }
-                field("Product Group Description"; "Product Group Description")
-                {
-                }
-                field("Assigned to Vehicle"; "Assigned to Vehicle")
-                {
-                }
-                field("Last Modified"; "Last Modified")
-                {
-                }
-                field("Last Modified UserID"; "Last Modified UserID")
-                {
-                }
-                field("Insert Date"; "Insert Date")
-                {
-                }
-                field("Insert UserID"; "Insert UserID")
-                {
-                }
-                field("Contract No."; "Contract No.")
-                {
-                }
-                field("Contract monthly rate"; "Contract monthly rate")
-                {
-                }
-                field("Contract Begin Date"; "Contract Begin Date")
-                {
-                }
-                field("Contract Ending Date"; "Contract Ending Date")
-                {
-                }
-                field("Contractual Performance"; "Contractual Performance")
-                {
-                }
-                field("Contractual Performance UoM"; "Contractual Performance UoM")
-                {
-                }
-                field("Contract total running Time"; "Contract total running Time")
-                {
-                }
-                field("Contract running Time"; "Contract running Time")
-                {
-                }
-                field("Contract Latest Termination"; "Contract Latest Termination")
-                {
-                }
-                field("Contract Gross List Price"; "Contract Gross List Price")
-                {
-                }
-                field("Contract Comment"; "Contract Comment")
-                {
-                }
-                field("Contract First Registr. Date"; "Contract First Registr. Date")
-                {
-                }
-                field("Contract Successor necessary"; "Contract Successor necessary")
-                {
-                }
+                field(Status; Status) { }
+                field("Block Reason"; "Block Reason") { }
+                field("Item Category Code"; "Item Category Code") { }
+                field("Item Category Description"; "Item Category Description") { }
+                field("Product Group Code"; "Product Group Code") { }
+                field("Product Group Description"; "Product Group Description") { }
+                field("Assigned to Vehicle"; "Assigned to Vehicle") { }
+                field("Last Modified"; "Last Modified") { }
+                field("Last Modified UserID"; "Last Modified UserID") { }
+                field("Insert Date"; "Insert Date") { }
+                field("Insert UserID"; "Insert UserID") { }
+                field("Contract No."; "Contract No.") { }
+                field("Contract monthly rate"; "Contract monthly rate") { }
+                field("Contract Begin Date"; "Contract Begin Date") { }
+                field("Contract Ending Date"; "Contract Ending Date") { }
+                field("Contractual Performance"; "Contractual Performance") { }
+                field("Contractual Performance UoM"; "Contractual Performance UoM") { }
+                field("Contract total running Time"; "Contract total running Time") { }
+                field("Contract running Time"; "Contract running Time") { }
+                field("Contract Latest Termination"; "Contract Latest Termination") { }
+                field("Contract Gross List Price"; "Contract Gross List Price") { }
+                field("Contract Comment"; "Contract Comment") { }
+                field("Contract First Registr. Date"; "Contract First Registr. Date") { }
+                field("Contract Successor necessary"; "Contract Successor necessary") { }
             }
         }
     }
@@ -251,7 +155,7 @@ page 50030 "HISEquipment List"
                         var
                             fDimVal: Page "Dimension Value List";
                             rDimVal: Record "Dimension Value";
-                            rDimMap: Record "Dimension Mapping";
+                            rDimMap: Record "HISDimension Mapping";
                         begin
                             fDimVal.LookupMode(true);
                             if fDimVal.RunModal = ACTION::LookupOK then begin
@@ -337,10 +241,10 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        pTestTypes: Page "Equipment Test Types";
-                        rEqEntry: Record "Equipment Check Entry";
-                        rTestType: Record "Equipment Test Type";
-                        rEq: Record Equipment;
+                        pTestTypes: Page "HISEquipment Test Types";
+                        rEqEntry: Record "HISEquipment Check Entry";
+                        rTestType: Record "HISEquipment Test Type";
+                        rEq: Record HISEquipment;
                     begin
                         CurrPage.SetSelectionFilter(rEq);
                         if rEq.FindSet then begin
@@ -391,8 +295,8 @@ page 50030 "HISEquipment List"
                     var
                         pResource: Page "Resource List";
                         rResource: Record Resource;
-                        rEqEntry: Record "Equipment Check Entry";
-                        rEq: Record Equipment;
+                        rEqEntry: Record "HISEquipment Check Entry";
+                        rEq: Record HISEquipment;
                     begin
                         CurrPage.SetSelectionFilter(rEq);
                         if rEq.FindSet then begin
@@ -439,8 +343,8 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rEqEntry: Record "Equipment Check Entry";
-                        rEq: Record Equipment;
+                        rEqEntry: Record "HISEquipment Check Entry";
+                        rEq: Record HISEquipment;
                     begin
                         CurrPage.SetSelectionFilter(rEq);
                         if rEq.FindSet then
@@ -472,8 +376,8 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rEqEntry: Record "Equipment Check Entry";
-                        rEq: Record Equipment;
+                        rEqEntry: Record "HISEquipment Check Entry";
+                        rEq: Record HISEquipment;
                     begin
                         CurrPage.SetSelectionFilter(rEq);
                         if not Confirm(ConfTextScrapped, false, rEq.Count) then
@@ -523,11 +427,11 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rEqEntry: Record "Equipment Check Entry";
+                        rEqEntry: Record "HISEquipment Check Entry";
                         rLoc: Record Location;
                         fLoc: Page "Location List";
                         rResource: Record Resource;
-                        rEq: Record Equipment;
+                        rEq: Record HISEquipment;
                     begin
                         CurrPage.SetSelectionFilter(rEq);
                         if rEq.FindSet then begin
@@ -578,8 +482,8 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rEqEntry: Record "Equipment Check Entry";
-                        rEq: Record Equipment;
+                        rEqEntry: Record "HISEquipment Check Entry";
+                        rEq: Record HISEquipment;
                     begin
                         CurrPage.SetSelectionFilter(rEq);
                         if rEq.FindSet then begin
@@ -618,7 +522,7 @@ page 50030 "HISEquipment List"
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     PromotedOnly = true;
-                    RunObject = Page "Equipment Card";
+                    RunObject = Page "HISEquipment Card";
                     RunPageOnRec = true;
                 }
                 action("Excel Export/Import")
@@ -627,8 +531,8 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        irExcelMapHeader: Record "Excel Mapping Header";
-                        iExcelMapList: Page "Excel Mapping List";
+                        irExcelMapHeader: Record "HISExcel Mapping Header";
+                        iExcelMapList: Page "HISExcel Mapping List";
                         TextErrExcelMap: Label 'No active Excel mapping found.';
                     begin
                         // HIS105.DAKO++
@@ -653,7 +557,7 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        EqCheckEntry: Record "Equipment Check Entry";
+                        EqCheckEntry: Record "HISEquipment Check Entry";
                         EqEntryList: Page "Equipment Entry List";
                     begin
                         EqCheckEntry.SetCurrentKey(Date);
@@ -667,8 +571,8 @@ page 50030 "HISEquipment List"
                     Caption = 'Equipment Entries';
                     Image = EntriesList;
                     RunObject = Page "Equipment Entry List";
-                    RunPageLink = "Equipment No." = FIELD ("Equipment No.");
-                    RunPageView = SORTING ("Equipment No.", "Entry No.")
+                    RunPageLink = "Equipment No." = FIELD("Equipment No.");
+                    RunPageView = SORTING("Equipment No.", "Entry No.")
                                   ORDER(Descending);
                 }
                 action("Who does not own Test Type ")
@@ -678,11 +582,11 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        TestType: Record "Equipment Test Type";
-                        TestTypes: Page "Equipment Test Types";
-                        rEq: Record Equipment;
-                        rEqEntry: Record "Equipment Check Entry";
-                        EqList: Page "Equipment List";
+                        TestType: Record "HISEquipment Test Type";
+                        TestTypes: Page "HISEquipment Test Types";
+                        rEq: Record HISEquipment;
+                        rEqEntry: Record "HISEquipment Check Entry";
+                        EqList: Page "HISEquipment List";
                     begin
                         TestTypes.LookupMode(true);
                         if TestTypes.RunModal = ACTION::LookupOK then begin
@@ -718,14 +622,14 @@ page 50030 "HISEquipment List"
                     Promoted = false;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = "Report";
-                    RunObject = Page "Equipment Test Types";
+                    RunObject = Page "HISEquipment Test Types";
                 }
                 action(Categories)
                 {
                     Caption = 'Categories';
                     Image = Hierarchy;
                     RunObject = Page "Equipment Category List";
-                    RunPageView = SORTING (Code)
+                    RunPageView = SORTING(Code)
                                   ORDER(Ascending);
                 }
                 action("Spare Parts")
@@ -735,8 +639,8 @@ page 50030 "HISEquipment List"
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = "Report";
                     RunObject = Page "Equipment Spare Parts";
-                    RunPageView = SORTING ("No.", Code)
-                                  WHERE ("Equipment No." = CONST (0));
+                    RunPageView = SORTING("No.", Code)
+                                  WHERE("Equipment No." = CONST(0));
                 }
                 action("Copy Equipment")
                 {
@@ -764,7 +668,7 @@ page 50030 "HISEquipment List"
                     var
                         DimVal: Record "Dimension Value";
                         ipDimVal: Page "Dimension Values";
-                        irEq: Record Equipment;
+                        irEq: Record HISEquipment;
                     begin
                         ipDimVal.LookupMode(true);
                         DimVal.SetRange("Dimension Code", 'KFZ');
@@ -792,7 +696,7 @@ page 50030 "HISEquipment List"
                     var
                         irRes: Record Resource;
                         ipResList: Page "Resource List";
-                        irEq: Record Equipment;
+                        irEq: Record HISEquipment;
                     begin
                         ipResList.LookupMode(true);
                         if ipResList.RunModal = ACTION::LookupOK then
@@ -817,7 +721,7 @@ page 50030 "HISEquipment List"
                     trigger OnAction()
                     var
                         rpHandOver: Report "Equipment Handover Protocol";
-                        irEq: Record Equipment;
+                        irEq: Record HISEquipment;
                     begin
                         irEq.SetRange("Equipment No.", "Equipment No.");
                         rpHandOver.SetTableView(irEq);
@@ -846,7 +750,7 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rEq: Record Equipment;
+                        rEq: Record HISEquipment;
                         Diff: Integer;
                     begin
                         UpdateContractRunTime;
@@ -889,7 +793,7 @@ page 50030 "HISEquipment List"
 
     local procedure GetNextTestType(): Code[20]
     var
-        rEqEntry: Record "Equipment Check Entry";
+        rEqEntry: Record "HISEquipment Check Entry";
     begin
         rEqEntry.SetCurrentKey(Date);
         rEqEntry.SetRange("Equipment No.", "Equipment No.");
@@ -903,7 +807,7 @@ page 50030 "HISEquipment List"
 
     local procedure UpdateContractRunTime()
     var
-        rEq: Record Equipment;
+        rEq: Record HISEquipment;
         Diff: Integer;
     begin
         rEq.SetFilter("Contract Begin Date", '<>%1', 0D);

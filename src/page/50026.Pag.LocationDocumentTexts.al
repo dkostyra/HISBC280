@@ -17,42 +17,18 @@ page 50026 "HISLocation Document Texts"
         {
             repeater(Group)
             {
-                field("Company Location Code"; "Company Location Code")
-                {
-                }
-                field("Language Code"; "Language Code")
-                {
-                }
-                field(Standard; Standard)
-                {
-                }
-                field("Footer Text Left 1"; "Footer Text Left 1")
-                {
-                }
-                field("Footer Text Left 2"; "Footer Text Left 2")
-                {
-                }
-                field("Footer Text Left 3"; "Footer Text Left 3")
-                {
-                }
-                field("Footer Text Left 4"; "Footer Text Left 4")
-                {
-                }
-                field("Footer Text Left 5"; "Footer Text Left 5")
-                {
-                }
-                field("Footer Text Left 6"; "Footer Text Left 6")
-                {
-                }
-                field("Footer Text Left 7"; "Footer Text Left 7")
-                {
-                }
-                field("Footer Text Left 8"; "Footer Text Left 8")
-                {
-                }
-                field("Footer Text Left 9"; "Footer Text Left 9")
-                {
-                }
+                field("Company Location Code"; "Company Location Code") { }
+                field("Language Code"; "Language Code") { }
+                field(Standard; Standard) { }
+                field("Footer Text Left 1"; "Footer Text Left 1") { }
+                field("Footer Text Left 2"; "Footer Text Left 2") { }
+                field("Footer Text Left 3"; "Footer Text Left 3") { }
+                field("Footer Text Left 4"; "Footer Text Left 4") { }
+                field("Footer Text Left 5"; "Footer Text Left 5") { }
+                field("Footer Text Left 6"; "Footer Text Left 6") { }
+                field("Footer Text Left 7"; "Footer Text Left 7") { }
+                field("Footer Text Left 8"; "Footer Text Left 8") { }
+                field("Footer Text Left 9"; "Footer Text Left 9") { }
                 field("Footer Text Center-Left 1"; "Footer Text Center-Left 1")
                 {
                     Visible = false;
@@ -109,33 +85,15 @@ page 50026 "HISLocation Document Texts"
                 {
                     Visible = false;
                 }
-                field("Footer Text Right 1"; "Footer Text Right 1")
-                {
-                }
-                field("Footer Text Right 2"; "Footer Text Right 2")
-                {
-                }
-                field("Footer Text Right 3"; "Footer Text Right 3")
-                {
-                }
-                field("Footer Text Right 4"; "Footer Text Right 4")
-                {
-                }
-                field("Footer Text Right 5"; "Footer Text Right 5")
-                {
-                }
-                field("Footer Text Right 6"; "Footer Text Right 6")
-                {
-                }
-                field("Footer Text Right 7"; "Footer Text Right 7")
-                {
-                }
-                field("Footer Text Right 8"; "Footer Text Right 8")
-                {
-                }
-                field("Footer Text Right 9"; "Footer Text Right 9")
-                {
-                }
+                field("Footer Text Right 1"; "Footer Text Right 1") { }
+                field("Footer Text Right 2"; "Footer Text Right 2") { }
+                field("Footer Text Right 3"; "Footer Text Right 3") { }
+                field("Footer Text Right 4"; "Footer Text Right 4") { }
+                field("Footer Text Right 5"; "Footer Text Right 5") { }
+                field("Footer Text Right 6"; "Footer Text Right 6") { }
+                field("Footer Text Right 7"; "Footer Text Right 7") { }
+                field("Footer Text Right 8"; "Footer Text Right 8") { }
+                field("Footer Text Right 9"; "Footer Text Right 9") { }
             }
         }
     }

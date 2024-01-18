@@ -16,10 +16,9 @@ codeunit 50550 "HISJob Statistic Mgt."
         OutlineAgreementSetup: Record "Outline Agreement Setup";
         HasGotOutlineAgreementSetup: Boolean;
 
-    [Scope('Internal')]
-    procedure CalcOrderValueLCY(JobPar: Record Job; AmountTypePar: Option Base,Addendum,Both; DateFilterPar: Text): Decimal
+    internal procedure CalcOrderValueLCY(JobPar: Record Job; AmountTypePar: Option Base,Addendum,Both; DateFilterPar: Text): Decimal
     var
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         // Used in Rep. 50610 and 50600
         GetOutLineAgreementSetup;
@@ -43,8 +42,7 @@ codeunit 50550 "HISJob Statistic Mgt."
         exit(PSAJobPSPLineLoc."Total Price (LCY)");
     end;
 
-    [Scope('Internal')]
-    procedure CalcActualOrderValue(JobPar: Record Job; DateFilterPar: Text; WithOutlineMgtAccrualsPar: Boolean): Decimal
+    internal procedure CalcActualOrderValue(JobPar: Record Job; DateFilterPar: Text; WithOutlineMgtAccrualsPar: Boolean): Decimal
     var
         JobLedgerEntryLoc: Record "Job Ledger Entry";
     begin

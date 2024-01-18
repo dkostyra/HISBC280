@@ -16,7 +16,7 @@ codeunit 50072 "HISExt. Job Transfer Line"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 1004, 'OnAfterFoundActivePsplineInCopyFieldsFromJnlLineToLedgEntry', '', false, false)]
-    local procedure TransferOutlineAgreementNo(var PSAJobPSPLineVar: Record "PSA Job PSP Line"; var JobLedgerEntryVar: Record "Job Ledger Entry")
+    local procedure TransferOutlineAgreementNo(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine; var JobLedgerEntryVar: Record "Job Ledger Entry")
     begin
         // Fill on Posting only, not in Job Journal Line.
         // This Search will be made regardless of other info;

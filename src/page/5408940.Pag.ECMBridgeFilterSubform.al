@@ -69,14 +69,12 @@ page 5408940 "HISECMBridge Filter Subform"
     {
     }
 
-    [Scope('Internal')]
-    procedure DDCFieldNoOnAfterValidate()
+    internal procedure DDCFieldNoOnAfterValidate()
     begin
         CalcFields("Schema Field Name");
     end;
 
-    [Scope('Internal')]
-    procedure ValidateFilterValue(TypePar: Text)
+    internal procedure ValidateFilterValue(TypePar: Text)
     var
         int64Loc: BigInteger;
         dateLoc: Date;

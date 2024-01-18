@@ -331,8 +331,7 @@ page 5408958 "HISECMBridge Faulted Documents"
         Text0001: Label 'Please confirm all marked documents to be deleted';
         SessionManager: Codeunit "ECMBridge Session Management";
 
-    [Scope('Internal')]
-    procedure QueryAction()
+    internal procedure QueryAction()
     var
         RecRefLoc: RecordRef;
         ReturnValueLoc: Text;

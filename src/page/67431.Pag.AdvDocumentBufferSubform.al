@@ -129,8 +129,7 @@ page 67431 "Adv. Document Buffer Subform"
         [InDataSet]
         DescriptionIndent: Integer;
 
-    [Scope('Internal')]
-    procedure RunNavigate()
+    internal procedure RunNavigate()
     var
         Navigate: Page Navigate;
     begin

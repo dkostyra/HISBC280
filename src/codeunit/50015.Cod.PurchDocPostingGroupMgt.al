@@ -158,7 +158,7 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
         PurchaseLineLoc.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLineLoc.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLineLoc.SetRange(Type, PurchaseLineLoc.Type::"G/L Account", PurchaseLineLoc.Type::"Fixed Asset");
-        if PurchaseLineLoc.FindSet(false, false) then begin
+        if PurchaseLineLoc.FINDSET(FALSE) then begin
             repeat
                 PurchaseLineLoc.TestField("Gen. Bus. Posting Group", PurchaseHeader."Gen. Bus. Posting Group");
                 PurchaseLineLoc.TestField("VAT Bus. Posting Group", PurchaseHeader."VAT Bus. Posting Group");

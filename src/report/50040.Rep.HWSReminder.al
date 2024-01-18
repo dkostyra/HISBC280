@@ -99,291 +99,101 @@ report 50040 "HISHWS - Reminder"
             dataitem(StaticDocData; "Integer")
             {
                 DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
-                column(NoOfCopies; 1)
-                {
-                }
-                column(PrintOnNote; Format(PrintOnNotePaper, 0, 2))
-                {
-                }
-                column(CopyText; '')
-                {
-                }
-                column(ContinuedCaption; ContinuedCaptionLbl)
-                {
-                }
-                column(CompanyAddrBlockLeft; ReportUtils.GetAddrBlockFromArray(CompanyAddrLeft))
-                {
-                }
-                column(CompanyAddrBlockRight; ReportUtils.GetAddrBlockFromArray(CompanyAddrRight))
-                {
-                }
-                column(DestAddrBlock; ReportUtils.GetAddrBlockFromArray(CustAddr))
-                {
-                }
-                column(FooterLogo; CompanyLocation."Footer Logo")
-                {
-                }
-                column(FooterText_Left1; CompanyLocation."Footer Text Left 1")
-                {
-                }
-                column(FooterText_Left2; CompanyLocation."Footer Text Left 2")
-                {
-                }
-                column(FooterText_Left3; CompanyLocation."Footer Text Left 3")
-                {
-                }
-                column(FooterText_Left4; CompanyLocation."Footer Text Left 4")
-                {
-                }
-                column(FooterText_Left5; CompanyLocation."Footer Text Left 5")
-                {
-                }
-                column(FooterText_Left6; CompanyLocation."Footer Text Left 6")
-                {
-                }
-                column(FooterText_Left7; CompanyLocation."Footer Text Left 7")
-                {
-                }
-                column(FooterText_Left8; CompanyLocation."Footer Text Left 8")
-                {
-                }
-                column(FooterText_Left9; CompanyLocation."Footer Text Left 9")
-                {
-                }
-                column(FooterText_CenterLeft1; CompanyLocation."Footer Text Center-Left 1")
-                {
-                }
-                column(FooterText_CenterLeft2; CompanyLocation."Footer Text Center-Left 2")
-                {
-                }
-                column(FooterText_CenterLeft3; CompanyLocation."Footer Text Center-Left 3")
-                {
-                }
-                column(FooterText_CenterLeft4; CompanyLocation."Footer Text Center-Left 4")
-                {
-                }
-                column(FooterText_CenterLeft5; CompanyLocation."Footer Text Center-Left 5")
-                {
-                }
-                column(FooterText_CenterLeft6; CompanyLocation."Footer Text Center-Left 6")
-                {
-                }
-                column(FooterText_CenterLeft7; CompanyLocation."Footer Text Center-Left 7")
-                {
-                }
-                column(FooterText_CenterRight1; CompanyLocation."Footer Text Center-Right 1")
-                {
-                }
-                column(FooterText_CenterRight2; CompanyLocation."Footer Text Center-Right 2")
-                {
-                }
-                column(FooterText_CenterRight3; CompanyLocation."Footer Text Center-Right 3")
-                {
-                }
-                column(FooterText_CenterRight4; CompanyLocation."Footer Text Center-Right 4")
-                {
-                }
-                column(FooterText_CenterRight5; CompanyLocation."Footer Text Center-Right 5")
-                {
-                }
-                column(FooterText_CenterRight6; CompanyLocation."Footer Text Center-Right 6")
-                {
-                }
-                column(FooterText_CenterRight7; CompanyLocation."Footer Text Center-Right 7")
-                {
-                }
-                column(FooterText_Right1; CompanyLocation."Footer Text Right 1")
-                {
-                }
-                column(FooterText_Right2; CompanyLocation."Footer Text Right 2")
-                {
-                }
-                column(FooterText_Right3; CompanyLocation."Footer Text Right 3")
-                {
-                }
-                column(FooterText_Right4; CompanyLocation."Footer Text Right 4")
-                {
-                }
-                column(FooterText_Right5; CompanyLocation."Footer Text Right 5")
-                {
-                }
-                column(FooterText_Right6; CompanyLocation."Footer Text Right 6")
-                {
-                }
-                column(FooterText_Right7; CompanyLocation."Footer Text Right 7")
-                {
-                }
-                column(FooterText_Right8; CompanyLocation."Footer Text Right 8")
-                {
-                }
-                column(FooterText_Right9; CompanyLocation."Footer Text Right 9")
-                {
-                }
-                column(PageCaption; PageCaptionLbl)
-                {
-                }
-                column(DocDateCaption; DocDateCaptionLbl)
-                {
-                }
-                column(DocCaption; DocCaption)
-                {
-                }
-                column(DocNoCaption; DocNoCaptionLbl)
-                {
-                }
-                column(CustVendNoCaption; "Issued Reminder Header".FieldCaption("Customer No."))
-                {
-                }
-                column(ExtDocNoCaption; '')
-                {
-                }
-                column(YourReferenceCaption; YourReferenceCaption)
-                {
-                }
-                column(YourVATNoCaption; YourVATNoCaption)
-                {
-                }
-                column(SalesPurchPersonNameCaption; '')
-                {
-                }
-                column(ClerkNameCaption; ClerkCaptionLbl)
-                {
-                }
-                column(PhoneNoCaption; PhoneNoCaptionLbl)
-                {
-                }
-                column(FaxNoCaption; FaxNoCaptionLbl)
-                {
-                }
-                column(EmailCaption; EmailCaptionLbl)
-                {
-                }
-                column(ShowReminderInfo; 0)
-                {
-                }
-                column(DocHeader_ReminderLevelCaption; "Issued Reminder Header".FieldCaption("Reminder Level"))
-                {
-                }
-                column(DocHeader_ReminderLevel; "Issued Reminder Header"."Reminder Level")
-                {
-                }
-                column(DocHeader_ReminderTermsCodeCaption; "Issued Reminder Header".FieldCaption("Reminder Terms Code"))
-                {
-                }
-                column(DocHeader_ReminderTermsCode; "Issued Reminder Header"."Reminder Terms Code")
-                {
-                }
-                column(DocHeader_PostInterestCaption; '')
-                {
-                }
-                column(DocHeader_PostInterest; '')
-                {
-                }
-                column(DocHeader_PostAdditionalFeeCaption; '')
-                {
-                }
-                column(DocHeader_PostAddFee; '')
-                {
-                }
-                column(DocHeader_PostAdditionalFeePerLineCaption; '')
-                {
-                }
-                column(DocHeader_Post_AddFeePerLine; '')
-                {
-                }
-                column(DocHeader_FinChargeTermsCodeCaption; "Issued Reminder Header".FieldCaption("Fin. Charge Terms Code"))
-                {
-                }
-                column(DocHeader_FinChargeTermsCode; "Issued Reminder Header"."Fin. Charge Terms Code")
-                {
-                }
-                column(HomePageCaption; HomePageCaptionLbl)
-                {
-                }
-                column(SenderWindow; SenderWindow)
-                {
-                }
-                column(DocDate; Format("Issued Reminder Header"."Document Date", 0, 4))
-                {
-                }
-                column(DocHeader_CustVendNo; "Issued Reminder Header"."Customer No.")
-                {
-                }
-                column(DocHeader_ExtDocNo; '')
-                {
-                }
-                column(DocHeader_YourReference; "Issued Reminder Header"."Your Reference")
-                {
-                }
-                column(DocHeader_VATRegistrationNo; "Issued Reminder Header"."VAT Registration No.")
-                {
-                }
-                column(SalesPurchPerson_Name; '')
-                {
-                }
-                column(ClerkName; ClerkName)
-                {
-                }
-                column(ClerkPhone; ClerkPhone)
-                {
-                }
-                column(ClerkFax; ClerkFax)
-                {
-                }
-                column(ClerkMail; ClerkMail)
-                {
-                }
-                column(CompanyInfo_HomePage; CompanyInfo."Home Page")
-                {
-                }
-                column(VATRegNoCaption; VATRegNoCaptionLbl)
-                {
-                }
-                column(CompanyInfoVATRegNo; CompanyInfo."VAT Registration No.")
-                {
-                }
-                column(DueDateCaption; DueDateCaptionLbl)
-                {
-                }
-                column(DueDate_ReminderHdr; Format("Issued Reminder Header"."Due Date"))
-                {
-                }
-                column(PostingDateCaption; PostingDateCaptionLbl)
-                {
-                }
-                column(PostingDate_ReminderHdr; Format("Issued Reminder Header"."Posting Date"))
-                {
-                }
-                column(CompanyInfoBankAccountNo; CompanyInfo."Bank Account No.")
-                {
-                }
-                column(CompanyInfoBankName; CompanyInfo."Bank Name")
-                {
-                }
-                column(CompanyInfoGiroNo; CompanyInfo."Giro No.")
-                {
-                }
-                column(VATAmountCaption; VATAmountCaptionLbl)
-                {
-                }
-                column(VATBaseCaption; VATBaseCaptionLbl)
-                {
-                }
-                column(VATCaption; VATPercentCaptionLbl)
-                {
-                }
-                column(TotalCaption; TotalCaptionLbl)
-                {
-                }
-                column(BankAccountNoCaption; BankAccountNoCaptionLbl)
-                {
-                }
-                column(BankNameCaption; BankNameCaptionLbl)
-                {
-                }
-                column(GiroNoCaption; GiroNoCaptionLbl)
-                {
-                }
+                column(NoOfCopies; 1) { }
+                column(PrintOnNote; Format(PrintOnNotePaper, 0, 2)) { }
+                column(CopyText; '') { }
+                column(ContinuedCaption; ContinuedCaptionLbl) { }
+                column(CompanyAddrBlockLeft; ReportUtils.GetAddrBlockFromArray(CompanyAddrLeft)) { }
+                column(CompanyAddrBlockRight; ReportUtils.GetAddrBlockFromArray(CompanyAddrRight)) { }
+                column(DestAddrBlock; ReportUtils.GetAddrBlockFromArray(CustAddr)) { }
+                column(FooterLogo; CompanyLocation."Footer Logo") { }
+                column(FooterText_Left1; CompanyLocation."Footer Text Left 1") { }
+                column(FooterText_Left2; CompanyLocation."Footer Text Left 2") { }
+                column(FooterText_Left3; CompanyLocation."Footer Text Left 3") { }
+                column(FooterText_Left4; CompanyLocation."Footer Text Left 4") { }
+                column(FooterText_Left5; CompanyLocation."Footer Text Left 5") { }
+                column(FooterText_Left6; CompanyLocation."Footer Text Left 6") { }
+                column(FooterText_Left7; CompanyLocation."Footer Text Left 7") { }
+                column(FooterText_Left8; CompanyLocation."Footer Text Left 8") { }
+                column(FooterText_Left9; CompanyLocation."Footer Text Left 9") { }
+                column(FooterText_CenterLeft1; CompanyLocation."Footer Text Center-Left 1") { }
+                column(FooterText_CenterLeft2; CompanyLocation."Footer Text Center-Left 2") { }
+                column(FooterText_CenterLeft3; CompanyLocation."Footer Text Center-Left 3") { }
+                column(FooterText_CenterLeft4; CompanyLocation."Footer Text Center-Left 4") { }
+                column(FooterText_CenterLeft5; CompanyLocation."Footer Text Center-Left 5") { }
+                column(FooterText_CenterLeft6; CompanyLocation."Footer Text Center-Left 6") { }
+                column(FooterText_CenterLeft7; CompanyLocation."Footer Text Center-Left 7") { }
+                column(FooterText_CenterRight1; CompanyLocation."Footer Text Center-Right 1") { }
+                column(FooterText_CenterRight2; CompanyLocation."Footer Text Center-Right 2") { }
+                column(FooterText_CenterRight3; CompanyLocation."Footer Text Center-Right 3") { }
+                column(FooterText_CenterRight4; CompanyLocation."Footer Text Center-Right 4") { }
+                column(FooterText_CenterRight5; CompanyLocation."Footer Text Center-Right 5") { }
+                column(FooterText_CenterRight6; CompanyLocation."Footer Text Center-Right 6") { }
+                column(FooterText_CenterRight7; CompanyLocation."Footer Text Center-Right 7") { }
+                column(FooterText_Right1; CompanyLocation."Footer Text Right 1") { }
+                column(FooterText_Right2; CompanyLocation."Footer Text Right 2") { }
+                column(FooterText_Right3; CompanyLocation."Footer Text Right 3") { }
+                column(FooterText_Right4; CompanyLocation."Footer Text Right 4") { }
+                column(FooterText_Right5; CompanyLocation."Footer Text Right 5") { }
+                column(FooterText_Right6; CompanyLocation."Footer Text Right 6") { }
+                column(FooterText_Right7; CompanyLocation."Footer Text Right 7") { }
+                column(FooterText_Right8; CompanyLocation."Footer Text Right 8") { }
+                column(FooterText_Right9; CompanyLocation."Footer Text Right 9") { }
+                column(PageCaption; PageCaptionLbl) { }
+                column(DocDateCaption; DocDateCaptionLbl) { }
+                column(DocCaption; DocCaption) { }
+                column(DocNoCaption; DocNoCaptionLbl) { }
+                column(CustVendNoCaption; "Issued Reminder Header".FieldCaption("Customer No.")) { }
+                column(ExtDocNoCaption; '') { }
+                column(YourReferenceCaption; YourReferenceCaption) { }
+                column(YourVATNoCaption; YourVATNoCaption) { }
+                column(SalesPurchPersonNameCaption; '') { }
+                column(ClerkNameCaption; ClerkCaptionLbl) { }
+                column(PhoneNoCaption; PhoneNoCaptionLbl) { }
+                column(FaxNoCaption; FaxNoCaptionLbl) { }
+                column(EmailCaption; EmailCaptionLbl) { }
+                column(ShowReminderInfo; 0) { }
+                column(DocHeader_ReminderLevelCaption; "Issued Reminder Header".FieldCaption("Reminder Level")) { }
+                column(DocHeader_ReminderLevel; "Issued Reminder Header"."Reminder Level") { }
+                column(DocHeader_ReminderTermsCodeCaption; "Issued Reminder Header".FieldCaption("Reminder Terms Code")) { }
+                column(DocHeader_ReminderTermsCode; "Issued Reminder Header"."Reminder Terms Code") { }
+                column(DocHeader_PostInterestCaption; '') { }
+                column(DocHeader_PostInterest; '') { }
+                column(DocHeader_PostAdditionalFeeCaption; '') { }
+                column(DocHeader_PostAddFee; '') { }
+                column(DocHeader_PostAdditionalFeePerLineCaption; '') { }
+                column(DocHeader_Post_AddFeePerLine; '') { }
+                column(DocHeader_FinChargeTermsCodeCaption; "Issued Reminder Header".FieldCaption("Fin. Charge Terms Code")) { }
+                column(DocHeader_FinChargeTermsCode; "Issued Reminder Header"."Fin. Charge Terms Code") { }
+                column(HomePageCaption; HomePageCaptionLbl) { }
+                column(SenderWindow; SenderWindow) { }
+                column(DocDate; Format("Issued Reminder Header"."Document Date", 0, 4)) { }
+                column(DocHeader_CustVendNo; "Issued Reminder Header"."Customer No.") { }
+                column(DocHeader_ExtDocNo; '') { }
+                column(DocHeader_YourReference; "Issued Reminder Header"."Your Reference") { }
+                column(DocHeader_VATRegistrationNo; "Issued Reminder Header"."VAT Registration No.") { }
+                column(SalesPurchPerson_Name; '') { }
+                column(ClerkName; ClerkName) { }
+                column(ClerkPhone; ClerkPhone) { }
+                column(ClerkFax; ClerkFax) { }
+                column(ClerkMail; ClerkMail) { }
+                column(CompanyInfo_HomePage; CompanyInfo."Home Page") { }
+                column(VATRegNoCaption; VATRegNoCaptionLbl) { }
+                column(CompanyInfoVATRegNo; CompanyInfo."VAT Registration No.") { }
+                column(DueDateCaption; DueDateCaptionLbl) { }
+                column(DueDate_ReminderHdr; Format("Issued Reminder Header"."Due Date")) { }
+                column(PostingDateCaption; PostingDateCaptionLbl) { }
+                column(PostingDate_ReminderHdr; Format("Issued Reminder Header"."Posting Date")) { }
+                column(CompanyInfoBankAccountNo; CompanyInfo."Bank Account No.") { }
+                column(CompanyInfoBankName; CompanyInfo."Bank Name") { }
+                column(CompanyInfoGiroNo; CompanyInfo."Giro No.") { }
+                column(VATAmountCaption; VATAmountCaptionLbl) { }
+                column(VATBaseCaption; VATBaseCaptionLbl) { }
+                column(VATCaption; VATPercentCaptionLbl) { }
+                column(TotalCaption; TotalCaptionLbl) { }
+                column(BankAccountNoCaption; BankAccountNoCaptionLbl) { }
+                column(BankNameCaption; BankNameCaptionLbl) { }
+                column(GiroNoCaption; GiroNoCaptionLbl) { }
                 dataitem(HeaderDimension; "Integer")
                 {
                     DataItemLinkReference = "Issued Reminder Header";
@@ -1188,29 +998,25 @@ report 50040 "HISHWS - Reminder"
         InvoiceNoCaptionLbl: Label 'Invoice No.';
         InvoiceDateCaptionLbl: Label 'Invoice Date';
 
-    [Scope('Internal')]
-    procedure "++++OPplus++++"()
+    internal procedure "++++OPplus++++"()
     begin
     end;
 
-    [Scope('Internal')]
-    procedure SetOnlyOneCopy()
+    internal procedure SetOnlyOneCopy()
     begin
         // gbedv EDOC ------------------------------------------------- BEGIN
         OnlyOneCopy := true;
         // gbedv EDOC ------------------------------------------------- END
     end;
 
-    [Scope('Internal')]
-    procedure SetPrintCopyText()
+    internal procedure SetPrintCopyText()
     begin
         // gbedv EDOC ------------------------------------------------- BEGIN
         PrintCopyText := true;
         // gbedv EDOC ------------------------------------------------- END
     end;
 
-    [Scope('Internal')]
-    procedure ForceNewPage()
+    internal procedure ForceNewPage()
     begin
         NewPageTrigger := NewPageTrigger + 1;
     end;

@@ -150,9 +150,7 @@ report 50033 "HWS - Sales Pro forma invoice"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));

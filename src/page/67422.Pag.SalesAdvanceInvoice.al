@@ -89,9 +89,9 @@ page 67422 "HISSales Advance Invoice"
     PromotedActionCategories = 'New,Process,Report,Approve,Release,Posting,Prepare,Invoice,Request Approval';
     RefreshOnActivate = true;
     SourceTable = "Sales Header";
-    SourceTableView = WHERE ("Document Type" = FILTER (Invoice),
-                            Advance = FILTER (true),
-                            "Advance Document Type" = FILTER (AdvInvoice));
+    SourceTableView = WHERE("Document Type" = FILTER(Invoice),
+                            Advance = FILTER(true),
+                            "Advance Document Type" = FILTER(AdvInvoice));
 
     layout
     {
@@ -204,9 +204,7 @@ page 67422 "HISSales Advance Invoice"
                     ApplicationArea = KVSAZBase;
                     DrillDown = false;
                 }
-                field("Your Reference"; "Your Reference")
-                {
-                }
+                field("Your Reference"; "Your Reference") { }
                 field("Posting Description"; "Posting Description")
                 {
                     Description = 'KVS New';
@@ -215,9 +213,7 @@ page 67422 "HISSales Advance Invoice"
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Efficiency Period"; "Efficiency Period")
-                {
-                }
+                field("Efficiency Period"; "Efficiency Period") { }
                 field("Salesperson Code"; "Salesperson Code")
                 {
                     ApplicationArea = KVSAZBase;
@@ -242,7 +238,7 @@ page 67422 "HISSales Advance Invoice"
             part(SalesLines; "Sales Advance Invoice Subform")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Document No." = FIELD ("No.");
+                SubPageLink = "Document No." = FIELD("No.");
             }
             group("Invoice Details")
             {
@@ -316,9 +312,7 @@ page 67422 "HISSales Advance Invoice"
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Company Location Code"; "Company Location Code")
-                {
-                }
+                field("Company Location Code"; "Company Location Code") { }
             }
             group("Shipping and Billing")
             {
@@ -549,43 +543,43 @@ page 67422 "HISSales Advance Invoice"
             part(Control1903720907; "Sales Hist. Sell-to FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Sell-to Customer No.");
+                SubPageLink = "No." = FIELD("Sell-to Customer No.");
                 Visible = false;
             }
             part(Control1907234507; "Sales Hist. Bill-to FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Bill-to Customer No.");
+                SubPageLink = "No." = FIELD("Bill-to Customer No.");
                 Visible = false;
             }
             part(Control1902018507; "Customer Statistics FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Bill-to Customer No.");
+                SubPageLink = "No." = FIELD("Bill-to Customer No.");
                 Visible = true;
             }
             part(Control1900316107; "Customer Details FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Sell-to Customer No.");
+                SubPageLink = "No." = FIELD("Sell-to Customer No.");
                 Visible = true;
             }
             part(Control1906127307; "Sales Line FactBox")
             {
                 ApplicationArea = KVSAZBase;
                 Provider = SalesLines;
-                SubPageLink = "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("Document No."),
-                              "Line No." = FIELD ("Line No.");
+                SubPageLink = "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("Document No."),
+                              "Line No." = FIELD("Line No.");
                 Visible = false;
             }
             part(Control1906354007; "Approval FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Table ID" = CONST (36),
-                              "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("No."),
-                              Status = CONST (Open);
+                SubPageLink = "Table ID" = CONST(36),
+                              "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("No."),
+                              Status = CONST(Open);
                 Visible = false;
             }
             systempart(Control1900383207; Links)
@@ -640,7 +634,7 @@ page 67422 "HISSales Advance Invoice"
                     Caption = 'Card';
                     Image = EditLines;
                     RunObject = Page "Customer Card";
-                    RunPageLink = "No." = FIELD ("Sell-to Customer No.");
+                    RunPageLink = "No." = FIELD("Sell-to Customer No.");
                     ShortCutKey = 'Shift+F7';
                 }
                 action("Co&mments")
@@ -649,8 +643,8 @@ page 67422 "HISSales Advance Invoice"
                     Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Sales Comment Sheet";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "No." = FIELD ("No.");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "No." = FIELD("No.");
                 }
                 action(Dimensions)
                 {
@@ -677,19 +671,17 @@ page 67422 "HISSales Advance Invoice"
                         ApprovalEntries.Run;
                     end;
                 }
-                separator(Action1140011)
-                {
-                }
+                separator(Action1140011) { }
                 action(SalesDocBeginningText)
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = '&Beginning Text';
                     Image = BeginningText;
                     RunObject = Page "Sales Document Text";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("Previous Text");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("Previous Text");
                 }
                 action(SalesDocEndingText)
                 {
@@ -697,10 +689,10 @@ page 67422 "HISSales Advance Invoice"
                     Caption = '&Ending Text';
                     Image = EndingText;
                     RunObject = Page "Sales Document Text";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("After Text");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("After Text");
                 }
             }
             group("Credit Card")
@@ -713,9 +705,9 @@ page 67422 "HISSales Advance Invoice"
                     Caption = 'Credit Cards Transaction Lo&g Entries';
                     Image = CreditCardLog;
                     RunObject = Page Page829;
-                    RunPageLink = Field2 = FIELD ("Document Type"),
-                                  Field3 = FIELD ("No."),
-                                  Field4 = FIELD ("Bill-to Customer No.");
+                    RunPageLink = Field2 = FIELD("Document Type"),
+                                  Field3 = FIELD("No."),
+                                  Field4 = FIELD("Bill-to Customer No.");
                 }
             }
         }
@@ -792,13 +784,11 @@ page 67422 "HISSales Advance Invoice"
                     Promoted = true;
                     PromotedCategory = Category4;
                     RunObject = Page "Approval Comments";
-                    RunPageLink = "Table ID" = CONST (36),
-                                  "Document Type" = FIELD ("Document Type"),
-                                  "Document No." = FIELD ("No.");
+                    RunPageLink = "Table ID" = CONST(36),
+                                  "Document Type" = FIELD("Document Type"),
+                                  "Document No." = FIELD("No.");
                 }
-                separator(Action1140003)
-                {
-                }
+                separator(Action1140003) { }
                 action("Re&lease")
                 {
                     ApplicationArea = KVSAZBase;
@@ -826,9 +816,7 @@ page 67422 "HISSales Advance Invoice"
                         ReleaseSalesDoc.PerformManualReopen(Rec);
                     end;
                 }
-                separator(Action67424)
-                {
-                }
+                separator(Action67424) { }
                 action("Get Plan Entry")
                 {
                     ApplicationArea = KVSAZBase;
@@ -868,9 +856,7 @@ page 67422 "HISSales Advance Invoice"
                         // Stop AZ12.mr +az13.mz
                     end;
                 }
-                separator(Action5025852)
-                {
-                }
+                separator(Action5025852) { }
                 action("E&valuate Subtotals")
                 {
                     ApplicationArea = KVSAZBase;

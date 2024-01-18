@@ -271,8 +271,7 @@ page 5408925 HISArchivingPart
         IsScanActive: Boolean;
         EcmBridgeActive: Boolean;
 
-    [Scope('Internal')]
-    procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer)
+    internal procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoPar: Integer)
     begin
         //KVS001, start
         if not EcmBridgeActive then
@@ -283,8 +282,7 @@ page 5408925 HISArchivingPart
         FieldMapNo := FieldMapNoPar;
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveAction()
+    internal procedure ArchiveAction()
     var
         RecRefLoc: RecordRef;
     begin
@@ -308,8 +306,7 @@ page 5408925 HISArchivingPart
         end;
     end;
 
-    [Scope('Internal')]
-    procedure HasFiles(): Boolean
+    internal procedure HasFiles(): Boolean
     begin
         if EcmBridgeAddinInitialized then
             exit(CurrPage.ECMBridgeAddin.HasFiles)
@@ -317,15 +314,13 @@ page 5408925 HISArchivingPart
             exit(false);
     end;
 
-    [Scope('Internal')]
-    procedure ClearFiles()
+    internal procedure ClearFiles()
     begin
         if EcmBridgeAddinInitialized then
             CurrPage.ECMBridgeAddin.ClearFiles;
     end;
 
-    [Scope('Internal')]
-    procedure ChangeRecord(): Boolean
+    internal procedure ChangeRecord(): Boolean
     begin
         if HasFiles then
             if Confirm(Text50001, false) then
@@ -335,8 +330,7 @@ page 5408925 HISArchivingPart
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure IsActive(): Boolean
+    internal procedure IsActive(): Boolean
     begin
         //KVS001, start
         exit(EcmBridgeActive);

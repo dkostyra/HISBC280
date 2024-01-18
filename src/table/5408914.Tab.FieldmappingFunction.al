@@ -130,8 +130,7 @@ table 5408914 "HISFieldmapping Function"
     var
         Text0001: Label 'Wrong syntax. Use [ and ].';
 
-    [Scope('Internal')]
-    procedure GetAlternativeValue(EntryNo: Integer; TableID: Integer; RecPosition: Text[1024]; "Object": Option Index,"Report",Scan,File,Image,Tray,"Print Document"; "Archive/Query": Option Archive,"Query"; FileName: Text[1024]; BatchCode: Code[10]; var ReturnValue: array[1000] of Text)
+    internal procedure GetAlternativeValue(EntryNo: Integer; TableID: Integer; RecPosition: Text[1024]; "Object": Option Index,"Report",Scan,File,Image,Tray,"Print Document"; "Archive/Query": Option Archive,"Query"; FileName: Text[1024]; BatchCode: Code[10]; var ReturnValue: array[1000] of Text)
     var
         ArchiveSetup: Record "ECMBridge Setup";
         Project: Record Job;
@@ -241,12 +240,12 @@ table 5408914 "HISFieldmapping Function"
                 ReturnValue[1] := Format(CurrentDateTime);
             '[TIME]':
                 ReturnValue[1] := Format(Time);
-                // Start KVS003
+            // Start KVS003
             '[YEAR]':
                 ReturnValue[1] := Format(CurrentDateTime, 0, '<Week Year4>');
             '[WEEK]':
                 ReturnValue[1] := Format(CurrentDateTime, 0, '<Week>');
-                // Stop KVS003
+            // Stop KVS003
             '[TABLENAME]':
                 begin
                     RecRef.Open(TableID);
@@ -298,8 +297,8 @@ table 5408914 "HISFieldmapping Function"
                                 txvalue1 := year + '.' + month + '.' + day;
                             end;
                         else begin
-                                txvalue1 := month + '/' + day + '/' + year;
-                            end;
+                            txvalue1 := month + '/' + day + '/' + year;
+                        end;
                     end;
                     //002.HAG/kh, end
                     ReturnValue[1] := txvalue1;
@@ -431,21 +430,21 @@ table 5408914 "HISFieldmapping Function"
                                     ReturnValue[1] := PurchInvHdr."No.";
                         end;
 
-                        //Achtung GS und Rcksendung noch definieren
-                        /*
-                        124:
-                          BEGIN
-                            PurchCrMemoHdr.SETPOSITION(RecPosition);
-                            PurchCrMemoHdr.FIND('=');
-                            ReturnValue[1] := PurchCrMemoHdr."No.";
-                          END;
-                        6650:
-                          BEGIN
-                            RetShipmHdr.SETPOSITION(RecPosition);
-                            RetShipmHdr.FIND('=');
-                            ReturnValue[1] := RetShipmHdr."No.";
-                          END;
-                        */
+                //Achtung GS und Rcksendung noch definieren
+                /*
+                124:
+                  BEGIN
+                    PurchCrMemoHdr.SETPOSITION(RecPosition);
+                    PurchCrMemoHdr.FIND('=');
+                    ReturnValue[1] := PurchCrMemoHdr."No.";
+                  END;
+                6650:
+                  BEGIN
+                    RetShipmHdr.SETPOSITION(RecPosition);
+                    RetShipmHdr.FIND('=');
+                    ReturnValue[1] := RetShipmHdr."No.";
+                  END;
+                */
                 end;
             '[CONTACTSEARCH]':
                 begin
@@ -536,7 +535,7 @@ table 5408914 "HISFieldmapping Function"
                                 SalesLine.Reset;
                                 SalesLine.SetRange("Document Type", SalesHeader."Document Type");
                                 SalesLine.SetRange("Document No.", SalesHeader."No.");
-                                if SalesLine.FindSet(false, false) then begin
+                                if SalesLine.FINDSET(FALSE) then begin
                                     repeat
                                         if SalesLine."Shipment No." <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, SalesLine."Shipment No.");
@@ -574,7 +573,7 @@ table 5408914 "HISFieldmapping Function"
                                 if PurchaseHeader."No." <> '' then begin
                                     GuaranteeStatementLoc.Reset;
                                     GuaranteeStatementLoc.SetRange("Order No.", PurchaseHeader."No.");
-                                    if GuaranteeStatementLoc.FindSet(false, false) then begin
+                                    if GuaranteeStatementLoc.FINDSET(FALSE) then begin
                                         repeat
                                             SetValuetoArray(ReturnValue, iLoc, GuaranteeStatementLoc."No.");
                                         until (GuaranteeStatementLoc.Next = 0) or (iLoc >= 1000)
@@ -597,7 +596,7 @@ table 5408914 "HISFieldmapping Function"
                                 PurchaseLineLoc.Reset;
                                 PurchaseLineLoc.SetRange("Document Type", PurchaseHeader."Document Type");
                                 PurchaseLineLoc.SetRange("Document No.", PurchaseHeader."No.");
-                                if PurchaseLineLoc.FindSet(false, false) then begin
+                                if PurchaseLineLoc.FINDSET(FALSE) then begin
                                     repeat
                                         if PurchaseLineLoc."Receipt No." <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, PurchaseLineLoc."Receipt No.");
@@ -622,7 +621,7 @@ table 5408914 "HISFieldmapping Function"
                                         if PurchaseLineLoc."Job No." <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, PurchaseLineLoc."Job No.");
                                         end;
-                                        // Stop KVS012.mfe
+                                    // Stop KVS012.mfe
                                     until (PurchaseLineLoc.Next = 0) or (iLoc >= 1000)
                                 end;
                             end;
@@ -646,7 +645,7 @@ table 5408914 "HISFieldmapping Function"
                                 if PurchaseHeaderArchive."No." <> '' then begin
                                     GuaranteeStatementLoc.Reset;
                                     GuaranteeStatementLoc.SetRange("Order No.", PurchaseHeaderArchive."No.");
-                                    if GuaranteeStatementLoc.FindSet(false, false) then begin
+                                    if GuaranteeStatementLoc.FINDSET(FALSE) then begin
                                         repeat
                                             SetValuetoArray(ReturnValue, iLoc, GuaranteeStatementLoc."No.");
                                         until (GuaranteeStatementLoc.Next = 0) or (iLoc >= 1000)
@@ -669,7 +668,7 @@ table 5408914 "HISFieldmapping Function"
                                 purchaseLineArchiveLoc.Reset;
                                 purchaseLineArchiveLoc.SetRange("Document Type", PurchaseHeaderArchive."Document Type");
                                 purchaseLineArchiveLoc.SetRange("Document No.", PurchaseHeaderArchive."No.");
-                                if purchaseLineArchiveLoc.FindSet(false, false) then begin
+                                if purchaseLineArchiveLoc.FINDSET(FALSE) then begin
                                     repeat
                                         if purchaseLineArchiveLoc."Receipt No." <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, purchaseLineArchiveLoc."Receipt No.");
@@ -704,7 +703,7 @@ table 5408914 "HISFieldmapping Function"
                                 end;
                                 SalesShipmLineLoc.Reset;
                                 SalesShipmLineLoc.SetRange("Document No.", SalesShipmHdr."No.");
-                                if SalesShipmLineLoc.FindSet(false, false) then
+                                if SalesShipmLineLoc.FINDSET(FALSE) then
                                     repeat
                                         if SalesShipmLineLoc."Order No." <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, SalesShipmLineLoc."Order No.");
@@ -738,7 +737,7 @@ table 5408914 "HISFieldmapping Function"
                                 end;
                                 SalesInvLineLoc.Reset;
                                 SalesInvLineLoc.SetRange("Document No.", SalesInvHdr."No.");
-                                if SalesInvLineLoc.FindSet(false, false) then
+                                if SalesInvLineLoc.FINDSET(FALSE) then
                                     repeat
                                         if SalesInvLineLoc."Order No. (Old)" <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, SalesInvLineLoc."Order No. (Old)");
@@ -754,18 +753,18 @@ table 5408914 "HISFieldmapping Function"
                                         if SalesInvLineLoc."Job No." <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, SalesInvLineLoc."Job No.");
                                         end;
-                                        // get booked sales delivery
+                                    // get booked sales delivery
 
-                                        //                IF SalesInvLineLoc."Order No." <> '' THEN BEGIN
-                                        //                  SalesShipmHdr.RESET;
-                                        //                  SalesShipmHdr.SETFILTER("Order No.", SalesInvLineLoc."Order No.");
-                                        //                  IF SalesShipmHdr.FINDSET(FALSE, FALSE) THEN BEGIN
-                                        //                    REPEAT
-                                        //                      SetValuetoArray(ReturnValue,iLoc,SalesShipmHdr."No.");
-                                        //                    UNTIL (SalesShipmHdr.NEXT = 0) OR (iLoc >= 1000);
-                                        //                  END;
-                                        //                END;
-                                        // Stop KVS005/mfe
+                                    //                IF SalesInvLineLoc."Order No." <> '' THEN BEGIN
+                                    //                  SalesShipmHdr.RESET;
+                                    //                  SalesShipmHdr.SETFILTER("Order No.", SalesInvLineLoc."Order No.");
+                                    //                  IF SalesShipmHdr.FINDSET(FALSE) THEN BEGIN
+                                    //                    REPEAT
+                                    //                      SetValuetoArray(ReturnValue,iLoc,SalesShipmHdr."No.");
+                                    //                    UNTIL (SalesShipmHdr.NEXT = 0) OR (iLoc >= 1000);
+                                    //                  END;
+                                    //                END;
+                                    // Stop KVS005/mfe
                                     until (SalesInvLineLoc.Next = 0) or (iLoc >= 1000);
                             end;
 
@@ -786,7 +785,7 @@ table 5408914 "HISFieldmapping Function"
                                 end;
                                 SalesCrMemoLineLoc.Reset;
                                 SalesCrMemoLineLoc.SetRange("Document No.", SalesCrMemoHdr."No.");
-                                if SalesCrMemoLineLoc.FindSet(false, false) then
+                                if SalesCrMemoLineLoc.FINDSET(FALSE) then
                                     repeat
                                         if SalesCrMemoLineLoc."Order No. (Old)" <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, SalesCrMemoLineLoc."Order No. (Old)");
@@ -817,7 +816,7 @@ table 5408914 "HISFieldmapping Function"
                                 end;
                                 PurchRcptLine.Reset;
                                 PurchRcptLine.SetRange("Document No.", PurchRcptHdr."No.");
-                                if PurchRcptLine.FindSet(false, false) then begin
+                                if PurchRcptLine.FINDSET(FALSE) then begin
                                     repeat
                                         if PurchRcptLine."Order No." <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, PurchRcptLine."Order No.");
@@ -852,7 +851,7 @@ table 5408914 "HISFieldmapping Function"
                                 end;
                                 PurchInvLine.Reset;
                                 PurchInvLine.SetRange("Document No.", PurchInvHdr."No.");
-                                if PurchInvLine.FindSet(false, false) then begin
+                                if PurchInvLine.FINDSET(FALSE) then begin
                                     repeat
                                         // Start KVS009.mfe
                                         //                IF PurchInvLine."Order No. (Old)" <> '' THEN BEGIN
@@ -871,7 +870,7 @@ table 5408914 "HISFieldmapping Function"
                                         if PurchInvLine."Job No." <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, PurchInvLine."Job No.");
                                         end;
-                                        // Stop KVS012.mfe
+                                    // Stop KVS012.mfe
                                     until (PurchInvLine.Next = 0) or (iLoc >= 1000);
                                 end;
                             end;
@@ -893,7 +892,7 @@ table 5408914 "HISFieldmapping Function"
                                 end;
                                 PurchCrMemoLineLoc.Reset;
                                 PurchCrMemoLineLoc.SetRange("Document No.", PurchCrMemoHdrLoc."No.");
-                                if PurchCrMemoLineLoc.FindSet(false, false) then begin
+                                if PurchCrMemoLineLoc.FINDSET(FALSE) then begin
                                     repeat
                                         if PurchCrMemoLineLoc."Return Shipment No." <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, PurchCrMemoLineLoc."Return Shipment No.");
@@ -932,7 +931,7 @@ table 5408914 "HISFieldmapping Function"
                                 end;
                                 ReturnShipmentLineLoc.Reset;
                                 ReturnShipmentLineLoc.SetRange("Document No.", RetShipmHdrLoc."No.");
-                                if ReturnShipmentLineLoc.FindSet(false, false) then begin
+                                if ReturnShipmentLineLoc.FINDSET(FALSE) then begin
                                     repeat
                                         if ReturnShipmentLineLoc."Return Order No." <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, ReturnShipmentLineLoc."Return Order No.");
@@ -958,7 +957,7 @@ table 5408914 "HISFieldmapping Function"
                                 end;
                                 ReturnReceiptLineLoc.Reset;
                                 ReturnReceiptLineLoc.SetRange("Document No.", RetRcptHdr."No.");
-                                if ReturnReceiptLineLoc.FindSet(false, false) then begin
+                                if ReturnReceiptLineLoc.FINDSET(FALSE) then begin
                                     repeat
                                         if ReturnReceiptLineLoc."Return Order No." <> '' then begin
                                             SetValuetoArray(ReturnValue, iLoc, ReturnReceiptLineLoc."Return Order No.");
@@ -1825,7 +1824,7 @@ table 5408914 "HISFieldmapping Function"
                         ReturnValue[iLoc] := WorkNoLoc;
                     end;
                 end;
-                // stop kvs009.kha
+        // stop kvs009.kha
         end;
         // Call Publisher to Expand the Request
         OnAfterGetAlternativeValue(EntryNo, TableID, RecPosition, Object, "Archive/Query", FileName, BatchCode, ReturnValue);
@@ -1833,8 +1832,7 @@ table 5408914 "HISFieldmapping Function"
 
     end;
 
-    [Scope('Internal')]
-    procedure GetAlternativeValueDA(EntryNo: Integer; TableID: Integer; RecPosition: Text[1024]; "Object": Option Index,"Report",Scan,File,Image,Tray,"Print Document"; "Archive/Query": Option Archive,"Query"; FileName: Text[1024]; BatchCode: Code[10]; var FieldArray: array[4, 100] of Variant; FieldCount: Integer; var ReturnValue: Variant)
+    internal procedure GetAlternativeValueDA(EntryNo: Integer; TableID: Integer; RecPosition: Text[1024]; "Object": Option Index,"Report",Scan,File,Image,Tray,"Print Document"; "Archive/Query": Option Archive,"Query"; FileName: Text[1024]; BatchCode: Code[10]; var FieldArray: array[4, 100] of Variant; FieldCount: Integer; var ReturnValue: Variant)
     var
         SaperionBridge: Codeunit ECMBridge;
         RecRef: RecordRef;
@@ -1916,8 +1914,8 @@ table 5408914 "HISFieldmapping Function"
                                 txvalue1 := day + '/' + month + '/' + year;
                             end;
                         else begin
-                                txvalue1 := month + '/' + day + '/' + year;
-                            end;
+                            txvalue1 := month + '/' + day + '/' + year;
+                        end;
                     end;
                     //002.HAG/kh, end
                     ReturnValue := txvalue1;

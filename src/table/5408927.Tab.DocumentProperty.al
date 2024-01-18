@@ -30,8 +30,7 @@ table 5408927 "HISDocument Property"
     {
     }
 
-    [Scope('Internal')]
-    procedure Func(EntryNo: Integer; TableID: Integer; RecPosition: Text[1024]; "Object": Option Index,"Report",Scan,File,Image,Tray,"Print Document"; ECMBridgeAction: Option Archive,"Query"; FileName: Text[250]; BatchCode: Code[10]; var FieldArray: array[4, 1024] of Variant; FieldCount: Integer; var ReturnValue: Variant)
+    internal procedure Func(EntryNo: Integer; TableID: Integer; RecPosition: Text[1024]; "Object": Option Index,"Report",Scan,File,Image,Tray,"Print Document"; ECMBridgeAction: Option Archive,"Query"; FileName: Text[250]; BatchCode: Code[10]; var FieldArray: array[4, 1024] of Variant; FieldCount: Integer; var ReturnValue: Variant)
     begin
 
         case Value of

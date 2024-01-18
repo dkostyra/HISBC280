@@ -122,8 +122,7 @@ page 67427 "Sales Advance Planning Entries"
         _HISV_: Boolean;
         bIgnoreLookUpOK: Boolean;
 
-    [Scope('Internal')]
-    procedure DefSalesHeader(SalesHeaderPar: Record "Sales Header")
+    internal procedure DefSalesHeader(SalesHeaderPar: Record "Sales Header")
     begin
         SalesHeader := SalesHeaderPar;
     end;
@@ -145,8 +144,7 @@ page 67427 "Sales Advance Planning Entries"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure IgnoreLookUpOK()
+    internal procedure IgnoreLookUpOK()
     begin
         //HIS025.dako++
         bIgnoreLookUpOK := true;

@@ -468,10 +468,10 @@ page 67421 "HISAdv. SourceNo. Statistics"
             part(SubFormAdvBuffer; "Adv. Document Buffer Subform")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Source Type" = FIELD ("Source Type"),
-                              "Source No." = FIELD ("Source No."),
-                              "Entry No." = FILTER (1 ..);
-                SubPageView = SORTING ("Source Type", "Source No.", "Entry No.");
+                SubPageLink = "Source Type" = FIELD("Source Type"),
+                              "Source No." = FIELD("Source No."),
+                              "Entry No." = FILTER(1 ..);
+                SubPageView = SORTING("Source Type", "Source No.", "Entry No.");
             }
         }
     }
@@ -538,8 +538,7 @@ page 67421 "HISAdv. SourceNo. Statistics"
         SourceNo := NewSourceNo;
     end;
 
-    [Scope('Internal')]
-    procedure UpdateSource()
+    internal procedure UpdateSource()
     begin
         if SourceNo = '' then
             Error(TextAZ67421);
@@ -578,8 +577,7 @@ page 67421 "HISAdv. SourceNo. Statistics"
 
     end;
 
-    [Scope('Internal')]
-    procedure CalcAdvAmounts()
+    internal procedure CalcAdvAmounts()
     begin
         if CurrentDate <> WorkDate then begin
             CurrentDate := WorkDate;
@@ -662,8 +660,7 @@ page 67421 "HISAdv. SourceNo. Statistics"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure FillingOfDocForm()
+    internal procedure FillingOfDocForm()
     begin
         AdvBuffer2.Reset;
         AdvBuffer2.SetRange("Source Type", SourceType);
@@ -674,8 +671,7 @@ page 67421 "HISAdv. SourceNo. Statistics"
         SortDocForm;
     end;
 
-    [Scope('Internal')]
-    procedure SortDocForm()
+    internal procedure SortDocForm()
     begin
         if SortType = SortType::Date then
             AdvBuffer2.SetCurrentKey("Cust./Vend. Posting Date")

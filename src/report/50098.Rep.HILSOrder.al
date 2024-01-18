@@ -134,9 +134,7 @@ report 50098 "HISHILS - Order"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -1977,8 +1975,7 @@ report 50098 "HISHILS - Order"
         tJobDescription: Text[100];
         JobDescrCaptionlbl: Label 'Job Description';
 
-    [Scope('Internal')]
-    procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewArchiveDocument: Boolean; NewLogInteraction: Boolean)
+    internal procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewArchiveDocument: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
         ShowInternalInfo := NewShowInternalInfo;

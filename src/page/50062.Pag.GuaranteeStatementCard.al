@@ -41,9 +41,7 @@ page 50062 "HISGuarantee Statement Card"
                         CurrPage.Update;
                     end;
                 }
-                field(Type; Type)
-                {
-                }
+                field(Type; Type) { }
                 field("Cust. Vend. No."; "Cust. Vend. No.")
                 {
 
@@ -52,12 +50,8 @@ page 50062 "HISGuarantee Statement Card"
                         CurrPage.Update;
                     end;
                 }
-                field("Cust. Vend. Name"; "Cust. Vend. Name")
-                {
-                }
-                field("Guarantee Number"; "Guarantee Number")
-                {
-                }
+                field("Cust. Vend. Name"; "Cust. Vend. Name") { }
+                field("Guarantee Number"; "Guarantee Number") { }
                 field(Guarantor; Guarantor)
                 {
 
@@ -66,36 +60,16 @@ page 50062 "HISGuarantee Statement Card"
                         CurrPage.Update;
                     end;
                 }
-                field("Guarantor Name"; "Guarantor Name")
-                {
-                }
-                field("Guarantee Type"; "Guarantee Type")
-                {
-                }
-                field("Correspondence Type"; "Correspondence Type")
-                {
-                }
-                field("Order Value"; "Order Value")
-                {
-                }
-                field("Guarantee Value"; "Guarantee Value")
-                {
-                }
-                field("Percent of Order Value"; "Percent of Order Value")
-                {
-                }
-                field("Begin Date"; "Begin Date")
-                {
-                }
-                field("Duration"; Duration)
-                {
-                }
-                field("Ending Date"; "Ending Date")
-                {
-                }
-                field("Order No."; "Order No.")
-                {
-                }
+                field("Guarantor Name"; "Guarantor Name") { }
+                field("Guarantee Type"; "Guarantee Type") { }
+                field("Correspondence Type"; "Correspondence Type") { }
+                field("Order Value"; "Order Value") { }
+                field("Guarantee Value"; "Guarantee Value") { }
+                field("Percent of Order Value"; "Percent of Order Value") { }
+                field("Begin Date"; "Begin Date") { }
+                field("Duration"; Duration) { }
+                field("Ending Date"; "Ending Date") { }
+                field("Order No."; "Order No.") { }
                 field("Work Package Code"; "Work Package Code")
                 {
 
@@ -109,7 +83,7 @@ page 50062 "HISGuarantee Statement Card"
 
                     trigger OnValidate()
                     var
-                        JobBudgetLine: Record "PSA Job Budget Line";
+                        JobBudgetLine: Record "KVSPSA Job Budget Line";
                     begin
                         JobBudgetLine.SetRange("Job No.", "Job No.");
                         JobBudgetLine.SetRange("To-Do No.", "To-Do No.");
@@ -120,9 +94,7 @@ page 50062 "HISGuarantee Statement Card"
                         CurrPage.Update;
                     end;
                 }
-                field(Consumption; Consumption)
-                {
-                }
+                field(Consumption; Consumption) { }
                 field(Status; Status)
                 {
 
@@ -131,41 +103,23 @@ page 50062 "HISGuarantee Statement Card"
                         CurrPage.Update;
                     end;
                 }
-                field("Courier Tracking Number"; "Courier Tracking Number")
-                {
-                }
+                field("Courier Tracking Number"; "Courier Tracking Number") { }
             }
             group(Detail)
             {
                 Caption = 'Detail';
-                field(Limited; Limited)
-                {
-                }
-                field("Use attached Text"; "Use attached Text")
-                {
-                }
-                field("Sample Text of the Insurer"; "Sample Text of the Insurer")
-                {
-                }
-                field("Without Deposit"; "Without Deposit")
-                {
-                }
-                field("On first request"; "On first request")
-                {
-                }
-                field("without a reduction clause"; "without a reduction clause")
-                {
-                }
-                field("Status changed at"; "Status changed at")
-                {
-                }
-                field("Status changed by"; "Status changed by")
-                {
-                }
+                field(Limited; Limited) { }
+                field("Use attached Text"; "Use attached Text") { }
+                field("Sample Text of the Insurer"; "Sample Text of the Insurer") { }
+                field("Without Deposit"; "Without Deposit") { }
+                field("On first request"; "On first request") { }
+                field("without a reduction clause"; "without a reduction clause") { }
+                field("Status changed at"; "Status changed at") { }
+                field("Status changed by"; "Status changed by") { }
             }
             part(Control50028; "Guarantee ChangeLog Sub")
             {
-                SubPageLink = "Primary Key Field 1 Value" = FIELD ("No.");
+                SubPageLink = "Primary Key Field 1 Value" = FIELD("No.");
             }
             part(QueryPart; HitlistByPart)
             {

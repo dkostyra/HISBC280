@@ -1,7 +1,7 @@
 table 50021 "HISEPlan Log"
 {
-    DrillDownPageID = "EPlan Log Entries";
-    LookupPageID = "EPlan Log Entries";
+    DrillDownPageID = "HISEPlan Log Entries";
+    LookupPageID = "HISEPlan Log Entries";
 
     fields
     {

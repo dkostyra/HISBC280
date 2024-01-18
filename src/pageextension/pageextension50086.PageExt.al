@@ -59,9 +59,7 @@ pageextension 50086 HISpageextension50086 extends "Purchases & Payables Setup"
                     Description = 'KVS New';
                     ShowMandatory = true;
                 }
-                field("HISVendor Filter"; "Vendor Filter")
-                {
-                }
+                field("HISVendor Filter"; "Vendor Filter") { }
                 field("HISCr. Purch. Quo. Perm. RoleID"; "Cr. Purch. Quo. Perm. RoleID")
                 {
                     Description = 'KVS New';
@@ -134,27 +132,13 @@ pageextension 50086 HISpageextension50086 extends "Purchases & Payables Setup"
                 {
                     Description = 'HIS';
                 }
-                field("HISPost released Documents only"; "Post released Documents only")
-                {
-                }
-                field("HISGet Rcpt. Lines Order Compare"; "Get Rcpt. Lines Order Compare")
-                {
-                }
-                field("HISCheck Dimension on Post"; "Check Dimension on Post")
-                {
-                }
-                field("HISCheck Dim. Gen. Post. G Filter"; "Check Dim. Gen. Post. G Filter")
-                {
-                }
-                field("HISReq. create Order per Job"; "Req. create Order per Job")
-                {
-                }
-                field("HISSkip VAT Reg.-No. Validation"; "Skip VAT Reg.-No. Validation")
-                {
-                }
-                field("HISAlways continue Workflow"; "Always continue Workflow")
-                {
-                }
+                field("HISPost released Documents only"; "Post released Documents only") { }
+                field("HISGet Rcpt. Lines Order Compare"; "Get Rcpt. Lines Order Compare") { }
+                field("HISCheck Dimension on Post"; "Check Dimension on Post") { }
+                field("HISCheck Dim. Gen. Post. G Filter"; "Check Dim. Gen. Post. G Filter") { }
+                field("HISReq. create Order per Job"; "Req. create Order per Job") { }
+                field("HISSkip VAT Reg.-No. Validation"; "Skip VAT Reg.-No. Validation") { }
+                field("HISAlways continue Workflow"; "Always continue Workflow") { }
             }
         }
     }

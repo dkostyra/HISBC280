@@ -81,7 +81,7 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
         CommentLineLoc.SetRange(Code, TodoTemplateLoc.Code);
         CommentLineLoc.SetRange("Text Type", CommentLineLoc."Text Type"::Comment);
         CommentLineLoc.SetRange("Show in Notes", true);
-        if CommentLineLoc.FindSet(false, false) then begin
+        if CommentLineLoc.FINDSET(FALSE) then begin
             CommentTextLoc += CRStringChar + LFStringChar;
             repeat
                 CommentTextLoc += CommentLineLoc.Text + CRStringChar + LFStringChar;

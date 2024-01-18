@@ -423,7 +423,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         GuStdServices: Codeunit "StandardServices/T";
         GuTermServices: Codeunit "TerminalServices/T";
         GuSoftTermServices: Codeunit "SoftTerminalServices/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrSetup2: Record "TempVision Setup Vol.2/T";
         GrUserLine: Record "User Line Vol.1/T";
         GrUser: Record "TempVision Remark Line/T";
@@ -511,8 +511,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         GbError: Boolean;
         GtError: Text[100];
 
-    [Scope('Internal')]
-    procedure Parameter(PcEmplNo: Code[20]; PoClock: Option Kom,Geh,Die,Pau,Kost,Auftrag,"P.Info","P.Akte","Antr.stellen","Antr.genehmigen","Pass.ändern",ZV,Korr,Abw,"BDE-Auftrag","BDE-A.Beginn","BDE-A.Ende","BDE-Arb.platz","BDE-Menge","BDE-Beendet","ZK.beantragen","Zk.genehmigen")
+    internal procedure Parameter(PcEmplNo: Code[20]; PoClock: Option Kom,Geh,Die,Pau,Kost,Auftrag,"P.Info","P.Akte","Antr.stellen","Antr.genehmigen","Pass.ändern",ZV,Korr,Abw,"BDE-Auftrag","BDE-A.Beginn","BDE-A.Ende","BDE-Arb.platz","BDE-Menge","BDE-Beendet","ZK.beantragen","Zk.genehmigen")
     begin
         GcEmplNo := PcEmplNo;
         GoClock := PoClock;
@@ -526,8 +525,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure ClockSave()
+    internal procedure ClockSave()
     var
         LbFlag: Boolean;
         LbFlag1: Boolean;
@@ -664,8 +662,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         CurrPage.Close;
     end;
 
-    [Scope('Internal')]
-    procedure InputNumberBlock(PtInput: Text[1])
+    internal procedure InputNumberBlock(PtInput: Text[1])
     var
         LiInput: Integer;
     begin
@@ -778,8 +775,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure FDCLastCollectBegin(PdDate: Date): Boolean
+    internal procedure FDCLastCollectBegin(PdDate: Date): Boolean
     var
         LzClockLastCollectBegin: Time;
         LcRefLastCollectBegin: Code[1];
@@ -830,8 +826,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure VerifyPassword(var Password: Text[20]): Boolean
+    internal procedure VerifyPassword(var Password: Text[20]): Boolean
     begin
         exit(true);
 
@@ -852,8 +847,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
 
     end;
 
-    [Scope('Internal')]
-    procedure KeyRefCheck(PcKeyRef: Code[10]; PiKey: Integer; PdDate: Date; PzClock: Time; PcOrder: Code[20]) RcStatus: Code[1]
+    internal procedure KeyRefCheck(PcKeyRef: Code[10]; PiKey: Integer; PdDate: Date; PzClock: Time; PcOrder: Code[20]) RcStatus: Code[1]
     var
         LbOrderEnd: Boolean;
         LbFlag: Boolean;
@@ -1462,8 +1456,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure KeyRefCheck1(PiKey: Integer; PdDate: Date; PzClock: Time; PcOrder: Code[20]): Boolean
+    internal procedure KeyRefCheck1(PiKey: Integer; PdDate: Date; PzClock: Time; PcOrder: Code[20]): Boolean
     var
         LbFlag: Boolean;
         LzComeClock: Time;
@@ -1606,8 +1599,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         exit(LbFlag);
     end;
 
-    [Scope('Internal')]
-    procedure KeyRefCheckTarTime(PrKeyRef: Record "Org-Form/T"; PiKey: Integer; PdDate: Date; PzClock: Time) RcStatus: Code[1]
+    internal procedure KeyRefCheckTarTime(PrKeyRef: Record "Org-Form/T"; PiKey: Integer; PdDate: Date; PzClock: Time) RcStatus: Code[1]
     var
         LcDayObj: Code[10];
         LiVal: Integer;
@@ -1932,8 +1924,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         exit(RcStatus);
     end;
 
-    [Scope('Internal')]
-    procedure KeyRefCheckTarTime1(PrKeyRef: Record "Org-Form/T"; PiKey: Integer; PdDate: Date; PzClock: Time) RcStatus: Code[1]
+    internal procedure KeyRefCheckTarTime1(PrKeyRef: Record "Org-Form/T"; PiKey: Integer; PdDate: Date; PzClock: Time) RcStatus: Code[1]
     var
         LcDayObj: Code[10];
         LiDiff: Integer;
@@ -2028,8 +2019,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         exit(RcStatus);
     end;
 
-    [Scope('Internal')]
-    procedure KeyRefCheckComLea(PiKey: Integer; PdDate: Date; PzClock: Time) RcStatus: Code[1]
+    internal procedure KeyRefCheckComLea(PiKey: Integer; PdDate: Date; PzClock: Time) RcStatus: Code[1]
     var
         LbPreDay: Boolean;
         LbFollDay: Boolean;
@@ -2149,8 +2139,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         exit(RcStatus);
     end;
 
-    [Scope('Internal')]
-    procedure KeyRefCheckDept(PiKey: Integer; PdDate: Date; PzClock: Time) RcStatus: Code[1]
+    internal procedure KeyRefCheckDept(PiKey: Integer; PdDate: Date; PzClock: Time) RcStatus: Code[1]
     var
         LbPreDay: Boolean;
         LbFollDay: Boolean;
@@ -2286,8 +2275,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         exit(RcStatus);
     end;
 
-    [Scope('Internal')]
-    procedure KeyRefCheckBreakAccess(PiKey: Integer; PdDate: Date; PzClock: Time) RcStatus: Code[1]
+    internal procedure KeyRefCheckBreakAccess(PiKey: Integer; PdDate: Date; PzClock: Time) RcStatus: Code[1]
     var
         LiDiff: Integer;
         LbPreDay: Boolean;
@@ -2434,8 +2422,7 @@ page 5056862 "HISSoft-Terminal Absence/T"
         exit(RcStatus);
     end;
 
-    [Scope('Internal')]
-    procedure KeyRefNightshift(PbKeyRefCheck: Boolean; PdDate: Date): Boolean
+    internal procedure KeyRefNightshift(PbKeyRefCheck: Boolean; PdDate: Date): Boolean
     begin
         //KeyRefNightshift
 

@@ -172,8 +172,7 @@ table 50100 "HISRef. Unit Posting Setup"
     var
         Msg_NoInputNec: Label 'This input is not necessary.';
 
-    [Scope('Internal')]
-    procedure GetRefUnitPostingSetup(RefUnitCode: Code[10]; StartingDate: Date; ResGr: Code[20]; Dim1Code: Code[20]; Dim2Code: Code[20]; var RefUnitPostingSetup: Record "Ref. Unit Posting Setup"): Boolean
+    internal procedure GetRefUnitPostingSetup(RefUnitCode: Code[10]; StartingDate: Date; ResGr: Code[20]; Dim1Code: Code[20]; Dim2Code: Code[20]; var RefUnitPostingSetup: Record "Ref. Unit Posting Setup"): Boolean
     var
         GLSetup: Record "General Ledger Setup";
         ProjAccSetup: Record "Project Account Setup";

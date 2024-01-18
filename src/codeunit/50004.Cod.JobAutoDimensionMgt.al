@@ -40,11 +40,11 @@ codeunit 50004 "HISJob Auto Dimension Mgt."
 
     local procedure ValidateShortCutDimFromMapping(var JobVar: Record Job; FieldNoPar: Integer; FieldValuePar: Code[20])
     var
-        JobDimensionMappingLoc: Record "Job auto. Dimension Mapping";
+        JobDimensionMappingLoc: Record "HISJob auto. Dimension Mapping";
         DimMgtLoc: Codeunit DimensionManagement;
     begin
         JobDimensionMappingLoc.SetRange("Field No. Job", FieldNoPar);
-        if JobDimensionMappingLoc.FindSet(false, false) then begin
+        if JobDimensionMappingLoc.FINDSET(FALSE) then begin
             repeat
                 // Call functions directly to hide dimension changing confirmation
                 DimMgtLoc.ValidateDimValueCode(JobDimensionMappingLoc."Shortcut Dimension", FieldValuePar);

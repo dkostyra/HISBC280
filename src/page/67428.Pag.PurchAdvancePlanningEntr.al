@@ -82,9 +82,7 @@ page 67428 "Purch. Advance Planning Entr."
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Description 2"; "Description 2")
-                {
-                }
+                field("Description 2"; "Description 2") { }
                 field("Adv. Amount"; "Adv. Amount")
                 {
                     ApplicationArea = KVSAZBase;
@@ -106,9 +104,7 @@ page 67428 "Purch. Advance Planning Entr."
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Work Package Code"; "Work Package Code")
-                {
-                }
+                field("Work Package Code"; "Work Package Code") { }
                 field("Phase Code"; "Phase Code")
                 {
                     Visible = false;
@@ -121,9 +117,7 @@ page 67428 "Purch. Advance Planning Entr."
                 {
                     Visible = false;
                 }
-                field("Source Work Package Code"; "Source Work Package Code")
-                {
-                }
+                field("Source Work Package Code"; "Source Work Package Code") { }
                 field("Source Phase Code"; "Source Phase Code")
                 {
                     Visible = false;
@@ -140,9 +134,7 @@ page 67428 "Purch. Advance Planning Entr."
                 {
                     Editable = false;
                 }
-                field("Guarantee Statement Status"; "Guarantee Statement Status")
-                {
-                }
+                field("Guarantee Statement Status"; "Guarantee Statement Status") { }
             }
         }
     }
@@ -184,8 +176,7 @@ page 67428 "Purch. Advance Planning Entr."
         CreateNewEntryLbl: Label 'Select the desired line(s) below - or click here to create a new Advance Planning Entry.';
         IgnoreClosingAction: Boolean;
 
-    [Scope('Internal')]
-    procedure DefPurchHeader(PurchHeaderPar: Record "Purchase Header")
+    internal procedure DefPurchHeader(PurchHeaderPar: Record "Purchase Header")
     begin
         PurchHeader := PurchHeaderPar;
     end;
@@ -207,8 +198,7 @@ page 67428 "Purch. Advance Planning Entr."
     begin
     end;
 
-    [Scope('Internal')]
-    procedure GetSelectedRecords(var SelectedAdvancePlanningEntryVar: Record "Advance Planning Entry")
+    internal procedure GetSelectedRecords(var SelectedAdvancePlanningEntryVar: Record "Advance Planning Entry")
     begin
         // START KVS001.stw
         CurrPage.SetSelectionFilter(SelectedAdvancePlanningEntryVar);
@@ -231,8 +221,7 @@ page 67428 "Purch. Advance Planning Entr."
         // STOP KVS001.stw
     end;
 
-    [Scope('Internal')]
-    procedure SetParameter(NewDCDocument: Record "CDC Document"; NewAmount: Decimal; NewDate: Date; NewOrderNo: Code[20]; NewVendorNo: Code[20])
+    internal procedure SetParameter(NewDCDocument: Record "CDC Document"; NewAmount: Decimal; NewDate: Date; NewOrderNo: Code[20]; NewVendorNo: Code[20])
     var
         CDCTemplateLoc: Record "CDC Template";
     begin

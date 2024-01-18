@@ -1,17 +1,8 @@
 table 50006 "HISAssigned Attribute"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS027  2019-11-12  DAKO    100046691/947 New.
-    // 002 HIS101  2020-07-29  DAKO    HWS1112      New Table Relation to Work Package
-    // 003 HIS     2022-05-12  DAKO    Merge        New Fields "Department Name" & "Department Name 2"
-
     Caption = 'Assigned Attribute';
-    DrillDownPageID = "Assigned Attributes";
-    LookupPageID = "Assigned Attributes";
+    DrillDownPageID = "HISAssigned Attributes";
+    LookupPageID = "HISAssigned Attributes";
 
     fields
     {
@@ -36,18 +27,18 @@ table 50006 "HISAssigned Attribute"
         {
             Caption = 'Code';
             NotBlank = true;
-            TableRelation = Attribute.Code WHERE("Table No." = FIELD("Table No."));
+            TableRelation = HISAttribute.Code WHERE("Table No." = FIELD("Table No."));
         }
         field(5; Description; Text[30])
         {
-            CalcFormula = Lookup(Attribute.Description WHERE(Code = FIELD(Code)));
+            CalcFormula = Lookup(HISAttribute.Description WHERE(Code = FIELD(Code)));
             Caption = 'Attribute Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(6; "Description 2"; Text[30])
         {
-            CalcFormula = Lookup(Attribute."Description 2" WHERE(Code = FIELD(Code)));
+            CalcFormula = Lookup(HISAttribute."Description 2" WHERE(Code = FIELD(Code)));
             Caption = 'Attribute Description 2';
             Editable = false;
             FieldClass = FlowField;

@@ -27,7 +27,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
     begin
         // Run Codeunit from Job Queue
         IncomingHRCockpitDataHdrLoc.SetRange(Status, IncomingHRCockpitDataHdrLoc.Status::Imported);
-        if not IncomingHRCockpitDataHdrLoc.FindSet(false, false) then begin
+        if not IncomingHRCockpitDataHdrLoc.FINDSET(FALSE) then begin
             exit;
         end;
         repeat
@@ -48,12 +48,11 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         iCountUpdate: Integer;
         iCountError: Integer;
 
-    [Scope('Internal')]
-    procedure TransferData(IncomingHRDataHeaderEntryNoPar: Integer)
+    internal procedure TransferData(IncomingHRDataHeaderEntryNoPar: Integer)
     var
         IncomingHRDataHeaderLoc: Record "Incoming HR Cockpit Data Hdr.";
         IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
-        SAPInterfaceSetupLoc: Record "SAP Interface Setup";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         UserSetupLoc: Record "User Setup";
     begin
         if IncomingHRDataHeaderEntryNoPar = 0 then begin
@@ -107,7 +106,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
                 HISMgt.InsertSAPProtocol('HRDATA', 0, 1, 'No incoming HR Data found', IncomingHRDataHeaderEntryNoPar);  //dako++
                 exit;
             end else begin
-                FindSet(false, false);
+                FINDSET(FALSE);
             end;
             SAPSingleInstaceMgtLoc.SetHideDialogForIBANCheck(true);
             repeat
@@ -277,8 +276,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         SAPSingleInstaceMgtLoc.SetHideHRCockpitInsertConfirm(false);
     end;
 
-    [Scope('Internal')]
-    procedure CheckHRData(IncomingHRDataHeaderEntryNoPar: Integer): Boolean
+    internal procedure CheckHRData(IncomingHRDataHeaderEntryNoPar: Integer): Boolean
     var
         IncomingHRDataHeaderLoc: Record "Incoming HR Cockpit Data Hdr.";
         IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
@@ -326,7 +324,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         ReturnValueLoc: Boolean;
     begin
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
-        IncomingHRDataLineLoc.FindSet(false, false);
+        IncomingHRDataLineLoc.FINDSET(FALSE);
         GLSetupLoc.Get;
         ReturnValueLoc := CheckAccoutingUnit(IncomingHRDataLineLoc."Incoming Accounting Unit", IncomingHRDataLineLoc);
         repeat
@@ -368,7 +366,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
                                     end;
                                 else begin
 
-                                    end;
+                                end;
                             end;
                             FieldRefLoc.SetRange(FieldRef2Loc.Value);
                             if not RecordRefLoc.FindFirst then begin
@@ -423,7 +421,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
     begin
         ReturnValueLoc := true;
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
-        IncomingHRDataLineLoc.FindSet(false, false);
+        IncomingHRDataLineLoc.FINDSET(FALSE);
         with IncomingHRDataLineLoc do begin
             repeat
                 RecIDLoc := "Record ID";
@@ -513,7 +511,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         if IncomingHRCockpitDataLineLoc.IsEmpty then begin
             exit;
         end else begin
-            IncomingHRCockpitDataLineLoc.FindSet(false, false);
+            IncomingHRCockpitDataLineLoc.FINDSET(FALSE);
             SAPSingleInstaceMgtLoc.SetHideHRCockpitInsertConfirm(true);
             repeat
                 HRCockpitLoc.Get(IncomingHRCockpitDataLineLoc."Employee No.");
@@ -575,7 +573,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
 
     local procedure CheckAccoutingUnit(AccUnitPar: Code[10]; IncHRDataLinePar: Record "Incoming HR Cockpit Data Line"): Boolean
     var
-        SAPInterfaceSetupLoc: Record "SAP Interface Setup";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
     begin
         SAPInterfaceSetupLoc.Get;
         if SAPInterfaceSetupLoc."Accounting Unit" <> AccUnitPar then begin
@@ -588,8 +586,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure IgnoreErrorLog(var HRCockpitDataHdrVar: Record "Incoming HR Cockpit Data Hdr.")
+    internal procedure IgnoreErrorLog(var HRCockpitDataHdrVar: Record "Incoming HR Cockpit Data Hdr.")
     var
         HRDataErrorLogLoc: Record "Incoming HR Data Error Log";
     begin

@@ -28,78 +28,30 @@ page 50063 "HISGuarantee Statement List"
         {
             repeater(Group)
             {
-                field("No."; "No.")
-                {
-                }
-                field(Type; Type)
-                {
-                }
-                field("Job No."; "Job No.")
-                {
-                }
-                field("Cust. Vend. No."; "Cust. Vend. No.")
-                {
-                }
-                field("Cust. Vend. Name"; "Cust. Vend. Name")
-                {
-                }
-                field("Guarantee Number"; "Guarantee Number")
-                {
-                }
-                field("Guarantor Name"; "Guarantor Name")
-                {
-                }
-                field(Guarantor; Guarantor)
-                {
-                }
-                field("Guarantee Type"; "Guarantee Type")
-                {
-                }
-                field("Correspondence Type"; "Correspondence Type")
-                {
-                }
-                field(Consumption; Consumption)
-                {
-                }
-                field("Order Value"; "Order Value")
-                {
-                }
-                field("Guarantee Value"; "Guarantee Value")
-                {
-                }
-                field("Percent of Order Value"; "Percent of Order Value")
-                {
-                }
-                field("Begin Date"; "Begin Date")
-                {
-                }
-                field("Duration"; Duration)
-                {
-                }
-                field("Ending Date"; "Ending Date")
-                {
-                }
-                field(Limited; Limited)
-                {
-                }
-                field("Use attached Text"; "Use attached Text")
-                {
-                }
-                field("Sample Text of the Insurer"; "Sample Text of the Insurer")
-                {
-                }
-                field("Without Deposit"; "Without Deposit")
-                {
-                }
-                field("On first request"; "On first request")
-                {
-                }
-                field("without a reduction clause"; "without a reduction clause")
-                {
-                }
-                field(Status; Status)
-                {
-                }
+                field("No."; "No.") { }
+                field(Type; Type) { }
+                field("Job No."; "Job No.") { }
+                field("Cust. Vend. No."; "Cust. Vend. No.") { }
+                field("Cust. Vend. Name"; "Cust. Vend. Name") { }
+                field("Guarantee Number"; "Guarantee Number") { }
+                field("Guarantor Name"; "Guarantor Name") { }
+                field(Guarantor; Guarantor) { }
+                field("Guarantee Type"; "Guarantee Type") { }
+                field("Correspondence Type"; "Correspondence Type") { }
+                field(Consumption; Consumption) { }
+                field("Order Value"; "Order Value") { }
+                field("Guarantee Value"; "Guarantee Value") { }
+                field("Percent of Order Value"; "Percent of Order Value") { }
+                field("Begin Date"; "Begin Date") { }
+                field("Duration"; Duration) { }
+                field("Ending Date"; "Ending Date") { }
+                field(Limited; Limited) { }
+                field("Use attached Text"; "Use attached Text") { }
+                field("Sample Text of the Insurer"; "Sample Text of the Insurer") { }
+                field("Without Deposit"; "Without Deposit") { }
+                field("On first request"; "On first request") { }
+                field("without a reduction clause"; "without a reduction clause") { }
+                field(Status; Status) { }
             }
         }
         area(factboxes)

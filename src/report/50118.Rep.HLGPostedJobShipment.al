@@ -1780,7 +1780,7 @@ report 50118 "HISHLG - Posted Job Shipment"
 
     local procedure GetRemainingQty(JobDocLine: Record "Posted Job Document Line"): Decimal
     var
-        JobBudgetLine: Record "PSA Job Budget Line";
+        JobBudgetLine: Record "KVSPSA Job Budget Line";
     begin
         JobBudgetLine.SetRange("Job No.", JobDocLine."Job No.");
         //JobBudgetLine.SETRANGE(Type,JobDocLine.Type);

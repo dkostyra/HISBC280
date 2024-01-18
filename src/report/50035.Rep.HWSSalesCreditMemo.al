@@ -152,9 +152,7 @@ report 50035 "HISHWS - Sales Credit Memo"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -1659,8 +1657,7 @@ report 50035 "HISHWS - Sales Credit Memo"
         Job: Record Job;
         CompanyLocation: Record "Company Location";
 
-    [Scope('Internal')]
-    procedure InitLogInteraction()
+    internal procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractTmplCode(6) <> '';
     end;
@@ -1888,8 +1885,7 @@ report 50035 "HISHWS - Sales Credit Memo"
 
     end;
 
-    [Scope('Internal')]
-    procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean)
+    internal procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
         ShowInternalInfo := NewShowInternalInfo;

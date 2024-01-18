@@ -103,30 +103,14 @@ report 50095 "Detail Trial Balance Bal.Acc."
             dataitem(PageCounter; "Integer")
             {
                 DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
-                column(G_L_Account___No__; "G/L Account"."No.")
-                {
-                }
-                column(G_L_Account__Name; "G/L Account".Name)
-                {
-                }
-                column(StartBalance; StartBalance)
-                {
-                }
-                column(PrintOnlyOnePerPage; PrintOnlyOnePerPage)
-                {
-                }
-                column(PrintAllWithBalance; PrintAllWithBalance)
-                {
-                }
-                column(PrintUltimoLedger; PrintUltimoLedger)
-                {
-                }
-                column(WithBalAcc; WithBalAcc)
-                {
-                }
-                column(PageCounter_Number; Number)
-                {
-                }
+                column(G_L_Account___No__; "G/L Account"."No.") { }
+                column(G_L_Account__Name; "G/L Account".Name) { }
+                column(StartBalance; StartBalance) { }
+                column(PrintOnlyOnePerPage; PrintOnlyOnePerPage) { }
+                column(PrintAllWithBalance; PrintAllWithBalance) { }
+                column(PrintUltimoLedger; PrintUltimoLedger) { }
+                column(WithBalAcc; WithBalAcc) { }
+                column(PageCounter_Number; Number) { }
                 dataitem(GLEntry1; "G/L Entry")
                 {
                     DataItemLink = "G/L Account No." = FIELD("No."), "Posting Date" = FIELD("Date Filter"), "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"), "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter"), "Business Unit Code" = FIELD("Business Unit Filter");

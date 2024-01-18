@@ -1,8 +1,8 @@
 table 50036 "HISGuarantee Type"
 {
     Caption = 'Guarantee Type';
-    DrillDownPageID = "Guarantee Types";
-    LookupPageID = "Guarantee Types";
+    DrillDownPageID = "HISGuarantee Types";
+    LookupPageID = "HISGuarantee Types";
 
     fields
     {

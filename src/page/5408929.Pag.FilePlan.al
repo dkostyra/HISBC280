@@ -219,8 +219,7 @@ page 5408929 HISFilePlan
         Category: Text;
         C_MissingExtDocNoErr: Label 'No external Document No. has been entered. So, the document cannot be archived to the posted invoice/credit memo. The external document no. must be entered before Drag&Drop.';
 
-    [Scope('Internal')]
-    procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoQueryPar: Integer; FieldMapNoArcPar: Integer; ForceInit: Boolean; ContextIdPar: Text)
+    internal procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoQueryPar: Integer; FieldMapNoArcPar: Integer; ForceInit: Boolean; ContextIdPar: Text)
     var
         CategoryLoc: Text[250];
     begin
@@ -240,8 +239,7 @@ page 5408929 HISFilePlan
         // Stop ECM005.kha
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveActionFileplan()
+    internal procedure ArchiveActionFileplan()
     var
         RecRefLoc: RecordRef;
         FieldMappingHeaderLoc: Record "Fieldmapping Header";
@@ -304,8 +302,7 @@ page 5408929 HISFilePlan
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CheckDefaultMapping(): Boolean
+    internal procedure CheckDefaultMapping(): Boolean
     var
         FldMapHeadLoc: Record "Fieldmapping Header";
         TableIDLoc: Integer;
@@ -323,8 +320,7 @@ page 5408929 HISFilePlan
             exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure IsActive(): Boolean
+    internal procedure IsActive(): Boolean
     begin
         //ECM001, start
         exit(EcmBridgeActive);

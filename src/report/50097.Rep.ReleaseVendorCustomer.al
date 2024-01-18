@@ -61,12 +61,8 @@ report 50097 "HISRelease Vendor Customer"
         {
             area(content)
             {
-                field("Kreditoren freigeben"; bVend)
-                {
-                }
-                field("Debitoren Freigeben"; bCust)
-                {
-                }
+                field("Kreditoren freigeben"; bVend) { }
+                field("Debitoren Freigeben"; bCust) { }
             }
         }
 

@@ -33,14 +33,12 @@ codeunit 5408909 "HISECMBridge Mail"
         [RunOnClient]
         OutlookMessageHelper: DotNet IOutlookMessage;
 
-    [Scope('Internal')]
-    procedure InitializeFrom(OutlookMessageHelperInstance: DotNet IOutlookMessage)
+    internal procedure InitializeFrom(OutlookMessageHelperInstance: DotNet IOutlookMessage)
     begin
         OutlookMessageHelper := OutlookMessageHelperInstance;
     end;
 
-    [Scope('Internal')]
-    procedure NewMessage(ToAddresses: Text; CcAddresses: Text; Subject: Text; Body: Text; AttachFilenames: array[100] of Text; ShowNewMailDialogOnSend: Boolean): Boolean
+    internal procedure NewMessage(ToAddresses: Text; CcAddresses: Text; Subject: Text; Body: Text; AttachFilenames: array[100] of Text; ShowNewMailDialogOnSend: Boolean): Boolean
     var
         index: Integer;
     begin
@@ -61,8 +59,7 @@ codeunit 5408909 "HISECMBridge Mail"
         exit(Send);
     end;
 
-    [Scope('Internal')]
-    procedure AddBodyline(TextLine: Text): Boolean
+    internal procedure AddBodyline(TextLine: Text): Boolean
     begin
         Initialize;
 
@@ -71,8 +68,7 @@ codeunit 5408909 "HISECMBridge Mail"
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure AttachFile(Filename: Text)
+    internal procedure AttachFile(Filename: Text)
     begin
         Initialize;
 
@@ -80,23 +76,20 @@ codeunit 5408909 "HISECMBridge Mail"
             OutlookMessageHelper.AttachmentFileNames.Add(Filename);
     end;
 
-    [Scope('Internal')]
-    procedure Send(): Boolean
+    internal procedure Send(): Boolean
     begin
         Initialize;
         exit(OutlookMessageHelper.Send);
     end;
 
-    [Scope('Internal')]
-    procedure GetErrorDesc(): Text
+    internal procedure GetErrorDesc(): Text
     begin
         Initialize;
         if not IsNull(OutlookMessageHelper.LastException) then
             exit(OutlookMessageHelper.LastException.Message);
     end;
 
-    [Scope('Internal')]
-    procedure CollectAddresses(ContactNo: Code[20]; var ContactThrough: Record "Communication Method"; ShowAddresses: Boolean): Text[260]
+    internal procedure CollectAddresses(ContactNo: Code[20]; var ContactThrough: Record "Communication Method"; ShowAddresses: Boolean): Text[260]
     var
         Contact: Record Contact;
     begin
@@ -124,8 +117,7 @@ codeunit 5408909 "HISECMBridge Mail"
         TrimString := CopyStr(Code, 1, 1) + LowerCase(CopyStr(Code, 2, StrLen(Code) - 1));
     end;
 
-    [Scope('Internal')]
-    procedure ValidateEmail(var ContactThrough: Record "Communication Method"; EMail: Text) EMailExists: Boolean
+    internal procedure ValidateEmail(var ContactThrough: Record "Communication Method"; EMail: Text) EMailExists: Boolean
     begin
         with ContactThrough do begin
             Reset;

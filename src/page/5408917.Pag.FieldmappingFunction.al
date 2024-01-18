@@ -28,18 +28,10 @@ page 5408917 "HISFieldmapping Function"
             repeater(Control1000000000)
             {
                 ShowCaption = false;
-                field("Schema Type"; "Schema Type")
-                {
-                }
-                field("Code"; Code)
-                {
-                }
-                field("System"; System)
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Schema Type"; "Schema Type") { }
+                field("Code"; Code) { }
+                field("System"; System) { }
+                field(Description; Description) { }
             }
         }
     }

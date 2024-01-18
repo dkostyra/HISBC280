@@ -14,12 +14,8 @@ page 50111 "HISAudit Work Package Filters"
                 {
                     Visible = false;
                 }
-                field("Work Package Code"; "Work Package Code")
-                {
-                }
-                field("Min. Net Amount"; "Min. Net Amount")
-                {
-                }
+                field("Work Package Code"; "Work Package Code") { }
+                field("Min. Net Amount"; "Min. Net Amount") { }
             }
         }
     }

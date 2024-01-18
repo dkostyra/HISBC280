@@ -91,8 +91,8 @@ pageextension 50132 HISpageextension50132 extends "Catalog Item List"
 
                 trigger OnAction()
                 var
-                    irExcelMapHeader: Record "Excel Mapping Header";
-                    iExcelMapList: Page "Excel Mapping List";
+                    irExcelMapHeader: Record "HISExcel Mapping Header";
+                    iExcelMapList: Page "HISExcel Mapping List";
                     TextErrExcelMap: Label 'No Excel Import/Export Definition found';
                 begin
                     // HIS200.DAKO++

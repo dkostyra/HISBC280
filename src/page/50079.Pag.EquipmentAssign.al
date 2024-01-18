@@ -13,18 +13,10 @@ page 50079 "HISEquipment Assign"
         {
             repeater(Group)
             {
-                field("Equipment No."; "Equipment No.")
-                {
-                }
-                field(Type; Type)
-                {
-                }
-                field("No."; "No.")
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Equipment No."; "Equipment No.") { }
+                field(Type; Type) { }
+                field("No."; "No.") { }
+                field(Description; Description) { }
                 field(Quantity; ID)
                 {
                     Caption = 'Quantity';
@@ -62,12 +54,8 @@ page 50079 "HISEquipment Assign"
                         end;
                     end;
                 }
-                field("Item Category Code"; "Item Category Code")
-                {
-                }
-                field("Product Group Code"; "Product Group Code")
-                {
-                }
+                field("Item Category Code"; "Item Category Code") { }
+                field("Product Group Code"; "Product Group Code") { }
                 field("Belongs to Equipment No."; "Belongs to Equipment No.")
                 {
                     DrillDownPageID = "Equipment List";
@@ -163,9 +151,9 @@ page 50079 "HISEquipment Assign"
                                 "No." := gPurchLine."No.";
                             end;
                         else begin
-                                Type := Type::Equipment;
-                                "No." := gPurchLine."No.";
-                            end;
+                            Type := Type::Equipment;
+                            "No." := gPurchLine."No.";
+                        end;
                     end;  //CASE
 
                     Description := gPurchLine.Description;
@@ -201,9 +189,9 @@ page 50079 "HISEquipment Assign"
                                 "No." := gPurchInvLine."No.";
                             end;
                         else begin
-                                Type := Type::Equipment;
-                                "No." := gPurchInvLine."No.";
-                            end;
+                            Type := Type::Equipment;
+                            "No." := gPurchInvLine."No.";
+                        end;
                     end;  //CASE
 
                     Description := gPurchInvLine.Description;
@@ -220,12 +208,11 @@ page 50079 "HISEquipment Assign"
 
     end;
 
-    [Scope('Internal')]
-    procedure InsertFromTempRecords()
+    internal procedure InsertFromTempRecords()
     var
-        rEq: Record Equipment;
-        fEq: Page "Equipment Card";
-        fEqList: Page "Equipment List";
+        rEq: Record HISEquipment;
+        fEq: Page "HISEquipment Card";
+        fEqList: Page "HISEquipment List";
         i: Integer;
         NoOfRemaining: Integer;
         rPurchLineRel: Record "CDC Purchase Line Relationship";
@@ -296,8 +283,8 @@ page 50079 "HISEquipment Assign"
                                 rEq."Item No." := gPurchLine."No.";
                             end;
                         else begin
-                                rEq.Type := rEq.Type::Equipment;
-                            end;
+                            rEq.Type := rEq.Type::Equipment;
+                        end;
                     end;  //CASE
 
                     rEq.Description := gPurchLine.Description;
@@ -344,8 +331,8 @@ page 50079 "HISEquipment Assign"
                                 rEq."Item No." := gPurchInvLine."No.";
                             end;
                         else begin
-                                rEq.Type := rEq.Type::Equipment;
-                            end;
+                            rEq.Type := rEq.Type::Equipment;
+                        end;
                     end;  //CASE
 
                     rEq.Description := gPurchInvLine.Description;
@@ -371,15 +358,14 @@ page 50079 "HISEquipment Assign"
 
     local procedure GetRemainingQty(pOrderNo: Code[20]; pOrderLineNo: Integer; pQuantity: Integer): Integer
     var
-        irEq: Record Equipment;
+        irEq: Record HISEquipment;
     begin
         irEq.SetRange("Order No.", pOrderNo);
         irEq.SetRange("Order Line No.", pOrderLineNo);
         exit(pQuantity - irEq.Count);
     end;
 
-    [Scope('Internal')]
-    procedure SetSourceDocument(pDocType: Option "Order",Invoice,"Posted Invoice"; pDocNo: Code[20])
+    internal procedure SetSourceDocument(pDocType: Option "Order",Invoice,"Posted Invoice"; pDocNo: Code[20])
     begin
         DocType := pDocType;
         DocNo := pDocNo;

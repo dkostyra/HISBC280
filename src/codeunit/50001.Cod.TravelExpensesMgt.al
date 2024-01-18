@@ -24,10 +24,9 @@ codeunit 50001 "HISTravel Expenses Mgt."
         Rec."Country Code" := CRKSetupLoc."Country Code";
     end;
 
-    [Scope('Internal')]
-    procedure TEFixRates(var CRKPartAccountVar: Record "CRK Part Account")
+    internal procedure TEFixRates(var CRKPartAccountVar: Record "CRK Part Account")
     var
-        TEFixRatesLoc: Page "Travel Expenses fix rate";
+        TEFixRatesLoc: Page "HISTravel Expenses fix rate";
     begin
         if (CRKPartAccountVar."Departure Date" = 0D) or
            (CRKPartAccountVar."Arrival Date" = 0D)

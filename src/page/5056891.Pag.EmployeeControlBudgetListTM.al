@@ -5,7 +5,7 @@ page 5056891 "EmployeeControlBudgetList/TM"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "EmployeeControl/TM";
-    SourceTableView = SORTING ("Employee No.", "Line No.")
+    SourceTableView = SORTING("Employee No.", "Line No.")
                       ORDER(Ascending);
     UsageCategory = Lists;
 
@@ -901,8 +901,7 @@ page 5056891 "EmployeeControlBudgetList/TM"
         GtDynFilter: Text[1024];
         TgError999: Label 'Modifying not allowed for this user';
 
-    [Scope('Internal')]
-    procedure PropertyNoValidate()
+    internal procedure PropertyNoValidate()
     var
         LoRelatedInformation: Option " ",Job,Position,"Function",Title,Profession,Denomination,"Special Skill/Project","Equipment/Payment in Kind","Individual Perspective",Education,Qualification,Certificate,Activity,Institute,Contract,"Status History",Attachment,Template,"Assessment Level",Task,Location,Language,"Professional Experience","Working Program",Favourites,Membership,Award,"General Info Type","Budget/Compensation",Reason,Interview,"General Info",Dimension,"Employee Relation Matrix","Competence-Group","Goal-Group","Potential-Group","Property-Group",All,"Job Matrix";
     begin
@@ -914,8 +913,7 @@ page 5056891 "EmployeeControlBudgetList/TM"
         PropertyCalcfields;
     end;
 
-    [Scope('Internal')]
-    procedure PropertyNoLookup()
+    internal procedure PropertyNoLookup()
     var
         LoRelatedInformation: Option " ",Job,Position,"Function",Title,Profession,Denomination,"Special Skill/Project","Equipment/Payment in Kind","Individual Perspective",Education,Qualification,Certificate,Activity,Institute,Contract,"Status History",Attachment,Template,"Assessment Level",Task,Location,Language,"Professional Experience","Working Program",Favourites,Membership,Award,"General Info Type","Budget/Compensation",Reason,Interview,"General Info",Dimension,"Employee Relation Matrix","Competence-Group","Goal-Group","Potential-Group","Property-Group",All,"Job Matrix";
         LcFilterDimensionValue: Code[20];
@@ -952,8 +950,7 @@ page 5056891 "EmployeeControlBudgetList/TM"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure PropertyLineNoValidate()
+    internal procedure PropertyLineNoValidate()
     var
         LoRelatedInformation: Option " ",Job,Position,"Function",Title,Profession,Denomination,"Special Skill/Project","Equipment/Payment in Kind","Individual Perspective",Education,Qualification,Certificate,Activity,Institute,Contract,"Status History",Attachment,Template,"Assessment Level",Task,Location,Language,"Professional Experience","Working Program",Favourites,Membership,Award,"General Info Type","Budget/Compensation",Reason,Interview,"General Info",Dimension,"Employee Relation Matrix","Competence-Group","Goal-Group","Potential-Group","Property-Group",All,"Job Matrix";
     begin
@@ -965,8 +962,7 @@ page 5056891 "EmployeeControlBudgetList/TM"
         PropertyCalcfields;
     end;
 
-    [Scope('Internal')]
-    procedure PropertyLineNoLookup()
+    internal procedure PropertyLineNoLookup()
     var
         LoRelatedInformation: Option " ",Job,Position,"Function",Title,Profession,Denomination,"Special Skill/Project","Equipment/Payment in Kind","Individual Perspective",Education,Qualification,Certificate,Activity,Institute,Contract,"Status History",Attachment,Template,"Assessment Level",Task,Location,Language,"Professional Experience","Working Program",Favourites,Membership,Award,"General Info Type","Budget/Compensation",Reason,Interview,"General Info",Dimension,"Employee Relation Matrix","Competence-Group","Goal-Group","Potential-Group","Property-Group",All,"Job Matrix";
         LcFilterDimensionValue: Code[20];
@@ -1006,8 +1002,7 @@ page 5056891 "EmployeeControlBudgetList/TM"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure PropertyValidateLookup()
+    internal procedure PropertyValidateLookup()
     var
         LoRelatedInformation: Option " ",Job,Position,"Function",Title,Profession,Denomination,"Special Skill/Project","Equipment/Payment in Kind","Individual Perspective",Education,Qualification,Certificate,Activity,Institute,Contract,"Status History",Attachment,Template,"Assessment Level",Task,Location,Language,"Professional Experience","Working Program",Favourites,Membership,Award,"General Info Type","Budget/Compensation",Reason,Interview,"General Info",Dimension,"Employee Relation Matrix","Competence-Group","Goal-Group","Potential-Group","Property-Group",All,"Job Matrix";
         LiLineNumber: Integer;
@@ -1025,8 +1020,7 @@ page 5056891 "EmployeeControlBudgetList/TM"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure PropertyCalcfields()
+    internal procedure PropertyCalcfields()
     var
         LoRelatedInformation: Option " ",Job,Position,"Function",Title,Profession,Denomination,"Special Skill/Project","Equipment/Payment in Kind","Individual Perspective",Education,Qualification,Certificate,Activity,Institute,Contract,"Status History",Attachment,Template,"Assessment Level",Task,Location,Language,"Professional Experience","Working Program",Favourites,Membership,Award,"General Info Type","Budget/Compensation",Reason,Interview,"General Info",Dimension,"Employee Relation Matrix","Competence-Group","Goal-Group","Potential-Group","Property-Group",All,"Job Matrix";
     begin
@@ -1035,8 +1029,7 @@ page 5056891 "EmployeeControlBudgetList/TM"
         Rec.CalcFields(Rec.PropertyDescription);
     end;
 
-    [Scope('Internal')]
-    procedure CreatePropDynFilter()
+    internal procedure CreatePropDynFilter()
     var
         LbFav: Boolean;
         LbDim: Boolean;
@@ -1448,8 +1441,7 @@ page 5056891 "EmployeeControlBudgetList/TM"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CreateReason(PcCode: Code[20]; PiLine: Integer)
+    internal procedure CreateReason(PcCode: Code[20]; PiLine: Integer)
     var
         LiLineNumber: Integer;
     begin
@@ -1483,8 +1475,7 @@ page 5056891 "EmployeeControlBudgetList/TM"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure EmployeeFileCheckChange(): Boolean
+    internal procedure EmployeeFileCheckChange(): Boolean
     begin
         if (Rec.ProcessingType <> xRec.ProcessingType) then begin
             exit(false);
@@ -2108,8 +2099,7 @@ page 5056891 "EmployeeControlBudgetList/TM"
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure FileDropped(PiIndex: Integer; PtData: Text)
+    internal procedure FileDropped(PiIndex: Integer; PtData: Text)
     var
         LoSource: Option EmplControl,EmplControlAdditive,SpecialProp,Application,Property;
         LoRecPointer: Option EmplControl,EmplControlAdditive;

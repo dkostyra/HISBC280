@@ -81,9 +81,7 @@ xmlport 50006 "HISDatev Job Time Import"
                         "Job-Time Journal Line".Validate(Quantity);
                     end;
                 }
-                textelement(tAmt)
-                {
-                }
+                textelement(tAmt) { }
 
                 trigger OnAfterInitRecord()
                 begin
@@ -140,7 +138,7 @@ xmlport 50006 "HISDatev Job Time Import"
 
     local procedure MapWorkPackage(Code2Map: Code[20]): Code[20]
     var
-        AssAttrib: Record "Assigned Attribute";
+        AssAttrib: Record "HISAssigned Attribute";
     begin
         AssAttrib.SetRange("Table No.", DATABASE::"KVSPSAWork Package");
         AssAttrib.SetRange(Code, Code2Map);

@@ -10,7 +10,7 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
     // 001 2021-11-04  stw     51           New Field "Outst. Amt. w. OH (LCY)"
     //                         105          New Qst. on RecreatePurchLines
     //                         153          Do not Allow Status Lost in Job Tablerelation
-    //                         239/255/619  New Field "Finish Entry"
+    //                         239/255/619  New Field HISFinishEntry
     //                         195          New Field added: 90000 "Job No. Filter" Code20
     //                         712          Code changed in Posting Date - OnValidate
     //                         1160         No Deletion of Released Orders
@@ -169,7 +169,7 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
         #16..31
         */
         //end;
-        field(50000; "HISFinish Entry"; Boolean)
+        field(50000; HISFinishEntry; Boolean)
         {
             Caption = 'Finish Entry';
             DataClassification = CustomerContent;
@@ -182,9 +182,9 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
                 MandFieldsLibLoc: Codeunit "KVSPSA Mandatory Fields Lib";
             begin
                 // START KVS001.stw
-                if "Finish Entry" then begin
+                if HISFinishEntry then begin
                     // HIS375.DAKO++
-                    "Finish Entry" := false;
+                    HISFinishEntry := false;
                     // HIS375.DAKO--
                     //HISMgt.CheckMandatoryAuditPurchase(Rec);
                     if Status = Status::Released then begin
@@ -193,8 +193,8 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
                         ReleasePurchaseDocumentLoc.PerformManualCheckAndRelease(Rec);
                     end else begin
                         if not MandFieldsLibLoc.CheckMandatoryFieldsPurchDoc(Rec, true) then begin
-                            //"Finish Entry" := FALSE;              // HIS375.DAKO-
-                            "Finish Entry" := xRec."Finish Entry";  // HIS375.DAKO+
+                            //HISFinishEntry := FALSE;              // HIS375.DAKO-
+                            HISFinishEntry := xRec.HISFinishEntry;  // HIS375.DAKO+
                                                                     //EXIT;    // Warum Exit?
                         end;
                         EvaluateJobNoPurch(Rec);
@@ -204,7 +204,7 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
                     end;
                     HISMgt.CheckMandatoryAuditPurchase(Rec);
                     // HIS220.DAKO++
-                    "Finish Entry" := true;
+                    HISFinishEntry := true;
                     // HIS220.DAKO--
                 end;
                 // STOP KVS001.stw
@@ -417,20 +417,19 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             var
                 rVendorOrderAddress: Record "Order Address";
             begin
-                if rVendorOrderAddress.Get("Ship-to Vendor No.", "Ship-to Vendor Address Code") then begin
-                    "Ship-to Name" := rVendorOrderAddress.Name;
-                    "Ship-to Name 2" := rVendorOrderAddress."Name 2";
-                    "Ship-to Name 3" := rVendorOrderAddress."Name 3";
-                    "Ship-to Address" := rVendorOrderAddress.Address;
-                    "Ship-to Address 2" := rVendorOrderAddress."Address 2";
-                    "Ship-to City" := rVendorOrderAddress.City;
-                    "Ship-to Contact" := rVendorOrderAddress.Contact;
-                    "Ship-to Post Code" := rVendorOrderAddress."Post Code";
-                    "Ship-to County" := rVendorOrderAddress.County;
-                    "Ship-to Country/Region Code" := rVendorOrderAddress."Country/Region Code";
+                if rVendorOrderAddress.Get("HISShip-to Vendor No.", "HISShip-to Vendor Address Code") then begin
+                    Rec."Ship-to Name" := rVendorOrderAddress.Name;
+                    Rec."Ship-to Name 2" := rVendorOrderAddress."Name 2";
+                    Rec."Ship-to Address" := rVendorOrderAddress.Address;
+                    Rec."Ship-to Address 2" := rVendorOrderAddress."Address 2";
+                    Rec."Ship-to City" := rVendorOrderAddress.City;
+                    Rec."Ship-to Contact" := rVendorOrderAddress.Contact;
+                    Rec."Ship-to Post Code" := rVendorOrderAddress."Post Code";
+                    Rec."Ship-to County" := rVendorOrderAddress.County;
+                    Rec."Ship-to Country/Region Code" := rVendorOrderAddress."Country/Region Code";
 
-                    "Ship-to Customer No." := '';
-                    "Ship-to Customer Address Code" := '';
+                    Rec."HISShip-to Customer No." := '';
+                    Rec."HISShip-to Customer Address Code" := '';
                 end;
             end;
         }
@@ -439,13 +438,13 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             Caption = 'Customer Reference';
             DataClassification = CustomerContent;
             Description = 'HIS146';
-            TableRelation = "Customer Reference"."Customer Reference No.";
+            TableRelation = "HISCustomer Reference"."Customer Reference No.";
 
             trigger OnLookup()
             var
                 rJob: Record Job;
-                rCustRef: Record "Customer Reference";
-                fCustRef: Page "Customer References";
+                rCustRef: Record "HISCustomer Reference";
+                fCustRef: Page "HISCustomer References";
             begin
                 // HIS126.DAKO++
                 rJob.Get("Job No.");
@@ -747,7 +746,7 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
         // END;
         // // Stop TKFW11.she
         if not PurchLine.IsEmpty then begin
-          PurchLine.FindSet(false,true);
+          PurchLine.FindSet(false,false);
           repeat
             if PurchLine."Document Type" = PurchLine."Document Type"::Order then
               SingleInstanceMgtLoc.SetSkipDCRecreationPurchLines(true);

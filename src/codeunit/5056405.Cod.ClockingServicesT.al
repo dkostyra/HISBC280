@@ -8,7 +8,7 @@ codeunit 5056405 "HISClockingServices/T"
 
     var
         GuStdServices: Codeunit "StandardServices/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrSetup2: Record "TempVision Setup Vol.2/T";
         GrTimeClock: Record "Time Clocking/T";
         TgError001: Label 'Cause of absence %1 not correct ! Please try again';
@@ -19,8 +19,7 @@ codeunit 5056405 "HISClockingServices/T"
         TgError006: Label 'Special Day %1 invalid. Please try again';
         TgError007: Label 'You have to create a Special Day';
 
-    [Scope('Internal')]
-    procedure ReadTimeClockComeLeave(PcEmplNo: Code[20]; PdDate: Date; PbActClock: Boolean; var PzFirstComeClock: Time; var PcFirstComeRef: Code[1]; var PoFirstComeSource: Option Terminalbuchung,"eingefügte Buchung","gelöschte Buchung","automatische Buchung"; var PzLastComeClock: Time; var PcLastComeRef: Code[1]; var PoLastComeSource: Option Terminalbuchung,"eingefügte Buchung","gelöschte Buchung","automatische Buchung"; var PzFirstLeaveClock: Time; var PcFirstLeaveRef: Code[1]; var PoFirstLeaveSource: Option Terminalbuchung,"eingefügte Buchung","gelöschte Buchung","automatische Buchung"; var PzLastLeaveClock: Time; var PcLastLeaveRef: Code[1]; var PoLastLeaveSource: Option Terminalbuchung,"eingefügte Buchung","gelöschte Buchung","automatische Buchung")
+    internal procedure ReadTimeClockComeLeave(PcEmplNo: Code[20]; PdDate: Date; PbActClock: Boolean; var PzFirstComeClock: Time; var PcFirstComeRef: Code[1]; var PoFirstComeSource: Option Terminalbuchung,"eingefügte Buchung","gelöschte Buchung","automatische Buchung"; var PzLastComeClock: Time; var PcLastComeRef: Code[1]; var PoLastComeSource: Option Terminalbuchung,"eingefügte Buchung","gelöschte Buchung","automatische Buchung"; var PzFirstLeaveClock: Time; var PcFirstLeaveRef: Code[1]; var PoFirstLeaveSource: Option Terminalbuchung,"eingefügte Buchung","gelöschte Buchung","automatische Buchung"; var PzLastLeaveClock: Time; var PcLastLeaveRef: Code[1]; var PoLastLeaveSource: Option Terminalbuchung,"eingefügte Buchung","gelöschte Buchung","automatische Buchung")
     var
         LbFirst: Boolean;
     begin

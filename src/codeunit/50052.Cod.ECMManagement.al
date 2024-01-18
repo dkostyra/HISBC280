@@ -26,8 +26,7 @@ codeunit 50052 "HISECM Management"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure ECMActive(TabNoPar: Integer; ActionTypePar: Option Archive,"Query",Category): Boolean
+    internal procedure ECMActive(TabNoPar: Integer; ActionTypePar: Option Archive,"Query",Category): Boolean
     var
         FilemappingHeaderLoc: Record "Fieldmapping Header";
         ECMSetup: Record "ECMBridge Setup";
@@ -49,8 +48,7 @@ codeunit 50052 "HISECM Management"
         exit(FilemappingHeaderLoc.FindFirst);
     end;
 
-    [Scope('Internal')]
-    procedure ECMIsLicensed(): Boolean
+    internal procedure ECMIsLicensed(): Boolean
     var
         LicensePermissionLoc: Record "License Permission";
         ecmBridgeSetupLoc: Record "ECMBridge Setup";
@@ -61,8 +59,7 @@ codeunit 50052 "HISECM Management"
         exit(false);
     end;
 
-    [Scope('Internal')]
-    procedure CreateBarcodeFlag(var barcodePar: Text; tablenamePar: Text; positionPar: Text)
+    internal procedure CreateBarcodeFlag(var barcodePar: Text; tablenamePar: Text; positionPar: Text)
     var
         barcodeFlagRecLoc: Record "Barcode flag";
         ecmBridgeLoc: Codeunit ECMBridge;
@@ -112,8 +109,7 @@ codeunit 50052 "HISECM Management"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CreateBarcodeFlagIncDoc(barcodePar: Text; tablenamePar: Text; positionPar: Text; fieldmapPar: Integer)
+    internal procedure CreateBarcodeFlagIncDoc(barcodePar: Text; tablenamePar: Text; positionPar: Text; fieldmapPar: Integer)
     var
         barcodeFlagRecLoc: Record "Barcode flag";
         ecmBridgeLoc: Codeunit ECMBridge;
@@ -163,8 +159,7 @@ codeunit 50052 "HISECM Management"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CreateBarcodeFlagViaJobQeue(var barcodePar: Text; tablenamePar: Text; positionPar: Text)
+    internal procedure CreateBarcodeFlagViaJobQeue(var barcodePar: Text; tablenamePar: Text; positionPar: Text)
     var
         barcodeFlagRecLoc: Record "Barcode flag";
         ecmBridgeLoc: Codeunit ECMBridge;
@@ -215,8 +210,7 @@ codeunit 50052 "HISECM Management"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure Reindex(tableNameOldPar: Text; positionOldPar: Text; tableNameNewPar: Text; positionNewPar: Text; FiledMapNoPar: Integer; barcodePar: Text[30]; FieldMapNoPDFPar: Integer; FieldMapNoPDFPar2: Integer)
+    internal procedure Reindex(tableNameOldPar: Text; positionOldPar: Text; tableNameNewPar: Text; positionNewPar: Text; FiledMapNoPar: Integer; barcodePar: Text[30]; FieldMapNoPDFPar: Integer; FieldMapNoPDFPar2: Integer)
     var
         parameterLoc: Text;
         ecmBridgeLoc: Codeunit ECMBridge;
@@ -289,8 +283,7 @@ codeunit 50052 "HISECM Management"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 80, 'OnAfterPostSalesDoc', '', false, true)]
-    [Scope('Internal')]
-    procedure AssignCertificateOfAchievementAfterPostSalesDoc(var SalesHeader: Record "Sales Header"; SalesInvHdrNo: Code[20])
+    internal procedure AssignCertificateOfAchievementAfterPostSalesDoc(var SalesHeader: Record "Sales Header"; SalesInvHdrNo: Code[20])
     begin
         // HIS.DAKO++
         if UpperCase(GetActivationStatus) = 'ACTIVATED' then

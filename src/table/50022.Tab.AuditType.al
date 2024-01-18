@@ -1,8 +1,8 @@
 table 50022 "HISAudit Type"
 {
     Caption = 'Audit Type';
-    DrillDownPageID = "Audit Types";
-    LookupPageID = "Audit Types";
+    DrillDownPageID = "HISAudit Types";
+    LookupPageID = "HISAudit Types";
 
     fields
     {
@@ -24,7 +24,7 @@ table 50022 "HISAudit Type"
 
             trigger OnValidate()
             var
-                irAuSeq: Record "Audit Sequence Setup";
+                irAuSeq: Record "HISAudit Sequence Setup";
             begin
                 //CASE Type OF
                 //  Type::Customer: Area := Area::Sales;
@@ -57,7 +57,7 @@ table 50022 "HISAudit Type"
         }
         field(10; "No. of Audit Codes"; Integer)
         {
-            CalcFormula = Count("Audit Code" WHERE("Audit Type" = FIELD(Code)));
+            CalcFormula = Count("HISAudit Code" WHERE("Audit Type" = FIELD(Code)));
             Caption = 'No. of Audit Codes';
             Editable = false;
             FieldClass = FlowField;
@@ -167,7 +167,7 @@ table 50022 "HISAudit Type"
         }
         field(101; "No. of Sequences"; Integer)
         {
-            CalcFormula = Count("Audit Sequence Setup" WHERE("Audit Type Code" = FIELD(Code)));
+            CalcFormula = Count("HISAudit Sequence Setup" WHERE("Audit Type Code" = FIELD(Code)));
             Caption = 'No. of Sequences';
             FieldClass = FlowField;
         }
@@ -192,9 +192,9 @@ table 50022 "HISAudit Type"
 
     trigger OnDelete()
     var
-        irAuditSeq: Record "Audit Sequence Setup";
+        irAuditSeq: Record "HISAudit Sequence Setup";
         irAudit: Record "HISAudit Header";
-        irAuditCode: Record "Audit Code";
+        irAuditCode: Record "HISAudit Code";
     begin
         if Confirm('Möchten Sie wirklich alle Daten löschen (auch Audits), die mit %1 verbunden sind?', false, Code) then begin
             irAuditSeq.SetRange("Audit Type Code", Code);

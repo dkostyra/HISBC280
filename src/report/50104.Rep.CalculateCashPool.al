@@ -7,11 +7,11 @@ report 50104 "HISCalculate CashPool"
         dataitem("G/L Account"; "G/L Account")
         {
             CalcFields = "Balance at Date";
-            DataItemTableView = WHERE ("Account Type" = CONST (Posting));
+            DataItemTableView = WHERE("Account Type" = CONST(Posting));
             RequestFilterFields = Name, "Date Filter";
             dataitem("G/L Account Mapping CshPool"; "G/L Account Mapping CshPool")
             {
-                DataItemLink = "G/L Account Request" = FIELD ("No.");
+                DataItemLink = "G/L Account Request" = FIELD("No.");
 
                 trigger OnAfterGetRecord()
                 var
@@ -112,8 +112,7 @@ report 50104 "HISCalculate CashPool"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure SetJnlTemplateBatch(pTempateName: Code[20]; pBatchName: Code[20])
+    internal procedure SetJnlTemplateBatch(pTempateName: Code[20]; pBatchName: Code[20])
     begin
         TemlateName := pTempateName;
         BatchName := pBatchName;

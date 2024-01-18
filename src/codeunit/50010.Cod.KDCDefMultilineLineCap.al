@@ -66,14 +66,14 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
             SetRange("Multiline Field", true);
             SetRange("Search for Value", true);
 
-            if not FindSet(false, false) then
+            if not FINDSET(FALSE) then
                 exit;
 
             // Create / Buffer Document Lines and Setup Data
             CurrDCDoc.BuildTempLinesTable(TempDocLineLoc);
             BufferCaptions(CurrDCDoc."Template No.");
 
-            if not TempDocLineLoc.FindSet(false, false) then
+            if not TempDocLineLoc.FINDSET(FALSE) then
                 exit;
 
             CalcLineHeight;
@@ -203,9 +203,9 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         TemplateFieldLoc.SetRange("Search for Value", true);
         TemplateFieldLoc.SetRange(Required, true);
 
-        if not TemplateFieldLoc.FindSet(false, false) then begin
+        if not TemplateFieldLoc.FINDSET(FALSE) then begin
             TemplateFieldLoc.SetRange(Required);
-            if not TemplateFieldLoc.FindSet(false, false) then
+            if not TemplateFieldLoc.FINDSET(FALSE) then
                 exit;
         end;
         repeat
@@ -403,7 +403,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         ValueLoc.SetRange("Is Value", true);
         ValueLoc.SetRange(Type, ValueLoc.Type::Line);
 
-        if ValueLoc.FindSet(true, false) then begin
+        if ValueLoc.FINDSET(TRUE) then begin
             repeat
                 if ValueLoc."Line No." <> PrevValueLoc."Line No." then
                     iLoc := iLoc + 1;
@@ -432,7 +432,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
     begin
         CaptionLoc.SetRange("Template No.", TemplateCodePar);
         CaptionLoc.SetRange(Type, CaptionLoc.Type::Line);
-        if CaptionLoc.FindSet(false, false) then begin
+        if CaptionLoc.FINDSET(FALSE) then begin
             repeat
                 CaptionBuffer := CaptionLoc;
                 CaptionBuffer.Insert(false);
@@ -455,7 +455,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
         // Check if TextPar contains the caption
         CaptionBuffer.SetRange(Caption);
-        if not CaptionBuffer.FindSet(false, false) then
+        if not CaptionBuffer.FINDSET(FALSE) then
             exit(false);
 
         TextPar := UpperCase(TextPar);
@@ -511,7 +511,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         TemplateFieldLoc.SetRange("Template No.", TemplateNoPar);
         TemplateFieldLoc.SetRange(Type, TemplateFieldLoc.Type::Line);
         TemplateFieldLoc.SetRange("Multiline Field", true);
-        if not TemplateFieldLoc.FindSet(false, false) then
+        if not TemplateFieldLoc.FINDSET(FALSE) then
             exit;
 
         repeat
@@ -527,7 +527,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
     var
         TemplateFieldLoc: Record "CDC Template Field";
     begin
-        if not TempSavedMultiLineFieldsVar.FindSet(false, false) then
+        if not TempSavedMultiLineFieldsVar.FINDSET(FALSE) then
             exit;
 
         repeat
@@ -546,7 +546,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
     local procedure AssignAllAcrossPositionFieldValueByOtherPositions(var TempDocLineVar: Record "CDC Temp. Document Line" temporary; var MissingAcrossPositionFieldValueBufferVar: Record "CDC Document Value" temporary; var RenumberingLinesIsNecessaryVar: Boolean)
     begin
-        if not MissingAcrossPositionFieldValueBufferVar.FindSet(false, false) then
+        if not MissingAcrossPositionFieldValueBufferVar.FINDSET(FALSE) then
             exit;
 
         TempDocLineVar.ClearMarks;
@@ -560,7 +560,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
         // Now check if all modified temp doc lines now have their required fields
         TempDocLineVar.MarkedOnly(true);
-        TempDocLineVar.FindSet(false, false);
+        TempDocLineVar.FINDSET(FALSE);
         repeat
             RemoveLineIfInvalid(TempDocLineVar."Line No.", RenumberingLinesIsNecessaryVar);
         until TempDocLineVar.Next = 0;
@@ -619,7 +619,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
         WordsLoc.SetRange("Document No.", Page."Document No.");
         WordsLoc.SetRange("Page No.", Page."Page No.");
-        if not WordsLoc.FindSet(false, false) then
+        if not WordsLoc.FINDSET(FALSE) then
             exit;
 
         repeat
@@ -670,8 +670,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         end;
     end;
 
-    [Scope('Internal')]
-    procedure IsLineFieldsValid(Document: Record "CDC Document"; LineNo: Integer): Boolean
+    internal procedure IsLineFieldsValid(Document: Record "CDC Document"; LineNo: Integer): Boolean
     var
         "Field": Record "CDC Template Field";
         Value: Record "CDC Document Value";

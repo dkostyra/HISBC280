@@ -13,7 +13,7 @@ page 50042 "HISZDE-Header Subform slim"
     ModifyAllowed = true;
     PageType = CardPart;
     SourceTable = "ZDE-Header";
-    SourceTableView = SORTING ("No.", Date);
+    SourceTableView = SORTING("No.", Date);
 
     layout
     {
@@ -143,8 +143,7 @@ page 50042 "HISZDE-Header Subform slim"
         Resno: Code[20];
         QtyToAllocate: Decimal;
 
-    [Scope('Internal')]
-    procedure SetResNo(ResNoPar: Code[20])
+    internal procedure SetResNo(ResNoPar: Code[20])
     begin
         // START PSA001.stw
         FilterGroup(50);
@@ -155,39 +154,33 @@ page 50042 "HISZDE-Header Subform slim"
         FilterGroup(0);
     end;
 
-    [Scope('Internal')]
-    procedure ShowDimensions()
+    internal procedure ShowDimensions()
     begin
         Rec.ShowDimensions;
         CurrPage.SaveRecord;
     end;
 
-    [Scope('Internal')]
-    procedure Release()
+    internal procedure Release()
     begin
         Rec.Release;
     end;
 
-    [Scope('Internal')]
-    procedure ReOpen()
+    internal procedure ReOpen()
     begin
         Rec.ReOpen;
     end;
 
-    [Scope('Internal')]
-    procedure PostCard()
+    internal procedure PostCard()
     begin
         Post;
     end;
 
-    [Scope('Internal')]
-    procedure PostMultiple()
+    internal procedure PostMultiple()
     begin
         PostBatch;
     end;
 
-    [Scope('Internal')]
-    procedure ReleaseMultiple()
+    internal procedure ReleaseMultiple()
     begin
         ReleaseBatch;
     end;

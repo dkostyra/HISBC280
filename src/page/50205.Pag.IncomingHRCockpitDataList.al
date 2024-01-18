@@ -23,21 +23,11 @@ page 50205 "Incoming HR Cockpit Data List"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.")
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field(Status; Status)
-                {
-                }
-                field("Qty. Errors"; "Qty. Errors")
-                {
-                }
-                field("Created on/at"; "Created on/at")
-                {
-                }
+                field("Entry No."; "Entry No.") { }
+                field(Description; Description) { }
+                field(Status; Status) { }
+                field("Qty. Errors"; "Qty. Errors") { }
+                field("Created on/at"; "Created on/at") { }
             }
         }
     }
@@ -54,7 +44,7 @@ page 50205 "Incoming HR Cockpit Data List"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Incoming HR Data Error List";
-                RunPageLink = "Inc. HR Data Header Entry No." = FIELD ("Entry No.");
+                RunPageLink = "Inc. HR Data Header Entry No." = FIELD("Entry No.");
             }
         }
         area(processing)

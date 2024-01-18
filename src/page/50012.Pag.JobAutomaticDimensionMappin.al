@@ -1,40 +1,22 @@
 page 50012 "Job Automatic Dimension Mappin"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-30  stw     825          Created
-
+    ApplicationArea = All;
     Caption = 'Job Automatic Dimension Mapping';
     PageType = List;
-    SourceTable = "Job auto. Dimension Mapping";
+    SourceTable = "HISJob auto. Dimension Mapping";
+    UsageCategory = None;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
-                field("Dimension Code"; "Dimension Code")
-                {
-                }
-                field("Shortcut Dimension"; "Shortcut Dimension")
-                {
-                }
-                field("Field No. Job"; "Field No. Job")
-                {
-                }
-                field("Field Name Job"; "Field Name Job")
-                {
-                }
+                field("Dimension Code"; Rec."Dimension Code") { ToolTip = ' ', Locked = true; }
+                field("Shortcut Dimension"; Rec."Shortcut Dimension") { }
+                field("Field No. Job"; Rec."Field No. Job") { }
+                field("Field Name Job"; Rec."Field Name Job") { }
             }
         }
     }
-
-    actions
-    {
-    }
 }
-

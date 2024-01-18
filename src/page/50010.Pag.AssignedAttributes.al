@@ -19,34 +19,18 @@ page 50010 "HISAssigned Attributes"
         {
             repeater(Group)
             {
-                field(Reference; Rec.Reference)
-                {
-                }
+                field(Reference; Rec.Reference) { }
                 field(Name; GetName)
                 {
                     Caption = 'Name';
                 }
-                field("Code"; Rec.Code)
-                {
-                }
-                field("Individual Description"; Rec."Individual Description")
-                {
-                }
-                field(Description; Rec.Description)
-                {
-                }
-                field("Description 2"; Rec."Description 2")
-                {
-                }
-                field(Department; Rec.Department)
-                {
-                }
-                field("Department Name"; Rec."Department Name")
-                {
-                }
-                field("Department Name 2"; Rec."Department Name 2")
-                {
-                }
+                field("Code"; Rec.Code) { }
+                field("Individual Description"; Rec."Individual Description") { }
+                field(Description; Rec.Description) { }
+                field("Description 2"; Rec."Description 2") { }
+                field(Department; Rec.Department) { }
+                field("Department Name"; Rec."Department Name") { }
+                field("Department Name 2"; Rec."Department Name 2") { }
             }
         }
     }
@@ -91,7 +75,7 @@ page 50010 "HISAssigned Attributes"
         NameFieldNo: Integer;
         Vendor: Record Vendor;
         Item: Record Item;
-        AssAtt: Record "Assigned Attribute";
+        AssAtt: Record "HISAssigned Attribute";
         Job: Record Job;
     begin
         // HIS.DAKO++

@@ -55,12 +55,8 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
                 {
                     Description = 'HIS';
                 }
-                field("HISLast Job No. Purchase"; "Last Job Date Purchase")
-                {
-                }
-                field("HISLast Job Name Purchase"; "Last Date Purchase")
-                {
-                }
+                field("HISLast Job No. Purchase"; "Last Job Date Purchase") { }
+                field("HISLast Job Name Purchase"; "Last Date Purchase") { }
                 field("HISNo. of Arch. Sales Quotes"; "No. of Arch. Sales Quotes")
                 {
                     Description = 'HIS';
@@ -69,15 +65,9 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
                 {
                     Description = 'HIS';
                 }
-                field("HISOptional Audit Result"; "Optional Audit Result")
-                {
-                }
-                field("HISLast opt. Audit No."; "Last opt. Audit No.")
-                {
-                }
-                field("HISLast opt. Audit Result"; "Last opt. Audit Result")
-                {
-                }
+                field("HISOptional Audit Result"; "Optional Audit Result") { }
+                field("HISLast opt. Audit No."; "Last opt. Audit No.") { }
+                field("HISLast opt. Audit Result"; "Last opt. Audit Result") { }
             }
         }
         addafter("Foreign Trade")
@@ -88,7 +78,7 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
                 Caption = 'Industry Groups';
                 Description = 'HIS';
                 Enabled = bShowBranch;
-                SubPageLink = "Contact No." = FIELD ("No.");
+                SubPageLink = "Contact No." = FIELD("No.");
                 Visible = bShowBranch;
             }
         }
@@ -151,130 +141,130 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
         bShowBranch: Boolean;
 
 
-        //Unsupported feature: Code Insertion on "OnAfterGetRecord".
+    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //begin
-        /*
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        // HIS.DAKO++
-        bShowBranch := Type = Type::Company;
-        CurrPage."Contact Industry Group Sub".PAGE.Editable(bShowBranch);
-        // HIS.DAKO--
-        */
-        //end;
-
-
-        //Unsupported feature: Code Modification on "OnInit".
-
-        //trigger OnInit()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        OrganizationalLevelCodeEnable := true;
-        CompanyNameEnable := true;
-        VATRegistrationNoEnable := true;
-        #4..8
-        EMailEnabled := true;
-        FaxNoEnabled := true;
-        // Stop kfw017.wme
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..11
-        // HIS.DAKO++
-        bShowBranch := false;
-        // HIS.DAKO--
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //begin
+    /*
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    // HIS.DAKO++
+    bShowBranch := Type = Type::Company;
+    CurrPage."Contact Industry Group Sub".PAGE.Editable(bShowBranch);
+    // HIS.DAKO--
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnModifyRecord".
+    //Unsupported feature: Code Modification on "OnInit".
 
-        //trigger OnModifyRecord(): Boolean
-        //begin
-        /*
-        // START ECM001.stw
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction;
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnNextRecord".
-
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger OnInit()
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    OrganizationalLevelCodeEnable := true;
+    CompanyNameEnable := true;
+    VATRegistrationNoEnable := true;
+    #4..8
+    EMailEnabled := true;
+    FaxNoEnabled := true;
+    // Stop kfw017.wme
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..11
+    // HIS.DAKO++
+    bShowBranch := false;
+    // HIS.DAKO--
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnModifyRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnModifyRecord(): Boolean
+    //begin
+    /*
+    // START ECM001.stw
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction;
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        IsOfficeAddin := OfficeManagement.IsAvailable;
-        CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
-        SetNoFieldVisible;
-        SetParentalConsentReceivedEnable;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction();
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
-        // start zpe-001.mkl
-        CallsVisible := ModuleMgtZPE.CallsVisible;
-        // stop zpe-001.mkl
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..8
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Contact,2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::Contact,1);
-        // STOP ECM001.stw
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        // HIS.DAKO++
-        SetVendorFilter;
-        // HIS.DAKO--
-        */
-        //end;
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
+
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    IsOfficeAddin := OfficeManagement.IsAvailable;
+    CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+    SetNoFieldVisible;
+    SetParentalConsentReceivedEnable;
+
+    // start zpe-001.mkl
+    CallsVisible := ModuleMgtZPE.CallsVisible;
+    // stop zpe-001.mkl
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..8
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Contact,2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::Contact,1);
+    // STOP ECM001.stw
+
+    // HIS.DAKO++
+    SetVendorFilter;
+    // HIS.DAKO--
+    */
+    //end;
 
     local procedure _HISFct_()
     begin

@@ -105,7 +105,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
             Reset;
             SetCurrentKey("Document Archived");
             SetRange("Document Archived", false);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     ECMBridgeJob.SetRange(Company, ECMBridgeSetup."Company Name");
                     ECMBridgeJob.SetRange("Record Position", GetPosition(false));
@@ -143,7 +143,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
             Reset;
             SetCurrentKey("Document Archived");
             SetRange("Document Archived", false);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     ECMBridgeJob.SetRange(Company, ECMBridgeSetup."Company Name");
                     ECMBridgeJob.SetRange("Record Position", GetPosition(false));
@@ -181,7 +181,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
             Reset;
             SetCurrentKey("Document Archived");
             SetRange("Document Archived", false);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     if SalesCMemoHeaderLoc."Advance Document Type" = SalesCMemoHeaderLoc."Advance Document Type"::"AdvClos. Credit Memo" then begin
                         SameDocumentLoc.Reset;
@@ -227,7 +227,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
             Reset;
             SetCurrentKey("Document Archived");
             SetRange("Document Archived", false);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     ECMBridgeJob.SetRange(Company, ECMBridgeSetup."Company Name");
                     ECMBridgeJob.SetRange("Record Position", GetPosition(false));
@@ -265,7 +265,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
             Reset;
             SetCurrentKey("Document Archived");
             SetRange("Document Archived", false);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     ECMBridgeJob.SetRange(Company, ECMBridgeSetup."Company Name");
                     ECMBridgeJob.SetRange("Record Position", GetPosition(false));
@@ -303,7 +303,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
             Reset;
             SetCurrentKey("Document Archived");
             SetRange("Document Archived", false);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     ECMBridgeJob.SetRange(Company, ECMBridgeSetup."Company Name");
                     ECMBridgeJob.SetRange("Record Position", GetPosition(false));
@@ -342,7 +342,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
         if mailAddressPar = '' then
             exit;
 
-        if ECMBridgeJobErrorTemp.FindSet(false, false) then begin
+        if ECMBridgeJobErrorTemp.FINDSET(FALSE) then begin
             repeat
                 errorListLoc += '<p>' + ECMBridgeJobErrorTemp."Table Name" + ': ' + ECMBridgeJobErrorTemp."Record Position" + '</p>';
             until ECMBridgeJobErrorTemp.Next = 0;
@@ -404,7 +404,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
             SetCurrentKey("Document Archived");
             SetRange("Document Archived", false);
             SetFilter("No. Printed", '>0');
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     SameDocumentLoc.Reset;
                     SameDocumentLoc.Get("No.");
@@ -418,7 +418,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
 
                     ReportSelection.SetRange(Usage, ReportSelection.Usage::"S.Shipment");
                     ReportSelection.SetFilter("Report ID", '<>0');
-                    if ReportSelection.FindSet(false, false) then begin
+                    if ReportSelection.FINDSET(FALSE) then begin
 
                         TempDateTextLoc := NormalizeDate(SameDocumentLoc."Document Date");
                         if SameDocumentLoc."Sell-to Country/Region Code" = '' then
@@ -510,7 +510,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
             Reset;
             SetCurrentKey("Document Archived");
             SetRange("Document Archived", false);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     SameDocumentLoc.Reset;
                     SameDocumentLoc.Get("No.");
@@ -530,7 +530,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
                         ReportSelection.SetRange(Usage, ReportSelection.Usage::"S.Invoice");
                     // Stop KVS003.mfe
                     ReportSelection.SetFilter("Report ID", '<>0');
-                    if ReportSelection.FindSet(false, false) then begin
+                    if ReportSelection.FINDSET(FALSE) then begin
 
                         TempDateTextLoc := NormalizeDate(SameDocumentLoc."Document Date");
                         if SameDocumentLoc."Sell-to Country/Region Code" = '' then
@@ -627,7 +627,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
             Reset;
             SetCurrentKey("Document Archived");
             SetRange("Document Archived", false);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     SameDocumentLoc.Reset;
                     SameDocumentLoc.Get("No.");
@@ -641,7 +641,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
 
                     ReportSelection.SetRange(Usage, ReportSelection.Usage::"S.Cr.Memo");
                     ReportSelection.SetFilter("Report ID", '<>0');
-                    if ReportSelection.FindSet(false, false) then begin
+                    if ReportSelection.FINDSET(FALSE) then begin
 
                         TempDateTextLoc := NormalizeDate(SameDocumentLoc."Document Date");
                         if SameDocumentLoc."Sell-to Country/Region Code" = '' then
@@ -737,7 +737,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
             Reset;
             SetCurrentKey("Document Archived");
             SetRange("Document Archived", false);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     SameDocumentLoc.Reset;
                     SameDocumentLoc.Get("No.");
@@ -751,7 +751,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
 
                     ReportSelection.SetRange(Usage, ReportSelection.Usage::Reminder);
                     ReportSelection.SetFilter("Report ID", '<>0');
-                    if ReportSelection.FindSet(false, false) then begin
+                    if ReportSelection.FINDSET(FALSE) then begin
 
                         TempDateTextLoc := NormalizeDate(SameDocumentLoc."Document Date");
                         if SameDocumentLoc."Country/Region Code" = '' then
@@ -842,7 +842,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
             Reset;
             SetCurrentKey("Document Archived");
             SetRange("Document Archived", false);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     SameDocumentLoc.Reset;
                     SameDocumentLoc.Get("No.");
@@ -856,7 +856,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
 
                     ReportSelection.SetRange(Usage, ReportSelection.Usage::"P.Invoice");
                     ReportSelection.SetFilter("Report ID", '<>0');
-                    if ReportSelection.FindSet(false, false) then begin
+                    if ReportSelection.FINDSET(FALSE) then begin
 
                         TempDateTextLoc := NormalizeDate(SameDocumentLoc."Document Date");
                         if SameDocumentLoc."Buy-from Country/Region Code" = '' then
@@ -927,8 +927,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure ResetFlag()
+    internal procedure ResetFlag()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
         SameDocumentLoc: Record "Sales Invoice Header";
@@ -938,7 +937,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
             SetCurrentKey("Document Archived");
             SetRange("Document Archived", true);
             SetRange("Print Closing Invoice", true);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     SameDocumentLoc.Reset;
                     SameDocumentLoc.Get("No.");
@@ -961,8 +960,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
         Error('Saving to PDF Export Path is unsupported right now.');
     end;
 
-    [Scope('Internal')]
-    procedure ReIndexEcmDocs(var xRecVar: Record "Purchase Header"; var RecVar: Record "Purchase Header"; var countPar: Integer; var countDocsChangedPar: Integer; OldVendNoPar: Code[10]; NewVendNoPar: Code[10]): Boolean
+    internal procedure ReIndexEcmDocs(var xRecVar: Record "Purchase Header"; var RecVar: Record "Purchase Header"; var countPar: Integer; var countDocsChangedPar: Integer; OldVendNoPar: Code[10]; NewVendNoPar: Code[10]): Boolean
     var
         ECMBridgeLoc: Codeunit ECMBridge;
         [RunOnClient]

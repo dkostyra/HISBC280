@@ -22,7 +22,7 @@ page 50061 "HISPurchase Order List Edit"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "Purchase Header";
-    SourceTableView = WHERE ("Document Type" = CONST (Order));
+    SourceTableView = WHERE("Document Type" = CONST(Order));
 
     layout
     {
@@ -31,39 +31,23 @@ page 50061 "HISPurchase Order List Edit"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
-                {
-                }
-                field("Buy-from Vendor No."; "Buy-from Vendor No.")
-                {
-                }
+                field("No."; "No.") { }
+                field("Buy-from Vendor No."; "Buy-from Vendor No.") { }
                 field("Order Address Code"; "Order Address Code")
                 {
                     Visible = false;
                 }
-                field("Buy-from Vendor Name"; "Buy-from Vendor Name")
-                {
-                }
-                field("Job No."; "Job No.")
-                {
-                }
+                field("Buy-from Vendor Name"; "Buy-from Vendor Name") { }
+                field("Job No."; "Job No.") { }
                 field("Job Description"; "Job Description")
                 {
                     DrillDown = false;
                     Visible = false;
                 }
-                field("Posting Description"; "Posting Description")
-                {
-                }
-                field("Vendor Posting Group"; "Vendor Posting Group")
-                {
-                }
-                field("Vendor Authorization No."; "Vendor Authorization No.")
-                {
-                }
-                field("Customer Reference"; "Customer Reference")
-                {
-                }
+                field("Posting Description"; "Posting Description") { }
+                field("Vendor Posting Group"; "Vendor Posting Group") { }
+                field("Vendor Authorization No."; "Vendor Authorization No.") { }
+                field("Customer Reference"; "Customer Reference") { }
                 field("Buy-from Post Code"; "Buy-from Post Code")
                 {
                     Visible = false;
@@ -120,9 +104,7 @@ page 50061 "HISPurchase Order List Edit"
                 {
                     Visible = false;
                 }
-                field("Promised Receipt Date"; "Promised Receipt Date")
-                {
-                }
+                field("Promised Receipt Date"; "Promised Receipt Date") { }
                 field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
                 {
                     Visible = false;
@@ -139,9 +121,7 @@ page 50061 "HISPurchase Order List Edit"
                 {
                     Visible = false;
                 }
-                field("Purchase Order Type"; "Purchase Order Type")
-                {
-                }
+                field("Purchase Order Type"; "Purchase Order Type") { }
                 field("Assigned User ID"; "Assigned User ID")
                 {
                     Description = 'Use field 5048888 "Assigned UserID" instead field 9000 "Assigned User ID"';
@@ -158,9 +138,7 @@ page 50061 "HISPurchase Order List Edit"
                 {
                     Visible = false;
                 }
-                field("aWF Status Name"; "aWF Status Name")
-                {
-                }
+                field("aWF Status Name"; "aWF Status Name") { }
                 field("Payment Terms Code"; "Payment Terms Code")
                 {
                     Visible = false;
@@ -189,27 +167,13 @@ page 50061 "HISPurchase Order List Edit"
                 {
                     Visible = JobQueueActive;
                 }
-                field(Amount; Amount)
-                {
-                }
-                field("Amount Including VAT"; "Amount Including VAT")
-                {
-                }
-                field("Outst. Amt. w. OH Lvl 1 (LCY)"; "Outst. Amt. w. OH Lvl 1 (LCY)")
-                {
-                }
-                field("Outst. Amt. w. OH Lvl 2 (LCY)"; "Outst. Amt. w. OH Lvl 2 (LCY)")
-                {
-                }
-                field("Outst. Amt. (LCY)"; "Outst. Amt. (LCY)")
-                {
-                }
-                field("Finish Entry"; "Finish Entry")
-                {
-                }
-                field("Created By"; "Created By")
-                {
-                }
+                field(Amount; Amount) { }
+                field("Amount Including VAT"; "Amount Including VAT") { }
+                field("Outst. Amt. w. OH Lvl 1 (LCY)"; "Outst. Amt. w. OH Lvl 1 (LCY)") { }
+                field("Outst. Amt. w. OH Lvl 2 (LCY)"; "Outst. Amt. w. OH Lvl 2 (LCY)") { }
+                field("Outst. Amt. (LCY)"; "Outst. Amt. (LCY)") { }
+                field(HISFinishEntry; HISFinishEntry) { }
+                field("Created By"; "Created By") { }
             }
         }
         area(factboxes)
@@ -221,8 +185,8 @@ page 50061 "HISPurchase Order List Edit"
             }
             part(Control1901138007; "Vendor Details FactBox")
             {
-                SubPageLink = "No." = FIELD ("Buy-from Vendor No."),
-                              "Date Filter" = FIELD ("Date Filter");
+                SubPageLink = "No." = FIELD("Buy-from Vendor No."),
+                              "Date Filter" = FIELD("Date Filter");
                 Visible = true;
             }
             systempart(Control1900383207; Links)
@@ -299,9 +263,9 @@ page 50061 "HISPurchase Order List Edit"
                     Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Purch. Comment Sheet";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0);
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "No." = FIELD("No."),
+                                  "Document Line No." = CONST(0);
                 }
             }
             group(Documents)
@@ -316,8 +280,8 @@ page 50061 "HISPurchase Order List Edit"
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = false;
                     RunObject = Page "Posted Purchase Receipts";
-                    RunPageLink = "Order No." = FIELD ("No.");
-                    RunPageView = SORTING ("Order No.");
+                    RunPageLink = "Order No." = FIELD("No.");
+                    RunPageView = SORTING("Order No.");
                 }
                 action(PostedPurchaseInvoices)
                 {
@@ -327,28 +291,26 @@ page 50061 "HISPurchase Order List Edit"
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = false;
                     RunObject = Page "Posted Purchase Invoices";
-                    RunPageLink = "Order No." = FIELD ("No.");
-                    RunPageView = SORTING ("Order No.");
+                    RunPageLink = "Order No." = FIELD("No.");
+                    RunPageView = SORTING("Order No.");
                 }
                 action(PostedPurchasePrepmtInvoices)
                 {
                     Caption = 'Prepa&yment Invoices';
                     Image = PrepaymentInvoice;
                     RunObject = Page "Posted Purchase Invoices";
-                    RunPageLink = "Prepayment Order No." = FIELD ("No.");
-                    RunPageView = SORTING ("Prepayment Order No.");
+                    RunPageLink = "Prepayment Order No." = FIELD("No.");
+                    RunPageView = SORTING("Prepayment Order No.");
                 }
                 action("Prepayment Credi&t Memos")
                 {
                     Caption = 'Prepayment Credi&t Memos';
                     Image = PrepaymentCreditMemo;
                     RunObject = Page "Posted Purchase Credit Memos";
-                    RunPageLink = "Prepayment Order No." = FIELD ("No.");
-                    RunPageView = SORTING ("Prepayment Order No.");
+                    RunPageLink = "Prepayment Order No." = FIELD("No.");
+                    RunPageView = SORTING("Prepayment Order No.");
                 }
-                separator(Action1102601037)
-                {
-                }
+                separator(Action1102601037) { }
             }
             group(Warehouse)
             {
@@ -359,23 +321,21 @@ page 50061 "HISPurchase Order List Edit"
                     Caption = 'In&vt. Put-away/Pick Lines';
                     Image = PickLines;
                     RunObject = Page "Warehouse Activity List";
-                    RunPageLink = "Source Document" = CONST ("Purchase Order"),
-                                  "Source No." = FIELD ("No.");
-                    RunPageView = SORTING ("Source Document", "Source No.", "Location Code");
+                    RunPageLink = "Source Document" = CONST("Purchase Order"),
+                                  "Source No." = FIELD("No.");
+                    RunPageView = SORTING("Source Document", "Source No.", "Location Code");
                 }
                 action("Whse. Receipt Lines")
                 {
                     Caption = 'Whse. Receipt Lines';
                     Image = ReceiptLines;
                     RunObject = Page "Whse. Receipt Lines";
-                    RunPageLink = "Source Type" = CONST (39),
-                                  "Source Subtype" = FIELD ("Document Type"),
-                                  "Source No." = FIELD ("No.");
-                    RunPageView = SORTING ("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                    RunPageLink = "Source Type" = CONST(39),
+                                  "Source Subtype" = FIELD("Document Type"),
+                                  "Source No." = FIELD("No.");
+                    RunPageView = SORTING("Source Type", "Source Subtype", "Source No.", "Source Line No.");
                 }
-                separator(Action1102601040)
-                {
-                }
+                separator(Action1102601040) { }
             }
         }
         area(processing)
@@ -432,9 +392,7 @@ page 50061 "HISPurchase Order List Edit"
                         ReleasePurchDoc.PerformManualReopen(Rec);
                     end;
                 }
-                separator(Action1102601023)
-                {
-                }
+                separator(Action1102601023) { }
             }
             group("F&unctions")
             {
@@ -522,9 +480,7 @@ page 50061 "HISPurchase Order List Edit"
                             Init;
                     end;
                 }
-                separator(Action1102601017)
-                {
-                }
+                separator(Action1102601017) { }
             }
             group("P&osting")
             {

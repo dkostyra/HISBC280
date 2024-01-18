@@ -3,7 +3,7 @@ page 50028 "HISEquipment Entry SubPage"
     Caption = 'Equipment Entry SubPage';
     PageType = ListPart;
     SourceTable = "Equipment Check Entry";
-    SourceTableView = SORTING ("Entry Date")
+    SourceTableView = SORTING("Entry Date")
                       ORDER(Ascending);
 
     layout
@@ -12,16 +12,12 @@ page 50028 "HISEquipment Entry SubPage"
         {
             repeater(Group)
             {
-                field("Equipment No."; "Equipment No.")
-                {
-                }
+                field("Equipment No."; "Equipment No.") { }
                 field("Entry No."; "Entry No.")
                 {
                     Visible = false;
                 }
-                field("Entry Type"; "Entry Type")
-                {
-                }
+                field("Entry Type"; "Entry Type") { }
                 field("Entry Date"; "Entry Date")
                 {
                     Visible = false;
@@ -34,9 +30,7 @@ page 50028 "HISEquipment Entry SubPage"
                         CurrPage.Update;
                     end;
                 }
-                field("Test Type"; "Test Type")
-                {
-                }
+                field("Test Type"; "Test Type") { }
                 field(Control50008; "Test Result")
                 {
 
@@ -53,30 +47,14 @@ page 50028 "HISEquipment Entry SubPage"
                         CurrPage.Update;
                     end;
                 }
-                field("Promised Test Date"; "Promised Test Date")
-                {
-                }
-                field("Internal Test"; "Internal Test")
-                {
-                }
-                field("Test Description"; "Test Description")
-                {
-                }
-                field("Test Comment"; "Test Comment")
-                {
-                }
-                field("Test Responsibility"; "Test Responsibility")
-                {
-                }
-                field("Test Responsible Name"; "Test Responsible Name")
-                {
-                }
-                field("Handover to Resource No."; "Handover to Resource No.")
-                {
-                }
-                field("Handover to Resouce Name"; "Handover to Resouce Name")
-                {
-                }
+                field("Promised Test Date"; "Promised Test Date") { }
+                field("Internal Test"; "Internal Test") { }
+                field("Test Description"; "Test Description") { }
+                field("Test Comment"; "Test Comment") { }
+                field("Test Responsibility"; "Test Responsibility") { }
+                field("Test Responsible Name"; "Test Responsible Name") { }
+                field("Handover to Resource No."; "Handover to Resource No.") { }
+                field("Handover to Resouce Name"; "Handover to Resouce Name") { }
                 field(Responsible; Responsible)
                 {
                     Visible = false;

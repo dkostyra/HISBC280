@@ -22,36 +22,16 @@ page 50001 "Cost Center Responsibilities"
         {
             repeater(Group)
             {
-                field("Dimension Code"; "Dimension Code")
-                {
-                }
-                field("Global Dimension 1 Code"; "Global Dimension 1 Code")
-                {
-                }
-                field("Global Dimension Name"; "Global Dimension Name")
-                {
-                }
-                field("Purchase Order Type"; "Purchase Order Type")
-                {
-                }
-                field("Person Responsible"; "Person Responsible")
-                {
-                }
-                field("Responsible Name"; "Responsible Name")
-                {
-                }
-                field("Person Responsible Substitute"; "Person Responsible Substitute")
-                {
-                }
-                field("Responsible Substitute Name"; "Responsible Substitute Name")
-                {
-                }
-                field("HISRelease Limit Code"; "HISRelease Limit Code")
-                {
-                }
-                field("HISRelease Limit Amount"; "HISRelease Limit Amount")
-                {
-                }
+                field("Dimension Code"; "Dimension Code") { }
+                field("Global Dimension 1 Code"; "Global Dimension 1 Code") { }
+                field("Global Dimension Name"; "Global Dimension Name") { }
+                field("Purchase Order Type"; "Purchase Order Type") { }
+                field("Person Responsible"; "Person Responsible") { }
+                field("Responsible Name"; "Responsible Name") { }
+                field("Person Responsible Substitute"; "Person Responsible Substitute") { }
+                field("Responsible Substitute Name"; "Responsible Substitute Name") { }
+                field("HISRelease Limit Code"; "HISRelease Limit Code") { }
+                field("HISRelease Limit Amount"; "HISRelease Limit Amount") { }
             }
         }
     }

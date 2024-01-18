@@ -67,8 +67,8 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
 
                 trigger OnAction()
                 var
-                    rEq: Record Equipment;
-                    fEq: Page "Equipment Card";
+                    rEq: Record HISEquipment;
+                    fEq: Page "HISEquipment Card";
                     txtConfEqNew: Label 'Do you want to create a new Equipment Card for %1 %2?';
                     i: Integer;
                 begin

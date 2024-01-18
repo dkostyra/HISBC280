@@ -89,9 +89,7 @@ report 50214 "Purchase - Return Shipment HIS"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -969,8 +967,7 @@ report 50214 "Purchase - Return Shipment HIS"
         Bridge: Codeunit ECMBridge;
         GeneralLib: Codeunit "General Lib";
 
-    [Scope('Internal')]
-    procedure InitializeRequest(NewNoOfCopies: Decimal; NewShowInternalInfo: Boolean; NewShowCorrectionLines: Boolean; NewLogInteraction: Boolean)
+    internal procedure InitializeRequest(NewNoOfCopies: Decimal; NewShowInternalInfo: Boolean; NewShowCorrectionLines: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
         ShowInternalInfo := NewShowInternalInfo;
@@ -983,8 +980,7 @@ report 50214 "Purchase - Return Shipment HIS"
         NewPageTrigger := NewPageTrigger + 1;
     end;
 
-    [Scope('Internal')]
-    procedure GetLineType(LineRecPar: Record "Return Shipment Line") LineTypeRet: Integer
+    internal procedure GetLineType(LineRecPar: Record "Return Shipment Line") LineTypeRet: Integer
     var
         LineFormatRecLoc: Record "Document Line Format";
     begin

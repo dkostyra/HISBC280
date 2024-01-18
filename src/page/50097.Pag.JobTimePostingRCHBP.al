@@ -27,25 +27,21 @@ page 50097 "HISJob Time Posting RC HBP"
             group(Control1900724708)
             {
                 ShowCaption = false;
-                part(Control5025864; "Job Time Activities HBP")
-                {
-                }
-                systempart(Control5025860; MyNotes)
-                {
-                }
+                part(Control5025864; "Job Time Activities HBP") { }
+                systempart(Control5025860; MyNotes) { }
             }
             group(Control5025852)
             {
                 ShowCaption = false;
                 part(LastMonth; "Job Time Web Calendar")
                 {
-                    SubPageView = SORTING (Number)
-                                  WHERE (Number = CONST (-1));
+                    SubPageView = SORTING(Number)
+                                  WHERE(Number = CONST(-1));
                 }
                 part(CurrentMonth; "Job Time Web Calendar")
                 {
-                    SubPageView = SORTING (Number)
-                                  WHERE (Number = CONST (0));
+                    SubPageView = SORTING(Number)
+                                  WHERE(Number = CONST(0));
                 }
             }
         }

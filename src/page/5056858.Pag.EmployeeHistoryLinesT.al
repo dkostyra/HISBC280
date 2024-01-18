@@ -158,7 +158,7 @@ page 5056858 "HISEmployee History Lines/T"
 
     var
         GuStdServices: Codeunit "StandardServices/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrSetup2: Record "TempVision Setup Vol.2/T";
         GrUserLine: Record "User Line Vol.1/T";
         GrUserLineTM: Record "UserLine/TM";
@@ -193,8 +193,7 @@ page 5056858 "HISEmployee History Lines/T"
         [InDataSet]
         HIST4Editable: Boolean;
 
-    [Scope('Internal')]
-    procedure Def(PtTitle: Text[250]; PcID: Code[10]; PcEmplNo: Code[20]; PcEmplFieldNo: Code[20]; PtStatusFilter: Text[30])
+    internal procedure Def(PtTitle: Text[250]; PcID: Code[10]; PcEmplNo: Code[20]; PcEmplFieldNo: Code[20]; PtStatusFilter: Text[30])
     begin
         GtTitle := PtTitle;
         GcID := PcID;
@@ -203,15 +202,13 @@ page 5056858 "HISEmployee History Lines/T"
         GtStatusFilter := PtStatusFilter;
     end;
 
-    [Scope('Internal')]
-    procedure Def1(PdFrDate: Date; PdToDate: Date)
+    internal procedure Def1(PdFrDate: Date; PdToDate: Date)
     begin
         GdDefFrDate := PdFrDate;
         GdDefToDate := PdToDate;
     end;
 
-    [Scope('Internal')]
-    procedure Back(var BcEmplNo: Code[20]; var BcEmplFieldNo: Code[20]; var BiLineNo: Integer)
+    internal procedure Back(var BcEmplNo: Code[20]; var BcEmplFieldNo: Code[20]; var BiLineNo: Integer)
     begin
         BcEmplNo := "Employee No.";
         BcEmplFieldNo := "Empl. Field No.";

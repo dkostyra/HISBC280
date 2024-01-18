@@ -4,9 +4,9 @@ page 50082 "HISAssembly Packing"
     Caption = 'Assembly Packing';
     PageType = ListPart;
     SourceTable = "Assembly Spare Part";
-    SourceTableView = SORTING ("No.", Type, "Line No.")
+    SourceTableView = SORTING("No.", Type, "Line No.")
                       ORDER(Ascending)
-                      WHERE (Type = CONST (Coverage));
+                      WHERE(Type = CONST(Coverage));
 
     layout
     {
@@ -14,24 +14,12 @@ page 50082 "HISAssembly Packing"
         {
             repeater(Group)
             {
-                field(Position; Position)
-                {
-                }
-                field(Quantity; Quantity)
-                {
-                }
-                field("Unit of Measure"; "Unit of Measure")
-                {
-                }
-                field(Dimension; Dimension)
-                {
-                }
-                field(Weight; Weight)
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field(Position; Position) { }
+                field(Quantity; Quantity) { }
+                field("Unit of Measure"; "Unit of Measure") { }
+                field(Dimension; Dimension) { }
+                field(Weight; Weight) { }
+                field(Description; Description) { }
             }
         }
     }

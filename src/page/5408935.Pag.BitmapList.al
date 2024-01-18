@@ -24,15 +24,9 @@ page 5408935 "HISBitmap List"
         {
             repeater(Group)
             {
-                field("No."; "No.")
-                {
-                }
-                field(Bitmap; Bitmap)
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("No."; "No.") { }
+                field(Bitmap; Bitmap) { }
+                field(Description; Description) { }
             }
         }
     }

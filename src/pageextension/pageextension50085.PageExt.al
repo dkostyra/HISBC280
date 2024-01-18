@@ -65,9 +65,7 @@ pageextension 50085 HISpageextension50085 extends "Sales & Receivables Setup"
                 {
                     Description = 'HIS New';
                 }
-                field("HISUse Job Commission Grp."; "Use Job Commission Grp.")
-                {
-                }
+                field("HISUse Job Commission Grp."; "Use Job Commission Grp.") { }
             }
         }
     }

@@ -60,9 +60,7 @@ report 50057 "HISItem/Value Entry Correction"
                 {
                     IncludeCaption = true;
                 }
-                column(ItemLedgerEntryNo_ValueEntry; "Item Ledger Entry No.")
-                {
-                }
+                column(ItemLedgerEntryNo_ValueEntry; "Item Ledger Entry No.") { }
                 column(InvQty_ValueEntry; "Invoiced Quantity")
                 {
                     IncludeCaption = true;
@@ -87,24 +85,12 @@ report 50057 "HISItem/Value Entry Correction"
                 {
                     IncludeCaption = true;
                 }
-                column(InvQty_xValueEntry; xValueEntry."Invoiced Quantity")
-                {
-                }
-                column(CostAmountAct_xValueEntry; xValueEntry."Cost Amount (Actual)")
-                {
-                }
-                column(CostAmountActACY_xValueEntry; xValueEntry."Cost Amount (Actual) (ACY)")
-                {
-                }
-                column(PurchAmountExp_xValueEntry; xValueEntry."Purchase Amount (Expected)")
-                {
-                }
-                column(CostAmountExp_xValueEntry; xValueEntry."Cost Amount (Expected)")
-                {
-                }
-                column(CostAmountExpACY_xValueEntry; xValueEntry."Cost Amount (Expected) (ACY)")
-                {
-                }
+                column(InvQty_xValueEntry; xValueEntry."Invoiced Quantity") { }
+                column(CostAmountAct_xValueEntry; xValueEntry."Cost Amount (Actual)") { }
+                column(CostAmountActACY_xValueEntry; xValueEntry."Cost Amount (Actual) (ACY)") { }
+                column(PurchAmountExp_xValueEntry; xValueEntry."Purchase Amount (Expected)") { }
+                column(CostAmountExp_xValueEntry; xValueEntry."Cost Amount (Expected)") { }
+                column(CostAmountExpACY_xValueEntry; xValueEntry."Cost Amount (Expected) (ACY)") { }
 
                 trigger OnAfterGetRecord()
                 begin

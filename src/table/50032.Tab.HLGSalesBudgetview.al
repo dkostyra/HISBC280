@@ -132,7 +132,7 @@ table 50032 "HISHLG Sales Budget view"
         {
             Caption = 'Job Budget Name';
             Editable = false;
-            TableRelation = "PSA Job Budget Name";
+            TableRelation = "KVSPSA Job Budget Name";
         }
         field(28; "Version No."; Code[20])
         {
@@ -143,7 +143,7 @@ table 50032 "HISHLG Sales Budget view"
         {
             Caption = 'PSP Line No.';
             Editable = false;
-            TableRelation = "PSA Job PSP Line"."Line No." WHERE("Job No." = FIELD("Job No."),
+            TableRelation = "KVSPSAJobPSPLine"."Line No." WHERE("Job No." = FIELD("Job No."),
                                                                  "Job Budget Name" = FIELD("Job Budget Name"),
                                                                  "Version No." = FIELD("Version No."));
         }
@@ -261,7 +261,7 @@ table 50032 "HISHLG Sales Budget view"
             begin
             end;
         }
-        field(605; "To-Do No."; Code[10])
+        field(605; "To-Do No."; Code[20])
         {
             CalcFormula = Lookup("KVSPSA Job Budget Line"."To-Do No." WHERE("Job No." = FIELD("Job No."),
                                                                           "Job Budget Name" = FIELD("Job Budget Name"),
@@ -300,7 +300,7 @@ table 50032 "HISHLG Sales Budget view"
         }
         field(50010; "Vendor Item No."; Text[30])
         {
-            CalcFormula = Lookup("KVSPSA Job Budget Line"."Vendor Item No." WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Lookup("KVSPSA Job Budget Line"."HISVendor Item No." WHERE("Job No." = FIELD("Job No."),
                                                                                 "Job Budget Name" = FIELD("Job Budget Name"),
                                                                                 "Version No." = FIELD("Version No."),
                                                                                 "PSP Line No." = FIELD("PSP Line No."),
@@ -332,7 +332,7 @@ table 50032 "HISHLG Sales Budget view"
         }
         field(50702; "Ship-to Vendor Addr. Code"; Code[10])
         {
-            CalcFormula = Lookup("Purchase Header"."Ship-to Vendor Address Code" WHERE("Document Type" = CONST(Quote),
+            CalcFormula = Lookup("Purchase Header"."HISShip-to Vendor Address Code" WHERE("Document Type" = CONST(Quote),
                                                                                         "No." = FIELD("Purch. Quote No.")));
             Caption = 'Ship-to Vendor Addr. Code';
             Description = 'Lief-an Kreditoradresse';
@@ -341,7 +341,7 @@ table 50032 "HISHLG Sales Budget view"
         }
         field(50703; "Ship-to Customer Addr. Code"; Code[10])
         {
-            CalcFormula = Lookup("Purchase Header"."Ship-to Customer Address Code" WHERE("Document Type" = CONST(Quote),
+            CalcFormula = Lookup("Purchase Header"."HISShip-to Customer Address Code" WHERE("Document Type" = CONST(Quote),
                                                                                           "No." = FIELD("Purch. Quote No.")));
             Caption = 'Ship-to Customer Addr. Code';
             Description = 'Lief-an Debitoradresse';
@@ -390,7 +390,7 @@ table 50032 "HISHLG Sales Budget view"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50712; "Vendor Order No."; Text[30])
+        field(50712; "Vendor Order No."; Text[35])
         {
             CalcFormula = Lookup("Purchase Header"."Vendor Order No." WHERE("Document Type" = CONST(Order),
                                                                              "No." = FIELD("Purch. Order No.")));
@@ -518,7 +518,7 @@ table 50032 "HISHLG Sales Budget view"
         }
         field(50751; "Customer Reference"; Text[50])
         {
-            CalcFormula = Lookup("KVSPSA Job Budget Line"."Customer Reference" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Lookup("KVSPSA Job Budget Line"."HISCustomer Reference" WHERE("Job No." = FIELD("Job No."),
                                                                                    "Job Budget Name" = FIELD("Job Budget Name"),
                                                                                    "Version No." = FIELD("Version No."),
                                                                                    "PSP Line No." = FIELD("PSP Line No."),
@@ -593,7 +593,6 @@ table 50032 "HISHLG Sales Budget view"
     {
     }
 
-    [Scope('Internal')]
     procedure CalcProgressStatus(): Text[50]
     var
         SalesInvHeader: Record "Sales Invoice Header";

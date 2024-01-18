@@ -59,7 +59,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
 
                 trigger OnDrillDown()
                 var
-                    PSAJobBudgetLineLoc: Record "PSA Job Budget Line";
+                    PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
                 begin
                     // START KVS001.stw
                     SetJobBudgetFilter(PSAJobBudgetLineLoc);
@@ -135,7 +135,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
             {
                 Caption = 'Item Picture FactBox';
                 Description = 'HIS New';
-                SubPageLink = "No." = FIELD ("No.");
+                SubPageLink = "No." = FIELD("No.");
             }
         }
         addafter(Control1905767507)
@@ -193,92 +193,92 @@ pageextension 50015 HISpageextension50015 extends "Item List"
         NoOfDuplicates: Integer;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
-        //trigger OnAfterGetCurrRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        if SocialListeningSetupVisible then
-          SocialListeningMgt.GetItemFactboxVisibility(Rec,SocialListeningSetupVisible,SocialListeningVisible);
+    //trigger OnAfterGetCurrRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    if SocialListeningSetupVisible then
+      SocialListeningMgt.GetItemFactboxVisibility(Rec,SocialListeningSetupVisible,SocialListeningVisible);
 
-        #4..14
+    #4..14
 
-        // Contextual Power BI FactBox: send data to filter the report in the FactBox
-        CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",false,PowerBIVisible);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..17
+    // Contextual Power BI FactBox: send data to filter the report in the FactBox
+    CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",false,PowerBIVisible);
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..17
 
-        // START ECM001.stw
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
-
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        EnableControls;
-        if IsNonInventoriable then
-          Inventory := 0;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..3
-        NoOfDuplicates := CalcDuplicates;
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    EnableControls;
+    if IsNonInventoriable then
+      Inventory := 0;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..3
+    NoOfDuplicates := CalcDuplicates;
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
-        with SocialListeningSetup do
-          SocialListeningSetupVisible := Get and "Show on Customers" and "Accept License Agreement" and ("Solution ID" <> '');
-        IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
-        SetWorkflowManagementEnabledState;
-        IsOnPhone := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..6
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Item,2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::Item,1);
-        // STOP ECM001.stw
-        */
-        //end;
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+    with SocialListeningSetup do
+      SocialListeningSetupVisible := Get and "Show on Customers" and "Accept License Agreement" and ("Solution ID" <> '');
+    IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
+    SetWorkflowManagementEnabledState;
+    IsOnPhone := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..6
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Item,2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::Item,1);
+    // STOP ECM001.stw
+    */
+    //end;
 }
 

@@ -59,8 +59,7 @@ page 5408955 "HISECMBridge FileList"
     var
         FilesArray: array[100] of Text;
 
-    [Scope('Internal')]
-    procedure AddFile(FilenamePar: Text[255])
+    internal procedure AddFile(FilenamePar: Text[255])
     begin
         Init;
         UID := CreateGuid;
@@ -93,8 +92,7 @@ page 5408955 "HISECMBridge FileList"
         exit(CopyStr(Url, 1, PosLoc - 1));
     end;
 
-    [Scope('Internal')]
-    procedure GetFileUrl(IndexPar: Integer): Text
+    internal procedure GetFileUrl(IndexPar: Integer): Text
     begin
         if (IndexPar < 1) or (IndexPar > 100) then
             exit('');

@@ -30,9 +30,7 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
             group(HISAudit)
             {
                 Caption = 'Audit';
-                field("HISAudit Result"; "Audit Result")
-                {
-                }
+                field("HISAudit Result"; "Audit Result") { }
                 field("HISOptional Audit Result"; "Optional Audit Result")
                 {
                     Editable = false;
@@ -123,97 +121,97 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
         QueryActive: Boolean;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        ActivateFields;
-        StyleTxt := SetStyle;
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    ActivateFields;
+    StyleTxt := SetStyle;
 
-        // start KFW031.dde + KFW029.wme
-        CurrPage.Editable := Maintenance <> Maintenance::"Maintenance Completed";
-        // stop KFW031.dde + KFW029.wme
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..6
+    // start KFW031.dde + KFW029.wme
+    CurrPage.Editable := Maintenance <> Maintenance::"Maintenance Completed";
+    // stop KFW031.dde + KFW029.wme
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..6
 
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnModifyRecord".
-
-        //trigger OnModifyRecord(): Boolean
-        //begin
-        /*
-        // START ECM001.stw
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction;
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnNextRecord".
+    //Unsupported feature: Code Insertion on "OnModifyRecord".
 
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger OnModifyRecord(): Boolean
+    //begin
+    /*
+    // START ECM001.stw
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction;
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        ActivateFields;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction();
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
-        CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
-        #4..16
-        // start zpe-003.mkl
-        CallsVisible := ModuleMgtZPE.CallsVisible;
-        // stop zpe-003.mkl
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..19
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagement.ECMActive(DATABASE::Customer,2);
-        QueryActive := ECMManagement.ECMActive(DATABASE::Customer,1);
-        // STOP ECM001.stw
-        */
-        //end;
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    ActivateFields;
+
+    CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+    #4..16
+    // start zpe-003.mkl
+    CallsVisible := ModuleMgtZPE.CallsVisible;
+    // stop zpe-003.mkl
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..19
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagement.ECMActive(DATABASE::Customer,2);
+    QueryActive := ECMManagement.ECMActive(DATABASE::Customer,1);
+    // STOP ECM001.stw
+    */
+    //end;
 }
 

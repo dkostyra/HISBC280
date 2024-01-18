@@ -30,7 +30,7 @@ pageextension 50079 HISpageextension50079 extends "Item Reclass. Journal"
                         exit;
                     rItemJnlLine.SetRange("Journal Template Name", "Journal Template Name");
                     rItemJnlLine.SetRange("Journal Batch Name", "Journal Batch Name");
-                    if rItemJnlLine.FindSet(true, false) then
+                    if rItemJnlLine.FINDSET(TRUE) then
                         repeat
                             if rItem.Get(rItemJnlLine."Item No.") then begin
                                 rItemJnlLine."New Bin Code" := rItem."Shelf No.";

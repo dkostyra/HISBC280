@@ -26,7 +26,7 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 HIS146  2020-11-03  DAKO    HIS146       Transfer Customer Reference when recreating SalesLine
-    // 002 HIS182  2021-01-19  DAKO    200043817    New Field "Finish Entry"
+    // 002 HIS182  2021-01-19  DAKO    200043817    New Field HISFinishEntry
     // 006 HIS445  2022-06-02  DAKO    HIS445       Keep Entry No. Planning ENtry Info's on RecreateSalesLine
     // 007 HIS468  2022-09-08  DAKO    HIS468       New Field "Company Contact No.".
     // 008 HIS     2023-07-25  DAKO                 HIS468 moved to CU "Ext. Sales Header"

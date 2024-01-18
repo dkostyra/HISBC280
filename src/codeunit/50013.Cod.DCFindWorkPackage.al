@@ -37,7 +37,7 @@ codeunit 50013 "HISDC Find Work Package"
 
     local procedure GetToDo(pValue: Text[250]; pVendName: Text[250]) pToDO: Text[250]
     var
-        BudgetLine: Record "PSA Job Budget Line";
+        BudgetLine: Record "KVSPSA Job Budget Line";
         Job: Record Job;
         Vendor: Record Vendor;
         lVendName: Text[250];

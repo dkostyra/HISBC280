@@ -5,7 +5,7 @@ page 5056892 "EmployeeControlBudgetCard/TM"
     InsertAllowed = false;
     PageType = Card;
     SourceTable = "EmployeeControl/TM";
-    SourceTableView = SORTING ("Employee No.", "Line No.")
+    SourceTableView = SORTING("Employee No.", "Line No.")
                       ORDER(Ascending);
 
     layout
@@ -301,8 +301,8 @@ page 5056892 "EmployeeControlBudgetCard/TM"
             part(EmployeeToDoSub; "EmployeeToDoSub/TM")
             {
                 ApplicationArea = All;
-                SubPageLink = "Employee No." = FIELD ("Employee No."),
-                              PropertyType = FIELD (PropertyType);
+                SubPageLink = "Employee No." = FIELD("Employee No."),
+                              PropertyType = FIELD(PropertyType);
                 Visible = GbEmployeeToDo;
             }
             usercontrol("<GtDropZone>"; "TempVision.TMDropZoneAddIn")
@@ -629,15 +629,13 @@ page 5056892 "EmployeeControlBudgetCard/TM"
         GbDropZone: Boolean;
         TgError999: Label 'Modifying not allowed for this user';
 
-    [Scope('Internal')]
-    procedure Def(PcEmplNo: Code[20]; PiLineNo: Integer)
+    internal procedure Def(PcEmplNo: Code[20]; PiLineNo: Integer)
     begin
         GcEmplNo := PcEmplNo;
         GiLineNo := PiLineNo;
     end;
 
-    [Scope('Internal')]
-    procedure PropertyNoValidate()
+    internal procedure PropertyNoValidate()
     begin
         //PropertyNoValidate
 
@@ -650,8 +648,7 @@ page 5056892 "EmployeeControlBudgetCard/TM"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure PropertyNoLookup()
+    internal procedure PropertyNoLookup()
     begin
         //PropertyNoLookup
 
@@ -674,8 +671,7 @@ page 5056892 "EmployeeControlBudgetCard/TM"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure PropertyLineNoValidate()
+    internal procedure PropertyLineNoValidate()
     begin
         //PropertyLineNoValidate
 
@@ -688,8 +684,7 @@ page 5056892 "EmployeeControlBudgetCard/TM"
         Rec.CalcFields(Rec.PropertyDescription);
     end;
 
-    [Scope('Internal')]
-    procedure PropertyLineNoLookup()
+    internal procedure PropertyLineNoLookup()
     begin
         //PropertyLineNoLookup
 
@@ -715,16 +710,14 @@ page 5056892 "EmployeeControlBudgetCard/TM"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure PropertyValidateLookup(): Boolean
+    internal procedure PropertyValidateLookup(): Boolean
     begin
         //PropertyValidateLookup
 
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure GenerateNewCode() RcKey: Code[20]
+    internal procedure GenerateNewCode() RcKey: Code[20]
     var
         LcCode: Code[20];
         LiCode: Integer;
@@ -776,8 +769,7 @@ page 5056892 "EmployeeControlBudgetCard/TM"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CreateReason(PcCode: Code[20]; PiLine: Integer)
+    internal procedure CreateReason(PcCode: Code[20]; PiLine: Integer)
     var
         LiLineNumber: Integer;
     begin
@@ -811,8 +803,7 @@ page 5056892 "EmployeeControlBudgetCard/TM"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure EmployeeFileCheckChange(): Boolean
+    internal procedure EmployeeFileCheckChange(): Boolean
     begin
         if (Rec.ProcessingType <> xRec.ProcessingType) then begin
             exit(false);
@@ -1436,8 +1427,7 @@ page 5056892 "EmployeeControlBudgetCard/TM"
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure ProcessAttachmentExisting()
+    internal procedure ProcessAttachmentExisting()
     begin
         if Rec.AttachmentExisting = 0 then begin
             exit;
@@ -1454,8 +1444,7 @@ page 5056892 "EmployeeControlBudgetCard/TM"
         GfPropertyList.RunModal;
     end;
 
-    [Scope('Internal')]
-    procedure FileDropped(PiIndex: Integer; PtData: Text)
+    internal procedure FileDropped(PiIndex: Integer; PtData: Text)
     var
         LoSource: Option EmplControl,EmplControlAdditive,SpecialProp,Application,Property;
         LoRecPointer: Option EmplControl,EmplControlAdditive;

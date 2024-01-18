@@ -49,37 +49,19 @@ page 71162 "HISInvoice Receipts"
                 {
                     Visible = false;
                 }
-                field(Status; Status)
-                {
-                }
-                field("Forwarded to"; "Forwarded to")
-                {
-                }
-                field("Forward Date"; "Forward Date")
-                {
-                }
-                field("Document Type"; "Document Type")
-                {
-                }
-                field("Receipt Date"; "Receipt Date")
-                {
-                }
-                field("Vendor No."; "Vendor No.")
-                {
-                }
+                field(Status; Status) { }
+                field("Forwarded to"; "Forwarded to") { }
+                field("Forward Date"; "Forward Date") { }
+                field("Document Type"; "Document Type") { }
+                field("Receipt Date"; "Receipt Date") { }
+                field("Vendor No."; "Vendor No.") { }
                 field("Contact No."; "Contact No.")
                 {
                     Visible = false;
                 }
-                field(Name; Name)
-                {
-                }
-                field("Invoice Date"; "Invoice Date")
-                {
-                }
-                field("Ext. Document No."; "Ext. Document No.")
-                {
-                }
+                field(Name; Name) { }
+                field("Invoice Date"; "Invoice Date") { }
+                field("Ext. Document No."; "Ext. Document No.") { }
                 field("Order No."; "Order No.")
                 {
                     Visible = false;
@@ -101,41 +83,23 @@ page 71162 "HISInvoice Receipts"
                 {
                     Visible = false;
                 }
-                field(Description; Description)
-                {
-                }
-                field("Currency Code"; "Currency Code")
-                {
-                }
-                field("Invoice Amount Gross"; "Invoice Amount Gross")
-                {
-                }
+                field(Description; Description) { }
+                field("Currency Code"; "Currency Code") { }
+                field("Invoice Amount Gross"; "Invoice Amount Gross") { }
                 field("Invoice Amount Net"; "Invoice Amount Net")
                 {
                     Visible = false;
                 }
-                field("Payment Terms Code"; "Payment Terms Code")
-                {
-                }
-                field("Due Date"; "Due Date")
-                {
-                }
-                field("Pmt. Discount Date"; "Pmt. Discount Date")
-                {
-                }
+                field("Payment Terms Code"; "Payment Terms Code") { }
+                field("Due Date"; "Due Date") { }
+                field("Pmt. Discount Date"; "Pmt. Discount Date") { }
                 field(Comment; Comment)
                 {
                     Visible = false;
                 }
-                field("Posting Date"; "Posting Date")
-                {
-                }
-                field("Posted Document No."; "Posted Document No.")
-                {
-                }
-                field("Document No."; "Document No.")
-                {
-                }
+                field("Posting Date"; "Posting Date") { }
+                field("Posted Document No."; "Posted Document No.") { }
+                field("Document No."; "Document No.") { }
                 field("Journal Template Name"; "Journal Template Name")
                 {
                     Visible = false;
@@ -215,9 +179,9 @@ page 71162 "HISInvoice Receipts"
                     Caption = 'Co&mment';
                     Image = Comment;
                     RunObject = Page "Purch. Comment Sheet";
-                    RunPageLink = "Document Type" = CONST ("Invoice Receipt"),
-                                  "No." = FIELD ("No.");
-                    RunPageView = SORTING ("Document Type", "No.", "Document Line No.", "Line No.");
+                    RunPageLink = "Document Type" = CONST("Invoice Receipt"),
+                                  "No." = FIELD("No.");
+                    RunPageView = SORTING("Document Type", "No.", "Document Line No.", "Line No.");
                 }
             }
         }
@@ -323,9 +287,7 @@ page 71162 "HISInvoice Receipts"
                         end;
                     end;
                 }
-                separator(Action1000000033)
-                {
-                }
+                separator(Action1000000033) { }
                 action("Print Invoice Receipt List")
                 {
                     Caption = 'Print Invoice Receipt List';
@@ -373,8 +335,7 @@ page 71162 "HISInvoice Receipts"
         C_GL008: Label 'You can only reverse registered or cancelled Invoice Receipts.';
         C_GL009: Label 'The function Navigate can only be used for posted documents!';
 
-    [Scope('Internal')]
-    procedure SetInvRecFilter()
+    internal procedure SetInvRecFilter()
     begin
         FilterGroup(2);
         Reset;

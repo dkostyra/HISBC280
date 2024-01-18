@@ -49,7 +49,7 @@ codeunit 50800 "HISOutline Agreement Mgt."
     [EventSubscriber(ObjectType::Table, 167, 'OnAfterValidateEvent', 'Outline Agreement No.', false, false)]
     local procedure UpdatePSPLinesOnAfterValidateOutlineAgreementNoInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     var
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         if Rec."Outline Agreement No." = xRec."Outline Agreement No." then begin
             exit;
@@ -59,7 +59,7 @@ codeunit 50800 "HISOutline Agreement Mgt."
         PSAJobPSPLineLoc.Reset;
         PSAJobPSPLineLoc.SetRange("Job No.", Rec."No.");
         PSAJobPSPLineLoc.SetRange("Outline Agreement Performance", true);
-        if PSAJobPSPLineLoc.FindSet(true, false) then begin
+        if PSAJobPSPLineLoc.FINDSET(TRUE) then begin
             repeat
                 PSAJobPSPLineLoc.Validate("Outline Agreement No.", Rec."Outline Agreement No.");
                 PSAJobPSPLineLoc.Modify(false);
@@ -68,7 +68,7 @@ codeunit 50800 "HISOutline Agreement Mgt."
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnAfterValidateEvent', 'Outline Agreement Performance', false, false)]
-    local procedure FillOutlineAgreementNoAfterValidateOutlineAgreementPerformanceInPSAJobPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    local procedure FillOutlineAgreementNoAfterValidateOutlineAgreementPerformanceInPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     var
         JobLoc: Record Job;
     begin
@@ -85,7 +85,7 @@ codeunit 50800 "HISOutline Agreement Mgt."
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Outline Agreement No.', false, false)]
-    local procedure CheckPostingsOnBeforeValidateOutlineAgreementNoInPSAJobPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    local procedure CheckPostingsOnBeforeValidateOutlineAgreementNoInPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         if Rec."Outline Agreement No." = xRec."Outline Agreement No." then begin
             exit;
@@ -117,7 +117,7 @@ codeunit 50800 "HISOutline Agreement Mgt."
         PSPLinespostedJTLELoc.Close;
     end;
 
-    local procedure PSPLineHasPostedEntries(var PSAJobPSPLineVar: Record "PSA Job PSP Line") HasEntriesRetValue: Boolean
+    local procedure PSPLineHasPostedEntries(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) HasEntriesRetValue: Boolean
     var
         PSPLinespostedJLELoc: Query "PSP Lines posted (JLE)";
         PSPLinespostedJTLELoc: Query "PSP Lines posted (JTLE)";

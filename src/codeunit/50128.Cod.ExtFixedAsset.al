@@ -17,8 +17,7 @@ codeunit 50128 "HISExt. Fixed Asset"
         FASetup: Record "FA Setup";
         HasGotFASetup: Boolean;
 
-    [Scope('Internal')]
-    procedure CalculateHGBBookValue(var FixedAssetVar: Record "Fixed Asset"): Decimal
+    internal procedure CalculateHGBBookValue(var FixedAssetVar: Record "Fixed Asset"): Decimal
     var
         FADepreciationBookLoc: Record "FA Depreciation Book";
     begin

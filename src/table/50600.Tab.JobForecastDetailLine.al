@@ -129,7 +129,7 @@ table 50600 "HISJob Forecast Detail Line"
         {
             Caption = 'Effort Type Code';
             Editable = false;
-            TableRelation = "Effort Type";
+            TableRelation = "HISEffort Type";
         }
         field(40; "H Expected"; Decimal)
         {
@@ -799,7 +799,7 @@ table 50600 "HISJob Forecast Detail Line"
 
     local procedure UpdateForecastLine(SourcePar: Option All,"H Forecast","MC Forecast","Sales Profit Forecast")
     var
-        JobForecastLineLoc: Record "Job Forecast Line";
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
         JobForecastDetailLineLoc: Record "Job Forecast Detail Line";
     begin
         // Sourcepar: 1: H Forecast, 2: MC Forecast, 3 Sales Profit Forecast

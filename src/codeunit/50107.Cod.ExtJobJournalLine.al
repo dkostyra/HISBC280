@@ -35,8 +35,7 @@ codeunit 50107 "HISExt. Job Journal Line"
         Rec.Validate("Unit Cost (LCY)", AdditionMgt.CalculateUnitCostFromDirectCostWithAddition(Rec."Direct Unit Cost (LCY)", ItemLoc."Indirect Cost %", Rec."Job No.", Rec."Gen. Prod. Posting Group", Rec."Posting Date"));
     end;
 
-    [Scope('Internal')]
-    procedure UpdateUnitCostWithAdditionRates(var JobJournalLineVar: Record "Job Journal Line"; WithModifyPar: Boolean)
+    internal procedure UpdateUnitCostWithAdditionRates(var JobJournalLineVar: Record "Job Journal Line"; WithModifyPar: Boolean)
     begin
         JobJournalLineVar.Validate("Direct Unit Cost (LCY)");
         if WithModifyPar then begin

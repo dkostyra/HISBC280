@@ -3,9 +3,9 @@ page 50080 "HISAssembly Spare Parts"
     AutoSplitKey = true;
     PageType = ListPart;
     SourceTable = "Assembly Spare Part";
-    SourceTableView = SORTING ("No.", Type, "Line No.")
+    SourceTableView = SORTING("No.", Type, "Line No.")
                       ORDER(Ascending)
-                      WHERE (Type = CONST ("Spare Part"));
+                      WHERE(Type = CONST("Spare Part"));
 
     layout
     {
@@ -26,15 +26,9 @@ page 50080 "HISAssembly Spare Parts"
 
                     end;
                 }
-                field("Bin Code"; "Bin Code")
-                {
-                }
-                field("Item Description"; "Item Description")
-                {
-                }
-                field("Item Description 2"; "Item Description 2")
-                {
-                }
+                field("Bin Code"; "Bin Code") { }
+                field("Item Description"; "Item Description") { }
+                field("Item Description 2"; "Item Description 2") { }
                 field(Quantity; Quantity)
                 {
 

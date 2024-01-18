@@ -20,33 +20,15 @@ page 71168 "HISSingle Allowance Entries"
         {
             repeater(Group)
             {
-                field("Posting Date"; "Posting Date")
-                {
-                }
-                field(Amount; Amount)
-                {
-                }
-                field("Remaining Amount"; "Remaining Amount")
-                {
-                }
-                field("Query Code"; "Query Code")
-                {
-                }
-                field("Customer Ledger Entry No."; "Customer Ledger Entry No.")
-                {
-                }
-                field("Allowance %"; "Allowance %")
-                {
-                }
-                field("G/L Entry No."; "G/L Entry No.")
-                {
-                }
-                field(Cancellation; Cancellation)
-                {
-                }
-                field(Cancelled; Cancelled)
-                {
-                }
+                field("Posting Date"; "Posting Date") { }
+                field(Amount; Amount) { }
+                field("Remaining Amount"; "Remaining Amount") { }
+                field("Query Code"; "Query Code") { }
+                field("Customer Ledger Entry No."; "Customer Ledger Entry No.") { }
+                field("Allowance %"; "Allowance %") { }
+                field("G/L Entry No."; "G/L Entry No.") { }
+                field(Cancellation; Cancellation) { }
+                field(Cancelled; Cancelled) { }
             }
         }
     }

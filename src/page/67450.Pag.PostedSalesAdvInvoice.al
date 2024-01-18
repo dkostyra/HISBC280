@@ -79,8 +79,8 @@ page 67450 "HISPosted Sales Adv. Invoice"
     PromotedActionCategories = 'New,Process,Report,Invoice,Credit Card';
     RefreshOnActivate = true;
     SourceTable = "Sales Invoice Header";
-    SourceTableView = SORTING (Advance, "No.")
-                      WHERE (Advance = CONST (true));
+    SourceTableView = SORTING(Advance, "No.")
+                      WHERE(Advance = CONST(true));
 
     layout
     {
@@ -216,7 +216,7 @@ page 67450 "HISPosted Sales Adv. Invoice"
             part(SalesInvLines; "Posted Sales AdvInv. Subform")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Document No." = FIELD ("No.");
+                SubPageLink = "Document No." = FIELD("No.");
             }
             group(Invoicing)
             {
@@ -450,7 +450,7 @@ page 67450 "HISPosted Sales Adv. Invoice"
                     Promoted = true;
                     PromotedCategory = Process;
                     RunObject = Page "Sales Invoice Statistics";
-                    RunPageLink = "No." = FIELD ("No.");
+                    RunPageLink = "No." = FIELD("No.");
                     ShortCutKey = 'F7';
                 }
                 action("Co&mments")
@@ -459,8 +459,8 @@ page 67450 "HISPosted Sales Adv. Invoice"
                     Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Sales Comment Sheet";
-                    RunPageLink = "Document Type" = CONST ("Posted Invoice"),
-                                  "No." = FIELD ("No.");
+                    RunPageLink = "Document Type" = CONST("Posted Invoice"),
+                                  "No." = FIELD("No.");
                 }
                 action(Dimensions)
                 {
@@ -475,19 +475,17 @@ page 67450 "HISPosted Sales Adv. Invoice"
                         // STOP PSA003.stw
                     end;
                 }
-                separator(Action1140014)
-                {
-                }
+                separator(Action1140014) { }
                 action(PostedSalesDocBeginningText)
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = '&Beginning Text';
                     Image = BeginningText;
                     RunObject = Page "Posted Sales Document Text";
-                    RunPageLink = "Document Type" = CONST (Invoice),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("Previous Text");
+                    RunPageLink = "Document Type" = CONST(Invoice),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("Previous Text");
                 }
                 action(PostedSalesDocEndingText)
                 {
@@ -495,10 +493,10 @@ page 67450 "HISPosted Sales Adv. Invoice"
                     Caption = '&Ending Text';
                     Image = EndingText;
                     RunObject = Page "Posted Sales Document Text";
-                    RunPageLink = "Document Type" = CONST (Invoice),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("After Text");
+                    RunPageLink = "Document Type" = CONST(Invoice),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("After Text");
                 }
             }
         }

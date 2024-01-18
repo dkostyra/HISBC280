@@ -217,8 +217,8 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
 
                 trigger OnAction()
                 var
-                    irEq: Record Equipment;
-                    ifEq: Page "Equipment List";
+                    irEq: Record HISEquipment;
+                    ifEq: Page "HISEquipment List";
                     irPurchLine: Record "Purch. Inv. Line";
                 begin
                     // HIS390.DAKO++
@@ -254,83 +254,83 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         QueryActive: Boolean;
 
 
-        //Unsupported feature: Code Insertion on "OnAfterGetRecord".
+    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //begin
-        /*
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnNextRecord".
-
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //begin
+    /*
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction();
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetSecurityFilterOnRespCenter;
-        IsOfficeAddin := OfficeMgt.IsAvailable;
-        IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
-        #4..9
-        SetRange("Advance Document Type","Advance Document Type"::" ");
-        FilterGroup(0);
-        // stop az01.mz
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..12
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purch. Inv. Header",2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Purch. Inv. Header",1);
-        // STOP ECM001.stw
 
-        // HIS.DAKO++
-        SetVendorFilter;
-        // HIS.DAKO--
-        */
-        //end;
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetSecurityFilterOnRespCenter;
+    IsOfficeAddin := OfficeMgt.IsAvailable;
+    IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
+    #4..9
+    SetRange("Advance Document Type","Advance Document Type"::" ");
+    FilterGroup(0);
+    // stop az01.mz
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..12
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purch. Inv. Header",2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Purch. Inv. Header",1);
+    // STOP ECM001.stw
+
+    // HIS.DAKO++
+    SetVendorFilter;
+    // HIS.DAKO--
+    */
+    //end;
 
     local procedure _HISFct_()
     begin

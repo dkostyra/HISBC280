@@ -34,18 +34,18 @@ report 50102 "HISBuild up Job Commission"
             RequestFilterFields = "Code";
             dataitem("User Setup"; "User Setup")
             {
-                DataItemLink = "Salespers./Purch. Code" = FIELD (Code);
-                DataItemTableView = SORTING ("Salespers./Purch. Code") WHERE ("Resource No." = FILTER (<> ''));
+                DataItemLink = "Salespers./Purch. Code" = FIELD(Code);
+                DataItemTableView = SORTING("Salespers./Purch. Code") WHERE("Resource No." = FILTER(<> ''));
                 dataitem(Resource; Resource)
                 {
-                    DataItemLink = "No." = FIELD ("Resource No.");
-                    DataItemTableView = SORTING ("No.");
+                    DataItemLink = "No." = FIELD("Resource No.");
+                    DataItemTableView = SORTING("No.");
                     dataitem(CalculationForSPLoop; "Integer")
                     {
-                        DataItemTableView = SORTING (Number);
+                        DataItemTableView = SORTING(Number);
                         dataitem(Job; Job)
                         {
-                            DataItemTableView = SORTING ("No.") WHERE ("Closing Invoice created" = CONST (true));
+                            DataItemTableView = SORTING("No.") WHERE("Closing Invoice created" = CONST(true));
                             RequestFilterFields = "No.", "Person Responsible", Status, "Closing Date";
 
                             trigger OnAfterGetRecord()
@@ -160,8 +160,8 @@ report 50102 "HISBuild up Job Commission"
                                         end;
                                     end;
                                 else begin
-                                        CurrReport.Skip;
-                                    end;
+                                    CurrReport.Skip;
+                                end;
                             end;
                         end;
 
@@ -323,14 +323,12 @@ report 50102 "HISBuild up Job Commission"
         UserSetup: Record "User Setup";
         Salesperson: Record "Salesperson/Purchaser";
 
-    [Scope('Internal')]
-    procedure SetCurrentJnlBatch(comJnlBatchPar: Record "Commission Journal Batch")
+    internal procedure SetCurrentJnlBatch(comJnlBatchPar: Record "Commission Journal Batch")
     begin
         ComJnlBatch := comJnlBatchPar;
     end;
 
-    [Scope('Internal')]
-    procedure SetDate(dateFilterTextPar: Text[250])
+    internal procedure SetDate(dateFilterTextPar: Text[250])
     var
         TextManagementLoc: Codeunit TextManagement;
         glAccLoc: Record "G/L Account";

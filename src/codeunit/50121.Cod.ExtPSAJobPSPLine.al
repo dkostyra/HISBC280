@@ -41,15 +41,14 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
         C_KVS_WorkStatusErr: Label 'You are not allowed to use Work Status %1, because Work Package has Status %2.';
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Work Status', false, false)]
-    local procedure CheckWorkStatusBeforeValidateWorkStatus(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    local procedure CheckWorkStatusBeforeValidateWorkStatus(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         // HIS321.DAKO++
         CheckWorkStatus(Rec);
         // HIS321.DAKO--
     end;
 
-    [Scope('Internal')]
-    procedure GetGenProductPostingGrp(var PSAJobPSPLineVar: Record "PSA Job PSP Line"): Code[10]
+    internal procedure GetGenProductPostingGrp(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Code[10]
     var
         WorkPackageLoc: Record "Work Package";
         ExtWorkPackageLoc: Codeunit "Ext. Work Package";
@@ -63,8 +62,7 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
         exit(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
     end;
 
-    [Scope('Internal')]
-    procedure IsPostingInQuoteAllowed(var PSAJobPSPLineVar: Record "PSA Job PSP Line"): Boolean
+    internal procedure IsPostingInQuoteAllowed(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Boolean
     var
         JobLoc: Record Job;
     begin
@@ -73,8 +71,7 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
         exit(JobLoc."Job Posting in Quote")
     end;
 
-    [Scope('Internal')]
-    procedure GetStartingDate(var PSAJobPSPLineVar: Record "PSA Job PSP Line") StartingDateRetVAl: Date
+    internal procedure GetStartingDate(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) StartingDateRetVAl: Date
     var
         JobLoc: Record Job;
     begin
@@ -86,8 +83,7 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetEndingDate(var PSAJobPSPLineVar: Record "PSA Job PSP Line") EndingDateRetValue: Date
+    internal procedure GetEndingDate(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) EndingDateRetValue: Date
     var
         JobLoc: Record Job;
     begin
@@ -96,7 +92,7 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
         EndingDateRetValue := JobLoc."Ending Date";
     end;
 
-    local procedure CheckWorkStatus(pPSPLine: Record "PSA Job PSP Line")
+    local procedure CheckWorkStatus(pPSPLine: Record KVSPSAJobPSPLine)
     var
         rWorkPackage: Record "Work Package";
     begin
@@ -120,11 +116,10 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
         // HIS321.DAKO--
     end;
 
-    [Scope('Internal')]
-    procedure DetailedBudgetIntoPSPLine(var PSAJobPSPLineVar: Record "PSA Job PSP Line"; var pCostSum: Decimal; var pPriceSum: Decimal; var pDiscountSum: Decimal; var pPriceSumFCY: Decimal; var pDiscountSumFCY: Decimal)
+    internal procedure DetailedBudgetIntoPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine; var pCostSum: Decimal; var pPriceSum: Decimal; var pDiscountSum: Decimal; var pPriceSumFCY: Decimal; var pDiscountSumFCY: Decimal)
     var
         rBudgetEntry: Record "PSA Job Budget Entry";
-        rBudgetLine: Record "PSA Job Budget Line";
+        rBudgetLine: Record "KVSPSA Job Budget Line";
     begin
         // HIS301.DAKO++
         pCostSum := 0;
@@ -162,10 +157,9 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
         // HIS301.DAKO--
     end;
 
-    [Scope('Internal')]
-    procedure TransferDetailedBudgetQty(var PSAJobPSPLineVar: Record "PSA Job PSP Line")
+    internal procedure TransferDetailedBudgetQty(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
     var
-        BudgetLines: Record "PSA Job Budget Line";
+        BudgetLines: Record "KVSPSA Job Budget Line";
         SalesQty: Decimal;
         Qty: Decimal;
         TransferQty: Boolean;
@@ -180,7 +174,7 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
         SalesQty := 0;
         Qty := 0;
         TransferQty := true;
-        if BudgetLines.FindSet(false, false) then begin
+        if BudgetLines.FINDSET(FALSE) then begin
             repeat
                 if ((BudgetLines.Type = BudgetLines.Type::Resource) or
                     (BudgetLines.Type = BudgetLines.Type::"Group (Resource)")) and

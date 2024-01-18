@@ -3,8 +3,8 @@ page 50075 "HISAssembly Comment Sub"
     AutoSplitKey = true;
     PageType = ListPart;
     SourceTable = "Assembly Comment Line";
-    SourceTableView = SORTING ("Document Type", "Document No.", "Document Line No.", "Line No.")
-                      WHERE ("Document Line No." = CONST (0));
+    SourceTableView = SORTING("Document Type", "Document No.", "Document Line No.", "Line No.")
+                      WHERE("Document Line No." = CONST(0));
 
     layout
     {
@@ -24,9 +24,7 @@ page 50075 "HISAssembly Comment Sub"
                 {
                     Visible = false;
                 }
-                field(Comment; Comment)
-                {
-                }
+                field(Comment; Comment) { }
             }
         }
     }

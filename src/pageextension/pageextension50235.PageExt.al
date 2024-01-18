@@ -202,8 +202,8 @@ pageextension 50235 HISpageextension50235 extends "Job Forecast List"
 
                 trigger OnAction()
                 var
-                    irExcelMapHeader: Record "Excel Mapping Header";
-                    iExcelMapList: Page "Excel Mapping List";
+                    irExcelMapHeader: Record "HISExcel Mapping Header";
+                    iExcelMapList: Page "HISExcel Mapping List";
                 begin
                     // HIS105.DAKO++
                     FilterGroup(0);
@@ -247,20 +247,20 @@ pageextension 50235 HISpageextension50235 extends "Job Forecast List"
         StyleRisk: Text;
 
 
-        //Unsupported feature: Code Insertion on "OnAfterGetRecord".
+    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //begin
-        /*
-        // HIS.DAKO++
-        StyleBudget := GetStyleText("Budget Status");
-        StyleAppointment := GetStyleText("Appointment Status");
-        StyleQuality := GetStyleText("Quality Status");
-        StyleResource := GetStyleText("Resource Status");
-        StyleRisk := GetStyleText("Risk Status");
-        // HIS.DAKO--
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //begin
+    /*
+    // HIS.DAKO++
+    StyleBudget := GetStyleText("Budget Status");
+    StyleAppointment := GetStyleText("Appointment Status");
+    StyleQuality := GetStyleText("Quality Status");
+    StyleResource := GetStyleText("Resource Status");
+    StyleRisk := GetStyleText("Risk Status");
+    // HIS.DAKO--
+    */
+    //end;
 
     local procedure GetStyleText(pStatus: Integer): Text[50]
     begin

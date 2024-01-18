@@ -18,14 +18,14 @@ table 5056459 "HISAbsent Days Approval/8"
         }
         field(10; "Approver Name"; Text[50])
         {
-            CalcFormula = Lookup ("Employee/T".Name WHERE ("No." = FIELD ("Approver No.")));
+            CalcFormula = Lookup("Employee/T".Name WHERE("No." = FIELD("Approver No.")));
             Caption = 'Approver Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(100; "Employee No."; Code[20])
         {
-            CalcFormula = Lookup ("Absent Days Workflow/8"."Employee No." WHERE ("Process No." = FIELD ("Process No.")));
+            CalcFormula = Lookup("Absent Days Workflow/8"."Employee No." WHERE("Process No." = FIELD("Process No.")));
             Caption = 'Employee No.';
             Editable = false;
             FieldClass = FlowField;
@@ -33,78 +33,78 @@ table 5056459 "HISAbsent Days Approval/8"
         }
         field(110; Name; Text[50])
         {
-            CalcFormula = Lookup ("Employee/T".Name WHERE ("No." = FIELD ("Employee No.")));
+            CalcFormula = Lookup("Employee/T".Name WHERE("No." = FIELD("Employee No.")));
             Caption = 'Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(200; "From Date"; Date)
         {
-            CalcFormula = Lookup ("Absent Days Workflow/8"."From Date" WHERE ("Process No." = FIELD ("Process No.")));
+            CalcFormula = Lookup("Absent Days Workflow/8"."From Date" WHERE("Process No." = FIELD("Process No.")));
             Caption = 'From Date';
             Editable = false;
             FieldClass = FlowField;
         }
         field(210; "To Date"; Date)
         {
-            CalcFormula = Lookup ("Absent Days Workflow/8"."To Date" WHERE ("Process No." = FIELD ("Process No.")));
+            CalcFormula = Lookup("Absent Days Workflow/8"."To Date" WHERE("Process No." = FIELD("Process No.")));
             Caption = 'To Date';
             Editable = false;
             FieldClass = FlowField;
         }
         field(300; "TA No. Absent Day 1"; Code[10])
         {
-            CalcFormula = Lookup ("Absent Days Workflow/8"."TA No. Absent Day 1" WHERE ("Process No." = FIELD ("Process No.")));
+            CalcFormula = Lookup("Absent Days Workflow/8"."TA No. Absent Day 1" WHERE("Process No." = FIELD("Process No.")));
             Caption = 'TA No. Absent Day 1';
             Editable = false;
             FieldClass = FlowField;
         }
         field(310; "TA Descr. Absent Day 1"; Text[50])
         {
-            CalcFormula = Lookup ("Time Account/T".Description WHERE ("No." = FIELD ("TA No. Absent Day 1")));
+            CalcFormula = Lookup("Time Account/T".Description WHERE("No." = FIELD("TA No. Absent Day 1")));
             Caption = 'TA Descr. Absent Day 1';
             Editable = false;
             FieldClass = FlowField;
         }
         field(400; "TA No. Absent Day 2"; Code[10])
         {
-            CalcFormula = Lookup ("Absent Days Workflow/8"."TA No. Absent Day 2" WHERE ("Process No." = FIELD ("Process No.")));
+            CalcFormula = Lookup("Absent Days Workflow/8"."TA No. Absent Day 2" WHERE("Process No." = FIELD("Process No.")));
             Caption = 'TA No. Absent Day 2';
             Editable = false;
             FieldClass = FlowField;
         }
         field(410; "TA Descr. Absent Day 2"; Text[50])
         {
-            CalcFormula = Lookup ("Time Account/T".Description WHERE ("No." = FIELD ("TA No. Absent Day 2")));
+            CalcFormula = Lookup("Time Account/T".Description WHERE("No." = FIELD("TA No. Absent Day 2")));
             Caption = 'TA Descr. Absent Day 2';
             Editable = false;
             FieldClass = FlowField;
         }
         field(500; "Dimension Code"; Code[20])
         {
-            CalcFormula = Lookup ("Absent Days Workflow/8"."Dimension Code" WHERE ("Process No." = FIELD ("Process No.")));
+            CalcFormula = Lookup("Absent Days Workflow/8"."Dimension Code" WHERE("Process No." = FIELD("Process No.")));
             Caption = 'Dimension Code';
             Editable = false;
             FieldClass = FlowField;
         }
         field(510; "Dimension Value"; Code[20])
         {
-            CalcFormula = Lookup ("Absent Days Workflow/8"."Dimension Value" WHERE ("Process No." = FIELD ("Process No.")));
+            CalcFormula = Lookup("Absent Days Workflow/8"."Dimension Value" WHERE("Process No." = FIELD("Process No.")));
             Caption = 'Dimension Value';
             Editable = false;
             FieldClass = FlowField;
         }
         field(520; "Dimension Value Description"; Text[250])
         {
-            CalcFormula = Lookup ("DimensionValue/TM".DimensionDescription WHERE (DimensionCode = FIELD ("Dimension Code"),
-                                                                                 DimensionValue = FIELD ("Dimension Value")));
+            CalcFormula = Lookup("DimensionValue/TM".DimensionDescription WHERE(DimensionCode = FIELD("Dimension Code"),
+                                                                                 DimensionValue = FIELD("Dimension Value")));
             Caption = 'Dimension Value Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(600; "Status Workflow"; Option)
         {
-            CalcFormula = Lookup ("Absent Days Workflow/8"."Status Workflow" WHERE ("Process No." = FIELD ("Process No.")));
+            CalcFormula = Lookup("Absent Days Workflow/8"."Status Workflow" WHERE("Process No." = FIELD("Process No.")));
             Caption = 'Status Workflow';
             Editable = false;
             FieldClass = FlowField;
@@ -113,8 +113,8 @@ table 5056459 "HISAbsent Days Approval/8"
         }
         field(1000; "Escalation Level"; Option)
         {
-            CalcFormula = Lookup ("Absent Days Workflow Line/8"."Escalation Level" WHERE ("Process No." = FIELD ("Process No."),
-                                                                                         "Approver No." = FIELD ("Approver No.")));
+            CalcFormula = Lookup("Absent Days Workflow Line/8"."Escalation Level" WHERE("Process No." = FIELD("Process No."),
+                                                                                         "Approver No." = FIELD("Approver No.")));
             Caption = 'Escalation Level';
             Editable = false;
             FieldClass = FlowField;
@@ -123,8 +123,8 @@ table 5056459 "HISAbsent Days Approval/8"
         }
         field(1100; "Type of Approver"; Option)
         {
-            CalcFormula = Lookup ("Absent Days Workflow Line/8"."Type of Approver" WHERE ("Process No." = FIELD ("Process No."),
-                                                                                         "Approver No." = FIELD ("Approver No.")));
+            CalcFormula = Lookup("Absent Days Workflow Line/8"."Type of Approver" WHERE("Process No." = FIELD("Process No."),
+                                                                                         "Approver No." = FIELD("Approver No.")));
             Caption = 'Type of Approver';
             Editable = false;
             FieldClass = FlowField;
@@ -133,32 +133,32 @@ table 5056459 "HISAbsent Days Approval/8"
         }
         field(1110; "Sole Approver"; Boolean)
         {
-            CalcFormula = Lookup ("Absent Days Workflow Line/8"."Sole Approver" WHERE ("Process No." = FIELD ("Process No."),
-                                                                                      "Approver No." = FIELD ("Approver No.")));
+            CalcFormula = Lookup("Absent Days Workflow Line/8"."Sole Approver" WHERE("Process No." = FIELD("Process No."),
+                                                                                      "Approver No." = FIELD("Approver No.")));
             Caption = 'Sole Approver';
             Editable = false;
             FieldClass = FlowField;
         }
         field(1120; "Substitute-Approver"; Boolean)
         {
-            CalcFormula = Lookup ("Absent Days Workflow Line/8"."Substitute-Approver" WHERE ("Process No." = FIELD ("Process No."),
-                                                                                            "Approver No." = FIELD ("Approver No.")));
+            CalcFormula = Lookup("Absent Days Workflow Line/8"."Substitute-Approver" WHERE("Process No." = FIELD("Process No."),
+                                                                                            "Approver No." = FIELD("Approver No.")));
             Caption = 'Substitute-Approver';
             Editable = false;
             FieldClass = FlowField;
         }
         field(1130; "Cancel-Permission"; Boolean)
         {
-            CalcFormula = Lookup ("Absent Days Workflow Line/8"."Cancel-Permission" WHERE ("Process No." = FIELD ("Process No."),
-                                                                                          "Approver No." = FIELD ("Approver No.")));
+            CalcFormula = Lookup("Absent Days Workflow Line/8"."Cancel-Permission" WHERE("Process No." = FIELD("Process No."),
+                                                                                          "Approver No." = FIELD("Approver No.")));
             Caption = 'Cancel-Permission';
             Editable = false;
             FieldClass = FlowField;
         }
         field(1200; Approval; Option)
         {
-            CalcFormula = Lookup ("Absent Days Workflow Line/8".Approval WHERE ("Process No." = FIELD ("Process No."),
-                                                                               "Approver No." = FIELD ("Approver No.")));
+            CalcFormula = Lookup("Absent Days Workflow Line/8".Approval WHERE("Process No." = FIELD("Process No."),
+                                                                               "Approver No." = FIELD("Approver No.")));
             Caption = 'Approval';
             Editable = false;
             FieldClass = FlowField;
@@ -167,16 +167,16 @@ table 5056459 "HISAbsent Days Approval/8"
         }
         field(1300; "Date of Approval"; Date)
         {
-            CalcFormula = Lookup ("Absent Days Workflow Line/8"."Date of Approval" WHERE ("Process No." = FIELD ("Process No."),
-                                                                                         "Approver No." = FIELD ("Approver No.")));
+            CalcFormula = Lookup("Absent Days Workflow Line/8"."Date of Approval" WHERE("Process No." = FIELD("Process No."),
+                                                                                         "Approver No." = FIELD("Approver No.")));
             Caption = 'Date of Approval';
             Editable = false;
             FieldClass = FlowField;
         }
         field(1310; "Time of Approval"; Time)
         {
-            CalcFormula = Lookup ("Absent Days Workflow Line/8"."Time of Approval" WHERE ("Process No." = FIELD ("Process No."),
-                                                                                         "Approver No." = FIELD ("Approver No.")));
+            CalcFormula = Lookup("Absent Days Workflow Line/8"."Time of Approval" WHERE("Process No." = FIELD("Process No."),
+                                                                                         "Approver No." = FIELD("Approver No.")));
             Caption = 'Time of Approval';
             Editable = false;
             FieldClass = FlowField;
@@ -260,7 +260,7 @@ table 5056459 "HISAbsent Days Approval/8"
         GuStdServices: Codeunit "StandardServices/T";
         GuTermServices: Codeunit "TerminalServices/T";
         GuProcServices: Codeunit "ProcessingServices/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrSetup2: Record "TempVision Setup Vol.2/T";
         GrEmployee: Record "Employee/T";
         GrTimeAcc: Record "Time Account/T";

@@ -155,9 +155,7 @@ report 50206 "HISSales - Invoice HIS"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -1890,8 +1888,7 @@ report 50206 "HISSales - Invoice HIS"
         txtYourVatRegNo: Label 'Your VAT Reg. No.';
         txtDocCaptCrMemo: Label 'Credit Memo';
 
-    [Scope('Internal')]
-    procedure InitLogInteraction()
+    internal procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractTmplCode(4) <> '';
     end;
@@ -2084,8 +2081,7 @@ report 50206 "HISSales - Invoice HIS"
         exit(Text004);
     end;
 
-    [Scope('Internal')]
-    procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean; DisplayAsmInfo: Boolean)
+    internal procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean; DisplayAsmInfo: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
         ShowInternalInfo := NewShowInternalInfo;

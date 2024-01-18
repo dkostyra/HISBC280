@@ -10,15 +10,9 @@ page 50074 "HISContact Industry Group Sub"
         {
             repeater(Group)
             {
-                field("Industry Group Code"; "Industry Group Code")
-                {
-                }
-                field("Industry Group Description"; "Industry Group Description")
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Industry Group Code"; "Industry Group Code") { }
+                field("Industry Group Description"; "Industry Group Description") { }
+                field(Description; Description) { }
                 field("Contact No."; "Contact No.")
                 {
                     Visible = false;

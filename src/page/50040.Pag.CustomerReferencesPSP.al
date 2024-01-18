@@ -17,21 +17,11 @@ page 50040 "HISCustomer References PSP"
         {
             repeater(Group)
             {
-                field("Customer Reference No."; "Customer Reference No.")
-                {
-                }
-                field("Customer No."; "Customer No.")
-                {
-                }
-                field("Customer Name"; "Customer Name")
-                {
-                }
-                field(Treated; Treated)
-                {
-                }
-                field("Job No."; "Job No.")
-                {
-                }
+                field("Customer Reference No."; "Customer Reference No.") { }
+                field("Customer No."; "Customer No.") { }
+                field("Customer Name"; "Customer Name") { }
+                field(Treated; Treated) { }
+                field("Job No."; "Job No.") { }
                 field("User ID last modified"; "User ID last modified")
                 {
                     Visible = false;
@@ -43,7 +33,7 @@ page 50040 "HISCustomer References PSP"
             }
             part(Control50009; "PSA Job PSP-Line ListPart")
             {
-                SubPageLink = "Customer Reference" = FIELD ("Customer Reference No.");
+                SubPageLink = "Customer Reference" = FIELD("Customer Reference No.");
             }
         }
     }

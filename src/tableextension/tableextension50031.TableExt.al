@@ -96,7 +96,7 @@ tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
             Caption = 'Customer Reference';
             DataClassification = ToBeClassified;
             Description = 'HIS146';
-            TableRelation = "Customer Reference"."Customer Reference No.";
+            TableRelation = "HISCustomer Reference"."Customer Reference No.";
         }
         field(50065; "HISOrder No. Calculated"; Code[20])
         {

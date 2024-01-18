@@ -106,9 +106,7 @@ report 50215 "HISReturn Order HIS"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -1570,8 +1568,7 @@ report 50215 "HISReturn Order HIS"
         DocNoCaptionLbl: Label 'Return Order No.';
         DocTextTranslation: Record "Document Text Translation";
 
-    [Scope('Internal')]
-    procedure GetUnitOfMeasureDescr(UOMCode: Code[10]): Text[10]
+    internal procedure GetUnitOfMeasureDescr(UOMCode: Code[10]): Text[10]
     var
         UnitOfMeasure: Record "Unit of Measure";
     begin
@@ -1580,8 +1577,7 @@ report 50215 "HISReturn Order HIS"
         exit(UnitOfMeasure.Description);
     end;
 
-    [Scope('Internal')]
-    procedure ForceNewPage()
+    internal procedure ForceNewPage()
     begin
         NewPageTrigger := NewPageTrigger + 1;
     end;

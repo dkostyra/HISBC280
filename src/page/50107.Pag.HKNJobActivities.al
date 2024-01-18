@@ -18,18 +18,10 @@ page 50107 "HISHKN Job Activities"
             cuegroup("My Jobs as Job Manager")
             {
                 Caption = 'My Jobs as Job Manager';
-                field("Planned Jobs as PM"; "Planned Jobs as PM")
-                {
-                }
-                field("Quoted Jobs as PM"; "Quoted Jobs as PM")
-                {
-                }
-                field("Order Jobs as PM"; "Order Jobs as PM")
-                {
-                }
-                field("Completed Jobs as PM"; "Completed Jobs as PM")
-                {
-                }
+                field("Planned Jobs as PM"; "Planned Jobs as PM") { }
+                field("Quoted Jobs as PM"; "Quoted Jobs as PM") { }
+                field("Order Jobs as PM"; "Order Jobs as PM") { }
+                field("Completed Jobs as PM"; "Completed Jobs as PM") { }
                 field("Lost Jobs as PM"; "Lost Jobs as PM")
                 {
                     Description = 'KVS New';

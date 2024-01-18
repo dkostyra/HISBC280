@@ -81,14 +81,12 @@ page 5408944 "HISEdit Document"
         EcmBridgeAddinInitialized: Boolean;
         SessionManager: Codeunit "ECMBridge Session Management";
 
-    [Scope('Internal')]
-    procedure InitECMBridge(DocumentIdPar: Text)
+    internal procedure InitECMBridge(DocumentIdPar: Text)
     begin
         DocumentId := DocumentIdPar;
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveAction()
+    internal procedure ArchiveAction()
     begin
         if EcmBridgeAddinInitialized then begin
             CurrPage.NavBridgeAddin.LoadDocument(DocumentId);

@@ -15,7 +15,7 @@ report 50052 "HISSalary Import"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING (Number) WHERE (Number = CONST (1));
+            DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
 
             trigger OnAfterGetRecord()
             var
@@ -125,7 +125,7 @@ report 50052 "HISSalary Import"
 
     trigger OnPostReport()
     var
-        ExMap: Record "Excel Mapping";
+        ExMap: Record "HISExcel Mapping";
     begin
     end;
 
@@ -148,7 +148,7 @@ report 50052 "HISSalary Import"
         MainTableNo: Integer;
         MainFieldNo: Integer;
         ReportNo: Integer;
-        ExMapHeader: Record "Excel Mapping Header";
+        ExMapHeader: Record "HISExcel Mapping Header";
         RowRangeSTart: Integer;
         RowRangeEnd: Integer;
         bImport: Boolean;
@@ -307,16 +307,16 @@ report 50052 "HISSalary Import"
                             end;
                         end;
                     else begin
-                            ValueVariant := FieldRef.Value;
-                            lOldTxt := ValueVariant;
-                            if ExcelBuf."Cell Value as Text" <> lOldTxt then begin
-                                if Validation then
-                                    FieldRef.Validate(ExcelBuf."Cell Value as Text")
-                                else
-                                    FieldRef.Value := Format(ExcelBuf."Cell Value as Text");
-                                NoOfChangedFields += 1;
-                            end;
+                        ValueVariant := FieldRef.Value;
+                        lOldTxt := ValueVariant;
+                        if ExcelBuf."Cell Value as Text" <> lOldTxt then begin
+                            if Validation then
+                                FieldRef.Validate(ExcelBuf."Cell Value as Text")
+                            else
+                                FieldRef.Value := Format(ExcelBuf."Cell Value as Text");
+                            NoOfChangedFields += 1;
                         end;
+                    end;
                 end;//CASE
                 RecRef.Modify;
                 RecRef.Close;
@@ -341,8 +341,7 @@ report 50052 "HISSalary Import"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure OpenFile(WindowTitle: Text[50]; DefaultFileName: Text; DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt; FilterString: Text[250]; "Action": Option Open,Save): Text
+    internal procedure OpenFile(WindowTitle: Text[50]; DefaultFileName: Text; DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt; FilterString: Text[250]; "Action": Option Open,Save): Text
     var
         [RunOnClient]
         FileDialog: DotNet FileDialog;
@@ -403,8 +402,7 @@ report 50052 "HISSalary Import"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetFilterString(FileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt): Text[255]
+    internal procedure GetFilterString(FileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt): Text[255]
     begin
         case FileType of
             FileType::Text:
@@ -454,8 +452,7 @@ report 50052 "HISSalary Import"
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure GetSheetsNames(FileName: Text)
+    internal procedure GetSheetsNames(FileName: Text)
     var
         SheetNames: DotNet ArrayList;
         SheetName: Text[250];

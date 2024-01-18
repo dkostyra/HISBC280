@@ -12,8 +12,8 @@ table 50612 "HISEffort Type"
     //                         517          New field Use Diff. in Rem Budget Boolean
 
     Caption = 'Effort Type';
-    DrillDownPageID = "Effort Types";
-    LookupPageID = "Effort Types";
+    DrillDownPageID = "HISEffort Types";
+    LookupPageID = "HISEffort Types";
 
     fields
     {
@@ -110,13 +110,13 @@ table 50612 "HISEffort Type"
         PSAJobBudgetLineTemplateLoc: Record "KVSPSA Job BudgetLine Template";
     begin
         PSAJobBudgetLineLoc.Reset;
-        PSAJobBudgetLineLoc.SetRange("Effort Type Code", Code);
+        PSAJobBudgetLineLoc.SetRange("HISEffort Type Code", Code);
         if not PSAJobBudgetLineLoc.IsEmpty then begin
             Error(C_KVS_RecordUsedErr, TableCaption, Code);
         end;
 
         PSAJobBudgetLineTemplateLoc.Reset;
-        PSAJobBudgetLineTemplateLoc.SetRange("Effort Type Code", Code);
+        PSAJobBudgetLineTemplateLoc.SetRange("HISEffort Type Code", Code);
         if not PSAJobBudgetLineTemplateLoc.IsEmpty then begin
             Error(C_KVS_RecordUsedErr, TableCaption, Code);
         end;

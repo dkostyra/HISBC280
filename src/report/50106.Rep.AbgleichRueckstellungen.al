@@ -37,23 +37,13 @@ report 50106 "HISAbgleich Rueckstellungen"
             }
             dataitem("Purchase Line"; "Purchase Line")
             {
-                DataItemLink = "Job No." = FIELD ("No.");
-                DataItemTableView = SORTING ("Document Type", "Document No.", "Line No.") ORDER(Ascending) WHERE ("Amt. Rcd. Not Invoiced" = FILTER (<> 0), "Document Type" = CONST (Order));
-                column(PLine_DocNo; "Purchase Line"."Document No.")
-                {
-                }
-                column(PLine_Amount; "Purchase Line"."Amt. Rcd. Not Invoiced (LCY)")
-                {
-                }
-                column(PLine_Descr; "Purchase Line".Description)
-                {
-                }
-                column(PHeader_DcoDate; DocDate)
-                {
-                }
-                column(PLine_Total; TotalLineAmt)
-                {
-                }
+                DataItemLink = "Job No." = FIELD("No.");
+                DataItemTableView = SORTING("Document Type", "Document No.", "Line No.") ORDER(Ascending) WHERE("Amt. Rcd. Not Invoiced" = FILTER(<> 0), "Document Type" = CONST(Order));
+                column(PLine_DocNo; "Purchase Line"."Document No.") { }
+                column(PLine_Amount; "Purchase Line"."Amt. Rcd. Not Invoiced (LCY)") { }
+                column(PLine_Descr; "Purchase Line".Description) { }
+                column(PHeader_DcoDate; DocDate) { }
+                column(PLine_Total; TotalLineAmt) { }
 
                 trigger OnAfterGetRecord()
                 var
@@ -65,35 +55,17 @@ report 50106 "HISAbgleich Rueckstellungen"
             }
             dataitem("Job Ledger Entry"; "Job Ledger Entry")
             {
-                DataItemLink = "Job No." = FIELD ("No.");
-                DataItemTableView = SORTING ("Job No.", "Job Task No.", "Entry Type", "Posting Date") WHERE (Type = CONST (Resource), "Entry Type" = CONST (Usage), "Post. Purch. Inv. Ledg. Entry" = CONST (0));
-                column(JobEntry_JobNo; "Job Ledger Entry"."Job No.")
-                {
-                }
-                column(JobEntry_EntryNo; "Job Ledger Entry"."Entry No.")
-                {
-                }
-                column(JobEntry_PostingDate; "Job Ledger Entry"."Posting Date")
-                {
-                }
-                column(JobEntry_ToDoNo; "Job Ledger Entry"."To-Do No.")
-                {
-                }
-                column(JobEntry_Type; "Job Ledger Entry".Type)
-                {
-                }
-                column(JobEntry_No; "Job Ledger Entry"."No.")
-                {
-                }
-                column(JobEntry_Description; "Job Ledger Entry".Description)
-                {
-                }
-                column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)")
-                {
-                }
-                column(TotalResAmt; TotalResAmt)
-                {
-                }
+                DataItemLink = "Job No." = FIELD("No.");
+                DataItemTableView = SORTING("Job No.", "Job Task No.", "Entry Type", "Posting Date") WHERE(Type = CONST(Resource), "Entry Type" = CONST(Usage), "Post. Purch. Inv. Ledg. Entry" = CONST(0));
+                column(JobEntry_JobNo; "Job Ledger Entry"."Job No.") { }
+                column(JobEntry_EntryNo; "Job Ledger Entry"."Entry No.") { }
+                column(JobEntry_PostingDate; "Job Ledger Entry"."Posting Date") { }
+                column(JobEntry_ToDoNo; "Job Ledger Entry"."To-Do No.") { }
+                column(JobEntry_Type; "Job Ledger Entry".Type) { }
+                column(JobEntry_No; "Job Ledger Entry"."No.") { }
+                column(JobEntry_Description; "Job Ledger Entry".Description) { }
+                column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)") { }
+                column(TotalResAmt; TotalResAmt) { }
 
                 trigger OnAfterGetRecord()
                 var

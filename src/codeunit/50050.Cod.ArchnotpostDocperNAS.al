@@ -85,7 +85,7 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
             SetCurrentKey("Unp. Document to archive ECM");
             SetRange("Unp. Document to archive ECM", true);
             SetRange("Document Type", DocTypePar);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     ArchiveDocumentLoc := false;
                     ECMBridgeJob.SetRange(Company, ECMBridgeSetup."Company Name");
@@ -118,7 +118,7 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
                                 FieldError("Document Type");
                         end;
                         ReportSelection.SetFilter("Report ID", '<>0');
-                        ReportSelection.FindSet(false, false);
+                        ReportSelection.FINDSET(FALSE);
                         repeat
                             REPORT.RunModal(ReportSelection."Report ID", false, false, SalesHeaderLoc);
                         until ReportSelection.Next = 0;
@@ -161,7 +161,7 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
             SetCurrentKey("Unp. Document to archive ECM");
             SetRange("Unp. Document to archive ECM", true);
             SetRange("Document Type", DocTypePar);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     ArchiveDocumentLoc := false;
                     ECMBridgeJob.SetRange(Company, ECMBridgeSetup."Company Name");
@@ -194,7 +194,7 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
                                 FieldError("Document Type");
                         end;
                         ReportSelection.SetFilter("Report ID", '<>0');
-                        ReportSelection.FindSet(false, false);
+                        ReportSelection.FINDSET(FALSE);
                         repeat
                             REPORT.RunModal(ReportSelection."Report ID", false, false, PurchaseHeaderLoc);
                         until ReportSelection.Next = 0;
@@ -223,7 +223,7 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
         if MailAddressPar = '' then
             exit;
 
-        if ECMBridgeJobErrorTemp.FindSet(false, false) then begin
+        if ECMBridgeJobErrorTemp.FINDSET(FALSE) then begin
             repeat
                 ErrorListLoc += '<p>' + ECMBridgeJobErrorTemp."Table Name" + ': ' + ECMBridgeJobErrorTemp."Record Position" + '</p>';
             until ECMBridgeJobErrorTemp.Next = 0;
@@ -243,8 +243,7 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure ArchivePurchHeaderPDF(DocTypePar: Option Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order"; var PurchHeaderVar: Record "Purchase Header")
+    internal procedure ArchivePurchHeaderPDF(DocTypePar: Option Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order"; var PurchHeaderVar: Record "Purchase Header")
     begin
         if not (DocTypePar in [DocTypePar::Quote, DocTypePar::Order, DocTypePar::"Blanket Order", DocTypePar::"Return Order"]) then
             Error(C_InternalError);
@@ -294,7 +293,7 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
             SetRange("No.", PurchHeaderVar."No.");
             SetRange("Document Type", DocTypePar);
 
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     ArchiveDocumentLoc := true;
 
@@ -314,7 +313,7 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
                         end;
 
                         ReportSelection.SetFilter("Report ID", '<>0');
-                        ReportSelection.FindSet(false, false);
+                        ReportSelection.FINDSET(FALSE);
                         repeat
                             SameDocumentLoc.Reset;
                             SameDocumentLoc.Get("Document Type", "No.");
@@ -361,8 +360,7 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveReportPDF(ReportIdPar: Integer; RecordIDPar: RecordID; FieldMapNoPar: Integer; var DmsUIDVar: Text[50]; var ErrorTextVar: Text[1024]): Boolean
+    internal procedure ArchiveReportPDF(ReportIdPar: Integer; RecordIDPar: RecordID; FieldMapNoPar: Integer; var DmsUIDVar: Text[50]; var ErrorTextVar: Text[1024]): Boolean
     var
         ECMBridgeServerside: Codeunit "ECMBridge Serverside";
         TempFileNameLoc: Text;
@@ -424,8 +422,7 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveSalesHeaderPDF(DocTypePar: Option Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order"; var SalesHeaderVar: Record "Sales Header")
+    internal procedure ArchiveSalesHeaderPDF(DocTypePar: Option Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order"; var SalesHeaderVar: Record "Sales Header")
     begin
         if not (DocTypePar in [DocTypePar::Quote, DocTypePar::Order, DocTypePar::"Blanket Order", DocTypePar::"Return Order"]) then
             exit;
@@ -473,7 +470,7 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
             SetCurrentKey("No.", "Document Type");
             SetRange("No.", SalesHeaderVar."No.");
             SetRange("Document Type", DocTypePar);
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     ArchiveDocumentLoc := true;
                     if ArchiveDocumentLoc then begin
@@ -492,7 +489,7 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
                         end;
 
                         ReportSelection.SetFilter("Report ID", '<>0');
-                        ReportSelection.FindSet(false, false);
+                        ReportSelection.FINDSET(FALSE);
                         repeat
                             SameDocumentLoc.Reset;
                             SameDocumentLoc.Get("Document Type", "No.");

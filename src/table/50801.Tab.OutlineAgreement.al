@@ -9,8 +9,8 @@ table 50801 "HISOutline Agreement"
 
     Caption = 'Outline Agreement';
     DataCaptionFields = "No.", "Customer Name";
-    DrillDownPageID = "Outline Agreements";
-    LookupPageID = "Outline Agreements";
+    DrillDownPageID = "HISOutline Agreements";
+    LookupPageID = "HISOutline Agreements";
 
     fields
     {
@@ -101,7 +101,7 @@ table 50801 "HISOutline Agreement"
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
-            CalcFormula = Sum("KVSPSAJobPSPLine"."Total Price (LCY)" WHERE("Outline Agreement No." = FIELD("No."),
+            CalcFormula = Sum("KVSPSAJobPSPLine"."Total Price (LCY)" WHERE("HISOutline Agreement No." = FIELD("No."),
                                                                             Active = CONST(true)));
             Caption = 'Total Stock (LCY)';
             Editable = false;
@@ -109,7 +109,7 @@ table 50801 "HISOutline Agreement"
         }
         field(101; "Accruals (LCY)"; Decimal)
         {
-            CalcFormula = Sum("Job Ledger Entry"."Total Cost (LCY)" WHERE("Outline Agreement No." = FIELD("No."),
+            CalcFormula = Sum("Job Ledger Entry"."Total Cost (LCY)" WHERE("HISOutline Agreement No." = FIELD("No."),
                                                                            "KVSPSAWork Package Code" = FIELD("Work Package Filter"),
                                                                            "Entry Type" = CONST(Usage)));
             Caption = 'Accrual Postings (LCY)';
@@ -121,7 +121,7 @@ table 50801 "HISOutline Agreement"
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
-            CalcFormula = - Sum("Job Ledger Entry"."Total Price (LCY)" WHERE("Outline Agreement No." = FIELD("No."),
+            CalcFormula = - Sum("Job Ledger Entry"."Total Price (LCY)" WHERE("HISOutline Agreement No." = FIELD("No."),
                                                                              "Entry Type" = CONST(Sale)));
             Caption = 'Invoiced (LCY)';
             Editable = false;
@@ -189,15 +189,15 @@ table 50801 "HISOutline Agreement"
     end;
 
     var
-        OutlineAgreementSetup: Record "Outline Agreement Setup";
+        OutlineAgreementSetup: Record "HISOutline Agreement Setup";
         NoSeriesMgt: Codeunit NoSeriesManagement;
         C_KVS_UsedDeleteErr: Label 'You cannot delete %1 %2 because the record is used.', Comment = 'You cannot delete Outline Agreement ABC001 because the record is used.';
         C_KVS_ConfirmCustomerChangeIfUsedQst: Label '%1 %2 has been used in job planning or posting, do you want to change the customer anyway?';
         HasGotOutlineAgreementSetup: Boolean;
 
-    procedure AssistEdit(OldOutlineAgreementPar: Record "Outline Agreement"): Boolean
+    procedure AssistEdit(OldOutlineAgreementPar: Record "HISOutline Agreement"): Boolean
     var
-        OutlineAgreementLoc: Record "Outline Agreement";
+        OutlineAgreementLoc: Record "HISOutline Agreement";
     begin
         with OutlineAgreementLoc do begin
             OutlineAgreementLoc := Rec;

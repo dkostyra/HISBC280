@@ -120,9 +120,7 @@ report 50213 "HISBlanket Purchase Order HIS"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -1441,8 +1439,7 @@ report 50213 "HISBlanket Purchase Order HIS"
         JobNoCaptionLbl: Label 'Job No.';
         DocTextTranslation: Record "Document Text Translation";
 
-    [Scope('Internal')]
-    procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean)
+    internal procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
         ShowInternalInfo := NewShowInternalInfo;
@@ -1453,8 +1450,7 @@ report 50213 "HISBlanket Purchase Order HIS"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure ForceNewPage()
+    internal procedure ForceNewPage()
     begin
         NewPageTrigger := NewPageTrigger + 1;
     end;

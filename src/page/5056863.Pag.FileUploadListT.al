@@ -46,14 +46,12 @@ page 5056863 "HISFile Upload List/T"
         GtText: Text[80];
         GtTextBack: Text[80];
 
-    [Scope('Internal')]
-    procedure RemarkDef(PtRemark: Text[80])
+    internal procedure RemarkDef(PtRemark: Text[80])
     begin
         GtText := PtRemark;
     end;
 
-    [Scope('Internal')]
-    procedure RemarkBack() RtTextBack: Text[80]
+    internal procedure RemarkBack() RtTextBack: Text[80]
     begin
         if GtText <> '' then begin
             RtTextBack := GtText;

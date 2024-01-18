@@ -832,11 +832,11 @@ page 50069 "HISHLG PSP Lines with Budget"
             }
             part(SubFormBudgLines; "HLG Sales Budget view List")
             {
-                SubPageLink = "Job No." = FIELD ("Job No."),
-                              "Job Budget Name" = FIELD ("Job Budget Name"),
-                              "Version No." = FIELD ("Version No."),
-                              "PSP Line No." = FIELD ("Line No.");
-                SubPageView = SORTING ("Job No.", "Job Budget Name", "Version No.", "PSP Line No.", "Line No.");
+                SubPageLink = "Job No." = FIELD("Job No."),
+                              "Job Budget Name" = FIELD("Job Budget Name"),
+                              "Version No." = FIELD("Version No."),
+                              "PSP Line No." = FIELD("Line No.");
+                SubPageView = SORTING("Job No.", "Job Budget Name", "Version No.", "PSP Line No.", "Line No.");
             }
         }
         area(factboxes)
@@ -844,53 +844,53 @@ page 50069 "HISHLG PSP Lines with Budget"
             part("PSP-Line Texts"; "PSA Text Lines View")
             {
                 Caption = 'PSP-Line Texts';
-                SubPageLink = "Table Name" = CONST ("PSA Job PSP Line"),
-                              "Job No." = FIELD ("Job No."),
-                              "Job Budget Name" = FIELD ("Job Budget Name"),
-                              "Version No." = FIELD ("Version No."),
-                              "Table Line" = FIELD ("Line No.");
+                SubPageLink = "Table Name" = CONST("PSA Job PSP Line"),
+                              "Job No." = FIELD("Job No."),
+                              "Job Budget Name" = FIELD("Job Budget Name"),
+                              "Version No." = FIELD("Version No."),
+                              "Table Line" = FIELD("Line No.");
                 Visible = true;
             }
             part(Control5026001; "PSP Comment Sheet View")
             {
-                SubPageLink = "Table Name" = CONST ("Job PSP Line"),
-                              "No." = FIELD ("Job No."),
-                              "Job Budget Name" = FIELD ("Job Budget Name"),
-                              "Version No." = FIELD ("Version No."),
-                              "Table Line" = FIELD ("Line No.");
+                SubPageLink = "Table Name" = CONST("Job PSP Line"),
+                              "No." = FIELD("Job No."),
+                              "Job Budget Name" = FIELD("Job Budget Name"),
+                              "Version No." = FIELD("Version No."),
+                              "Table Line" = FIELD("Line No.");
                 Visible = true;
             }
             part(PSPLineFactBox2; "PSP-Line FactBox 2")
             {
-                SubPageLink = "Job No." = FIELD ("Job No."),
-                              "Version No." = FIELD ("Version No."),
-                              "Job Budget Name" = FIELD ("Job Budget Name"),
-                              "Line No." = FIELD ("Line No.");
+                SubPageLink = "Job No." = FIELD("Job No."),
+                              "Version No." = FIELD("Version No."),
+                              "Job Budget Name" = FIELD("Job Budget Name"),
+                              "Line No." = FIELD("Line No.");
             }
             part(Control5025852; "PSP-Line FactBox")
             {
-                SubPageLink = "Job No." = FIELD ("Job No."),
-                              "Version No." = FIELD ("Version No."),
-                              "Job Budget Name" = FIELD ("Job Budget Name"),
-                              "Line No." = FIELD ("Line No.");
+                SubPageLink = "Job No." = FIELD("Job No."),
+                              "Version No." = FIELD("Version No."),
+                              "Job Budget Name" = FIELD("Job Budget Name"),
+                              "Line No." = FIELD("Line No.");
             }
             part(Control5025851; "PSP-Line FactBox 3")
             {
-                SubPageLink = "Job No." = FIELD ("Job No."),
-                              "Version No." = FIELD ("Version No."),
-                              "Job Budget Name" = FIELD ("Job Budget Name"),
-                              "Line No." = FIELD ("Line No.");
+                SubPageLink = "Job No." = FIELD("Job No."),
+                              "Version No." = FIELD("Version No."),
+                              "Job Budget Name" = FIELD("Job Budget Name"),
+                              "Line No." = FIELD("Line No.");
             }
             part(BudgetLineText; "PSA Text Lines View")
             {
                 Caption = 'Budget Line Texts';
                 Provider = SubFormBudgLines;
-                SubPageLink = "Table Name" = CONST ("PSA Job Budgetline"),
-                              "Job No." = FIELD ("Job No."),
-                              "Job Budget Name" = FIELD ("Job Budget Name"),
-                              "Version No." = FIELD ("Version No."),
-                              "Table Line" = FIELD ("PSP Line No."),
-                              "Budget Line No." = FIELD ("Line No.");
+                SubPageLink = "Table Name" = CONST("PSA Job Budgetline"),
+                              "Job No." = FIELD("Job No."),
+                              "Job Budget Name" = FIELD("Job Budget Name"),
+                              "Version No." = FIELD("Version No."),
+                              "Table Line" = FIELD("PSP Line No."),
+                              "Budget Line No." = FIELD("Line No.");
                 Visible = true;
             }
             systempart(Control5025887; Links)
@@ -918,24 +918,24 @@ page 50069 "HISHLG PSP Lines with Budget"
                 Caption = 'Sales Doc - Job Budget-Changing Log';
                 Image = ChangeLog;
                 RunObject = Page "Sales - JobBudget Changing Log";
-                RunPageLink = "Job No." = FIELD ("Job No."),
-                              "Work Package Code" = FIELD ("No."),
-                              "Phase Code" = FIELD ("Phase Code"),
-                              "Task Code" = FIELD ("Task Code"),
-                              "Step Code" = FIELD ("Step Code");
+                RunPageLink = "Job No." = FIELD("Job No."),
+                              "Work Package Code" = FIELD("No."),
+                              "Phase Code" = FIELD("Phase Code"),
+                              "Task Code" = FIELD("Task Code"),
+                              "Step Code" = FIELD("Step Code");
                 RunPageMode = View;
-                RunPageView = SORTING ("Job No.", "Work Package Code", "Phase Code", "Task Code", "Step Code", "Budget Line No.");
+                RunPageView = SORTING("Job No.", "Work Package Code", "Phase Code", "Task Code", "Step Code", "Budget Line No.");
             }
             action("<Action5025861>")
             {
                 Caption = 'Skills';
                 Image = Skills;
                 RunObject = Page "PSP Line Skills";
-                RunPageLink = "Job No." = FIELD ("Job No."),
-                              "Job Budget Name" = FIELD ("Job Budget Name"),
-                              "Version No." = FIELD ("Version No."),
-                              "PSP Line No." = FIELD ("Line No."),
-                              "Budget Line No." = CONST (0);
+                RunPageLink = "Job No." = FIELD("Job No."),
+                              "Job Budget Name" = FIELD("Job Budget Name"),
+                              "Version No." = FIELD("Version No."),
+                              "PSP Line No." = FIELD("Line No."),
+                              "Budget Line No." = CONST(0);
             }
             action("<Action5025853>")
             {
@@ -1054,9 +1054,9 @@ page 50069 "HISHLG PSP Lines with Budget"
                 Promoted = true;
                 PromotedCategory = Process;
                 RunObject = Page "Compare PSP / actual";
-                RunPageLink = "Job No." = FIELD ("Job No."),
-                              "Job Budget Name" = FIELD ("Job Budget Name"),
-                              "Version No." = FIELD ("Version No.");
+                RunPageLink = "Job No." = FIELD("Job No."),
+                              "Job Budget Name" = FIELD("Job Budget Name"),
+                              "Version No." = FIELD("Version No.");
             }
             action("<Action1140026>")
             {
@@ -1079,7 +1079,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                 trigger OnAction()
                 var
-                    BudgetLinesLoc: Record "PSA Job Budget Line";
+                    BudgetLinesLoc: Record "KVSPSA Job Budget Line";
                     BudLineMgtLoc: Page "PSP Budget Lines";
                 begin
                     BudgetLinesLoc.FilterGroup(2);
@@ -1098,9 +1098,9 @@ page 50069 "HISHLG PSP Lines with Budget"
                 Promoted = true;
                 PromotedCategory = Process;
                 RunObject = Page "PSP Statistics";
-                RunPageLink = "Version No." = FIELD ("Version No."),
-                              "Job No." = FIELD ("Job No."),
-                              "Job Budget Name" = FIELD ("Job Budget Name");
+                RunPageLink = "Version No." = FIELD("Version No."),
+                              "Job No." = FIELD("Job No."),
+                              "Job Budget Name" = FIELD("Job Budget Name");
                 ShortCutKey = 'F7';
             }
             action("Budget Resources")
@@ -1130,8 +1130,8 @@ page 50069 "HISHLG PSP Lines with Budget"
                 Caption = 'Job Forecast Entries';
                 Image = Entries;
                 RunObject = Page "Job Forecast Entries";
-                RunPageLink = "Job No." = FIELD ("Job No.");
-                RunPageView = SORTING ("Job No.");
+                RunPageLink = "Job No." = FIELD("Job No.");
+                RunPageView = SORTING("Job No.");
             }
         }
         area(processing)
@@ -1180,7 +1180,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     var
-                        pspLineLoc: Record "PSA Job PSP Line";
+                        pspLineLoc: Record KVSPSAJobPSPLine;
                     begin
                         CurrPage.SetSelectionFilter(pspLineLoc);
                         DeleteLines(pspLineLoc);
@@ -1519,7 +1519,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
     trigger OnOpenPage()
     var
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
     end;
 

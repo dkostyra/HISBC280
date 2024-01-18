@@ -24,8 +24,8 @@ page 50119 HISCreateNewAdvPlanEntry
                     Caption = 'Order No.';
                     Editable = Not OrderNoIsFixed;
                     ShowMandatory = Not OrderNoIsFixed;
-                    TableRelation = "Purchase Header"."No." WHERE ("Document Type" = CONST (Order),
-                                                                   "Pay-to Vendor No." = FIELD ("Source Account No."));
+                    TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order),
+                                                                   "Pay-to Vendor No." = FIELD("Source Account No."));
 
                     trigger OnValidate()
                     begin
@@ -60,15 +60,9 @@ page 50119 HISCreateNewAdvPlanEntry
                 {
                     ShowMandatory = true;
                 }
-                field(Description; Description)
-                {
-                }
-                field("Description 2"; "Description 2")
-                {
-                }
-                field("Job No."; "Job No.")
-                {
-                }
+                field(Description; Description) { }
+                field("Description 2"; "Description 2") { }
+                field("Job No."; "Job No.") { }
             }
         }
     }
@@ -111,8 +105,7 @@ page 50119 HISCreateNewAdvPlanEntry
         OrderNoIsFixed: Boolean;
         OrderBaseAmount: Decimal;
 
-    [Scope('Internal')]
-    procedure SetParameter(NewVendorNo: Code[20]; NewOrderNo: Code[20]; NewInvoiceDate: Date; NewAmount: Decimal; NewDescription: Text[100]; NewShowNewEntryRequiredMessage: Boolean)
+    internal procedure SetParameter(NewVendorNo: Code[20]; NewOrderNo: Code[20]; NewInvoiceDate: Date; NewAmount: Decimal; NewDescription: Text[100]; NewShowNewEntryRequiredMessage: Boolean)
     var
         PurchaseHeader: Record "Purchase Header";
     begin

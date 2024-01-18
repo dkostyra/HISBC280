@@ -54,7 +54,7 @@ tableextension 50291 HIStableextension50291 extends "CRK Cue"
       if TEEmployee."Subunit Filter" <> '' then begin
     #10..21
     end;
-    TEAccount.SetFilter(TEAccount."Account State",'%1|%2',TEAccount."Account State"::"Finish Entry",TEAccount."Account State"::"Factual Proofed");
+    TEAccount.SetFilter(TEAccount."Account State",'%1|%2',TEAccount."Account State"::HISFinishEntry,TEAccount."Account State"::"Factual Proofed");
     NoAccount := TEAccount.Count;
     */
     //end;

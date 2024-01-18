@@ -488,8 +488,7 @@ page 5408932 HISHitlistByFileplan
         FileListOnRight: Boolean;
         SessionManager: Codeunit "ECMBridge Session Management";
 
-    [Scope('Internal')]
-    procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; CategoryPar: Text[1024]; FieldMapNoPar: Integer; ContextIdPar: Text)
+    internal procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; CategoryPar: Text[1024]; FieldMapNoPar: Integer; ContextIdPar: Text)
     begin
         TableNames := TableNamePar;
         RecPosition := RecPositionPar;
@@ -498,8 +497,7 @@ page 5408932 HISHitlistByFileplan
         Context := ContextIdPar;
     end;
 
-    [Scope('Internal')]
-    procedure QueryActionFileplan()
+    internal procedure QueryActionFileplan()
     var
         RecRefLoc: RecordRef;
         ReturnValueLoc: Text;

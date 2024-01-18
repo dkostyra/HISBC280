@@ -26,12 +26,8 @@ page 50021 "HISExcel Mapping Subpage"
                 {
                     Editable = false;
                 }
-                field(Control60003; Position)
-                {
-                }
-                field(Headline; Headline)
-                {
-                }
+                field(Control60003; Position) { }
+                field(Headline; Headline) { }
                 field("Field Type"; "Field Type")
                 {
                     Style = Attention;
@@ -190,21 +186,11 @@ page 50021 "HISExcel Mapping Subpage"
                 {
                     Visible = false;
                 }
-                field("Detail Total"; "Detail Total")
-                {
-                }
-                field("Find first Record"; "Find first Record")
-                {
-                }
-                field("Find last Record"; "Find last Record")
-                {
-                }
-                field("Skip Record when empty"; "Skip Record when empty")
-                {
-                }
-                field("Count"; Count)
-                {
-                }
+                field("Detail Total"; "Detail Total") { }
+                field("Find first Record"; "Find first Record") { }
+                field("Find last Record"; "Find last Record") { }
+                field("Skip Record when empty"; "Skip Record when empty") { }
+                field("Count"; Count) { }
                 field(Bold; Bold)
                 {
                     Visible = false;
@@ -217,24 +203,12 @@ page 50021 "HISExcel Mapping Subpage"
                 {
                     Visible = false;
                 }
-                field("Add Totals"; "Add Totals")
-                {
-                }
-                field("Change Sign"; "Change Sign")
-                {
-                }
-                field(Validation; Validation)
-                {
-                }
-                field("Hide Column"; "Hide Column")
-                {
-                }
-                field("Import Order"; "Import Order")
-                {
-                }
-                field("Import No. Series Code"; "Import No. Series Code")
-                {
-                }
+                field("Add Totals"; "Add Totals") { }
+                field("Change Sign"; "Change Sign") { }
+                field(Validation; Validation) { }
+                field("Hide Column"; "Hide Column") { }
+                field("Import Order"; "Import Order") { }
+                field("Import No. Series Code"; "Import No. Series Code") { }
                 field("Destination Table No."; "Destination Table No.")
                 {
 
@@ -257,12 +231,8 @@ page 50021 "HISExcel Mapping Subpage"
                     Lookup = true;
                     LookupPageID = "Fields Lookup";
                 }
-                field("Destination Field Name"; "Destination Field Name")
-                {
-                }
-                field("Import Deletion"; "Import Deletion")
-                {
-                }
+                field("Destination Field Name"; "Destination Field Name") { }
+                field("Import Deletion"; "Import Deletion") { }
             }
         }
     }
@@ -314,8 +284,8 @@ page 50021 "HISExcel Mapping Subpage"
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     var
-        ExHeader: Record "Excel Mapping Header";
-        ExLine: Record "Excel Mapping";
+        ExHeader: Record "HISExcel Mapping Header";
+        ExLine: Record "HISExcel Mapping";
     begin
         ExHeader.Get("Report No.");
         if "Source Table No." = ExHeader."Main Table No." then begin
@@ -365,7 +335,7 @@ page 50021 "HISExcel Mapping Subpage"
 
     var
         ColID: Code[10];
-        ExHeader: Record "Excel Mapping Header";
+        ExHeader: Record "HISExcel Mapping Header";
         ErrText001: Label 'You cannot decrease Position 1.';
         Errtext002: Label 'It is not possible to edit released documents';
         bStyle: Boolean;
@@ -405,7 +375,7 @@ page 50021 "HISExcel Mapping Subpage"
 
     local procedure IncreasePos()
     var
-        lExMap: Record "Excel Mapping";
+        lExMap: Record "HISExcel Mapping";
         lReportNo: Integer;
         lNewPos: Integer;
         OldPos: Integer;
@@ -414,7 +384,7 @@ page 50021 "HISExcel Mapping Subpage"
         lExMap.SetCurrentKey("Report No.", Position);
         lExMap.SetRange("Report No.", "Report No.");
         lExMap.SetFilter(Position, '%1..', Position);
-        if lExMap.FindSet(true, true) then begin
+        if lExMap.FINDSET(TRUE) then begin
             lExMap.FindLast;
             repeat
                 OldPos := lExMap.Position;
@@ -427,7 +397,7 @@ page 50021 "HISExcel Mapping Subpage"
 
     local procedure DecreasePos()
     var
-        lExMap: Record "Excel Mapping";
+        lExMap: Record "HISExcel Mapping";
         lReportNo: Integer;
         lNewPos: Integer;
         OldPos: Integer;
@@ -436,7 +406,7 @@ page 50021 "HISExcel Mapping Subpage"
         lExMap.SetCurrentKey("Report No.", Position);
         lExMap.SetRange("Report No.", "Report No.");
         lExMap.SetFilter(Position, '%1..', Position);
-        if lExMap.FindSet(true, true) then begin
+        if lExMap.FINDSET(TRUE) then begin
             lExMap.FindFirst;
             if lExMap.Position = 1 then
                 Error(ErrText001);
@@ -451,11 +421,11 @@ page 50021 "HISExcel Mapping Subpage"
 
     local procedure ChangeRelation(pOldPos: Integer; pNewPos: Integer)
     var
-        lExMap: Record "Excel Mapping";
+        lExMap: Record "HISExcel Mapping";
     begin
         lExMap.SetRange("Report No.", "Report No.");
         lExMap.SetRange("Related to Position", pOldPos);
-        if lExMap.FindSet(true, false) then
+        if lExMap.FINDSET(TRUE) then
             repeat
                 lExMap."Related to Position" := pNewPos;
                 lExMap.Modify;

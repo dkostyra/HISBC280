@@ -117,9 +117,9 @@ table 50020 "HISEPlan Item Im-/Export"
         }
         field(152; "No. of Errors"; Integer)
         {
-            CalcFormula = Count ("EPlan Log" WHERE (Type = CONST (Error),
-                                                   "Item No." = FIELD ("Item No."),
-                                                   "Import Entry No." = FIELD ("Entry No.")));
+            CalcFormula = Count("HISEPlan Log" WHERE(Type = CONST(Error),
+                                                   "Item No." = FIELD("Item No."),
+                                                   "Import Entry No." = FIELD("Entry No.")));
             Caption = 'No. of Errors';
             FieldClass = FlowField;
         }
@@ -148,6 +148,6 @@ table 50020 "HISEPlan Item Im-/Export"
     end;
 
     var
-        ePlanMgt: Codeunit "EPlan Mgt";
+        ePlanMgt: Codeunit "HISEPlan Mgt";
 }
 

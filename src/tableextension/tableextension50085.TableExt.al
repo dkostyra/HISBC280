@@ -147,13 +147,13 @@ tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
             Caption = 'Customer Reference';
             DataClassification = ToBeClassified;
             Description = 'HIS146';
-            TableRelation = "Customer Reference"."Customer Reference No.";
+            TableRelation = "HISCustomer Reference"."Customer Reference No.";
 
             trigger OnLookup()
             var
                 rJob: Record Job;
-                rCustRef: Record "Customer Reference";
-                fCustRef: Page "Customer References";
+                rCustRef: Record "HISCustomer Reference";
+                fCustRef: Page "HISCustomer References";
             begin
             end;
         }

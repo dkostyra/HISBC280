@@ -14,7 +14,7 @@ report 50511 "Update Blocked on finish. Jobs"
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING ("No.") WHERE ("Final Invoice Created" = CONST (true), "Closing Invoice created" = CONST (false));
+            DataItemTableView = SORTING("No.") WHERE("Final Invoice Created" = CONST(true), "Closing Invoice created" = CONST(false));
 
             trigger OnAfterGetRecord()
             begin
@@ -68,7 +68,7 @@ report 50511 "Update Blocked on finish. Jobs"
     begin
         CRKAccountLoc.Reset;
         CRKAccountLoc.SetRange("Job No./ Customer", JobNoPar);
-        CRKAccountLoc.SetRange("Account State", CRKAccountLoc."Account State"::Entry, CRKAccountLoc."Account State"::"Finish Entry");
+        CRKAccountLoc.SetRange("Account State", CRKAccountLoc."Account State"::Entry, CRKAccountLoc."Account State"::HISFinishEntry);
         exit(not CRKAccountLoc.IsEmpty);
     end;
 }

@@ -51,8 +51,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure MultilineRecognitionIsActive(): Boolean
+    internal procedure MultilineRecognitionIsActive(): Boolean
     var
         DocumentCaptureSetupLoc: Record "CDC Document Capture Setup";
     begin
@@ -61,8 +60,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         exit(DocumentCaptureSetupLoc."Multi-Line Recognition Mode" > DocumentCaptureSetupLoc."Multi-Line Recognition Mode"::" ");
     end;
 
-    [Scope('Internal')]
-    procedure UpdateFieldsForMultiLineField(var Rec: Record "CDC Template Field")
+    internal procedure UpdateFieldsForMultiLineField(var Rec: Record "CDC Template Field")
     var
         MultilineRecognitionMgtLoc: Codeunit "KDC Multiline Recognition Mgt";
     begin
@@ -105,7 +103,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         TemplateFieldLoc.SetRange(Type, Rec.Type::Line);
         TemplateFieldLoc.SetRange("Multiline Field", true);
         TemplateFieldLoc.SetRange("Multiline Reference Field", Rec.Code);
-        if TemplateFieldLoc.FindSet(true, false) then begin
+        if TemplateFieldLoc.FINDSET(TRUE) then begin
             repeat
                 MultilineRecognitionMgtLoc.AutoAssignReferenceFieldWithUnkownDocValue(TemplateFieldLoc, '');
                 TemplateFieldLoc.Modify(false);
@@ -113,8 +111,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure UpdateOffsetByReferenceField(var TemplateFieldVar: Record "CDC Template Field")
+    internal procedure UpdateOffsetByReferenceField(var TemplateFieldVar: Record "CDC Template Field")
     var
         MultilineRecognitionMgtLoc: Codeunit "KDC Multiline Recognition Mgt";
     begin
@@ -126,8 +123,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         MultilineRecognitionMgtLoc.UpdateOffsetByReferenceField(TemplateFieldVar, '');
     end;
 
-    [Scope('Internal')]
-    procedure ShowVariableHeightWizardIfManuallyAssigned(var Rec: Record "CDC Template Field"; var xRec: Record "CDC Template Field"; CurrFieldNo: Integer)
+    internal procedure ShowVariableHeightWizardIfManuallyAssigned(var Rec: Record "CDC Template Field"; var xRec: Record "CDC Template Field"; CurrFieldNo: Integer)
     var
         DocValueLoc: Record "CDC Document Value";
         C_NoDocValueExistsErrLoc: Label 'No Value has been captured for the template field %1. The definition of a multiline field can only be done if at least a single value has been captured on a document. ';
@@ -155,8 +151,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         Rec.Find('=');
     end;
 
-    [Scope('Internal')]
-    procedure UpdateMultilineDataAfterCapture(var TemplateFieldVar: Record "CDC Template Field"; DocumentNoPar: Code[20]; LineNoPar: Integer; ManualPar: Boolean; UpdatedByUserPar: Boolean)
+    internal procedure UpdateMultilineDataAfterCapture(var TemplateFieldVar: Record "CDC Template Field"; DocumentNoPar: Code[20]; LineNoPar: Integer; ManualPar: Boolean; UpdatedByUserPar: Boolean)
     var
         DocumentValueLoc: Record "CDC Document Value";
         TemplateFieldLoc: Record "CDC Template Field";
@@ -196,7 +191,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
             TemplateFieldLoc.SetRange(Type, TemplateFieldVar.Type::Line);
             TemplateFieldLoc.SetRange("Multiline Field", true);
             TemplateFieldLoc.SetRange("Multiline Reference Field", DocumentValueLoc.Code);
-            if TemplateFieldLoc.FindSet(true, false) then begin
+            if TemplateFieldLoc.FINDSET(TRUE) then begin
                 repeat
                     MultilineRecognitionMgtLoc.UpdateOffsetByReferenceField(TemplateFieldLoc, DocumentValueLoc."Document No.");
                 until TemplateFieldLoc.Next = 0;
@@ -204,8 +199,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure ImportWizardExamplesForDCSetup(var DCSetupVar: Record "CDC Document Capture Setup")
+    internal procedure ImportWizardExamplesForDCSetup(var DCSetupVar: Record "CDC Document Capture Setup")
     begin
         DCSetupVar.Get;
 
@@ -248,8 +242,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure ShowWizardExamples(StepPar: Integer)
+    internal procedure ShowWizardExamples(StepPar: Integer)
     var
         DCSetupLoc: Record "CDC Document Capture Setup";
         TempBlobLoc: Record TempBlob;

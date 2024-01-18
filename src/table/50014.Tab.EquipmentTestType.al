@@ -1,8 +1,8 @@
 table 50014 "HISEquipment Test Type"
 {
     Caption = 'Test Type';
-    DrillDownPageID = "Equipment Test Types";
-    LookupPageID = "Equipment Test Types";
+    DrillDownPageID = "HISEquipment Test Types";
+    LookupPageID = "HISEquipment Test Types";
 
     fields
     {
@@ -33,7 +33,7 @@ table 50014 "HISEquipment Test Type"
         field(21; "Substitute Test Type"; Code[10])
         {
             Caption = 'Substitute Test Type Code';
-            TableRelation = "Equipment Test Type".Code WHERE(Blocked = CONST(false));
+            TableRelation = "HISEquipment Test Type".Code WHERE(Blocked = CONST(false));
         }
         field(22; Blocked; Boolean)
         {
@@ -45,7 +45,7 @@ table 50014 "HISEquipment Test Type"
 
             trigger OnValidate()
             var
-                irTestType: Record "Equipment Test Type";
+                irTestType: Record "HISEquipment Test Type";
             begin
                 if "Document Test" then begin
                     irTestType.SetRange("Document Test", true);

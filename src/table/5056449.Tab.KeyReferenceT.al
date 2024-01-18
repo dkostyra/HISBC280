@@ -379,7 +379,7 @@ table 5056449 "HISKey Reference/T"
 
     var
         TgError001: Label 'This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrUserLine2: Record "User Line Vol.2/T";
         GrEmployee: Record "Employee/T";
 }

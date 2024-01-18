@@ -31,9 +31,7 @@ page 50047 "HISaWF - Time of Absence Edit"
                 {
                     Editable = false;
                 }
-                field("Replacement by"; "Replacement by")
-                {
-                }
+                field("Replacement by"; "Replacement by") { }
             }
         }
     }

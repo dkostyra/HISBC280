@@ -32,15 +32,9 @@ page 5408908 "HISECMBridge Schema"
             repeater(Control1000000000)
             {
                 ShowCaption = false;
-                field("Schema Type"; "Schema Type")
-                {
-                }
-                field(Name; Name)
-                {
-                }
-                field("Number Of Fields"; "Number Of Fields")
-                {
-                }
+                field("Schema Type"; "Schema Type") { }
+                field(Name; Name) { }
+                field("Number Of Fields"; "Number Of Fields") { }
             }
         }
     }
@@ -60,8 +54,8 @@ page 5408908 "HISECMBridge Schema"
                     PromotedCategory = Category4;
                     PromotedIsBig = true;
                     RunObject = Page "ECMBridge Schema Field";
-                    RunPageLink = "Schema Name" = FIELD (Name),
-                                  "Schema Type" = FIELD ("Schema Type");
+                    RunPageLink = "Schema Name" = FIELD(Name),
+                                  "Schema Type" = FIELD("Schema Type");
                 }
             }
         }

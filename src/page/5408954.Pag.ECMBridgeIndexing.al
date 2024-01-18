@@ -762,14 +762,12 @@ page 5408954 "HISECMBridge Indexing"
         QuitWithoutArchingTxt: Label 'Das Dokument wurde nicht archiviert\Wollen Sie trotzdem beenden?';
         SelectFileTxt: Label 'Please select a file';
 
-    [Scope('Internal')]
-    procedure SetVisible(Index: Integer)
+    internal procedure SetVisible(Index: Integer)
     begin
         // FieldIsVisible[Index] := TRUE;
     end;
 
-    [Scope('Internal')]
-    procedure Initialize(TableNamePar: Text[250]; RecPositionPar: Text[1024]; DataPar: Text; CategoryPar: Text[1024]; FieldMapNoPar: Integer)
+    internal procedure Initialize(TableNamePar: Text[250]; RecPositionPar: Text[1024]; DataPar: Text; CategoryPar: Text[1024]; FieldMapNoPar: Integer)
     begin
         IsInEditMode := false;
         TableID := ECMBridge.GetTableID(TableNamePar);
@@ -780,8 +778,7 @@ page 5408954 "HISECMBridge Indexing"
         ECMBridge.InitECMBridge();
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveAction()
+    internal procedure ArchiveAction()
     var
         RecRefLoc: RecordRef;
         Category1Loc: Text;
@@ -1117,8 +1114,7 @@ page 5408954 "HISECMBridge Indexing"
         Archived := true;
     end;
 
-    [Scope('Internal')]
-    procedure AddUrl(Url: Text)
+    internal procedure AddUrl(Url: Text)
     var
         i: Integer;
         StillSearching: Boolean;
@@ -1144,8 +1140,7 @@ page 5408954 "HISECMBridge Indexing"
         exit(CopyStr(Url, 1, PosLoc - 1));
     end;
 
-    [Scope('Internal')]
-    procedure InitializeEdit(Uid: Text[250])
+    internal procedure InitializeEdit(Uid: Text[250])
     var
         ParamLoc: Text;
         DocCountLoc: Integer;

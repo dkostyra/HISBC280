@@ -3,7 +3,7 @@ page 5056893 "HISEmployeeControlBudgetSub/TM"
     Caption = 'Employee Control Budget Sub';
     PageType = ListPart;
     SourceTable = "EmployeeControl/TM";
-    SourceTableView = SORTING ("Employee No.", "Line No.")
+    SourceTableView = SORTING("Employee No.", "Line No.")
                       ORDER(Ascending);
 
     layout
@@ -453,8 +453,7 @@ page 5056893 "HISEmployeeControlBudgetSub/TM"
         TgError998: Label 'Date invalid';
         GbAccessLinkedPrograms: Boolean;
 
-    [Scope('Internal')]
-    procedure Def(PcPropertyNo: Code[20]; PiPropertyLineNo: Integer; PoRelatedInformation: Option " ",Job,Position,"Function",Title,Profession,Denomination,"Special Skill/Project","Equipment/Payment in Kind","Individual Perspective",Education,Qualification,Certificate,Activity,Institute,Contract,"Status History",Attachment,Template,"Assessment Level",Task,Location,Language,"Professional Experience","Working Program",Favourites,Membership,Award,"General Info Type","Budget/Compensation",Reason,Interview,"General Info",Dimension,"Employee Relation Matrix","Competence-Group","Goal-Group","Potential-Group","Property-Group",All,"Job Matrix"; PbAccessLinkedPrograms: Boolean)
+    internal procedure Def(PcPropertyNo: Code[20]; PiPropertyLineNo: Integer; PoRelatedInformation: Option " ",Job,Position,"Function",Title,Profession,Denomination,"Special Skill/Project","Equipment/Payment in Kind","Individual Perspective",Education,Qualification,Certificate,Activity,Institute,Contract,"Status History",Attachment,Template,"Assessment Level",Task,Location,Language,"Professional Experience","Working Program",Favourites,Membership,Award,"General Info Type","Budget/Compensation",Reason,Interview,"General Info",Dimension,"Employee Relation Matrix","Competence-Group","Goal-Group","Potential-Group","Property-Group",All,"Job Matrix"; PbAccessLinkedPrograms: Boolean)
     begin
         GcPropertyNo := PcPropertyNo;
         GiPropertyLineNo := PiPropertyLineNo;

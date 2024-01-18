@@ -99,30 +99,14 @@ report 50008 "HISOrder Opening"
             {
                 DataItemLink = "Job No." = FIELD("No.");
                 DataItemTableView = SORTING(Active, "Job No.", Type, "No.", "Phase Code", "Task Code", "Step Code", Status) WHERE(Active = CONST(true), Type = CONST("Work Package"));
-                column(JobNo_PSPSLine; "Job No.")
-                {
-                }
-                column(Version_PSPSLine; "Version No.")
-                {
-                }
-                column(Type_PSPLine; Type)
-                {
-                }
-                column(No_PSPLine; "No.")
-                {
-                }
-                column(TotalCostLCY_PSPLine; "Total Cost (LCY)")
-                {
-                }
-                column(TotalPriceLCY_PSPLine; "Total Price (LCY)")
-                {
-                }
-                column(BudgetTotalCostWOh_PSPLine; "Budget Total Cost w. Oh. (LCY)")
-                {
-                }
-                column(WorkPackageDescription_PSPLine; WorkPackage.Description)
-                {
-                }
+                column(JobNo_PSPSLine; "Job No.") { }
+                column(Version_PSPSLine; "Version No.") { }
+                column(Type_PSPLine; Type) { }
+                column(No_PSPLine; "No.") { }
+                column(TotalCostLCY_PSPLine; "Total Cost (LCY)") { }
+                column(TotalPriceLCY_PSPLine; "Total Price (LCY)") { }
+                column(BudgetTotalCostWOh_PSPLine; "Budget Total Cost w. Oh. (LCY)") { }
+                column(WorkPackageDescription_PSPLine; WorkPackage.Description) { }
 
                 trigger OnAfterGetRecord()
                 begin

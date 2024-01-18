@@ -89,7 +89,7 @@ table 50029 "HISAudit Sequence Setup"
         field(40; "Audit Type Code"; Code[20])
         {
             DataClassification = ToBeClassified;
-            TableRelation = "Audit Type".Code WHERE(Type = FIELD("Audit Type"));
+            TableRelation = "HISAudit Type".Code WHERE(Type = FIELD("Audit Type"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

@@ -13,18 +13,10 @@ page 50087 "HISEquipment Assign Inv"
         {
             repeater(Group)
             {
-                field("Equipment No."; "Equipment No.")
-                {
-                }
-                field(Type; Type)
-                {
-                }
-                field("No."; "No.")
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Equipment No."; "Equipment No.") { }
+                field(Type; Type) { }
+                field("No."; "No.") { }
+                field(Description; Description) { }
                 field(Quantity; ID)
                 {
                     Caption = 'Quantity';
@@ -62,12 +54,8 @@ page 50087 "HISEquipment Assign Inv"
                         end;
                     end;
                 }
-                field("Item Category Code"; "Item Category Code")
-                {
-                }
-                field("Product Group Code"; "Product Group Code")
-                {
-                }
+                field("Item Category Code"; "Item Category Code") { }
+                field("Product Group Code"; "Product Group Code") { }
                 field("Belongs to Equipment No."; "Belongs to Equipment No.")
                 {
                     DrillDownPageID = "Equipment List";
@@ -153,9 +141,9 @@ page 50087 "HISEquipment Assign Inv"
                             "No." := InvLine."No.";
                         end;
                     else begin
-                            Type := Type::Equipment;
-                            "No." := InvLine."No.";
-                        end;
+                        Type := Type::Equipment;
+                        "No." := InvLine."No.";
+                    end;
                 end;  //CASE
 
                 Description := InvLine.Description;
@@ -168,12 +156,11 @@ page 50087 "HISEquipment Assign Inv"
             until InvLine.Next = 0;
     end;
 
-    [Scope('Internal')]
-    procedure InsertFromTempRecords(pPurchInvLine: Record "Purch. Inv. Line")
+    internal procedure InsertFromTempRecords(pPurchInvLine: Record "Purch. Inv. Line")
     var
-        rEq: Record Equipment;
-        fEq: Page "Equipment Card";
-        fEqList: Page "Equipment List";
+        rEq: Record HISEquipment;
+        fEq: Page "HISEquipment Card";
+        fEqList: Page "HISEquipment List";
         i: Integer;
         NoOfRemaining: Integer;
         rPurchLineRel: Record "CDC Purchase Line Relationship";
@@ -217,8 +204,8 @@ page 50087 "HISEquipment Assign Inv"
                             rEq."Item No." := pPurchInvLine."No.";
                         end;
                     else begin
-                            rEq.Type := rEq.Type::Equipment;
-                        end;
+                        rEq.Type := rEq.Type::Equipment;
+                    end;
                 end;  //CASE
 
                 rEq.Description := pPurchInvLine.Description;
@@ -240,15 +227,14 @@ page 50087 "HISEquipment Assign Inv"
 
     end;
 
-    [Scope('Internal')]
-    procedure SetOrderNo(pInvNo: Code[20])
+    internal procedure SetOrderNo(pInvNo: Code[20])
     begin
         InvNo := pInvNo;
     end;
 
     local procedure GetRemainingQty(pInvNo: Code[20]; pInvLineNo: Integer; pQuantity: Integer): Integer
     var
-        irEq: Record Equipment;
+        irEq: Record HISEquipment;
     begin
         irEq.SetRange("Posted Purchase Invoice No.", pInvNo);
         irEq.SetRange("Posted Purch. Invoice Line No.", pInvLineNo);

@@ -38,9 +38,9 @@ page 67462 "HISAdvance Sales Invoices"
     PageType = List;
     PromotedActionCategories = 'New,Process,Report,Release,Posting,Invoice,Request Approval';
     SourceTable = "Sales Header";
-    SourceTableView = WHERE ("Document Type" = FILTER (Invoice),
-                            Advance = FILTER (true),
-                            "Advance Document Type" = FILTER (AdvInvoice));
+    SourceTableView = WHERE("Document Type" = FILTER(Invoice),
+                            Advance = FILTER(true),
+                            "Advance Document Type" = FILTER(AdvInvoice));
 
     layout
     {
@@ -373,8 +373,7 @@ page 67462 "HISAdvance Sales Invoices"
     var
         ReportPrint: Codeunit "Test Report-Print";
 
-    [Scope('Internal')]
-    procedure ShowPreview()
+    internal procedure ShowPreview()
     var
         SalesPostYesNo: Codeunit "Sales-Post (Yes/No)";
     begin

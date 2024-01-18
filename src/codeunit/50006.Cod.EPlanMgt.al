@@ -14,8 +14,8 @@ codeunit 50006 "HISEPlan Mgt"
         XMLInStream: InStream;
         TempBlob: Record TempBlob temporary;
         CurrAttrib: Integer;
-        rEPlan: Record "EPlan Item Im-/Export";
-        rEPlanBOM: Record "EPlan BOM Import";
+        rEPlan: Record "HISEPlan Item Im-/Export";
+        rEPlanBOM: Record "HISEPlan BOM Import";
         NextEplanNo: Integer;
         txtItemImport: Label 'Item %1 imported.';
         txtItemExport: Label 'Item %1 exported.';
@@ -48,7 +48,7 @@ codeunit 50006 "HISEPlan Mgt"
         FileName: Text[250];
         xmlWriter: DotNet XmlTextWriter;
         EncodingText: DotNet Encoding;
-        rEplanImEx: Record "EPlan Item Im-/Export";
+        rEplanImEx: Record "HISEPlan Item Im-/Export";
         rVendor: Record Vendor;
         rItemTrans: Record "Item Translation";
     begin
@@ -61,14 +61,14 @@ codeunit 50006 "HISEPlan Mgt"
             NextEplanNo := 1;
 
         rItem.Reset;
-        rItem.SetFilter("EPlan No.", '<>%1', '');
+        rItem.SetFilter("HISEPlan No.", '<>%1', '');
 
         if rItem.FindSet then
             repeat
                 rEplanImEx.Init;
                 rEplanImEx."Entry No." := NextEplanNo;
                 NextEplanNo += 1;
-                rEplanImEx."EPlan No." := rItem."EPlan No.";
+                rEplanImEx."EPlan No." := rItem."HISEPlan No.";
                 rEplanImEx."Item No." := rItem."No.";
                 rEplanImEx."Vendor Item No." := rItem."Vendor Item No.";
                 rEplanImEx."EPlan Description" := rItem.Description;
@@ -97,9 +97,9 @@ codeunit 50006 "HISEPlan Mgt"
         FileName: Text[250];
         xmlWriter: DotNet XmlTextWriter;
         EncodingText: DotNet Encoding;
-        rEplanImEx: Record "EPlan Item Im-/Export";
+        rEplanImEx: Record "HISEPlan Item Im-/Export";
         rVendor: Record Vendor;
-        rLog: Record "EPlan Log";
+        rLog: Record "HISEPlan Log";
         ExportBeginDate: Date;
         rItemTrans: Record "Item Translation";
     begin
@@ -112,7 +112,7 @@ codeunit 50006 "HISEPlan Mgt"
             NextEplanNo := 1;
 
         rItem.Reset;
-        rItem.SetFilter("EPlan No.", '<>%1', '');
+        rItem.SetFilter("HISEPlan No.", '<>%1', '');
 
         if rItem.FindSet then
             repeat
@@ -127,7 +127,7 @@ codeunit 50006 "HISEPlan Mgt"
                     rEplanImEx.Init;
                     rEplanImEx."Entry No." := NextEplanNo;
                     NextEplanNo += 1;
-                    rEplanImEx."EPlan No." := rItem."EPlan No.";
+                    rEplanImEx."EPlan No." := rItem."HISEPlan No.";
                     rEplanImEx."Item No." := rItem."No.";
                     rEplanImEx."Vendor Item No." := rItem."Vendor Item No.";
                     rEplanImEx."EPlan Description" := rItem.Description;
@@ -156,7 +156,7 @@ codeunit 50006 "HISEPlan Mgt"
         FileName: Text[250];
         xmlWriter: DotNet XmlTextWriter;
         EncodingText: DotNet Encoding;
-        rEplanImEx: Record "EPlan Item Im-/Export";
+        rEplanImEx: Record "HISEPlan Item Im-/Export";
         rVendor: Record Vendor;
     begin
         rEplanImEx.Reset;
@@ -566,7 +566,7 @@ codeunit 50006 "HISEPlan Mgt"
             f.Close;
     end;
 
-    procedure CheckItemsForLine(var pEplan: Record "EPlan Item Im-/Export")
+    procedure CheckItemsForLine(var pEplan: Record "HISEPlan Item Im-/Export")
     var
         rItem: Record Item;
         bCreateItem: Boolean;
@@ -583,7 +583,7 @@ codeunit 50006 "HISEPlan Mgt"
             bCreateItem := false;
             bUpdateItem := false;
             if pEplan."Item No." = '' then begin
-                rItem.SetRange("EPlan No.", pEplan."EPlan No.");
+                rItem.SetRange("HISEPlan No.", pEplan."EPlan No.");
                 if not rItem.FindFirst then
                     bCreateItem := true
                 else
@@ -767,7 +767,7 @@ codeunit 50006 "HISEPlan Mgt"
 
     end;
 
-    procedure CheckBOMforLine(var pEplanBOM: Record "EPlan BOM Import"): Decimal
+    procedure CheckBOMforLine(var pEplanBOM: Record "HISEPlan BOM Import"): Decimal
     var
         rItem: Record Item;
         bCreateItem: Boolean;
@@ -834,11 +834,11 @@ codeunit 50006 "HISEPlan Mgt"
         end;
     end;
 
-    local procedure CheckBOMShipTo(var pEPlanBOM: Record "EPlan BOM Import")
+    local procedure CheckBOMShipTo(var pEPlanBOM: Record "HISEPlan BOM Import")
     var
         RecRef: RecordRef;
-        rPSPLine: Record "PSA Job PSP Line";
-        rBudgetLine: Record "PSA Job Budget Line";
+        rPSPLine: Record "KVSPSAJobPSPLine";
+        rBudgetLine: Record "KVSPSA Job Budget Line";
     begin
         if RecRef.Get(pEPlanBOM."PSP RecordID") then
             rPSPLine.SetPosition(RecRef.GetPosition)
@@ -851,11 +851,11 @@ codeunit 50006 "HISEPlan Mgt"
         rBudgetLine.SetRange(Type, rBudgetLine.Type::Item);
         rBudgetLine.SetRange("No.", pEPlanBOM.ErpNumber);
         rBudgetLine.SetRange("Variant Code", pEPlanBOM."Variant Code");
-        rBudgetLine.SetRange("Ship-to Customer No.", pEPlanBOM."Ship-to Customer No.");
-        rBudgetLine.SetRange("Ship-to Customer Address", pEPlanBOM."Ship-to Customer Address");
-        rBudgetLine.SetRange("Ship-to Vendor No.", pEPlanBOM."Ship-to Vendor No.");
-        rBudgetLine.SetRange("Ship-to Vendor Address", pEPlanBOM."Ship-to Vendor Address");
-        rBudgetLine.SetRange("Ship-to Job Address", pEPlanBOM."Ship-to Job Address");
+        rBudgetLine.SetRange("HISShip-to Customer No.", pEPlanBOM."Ship-to Customer No.");
+        rBudgetLine.SetRange("HISShip-to Customer Address", pEPlanBOM."Ship-to Customer Address");
+        rBudgetLine.SetRange("HISShip-to Vendor No.", pEPlanBOM."Ship-to Vendor No.");
+        rBudgetLine.SetRange("HISShip-to Vendor Address", pEPlanBOM."Ship-to Vendor Address");
+        rBudgetLine.SetRange("HISShip-to Job Address", pEPlanBOM."Ship-to Job Address");
         if not rBudgetLine.FindLast then
             pEPlanBOM."Matching Budget Line found" := false
         else
@@ -887,7 +887,7 @@ codeunit 50006 "HISEPlan Mgt"
                     bCreateItem := false;
                     bUpdateItem := false;
                     if rEPlan."Item No." = '' then begin
-                        rItem.SetRange("EPlan No.", rEPlan."EPlan No.");
+                        rItem.SetRange("HISEPlan No.", rEPlan."EPlan No.");
                         if not rItem.FindFirst then
                             bCreateItem := true
                         else
@@ -907,11 +907,11 @@ codeunit 50006 "HISEPlan Mgt"
                         rItem.Init;
                         rItem."No." := '';
                         rItem.Insert(true);
-                        rItem."EPlan No." := CopyStr(rEPlan."EPlan No.", 1, MaxStrLen(rItem."EPlan No."));
+                        rItem."HISEPlan No." := CopyStr(rEPlan."EPlan No.", 1, MaxStrLen(rItem."HISEPlan No."));
                         rItem.Description := CopyStr(rEPlan."EPlan Description", 1, 50);
                         rItem."Description 2" := CopyStr(rEPlan."Eplan Description 2", 1, 50);
                         rItem."Manufacturer Code" := CopyStr(rEPlan."Vendor Short", 1, MaxStrLen(rItem."Manufacturer Code"));
-                        rItem."EPlan Manufacturer Item No." := CopyStr(rEPlan."Vendor Item No.", 1, 30);
+                        rItem."HISEPlan Manufacturer Item No." := CopyStr(rEPlan."Vendor Item No.", 1, 30);
                         // UOM
                         CurrValue := UpperCase(MapImportValue(rEPlan."Unit of Measure", rEPlan.FieldNo("Unit of Measure")));
                         if not rUnitOfMeasure.Get(CopyStr(CurrValue, 1, 10)) then begin
@@ -951,9 +951,9 @@ codeunit 50006 "HISEPlan Mgt"
                             rItem.Description := CopyStr(rEPlan."EPlan Description", 1, 50);
                         rItem."Description 2" := CopyStr(rEPlan."Eplan Description 2", 1, 50);
                         rItem."Manufacturer Code" := rEPlan."Vendor Short";
-                        rItem."EPlan Manufacturer Item No." := CopyStr(rEPlan."Vendor Item No.", 1, 30);
-                        if rItem."EPlan No." = '' then
-                            rItem."EPlan No." := CopyStr(rEPlan."EPlan No.", 1, MaxStrLen(rItem."EPlan No."));
+                        rItem."HISEPlan Manufacturer Item No." := CopyStr(rEPlan."Vendor Item No.", 1, 30);
+                        if rItem."HISEPlan No." = '' then
+                            rItem."HISEPlan No." := CopyStr(rEPlan."EPlan No.", 1, MaxStrLen(rItem."HISEPlan No."));
 
                         // UOM
                         CurrValue := UpperCase(MapImportValue(rEPlan."Unit of Measure", rEPlan.FieldNo("Unit of Measure")));
@@ -1038,11 +1038,11 @@ codeunit 50006 "HISEPlan Mgt"
                         rBudgetLine.SetRange(Type, rBudgetLine.Type::Item);
                         rBudgetLine.SetRange("No.", rEPlanBOM.ErpNumber);
                         rBudgetLine.SetRange("Variant Code", rEPlanBOM."Variant Code");
-                        rBudgetLine.SetRange("Ship-to Customer No.", rEPlanBOM."Ship-to Customer No.");
-                        rBudgetLine.SetRange("Ship-to Customer Address", rEPlanBOM."Ship-to Customer Address");
-                        rBudgetLine.SetRange("Ship-to Vendor No.", rEPlanBOM."Ship-to Vendor No.");
-                        rBudgetLine.SetRange("Ship-to Vendor Address", rEPlanBOM."Ship-to Vendor Address");
-                        rBudgetLine.SetRange("Ship-to Job Address", rEPlanBOM."Ship-to Job Address");
+                        rBudgetLine.SetRange("HISShip-to Customer No.", rEPlanBOM."Ship-to Customer No.");
+                        rBudgetLine.SetRange("HISShip-to Customer Address", rEPlanBOM."Ship-to Customer Address");
+                        rBudgetLine.SetRange("HISShip-to Vendor No.", rEPlanBOM."Ship-to Vendor No.");
+                        rBudgetLine.SetRange("HISShip-to Vendor Address", rEPlanBOM."Ship-to Vendor Address");
+                        rBudgetLine.SetRange("HISShip-to Job Address", rEPlanBOM."Ship-to Job Address");
                         if not rBudgetLine.FindLast then
                             bCreateItem := true
                         else
@@ -1125,7 +1125,7 @@ codeunit 50006 "HISEPlan Mgt"
                             rBudgetLine.Validate("Version No.", rPSPLine."Version No.");
                             rBudgetLine.Validate("Line No.", NextLineNo);
                             rBudgetLine.Validate("PSP Line No.", rPSPLine."Line No.");
-                            rBudgetLine."EPlan Import" := true;
+                            rBudgetLine."HISEPlan Import" := true;
                             rBudgetLine.Insert(true);
                             rBudgetLine.Validate(Type, rBudgetLine.Type::Item);
                             rBudgetLine.Validate("No.", rEPlanBOM.ErpNumber);
@@ -1136,11 +1136,11 @@ codeunit 50006 "HISEPlan Mgt"
                             else
                                 rBudgetLine.Validate("Starting Date", rEPlanBOM."Starting Date");
                             //rBudgetLine.VALIDATE(Quantity,rEPlanBOM.Amount);
-                            rBudgetLine."Ship-to Customer No." := rEPlanBOM."Ship-to Customer No.";
-                            rBudgetLine."Ship-to Customer Address" := rEPlanBOM."Ship-to Customer Address";
-                            rBudgetLine."Ship-to Vendor No." := rEPlanBOM."Ship-to Vendor No.";
-                            rBudgetLine."Ship-to Vendor Address" := rEPlanBOM."Ship-to Vendor Address";
-                            rBudgetLine."Ship-to Job Address" := rEPlanBOM."Ship-to Job Address";
+                            rBudgetLine."HISShip-to Customer No." := rEPlanBOM."Ship-to Customer No.";
+                            rBudgetLine."HISShip-to Customer Address" := rEPlanBOM."Ship-to Customer Address";
+                            rBudgetLine."HISShip-to Vendor No." := rEPlanBOM."Ship-to Vendor No.";
+                            rBudgetLine."HISShip-to Vendor Address" := rEPlanBOM."Ship-to Vendor Address";
+                            rBudgetLine."HISShip-to Job Address" := rEPlanBOM."Ship-to Job Address";
                             rBudgetLine.Modify(true);
 
                             JobBudgetEntryLoc.Reset;
@@ -1240,7 +1240,7 @@ codeunit 50006 "HISEPlan Mgt"
         
         XMLMgtLoc.AddRootElementWithPrefix(XMLDocLoc,'Parts','','',CurrNodeLoc);
         XMLMgtLoc.AddDeclaration(XMLDocLoc,'1.0','utf-16','');
-        IF pItem.FINDSET(FALSE,FALSE) THEN BEGIN
+        IF pItem.FINDSET(FALSE) THEN BEGIN
           REPEAT
             IF NOT rVendor.GET(pItem."Vendor No.") THEN
               rVendor.INIT;
@@ -1304,7 +1304,7 @@ codeunit 50006 "HISEPlan Mgt"
 
     local procedure MapImportValue(SourceValue: Text[250]; Index: Integer) DestinationValue: Text[250]
     var
-        EPlanMap: Record "EPlan Mapping";
+        EPlanMap: Record "HISEPlan Mapping";
     begin
         bLastMapWasFound := false;
         EPlanMap.SetRange(Type, EPlanMap.Type::Item);
@@ -1319,7 +1319,7 @@ codeunit 50006 "HISEPlan Mgt"
 
     local procedure MapBOMImportValue(SourceValue: Text[250]; Index: Integer) DestinationValue: Text[250]
     var
-        EPlanMap: Record "EPlan Mapping";
+        EPlanMap: Record "HISEPlan Mapping";
     begin
         bLastMapWasFound := false;
         EPlanMap.SetRange(Type, EPlanMap.Type::BOM);
@@ -1334,7 +1334,7 @@ codeunit 50006 "HISEPlan Mgt"
 
     local procedure MapExportValue(SourceValue: Text[250]; Index: Integer) DestinationValue: Text[250]
     var
-        EPlanMap: Record "EPlan Mapping";
+        EPlanMap: Record "HISEPlan Mapping";
     begin
         EPlanMap.SetRange(Type, EPlanMap.Type::Item);
         EPlanMap.SetRange("Field Index", Index);
@@ -1347,7 +1347,7 @@ codeunit 50006 "HISEPlan Mgt"
 
     local procedure InsertLog(pType: Option " ","Item Import","Item Export","BOM Import","BOM Export","Item Created","BOM Created","Item modified","BOM modified",Error; "pNo.": Text[250]; pFilename: Text; pBOMFactor: Decimal; pEPlanNo: Text[100]; pDescription: Text[250]; IsBOM: Boolean)
     var
-        rLog: Record "EPlan Log";
+        rLog: Record "HISEPlan Log";
     begin
         rLog.Init;
         rLog.Type := pType;
@@ -1421,7 +1421,7 @@ codeunit 50006 "HISEPlan Mgt"
 
     local procedure DeleteLog(pType: Option Item,BOM)
     var
-        rLog: Record "EPlan Log";
+        rLog: Record "HISEPlan Log";
     begin
         if pType = pType::BOM then begin
             rLog.SetFilter(Type, '%1|%2', rLog.Type::"BOM Import", rLog.Type::Error);
@@ -1433,9 +1433,9 @@ codeunit 50006 "HISEPlan Mgt"
         rLog.DeleteAll;
     end;
 
-    local procedure DeleteBOMLineLog(pEPlanBOM: Record "EPlan BOM Import")
+    local procedure DeleteBOMLineLog(pEPlanBOM: Record "HISEPlan BOM Import")
     var
-        rLog: Record "EPlan Log";
+        rLog: Record "HISEPlan Log";
     begin
         rLog.SetRange(Type, rLog.Type::"BOM Import");
         rLog.SetRange("Import Entry No.", pEPlanBOM."Entry No.");
@@ -1443,9 +1443,9 @@ codeunit 50006 "HISEPlan Mgt"
         rLog.DeleteAll;
     end;
 
-    local procedure DeleteItemLineLog(var pEplan: Record "EPlan Item Im-/Export")
+    local procedure DeleteItemLineLog(var pEplan: Record "HISEPlan Item Im-/Export")
     var
-        rLog: Record "EPlan Log";
+        rLog: Record "HISEPlan Log";
     begin
         rLog.SetRange(Type, rLog.Type::"Item Import");
         rLog.SetRange("Import Entry No.", pEplan."Entry No.");

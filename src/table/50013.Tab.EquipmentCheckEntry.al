@@ -1,8 +1,5 @@
 table 50013 "HISEquipment Check Entry"
 {
-    // New Fields "Manufacturer","Model",Manufacturer Serial No."
-    // OptionCaptionML Test Result modified
-
     Caption = 'Equipment Check Entry';
 
     fields
@@ -11,7 +8,7 @@ table 50013 "HISEquipment Check Entry"
         {
             Caption = 'ID';
             Editable = false;
-            TableRelation = Equipment.ID;
+            TableRelation = HISEquipment.ID;
         }
         field(2; "Entry No."; Integer)
         {
@@ -33,8 +30,8 @@ table 50013 "HISEquipment Check Entry"
 
             trigger OnValidate()
             var
-                rEqEntry: Record "Equipment Check Entry";
-                rEq: Record Equipment;
+                rEqEntry: Record "HISEquipment Check Entry";
+                rEq: Record HISEquipment;
             begin
                 if "Entry Type" = "Entry Type"::handover then begin
                     rEqEntry.SetRange("Equipment No.", "Equipment No.");
@@ -55,13 +52,13 @@ table 50013 "HISEquipment Check Entry"
         field(6; "Test Type"; Code[10])
         {
             Caption = 'Test Type';
-            TableRelation = "Equipment Test Type".Code WHERE(Blocked = CONST(false));
+            TableRelation = "HISEquipment Test Type".Code WHERE(Blocked = CONST(false));
 
             trigger OnLookup()
             var
-                rTestType: Record "Equipment Test Type";
-                pTestTypes: Page "Equipment Test Types";
-                rEq: Record Equipment;
+                rTestType: Record "HISEquipment Test Type";
+                pTestTypes: Page "HISEquipment Test Types";
+                rEq: Record HISEquipment;
             begin
                 if rEq.Get("Equipment No.") then
                     //rTestType.SetFilter(Type, '%1|%2', rEq.Type, rEq.Type::" ");
@@ -76,8 +73,8 @@ table 50013 "HISEquipment Check Entry"
 
             trigger OnValidate()
             var
-                rTestType: Record "Equipment Test Type";
-                rEq: Record Equipment;
+                rTestType: Record "HISEquipment Test Type";
+                rEq: Record HISEquipment;
             begin
 
                 //TESTFIELD("Entry Type","Entry Type"::test);
@@ -112,7 +109,7 @@ table 50013 "HISEquipment Check Entry"
                             if Confirm(txtConfResult) then
                                 Validate(Open, false)
                             else
-                                "Test Result" := 0;
+                                "Test Result" := HISEquipmentTestResults::Empty;
                         end else begin
                             Open := false;
                             Validate(Open);
@@ -154,17 +151,17 @@ table 50013 "HISEquipment Check Entry"
                         TestField(Date);
                         CreateNewTestEntry;
                     end else
-                        "Test Result" := 0;
+                        "Test Result" := HISEquipmentTestResults::Empty;
             end;
         }
         field(11; "Equipment No."; Code[20])
         {
             Caption = 'Equipment No.';
-            TableRelation = Equipment."Equipment No.";
+            TableRelation = HISEquipment."Equipment No.";
         }
         field(15; "Test Description"; Text[50])
         {
-            CalcFormula = Lookup("Equipment Test Type".Description WHERE(Code = FIELD("Test Type")));
+            CalcFormula = Lookup("HISEquipment Test Type".Description WHERE(Code = FIELD("Test Type")));
             Caption = 'Test Description';
             Editable = false;
             FieldClass = FlowField;
@@ -180,14 +177,14 @@ table 50013 "HISEquipment Check Entry"
         }
         field(30; Responsible; Code[20])
         {
-            CalcFormula = Lookup(Equipment.Responsible WHERE("Equipment No." = FIELD("Equipment No.")));
+            CalcFormula = Lookup(HISEquipment.Responsible WHERE("Equipment No." = FIELD("Equipment No.")));
             Caption = 'Responsible';
             Editable = false;
             FieldClass = FlowField;
         }
         field(31; "Responsible Name"; Text[100])
         {
-            CalcFormula = Lookup(Equipment."Responsible Name" WHERE("Equipment No." = FIELD("Equipment No.")));
+            CalcFormula = Lookup(HISEquipment."Responsible Name" WHERE("Equipment No." = FIELD("Equipment No.")));
             Caption = 'Responsible Name';
             Editable = false;
             FieldClass = FlowField;
@@ -217,7 +214,7 @@ table 50013 "HISEquipment Check Entry"
         //field(102; Type; Option)
         field(102; Type; enum HISEquipmentTypes)
         {
-            CalcFormula = Lookup(Equipment.Type WHERE("Equipment No." = FIELD("Equipment No.")));
+            CalcFormula = Lookup(HISEquipment.Type WHERE("Equipment No." = FIELD("Equipment No.")));
             Caption = 'Type';
             Editable = false;
             FieldClass = FlowField;
@@ -226,21 +223,21 @@ table 50013 "HISEquipment Check Entry"
         }
         field(103; "No."; Code[20])
         {
-            CalcFormula = Lookup(Equipment."No." WHERE("Equipment No." = FIELD("Equipment No.")));
+            CalcFormula = Lookup(HISEquipment."No." WHERE("Equipment No." = FIELD("Equipment No.")));
             Caption = 'No.';
             Editable = false;
             FieldClass = FlowField;
         }
         field(104; Description; Text[100])
         {
-            CalcFormula = Lookup(Equipment.Description WHERE("Equipment No." = FIELD("Equipment No.")));
+            CalcFormula = Lookup(HISEquipment.Description WHERE("Equipment No." = FIELD("Equipment No.")));
             Caption = 'Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(105; "Dimension Code"; Code[20])
         {
-            CalcFormula = Lookup(Equipment."Dimension Code" WHERE("Equipment No." = FIELD("Equipment No.")));
+            CalcFormula = Lookup(HISEquipment."Dimension Code" WHERE("Equipment No." = FIELD("Equipment No.")));
             Caption = 'Dimension Code';
             Editable = false;
             FieldClass = FlowField;
@@ -251,21 +248,21 @@ table 50013 "HISEquipment Check Entry"
         }
         field(200; Manufacturer; Text[50])
         {
-            CalcFormula = Lookup(Equipment.Manufacturer WHERE("Equipment No." = FIELD("Equipment No.")));
+            CalcFormula = Lookup(HISEquipment.Manufacturer WHERE("Equipment No." = FIELD("Equipment No.")));
             Caption = 'Manufacturer';
             Editable = false;
             FieldClass = FlowField;
         }
         field(201; Model; Text[30])
         {
-            CalcFormula = Lookup(Equipment.Model WHERE("Equipment No." = FIELD("Equipment No.")));
+            CalcFormula = Lookup(HISEquipment.Model WHERE("Equipment No." = FIELD("Equipment No.")));
             Caption = 'Model';
             Editable = false;
             FieldClass = FlowField;
         }
         field(202; "Serial No. Manufacturer"; Text[30])
         {
-            CalcFormula = Lookup(Equipment."Serial No. Manufacturer" WHERE("Equipment No." = FIELD("Equipment No.")));
+            CalcFormula = Lookup(HISEquipment."Serial No. Manufacturer" WHERE("Equipment No." = FIELD("Equipment No.")));
             Caption = 'Serial No. Manufacturer';
             Editable = false;
             FieldClass = FlowField;
@@ -299,7 +296,7 @@ table 50013 "HISEquipment Check Entry"
         }
         field(50038; "Supervisor No."; Code[20])
         {
-            CalcFormula = Lookup(Resource."Supervisor No." WHERE("No." = FIELD(Responsible)));
+            CalcFormula = Lookup(Resource."HISSupervisor No." WHERE("No." = FIELD(Responsible)));
             Caption = 'Supervisor No.';
             Editable = false;
             FieldClass = FlowField;
@@ -313,7 +310,7 @@ table 50013 "HISEquipment Check Entry"
         }
         field(50040; "Organizationally respons. Code"; Code[20])
         {
-            CalcFormula = Lookup(Resource."Organizationally respons. Code" WHERE("No." = FIELD(Responsible)));
+            CalcFormula = Lookup(Resource."HISOrganizationally respons. Code" WHERE("No." = FIELD(Responsible)));
             Caption = 'Organizationally respons. No.';
             Editable = false;
             FieldClass = FlowField;
@@ -327,14 +324,14 @@ table 50013 "HISEquipment Check Entry"
         }
         field(50042; "Blocked Since"; Date)
         {
-            CalcFormula = Lookup(Resource."Blocked Since" WHERE("No." = FIELD(Responsible)));
+            CalcFormula = Lookup(Resource."HISBlocked Since" WHERE("No." = FIELD(Responsible)));
             Caption = 'Blocked Since';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50043; "Current Location Code"; Code[20])
         {
-            CalcFormula = Lookup(Equipment."Location Code" WHERE("Equipment No." = FIELD("Equipment No.")));
+            CalcFormula = Lookup(HISEquipment."Location Code" WHERE("Equipment No." = FIELD("Equipment No.")));
             Caption = 'Current Location Code';
             FieldClass = FlowField;
             TableRelation = Location;
@@ -370,9 +367,9 @@ table 50013 "HISEquipment Check Entry"
     procedure CreateNewTestEntry()
     var
         EmptyDateFormula: DateFormula;
-        rEQEntry: Record "Equipment Check Entry";
-        EqTestType: Record "Equipment Test Type";
-        Eq: Record Equipment;
+        rEQEntry: Record "HISEquipment Check Entry";
+        EqTestType: Record "HISEquipment Test Type";
+        Eq: Record HISEquipment;
     begin
         Eq.Get("Equipment No.");
         rEQEntry.SetRange("Equipment No.", "Equipment No.");

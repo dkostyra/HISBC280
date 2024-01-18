@@ -14,7 +14,7 @@ page 50000 "HISTravel Expenses fix rate"
     InsertAllowed = false;
     PageType = ListPlus;
     SourceTable = "CRK Day Table";
-    SourceTableView = SORTING (Number, "Account No", "Part Account No");
+    SourceTableView = SORTING(Number, "Account No", "Part Account No");
 
     layout
     {
@@ -40,15 +40,9 @@ page 50000 "HISTravel Expenses fix rate"
                                 Error(Text001);
                     end;
                 }
-                field("Lodging fix rate"; "Lodging fix rate")
-                {
-                }
-                field("Lodging fix rate taxable"; "Lodging fix rate taxable")
-                {
-                }
-                field("Lodging fix rate taxed"; "Lodging fix rate taxed")
-                {
-                }
+                field("Lodging fix rate"; "Lodging fix rate") { }
+                field("Lodging fix rate taxable"; "Lodging fix rate taxable") { }
+                field("Lodging fix rate taxed"; "Lodging fix rate taxed") { }
             }
         }
     }
@@ -259,8 +253,7 @@ page 50000 "HISTravel Expenses fix rate"
         CostHotelEditable: Boolean;
         HotelDescriptionEditable: Boolean;
 
-    [Scope('Internal')]
-    procedure Parameter(Date1: Date; Date2: Date; AccountNo: Code[20]; TravelNo: Integer; TravelType: Code[20])
+    internal procedure Parameter(Date1: Date; Date2: Date; AccountNo: Code[20]; TravelNo: Integer; TravelType: Code[20])
     begin
 
         FromDate := Date1;
@@ -270,8 +263,7 @@ page 50000 "HISTravel Expenses fix rate"
         RANo := TravelType;
     end;
 
-    [Scope('Internal')]
-    procedure Berechnung(Wizard: Boolean)
+    internal procedure Berechnung(Wizard: Boolean)
     begin
         Frühstücksabzugberechnen;
         if (UntilDate <> 0D) and (FromDate <> 0D) then
@@ -530,8 +522,7 @@ page 50000 "HISTravel Expenses fix rate"
         NoAlt := No1;
     end;
 
-    [Scope('Internal')]
-    procedure Abspeichern()
+    internal procedure Abspeichern()
     var
         TELine2: Record "CRK Part Account Line";
         TELine4: Record "CRK Part Account Line";
@@ -1059,8 +1050,7 @@ page 50000 "HISTravel Expenses fix rate"
         //CRK712143_25 End
     end;
 
-    [Scope('Internal')]
-    procedure "Frühstücksabzugberechnen"()
+    internal procedure "Frühstücksabzugberechnen"()
     var
         TEVouchtype1: Record "CRK Voucher Type";
         TEVouchtype2: Record "CRK Voucher Type";
@@ -1085,8 +1075,7 @@ page 50000 "HISTravel Expenses fix rate"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure SetfieldstoEditable()
+    internal procedure SetfieldstoEditable()
     begin
         if Number = 1 then begin
             CostBreakfastEditable := true;
@@ -1109,8 +1098,7 @@ page 50000 "HISTravel Expenses fix rate"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure CalcLodgFixRateTaxedFromDayTable(CRKDayPar: Record "CRK Day Table"; CRKLinePar: Record "CRK Part Account Line")
+    internal procedure CalcLodgFixRateTaxedFromDayTable(CRKDayPar: Record "CRK Day Table"; CRKLinePar: Record "CRK Part Account Line")
     var
         CRKRateLoc: Record "CRK Rate";
         TaxfreeAmtLoc: Decimal;

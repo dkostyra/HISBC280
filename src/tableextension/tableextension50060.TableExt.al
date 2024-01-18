@@ -72,8 +72,8 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
         field(50000; "HISTotal Cost Amount"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Assembly Line"."Cost Amount" WHERE ("Document Type" = FIELD ("Document Type"),
-                                                                   "Document No." = FIELD ("No.")));
+            CalcFormula = Sum("Assembly Line"."Cost Amount" WHERE("Document Type" = FIELD("Document Type"),
+                                                                   "Document No." = FIELD("No.")));
             Caption = 'Total Cost Amount';
             Description = 'KVS001.stw';
             Editable = false;
@@ -81,8 +81,8 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
         }
         field(50001; "HISTotal Weight"; Decimal)
         {
-            CalcFormula = Sum ("Assembly Line"."Total Weight" WHERE ("Document Type" = FIELD ("Document Type"),
-                                                                    "Document No." = FIELD ("No.")));
+            CalcFormula = Sum("Assembly Line"."Total Weight" WHERE("Document Type" = FIELD("Document Type"),
+                                                                    "Document No." = FIELD("No.")));
             Caption = 'Total Weight';
             DecimalPlaces = 0 : 5;
             Description = 'KVS001.stw';
@@ -135,7 +135,7 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
         // HIS.DAKO++
         AssemblySparePart.SetRange("No.", "No.");
         AssemblySparePart.SetRange(Type, AssemblySparePart.Type::"Spare Part");
-        if AssemblySparePart.FindSet(true, false) then
+        if AssemblySparePart.FINDSET(TRUE) then
             repeat
                 AssemblySparePart."Total Quantity" := "Quantity to Assemble (Base)" * AssemblySparePart.Quantity;
                 AssemblySparePart.Modify;

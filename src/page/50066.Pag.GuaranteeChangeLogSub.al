@@ -10,9 +10,9 @@ page 50066 "HISGuarantee ChangeLog Sub"
     Caption = 'Change Log';
     PageType = ListPart;
     SourceTable = "Change Log Entry";
-    SourceTableView = SORTING ("Table No.", "Date and Time")
+    SourceTableView = SORTING("Table No.", "Date and Time")
                       ORDER(Descending)
-                      WHERE ("Table No." = CONST (50034));
+                      WHERE("Table No." = CONST(50034));
 
     layout
     {
@@ -20,18 +20,10 @@ page 50066 "HISGuarantee ChangeLog Sub"
         {
             repeater(Group)
             {
-                field("Date and Time"; "Date and Time")
-                {
-                }
-                field("User ID"; "User ID")
-                {
-                }
-                field("Field Caption"; "Field Caption")
-                {
-                }
-                field("Type of Change"; "Type of Change")
-                {
-                }
+                field("Date and Time"; "Date and Time") { }
+                field("User ID"; "User ID") { }
+                field("Field Caption"; "Field Caption") { }
+                field("Type of Change"; "Type of Change") { }
                 field("Old Value"; "Old Value")
                 {
                     Visible = false;

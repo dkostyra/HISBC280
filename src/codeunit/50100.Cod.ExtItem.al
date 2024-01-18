@@ -25,8 +25,7 @@ codeunit 50100 "HISExt. Item"
         CreateItemBarcode(Rec);
     end;
 
-    [Scope('Internal')]
-    procedure CreateItemBarcode(Item: Record Item)
+    internal procedure CreateItemBarcode(Item: Record Item)
     var
         InventorySetup: Record "Inventory Setup";
         rItemIdentifier: Record "Item Identifier";
@@ -85,8 +84,7 @@ codeunit 50100 "HISExt. Item"
     end;
 
     [EventSubscriber(ObjectType::Table, 27, 'OnAfterInsertEvent', '', false, false)]
-    [Scope('Internal')]
-    procedure CreateNo2AfterInsertItem(var Rec: Record Item; RunTrigger: Boolean)
+    internal procedure CreateNo2AfterInsertItem(var Rec: Record Item; RunTrigger: Boolean)
     begin
         // HIS.DAKO++
         if not RunTrigger then begin
@@ -98,8 +96,7 @@ codeunit 50100 "HISExt. Item"
     end;
 
     [EventSubscriber(ObjectType::Table, 27, 'OnAfterModifyEvent', '', false, false)]
-    [Scope('Internal')]
-    procedure CreateNo2OnModifyItem(var Rec: Record Item; var xRec: Record Item; RunTrigger: Boolean)
+    internal procedure CreateNo2OnModifyItem(var Rec: Record Item; var xRec: Record Item; RunTrigger: Boolean)
     begin
         // HIS.DAKO++
         if not RunTrigger then begin

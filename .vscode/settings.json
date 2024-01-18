@@ -11,5 +11,74 @@
   "CRS.FileNamePatternExtensions": "<ObjectNameShort>.<ObjectTypeShortPascalCase>.al",
   "CRS.ObjectNamePrefix": "HIS",
   "CRS.OnSaveAlFileAction":"DoNothing",
-  "CRS.RemovePrefixFromFilename": true
+  "CRS.RemovePrefixFromFilename": true,
+  
+    "alOutline.idReservationProvider": "ALObjectIdNinja",
+    "alOutline.enableCodeCopFixes": true,
+    "alOutline.addToolTipsToPageFields": false,
+    "alOutline.defaultDataClassification": "CustomerContent",
+    "alOutline.defaultAppArea": "All",
+    "alOutline.codeCleanupActions": [
+        "AddApplicationAreas",
+        "AddDataClassifications",
+        "AddEnumValuesCaptions",
+        "AddMissingParentheses",
+        "AddObjectCaptions",
+        "AddPageFieldCaptions",
+        "AddTableFieldCaptions",
+        "ConvertObjectIdsToNames",
+        "FixIdentifiersCase",
+        "FixKeywordsCase",
+        "FormatDocument",
+        "LockRemovedFieldCaptions",
+        "MakeFlowFieldsReadOnly",
+        "RefreshToolTips",
+        "RemoveBeginEnd",
+        "RemoveEmptyLines",
+        "RemoveEmptySections",
+        "RemoveEmptyTriggers",
+        "RemoveRedundantAppAreas",
+        "RemoveRedundantDataClassification",
+        "RemoveStrSubstNoFromError",
+        "RemoveUnusedVariables",
+        "RemoveWithStatements",
+        "SortCustomizations",
+        "SortPermissions",
+        "SortPermissionSetList",
+        "SortProperties",
+        "SortReportColumns",
+        "SortTableFields",
+        "SortVariables",
+        "TrimTrailingWhitespace",
+        "FormatDocument",
+        "RemoveEmptyLines"
+    ],
+    "alOutline.defaultAddPageFieldCaptionsSettings": {
+        "setActionGroupsCaptions": true,
+        "setActionsCaptions": true,
+        "setFieldsCaptions": false,
+        "setGroupsCaptions": false,
+        "setLabelsCaptions": true,
+        "setPartsCaptions": false,
+        "setRepeatersCaptions": false
+    },
+    "alOutline.defaultRemoveEmptySectionsSettings": {
+        "removeActionGroups": true,
+        "removeActions": true,
+        "ignoreComments": false
+    },
+    "alOutline.defaultRemoveEmptyTriggersSettings": {
+        "ignoreComments": false,
+        "removeSubscribers": false,
+        "removeTriggers": true
+    },
+    "alOutline.defaultRemoveUnusedVariablesSettings": {
+        "removeGlobalVariables": true,
+        "removeLocalMethodParameters": false,
+        "removeLocalVariables": true
+    },
+    "alOutline.reuseToolTipsFromDependencies": [
+        "Base Application",
+        "Application"
+    ],
 }

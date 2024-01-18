@@ -143,9 +143,7 @@ report 50021 "HISHIN - Sales Quote"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -1700,8 +1698,7 @@ report 50021 "HISHIN - Sales Quote"
         DocumentDispSingleInstance: Codeunit "Document Disp. SingleInstance";
         OutputMode: Option Default,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML;
 
-    [Scope('Internal')]
-    procedure InitializeRequest(NoOfCopiesFrom: Integer; ShowInternalInfoFrom: Boolean; ArchiveDocumentFrom: Boolean; LogInteractionFrom: Boolean; PrintFrom: Boolean)
+    internal procedure InitializeRequest(NoOfCopiesFrom: Integer; ShowInternalInfoFrom: Boolean; ArchiveDocumentFrom: Boolean; LogInteractionFrom: Boolean; PrintFrom: Boolean)
     begin
         NoOfCopies := NoOfCopiesFrom;
         ShowInternalInfo := ShowInternalInfoFrom;

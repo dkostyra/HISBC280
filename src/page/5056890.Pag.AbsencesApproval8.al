@@ -1898,7 +1898,7 @@ page 5056890 "HISAbsences Approval/8"
         GuStdServices: Codeunit "StandardServices/T";
         GuSoftTermServices: Codeunit "SoftTerminalServices/T";
         GfEmployeeList2: Page "Employee List Info 2/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrSetup2: Record "TempVision Setup Vol.2/T";
         GrUserLine: Record "User Line Vol.1/T";
         GrEmployee: Record "Employee/T";
@@ -1981,8 +1981,7 @@ page 5056890 "HISAbsences Approval/8"
         GbTimeAccount: Boolean;
         TgConstWORKFLOW: Label 'WORKFLOW';
 
-    [Scope('Internal')]
-    procedure Def(PcDefEmplNo: Code[20]; PrADAppl: Record "Absent Time Application/T")
+    internal procedure Def(PcDefEmplNo: Code[20]; PrADAppl: Record "Absent Time Application/T")
     begin
         GcDefEmplNo := PcDefEmplNo;
         GrATAppl := PrADAppl;
@@ -1992,8 +1991,7 @@ page 5056890 "HISAbsences Approval/8"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CapacityCheck(): Boolean
+    internal procedure CapacityCheck(): Boolean
     var
         LnmTarDays: array[370] of Decimal;
         LnmAbsDaye: array[370] of Decimal;
@@ -2049,8 +2047,7 @@ page 5056890 "HISAbsences Approval/8"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CalculateRemVac()
+    internal procedure CalculateRemVac()
     var
         LdBegActYear: Date;
         LdEndActYear: Date;
@@ -2125,8 +2122,7 @@ page 5056890 "HISAbsences Approval/8"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure LookupEmployee(PcEmplNo: Code[20]; PbStandIn: Boolean; PbSuperior: Boolean) RcEmplNo: Code[20]
+    internal procedure LookupEmployee(PcEmplNo: Code[20]; PbStandIn: Boolean; PbSuperior: Boolean) RcEmplNo: Code[20]
     var
         LiCount: Integer;
         LbFlag: Boolean;
@@ -2179,8 +2175,7 @@ page 5056890 "HISAbsences Approval/8"
         exit(RcEmplNo);
     end;
 
-    [Scope('Internal')]
-    procedure ReadEmployee(PcEmplNo: Code[20]; PbStandIn: Boolean; PbSuperior: Boolean): Boolean
+    internal procedure ReadEmployee(PcEmplNo: Code[20]; PbStandIn: Boolean; PbSuperior: Boolean): Boolean
     begin
         if PcEmplNo = '' then begin
             exit(false);
@@ -2208,8 +2203,7 @@ page 5056890 "HISAbsences Approval/8"
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure WorkFlowLineCheck()
+    internal procedure WorkFlowLineCheck()
     begin
         if "Stand-In No. 1" <> '' then begin
             if ("Stand-In No. 1" = "Stand-In No. 2") or

@@ -1,8 +1,8 @@
 table 50028 "HISEquipment Spare Part"
 {
     Caption = 'Spare Part';
-    DrillDownPageID = "Equipment Spare Parts";
-    LookupPageID = "Equipment Spare Parts";
+    DrillDownPageID = "HISEquipment Spare Parts";
+    LookupPageID = "HISEquipment Spare Parts";
 
     fields
     {
@@ -13,14 +13,14 @@ table 50028 "HISEquipment Spare Part"
         field(2; "Code"; Code[20])
         {
             Caption = 'Code';
-            TableRelation = "Equipment Spare Part".Code WHERE ("No." = CONST ('0'));
+            TableRelation = "HISEquipment Spare Part".Code WHERE("No." = CONST('0'));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
 
             trigger OnValidate()
             var
-                rSparePart: Record "Equipment Spare Part";
+                rSparePart: Record "HISEquipment Spare Part";
             begin
                 if rSparePart.Get(0, Code) then
                     Description := rSparePart.Description;

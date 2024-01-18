@@ -63,13 +63,13 @@ tableextension 50045 HIStableextension50045 extends "Requisition Line"
             Caption = 'Customer Reference';
             DataClassification = CustomerContent;
             Description = 'HIS146.DAKO';
-            TableRelation = "Customer Reference"."Customer Reference No.";
+            TableRelation = "HISCustomer Reference"."Customer Reference No.";
 
             trigger OnLookup()
             var
                 rJob: Record Job;
-                rCustRef: Record "Customer Reference";
-                fCustRef: Page "Customer References";
+                rCustRef: Record "HISCustomer Reference";
+                fCustRef: Page "HISCustomer References";
             begin
                 // HIS126.DAKO++
                 rJob.Get("KVSPSAJob No.");

@@ -19,15 +19,9 @@ page 50007 "aWF Puchase Comments FactBox"
         {
             repeater(Group)
             {
-                field("Date"; Date)
-                {
-                }
-                field("Workflow Code"; "Workflow Code")
-                {
-                }
-                field("Text"; Text)
-                {
-                }
+                field("Date"; Date) { }
+                field("Workflow Code"; "Workflow Code") { }
+                field("Text"; Text) { }
             }
         }
     }
@@ -46,8 +40,7 @@ page 50007 "aWF Puchase Comments FactBox"
         Text001: Label 'No Comments found for open Workflow To-Do''s.';
         NoteText: Text[250];
 
-    [Scope('Internal')]
-    procedure Loadrec(pPurchHeader: Record "Purchase Header")
+    internal procedure Loadrec(pPurchHeader: Record "Purchase Header")
     var
         AssignedtoRecordIDRelation: Record "aWF - Assigned to RecordID Rel";
         Workflow: Record "aWF - Workflow";
@@ -125,8 +118,7 @@ page 50007 "aWF Puchase Comments FactBox"
 
     end;
 
-    [Scope('Internal')]
-    procedure SetPurchHeader(pPurchHeader: Record "Purchase Header")
+    internal procedure SetPurchHeader(pPurchHeader: Record "Purchase Header")
     begin
         gPurchHeader := pPurchHeader;
     end;

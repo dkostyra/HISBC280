@@ -92,7 +92,7 @@ codeunit 50049 "HISGen. Consistency Checks"
             Reset;
             SetRange("Document Type", SalesHeaderVar."Document Type");
             SetRange("Document No.", SalesHeaderVar."No.");
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     CheckGlobalDim("Dimension Set ID", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", StrSubstNo('%1 %2', TableCaption, GetPosition(true)));
                 until Next = 0;
@@ -118,7 +118,7 @@ codeunit 50049 "HISGen. Consistency Checks"
             Reset;
             SetRange("Document Type", PurchaseHeaderVar."Document Type");
             SetRange("Document No.", PurchaseHeaderVar."No.");
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     CheckGlobalDim(
                       "Dimension Set ID", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code",

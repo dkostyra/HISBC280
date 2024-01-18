@@ -9,8 +9,8 @@ table 71158 "HISQuery Code"
 
     Caption = 'Query Code';
     DataCaptionFields = "Code";
-    DrillDownPageID = "Query Codes";
-    LookupPageID = "Query Codes";
+    DrillDownPageID = "HISQuery Codes";
+    LookupPageID = "HISQuery Codes";
 
     fields
     {

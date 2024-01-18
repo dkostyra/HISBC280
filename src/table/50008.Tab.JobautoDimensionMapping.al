@@ -1,12 +1,5 @@
 table 50008 "HISJob auto. Dimension Mapping"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-10  stw     825         Created
-
     Caption = 'Job automatic Dimension Mapping';
 
     fields
@@ -59,9 +52,9 @@ table 50008 "HISJob auto. Dimension Mapping"
                                 "Shortcut Dimension" := 8;
                             end;
                         else begin
-                                "Shortcut Dimension" := 0;
-                                Error(C_DimCodeNotValidErr, "Dimension Code", GLSetupLoc.TableCaption);
-                            end;
+                            "Shortcut Dimension" := 0;
+                            Error(C_DimCodeNotValidErr, "Dimension Code", GLSetupLoc.TableCaption);
+                        end;
                     end;
                 end;
             end;
@@ -74,20 +67,20 @@ table 50008 "HISJob auto. Dimension Mapping"
             MaxValue = 8;
             MinValue = 0;
         }
-        field(3; "Field Name Job"; Text[30])
+        field(3; "Field Name Job"; Text[80])
         {
-            CalcFormula = Lookup (Field."Field Caption" WHERE (TableNo = CONST (167),
-                                                              "No." = FIELD ("Field No. Job")));
+            CalcFormula = Lookup(Field."Field Caption" WHERE(TableNo = CONST(167),
+                                                              "No." = FIELD("Field No. Job")));
             Caption = 'Field Name Job';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = Field."Field Caption" WHERE (TableNo = CONST (167),
-                                                         "No." = FIELD ("Field No. Job"));
+            TableRelation = Field."Field Caption" WHERE(TableNo = CONST(167),
+                                                         "No." = FIELD("Field No. Job"));
         }
         field(4; "Field No. Job"; Integer)
         {
             Caption = 'Field No. Job';
-            TableRelation = Field."No." WHERE (TableNo = CONST (167));
+            TableRelation = Field."No." WHERE(TableNo = CONST(167));
 
             trigger OnLookup()
             begin
@@ -157,7 +150,7 @@ table 50008 "HISJob auto. Dimension Mapping"
         CounterLoc: Integer;
         FilterStrLoc: Text;
     begin
-        AllowedFieldsArr[1] := JobLoc.FieldNo("Job Type");
+        AllowedFieldsArr[1] := JobLoc.FieldNo("KVSPSAJob Type");
         AllowedFieldsArr[2] := JobLoc.FieldNo("Sell-to Country/Region Code");
 
         CounterLoc := 1;

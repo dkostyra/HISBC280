@@ -6,8 +6,7 @@ codeunit 5050293 "HISCRK Tax Calculation"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure TaxCalculationForAccount(pAccountNo: Code[20]; var pAllowance: Decimal; var pTaxFlat: Decimal; var pTaxNormal: Decimal; var pTempDetailedTaxBuffer: Record "CRK Posting Buffer" temporary)
+    internal procedure TaxCalculationForAccount(pAccountNo: Code[20]; var pAllowance: Decimal; var pTaxFlat: Decimal; var pTaxNormal: Decimal; var pTempDetailedTaxBuffer: Record "CRK Posting Buffer" temporary)
     var
         lPartAccountLine: Record "CRK Part Account Line";
         lPostedPartAccountLine: Record "CRK Posted Part Account Line";
@@ -64,8 +63,7 @@ codeunit 5050293 "HISCRK Tax Calculation"
         //pTaxNormal := lTaxNormalCache + lDifference2;
     end;
 
-    [Scope('Internal')]
-    procedure ReCalculation(pAccountNo: Code[20]; var pTaxFlatRecalculation: Decimal; var pTaxNormalRecalculation: Decimal; var pTaxFlatDifference: Decimal; var pTaxNormalDifference: Decimal; var pPayType1: Code[20]; var pPayType2: Code[20]; var pTax: Decimal; var pPayamount: Decimal)
+    internal procedure ReCalculation(pAccountNo: Code[20]; var pTaxFlatRecalculation: Decimal; var pTaxNormalRecalculation: Decimal; var pTaxFlatDifference: Decimal; var pTaxNormalDifference: Decimal; var pPayType1: Code[20]; var pPayType2: Code[20]; var pTax: Decimal; var pPayamount: Decimal)
     var
         lAccount: Record "CRK Account";
         lPartAccountLine: Record "CRK Part Account Line";
@@ -123,8 +121,7 @@ codeunit 5050293 "HISCRK Tax Calculation"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure FillTempTableWages(var Paymentamount: Decimal; var ProposedPayType: Code[20]; var Paytext: Text[50]; var PayEmployer: Code[20]; var JournalBatch: Code[20]; var "JobNo.": Code[20]; var Postdate: Date; var Temptablewages: Record "CRK Posting Buffer")
+    internal procedure FillTempTableWages(var Paymentamount: Decimal; var ProposedPayType: Code[20]; var Paytext: Text[50]; var PayEmployer: Code[20]; var JournalBatch: Code[20]; var "JobNo.": Code[20]; var Postdate: Date; var Temptablewages: Record "CRK Posting Buffer")
     var
         TESetup: Record "CRK Setup";
         Taxfree: Decimal;

@@ -8,8 +8,8 @@ table 50034 "HISGuarantee Statement"
     // 001         2022-02-28  HHX24   1596_03     Field 201 DC Description added
 
     Caption = 'Guarantee Statement';
-    DrillDownPageID = "Guarantee Statement List";
-    LookupPageID = "Guarantee Statement List";
+    DrillDownPageID = "HISGuarantee Statement List";
+    LookupPageID = "HISGuarantee Statement List";
 
     fields
     {
@@ -62,12 +62,12 @@ table 50034 "HISGuarantee Statement"
         field(5; Guarantor; Code[20])
         {
             Caption = 'Guarantor';
-            TableRelation = Guarantor."No.";
+            TableRelation = HISGuarantor."No.";
         }
         field(6; "Guarantee Type"; Code[20])
         {
             Caption = 'Guarantee Type';
-            TableRelation = "Guarantee Type".Code;
+            TableRelation = "HISGuarantee Type".Code;
         }
         field(7; "Order Value"; Decimal)
         {
@@ -217,7 +217,7 @@ table 50034 "HISGuarantee Statement"
         }
         field(90; "Guarantor Name"; Text[50])
         {
-            CalcFormula = Lookup(Guarantor.Name WHERE("No." = FIELD(Guarantor)));
+            CalcFormula = Lookup(HISGuarantor.Name WHERE("No." = FIELD(Guarantor)));
             Caption = 'Guarantor Name';
             Editable = false;
             FieldClass = FlowField;
@@ -266,8 +266,8 @@ table 50034 "HISGuarantee Statement"
     begin
         if "No." = '' then begin
             GLSetup.Get;
-            GLSetup.TestField("Guarantee Statement Nos.");
-            NoSeriesMgt.InitSeries(GLSetup."Guarantee Statement Nos.", xRec."No. Series", 0D, "No.", "No. Series");
+            GLSetup.TestField("HISGuarantee Statement Nos.");
+            NoSeriesMgt.InitSeries(GLSetup."HISGuarantee Statement Nos.", xRec."No. Series", 0D, "No.", "No. Series");
         end;
     end;
 
@@ -275,18 +275,17 @@ table 50034 "HISGuarantee Statement"
         NoSeriesMgt: Codeunit NoSeriesManagement;
         GLSetup: Record "General Ledger Setup";
 
-    [Scope('Internal')]
-    procedure AssistEdit(OldGStatement: Record "Guarantee Statement"): Boolean
+    internal procedure AssistEdit(OldGStatement: Record "HISGuarantee Statement"): Boolean
     var
-        GStatement: Record "Guarantee Statement";
+        GStatement: Record "HISGuarantee Statement";
     begin
         with GStatement do begin
             GStatement := Rec;
             GLSetup.Get;
-            GLSetup.TestField("Guarantee Statement Nos.");
-            if NoSeriesMgt.SelectSeries(GLSetup."Guarantee Statement Nos.", OldGStatement."No. Series", "No. Series") then begin
+            GLSetup.TestField("HISGuarantee Statement Nos.");
+            if NoSeriesMgt.SelectSeries(GLSetup."HISGuarantee Statement Nos.", OldGStatement."No. Series", "No. Series") then begin
                 GLSetup.Get;
-                GLSetup.TestField("Guarantee Statement Nos.");
+                GLSetup.TestField("HISGuarantee Statement Nos.");
                 NoSeriesMgt.SetSeries("No.");
                 Rec := GStatement;
                 exit(true);

@@ -76,7 +76,7 @@ page 67423 "HISSales Advance Credit Memo"
     PromotedActionCategories = 'New,Process,Report,Approve,Release,Posting,Prepare,Credit Memo,Request Approval';
     RefreshOnActivate = true;
     SourceTable = "Sales Header";
-    SourceTableView = WHERE ("Document Type" = FILTER ("Credit Memo"));
+    SourceTableView = WHERE("Document Type" = FILTER("Credit Memo"));
 
     layout
     {
@@ -271,7 +271,7 @@ page 67423 "HISSales Advance Credit Memo"
             part(SalesLines; "Sales Advance Cred.M. Subform")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Document No." = FIELD ("No.");
+                SubPageLink = "Document No." = FIELD("No.");
             }
             group("Credit Memo Details")
             {
@@ -343,9 +343,7 @@ page 67423 "HISSales Advance Credit Memo"
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Company Location Code"; "Company Location Code")
-                {
-                }
+                field("Company Location Code"; "Company Location Code") { }
             }
             group(Billing)
             {
@@ -447,43 +445,43 @@ page 67423 "HISSales Advance Credit Memo"
             part(Control1903720907; "Sales Hist. Sell-to FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Sell-to Customer No.");
+                SubPageLink = "No." = FIELD("Sell-to Customer No.");
                 Visible = false;
             }
             part(Control1907234507; "Sales Hist. Bill-to FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Sell-to Customer No.");
+                SubPageLink = "No." = FIELD("Sell-to Customer No.");
                 Visible = false;
             }
             part(Control1902018507; "Customer Statistics FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Bill-to Customer No.");
+                SubPageLink = "No." = FIELD("Bill-to Customer No.");
                 Visible = true;
             }
             part(Control1900316107; "Customer Details FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "No." = FIELD ("Sell-to Customer No.");
+                SubPageLink = "No." = FIELD("Sell-to Customer No.");
                 Visible = true;
             }
             part(Control1906127307; "Sales Line FactBox")
             {
                 ApplicationArea = KVSAZBase;
                 Provider = SalesLines;
-                SubPageLink = "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("Document No."),
-                              "Line No." = FIELD ("Line No.");
+                SubPageLink = "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("Document No."),
+                              "Line No." = FIELD("Line No.");
                 Visible = false;
             }
             part(Control1906354007; "Approval FactBox")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Table ID" = CONST (36),
-                              "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("No."),
-                              Status = CONST (Open);
+                SubPageLink = "Table ID" = CONST(36),
+                              "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("No."),
+                              Status = CONST(Open);
                 Visible = false;
             }
             systempart(Control1900383207; Links)
@@ -538,7 +536,7 @@ page 67423 "HISSales Advance Credit Memo"
                     Caption = 'Card';
                     Image = EditLines;
                     RunObject = Page "Customer Card";
-                    RunPageLink = "No." = FIELD ("Sell-to Customer No.");
+                    RunPageLink = "No." = FIELD("Sell-to Customer No.");
                     ShortCutKey = 'Shift+F7';
                 }
                 action("Co&mments")
@@ -547,8 +545,8 @@ page 67423 "HISSales Advance Credit Memo"
                     Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Sales Comment Sheet";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "No." = FIELD ("No.");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "No." = FIELD("No.");
                 }
                 action(Dimensions)
                 {
@@ -575,19 +573,17 @@ page 67423 "HISSales Advance Credit Memo"
                         ApprovalEntries.Run;
                     end;
                 }
-                separator(Action1140012)
-                {
-                }
+                separator(Action1140012) { }
                 action(SalesDocBeginningText)
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = '&Beginning Text';
                     Image = BeginningText;
                     RunObject = Page "Sales Document Text";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("Previous Text");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("Previous Text");
                 }
                 action(SalesDocEndingText)
                 {
@@ -595,10 +591,10 @@ page 67423 "HISSales Advance Credit Memo"
                     Caption = '&Ending Text';
                     Image = EndingText;
                     RunObject = Page "Sales Document Text";
-                    RunPageLink = "Document Type" = FIELD ("Document Type"),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("After Text");
+                    RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("After Text");
                 }
             }
         }
@@ -608,9 +604,7 @@ page 67423 "HISSales Advance Credit Memo"
             {
                 Caption = 'F&unctions';
                 Image = "Action";
-                separator(Action1113)
-                {
-                }
+                separator(Action1113) { }
                 action("Apply Entries")
                 {
                     ApplicationArea = KVSAZBase;
@@ -625,9 +619,7 @@ page 67423 "HISSales Advance Credit Memo"
                         CODEUNIT.Run(CODEUNIT::"Sales Header Apply", Rec);
                     end;
                 }
-                separator(Action1126)
-                {
-                }
+                separator(Action1126) { }
                 action("Copy Document")
                 {
                     ApplicationArea = KVSAZBase;
@@ -718,13 +710,11 @@ page 67423 "HISSales Advance Credit Memo"
                     Promoted = true;
                     PromotedCategory = Category4;
                     RunObject = Page "Approval Comments";
-                    RunPageLink = "Table ID" = CONST (36),
-                                  "Document Type" = FIELD ("Document Type"),
-                                  "Document No." = FIELD ("No.");
+                    RunPageLink = "Table ID" = CONST(36),
+                                  "Document Type" = FIELD("Document Type"),
+                                  "Document No." = FIELD("No.");
                 }
-                separator(Action1140003)
-                {
-                }
+                separator(Action1140003) { }
                 action("Re&lease")
                 {
                     ApplicationArea = KVSAZBase;
@@ -752,9 +742,7 @@ page 67423 "HISSales Advance Credit Memo"
                         ReleaseSalesDoc.PerformManualReopen(Rec);
                     end;
                 }
-                separator(Action5025854)
-                {
-                }
+                separator(Action5025854) { }
                 action("E&valuate Subtotals")
                 {
                     ApplicationArea = KVSAZBase;

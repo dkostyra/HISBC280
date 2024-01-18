@@ -230,26 +230,22 @@ page 67451 "Posted Sales AdvInv. Subform"
         [InDataSet]
         PrintBold: Boolean;
 
-    [Scope('Internal')]
-    procedure _ShowDimensions()
+    internal procedure _ShowDimensions()
     begin
         Rec.ShowDimensions;
     end;
 
-    [Scope('Internal')]
-    procedure ShowDimensions()
+    internal procedure ShowDimensions()
     begin
         Rec.ShowDimensions;
     end;
 
-    [Scope('Internal')]
-    procedure _ShowItemTrackingLines()
+    internal procedure _ShowItemTrackingLines()
     begin
         Rec.ShowItemTrackingLines;
     end;
 
-    [Scope('Internal')]
-    procedure ShowItemTrackingLines()
+    internal procedure ShowItemTrackingLines()
     begin
         Rec.ShowItemTrackingLines;
     end;
@@ -278,13 +274,11 @@ page 67451 "Posted Sales AdvInv. Subform"
         //stop psa02.rd
     end;
 
-    [Scope('Internal')]
-    procedure _KFW_()
+    internal procedure _KFW_()
     begin
     end;
 
-    [Scope('Internal')]
-    procedure ShowPostSalesDocText(positionPar: Option Beginning,Ending)
+    internal procedure ShowPostSalesDocText(positionPar: Option Beginning,Ending)
     begin
         // Start kfw05.MS
         SalesPostLib.ShowPostSalesDocTextLines(

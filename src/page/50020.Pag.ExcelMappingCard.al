@@ -17,12 +17,8 @@ page 50020 "HISExcel Mapping Card"
             group("Main Table")
             {
                 Caption = 'Haupttabelle';
-                field("Nr."; "Nr.")
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Nr."; "Nr.") { }
+                field(Description; Description) { }
                 field("Main Table No."; "Main Table No.")
                 {
 
@@ -35,8 +31,8 @@ page 50020 "HISExcel Mapping Card"
                         KeyRef: KeyRef;
                         KeyIndex: Integer;
                         j: Integer;
-                        ExMap: Record "Excel Mapping";
-                        ExHeader: Record "Excel Mapping Header";
+                        ExMap: Record "HISExcel Mapping";
+                        ExHeader: Record "HISExcel Mapping Header";
                         ViewFormula: Text[250];
                     begin
                         if "Main Table No." = 0 then
@@ -143,30 +139,14 @@ page 50020 "HISExcel Mapping Card"
 
                     end;
                 }
-                field("Main Table Description"; "Main Table Description")
-                {
-                }
-                field("Key Index"; "Key Index")
-                {
-                }
-                field("Key"; Key)
-                {
-                }
-                field("View Formula"; "View Formula")
-                {
-                }
-                field("Detail Table No."; "Detail Table No.")
-                {
-                }
-                field("New Tab per Record"; "New Tab per Record")
-                {
-                }
-                field("New Tab Main Field Ref."; "New Tab Main Field Ref.")
-                {
-                }
-                field(Status; Status)
-                {
-                }
+                field("Main Table Description"; "Main Table Description") { }
+                field("Key Index"; "Key Index") { }
+                field("Key"; Key) { }
+                field("View Formula"; "View Formula") { }
+                field("Detail Table No."; "Detail Table No.") { }
+                field("New Tab per Record"; "New Tab per Record") { }
+                field("New Tab Main Field Ref."; "New Tab Main Field Ref.") { }
+                field(Status; Status) { }
             }
             group("Filter and Integration")
             {
@@ -182,9 +162,7 @@ page 50020 "HISExcel Mapping Card"
                         CurrPage.Update;
                     end;
                 }
-                field("Parameter Field Name"; "Parameter Field Name")
-                {
-                }
+                field("Parameter Field Name"; "Parameter Field Name") { }
                 field("Parameter Field Value"; "Parameter Field Value")
                 {
                     ToolTip = '%1 for Header View Filter';
@@ -220,42 +198,20 @@ page 50020 "HISExcel Mapping Card"
                 {
                     ToolTip = '%7 for Header View Filter, %7 for Line View Filter';
                 }
-                field("Pre-Processing Codeunit"; "Pre-Processing Codeunit")
-                {
-                }
-                field("Post-Processing Codeunit"; "Post-Processing Codeunit")
-                {
-                }
-                field("Page ID"; "Page ID")
-                {
-                }
-                field(Company; Company)
-                {
-                }
+                field("Pre-Processing Codeunit"; "Pre-Processing Codeunit") { }
+                field("Post-Processing Codeunit"; "Post-Processing Codeunit") { }
+                field("Page ID"; "Page ID") { }
+                field(Company; Company) { }
             }
             group(Import)
             {
-                field("Import Only"; "Import Only")
-                {
-                }
-                field("Run Insert Trigger"; "Run Insert Trigger")
-                {
-                }
-                field("Delayed Insert"; "Delayed Insert")
-                {
-                }
-                field("First Data Row"; "First Data Row")
-                {
-                }
-                field("No Header Info"; "No Header Info")
-                {
-                }
-                field("Import Reference Column No."; "Import Reference Column No.")
-                {
-                }
-                field("Import Sheet Name"; "Import Sheet Name")
-                {
-                }
+                field("Import Only"; "Import Only") { }
+                field("Run Insert Trigger"; "Run Insert Trigger") { }
+                field("Delayed Insert"; "Delayed Insert") { }
+                field("First Data Row"; "First Data Row") { }
+                field("No Header Info"; "No Header Info") { }
+                field("Import Reference Column No."; "Import Reference Column No.") { }
+                field("Import Sheet Name"; "Import Sheet Name") { }
             }
             group("Main Fields")
             {
@@ -302,15 +258,9 @@ page 50020 "HISExcel Mapping Card"
                     LookupPageID = "Fields Lookup";
                     ToolTip = '%4 for Line View Filter';
                 }
-                field("Main Field 5 No."; "Main Field 5 No.")
-                {
-                }
-                field("Main Field 6 No."; "Main Field 6 No.")
-                {
-                }
-                field("Main Field 7 No."; "Main Field 7 No.")
-                {
-                }
+                field("Main Field 5 No."; "Main Field 5 No.") { }
+                field("Main Field 6 No."; "Main Field 6 No.") { }
+                field("Main Field 7 No."; "Main Field 7 No.") { }
                 field("Date Filter Field No."; "Date Filter Field No.")
                 {
                     DrillDownPageID = "Fields Lookup";
@@ -323,36 +273,22 @@ page 50020 "HISExcel Mapping Card"
                         CurrPage.Update;
                     end;
                 }
-                field("Main Field Name"; "Main Field Name")
-                {
-                }
-                field("Main Field 2 Name"; "Main Field 2 Name")
-                {
-                }
-                field("Main Field 3 Name"; "Main Field 3 Name")
-                {
-                }
+                field("Main Field Name"; "Main Field Name") { }
+                field("Main Field 2 Name"; "Main Field 2 Name") { }
+                field("Main Field 3 Name"; "Main Field 3 Name") { }
                 field("Main Field 4 Name"; "Main Field 4 Name")
                 {
                     Editable = false;
                 }
-                field("Main Field 5 Name"; "Main Field 5 Name")
-                {
-                }
-                field("Main Field 6 Name"; "Main Field 6 Name")
-                {
-                }
-                field("Main Field 7 Name"; "Main Field 7 Name")
-                {
-                }
-                field("Date Filter Field Name"; "Date Filter Field Name")
-                {
-                }
+                field("Main Field 5 Name"; "Main Field 5 Name") { }
+                field("Main Field 6 Name"; "Main Field 6 Name") { }
+                field("Main Field 7 Name"; "Main Field 7 Name") { }
+                field("Date Filter Field Name"; "Date Filter Field Name") { }
             }
             part("Field Mapping"; "Excel Mapping Subpage")
             {
                 Caption = 'Felder';
-                SubPageLink = "Report No." = FIELD ("Nr.");
+                SubPageLink = "Report No." = FIELD("Nr.");
             }
         }
     }
@@ -435,8 +371,8 @@ page 50020 "HISExcel Mapping Card"
                     var
                         irObject: Record "Object";
                         irFields: Record "Field";
-                        ExMap: Record "Excel Mapping";
-                        ExMap2: Record "Excel Mapping";
+                        ExMap: Record "HISExcel Mapping";
+                        ExMap2: Record "HISExcel Mapping";
                         pos: Integer;
                     begin
                         if "Main Table No." <> 0 then begin
@@ -480,7 +416,7 @@ page 50020 "HISExcel Mapping Card"
                     trigger OnAction()
                     var
                         xmlMapImEx: XMLport "Excel Mapping Definition ImEx";
-                        irExMapHeader: Record "Excel Mapping Header";
+                        irExMapHeader: Record "HISExcel Mapping Header";
                     begin
                         irExMapHeader.SetRange("Nr.", "Nr.");
                         xmlMapImEx.SetTableView(irExMapHeader);
@@ -494,7 +430,7 @@ page 50020 "HISExcel Mapping Card"
                     trigger OnAction()
                     var
                         xmlMapImEx: XMLport "Excel Mapping Definition ImEx";
-                        irExMapHeader: Record "Excel Mapping Header";
+                        irExMapHeader: Record "HISExcel Mapping Header";
                     begin
                         xmlMapImEx.Run;
                     end;
@@ -549,11 +485,11 @@ page 50020 "HISExcel Mapping Card"
 
     local procedure CopyMapping()
     var
-        SourceHeader: Record "Excel Mapping Header";
-        SourceLine: Record "Excel Mapping";
-        DestinationHeader: Record "Excel Mapping Header";
-        DestinationLine: Record "Excel Mapping";
-        fMappingList: Page "Excel Mapping List";
+        SourceHeader: Record "HISExcel Mapping Header";
+        SourceLine: Record "HISExcel Mapping";
+        DestinationHeader: Record "HISExcel Mapping Header";
+        DestinationLine: Record "HISExcel Mapping";
+        fMappingList: Page "HISExcel Mapping List";
     begin
         TestField("Nr.");
         TestField(Description, '');

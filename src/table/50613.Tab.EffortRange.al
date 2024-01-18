@@ -8,8 +8,8 @@ table 50613 "HISEffort Range"
     // 000 2021-11-11  stw     51,185       created
 
     Caption = 'Effort Range';
-    DrillDownPageID = "Effort Ranges";
-    LookupPageID = "Effort Ranges";
+    DrillDownPageID = "HISEffort Ranges";
+    LookupPageID = "HISEffort Ranges";
 
     fields
     {
@@ -49,7 +49,7 @@ table 50613 "HISEffort Range"
         PSAJobPSPLineLoc: Record "KVSPSAJobPSPLine";
     begin
         PSAJobPSPLineLoc.Reset;
-        PSAJobPSPLineLoc.SetRange("Effort Range Code", Code);
+        PSAJobPSPLineLoc.SetRange("HISEffort Range Code", Code);
         if not PSAJobPSPLineLoc.IsEmpty then begin
             Error(C_KVS_RecordUsedErr, TableCaption, Code);
         end;

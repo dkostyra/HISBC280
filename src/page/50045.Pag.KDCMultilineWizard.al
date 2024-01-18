@@ -210,8 +210,7 @@ page 50045 "HISKDC Multiline Wizard"
         AcrossPositions: Boolean;
         C_ShowExampleLbl: Label 'Show Examples';
 
-    [Scope('Internal')]
-    procedure SetParameter(TemplateFieldPar: Record "CDC Template Field"; DocValuePar: Record "CDC Document Value"; IsBelowMainLinePar: Boolean)
+    internal procedure SetParameter(TemplateFieldPar: Record "CDC Template Field"; DocValuePar: Record "CDC Document Value"; IsBelowMainLinePar: Boolean)
     begin
         TemplateField := TemplateFieldPar;
         DocValue := DocValuePar;
@@ -301,8 +300,8 @@ page 50045 "HISKDC Multiline Wizard"
                         end;
                     end;
                 else begin
-                        SetCurrentStep(CurrentStep - 1);
-                    end;
+                    SetCurrentStep(CurrentStep - 1);
+                end;
             end;
         end;
     end;

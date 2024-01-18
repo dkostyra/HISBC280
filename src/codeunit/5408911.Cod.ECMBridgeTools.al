@@ -25,8 +25,7 @@ codeunit 5408911 "HISECMBridge Tools"
     var
         Window: Dialog;
 
-    [Scope('Internal')]
-    procedure CopyDocuments(FromTenant: Text[250]; ToTenant: Text[250]; FieldmappingNoQuery: Integer)
+    internal procedure CopyDocuments(FromTenant: Text[250]; ToTenant: Text[250]; FieldmappingNoQuery: Integer)
     var
         SetupLoc: Record "ECMBridge Setup";
         ECMBridgeLoc: Codeunit ECMBridge;

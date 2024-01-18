@@ -25,22 +25,19 @@ codeunit 50503 "HISSingle Instance Mgt"
         JobNoSeries: Code[20];
         CheckAdvOnRecreateSalesLines: Boolean;
 
-    [Scope('Internal')]
-    procedure SetAllowUserJobStatusBudgetChange()
+    internal procedure SetAllowUserJobStatusBudgetChange()
     begin
         AllowUserJobStatusBudgetChange := true;
         AllowUserJobStatusBudgetChangeOn := CurrentDateTime;
     end;
 
-    [Scope('Internal')]
-    procedure ResetAllowUserJobStatusBudgetChange()
+    internal procedure ResetAllowUserJobStatusBudgetChange()
     begin
         AllowUserJobStatusBudgetChange := false;
         AllowUserJobStatusBudgetChangeOn := 0DT;
     end;
 
-    [Scope('Internal')]
-    procedure GetAllowUserJobStatusBudgetChange(): Boolean
+    internal procedure GetAllowUserJobStatusBudgetChange(): Boolean
     begin
         if AllowUserJobStatusBudgetChangeOn <> 0DT then begin
             if (CurrentDateTime - AllowUserJobStatusBudgetChangeOn) < 2000 then begin
@@ -50,8 +47,7 @@ codeunit 50503 "HISSingle Instance Mgt"
         exit(false);
     end;
 
-    [Scope('Internal')]
-    procedure SetSkipJobChecksForAdditionCalculation(SkipJobChecksForAdditionCalculationPar: Boolean)
+    internal procedure SetSkipJobChecksForAdditionCalculation(SkipJobChecksForAdditionCalculationPar: Boolean)
     begin
         SkipJobChecksForAdditionCalculation := SkipJobChecksForAdditionCalculationPar;
         if SkipJobChecksForAdditionCalculationPar then begin
@@ -61,8 +57,7 @@ codeunit 50503 "HISSingle Instance Mgt"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetSkipJobChecksForAdditionCalculation(): Boolean
+    internal procedure GetSkipJobChecksForAdditionCalculation(): Boolean
     begin
         if SkipJobChecksForAdditionCalculationDateTime = 0DT then begin
             exit(false);
@@ -73,40 +68,34 @@ codeunit 50503 "HISSingle Instance Mgt"
         exit(false);
     end;
 
-    [Scope('Internal')]
-    procedure SetSkipDCRecreationPurchLines(SetFlagPar: Boolean)
+    internal procedure SetSkipDCRecreationPurchLines(SetFlagPar: Boolean)
     begin
         SkipDCRecreationPurchLines := SetFlagPar;
     end;
 
-    [Scope('Internal')]
-    procedure GetSkipDCRecreationPurchLines(): Boolean
+    internal procedure GetSkipDCRecreationPurchLines(): Boolean
     begin
         exit(SkipDCRecreationPurchLines);
     end;
 
-    [Scope('Internal')]
-    procedure SetJobNoSeries(JobNoSeriesToSet: Code[20])
+    internal procedure SetJobNoSeries(JobNoSeriesToSet: Code[20])
     begin
         JobNoSeries := JobNoSeriesToSet;
     end;
 
-    [Scope('Internal')]
-    procedure GetJobNoSeries(): Code[20]
+    internal procedure GetJobNoSeries(): Code[20]
     begin
         exit(JobNoSeries);
     end;
 
-    [Scope('Internal')]
-    procedure SetCheckAdvOnRecreateSalesLines(CheckAdvOnRecreateSalesLineToSet: Boolean)
+    internal procedure SetCheckAdvOnRecreateSalesLines(CheckAdvOnRecreateSalesLineToSet: Boolean)
     begin
         // Start kvs001.sk
         CheckAdvOnRecreateSalesLines := CheckAdvOnRecreateSalesLineToSet;
         // Stop kvs001.sk
     end;
 
-    [Scope('Internal')]
-    procedure GetCheckAdvOnRecreateSalesLines(): Boolean
+    internal procedure GetCheckAdvOnRecreateSalesLines(): Boolean
     begin
         // Start kvs001.sk
         exit(CheckAdvOnRecreateSalesLines);

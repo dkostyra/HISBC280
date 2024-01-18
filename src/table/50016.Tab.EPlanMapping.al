@@ -17,9 +17,9 @@ table 50016 "HISEPlan Mapping"
             trigger OnValidate()
             begin
                 if Type = Type::Item then
-                    "Source Table No." := DATABASE::"EPlan Item Im-/Export";
+                    "Source Table No." := DATABASE::"HISEPlan Item Im-/Export";
                 if Type = Type::BOM then
-                    "Source Table No." := DATABASE::"EPlan BOM Import";
+                    "Source Table No." := DATABASE::"HISEPlan BOM Import";
             end;
         }
         field(3; "Field Index"; Integer)

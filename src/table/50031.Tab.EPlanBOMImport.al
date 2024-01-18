@@ -130,7 +130,7 @@ table 50031 "HISEPlan BOM Import"
         }
         field(152; "No. of Errors"; Integer)
         {
-            CalcFormula = Count("EPlan Log" WHERE(Type = CONST(Error),
+            CalcFormula = Count("HISEPlan Log" WHERE(Type = CONST(Error),
                                                    "Import Entry No." = FIELD("Entry No."),
                                                    "BOM No." = FILTER(<> '')));
             Caption = 'No. of Errors';
@@ -146,7 +146,7 @@ table 50031 "HISEPlan BOM Import"
         }
         field(155; "No. of Check Entries"; Integer)
         {
-            CalcFormula = Count("EPlan Log" WHERE("Import Entry No." = FIELD("Entry No."),
+            CalcFormula = Count("HISEPlan Log" WHERE("Import Entry No." = FIELD("Entry No."),
                                                    "BOM No." = FILTER(<> '')));
             Caption = 'No. of Check Entries';
             Editable = false;
@@ -299,7 +299,7 @@ table 50031 "HISEPlan BOM Import"
         }
         field(50022; "Last Error"; Text[250])
         {
-            CalcFormula = Max("EPlan Log".Description WHERE("Import Entry No." = FIELD("Entry No."),
+            CalcFormula = Max("HISEPlan Log".Description WHERE("Import Entry No." = FIELD("Entry No."),
                                                              Type = CONST(Error),
                                                              "BOM No." = FILTER(<> '')));
             Caption = 'Last Error';
@@ -324,10 +324,10 @@ table 50031 "HISEPlan BOM Import"
     begin
         // HIS336.DAKO++
         JobSetup.Get;
-        if JobSetup."Default Ship-to Job Address" then
+        if JobSetup."HISDefault Ship-to Job Address" then
             Validate("Ship-to Job Address", true);
-        if JobSetup."Default Vendor Job Budget" <> '' then begin
-            Validate("Ship-to Vendor No.", JobSetup."Default Vendor Job Budget");
+        if JobSetup."HISDefault Vendor Job Budget" <> '' then begin
+            Validate("Ship-to Vendor No.", JobSetup."HISDefault Vendor Job Budget");
             "Ship-to Job Address" := false;
         end;
         // HIS336.DAKO--
@@ -338,6 +338,6 @@ table 50031 "HISEPlan BOM Import"
     var
         ErrTakeOverQty: Label '%1 must not be negative.';
         JobSetup: Record "Jobs Setup";
-        ePlanMgt: Codeunit "EPlan Mgt";
+        ePlanMgt: Codeunit "HISEPlan Mgt";
 }
 

@@ -170,10 +170,10 @@ page 5056871 "HISWorkflow Card/8"
             {
                 ApplicationArea = All;
                 Caption = 'Workflow Sub';
-                SubPageLink = "Workflow No." = FIELD ("Workflow No."),
-                              Type = FIELD (Type),
-                              "Dimension Code" = FIELD ("Dimension Code"),
-                              "Dimension Value" = FIELD ("Dimension Value");
+                SubPageLink = "Workflow No." = FIELD("Workflow No."),
+                              Type = FIELD(Type),
+                              "Dimension Code" = FIELD("Dimension Code"),
+                              "Dimension Value" = FIELD("Dimension Value");
             }
         }
     }
@@ -321,8 +321,7 @@ page 5056871 "HISWorkflow Card/8"
         GiRecordCounter: Integer;
         TgError999: Label 'Modifying not allowed for this user';
 
-    [Scope('Internal')]
-    procedure EmplWorkflowLine8Create()
+    internal procedure EmplWorkflowLine8Create()
     begin
         if GrEmplWorkflowLine8.Find('-') then begin
             repeat

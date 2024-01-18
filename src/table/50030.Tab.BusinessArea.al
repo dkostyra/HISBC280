@@ -1,8 +1,8 @@
 table 50030 "HISBusiness Area"
 {
     Caption = 'Business Area';
-    DrillDownPageID = "Business Areas";
-    LookupPageID = "Business Areas";
+    DrillDownPageID = "HISBusiness Areas";
+    LookupPageID = "HISBusiness Areas";
 
     fields
     {

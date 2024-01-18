@@ -32,25 +32,15 @@ page 5408909 "HISECMBridge Schema Field"
             repeater(Control1000000000)
             {
                 ShowCaption = false;
-                field("Schema Type"; "Schema Type")
-                {
-                }
+                field("Schema Type"; "Schema Type") { }
                 field("Schema Name"; "Schema Name")
                 {
                     Visible = false;
                 }
-                field("No."; "No.")
-                {
-                }
-                field(Name; Name)
-                {
-                }
-                field(Type; Type)
-                {
-                }
-                field(Length; Length)
-                {
-                }
+                field("No."; "No.") { }
+                field(Name; Name) { }
+                field(Type; Type) { }
+                field(Length; Length) { }
             }
         }
     }

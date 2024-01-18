@@ -212,8 +212,7 @@ page 5056878 "HISEmployee Dimension Card/T"
         TgError998: Label 'Date invalid';
         TgError999: Label 'Modifying not allowed for this user';
 
-    [Scope('Internal')]
-    procedure NewLineNumber() RiLineNumber: Integer
+    internal procedure NewLineNumber() RiLineNumber: Integer
     begin
         RiLineNumber := 0;
         GrEmplWorkflowLine8.Reset;

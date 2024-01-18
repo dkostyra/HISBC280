@@ -61,33 +61,15 @@ report 50090 "HISItem Label"
             dataitem(PrintLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; Number)
-                {
-                }
-                column(No_Item; TempItem."No.")
-                {
-                }
-                column(Description_Item; TempItem.Description)
-                {
-                }
-                column(Description2_Item; TempItem."Description 2")
-                {
-                }
-                column(BinCode; BinContent."Bin Code")
-                {
-                }
-                column(NoBarcode; recTmpBlob.Blob)
-                {
-                }
-                column(ColumnNo; ColumnNo)
-                {
-                }
-                column(RowNo; RowNo)
-                {
-                }
-                column(GroupNo; GroupNo)
-                {
-                }
+                column(OutputNo; Number) { }
+                column(No_Item; TempItem."No.") { }
+                column(Description_Item; TempItem.Description) { }
+                column(Description2_Item; TempItem."Description 2") { }
+                column(BinCode; BinContent."Bin Code") { }
+                column(NoBarcode; recTmpBlob.Blob) { }
+                column(ColumnNo; ColumnNo) { }
+                column(RowNo; RowNo) { }
+                column(GroupNo; GroupNo) { }
 
                 trigger OnAfterGetRecord()
                 begin

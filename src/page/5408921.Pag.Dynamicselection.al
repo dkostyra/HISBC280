@@ -29,9 +29,7 @@ page 5408921 "HISDynamic selection"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field(Description; Description)
-                {
-                }
+                field(Description; Description) { }
             }
         }
     }

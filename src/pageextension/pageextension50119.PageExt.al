@@ -20,7 +20,7 @@ pageextension 50119 HISpageextension50119 extends "Purchase Order Archive Subfor
 
                 trigger OnAction()
                 var
-                    Equipment: Record Equipment;
+                    Equipment: Record HISEquipment;
                 begin
                     // HIS215.DAKO++
                     Equipment.InsertFromArchPurchOrder(Rec);

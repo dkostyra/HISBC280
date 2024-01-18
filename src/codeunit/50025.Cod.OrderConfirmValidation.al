@@ -82,7 +82,7 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         TemplateFieldLoc: Record "CDC Template Field";
         UnmatchedDCLineErrLoc: Label 'The captured document line %1 (%2: %3, %4: %5, %6: %7) could not be matched to any order position.';
     begin
-        if not TempDocumentLineVar.FindSet(false, false) then
+        if not TempDocumentLineVar.FINDSET(FALSE) then
             exit;
 
         PurchDocMatchLoc.SetRange("Document No.", DocumentVar."No.");
@@ -122,7 +122,7 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         PurchaseLineLoc.SetRange("Document Type", PurchaseLineLoc."Document Type"::Order);
         PurchaseLineLoc.SetFilter("Document No.", OrderNoFilterPar);
         PurchaseLineLoc.SetFilter(Quantity, '<>%1', 0);
-        if not PurchaseLineLoc.FindSet(false, false) then
+        if not PurchaseLineLoc.FINDSET(FALSE) then
             exit;
 
         PurchDocMatchLoc.SetRange("Purch. Doc. Type", PurchDocMatchLoc."Purch. Doc. Type"::Order);
@@ -147,7 +147,7 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         TemplateFieldLoc: Record "CDC Template Field";
     begin
         PurchDocMatchLoc.SetRange("Document No.", DocumentVar."No.");
-        if not PurchDocMatchLoc.FindSet(false, false) then
+        if not PurchDocMatchLoc.FINDSET(FALSE) then
             exit;
 
         TemplateFieldLoc.SetRange("Template No.", DocumentVar."Template No.");
@@ -158,7 +158,7 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         TemplateFieldLoc.FilterGroup(0);
 
         repeat
-            if not TemplateFieldLoc.FindSet(false, false) then
+            if not TemplateFieldLoc.FINDSET(FALSE) then
                 exit;
 
             repeat
@@ -178,11 +178,11 @@ codeunit 50025 "HISOrder Confirm. - Validation"
 
         PurchHeaderLoc.SetRange("Document Type", PurchHeaderLoc."Document Type"::Order);
         PurchHeaderLoc.SetFilter("No.", OrderNoFilterPar);
-        if not PurchHeaderLoc.FindSet(false, false) then
+        if not PurchHeaderLoc.FINDSET(FALSE) then
             exit;
 
         repeat
-            if not TemplateFieldLoc.FindSet(false, false) then
+            if not TemplateFieldLoc.FINDSET(FALSE) then
                 exit;
 
             repeat
@@ -415,8 +415,7 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         exit(ValuesMatchLoc::"Out of Tolerance");
     end;
 
-    [Scope('Internal')]
-    procedure GetLineCaptions(var DocumentVar: Record "CDC Document"; var FieldCaptionsVar: array[20] of Text[250])
+    internal procedure GetLineCaptions(var DocumentVar: Record "CDC Document"; var FieldCaptionsVar: array[20] of Text[250])
     var
         "Field": Record "CDC Template Field";
         Template: Record "CDC Template";

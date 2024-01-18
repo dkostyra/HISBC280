@@ -16,7 +16,7 @@ codeunit 50601 "Job Forecast Functions Detail"
     end;
 
     var
-        PSAJobBudgetLine: Record "PSA Job Budget Line";
+        PSAJobBudgetLine: Record "KVSPSA Job Budget Line";
         C_KVS_InternalError: Label 'Internal Error: Please check program code, field is not regarded at this place.';
         JobsSetup: Record "Jobs Setup";
         HasGotJobSetup: Boolean;
@@ -31,10 +31,10 @@ codeunit 50601 "Job Forecast Functions Detail"
         HasGotJobSetup := true;
     end;
 
-    local procedure TransferBudgetLines(var PSAJobPSPLineVar: Record "PSA Job PSP Line"; var JobForecastLineVar: Record "Job Forecast Line")
+    local procedure TransferBudgetLines(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine; var JobForecastLineVar: Record "KVSPSAJob Forecast Line")
     var
         JobForecastHeaderLoc: Record "Job Forecast Header";
-        PSAJobBudgetLineLoc: Record "PSA Job Budget Line";
+        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
         JobForecastDetailLineLoc: Record "Job Forecast Detail Line";
         LineNoLoc: Integer;
     begin
@@ -52,7 +52,7 @@ codeunit 50601 "Job Forecast Functions Detail"
           "Budget Sales Overhead (LCY)", "Budget Administr. Oh. (LCY)", "Budget Risk Overhead (LCY)", "Budget Interest Overhead (LCY)",
           "Usg. Overhead Level 1 (LCY)", "Usg. Overhead Level 2 (LCY)", "Usg. Total Cost with Oh. (LCY)",
           "Usg. Sales Overhead (LCY)", "Usg. Administration Oh. (LCY)", "Usg. Risk Overhead (LCY)", "Usg. Interest Overhead (LCY)");
-        if not PSAJobBudgetLineLoc.FindSet(false, false) then begin
+        if not PSAJobBudgetLineLoc.FINDSET(FALSE) then begin
             exit;
         end;
         LineNoLoc := 10000;
@@ -290,8 +290,8 @@ codeunit 50601 "Job Forecast Functions Detail"
             JobForecastDetailLineLoc.FieldNo("Sales Profit Expected"):
                 exit(JobForecastDetailLineLoc."Sales Profit EAC");
             else begin
-                    Error(C_KVS_InternalError);
-                end;
+                Error(C_KVS_InternalError);
+            end;
         end;
     end;
 
@@ -389,8 +389,8 @@ codeunit 50601 "Job Forecast Functions Detail"
                         exit(JobTimeLedgerEntryLoc."Total Cost (LCY)");
                     end;
                 else begin
-                        Error(C_KVS_InternalError);
-                    end;
+                    Error(C_KVS_InternalError);
+                end;
             end;
         end;
 
@@ -408,8 +408,8 @@ codeunit 50601 "Job Forecast Functions Detail"
                     FCHistDataLoc.SetFilter(Type, '%1|%2', FCHistDataLoc.Type::Item, FCHistDataLoc.Type::"G/L Account");
                 end;
             else begin
-                    Error(C_KVS_InternalError);
-                end;
+                Error(C_KVS_InternalError);
+            end;
         end;
 
         FCHistDataLoc.CalcSums("Amount (LCY)");
@@ -482,8 +482,7 @@ codeunit 50601 "Job Forecast Functions Detail"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CalculateFieldsIfForcastChange(var JobForecastDetailLineVar: Record "Job Forecast Detail Line")
+    internal procedure CalculateFieldsIfForcastChange(var JobForecastDetailLineVar: Record "Job Forecast Detail Line")
     begin
         with JobForecastDetailLineVar do begin
             "H EAC" :=
@@ -594,7 +593,7 @@ codeunit 50601 "Job Forecast Functions Detail"
             SetRange("Budget Line No.", JobForecastDetailLineVar."Budget Line No.");
             SetRange("Transfered into Job", false);
             SetRange("Correction of Entry No.", 0);
-            if not FindSet(false, false) then begin
+            if not FINDSET(FALSE) then begin
                 exit;
             end;
 
@@ -649,7 +648,7 @@ codeunit 50601 "Job Forecast Functions Detail"
             SetRange(Open, true);
             SetRange("Entry Type", "Entry Type"::Purchase);
             SetAutoCalcFields("Cost Amount (Expected)", "Cost Amount (Actual)");
-            if not FindSet(false, false) then begin
+            if not FINDSET(FALSE) then begin
                 exit;
             end;
             repeat
@@ -754,8 +753,7 @@ codeunit 50601 "Job Forecast Functions Detail"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure LookupCommitment(JobForecastDetailLinePar: Record "Job Forecast Detail Line"; FieldNoPar: Integer)
+    internal procedure LookupCommitment(JobForecastDetailLinePar: Record "Job Forecast Detail Line"; FieldNoPar: Integer)
     var
         FCHistDataLoc: Record "FC Hist. Data";
     begin
@@ -796,16 +794,15 @@ codeunit 50601 "Job Forecast Functions Detail"
                     end;
 
                 else begin
-                        exit;
-                    end;
+                    exit;
+                end;
             end;
 
             PAGE.RunModal(0, FCHistDataLoc);
         end;
     end;
 
-    [Scope('Internal')]
-    procedure LookupActual(JobForecastDetailLinePar: Record "Job Forecast Detail Line"; FieldNoPar: Integer)
+    internal procedure LookupActual(JobForecastDetailLinePar: Record "Job Forecast Detail Line"; FieldNoPar: Integer)
     var
         FCHistDataLoc: Record "FC Hist. Data";
     begin
@@ -841,10 +838,9 @@ codeunit 50601 "Job Forecast Functions Detail"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure LookupExpected(JobForecastDetailLinePar: Record "Job Forecast Detail Line")
+    internal procedure LookupExpected(JobForecastDetailLinePar: Record "Job Forecast Detail Line")
     var
-        PSAJobBudgetLineLoc: Record "PSA Job Budget Line";
+        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
     begin
         with PSAJobBudgetLineLoc do begin
             GetBudgetLine(JobForecastDetailLinePar);
@@ -854,8 +850,7 @@ codeunit 50601 "Job Forecast Functions Detail"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure OnValidateHForecast(var JobForecastDetailLineVar: Record "Job Forecast Detail Line")
+    internal procedure OnValidateHForecast(var JobForecastDetailLineVar: Record "Job Forecast Detail Line")
     var
         GLSetupLoc: Record "General Ledger Setup";
         UnitCostsLcyLoc: Decimal;
@@ -873,8 +868,7 @@ codeunit 50601 "Job Forecast Functions Detail"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetUnitCostLcyHForecast(JobForecastDetailLinePar: Record "Job Forecast Detail Line"): Decimal
+    internal procedure GetUnitCostLcyHForecast(JobForecastDetailLinePar: Record "Job Forecast Detail Line"): Decimal
     begin
         with PSAJobBudgetLine do begin
             if (JobForecastDetailLinePar."Job Forecast No." = '') or
@@ -912,13 +906,13 @@ codeunit 50601 "Job Forecast Functions Detail"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 5026100, 'OnBeforeInsertJobForecastLineFromPSPLine', '', false, false)]
-    local procedure TransferEffortRangeOnBeforeInsertJobForecastLineFromPSPLine(var JobForecastLineVar: Record "Job Forecast Line"; var PSAJobPSPLineVar: Record "PSA Job PSP Line")
+    local procedure TransferEffortRangeOnBeforeInsertJobForecastLineFromPSPLine(var JobForecastLineVar: Record "KVSPSAJob Forecast Line"; var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
     begin
         JobForecastLineVar."Effort Range Code" := PSAJobPSPLineVar."Effort Range Code";
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 5026100, 'OnAfterTransferedAllDataForJobForecastLineFromPSPLine', '', false, false)]
-    local procedure CreateBudgetlinesOnAfterTransferedAllDataForJobForecastLineFromPSPLine(var JobForecastLineVar: Record "Job Forecast Line"; var PSAJobPSPLineVar: Record "PSA Job PSP Line")
+    local procedure CreateBudgetlinesOnAfterTransferedAllDataForJobForecastLineFromPSPLine(var JobForecastLineVar: Record "KVSPSAJob Forecast Line"; var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
     begin
         TransferBudgetLines(PSAJobPSPLineVar, JobForecastLineVar);
     end;

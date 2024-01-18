@@ -109,8 +109,7 @@ page 5408927 HISArchivingManually
         SessionManager: Codeunit "ECMBridge Session Management";
         EcmBridgeSetup: Record "ECMBridge Setup";
 
-    [Scope('Internal')]
-    procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; DataPar: Text; IsDropzonePar: Boolean; FldMapNoPar: Integer)
+    internal procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; DataPar: Text; IsDropzonePar: Boolean; FldMapNoPar: Integer)
     begin
         TableID := ECMBridge.GetTableID(TableNamePar);
         RecPosition := RecPositionPar;
@@ -119,8 +118,7 @@ page 5408927 HISArchivingManually
         FldMapNo := FldMapNoPar;
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveActionManually()
+    internal procedure ArchiveActionManually()
     var
         RecRefLoc: RecordRef;
     begin
@@ -139,8 +137,7 @@ page 5408927 HISArchivingManually
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CheckArchiving(): Code[10]
+    internal procedure CheckArchiving(): Code[10]
     begin
         exit(CheckArchive);
     end;

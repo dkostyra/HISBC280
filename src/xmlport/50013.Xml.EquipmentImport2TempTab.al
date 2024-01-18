@@ -19,147 +19,53 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
             tableelement("Equipment Import"; "Equipment Import")
             {
                 XmlName = 'Equipment';
-                fieldelement(ID; "Equipment Import".ID)
-                {
-                }
-                fieldelement(PW; "Equipment Import".P_W)
-                {
-                }
-                fieldelement(WerzeugTyp; "Equipment Import".WerkzeugTyp)
-                {
-                }
-                fieldelement(Hersteller; "Equipment Import".Hersteller)
-                {
-                }
-                fieldelement(Herstellermodell; "Equipment Import".Herstellermodell)
-                {
-                }
-                fieldelement(SerNr; "Equipment Import".SerNr)
-                {
-                }
-                fieldelement(SerNrHersteller; "Equipment Import"."SerNr Hersteller")
-                {
-                }
-                fieldelement(Nettopreis; "Equipment Import".Nettopreis)
-                {
-                }
-                fieldelement(Verantwortlich; "Equipment Import".Verantwortlich)
-                {
-                }
-                fieldelement(Region; "Equipment Import".Region)
-                {
-                }
-                fieldelement(von; "Equipment Import".von)
-                {
-                }
-                fieldelement(bis; "Equipment Import".bis)
-                {
-                }
-                fieldelement(Kalibmodus; "Equipment Import".Kalibmodus)
-                {
-                }
-                fieldelement("VDEPrüfung"; "Equipment Import"."VDE Prüfung WZ")
-                {
-                }
-                fieldelement("NächsteVDEPrüfung"; "Equipment Import"."Nächste VDE Prüfung")
-                {
-                }
-                fieldelement("LetztePSAPrüfung"; "Equipment Import"."Letzte PSA Prüfung")
-                {
-                }
-                fieldelement("NächstePSAPrüfung"; "Equipment Import"."Nächste PSA Prüfung")
-                {
-                }
-                fieldelement(LetzteKalib; "Equipment Import"."Letzte Kalib")
-                {
-                }
-                fieldelement("NächsteKalib"; "Equipment Import"."Nächste Kalib")
-                {
-                }
-                fieldelement(PMStatusBerechnet; "Equipment Import"."PM Status berechnet")
-                {
-                }
-                fieldelement(PMStatus; "Equipment Import"."PM Status")
-                {
-                }
-                fieldelement(Bemerkung; "Equipment Import".Bemerkung)
-                {
-                }
-                fieldelement("Zubehör"; "Equipment Import"."Zubehör")
-                {
-                }
-                fieldelement(Beleg; "Equipment Import".Beleg)
-                {
-                }
-                fieldelement(BelegPfad; "Equipment Import"."Beleg Pfad")
-                {
-                }
-                fieldelement(BildPfad; "Equipment Import"."Bild Pfad")
-                {
-                }
-                fieldelement(BildDatei; "Equipment Import"."Bild Datei")
-                {
-                }
-                fieldelement(Verliehen; "Equipment Import".Verliehen)
-                {
-                }
-                fieldelement(Reparatur; "Equipment Import".Reparatur)
-                {
-                }
-                fieldelement(xBereich; "Equipment Import".xBereich)
-                {
-                }
-                fieldelement(xArt; "Equipment Import".xArt)
-                {
-                }
-                fieldelement(xTyp; "Equipment Import".xTyp)
-                {
-                }
-                fieldelement(xLfd; "Equipment Import".xLfdNr)
-                {
-                }
-                fieldelement(xSerNoAuto; "Equipment Import".xSerNoAuto)
-                {
-                }
-                fieldelement(Pfad2; "Equipment Import".Pfad2)
-                {
-                }
-                fieldelement(Dateiname2; "Equipment Import".Dateiname2)
-                {
-                }
-                fieldelement(Pfad3; "Equipment Import".Pfad3)
-                {
-                }
-                fieldelement(Dateiname3; "Equipment Import".Dateiname3)
-                {
-                }
-                fieldelement(Bereichsname; "Equipment Import".Bereichsname)
-                {
-                }
-                fieldelement(BelegDateiname; "Equipment Import"."Beleg Dateiname")
-                {
-                }
-                fieldelement(Aufbewahrungsort; "Equipment Import".Aufbewahrungsort)
-                {
-                }
-                fieldelement(Angelegt; "Equipment Import".Angelegt)
-                {
-                }
-                fieldelement(NurInterneMessungen; "Equipment Import".NurInterneMessung)
-                {
-                }
-                fieldelement(Beleg2; "Equipment Import".Beleg2)
-                {
-                }
-                fieldelement(BemerkungVDE; "Equipment Import"."Bemerkung VDE")
-                {
-                }
-                fieldelement(BemerkungPSA; "Equipment Import"."Bemerkung PSA")
-                {
-                }
-                fieldelement(BemerkungKalib; "Equipment Import"."Bemerkung Kalib")
-                {
-                }
+                fieldelement(ID; "Equipment Import".ID) { }
+                fieldelement(PW; "Equipment Import".P_W) { }
+                fieldelement(WerzeugTyp; "Equipment Import".WerkzeugTyp) { }
+                fieldelement(Hersteller; "Equipment Import".Hersteller) { }
+                fieldelement(Herstellermodell; "Equipment Import".Herstellermodell) { }
+                fieldelement(SerNr; "Equipment Import".SerNr) { }
+                fieldelement(SerNrHersteller; "Equipment Import"."SerNr Hersteller") { }
+                fieldelement(Nettopreis; "Equipment Import".Nettopreis) { }
+                fieldelement(Verantwortlich; "Equipment Import".Verantwortlich) { }
+                fieldelement(Region; "Equipment Import".Region) { }
+                fieldelement(von; "Equipment Import".von) { }
+                fieldelement(bis; "Equipment Import".bis) { }
+                fieldelement(Kalibmodus; "Equipment Import".Kalibmodus) { }
+                fieldelement("VDEPrüfung"; "Equipment Import"."VDE Prüfung WZ") { }
+                fieldelement("NächsteVDEPrüfung"; "Equipment Import"."Nächste VDE Prüfung") { }
+                fieldelement("LetztePSAPrüfung"; "Equipment Import"."Letzte PSA Prüfung") { }
+                fieldelement("NächstePSAPrüfung"; "Equipment Import"."Nächste PSA Prüfung") { }
+                fieldelement(LetzteKalib; "Equipment Import"."Letzte Kalib") { }
+                fieldelement("NächsteKalib"; "Equipment Import"."Nächste Kalib") { }
+                fieldelement(PMStatusBerechnet; "Equipment Import"."PM Status berechnet") { }
+                fieldelement(PMStatus; "Equipment Import"."PM Status") { }
+                fieldelement(Bemerkung; "Equipment Import".Bemerkung) { }
+                fieldelement("Zubehör"; "Equipment Import"."Zubehör") { }
+                fieldelement(Beleg; "Equipment Import".Beleg) { }
+                fieldelement(BelegPfad; "Equipment Import"."Beleg Pfad") { }
+                fieldelement(BildPfad; "Equipment Import"."Bild Pfad") { }
+                fieldelement(BildDatei; "Equipment Import"."Bild Datei") { }
+                fieldelement(Verliehen; "Equipment Import".Verliehen) { }
+                fieldelement(Reparatur; "Equipment Import".Reparatur) { }
+                fieldelement(xBereich; "Equipment Import".xBereich) { }
+                fieldelement(xArt; "Equipment Import".xArt) { }
+                fieldelement(xTyp; "Equipment Import".xTyp) { }
+                fieldelement(xLfd; "Equipment Import".xLfdNr) { }
+                fieldelement(xSerNoAuto; "Equipment Import".xSerNoAuto) { }
+                fieldelement(Pfad2; "Equipment Import".Pfad2) { }
+                fieldelement(Dateiname2; "Equipment Import".Dateiname2) { }
+                fieldelement(Pfad3; "Equipment Import".Pfad3) { }
+                fieldelement(Dateiname3; "Equipment Import".Dateiname3) { }
+                fieldelement(Bereichsname; "Equipment Import".Bereichsname) { }
+                fieldelement(BelegDateiname; "Equipment Import"."Beleg Dateiname") { }
+                fieldelement(Aufbewahrungsort; "Equipment Import".Aufbewahrungsort) { }
+                fieldelement(Angelegt; "Equipment Import".Angelegt) { }
+                fieldelement(NurInterneMessungen; "Equipment Import".NurInterneMessung) { }
+                fieldelement(Beleg2; "Equipment Import".Beleg2) { }
+                fieldelement(BemerkungVDE; "Equipment Import"."Bemerkung VDE") { }
+                fieldelement(BemerkungPSA; "Equipment Import"."Bemerkung PSA") { }
+                fieldelement(BemerkungKalib; "Equipment Import"."Bemerkung Kalib") { }
             }
         }
     }
@@ -183,8 +89,8 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
 
     local procedure CreateEquipment()
     var
-        rEq: Record Equipment;
-        rEqEntry: Record "Equipment Check Entry";
+        rEq: Record HISEquipment;
+        rEqEntry: Record "HISEquipment Check Entry";
         rImport: Record "Equipment Import";
         tTestType: Text[20];
         tDate: Text[20];

@@ -7,16 +7,16 @@ report 50072 "HISAdd Resources To Inventory"
     {
         dataitem(Equipment; Equipment)
         {
-            DataItemTableView = WHERE (Type = CONST (Document));
+            DataItemTableView = WHERE(Type = CONST(Document));
             RequestFilterFields = "Equipment No.";
             dataitem(Resource; Resource)
             {
-                DataItemTableView = WHERE (Blocked = CONST (false), Type = CONST (Person));
+                DataItemTableView = WHERE(Blocked = CONST(false), Type = CONST(Person));
                 RequestFilterFields = "No.";
 
                 trigger OnAfterGetRecord()
                 var
-                    irEqEntry: Record "Equipment Check Entry";
+                    irEqEntry: Record "HISEquipment Check Entry";
                 begin
                     irEqEntry.SetRange("Equipment No.", Equipment."Equipment No.");
                     irEqEntry.SetRange("Test Responsibility", Resource."No.");
@@ -70,11 +70,10 @@ report 50072 "HISAdd Resources To Inventory"
     end;
 
     var
-        TestType: Record "Equipment Test Type";
+        TestType: Record "HISEquipment Test Type";
         ManualMode: Boolean;
 
-    [Scope('Internal')]
-    procedure SetManualMode()
+    internal procedure SetManualMode()
     begin
         ManualMode := true;
     end;

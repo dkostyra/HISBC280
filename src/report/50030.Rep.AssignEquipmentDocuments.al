@@ -7,13 +7,13 @@ report 50030 "HISAssign Equipment Documents"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING (Number) WHERE (Number = CONST (1));
+            DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
 
             trigger OnAfterGetRecord()
             var
                 File: File;
                 Files: Record File;
-                Equip: Record Equipment;
+                Equip: Record HISEquipment;
                 RecPos: Text;
                 FieldMapNo: Integer;
                 RecRef: RecordRef;
@@ -115,8 +115,7 @@ report 50030 "HISAssign Equipment Documents"
         exit(0);
     end;
 
-    [Scope('Internal')]
-    procedure SetInitModus()
+    internal procedure SetInitModus()
     begin
         InitModus := true;
     end;
@@ -126,7 +125,7 @@ report 50030 "HISAssign Equipment Documents"
         EqImport: Record "Equipment Import";
         File: File;
         Files: Record File;
-        Equip: Record Equipment;
+        Equip: Record HISEquipment;
         RecPos: Text;
         FieldMapNo: Integer;
         RecRef: RecordRef;
@@ -199,7 +198,7 @@ report 50030 "HISAssign Equipment Documents"
         RecRef: RecordRef;
         MyPath: Text[250];
         MyInt: Integer;
-        Equip: Record Equipment;
+        Equip: Record HISEquipment;
     begin
         ServerFilename := FileMgt.UploadFileSilent(pFilename);
         Evaluate(MyInt, pID);

@@ -4,8 +4,8 @@ table 50002 "HISCustomer Reference"
     // 002 KT1477 DAKO 2021-03-08 Job No. added to Primary Key
 
     Caption = 'Customer Reference';
-    DrillDownPageID = "Customer References";
-    LookupPageID = "Customer References";
+    DrillDownPageID = "HISCustomer References";
+    LookupPageID = "HISCustomer References";
 
     fields
     {
@@ -108,7 +108,7 @@ table 50002 "HISCustomer Reference"
         BudgetLine: Record "KVSPSA Job Budget Line";
         ErrText001: Label 'Customer Reference is already used in %1 %2.';
     begin
-        PSPLine.SetRange("Customer Reference", xRec."Customer Reference No.");
+        PSPLine.SetRange("HISCustomer Reference", xRec."Customer Reference No.");
         // HIS198.DAKO++
         PSPLine.SetRange("Job No.", "Job No.");
         // HIS198.DAKO--
@@ -120,7 +120,7 @@ table 50002 "HISCustomer Reference"
         // HIS198.DAKO--
         if AdvLine.FindFirst then
             Error(ErrText001, AdvLine.TableCaption, AdvLine.GetPosition);
-        BudgetLine.SetRange("Customer Reference", xRec."Customer Reference No.");
+        BudgetLine.SetRange("HISCustomer Reference", xRec."Customer Reference No.");
         // HIS198.DAKO++
         BudgetLine.SetRange("Job No.", "Job No.");
         // HIS198.DAKO
@@ -131,7 +131,7 @@ table 50002 "HISCustomer Reference"
 
     local procedure OnInsertCustRef()
     var
-        irCustRef: Record "Customer Reference";
+        irCustRef: Record "HISCustomer Reference";
     begin
         // HIS198.dako++
         TestField("Job No.");

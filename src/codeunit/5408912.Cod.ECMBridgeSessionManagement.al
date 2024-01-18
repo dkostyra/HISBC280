@@ -39,32 +39,28 @@ codeunit 5408912 "ECMBridge Session Management"
         IsPreview: Boolean;
         WorkNo: Text;
 
-    [Scope('Internal')]
-    procedure CreateSession(): Text
+    internal procedure CreateSession(): Text
     begin
         if ClientSessionIdClient = '' then
             ClientSessionIdClient := ClientFactoryClient.CreateSession();
         exit(ClientSessionIdClient);
     end;
 
-    [Scope('Internal')]
-    procedure CloseSession()
+    internal procedure CloseSession()
     begin
         if ClientSessionIdClient <> '' then
             ClientFactoryClient.CloseSession(ClientSessionIdClient);
         ClientSessionIdClient := '';
     end;
 
-    [Scope('Internal')]
-    procedure CreateSessionServer(): Text
+    internal procedure CreateSessionServer(): Text
     begin
         if ClientSessionIdServer = '' then
             ClientSessionIdServer := ClientFactoryServer.CreateSession();
         exit(ClientSessionIdServer);
     end;
 
-    [Scope('Internal')]
-    procedure CloseSessionServer()
+    internal procedure CloseSessionServer()
     begin
         if ClientSessionIdServer <> '' then
             ClientFactoryServer.CloseSession(ClientSessionIdServer);
@@ -75,34 +71,29 @@ codeunit 5408912 "ECMBridge Session Management"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure SetPreview(IsPreviewPar: Boolean)
+    internal procedure SetPreview(IsPreviewPar: Boolean)
     begin
         IsPreview := IsPreviewPar;
     end;
 
-    [Scope('Internal')]
-    procedure GetPreview(): Boolean
+    internal procedure GetPreview(): Boolean
     begin
         exit(IsPreview);
     end;
 
-    [Scope('Internal')]
-    procedure AddWorkNo(No: Text[50])
+    internal procedure AddWorkNo(No: Text[50])
     begin
         if WorkNo <> '' then
             WorkNo += ';';
         WorkNo += No;
     end;
 
-    [Scope('Internal')]
-    procedure GetWorkNo(): Text
+    internal procedure GetWorkNo(): Text
     begin
         exit(WorkNo);
     end;
 
-    [Scope('Internal')]
-    procedure ClearWorkNo()
+    internal procedure ClearWorkNo()
     begin
         WorkNo := ''
     end;

@@ -11,7 +11,7 @@ report 50051 "HISSet Audit Mandatory"
     {
         dataitem("Purchase Header"; "Purchase Header")
         {
-            DataItemTableView = SORTING("Document Type", "No.") ORDER(Ascending) WHERE("Document Type" = CONST(Invoice), "Finish Entry" = CONST(true), "Audit mandatory" = CONST(false), "aWF - Project No." = FILTER(<> ''));
+            DataItemTableView = SORTING("Document Type", "No.") ORDER(Ascending) WHERE("Document Type" = CONST(Invoice), HISFinishEntry = CONST(true), "Audit mandatory" = CONST(false), "aWF - Project No." = FILTER(<> ''));
 
             trigger OnAfterGetRecord()
             var
@@ -79,7 +79,7 @@ report 50051 "HISSet Audit Mandatory"
     }
 
     var
-        AuditSeq: Record "Audit Sequence Setup";
+        AuditSeq: Record "HISAudit Sequence Setup";
         AuditHeader: Record "HISAudit Header";
         HISMgt: Codeunit "HIS Management";
 

@@ -21,7 +21,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         OutlineAgreement: Record "Outline Agreement";
         JobJournalTemplate: Record "Job Journal Template";
         JobJournalBatch: Record "Job Journal Batch";
-        PSAJobPSPLine: Record "PSA Job PSP Line";
+        PSAJobPSPLine: Record KVSPSAJobPSPLine;
         C_KVS_NoAccrualWorkPackageFoundErr: Label 'In Job %1 no active PSP line has been found, which could be used for accrual postings. The used filter was %2.';
         NoSeriesMgt: Codeunit NoSeriesManagement;
         C_KVS_DeAccrualBeforeCompletingQst: Label 'For Job %1 accrual postings (%2) exist. Do you want to complete the job nonetheless?';
@@ -29,8 +29,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         C_KVS_OnlyAccrualsErr: Label 'You are only allowed to post on Work package %1 with g/l Account %2.';
         C_KVS_TransactionStoppedErr: Label 'Process cancelled.';
 
-    [Scope('Internal')]
-    procedure InsertAccrualForJob(JobNoPar: Code[20]): Boolean
+    internal procedure InsertAccrualForJob(JobNoPar: Code[20]): Boolean
     var
         ExistingAccrualsLoc: Decimal;
         InvoicedAmountLoc: Decimal;
@@ -62,8 +61,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure DeAccrualForJob(JobNoPar: Code[20]): Boolean
+    internal procedure DeAccrualForJob(JobNoPar: Code[20]): Boolean
     var
         ExistingAccrualsLoc: Decimal;
     begin
@@ -222,8 +220,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         end;
     end;
 
-    [Scope('Internal')]
-    procedure OpenJobJnl()
+    internal procedure OpenJobJnl()
     var
         JobJournalLineLoc: Record "Job Journal Line";
     begin
@@ -236,8 +233,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         PAGE.Run(PAGE::"Job Journal", JobJournalLineLoc);
     end;
 
-    [Scope('Internal')]
-    procedure CheckJobJnlLineAccrualWPPosting(var JobJournalLineVar: Record "Job Journal Line")
+    internal procedure CheckJobJnlLineAccrualWPPosting(var JobJournalLineVar: Record "Job Journal Line")
     begin
         OutlineAgreementSetup.Get;
         if (OutlineAgreementSetup."Bonus Accrual G/L Account No." = '') or
@@ -260,7 +256,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnAfterModifyEvent', '', false, false)]
-    local procedure UpdateOutlineAgreementBonusBudgetAfterModifyPSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; RunTrigger: Boolean)
+    local procedure UpdateOutlineAgreementBonusBudgetAfterModifyPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then begin
             exit;
@@ -270,7 +266,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnAfterModifyEvent', '', false, false)]
-    local procedure UpdateOutlineAgreementBonusBudgetAfterDeletePSPLine(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; RunTrigger: Boolean)
+    local procedure UpdateOutlineAgreementBonusBudgetAfterDeletePSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then begin
             exit;
@@ -278,11 +274,11 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         UpdateOutlineAgreementBonus(Rec);
     end;
 
-    local procedure UpdateOutlineAgreementBonus(var PSAJobPSPLineVar: Record "PSA Job PSP Line")
+    local procedure UpdateOutlineAgreementBonus(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
     var
         OutlineAgreementLoc: Record "Outline Agreement";
         JobLoc: Record Job;
-        BonusPSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        BonusPSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
         SalesAmtForOutlineAgreementLoc: Decimal;
         BonusAmtLoc: Decimal;
     begin
@@ -327,9 +323,9 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         BonusPSAJobPSPLineLoc.Modify(false);
     end;
 
-    local procedure GetSalesAmtForOutlineAgreement(var PSAJobPSPLineVar: Record "PSA Job PSP Line"): Decimal
+    local procedure GetSalesAmtForOutlineAgreement(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Decimal
     var
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         with PSAJobPSPLineLoc do begin
             Reset;
@@ -344,7 +340,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         end;
     end;
 
-    local procedure GetBonusLine(var SourcePSAJobPSPLineVar: Record "PSA Job PSP Line"; var BonusPSAJobPSPLineVar: Record "PSA Job PSP Line"): Boolean
+    local procedure GetBonusLine(var SourcePSAJobPSPLineVar: Record KVSPSAJobPSPLine; var BonusPSAJobPSPLineVar: Record KVSPSAJobPSPLine): Boolean
     begin
         with BonusPSAJobPSPLineVar do begin
             Reset;

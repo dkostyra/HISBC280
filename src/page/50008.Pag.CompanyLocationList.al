@@ -20,12 +20,8 @@ page 50008 "HISCompany Location List"
             repeater(Control50005)
             {
                 ShowCaption = false;
-                field("Code"; Code)
-                {
-                }
-                field(Name; Name)
-                {
-                }
+                field("Code"; Code) { }
+                field(Name; Name) { }
                 field(Address; Address)
                 {
                     Visible = false;

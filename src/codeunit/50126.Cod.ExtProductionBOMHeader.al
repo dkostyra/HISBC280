@@ -21,8 +21,7 @@ codeunit 50126 "HISExt. Production BOM Header"
     begin
     end;
 
-    [Scope('Internal')]
-    procedure UpdateUnitPriceAndWeightInBOMLine(var ProductionBOMHeaderVar: Record "Production BOM Header")
+    internal procedure UpdateUnitPriceAndWeightInBOMLine(var ProductionBOMHeaderVar: Record "Production BOM Header")
     var
         ProdBOMHeaderLoc: Record "Production BOM Header";
         ProdBOMLineLoc: Record "Production BOM Line";
@@ -53,8 +52,7 @@ codeunit 50126 "HISExt. Production BOM Header"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure UpdateDescriptionInBOMLine(var ProductionBOMHeaderVar: Record "Production BOM Header")
+    internal procedure UpdateDescriptionInBOMLine(var ProductionBOMHeaderVar: Record "Production BOM Header")
     var
         ProdBOMHeaderLoc: Record "Production BOM Header";
         ProdBOMLineLoc: Record "Production BOM Line";

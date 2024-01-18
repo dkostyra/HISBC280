@@ -11,7 +11,7 @@ page 50027 "HISEquipment Card"
     Caption = 'Equipment Card';
     PageType = Card;
     SourceTable = Equipment;
-    SourceTableView = SORTING ("Equipment No.")
+    SourceTableView = SORTING("Equipment No.")
                       ORDER(Ascending);
 
     layout
@@ -57,9 +57,7 @@ page 50027 "HISEquipment Card"
                         CurrPage.Update;
                     end;
                 }
-                field(Description; Description)
-                {
-                }
+                field(Description; Description) { }
                 group(Control50096)
                 {
                     ShowCaption = false;
@@ -262,27 +260,13 @@ page 50027 "HISEquipment Card"
             {
                 Caption = 'Test and Responsibility';
                 Visible = Type <> Type::Document;
-                field("Test Mandatory"; "Test Mandatory")
-                {
-                }
-                field("Test Overdue"; "Test Overdue")
-                {
-                }
-                field("Internal Test"; "Internal Test")
-                {
-                }
-                field("Test Responsibility"; "Test Responsibility")
-                {
-                }
-                field("Latest Test Date"; "Latest Test Date")
-                {
-                }
-                field("Latest Test Result"; "Latest Test Result")
-                {
-                }
-                field("Next Test Date"; "Next Test Date")
-                {
-                }
+                field("Test Mandatory"; "Test Mandatory") { }
+                field("Test Overdue"; "Test Overdue") { }
+                field("Internal Test"; "Internal Test") { }
+                field("Test Responsibility"; "Test Responsibility") { }
+                field("Latest Test Date"; "Latest Test Date") { }
+                field("Latest Test Result"; "Latest Test Result") { }
+                field("Next Test Date"; "Next Test Date") { }
                 field(GetNextTestType; GetNextTestType)
                 {
                     Caption = 'Next Test Type';
@@ -304,8 +288,8 @@ page 50027 "HISEquipment Card"
 
                     trigger OnAssistEdit()
                     var
-                        fEquipmentList: Page "Equipment List";
-                        rEquipment: Record Equipment;
+                        fEquipmentList: Page "HISEquipment List";
+                        rEquipment: Record HISEquipment;
                     begin
                         if "Assigned to Vehicle" = '' then
                             exit;
@@ -316,9 +300,7 @@ page 50027 "HISEquipment Card"
                         fEquipmentList.RunModal;
                     end;
                 }
-                field("Location Code"; "Location Code")
-                {
-                }
+                field("Location Code"; "Location Code") { }
                 field(Responsible; Responsible)
                 {
                     Editable = bEditEquipment;
@@ -328,9 +310,7 @@ page 50027 "HISEquipment Card"
                         CurrPage.Update;
                     end;
                 }
-                field("Responsible Name"; "Responsible Name")
-                {
-                }
+                field("Responsible Name"; "Responsible Name") { }
                 field("Responsible from"; "Responsible from")
                 {
                     Editable = bEditEquipment;
@@ -345,12 +325,8 @@ page 50027 "HISEquipment Card"
                 {
                     Editable = false;
                 }
-                field("Guarantee Range"; "Guarantee Range")
-                {
-                }
-                field("Guarantee Ending Date"; "Guarantee Ending Date")
-                {
-                }
+                field("Guarantee Range"; "Guarantee Range") { }
+                field("Guarantee Ending Date"; "Guarantee Ending Date") { }
             }
             group(Relations)
             {
@@ -381,9 +357,7 @@ page 50027 "HISEquipment Card"
                         end;
                     end;
                 }
-                field("Order Line No."; "Order Line No.")
-                {
-                }
+                field("Order Line No."; "Order Line No.") { }
                 field("Posted Purchase Invoice No."; "Posted Purchase Invoice No.")
                 {
                     AssistEdit = true;
@@ -399,9 +373,7 @@ page 50027 "HISEquipment Card"
                         end;
                     end;
                 }
-                field("Posted Purch. Invoice Line No."; "Posted Purch. Invoice Line No.")
-                {
-                }
+                field("Posted Purch. Invoice Line No."; "Posted Purch. Invoice Line No.") { }
                 field("Insert Date"; "Insert Date")
                 {
                     Editable = false;
@@ -426,54 +398,22 @@ page 50027 "HISEquipment Card"
             group(Contract)
             {
                 Caption = 'Contract';
-                field("Contract No."; "Contract No.")
-                {
-                }
-                field("Contract monthly rate"; "Contract monthly rate")
-                {
-                }
-                field("Contract Begin Date"; "Contract Begin Date")
-                {
-                }
-                field("Contract Ending Date"; "Contract Ending Date")
-                {
-                }
-                field("Contract Latest Termination"; "Contract Latest Termination")
-                {
-                }
-                field("Contract Latest Term. Date"; "Contract Latest Term. Date")
-                {
-                }
-                field("Contract running Time"; "Contract running Time")
-                {
-                }
-                field("Contractual Performance"; "Contractual Performance")
-                {
-                }
-                field("Contractual Performance UoM"; "Contractual Performance UoM")
-                {
-                }
-                field("Contract total running Time"; "Contract total running Time")
-                {
-                }
-                field("Contract Gross List Price"; "Contract Gross List Price")
-                {
-                }
-                field("Contract First Registr. Date"; "Contract First Registr. Date")
-                {
-                }
-                field("Contract Successor necessary"; "Contract Successor necessary")
-                {
-                }
-                field("Order Successor to"; "Order Successor to")
-                {
-                }
-                field("Succsessor ordered"; "Succsessor ordered")
-                {
-                }
-                field("Successor Equipment No."; "Successor Equipment No.")
-                {
-                }
+                field("Contract No."; "Contract No.") { }
+                field("Contract monthly rate"; "Contract monthly rate") { }
+                field("Contract Begin Date"; "Contract Begin Date") { }
+                field("Contract Ending Date"; "Contract Ending Date") { }
+                field("Contract Latest Termination"; "Contract Latest Termination") { }
+                field("Contract Latest Term. Date"; "Contract Latest Term. Date") { }
+                field("Contract running Time"; "Contract running Time") { }
+                field("Contractual Performance"; "Contractual Performance") { }
+                field("Contractual Performance UoM"; "Contractual Performance UoM") { }
+                field("Contract total running Time"; "Contract total running Time") { }
+                field("Contract Gross List Price"; "Contract Gross List Price") { }
+                field("Contract First Registr. Date"; "Contract First Registr. Date") { }
+                field("Contract Successor necessary"; "Contract Successor necessary") { }
+                field("Order Successor to"; "Order Successor to") { }
+                field("Succsessor ordered"; "Succsessor ordered") { }
+                field("Successor Equipment No."; "Successor Equipment No.") { }
                 field("Contract Comment"; "Contract Comment")
                 {
                     MultiLine = true;
@@ -485,8 +425,8 @@ page 50027 "HISEquipment Card"
                 Editable = ShowEntries;
                 Enabled = ShowEntries;
                 ShowFilter = false;
-                SubPageLink = "Equipment No." = FIELD ("Equipment No.");
-                SubPageView = SORTING ("Equipment No.", "Entry No.")
+                SubPageLink = "Equipment No." = FIELD("Equipment No.");
+                SubPageView = SORTING("Equipment No.", "Entry No.")
                               ORDER(Descending);
                 UpdatePropagation = SubPart;
                 Visible = ShowEntries;
@@ -495,8 +435,8 @@ page 50027 "HISEquipment Card"
             {
                 Caption = 'SpareParts';
                 Enabled = Type <> Type::Document;
-                SubPageLink = "No." = FIELD ("Equipment No.");
-                SubPageView = SORTING ("No.", Code);
+                SubPageLink = "No." = FIELD("Equipment No.");
+                SubPageView = SORTING("No.", Code);
                 Visible = Type <> Type::Document;
             }
             group(Control50107)
@@ -539,7 +479,7 @@ page 50027 "HISEquipment Card"
             part(PictureFactBox; "Equipment  Picture FactBox")
             {
                 ShowFilter = false;
-                SubPageLink = "Equipment No." = FIELD ("Equipment No.");
+                SubPageLink = "Equipment No." = FIELD("Equipment No.");
             }
         }
     }
@@ -610,7 +550,7 @@ page 50027 "HISEquipment Card"
                         var
                             fDimVal: Page "Dimension Value List";
                             rDimVal: Record "Dimension Value";
-                            rDimMap: Record "Dimension Mapping";
+                            rDimMap: Record "HISDimension Mapping";
                         begin
                             fDimVal.LookupMode(true);
                             if fDimVal.RunModal = ACTION::LookupOK then begin
@@ -694,8 +634,8 @@ page 50027 "HISEquipment Card"
 
                     trigger OnAction()
                     var
-                        fEquipmentList: Page "Equipment List";
-                        rEquipment: Record Equipment;
+                        fEquipmentList: Page "HISEquipment List";
+                        rEquipment: Record HISEquipment;
                     begin
                         if Type = Type::Resource then
                             rEquipment.SetRange(Responsible, "No.")
@@ -716,7 +656,7 @@ page 50027 "HISEquipment Card"
 
                     trigger OnAction()
                     var
-                        EqCheckEntry: Record "Equipment Check Entry";
+                        EqCheckEntry: Record "HISEquipment Check Entry";
                         EqEntryList: Page "Equipment Entry List";
                     begin
                         EqCheckEntry.SetCurrentKey(Date);
@@ -730,8 +670,8 @@ page 50027 "HISEquipment Card"
                     Caption = 'Equipment Entries';
                     Image = EntriesList;
                     RunObject = Page "Equipment Entry List";
-                    RunPageLink = "Equipment No." = FIELD ("Equipment No.");
-                    RunPageView = SORTING ("Equipment No.", "Entry No.")
+                    RunPageLink = "Equipment No." = FIELD("Equipment No.");
+                    RunPageView = SORTING("Equipment No.", "Entry No.")
                                   ORDER(Descending);
                 }
                 action("Missing Occ. Saety")
@@ -756,9 +696,9 @@ page 50027 "HISEquipment Card"
 
                     trigger OnAction()
                     var
-                        pTestTypes: Page "Equipment Test Types";
-                        rEqEntry: Record "Equipment Check Entry";
-                        rTestType: Record "Equipment Test Type";
+                        pTestTypes: Page "HISEquipment Test Types";
+                        rEqEntry: Record "HISEquipment Check Entry";
+                        rTestType: Record "HISEquipment Test Type";
                     begin
                         rTestType.SetFilter(Type, '%1|%2', Type, rTestType.Type::" ");
                         pTestTypes.SetTableView(rTestType);
@@ -803,7 +743,7 @@ page 50027 "HISEquipment Card"
                     var
                         pResource: Page "Resource List";
                         rResource: Record Resource;
-                        rEqEntry: Record "Equipment Check Entry";
+                        rEqEntry: Record "HISEquipment Check Entry";
                     begin
                         if Type = Type::Resource then
                             Error(ErrTypeResource, rEqEntry."Entry Type"::handover);
@@ -844,7 +784,7 @@ page 50027 "HISEquipment Card"
 
                     trigger OnAction()
                     var
-                        rEqEntry: Record "Equipment Check Entry";
+                        rEqEntry: Record "HISEquipment Check Entry";
                     begin
                         if Type = Type::Resource then
                             Error(ErrTypeResource, rEqEntry."Entry Type"::repair);
@@ -872,7 +812,7 @@ page 50027 "HISEquipment Card"
 
                     trigger OnAction()
                     var
-                        rEqEntry: Record "Equipment Check Entry";
+                        rEqEntry: Record "HISEquipment Check Entry";
                     begin
 
                         if Type = Type::Resource then
@@ -918,7 +858,7 @@ page 50027 "HISEquipment Card"
 
                         trigger OnAction()
                         var
-                            rEqEntry: Record "Equipment Check Entry";
+                            rEqEntry: Record "HISEquipment Check Entry";
                             rLoc: Record Location;
                             fLoc: Page "Location List";
                             rResource: Record Resource;
@@ -966,7 +906,7 @@ page 50027 "HISEquipment Card"
 
                         trigger OnAction()
                         var
-                            rEqEntry: Record "Equipment Check Entry";
+                            rEqEntry: Record "HISEquipment Check Entry";
                         begin
                             if Type = Type::Resource then
                                 Error(ErrTypeResource, rEqEntry."Entry Type"::return);
@@ -995,8 +935,8 @@ page 50027 "HISEquipment Card"
 
                     trigger OnAction()
                     var
-                        irExcelMapHeader: Record "Excel Mapping Header";
-                        iExcelMapList: Page "Excel Mapping List";
+                        irExcelMapHeader: Record "HISExcel Mapping Header";
+                        iExcelMapList: Page "HISExcel Mapping List";
                         TextErrExcelMap: Label 'No active Excel mapping found.';
                     begin
                         // HIS105.DAKO++
@@ -1028,14 +968,14 @@ page 50027 "HISEquipment Card"
                     Promoted = false;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = "Report";
-                    RunObject = Page "Equipment Test Types";
+                    RunObject = Page "HISEquipment Test Types";
                 }
                 action(Categories)
                 {
                     Caption = 'Categories';
                     Image = Hierarchy;
                     RunObject = Page "Equipment Category List";
-                    RunPageView = SORTING (Code)
+                    RunPageView = SORTING(Code)
                                   ORDER(Ascending);
                 }
                 action("Spare Parts")
@@ -1046,8 +986,8 @@ page 50027 "HISEquipment Card"
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = "Report";
                     RunObject = Page "Equipment Spare Parts";
-                    RunPageView = SORTING ("No.", Code)
-                                  WHERE ("No." = CONST (''));
+                    RunPageView = SORTING("No.", Code)
+                                  WHERE("No." = CONST(''));
                     Visible = Type <> Type::Document;
                 }
                 action("Copy Equipment")
@@ -1103,7 +1043,7 @@ page 50027 "HISEquipment Card"
                     trigger OnAction()
                     var
                         rAddResources: Report "Add Resources To Inventory";
-                        iEq: Record Equipment;
+                        iEq: Record HISEquipment;
                     begin
                         iEq.SetRange("Equipment No.", "Equipment No.");
                         rAddResources.SetManualMode;
@@ -1138,7 +1078,7 @@ page 50027 "HISEquipment Card"
                     trigger OnAction()
                     var
                         rpHandOver: Report "Equipment Handover Protocol";
-                        irEq: Record Equipment;
+                        irEq: Record HISEquipment;
                     begin
                         irEq.SetRange("Equipment No.", "Equipment No.");
                         rpHandOver.SetTableView(irEq);
@@ -1290,7 +1230,7 @@ page 50027 "HISEquipment Card"
         ConfCopyEq: Label 'Do you want to Copy %1 %2 to a new ID?';
         HideHidden: Boolean;
         UserSetup: Record "User Setup";
-        SparePart: Record "Equipment Spare Part";
+        SparePart: Record "HISEquipment Spare Part";
         JobSetup: Record "Jobs Setup";
         [InDataSet]
         ShowEntries: Boolean;
@@ -1301,7 +1241,7 @@ page 50027 "HISEquipment Card"
 
     local procedure GetNextTestType(): Code[20]
     var
-        rEqEntry: Record "Equipment Check Entry";
+        rEqEntry: Record "HISEquipment Check Entry";
     begin
         rEqEntry.SetCurrentKey(Date);
         rEqEntry.SetRange("Equipment No.", "Equipment No.");

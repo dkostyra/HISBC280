@@ -59,8 +59,7 @@ page 50113 "HISItem Barcode Print"
     var
         iQty: Integer;
 
-    [Scope('Internal')]
-    procedure SetItems(var pItem: Record Item)
+    internal procedure SetItems(var pItem: Record Item)
     begin
         if pItem.FindSet then
             repeat

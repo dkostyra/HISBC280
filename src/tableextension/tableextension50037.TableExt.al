@@ -312,7 +312,7 @@ tableextension 50037 HIStableextension50037 extends Resource
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
-            TableRelation = "Effort Type";
+            TableRelation = "HISEffort Type";
         }
     }
 

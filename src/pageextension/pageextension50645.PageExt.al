@@ -7,7 +7,7 @@ pageextension 50645 HISpageextension50645 extends "CDC Purch. Cr. Memo With Imag
     // ---------------------------------------------------------------
     // 001 2021-11-23  stw     0255         Fields added:
     //                                       - "Job No."
-    //                                       - "Finish Entry"
+    //                                       - HISFinishEntry
     //                         284          Add Workflow SubPage + Code to Load.
     //                         552          Add FilePlan
     //                         613          New Field: "Purchase Order Type"
@@ -74,7 +74,7 @@ pageextension 50645 HISpageextension50645 extends "CDC Purch. Cr. Memo With Imag
             field("HISJob No."; "Job No.")
             {
             }
-            field("HISFinish Entry"; "Finish Entry")
+            field("HISFinish Entry"; HISFinishEntry)
             {
             }
             field("HISPurchase Order Type"; "Purchase Order Type")
@@ -102,21 +102,11 @@ pageextension 50645 HISpageextension50645 extends "CDC Purch. Cr. Memo With Imag
                 {
                     Editable = false;
                 }
-                field("HISaWF Amount"; "aWF Amount")
-                {
-                }
-                field("HISaWF Status Code"; "aWF Status Code")
-                {
-                }
-                field("HISaWF Status Name"; "aWF Status Name")
-                {
-                }
-                field("HISaWF Work Package Code"; "aWF Work Package Code")
-                {
-                }
-                field("HISaWF Part Project Leader"; "aWF Part Project Leader")
-                {
-                }
+                field("HISaWF Amount"; "aWF Amount") { }
+                field("HISaWF Status Code"; "aWF Status Code") { }
+                field("HISaWF Status Name"; "aWF Status Name") { }
+                field("HISaWF Work Package Code"; "aWF Work Package Code") { }
+                field("HISaWF Part Project Leader"; "aWF Part Project Leader") { }
             }
         }
         addafter(Application)
@@ -126,7 +116,7 @@ pageextension 50645 HISpageextension50645 extends "CDC Purch. Cr. Memo With Imag
                 Caption = 'Workflow Tasks';
                 Description = 'KVS NEw';
                 Enabled = ToDoGrpEnabled;
-                SubPageView = WHERE ("Show Record" = CONST (true));
+                SubPageView = WHERE("Show Record" = CONST(true));
                 Visible = ToDoGrpEnabled;
             }
         }
@@ -159,155 +149,155 @@ pageextension 50645 HISpageextension50645 extends "CDC Purch. Cr. Memo With Imag
         LastEntryNoBuffer: Integer;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CalculateCurrentShippingOption;
-        ApprovalFlowCode := PurchHeaderDCInfo.GetApprovalFlowCode(Rec);
-        ApprovalFlowCodeEditable := CurrPage.Editable;
-        UpdateAmounts;
-        EnableFields;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..5
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    CalculateCurrentShippingOption;
+    ApprovalFlowCode := PurchHeaderDCInfo.GetApprovalFlowCode(Rec);
+    ApprovalFlowCodeEditable := CurrPage.Editable;
+    UpdateAmounts;
+    EnableFields;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..5
 
-        // START KVS001.stw
-        LoadExpandedView;
-        // STOP KVS001.stw
+    // START KVS001.stw
+    LoadExpandedView;
+    // STOP KVS001.stw
 
-        // START ECM001.stw
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnNextRecord".
-
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan;
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
-
-
-        //Unsupported feature: Code Modification on "OnOpenPage".
-
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetDocNoVisible;
-        IsOfficeAddin := OfficeMgt.IsAvailable;
-        IsSaaS := PermissionManager.SoftwareAsAService;
-        #4..15
-
-        ActivateFields;
-        ShowApproval := DCApprovalsBridge.IsPurchApprovalEnabledDocType("Document Type");
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..18
-
-        // START KVS001.stw
-        PurchSetup.Get;
-        ToDoGrpEnabled := PurchSetup."Show Workflows Credit Memo";
-        // STOP KVS001.stw
-
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan;
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "Post(PROCEDURE 4)".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //procedure Post();
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        if ApplicationAreaMgmtFacade.IsFoundationEnabled then
-          LinesInstructionMgt.PurchaseCheckAllLinesHaveQuantityAssigned(Rec);
-
-        #4..15
-        if IsOfficeAddin then begin
-          PurchCrMemoHdr.SetRange("Pre-Assigned No.","No.");
-          if PurchCrMemoHdr.FindFirst then
-            PAGE.Run(PAGE::"Posted Purchase Credit Memo",PurchCrMemoHdr);
-        end else
-          if InstructionMgt.IsEnabled(InstructionMgt.ShowPostedConfirmationMessageCode) then
-            ShowPostedConfirmationMessage;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..18
-            // START KVS003.stw
-            OpenPostedPage(PurchCrMemoHdr);
-            // PAGE.RUN(PAGE::"Posted Purchase Credit Memo",PurchCrMemoHdr);
-            // STOP KVS003.stw
-        #20..22
-        */
-        //end;
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "ShowPostedConfirmationMessage(PROCEDURE 13)".
+    //Unsupported feature: Code Modification on "OnOpenPage".
 
-        //procedure ShowPostedConfirmationMessage();
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        PurchCrMemoHdr.SetRange("Pre-Assigned No.","No.");
-        if PurchCrMemoHdr.FindFirst then
-          if InstructionMgt.ShowConfirm(StrSubstNo(OpenPostedPurchCrMemoQst,PurchCrMemoHdr."No."),
-               InstructionMgt.ShowPostedConfirmationMessageCode)
-          then
-            PAGE.Run(PAGE::"Posted Purchase Credit Memo",PurchCrMemoHdr);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..5
-            // START KVS003.stw
-            // PAGE.RUN(PAGE::"Posted Purchase Credit Memo",PurchCrMemoHdr);
-            OpenPostedPage(PurchCrMemoHdr);
-            // STOP KVS003.stw
-        */
-        //end;
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetDocNoVisible;
+    IsOfficeAddin := OfficeMgt.IsAvailable;
+    IsSaaS := PermissionManager.SoftwareAsAService;
+    #4..15
+
+    ActivateFields;
+    ShowApproval := DCApprovalsBridge.IsPurchApprovalEnabledDocType("Document Type");
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..18
+
+    // START KVS001.stw
+    PurchSetup.Get;
+    ToDoGrpEnabled := PurchSetup."Show Workflows Credit Memo";
+    // STOP KVS001.stw
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
+    // STOP ECM001.stw
+    */
+    //end;
+
+
+    //Unsupported feature: Code Modification on "Post(PROCEDURE 4)".
+
+    //procedure Post();
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    if ApplicationAreaMgmtFacade.IsFoundationEnabled then
+      LinesInstructionMgt.PurchaseCheckAllLinesHaveQuantityAssigned(Rec);
+
+    #4..15
+    if IsOfficeAddin then begin
+      PurchCrMemoHdr.SetRange("Pre-Assigned No.","No.");
+      if PurchCrMemoHdr.FindFirst then
+        PAGE.Run(PAGE::"Posted Purchase Credit Memo",PurchCrMemoHdr);
+    end else
+      if InstructionMgt.IsEnabled(InstructionMgt.ShowPostedConfirmationMessageCode) then
+        ShowPostedConfirmationMessage;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..18
+        // START KVS003.stw
+        OpenPostedPage(PurchCrMemoHdr);
+        // PAGE.RUN(PAGE::"Posted Purchase Credit Memo",PurchCrMemoHdr);
+        // STOP KVS003.stw
+    #20..22
+    */
+    //end;
+
+
+    //Unsupported feature: Code Modification on "ShowPostedConfirmationMessage(PROCEDURE 13)".
+
+    //procedure ShowPostedConfirmationMessage();
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    PurchCrMemoHdr.SetRange("Pre-Assigned No.","No.");
+    if PurchCrMemoHdr.FindFirst then
+      if InstructionMgt.ShowConfirm(StrSubstNo(OpenPostedPurchCrMemoQst,PurchCrMemoHdr."No."),
+           InstructionMgt.ShowPostedConfirmationMessageCode)
+      then
+        PAGE.Run(PAGE::"Posted Purchase Credit Memo",PurchCrMemoHdr);
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..5
+        // START KVS003.stw
+        // PAGE.RUN(PAGE::"Posted Purchase Credit Memo",PurchCrMemoHdr);
+        OpenPostedPage(PurchCrMemoHdr);
+        // STOP KVS003.stw
+    */
+    //end;
 
     local procedure _KVSF_()
     begin

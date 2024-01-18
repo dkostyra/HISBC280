@@ -16,7 +16,7 @@ tableextension 50004 HIStableextension50004 extends "G/L Account"
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
-            TableRelation = "Effort Type";
+            TableRelation = "HISEffort Type";
         }
     }
 
@@ -52,6 +52,6 @@ tableextension 50004 HIStableextension50004 extends "G/L Account"
 
     var
         _KVS_: Boolean;
-        SingleInstanceMgt: Codeunit "Single Instance Mgt";
+        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
 }
 

@@ -61,7 +61,7 @@ tableextension 50009 HIStableextension50009 extends Item
         }
         field(50004; "HISNo. of Attributes"; Integer)
         {
-            CalcFormula = Count("Assigned Attribute" WHERE("Table No." = CONST(27),
+            CalcFormula = Count("HISAssigned Attribute" WHERE("Table No." = CONST(27),
                                                             Reference = FIELD("No.")));
             Caption = 'No. of Attributes';
             Editable = false;
@@ -69,8 +69,8 @@ tableextension 50009 HIStableextension50009 extends Item
 
             trigger OnLookup()
             var
-                rAssAttribute: Record "Assigned Attribute";
-                pAssAttributes: Page "Assigned Attributes";
+                rAssAttribute: Record "HISAssigned Attribute";
+                pAssAttributes: Page "HISAssigned Attributes";
             begin
                 //HIS027.dako++
                 rAssAttribute.FilterGroup(2);
@@ -146,7 +146,7 @@ tableextension 50009 HIStableextension50009 extends Item
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
-            TableRelation = "Effort Type";
+            TableRelation = "HISEffort Type";
         }
     }
 

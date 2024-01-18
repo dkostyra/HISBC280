@@ -41,8 +41,7 @@ codeunit 50017 "HISGuarantee - Register"
         C_GuaranteeLbl: Label 'Guarantee Statement %1';
         PostingDisabledDueToItemTracking: Boolean;
 
-    [Scope('Internal')]
-    procedure UpdateGuaranteeStatement(var Document: Record "CDC Document"; var GuaranteeStatment: Record "Guarantee Statement")
+    internal procedure UpdateGuaranteeStatement(var Document: Record "CDC Document"; var GuaranteeStatment: Record "Guarantee Statement")
     var
         DocumentCategoryLoc: Record "CDC Document Category";
         Template: Record "CDC Template";
@@ -55,8 +54,7 @@ codeunit 50017 "HISGuarantee - Register"
         GuaranteeStatment.Modify(true);
     end;
 
-    [Scope('Internal')]
-    procedure StoreDocReference(var Document: Record "CDC Document"; GuaranteeStatement: Record "Guarantee Statement")
+    internal procedure StoreDocReference(var Document: Record "CDC Document"; GuaranteeStatement: Record "Guarantee Statement")
     begin
         // *********************************************************************************************************************************
         // SAVE A REFERENCE TO THE DOCUMENT CREATE FOR LATER TRACKING ETC.
@@ -67,8 +65,7 @@ codeunit 50017 "HISGuarantee - Register"
         Document.Modify(false);
     end;
 
-    [Scope('Internal')]
-    procedure PerformStep1(var Document: Record "CDC Document"; Template: Record "CDC Template"; var GuaranteeStatement: Record "Guarantee Statement")
+    internal procedure PerformStep1(var Document: Record "CDC Document"; Template: Record "CDC Template"; var GuaranteeStatement: Record "Guarantee Statement")
     var
         FieldRule: Record "CDC Template Field Rule";
         ShowError: Boolean;
@@ -98,8 +95,7 @@ codeunit 50017 "HISGuarantee - Register"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure TransferGuaranteeStatment(var GuaranteeStatement: Record "Guarantee Statement"; Document: Record "CDC Document")
+    internal procedure TransferGuaranteeStatment(var GuaranteeStatement: Record "Guarantee Statement"; Document: Record "CDC Document")
     var
         RecRef: RecordRef;
     begin
@@ -108,8 +104,7 @@ codeunit 50017 "HISGuarantee - Register"
         RecRef.SetTable(GuaranteeStatement);
     end;
 
-    [Scope('Internal')]
-    procedure ShowAfterRegister(var Document: Record "CDC Document")
+    internal procedure ShowAfterRegister(var Document: Record "CDC Document")
     var
         WebClientMgt: Codeunit "CDC Web Client Management";
         GuaranteeStatementLoc: Record "Guarantee Statement";

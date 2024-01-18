@@ -14,9 +14,9 @@ codeunit 50099 "HISExt. Sales Header"
     begin
         // HIS468.DAKO++
         if Contact.Type = Contact.Type::Company then
-            SalesHeader."Company Contact No." := Contact."No."
+            SalesHeader."HISCompany Contact No." := Contact."No."
         else
-            SalesHeader."Company Contact No." := Contact."Company No.";
+            SalesHeader."HISCompany Contact No." := Contact."Company No.";
         // HIS468.DAKO--
     end;
 

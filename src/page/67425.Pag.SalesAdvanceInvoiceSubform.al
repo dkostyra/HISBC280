@@ -65,7 +65,7 @@ page 67425 "Sales Advance Invoice Subform"
     MultipleNewLines = true;
     PageType = ListPart;
     SourceTable = "Sales Line";
-    SourceTableView = WHERE ("Document Type" = FILTER (Invoice));
+    SourceTableView = WHERE("Document Type" = FILTER(Invoice));
 
     layout
     {
@@ -692,8 +692,7 @@ page 67425 "Sales Advance Invoice Subform"
         CODEUNIT.Run(CODEUNIT::"Sales-Disc. (Yes/No)", Rec);
     end;
 
-    [Scope('Internal')]
-    procedure CalcInvDisc()
+    internal procedure CalcInvDisc()
     begin
         CODEUNIT.Run(CODEUNIT::"Sales-Calc. Discount", Rec);
     end;
@@ -708,14 +707,12 @@ page 67425 "Sales Advance Invoice Subform"
             UpdateForm(true);
     end;
 
-    [Scope('Internal')]
-    procedure UpdateForm(SetSaveRecord: Boolean)
+    internal procedure UpdateForm(SetSaveRecord: Boolean)
     begin
         CurrPage.Update(SetSaveRecord);
     end;
 
-    [Scope('Internal')]
-    procedure _PSAF_()
+    internal procedure _PSAF_()
     begin
     end;
 
@@ -811,8 +808,7 @@ page 67425 "Sales Advance Invoice Subform"
         CurrPage.Update;
     end;
 
-    [Scope('Internal')]
-    procedure _KFWF_()
+    internal procedure _KFWF_()
     begin
     end;
 

@@ -688,7 +688,7 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure CalcPlanCosts(JobPar: Record Job) TotalRetVal: Decimal
     var
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         with PSAJobPSPLineLoc do begin
             Reset;
@@ -698,7 +698,7 @@ report 50019 "HISJob Control 2 Excel"
             SetFilter("Starting Date", DateFilterWoStartingDate);
             SetFilter("Date Filter", DateFilter);
             SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)");
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     TotalRetVal := TotalRetVal + "Budget Total Cost w. Oh. (LCY)";
                 until Next = 0;
@@ -722,7 +722,7 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure CalcForecastOrderValue(): Decimal
     var
-        JobForecastLineLoc: Record "Job Forecast Line";
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
         with JobForecastLineLoc do begin
             Reset;
@@ -735,7 +735,7 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure CalcForecastCosts(): Decimal
     var
-        JobForecastLineLoc: Record "Job Forecast Line";
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
         with JobForecastLineLoc do begin
             Reset;
@@ -749,7 +749,7 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure CalcForeCastSOP(EffortRangePar: Record "Effort Range"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
     var
-        JobForecastLineLoc: Record "Job Forecast Line";
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
         QtyVar := 0;
         UnitCostVar := 0;
@@ -797,12 +797,12 @@ report 50019 "HISJob Control 2 Excel"
     local procedure CalcPlannedCommitment(JobPar: Record Job) PlannedCommitRetVal: Decimal
     var
         EffortTypeLoc: Record "Effort Type";
-        PSAJobBudgetLineLoc: Record "PSA Job Budget Line";
+        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
         PlannedAmtLoc: Decimal;
     begin
         EffortTypeLoc.Reset;
         EffortTypeLoc.SetRange("Effort Source", EffortTypeLoc."Effort Source"::External);
-        if not EffortTypeLoc.FindSet(false, false) then begin
+        if not EffortTypeLoc.FINDSET(FALSE) then begin
             exit(0);
         end;
 
@@ -814,7 +814,7 @@ report 50019 "HISJob Control 2 Excel"
                 SetRange("Effort Type Code", EffortTypeLoc.Code);
                 SetFilter("Starting Date", DateFilterWoStartingDate);
                 SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)", "Usg. Total Cost with Oh. (LCY)", "Commitment w. OH Lvl 2 (LCY)");
-                if FindSet(false, false) then begin
+                if FINDSET(FALSE) then begin
                     repeat
                         PlannedAmtLoc :=
                            "Budget Total Cost w. Oh. (LCY)" - "Usg. Total Cost with Oh. (LCY)" - "Commitment w. OH Lvl 2 (LCY)";
@@ -830,7 +830,7 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure CalcBonusValuePlanLCY(JobPar: Record Job): Decimal
     var
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         if OutlineAgreementSetup."Work Package Accruals" = '' then begin
             exit(0);
@@ -960,7 +960,7 @@ report 50019 "HISJob Control 2 Excel"
             JobAccScheduleLine.SetRange("Include in Project Control", true);
             JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
 
-            if JobAccScheduleLine.FindSet(false, false) then
+            if JobAccScheduleLine.FINDSET(FALSE) then
                 repeat
                     if JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard then
                         JobColumnLayout.SetRange("Column Layout Name", JobReportingSetup."Job Column Layout Name")
@@ -969,7 +969,7 @@ report 50019 "HISJob Control 2 Excel"
                     JobColumnLayout.SetRange("Include in Project Control", true);
                     if not JobColumnLayout.FindFirst then
                         JobColumnLayout.SetRange("Include in Project Control");
-                    if JobColumnLayout.FindSet(false, false) then
+                    if JobColumnLayout.FINDSET(FALSE) then
                         repeat
                             ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
                             // dako++
@@ -1001,13 +1001,13 @@ report 50019 "HISJob Control 2 Excel"
             JobColumnLayout.SetRange("Include in Project Control", true);
             if not JobColumnLayout.FindFirst then
                 JobColumnLayout.SetRange("Include in Project Control");
-            if JobColumnLayout.FindSet(false, false) then
+            if JobColumnLayout.FINDSET(FALSE) then
                 repeat
                     JobAccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
                     JobAccScheduleLine.SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
                     JobAccScheduleLine.SetRange("Include in Project Control", true);
                     JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
-                    if JobAccScheduleLine.FindSet(false, false) then
+                    if JobAccScheduleLine.FINDSET(FALSE) then
                         repeat
                             ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
                             // dako++
@@ -1126,7 +1126,7 @@ report 50019 "HISJob Control 2 Excel"
             JobAccScheduleLine.SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
             JobAccScheduleLine.SetRange("Include in Project Control", true);
             JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
-            if JobAccScheduleLine.FindSet(false, false) then
+            if JobAccScheduleLine.FINDSET(FALSE) then
                 repeat
                     if JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard then
                         JobColumnLayout.SetRange("Column Layout Name", JobReportingSetup."Job Column Layout Name")
@@ -1135,7 +1135,7 @@ report 50019 "HISJob Control 2 Excel"
                     JobColumnLayout.SetRange("Include in Project Control", true);
                     if not JobColumnLayout.FindFirst then
                         JobColumnLayout.SetRange("Include in Project Control");
-                    if JobColumnLayout.FindSet(false, false) then
+                    if JobColumnLayout.FINDSET(FALSE) then
                         repeat
                             EnterCell(Row, NextColumn, JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header", true, true, false, 1);
                             //NextColumn += 1;
@@ -1150,13 +1150,13 @@ report 50019 "HISJob Control 2 Excel"
             JobColumnLayout.SetRange("Include in Project Control", true);
             if not JobColumnLayout.FindFirst then
                 JobColumnLayout.SetRange("Include in Project Control");
-            if JobColumnLayout.FindSet(false, false) then
+            if JobColumnLayout.FINDSET(FALSE) then
                 repeat
                     JobAccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
                     JobAccScheduleLine.SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
                     JobAccScheduleLine.SetRange("Include in Project Control", true);
                     JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
-                    if JobAccScheduleLine.FindSet(false, false) then
+                    if JobAccScheduleLine.FINDSET(FALSE) then
                         repeat
                             EnterCell(Row, NextColumn, JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header", true, true, false, 1);
                             //NextColumn += 1;

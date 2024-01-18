@@ -94,7 +94,7 @@ codeunit 50057 "HISImport PSP with Budget"
         NextBudgetEntryLineNo: Integer;
         NextBudgetEntryNo: Integer;
         NextPSPPosNo: Integer;
-        PSPLine: Record "PSA Job PSP Line";
+        PSPLine: Record KVSPSAJobPSPLine;
         PSPHeader: Record "PSA Job PSP-Header";
         NextVersionNo: Code[10];
         Job: Record Job;
@@ -208,7 +208,7 @@ codeunit 50057 "HISImport PSP with Budget"
 
     local procedure InsertBudgetLine()
     var
-        BudgetLine: Record "PSA Job Budget Line";
+        BudgetLine: Record "KVSPSA Job Budget Line";
         BudgetEntry: Record "PSA Job Budget Entry";
         ResGrp: Record "Resource Group";
         ResCost: Record "Resource Cost";
@@ -375,7 +375,7 @@ codeunit 50057 "HISImport PSP with Budget"
         ResourceGroup: Record "Resource Group";
         Resource: Record Resource;
         Item: Record Item;
-        BudgetLine: Record "PSA Job Budget Line";
+        BudgetLine: Record "KVSPSA Job Budget Line";
     begin
         if ResourceGroup.Get(Imp.Budgetzeile) then
             exit(BudgetLine.Type::"Group (Resource)");
@@ -445,17 +445,17 @@ codeunit 50057 "HISImport PSP with Budget"
                         Imp.Modify;
                     end;
                 end;
-                //END ELSE BEGIN
-                //  Imp.Sorting := '-1';
-                //  Imp.MODIFY;
-                //END;
+            //END ELSE BEGIN
+            //  Imp.Sorting := '-1';
+            //  Imp.MODIFY;
+            //END;
 
             until Imp.Next = 0;
     end;
 
     local procedure GetNextBudgetLineNo(): Integer
     var
-        MyBudgetLine: Record "PSA Job Budget Line";
+        MyBudgetLine: Record "KVSPSA Job Budget Line";
     begin
         MyBudgetLine.Reset;
         MyBudgetLine.SetRange("Job No.", Imp.Projektnummer);

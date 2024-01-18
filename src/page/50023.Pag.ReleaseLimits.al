@@ -17,12 +17,8 @@ page 50023 "HISRelease Limits"
         {
             repeater(Group)
             {
-                field("Code"; Code)
-                {
-                }
-                field(Limit; Limit)
-                {
-                }
+                field("Code"; Code) { }
+                field(Limit; Limit) { }
                 field("No. of Resources"; "No. of Resources")
                 {
                     Editable = false;

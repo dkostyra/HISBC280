@@ -1,15 +1,8 @@
 table 50505 "HISJob Loss Reason"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     153          Created
-
     Caption = 'Job Loss Reason';
-    DrillDownPageID = "Job Loss Reasons";
-    LookupPageID = "Job Loss Reasons";
+    DrillDownPageID = "HISJob Loss Reasons";
+    LookupPageID = "HISJob Loss Reasons";
 
     fields
     {
@@ -41,7 +34,7 @@ table 50505 "HISJob Loss Reason"
         JobLoc: Record Job;
     begin
         JobLoc.Reset;
-        JobLoc.SetRange("Job Loss Reason Code", Code);
+        JobLoc.SetRange("HISJob Loss Reason Code", Code);
         if not JobLoc.IsEmpty then begin
             Error(C_KVS_ReasonUsedErr, TableCaption, Code);
         end;

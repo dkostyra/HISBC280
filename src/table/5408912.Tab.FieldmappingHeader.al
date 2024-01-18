@@ -65,12 +65,12 @@ table 5408912 "HISFieldmapping Header"
         field(40; Schema; Text[250])
         {
             Caption = 'Schema';
-            TableRelation = "ECMBridge Schema" WHERE ("Schema Type" = FIELD ("Schema Type"));
+            TableRelation = "ECMBridge Schema" WHERE("Schema Type" = FIELD("Schema Type"));
         }
         field(60; "Table ID"; Integer)
         {
             Caption = 'Table ID';
-            TableRelation = Object.ID WHERE (Type = CONST (Table));
+            TableRelation = Object.ID WHERE(Type = CONST(Table));
         }
         field(70; Hide; Boolean)
         {
@@ -92,8 +92,8 @@ table 5408912 "HISFieldmapping Header"
         }
         field(90; "Table Caption"; Text[249])
         {
-            CalcFormula = Lookup (AllObjWithCaption."Object Caption" WHERE ("Object Type" = CONST (Table),
-                                                                           "Object ID" = FIELD ("Table ID")));
+            CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),
+                                                                           "Object ID" = FIELD("Table ID")));
             Caption = 'Table Caption';
             Editable = false;
             FieldClass = FlowField;
@@ -173,11 +173,11 @@ table 5408912 "HISFieldmapping Header"
         field(200; Mask; Text[50])
         {
             Caption = 'Mask';
-            TableRelation = IF ("Action Type" = CONST (Archive)) Mask.Name WHERE ("DDC Name" = FIELD (Schema),
-                                                                               Type = CONST ('Index'))
+            TableRelation = IF ("Action Type" = CONST(Archive)) Mask.Name WHERE("DDC Name" = FIELD(Schema),
+                                                                               Type = CONST('Index'))
             ELSE
-            IF ("Action Type" = CONST (Query)) Mask.Name WHERE ("DDC Name" = FIELD (Schema),
-                                                                                                                                     Type = CONST ('Query'));
+            IF ("Action Type" = CONST(Query)) Mask.Name WHERE("DDC Name" = FIELD(Schema),
+                                                                                                                                     Type = CONST('Query'));
         }
         field(210; "Cursor Export"; Boolean)
         {
@@ -194,8 +194,8 @@ table 5408912 "HISFieldmapping Header"
         field(240; "Query Mask"; Text[50])
         {
             Caption = 'QueryMask';
-            TableRelation = Mask.Name WHERE ("DDC Name" = FIELD (Schema),
-                                             Type = CONST ('Query'));
+            TableRelation = Mask.Name WHERE("DDC Name" = FIELD(Schema),
+                                             Type = CONST('Query'));
         }
         field(250; "Use MediaData"; Boolean)
         {
@@ -220,17 +220,17 @@ table 5408912 "HISFieldmapping Header"
         field(300; "Next Mapping No."; Integer)
         {
             Caption = 'next fieldmapping';
-            TableRelation = IF ("Action Type" = CONST (Query),
-                                "Action Object" = CONST (Index)) "Fieldmapping Header"."Entry No." WHERE ("Action Object" = FILTER ("Show Document" | "Incoming Documents"))
+            TableRelation = IF ("Action Type" = CONST(Query),
+                                "Action Object" = CONST(Index)) "Fieldmapping Header"."Entry No." WHERE("Action Object" = FILTER("Show Document" | "Incoming Documents"))
             ELSE
-            IF ("Action Object" = FILTER ("Store Incoming" | "Update Incoming")) "Fieldmapping Header"."Entry No." WHERE ("Action Object" = FILTER ("Show Document" | "Incoming Documents"));
+            IF ("Action Object" = FILTER("Store Incoming" | "Update Incoming")) "Fieldmapping Header"."Entry No." WHERE("Action Object" = FILTER("Show Document" | "Incoming Documents"));
         }
         field(310; "Business Paper Code"; Text[30])
         {
         }
         field(320; "ECMBridge Schema"; Text[250])
         {
-            TableRelation = "ECMBridge Schema" WHERE ("Schema Type" = CONST (ECMBridge));
+            TableRelation = "ECMBridge Schema" WHERE("Schema Type" = CONST(ECMBridge));
         }
         field(330; "PDF Name Template"; Text[250])
         {
@@ -316,8 +316,7 @@ table 5408912 "HISFieldmapping Header"
         Text50003: Label 'For action object report only yes or no are allowed values for multiple archiving.';
         "Fields": Record "Field";
 
-    [Scope('Internal')]
-    procedure CreateTranslation()
+    internal procedure CreateTranslation()
     var
         ArchivingSetup: Record "ECMBridge Setup";
         FldMapTranslation: Record "Fieldmapping Translation";
@@ -331,8 +330,7 @@ table 5408912 "HISFieldmapping Header"
             FldMapTranslation.Modify;
     end;
 
-    [Scope('Internal')]
-    procedure LookUpTranslation()
+    internal procedure LookUpTranslation()
     var
         FldMapTranslation: Record "Fieldmapping Translation";
         ArchivingSetup: Record "ECMBridge Setup";
@@ -349,8 +347,7 @@ table 5408912 "HISFieldmapping Header"
                 Description := FldMapTranslation.Description;
     end;
 
-    [Scope('Internal')]
-    procedure LogChanges()
+    internal procedure LogChanges()
     begin
         "Changed by" := CopyStr(UserId, 1, 50);
         "Changed at" := Today;
@@ -358,8 +355,7 @@ table 5408912 "HISFieldmapping Header"
         Modify;
     end;
 
-    [Scope('Internal')]
-    procedure CheckDefaultMapping()
+    internal procedure CheckDefaultMapping()
     var
         FldMapHdrLoc: Record "Fieldmapping Header";
     begin
@@ -379,8 +375,7 @@ table 5408912 "HISFieldmapping Header"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CheckMultipleArchiving()
+    internal procedure CheckMultipleArchiving()
     begin
         if ("Action Object" = "Action Object"::Report) and ("Schema Type" = "Schema Type"::ECMBridge) then
             if "Multiple Archiving" = "Multiple Archiving"::Ask then

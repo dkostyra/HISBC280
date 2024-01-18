@@ -15,7 +15,7 @@ codeunit 50068 "HISExt. Copy PSP Management"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 5026251, 'OnAfterCopyPSPLineFieldsOnPSPCopy', '', false, false)]
-    local procedure CopyMyFieldsAfterCopyPSPLineFieldsOnPSPCopy(var FromPSAJobPSPLineVar: Record "PSA Job PSP Line"; var ToPSAJobPSPLineVar: Record "PSA Job PSP Line")
+    local procedure CopyMyFieldsAfterCopyPSPLineFieldsOnPSPCopy(var FromPSAJobPSPLineVar: Record KVSPSAJobPSPLine; var ToPSAJobPSPLineVar: Record KVSPSAJobPSPLine)
     var
         FromJobLoc: Record Job;
         ToJobLoc: Record Job;

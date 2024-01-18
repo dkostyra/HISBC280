@@ -47,9 +47,7 @@ page 5408953 "HISECMBridge Hitlist List"
                     ApplicationArea = All;
                     Visible = false;
                 }
-                field(FileCount; FileCount)
-                {
-                }
+                field(FileCount; FileCount) { }
                 field(Value1; Value1)
                 {
                     ApplicationArea = All;
@@ -336,8 +334,7 @@ page 5408953 "HISECMBridge Hitlist List"
         Visible10: Boolean;
         Text0001: Label 'Please confirm all marked documents to be deleted';
 
-    [Scope('Internal')]
-    procedure Initialize(TableNamePar: Text[250]; RecPositionPar: Text[1024]; CategoryPar: Text[1024]; FieldMapNoPar: Integer; ContextIdPar: Text)
+    internal procedure Initialize(TableNamePar: Text[250]; RecPositionPar: Text[1024]; CategoryPar: Text[1024]; FieldMapNoPar: Integer; ContextIdPar: Text)
     begin
         TableNames := TableNamePar;
         RecPosition := RecPositionPar;

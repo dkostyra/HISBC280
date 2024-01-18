@@ -17,8 +17,7 @@ codeunit 50018 "HISGuarantee Mgt."
         NoGuarantee: Label 'There is no matching Guarantee.';
         DeviationGuarantee: Label 'Imported Value "%1" for field "%2" differs from the value "%3" in the guarantee statement. The value from the guarantee statement is used.';
 
-    [Scope('Internal')]
-    procedure GetGuaranteeNo(var Document: Record "CDC Document"): Code[20]
+    internal procedure GetGuaranteeNo(var Document: Record "CDC Document"): Code[20]
     var
         CaptureMgt: Codeunit "CDC Capture Management";
         "Field": Record "CDC Template Field";
@@ -26,8 +25,7 @@ codeunit 50018 "HISGuarantee Mgt."
         exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'BÜRGSCHAFT', 0), 1, 20));
     end;
 
-    [Scope('Internal')]
-    procedure AutoMatch(var Document: Record "CDC Document")
+    internal procedure AutoMatch(var Document: Record "CDC Document")
     var
         Template: Record "CDC Template";
         "Field": Record "CDC Template Field";
@@ -82,8 +80,7 @@ codeunit 50018 "HISGuarantee Mgt."
         UpdateFieldsFromGuarantee(Document);
     end;
 
-    [Scope('Internal')]
-    procedure GetGuaranteeType(var Document: Record "CDC Document"): Code[20]
+    internal procedure GetGuaranteeType(var Document: Record "CDC Document"): Code[20]
     var
         CaptureMgt: Codeunit "CDC Capture Management";
         "Field": Record "CDC Template Field";
@@ -91,8 +88,7 @@ codeunit 50018 "HISGuarantee Mgt."
         exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'AVALART', 0), 1, 20));
     end;
 
-    [Scope('Internal')]
-    procedure GetGuaranteeOrderNo(var Document: Record "CDC Document"): Code[20]
+    internal procedure GetGuaranteeOrderNo(var Document: Record "CDC Document"): Code[20]
     var
         CaptureMgt: Codeunit "CDC Capture Management";
         "Field": Record "CDC Template Field";
@@ -100,8 +96,7 @@ codeunit 50018 "HISGuarantee Mgt."
         exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'BESTELLNUMMER', 0), 1, 20));
     end;
 
-    [Scope('Internal')]
-    procedure UpdateFieldsFromGuarantee(var Document: Record "CDC Document")
+    internal procedure UpdateFieldsFromGuarantee(var Document: Record "CDC Document")
     var
         GuaranteeStatement: Record "Guarantee Statement";
         Comment: Record "CDC Document Comment";
@@ -156,8 +151,7 @@ codeunit 50018 "HISGuarantee Mgt."
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetGuaranteeJobNo(var Document: Record "CDC Document"): Code[20]
+    internal procedure GetGuaranteeJobNo(var Document: Record "CDC Document"): Code[20]
     var
         CaptureMgt: Codeunit "CDC Capture Management";
         "Field": Record "CDC Template Field";

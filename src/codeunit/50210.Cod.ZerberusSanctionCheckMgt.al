@@ -40,15 +40,15 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                         FullCheck;
                     end;
                 else begin
-                        CheckOpenEntriesWithJobQueue;
-                    end;
+                    CheckOpenEntriesWithJobQueue;
+                end;
             end;
         end;
     end;
 
     var
         SOAPWebServiceMgt: Codeunit "SOAP Web Service Request Mgt.";
-        SAPInterfaceSetup: Record "SAP Interface Setup";
+        SAPInterfaceSetup: Record "HISSAP Interface Setup";
         XMLInStream: InStream;
         TempBlob: Record TempBlob temporary;
         StartDateTime: DateTime;
@@ -95,8 +95,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     begin
     end;
 
-    [Scope('Internal')]
-    procedure CheckCustomerOnAfterFinishModify(var CustVar: Record Customer)
+    internal procedure CheckCustomerOnAfterFinishModify(var CustVar: Record Customer)
     begin
         if not CheckSetupForWebservice then begin
             exit;
@@ -124,8 +123,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         end;
     end;
 
-    [Scope('Internal')]
-    procedure CheckVendorOnAfterFinishModify(var VendVar: Record Vendor)
+    internal procedure CheckVendorOnAfterFinishModify(var VendVar: Record Vendor)
     begin
         if not CheckSetupForWebservice then begin
             exit;
@@ -180,7 +178,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         TransactionBlockArr[2] := CurrTransactionNo;
 
         SanctionDataProtocolLoc.SetRange("Transaction No.", TransactionBlockArr[1], TransactionBlockArr[2]);
-        if SanctionDataProtocolLoc.FindSet(false, false) then begin
+        if SanctionDataProtocolLoc.FINDSET(FALSE) then begin
             repeat
                 if LastTransactionNoLoc <> SanctionDataProtocolLoc."Transaction No." then begin
                     SanctionDataProtocolLoc.SetRange("Transaction No.", SanctionDataProtocolLoc."Transaction No.");
@@ -203,7 +201,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         NewRecordsInserted := false;
         CustomerPar.SetFilter(Name, '<>%1', '');
         if CustomerPar."No." = '' then begin
-            CustomerPar.FindSet(false, false);
+            CustomerPar.FINDSET(FALSE);
         end else begin
             CustomerPar.SetRange("No.", CustomerPar."No.");
         end;
@@ -245,7 +243,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         NewRecordsInserted := false;
         VendorPar.SetFilter(Name, '<>%1', '');
         if VendorPar."No." = '' then begin
-            VendorPar.FindSet(false, false);
+            VendorPar.FINDSET(FALSE);
         end else begin
             VendorPar.SetRange("No.", VendorPar."No.");
         end;
@@ -376,7 +374,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         CurrNodeLoc1 := CurrNodeLoc;
         // Inclusion 3
         CurrNodeLoc := NewChildLoc;
-        if SanctionDataProtocolVar.FindSet(false, false) then begin
+        if SanctionDataProtocolVar.FINDSET(FALSE) then begin
             repeat
                 XMLMgtLoc.AddElement(CurrNodeLoc, 'item', '', '', NewChildLoc);
                 // Inclusion 4
@@ -409,15 +407,14 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                         XMLMgtLoc.AddElement(CurrNodeLoc1, 'I_XADRGR', 'RFCSHIP', '', NewChildLoc);
                     end;
                 else begin
-                    end;
+                end;
             end;
             TempBlobVar.Blob.CreateOutStream(XMLOutStreamLoc);
             XMLDocLoc.Save(XMLOutStreamLoc);
         end;
     end;
 
-    [Scope('Internal')]
-    procedure TextToBase64(TextPar: Text; var Base64TextVar: Text)
+    internal procedure TextToBase64(TextPar: Text; var Base64TextVar: Text)
     var
         BigTextLoc: BigText;
         MemoryStreamLoc: DotNet MemoryStream;
@@ -432,8 +429,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         Base64TextVar := ConvertLoc.ToBase64String(BytesLoc);
     end;
 
-    [Scope('Internal')]
-    procedure RunSingleCheckFromLog(TransactionNoPar: Code[20])
+    internal procedure RunSingleCheckFromLog(TransactionNoPar: Code[20])
     var
         SanctionDataProtocolLoc: Record "Sanction Data Protocol";
     begin
@@ -495,7 +491,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                         SanctionDataProtocolLoc.SetRange(Type, SanctionDataProtocolLoc.Type::"Shipment Address", SanctionDataProtocolLoc.Type::Manual);
                     end;
                 else begin
-                    end;
+                end;
             end;
             SanctionDataProtocolLoc.SetRange("Transaction No.", TransactionNoPar);
             SanctionDataProtocolLoc.SetRange("No.", GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'ADDRNUMBER'));
@@ -520,7 +516,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                         ProcessNegativeResponse(SanctionDataProtocolLoc);
                     end;
                 else begin
-                    end;
+                end;
             end;
 
             // Handle Hits
@@ -555,10 +551,10 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         XMLBufferVar.SetFilter(Path, '*' + '/ET_HIT/item/' + '*');
         XMLBufferVar.SetRange("Parent Entry No.");
         XMLBufferVar.SetRange(Value, AuditPosPar);
-        if XMLBufferVar.FindSet(false, false) then begin
+        if XMLBufferVar.FINDSET(FALSE) then begin
             XMLBufferVar.SetRange(Value);
             XMLBufferVar.SetRange("Parent Entry No.", XMLBufferVar."Parent Entry No.");
-            if XMLBufferVar.FindSet(false, false) then begin
+            if XMLBufferVar.FINDSET(FALSE) then begin
                 exit(true);
             end;
         end;
@@ -595,16 +591,14 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         exit(DMY2Date(DayLoc, MonthLoc, YearLoc));
     end;
 
-    [Scope('Internal')]
-    procedure ReleaseRecordFromLog(var SanctionDataProtocolVar: Record "Sanction Data Protocol")
+    internal procedure ReleaseRecordFromLog(var SanctionDataProtocolVar: Record "Sanction Data Protocol")
     begin
         // Called on Table 50210 "Release Reason Code - OnValidate()"
         SanctionDataProtocolVar.TestField("Release given", true);
         ProcessPositiveResponse(SanctionDataProtocolVar."Transaction No.", SanctionDataProtocolVar.Type, SanctionDataProtocolVar."No.");
     end;
 
-    [Scope('Internal')]
-    procedure ProcessNegativeResponse(var DataProtocolVar: Record "Sanction Data Protocol")
+    internal procedure ProcessNegativeResponse(var DataProtocolVar: Record "Sanction Data Protocol")
     var
         SanctionDataProtocolLoc: Record "Sanction Data Protocol";
         RecRefLoc: RecordRef;
@@ -634,8 +628,8 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                     RecRefLoc.Open(DATABASE::Contact);
                 end;
             else begin
-                    exit;
-                end;
+                exit;
+            end;
         end;
 
         FieldRefLoc := RecRefLoc.Field(1);
@@ -664,7 +658,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                         FieldRefLoc.Value := 1;
                     end;
                 else begin
-                    end;
+                end;
             end;
             RecRefLoc.Modify(false);
             exit;
@@ -682,7 +676,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                     FieldRefLoc.Value := 4;
                 end;
             else begin
-                end;
+            end;
         end;
         FieldRefLoc := RecRefLoc.Field(39); // Blocked
         case SanctionDataProtocolLoc.Type of
@@ -695,7 +689,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                     FieldRefLoc.Value := 2; //  ,Payment,All
                 end;
             else begin
-                end;
+            end;
         end;
         RecRefLoc.Modify(false);
     end;
@@ -731,8 +725,8 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                     RecRefLoc.Open(DATABASE::Contact);
                 end;
             else begin
-                    exit;
-                end;
+                exit;
+            end;
         end;
 
         FieldRefLoc := RecRefLoc.Field(1);
@@ -757,7 +751,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                     FieldRefLoc.Value := 1;
                 end;
             else begin
-                end;
+            end;
         end;
 
         FieldRefLoc := RecRefLoc.Field(91000); // Sanction Check Status
@@ -768,15 +762,14 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                     FieldRefLoc.Value := 4; // Skipped
                 end;
             else begin
-                    FieldRefLoc.Value := 2; // Passed
-                end;
+                FieldRefLoc.Value := 2; // Passed
+            end;
         end;
 
         RecRefLoc.Modify(false);
     end;
 
-    [Scope('Internal')]
-    procedure SendMailToSCheckOfficer(TransactionNoPar: Code[20])
+    internal procedure SendMailToSCheckOfficer(TransactionNoPar: Code[20])
     var
         TempEmailItemLoc: Record "Email Item" temporary;
         CompInfoLoc: Record "Company Information";
@@ -796,7 +789,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
             SanctionDataProtocolLoc.SetRange("Transaction No.", TransactionNoPar);
         end;
         SanctionDataProtocolLoc.SetRange("Status Address Check Zerberus", SanctionDataProtocolLoc."Status Address Check Zerberus"::SUSPECT);
-        if SanctionDataProtocolLoc.FindSet(false, false) then begin
+        if SanctionDataProtocolLoc.FINDSET(FALSE) then begin
             TempEmailItemLoc.Initialize;
             TempEmailItemLoc."From Name" := CompanyName;
             TempEmailItemLoc."From Address" := CompInfoLoc."E-Mail";
@@ -885,8 +878,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         end;
     end;
 
-    [Scope('Internal')]
-    procedure SetSanctionCheckStatusPendingOnCust(var CustVar: Record Customer; EditRecordPar: Boolean)
+    internal procedure SetSanctionCheckStatusPendingOnCust(var CustVar: Record Customer; EditRecordPar: Boolean)
     begin
         // Called in CU 5048783 Mandatory Fields Lib
         CheckSetup;
@@ -915,8 +907,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         end;
     end;
 
-    [Scope('Internal')]
-    procedure SetSanctionCheckStatusPendingOnVend(var VendVar: Record Vendor; EditRecordPar: Boolean)
+    internal procedure SetSanctionCheckStatusPendingOnVend(var VendVar: Record Vendor; EditRecordPar: Boolean)
     begin
         // Called in CU 5048783 Mandatory Fields Lib
         if not HasSetup then begin
@@ -946,7 +937,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         Sleep(10000);
         Clear(TransactionBlockArr);
         SanctionDataProtocolLoc.SetRange(Status, SanctionDataProtocolLoc.Status::Open);
-        if SanctionDataProtocolLoc.FindSet(false, false) then begin
+        if SanctionDataProtocolLoc.FINDSET(FALSE) then begin
             TransactionBlockArr[1] := SanctionDataProtocolLoc."Transaction No.";
             repeat
                 if LastTransactionNoLoc <> SanctionDataProtocolLoc."Transaction No." then begin
@@ -1021,8 +1012,8 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                     RecRefLoc.Open(DATABASE::Contact);
                 end;
             else begin
-                    exit(false);
-                end;
+                exit(false);
+            end;
         end;
         FieldRefLoc := RecRefLoc.Field(1);
         FieldRefLoc.SetRange(SanctionDataProtocolPar."No.");

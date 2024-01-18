@@ -135,8 +135,7 @@ report 50112 "Add Contacts to Mailing Group"
         bCheckSalesCont: Boolean;
         bCheckJobCont: Boolean;
 
-    [Scope('Internal')]
-    procedure SetMailingList(pCode: Code[20])
+    internal procedure SetMailingList(pCode: Code[20])
     begin
         MailingListCode := pCode;
     end;

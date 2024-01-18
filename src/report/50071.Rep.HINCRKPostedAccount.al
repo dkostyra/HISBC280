@@ -167,18 +167,10 @@ report 50071 "HISHIN CRK Posted Account"
                 DataItemLink = "Account No." = FIELD("No.");
                 DataItemTableView = SORTING("Account No.", "Part Account No.");
                 PrintOnlyIfDetail = true;
-                column(Partaccounttext; Partaccounttext)
-                {
-                }
-                column(TE_Part_Account__Travel_No__; "Travel No.")
-                {
-                }
-                column(TE_Part_Account_Account_No_; "Account No.")
-                {
-                }
-                column(TE_Part_Account_Part_Account_No_; "Part Account No.")
-                {
-                }
+                column(Partaccounttext; Partaccounttext) { }
+                column(TE_Part_Account__Travel_No__; "Travel No.") { }
+                column(TE_Part_Account_Account_No_; "Account No.") { }
+                column(TE_Part_Account_Part_Account_No_; "Part Account No.") { }
                 dataitem("TE-Splitting"; "CRK Splitting")
                 {
                     DataItemLink = "Account No." = FIELD("Account No."), "Part Account No." = FIELD("Part Account No.");

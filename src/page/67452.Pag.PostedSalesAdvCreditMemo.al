@@ -61,9 +61,9 @@ page 67452 "Posted Sales Adv. Credit Memo"
     PromotedActionCategories = 'New,Process,Report,Cr. Memo,Credit Card';
     RefreshOnActivate = true;
     SourceTable = "Sales Cr.Memo Header";
-    SourceTableView = SORTING (Advance, "Advance Document Type", "No.")
-                      WHERE (Advance = CONST (true),
-                            "Advance Document Type" = CONST ("AdvCredit Memo"));
+    SourceTableView = SORTING(Advance, "Advance Document Type", "No.")
+                      WHERE(Advance = CONST(true),
+                            "Advance Document Type" = CONST("AdvCredit Memo"));
 
     layout
     {
@@ -183,7 +183,7 @@ page 67452 "Posted Sales Adv. Credit Memo"
             part(SalesCrMemoLines; "Posted Sales Adv.Cr.Memo Subf.")
             {
                 ApplicationArea = KVSAZBase;
-                SubPageLink = "Document No." = FIELD ("No.");
+                SubPageLink = "Document No." = FIELD("No.");
             }
             group(Invoicing)
             {
@@ -381,7 +381,7 @@ page 67452 "Posted Sales Adv. Credit Memo"
                     Promoted = true;
                     PromotedCategory = Process;
                     RunObject = Page "Sales Credit Memo Statistics";
-                    RunPageLink = "No." = FIELD ("No.");
+                    RunPageLink = "No." = FIELD("No.");
                     ShortCutKey = 'F7';
                 }
                 action("Co&mments")
@@ -390,8 +390,8 @@ page 67452 "Posted Sales Adv. Credit Memo"
                     Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Sales Comment Sheet";
-                    RunPageLink = "Document Type" = CONST ("Posted Credit Memo"),
-                                  "No." = FIELD ("No.");
+                    RunPageLink = "Document Type" = CONST("Posted Credit Memo"),
+                                  "No." = FIELD("No.");
                 }
                 action(Dimensions)
                 {
@@ -406,19 +406,17 @@ page 67452 "Posted Sales Adv. Credit Memo"
                         // STOP PSA003.stw
                     end;
                 }
-                separator(Action1140004)
-                {
-                }
+                separator(Action1140004) { }
                 action(PostedSalesDocBeginningText)
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = '&Beginning Text';
                     Image = BeginningText;
                     RunObject = Page "Posted Sales Document Text";
-                    RunPageLink = "Document Type" = CONST ("Credit Memo"),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("Previous Text");
+                    RunPageLink = "Document Type" = CONST("Credit Memo"),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("Previous Text");
                 }
                 action(PostedSalesDocEndingText)
                 {
@@ -426,10 +424,10 @@ page 67452 "Posted Sales Adv. Credit Memo"
                     Caption = '&Ending Text';
                     Image = EndingText;
                     RunObject = Page "Posted Sales Document Text";
-                    RunPageLink = "Document Type" = CONST ("Credit Memo"),
-                                  "Document No." = FIELD ("No."),
-                                  "Document Line No." = CONST (0),
-                                  Position = CONST ("After Text");
+                    RunPageLink = "Document Type" = CONST("Credit Memo"),
+                                  "Document No." = FIELD("No."),
+                                  "Document Line No." = CONST(0),
+                                  Position = CONST("After Text");
                 }
             }
         }

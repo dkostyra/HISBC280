@@ -266,67 +266,29 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                     Description = 'KVS New';
                     Editable = NOT "CLosing invoice created";
                 }
-                field("HISRequest Date"; "Request Date")
-                {
-                }
-                field("HISOffer Date"; "Offer Date")
-                {
-                }
-                field("HISOrder Date"; "Order Date")
-                {
-                }
-                field("HISShipping Date"; "Shipping Date")
-                {
-                }
-                field("HISPlanned Ending Date"; "Planned Ending Date")
-                {
-                }
-                field("HISPlanned Warranty Begin Date"; "Planned Warranty Begin Date")
-                {
-                }
-                field("HISWarranty Begin Date"; "Warranty Begin Date")
-                {
-                }
-                field("HISWarranty Duration"; "Warranty Duration")
-                {
-                }
-                field("HISWarranty End Date"; "Warranty End Date")
-                {
-                }
-                field("HISOrder Estimation"; "Order Estimation")
-                {
-                }
-                field(HISPriority; Priority)
-                {
-                }
-                field("HISPost. Sales Inv. Amount Adv."; "Post. Sales Inv. Amount Adv.")
-                {
-                }
+                field("HISRequest Date"; "Request Date") { }
+                field("HISOffer Date"; "Offer Date") { }
+                field("HISOrder Date"; "Order Date") { }
+                field("HISShipping Date"; "Shipping Date") { }
+                field("HISPlanned Ending Date"; "Planned Ending Date") { }
+                field("HISPlanned Warranty Begin Date"; "Planned Warranty Begin Date") { }
+                field("HISWarranty Begin Date"; "Warranty Begin Date") { }
+                field("HISWarranty Duration"; "Warranty Duration") { }
+                field("HISWarranty End Date"; "Warranty End Date") { }
+                field("HISOrder Estimation"; "Order Estimation") { }
+                field(HISPriority; Priority) { }
+                field("HISPost. Sales Inv. Amount Adv."; "Post. Sales Inv. Amount Adv.") { }
                 field("HISPost. Sales CrM. Amount Adv."; "Post. Sales CrM. Amount Adv.")
                 {
                     Caption = 'Post. Sales CrM. Amount Adv.';
                 }
-                field("HISNo. of archived Purch. Orders"; "No. of archived Purch. Orders")
-                {
-                }
-                field("HISJob Proceeds"; "Job Proceeds")
-                {
-                }
-                field("HISProduct Comm. Grp. Code"; "Product Comm. Grp. Code")
-                {
-                }
-                field("HISCommission Posted (SP)"; "Commission Posted (SP)")
-                {
-                }
-                field("HISCommission Posted (SP2)"; "Commission Posted (SP2)")
-                {
-                }
-                field("HISAudit Result"; "Audit Result")
-                {
-                }
-                field("HISOptional Audit Result"; "Optional Audit Result")
-                {
-                }
+                field("HISNo. of archived Purch. Orders"; "No. of archived Purch. Orders") { }
+                field("HISJob Proceeds"; "Job Proceeds") { }
+                field("HISProduct Comm. Grp. Code"; "Product Comm. Grp. Code") { }
+                field("HISCommission Posted (SP)"; "Commission Posted (SP)") { }
+                field("HISCommission Posted (SP2)"; "Commission Posted (SP2)") { }
+                field("HISAudit Result"; "Audit Result") { }
+                field("HISOptional Audit Result"; "Optional Audit Result") { }
             }
             group("Hörmann Logistik")
             {
@@ -423,32 +385,18 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                 {
                     Visible = HLGFieldVisible;
                 }
-                field("HISNo. of Ports"; "No. of Ports")
-                {
-                }
-                field("HISBin Size"; "Bin Size")
-                {
-                }
-                field("HISERP System Customer"; "ERP System Customer")
-                {
-                }
-                field("HISGoods in /h"; "Goods in /h")
-                {
-                }
-                field("HISPicks /h"; "Picks /h")
-                {
-                }
-                field("HISJob Classification"; "Job Classification")
-                {
-                }
+                field("HISNo. of Ports"; "No. of Ports") { }
+                field("HISBin Size"; "Bin Size") { }
+                field("HISERP System Customer"; "ERP System Customer") { }
+                field("HISGoods in /h"; "Goods in /h") { }
+                field("HISPicks /h"; "Picks /h") { }
+                field("HISJob Classification"; "Job Classification") { }
             }
             group("HISJob Reporting")
             {
                 Caption = 'Job Reporting';
                 Description = 'KVS New';
-                field("HISQuote Value (LCY)"; "Quote Value (LCY)")
-                {
-                }
+                field("HISQuote Value (LCY)"; "Quote Value (LCY)") { }
             }
             part(QueryPart; HitlistByPart)
             {
@@ -480,7 +428,7 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                     Description = 'HIS New';
                     Image = InsuranceRegisters;
                     RunObject = Page "Guarantee Statement List";
-                    RunPageLink = "Job No." = FIELD (FILTER ("No."));
+                    RunPageLink = "Job No." = FIELD(FILTER("No."));
                 }
                 action(HISLinkedJobs)
                 {
@@ -512,8 +460,8 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
                     RunObject = Page "Job Addition Rates";
-                    RunPageLink = "Job No." = FIELD ("No.");
-                    RunPageView = SORTING ("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
+                    RunPageLink = "Job No." = FIELD("No.");
+                    RunPageView = SORTING("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
                     Visible = false;
                 }
             }
@@ -577,8 +525,8 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
 
                     trigger OnAction()
                     var
-                        irExcelMapHeader: Record "Excel Mapping Header";
-                        iExcelMapList: Page "Excel Mapping List";
+                        irExcelMapHeader: Record "HISExcel Mapping Header";
+                        iExcelMapList: Page "HISExcel Mapping List";
                     begin
                         // HIS105.DAKO++
                         irExcelMapHeader.FilterGroup(2);
@@ -724,121 +672,121 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
         HLGFieldVisible: Boolean;
 
 
-        //Unsupported feature: Code Insertion on "OnAfterGetRecord".
+    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //begin
-        /*
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnDeleteRecord".
-
-        //trigger OnDeleteRecord(): Boolean
-        //begin
-        /*
-        // START KVS001.stw
-        SkipPageClosingConfirm := true;
-        // STOP KVS001.stw
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //begin
+    /*
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnModifyRecord".
+    //Unsupported feature: Code Insertion on "OnDeleteRecord".
 
-        //trigger OnModifyRecord(): Boolean
-        //begin
-        /*
-        // START ECM001.stw
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction;
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger OnDeleteRecord(): Boolean
+    //begin
+    /*
+    // START KVS001.stw
+    SkipPageClosingConfirm := true;
+    // STOP KVS001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnNextRecord".
+    //Unsupported feature: Code Insertion on "OnModifyRecord".
 
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan;
-        end;
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction;
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger OnModifyRecord(): Boolean
+    //begin
+    /*
+    // START ECM001.stw
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction;
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
-
-
-        //Unsupported feature: Code Modification on "OnOpenPage".
-
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetNoFieldVisible;
-        IsCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        SetNoFieldVisible;
-        IsCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
-
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Job,2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::Job,1);
-        // STOP ECM001.stw
-        // HIS.DAKO++
-        SetHLGFieldsVisible;
-        // HIS.DAKO--
-        */
-        //end;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan;
+    end;
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction;
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnQueryClosePage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnQueryClosePage(CloseAction: Action): Boolean
-        //var
-        //_KVSLoc_: Boolean;
-        //CloseActionLoc: Action;
-        //begin
-        /*
-        // START KVS001.stw
-        CloseActionLoc := CloseAction;
-        exit(HandleUserInteractionOnClosePage(CloseActionLoc));
-        // STOP KVS001.stw
-        */
-        //end;
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
+
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetNoFieldVisible;
+    IsCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    SetNoFieldVisible;
+    IsCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Job,2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::Job,1);
+    // STOP ECM001.stw
+    // HIS.DAKO++
+    SetHLGFieldsVisible;
+    // HIS.DAKO--
+    */
+    //end;
+
+
+    //Unsupported feature: Code Insertion on "OnQueryClosePage".
+
+    //trigger OnQueryClosePage(CloseAction: Action): Boolean
+    //var
+    //_KVSLoc_: Boolean;
+    //CloseActionLoc: Action;
+    //begin
+    /*
+    // START KVS001.stw
+    CloseActionLoc := CloseAction;
+    exit(HandleUserInteractionOnClosePage(CloseActionLoc));
+    // STOP KVS001.stw
+    */
+    //end;
 
     local procedure _KVSF_()
     begin

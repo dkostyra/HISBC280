@@ -27,8 +27,7 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
         Rec."Is Valid" := Rec."Value (Date)" <> 0D;
     end;
 
-    [Scope('Internal')]
-    procedure ConvertCalenderWeek(var DocumentValueVar: Record "CDC Document Value"; FieldPar: Record "CDC Template Field")
+    internal procedure ConvertCalenderWeek(var DocumentValueVar: Record "CDC Document Value"; FieldPar: Record "CDC Template Field")
     var
         TempNumberBuffer: Record "Line Number Buffer" temporary;
         SearchTextLoc: Text;
@@ -65,7 +64,7 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
         // Third: Assign numbers found to week
         TempNumberBuffer.SetAscending("Old Line Number", FieldPar."Calendar Week Specification" = FieldPar."Calendar Week Specification"::"First CW then Year");
 
-        if not TempNumberBuffer.FindSet(false, false) then
+        if not TempNumberBuffer.FINDSET(FALSE) then
             exit;
 
         repeat
@@ -84,7 +83,7 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
         YearTwoDigitsLoc := YearFourDigitsLoc mod 100;
 
         TempNumberBuffer.SetAscending("Old Line Number", FieldPar."Calendar Week Specification" = FieldPar."Calendar Week Specification"::"First Year then CW");
-        if TempNumberBuffer.FindSet(false, false) then begin
+        if TempNumberBuffer.FINDSET(FALSE) then begin
             repeat
                 // if values are between last and next year, they are valid years
                 case TempNumberBuffer."New Line Number" of

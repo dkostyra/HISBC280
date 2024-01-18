@@ -54,9 +54,9 @@ table 67422 "Post Adv. Closing C.M. Entry"
         field(2; "C/V Ledg. Entry No. Adv. Cl."; Integer)
         {
             Caption = 'Cust./Vend. Ledg. Entry No. Adv. Cl.';
-            TableRelation = IF ("Entry Sourcetype" = CONST (Customer)) "Cust. Ledger Entry"
+            TableRelation = IF ("Entry Sourcetype" = CONST(Customer)) "Cust. Ledger Entry"
             ELSE
-            IF ("Entry Sourcetype" = CONST (Vendor)) "Vendor Ledger Entry";
+            IF ("Entry Sourcetype" = CONST(Vendor)) "Vendor Ledger Entry";
         }
         field(3; "Entry Type"; Option)
         {
@@ -178,9 +178,9 @@ table 67422 "Post Adv. Closing C.M. Entry"
         field(67430; "C/V Ledg. Entry No. Adv. Pay."; Integer)
         {
             Caption = 'Cust./Vend. Ledg. Entry No. Adv. Pay.';
-            TableRelation = IF ("Entry Sourcetype" = CONST (Customer)) "Cust. Ledger Entry"
+            TableRelation = IF ("Entry Sourcetype" = CONST(Customer)) "Cust. Ledger Entry"
             ELSE
-            IF ("Entry Sourcetype" = CONST (Vendor)) "Vendor Ledger Entry";
+            IF ("Entry Sourcetype" = CONST(Vendor)) "Vendor Ledger Entry";
         }
         field(67431; "Adv. Payment Amount"; Decimal)
         {
@@ -207,9 +207,9 @@ table 67422 "Post Adv. Closing C.M. Entry"
         field(67435; "C/V Ledg. Entry No. Adv. Inv."; Integer)
         {
             Caption = 'Cust./Vend. Ledg. Entry No. Adv. Inv.';
-            TableRelation = IF ("Entry Sourcetype" = CONST (Customer)) "Cust. Ledger Entry"
+            TableRelation = IF ("Entry Sourcetype" = CONST(Customer)) "Cust. Ledger Entry"
             ELSE
-            IF ("Entry Sourcetype" = CONST (Vendor)) "Vendor Ledger Entry";
+            IF ("Entry Sourcetype" = CONST(Vendor)) "Vendor Ledger Entry";
         }
         field(67436; "Entry Sourcetype"; Option)
         {
@@ -275,20 +275,17 @@ table 67422 "Post Adv. Closing C.M. Entry"
     var
         LastEntryNo: Integer;
 
-    [Scope('Internal')]
-    procedure InitRec()
+    internal procedure InitRec()
     begin
     end;
 
-    [Scope('Internal')]
-    procedure SalesInsClosingCredMemo(AdvICustLedgEntry: Record "Cust. Ledger Entry"; ClosCredMemoLine: Record "Sales Line"; ClosCredMemoCurrencyFactor: Decimal)
+    internal procedure SalesInsClosingCredMemo(AdvICustLedgEntry: Record "Cust. Ledger Entry"; ClosCredMemoLine: Record "Sales Line"; ClosCredMemoCurrencyFactor: Decimal)
     var
         ClosingCMEntry: Record "Advance Closing Cred.M. Entry";
     begin
     end;
 
-    [Scope('Internal')]
-    procedure SalesInsExchRateDiff()
+    internal procedure SalesInsExchRateDiff()
     begin
     end;
 }

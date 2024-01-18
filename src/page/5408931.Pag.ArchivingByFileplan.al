@@ -278,8 +278,7 @@ page 5408931 HISArchivingByFileplan
         IsScanActive: Boolean;
         AdvancePlanningEntryPosition: Text[1024];
 
-    [Scope('Internal')]
-    procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; DataPar: Text; CategoryPar: Text[1024]; FieldMapNoPar: Integer)
+    internal procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; DataPar: Text; CategoryPar: Text[1024]; FieldMapNoPar: Integer)
     begin
         TableID := ECMBridge.GetTableID(TableNamePar);
         RecPosition := RecPositionPar;
@@ -288,8 +287,7 @@ page 5408931 HISArchivingByFileplan
         FieldMapNo := FieldMapNoPar;
     end;
 
-    [Scope('Internal')]
-    procedure ArchiveActionFileplan()
+    internal procedure ArchiveActionFileplan()
     var
         RecRefLoc: RecordRef;
     begin

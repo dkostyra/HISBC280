@@ -185,18 +185,10 @@ report 5056415 "HISWord/TM"
             dataitem("EmployeeApplication/TM"; "EmployeeApplication/TM")
             {
                 DataItemLink = "Employee No." = FIELD("No.");
-                column(EmplAppl_TM_Description; "EmployeeApplication/TM".ApplicationProcessDescription)
-                {
-                }
-                column(EmplAppl_TM_EntryDate; Format("EmployeeApplication/TM".EntryDate))
-                {
-                }
-                column(EmplAppl_SignLeft; "EmployeeApplication/TM".CorrespondSignLeftEmplName)
-                {
-                }
-                column(EmplAppl_SignRight; "EmployeeApplication/TM".CorrespondSignRightEmplName)
-                {
-                }
+                column(EmplAppl_TM_Description; "EmployeeApplication/TM".ApplicationProcessDescription) { }
+                column(EmplAppl_TM_EntryDate; Format("EmployeeApplication/TM".EntryDate)) { }
+                column(EmplAppl_SignLeft; "EmployeeApplication/TM".CorrespondSignLeftEmplName) { }
+                column(EmplAppl_SignRight; "EmployeeApplication/TM".CorrespondSignRightEmplName) { }
 
                 trigger OnAfterGetRecord()
                 begin
@@ -210,33 +202,15 @@ report 5056415 "HISWord/TM"
             }
             dataitem("EmployeeControl/TM"; "EmployeeControl/TM")
             {
-                column(EmployeeControl_TM_EmployeeNo; "EmployeeControl/TM"."Employee No.")
-                {
-                }
-                column(GtSalutationHeader; GtSalutationHeader)
-                {
-                }
-                column(GtSalutationLetter; GtSalutationLetter)
-                {
-                }
-                column(GtAuthorityLeft; GtAuthorityLeft)
-                {
-                }
-                column(GtAuthorityRight; GtAuthorityRight)
-                {
-                }
-                column(GtPositionLeft; GtPositionLeft)
-                {
-                }
-                column(GtPositionRight; GtPositionRight)
-                {
-                }
-                column(GnCompensationHour; GnCompensationHour)
-                {
-                }
-                column(GnCompensationMonth; GnCompensationMonth)
-                {
-                }
+                column(EmployeeControl_TM_EmployeeNo; "EmployeeControl/TM"."Employee No.") { }
+                column(GtSalutationHeader; GtSalutationHeader) { }
+                column(GtSalutationLetter; GtSalutationLetter) { }
+                column(GtAuthorityLeft; GtAuthorityLeft) { }
+                column(GtAuthorityRight; GtAuthorityRight) { }
+                column(GtPositionLeft; GtPositionLeft) { }
+                column(GtPositionRight; GtPositionRight) { }
+                column(GnCompensationHour; GnCompensationHour) { }
+                column(GnCompensationMonth; GnCompensationMonth) { }
 
                 trigger OnAfterGetRecord()
                 var

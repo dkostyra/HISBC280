@@ -18,15 +18,9 @@ page 50501 HISAdditions
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field(Level; Level)
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
+                field(Level; Level) { }
             }
         }
         area(factboxes)
@@ -51,8 +45,8 @@ page 50501 HISAdditions
                 Promoted = true;
                 PromotedIsBig = true;
                 RunObject = Page "Addition Rates";
-                RunPageLink = "Addition Code" = FIELD (Code);
-                RunPageView = SORTING ("Addition Code", "Gen. Product Posting Group", "Starting Date");
+                RunPageLink = "Addition Code" = FIELD(Code);
+                RunPageView = SORTING("Addition Code", "Gen. Product Posting Group", "Starting Date");
             }
         }
         area(processing)

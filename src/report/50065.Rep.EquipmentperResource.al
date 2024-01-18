@@ -22,24 +22,12 @@ report 50065 "HISEquipment per Resource"
             dataitem(Equipment; Equipment)
             {
                 DataItemLink = Responsible = FIELD("No.");
-                column(Eq_ID; ID)
-                {
-                }
-                column(Wq_Category; "Category Code")
-                {
-                }
-                column(Eq_Model; Model)
-                {
-                }
-                column(Eq_SerialNo; "Serial No. Manufacturer")
-                {
-                }
-                column(Eq_TestMandatory; Format("Test Mandatory"))
-                {
-                }
-                column(Eq_LatestTestDate; "Latest Test Date")
-                {
-                }
+                column(Eq_ID; ID) { }
+                column(Wq_Category; "Category Code") { }
+                column(Eq_Model; Model) { }
+                column(Eq_SerialNo; "Serial No. Manufacturer") { }
+                column(Eq_TestMandatory; Format("Test Mandatory")) { }
+                column(Eq_LatestTestDate; "Latest Test Date") { }
             }
         }
     }

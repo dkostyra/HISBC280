@@ -23,8 +23,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
     var
         f: Dialog;
 
-    [Scope('Internal')]
-    procedure OnAfterImportNSItem()
+    internal procedure OnAfterImportNSItem()
     var
         NSItem: Record "Nonstock Item";
         NSItem2: Record "Nonstock Item";
@@ -66,8 +65,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
         f.Close;
     end;
 
-    [Scope('Internal')]
-    procedure UpdateItemFromNonstock(Nonstock2: Record "Nonstock Item")
+    internal procedure UpdateItemFromNonstock(Nonstock2: Record "Nonstock Item")
     var
         NewItem: Record Item;
         UnitOfMeasure: Record "Unit of Measure";
@@ -198,8 +196,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
         end;
     end;
 
-    [Scope('Internal')]
-    procedure DeleteObsoleteNSItems()
+    internal procedure DeleteObsoleteNSItems()
     var
         NSItem: Record "Nonstock Item";
     begin

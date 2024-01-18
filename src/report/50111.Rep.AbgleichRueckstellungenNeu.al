@@ -176,21 +176,11 @@ report 50111 "Abgleich Rueckstellungen Neu"
             dataitem("Purchase Line"; "Purchase Line")
             {
                 DataItemTableView = SORTING("Document Type", "Document No.", "Line No.") ORDER(Ascending) WHERE("Amt. Rcd. Not Invoiced" = FILTER(<> 0), "Document Type" = CONST(Order));
-                column(PLine_DocNo; "Purchase Line"."Document No.")
-                {
-                }
-                column(PLine_Amount; "Purchase Line"."Amt. Rcd. Not Invoiced (LCY)")
-                {
-                }
-                column(PLine_Descr; "Purchase Line".Description)
-                {
-                }
-                column(PHeader_DcoDate; DocDate)
-                {
-                }
-                column(PLine_JobNo; "Purchase Line"."Job No.")
-                {
-                }
+                column(PLine_DocNo; "Purchase Line"."Document No.") { }
+                column(PLine_Amount; "Purchase Line"."Amt. Rcd. Not Invoiced (LCY)") { }
+                column(PLine_Descr; "Purchase Line".Description) { }
+                column(PHeader_DcoDate; DocDate) { }
+                column(PLine_JobNo; "Purchase Line"."Job No.") { }
 
                 trigger OnAfterGetRecord()
                 var
@@ -212,30 +202,14 @@ report 50111 "Abgleich Rueckstellungen Neu"
             dataitem("Job Ledger Entry"; "Job Ledger Entry")
             {
                 DataItemTableView = SORTING("Job No.", "Job Task No.", "Entry Type", "Posting Date") WHERE(Type = CONST(Resource), "Entry Type" = CONST(Usage), "Post. Purch. Inv. Ledg. Entry" = CONST(0), "Document No." = CONST(''));
-                column(JobEntry_JobNo; "Job Ledger Entry"."Job No.")
-                {
-                }
-                column(JobEntry_EntryNo; "Job Ledger Entry"."Entry No.")
-                {
-                }
-                column(JobEntry_PostingDate; "Job Ledger Entry"."Posting Date")
-                {
-                }
-                column(JobEntry_ToDoNo; "Job Ledger Entry"."To-Do No.")
-                {
-                }
-                column(JobEntry_Type; "Job Ledger Entry".Type)
-                {
-                }
-                column(JobEntry_No; "Job Ledger Entry"."No.")
-                {
-                }
-                column(JobEntry_Description; "Job Ledger Entry".Description)
-                {
-                }
-                column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)" - "Job Ledger Entry"."Overhead Level 1 (LCY)")
-                {
-                }
+                column(JobEntry_JobNo; "Job Ledger Entry"."Job No.") { }
+                column(JobEntry_EntryNo; "Job Ledger Entry"."Entry No.") { }
+                column(JobEntry_PostingDate; "Job Ledger Entry"."Posting Date") { }
+                column(JobEntry_ToDoNo; "Job Ledger Entry"."To-Do No.") { }
+                column(JobEntry_Type; "Job Ledger Entry".Type) { }
+                column(JobEntry_No; "Job Ledger Entry"."No.") { }
+                column(JobEntry_Description; "Job Ledger Entry".Description) { }
+                column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)" - "Job Ledger Entry"."Overhead Level 1 (LCY)") { }
 
                 trigger OnAfterGetRecord()
                 var

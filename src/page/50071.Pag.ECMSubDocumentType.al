@@ -17,15 +17,9 @@ page 50071 "HISECM-Sub Document Type"
         {
             repeater(Group)
             {
-                field("Document Type"; "Document Type")
-                {
-                }
-                field("Document Subtype"; "Document Subtype")
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Document Type"; "Document Type") { }
+                field("Document Subtype"; "Document Subtype") { }
+                field(Description; Description) { }
             }
         }
     }

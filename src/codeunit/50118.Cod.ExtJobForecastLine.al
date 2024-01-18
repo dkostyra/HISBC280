@@ -6,26 +6,25 @@ codeunit 50118 "HISExt. Job Forecast Line"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-15  stw     54           New Functions for Addition Calculation
-
+    // TODO FCRP (Forecast Rolling planning)
 
     trigger OnRun()
     begin
     end;
 
     [EventSubscriber(ObjectType::Table, 5026101, 'OnBeforeInsertEvent', '', false, false)]
-    local procedure FillJobAccountSetupOnBeforeInsert(var Rec: Record "Job Forecast Line"; RunTrigger: Boolean)
+    local procedure FillJobAccountSetupOnBeforeInsert(var Rec: Record "KVSPSAJob Forecast Line"; RunTrigger: Boolean)
     begin
         FillJobAccountSetup(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, 5026101, 'OnBeforeModifyEvent', '', false, false)]
-    local procedure FillJobAccountSetupOnBeforeModify(var Rec: Record "Job Forecast Line"; var xRec: Record "Job Forecast Line"; RunTrigger: Boolean)
+    local procedure FillJobAccountSetupOnBeforeModify(var Rec: Record "KVSPSAJob Forecast Line"; var xRec: Record "KVSPSAJob Forecast Line"; RunTrigger: Boolean)
     begin
         FillJobAccountSetup(Rec);
     end;
 
-    [Scope('Internal')]
-    procedure GetGenProductPostingGrp(var JobForecastLineVar: Record "Job Forecast Line"): Code[10]
+    internal procedure GetGenProductPostingGrp(var JobForecastLineVar: Record "KVSPSAJob Forecast Line"): Code[10]
     var
         WorkPackageLoc: Record "Work Package";
         ExtWorkPackageLoc: Codeunit "Ext. Work Package";
@@ -39,7 +38,7 @@ codeunit 50118 "HISExt. Job Forecast Line"
         exit(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
     end;
 
-    local procedure FillJobAccountSetup(var JobForecastLineVar: Record "Job Forecast Line")
+    local procedure FillJobAccountSetup(var JobForecastLineVar: Record "KVSPSAJob Forecast Line")
     var
         JobLoc: Record Job;
         JobAccountSetupLoc: Record "Job Account Setup";

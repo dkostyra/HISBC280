@@ -31,39 +31,17 @@ page 5408916 "HISFieldmapping List"
             repeater(Control1000000000)
             {
                 ShowCaption = false;
-                field("Entry No."; "Entry No.")
-                {
-                }
-                field("Action Type"; "Action Type")
-                {
-                }
-                field("Action Object"; "Action Object")
-                {
-                }
-                field("Schema Type"; "Schema Type")
-                {
-                }
-                field(Schema; Schema)
-                {
-                }
-                field("Table ID"; "Table ID")
-                {
-                }
-                field("Table Caption"; "Table Caption")
-                {
-                }
-                field("Default Mapping"; "Default Mapping")
-                {
-                }
-                field(Hide; Hide)
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field("Multiple Archiving"; "Multiple Archiving")
-                {
-                }
+                field("Entry No."; "Entry No.") { }
+                field("Action Type"; "Action Type") { }
+                field("Action Object"; "Action Object") { }
+                field("Schema Type"; "Schema Type") { }
+                field(Schema; Schema) { }
+                field("Table ID"; "Table ID") { }
+                field("Table Caption"; "Table Caption") { }
+                field("Default Mapping"; "Default Mapping") { }
+                field(Hide; Hide) { }
+                field(Description; Description) { }
+                field("Multiple Archiving"; "Multiple Archiving") { }
             }
         }
     }
@@ -80,7 +58,7 @@ page 5408916 "HISFieldmapping List"
                     Caption = 'Card';
                     Image = EditLines;
                     RunObject = Page Fieldmapping;
-                    RunPageLink = "Entry No." = FIELD ("Entry No.");
+                    RunPageLink = "Entry No." = FIELD("Entry No.");
                     ShortCutKey = 'Shift+F5';
                 }
             }

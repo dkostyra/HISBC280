@@ -128,51 +128,21 @@ report 50073 "HISHBP PSA Job PSP"
                 CalcFields = "Subtotal Total Qty.";
                 DataItemLink = "Job No." = FIELD("Job No."), "Job Budget Name" = FIELD("Job Budget Name"), "Version No." = FIELD("Version No.");
                 DataItemTableView = SORTING("Job No.", "Job Budget Name", "Version No.", "Line No.") ORDER(Ascending);
-                column(ShowBudgetLines; ShowBudgetLines)
-                {
-                }
-                column(ShowLedgerEntries; ShowLedgerEntries)
-                {
-                }
-                column(PSA_Job_PSP_Line__Position_No__; "Position No.")
-                {
-                }
-                column(PSA_Job_PSP_Line__Starting_Date_; "Starting Date")
-                {
-                }
-                column(IndentStr_Description; IndentStr + Description)
-                {
-                }
-                column(PSA_Job_PSP_Line__Work_Status_; "Work Status")
-                {
-                }
-                column(PSA_Job_PSP_Line__Ending_date_; "Ending Date")
-                {
-                }
-                column(BeginEndTotal; TypeOptionString)
-                {
-                }
-                column(PSA_Job_PSP_Line__PSA_Job_PSP_Line___Subtotal_Total_Price_; "PSA Job PSP Line"."Subtotal Total Price (LCY)")
-                {
-                }
-                column(PSA_Job_PSP_Line__PSA_Job_PSP_Line___Subtotal_Total_Cost_; "PSA Job PSP Line"."Subtotal Total Cost")
-                {
-                }
-                column(IndentStr_Description_Control102; IndentStr + Description)
-                {
-                }
-                column(PSA_Job_PSP_Line__Starting_Date__Control103; "Starting Date")
-                {
-                }
-                column(PSA_Job_PSP_Line__Position_No___Control107; "Position No.")
-                {
-                }
-                column(PSA_Job_PSP_Line__Ending_date__Control1109600005; "Ending Date")
-                {
-                }
-                column(PSA_Job_PSP_Line__Work_Status__Control1109600015; "Work Status")
-                {
-                }
+                column(ShowBudgetLines; ShowBudgetLines) { }
+                column(ShowLedgerEntries; ShowLedgerEntries) { }
+                column(PSA_Job_PSP_Line__Position_No__; "Position No.") { }
+                column(PSA_Job_PSP_Line__Starting_Date_; "Starting Date") { }
+                column(IndentStr_Description; IndentStr + Description) { }
+                column(PSA_Job_PSP_Line__Work_Status_; "Work Status") { }
+                column(PSA_Job_PSP_Line__Ending_date_; "Ending Date") { }
+                column(BeginEndTotal; TypeOptionString) { }
+                column(PSA_Job_PSP_Line__PSA_Job_PSP_Line___Subtotal_Total_Price_; "PSA Job PSP Line"."Subtotal Total Price (LCY)") { }
+                column(PSA_Job_PSP_Line__PSA_Job_PSP_Line___Subtotal_Total_Cost_; "PSA Job PSP Line"."Subtotal Total Cost") { }
+                column(IndentStr_Description_Control102; IndentStr + Description) { }
+                column(PSA_Job_PSP_Line__Starting_Date__Control103; "Starting Date") { }
+                column(PSA_Job_PSP_Line__Position_No___Control107; "Position No.") { }
+                column(PSA_Job_PSP_Line__Ending_date__Control1109600005; "Ending Date") { }
+                column(PSA_Job_PSP_Line__Work_Status__Control1109600015; "Work Status") { }
                 column(PSA_Job_PSP_Line__Subtotal_Total_Qty__; "Subtotal Total Qty.")
                 {
                     DecimalPlaces = 0 : 2;
@@ -181,15 +151,9 @@ report 50073 "HISHBP PSA Job PSP"
                 {
                     DecimalPlaces = 0 : 2;
                 }
-                column(PSA_Job_PSP_Line__Position_No___Control5; "Position No.")
-                {
-                }
-                column(PSA_Job_PSP_Line__Starting_Date__Control17; "Starting Date")
-                {
-                }
-                column(IndentStr_Description_Control23; IndentStr + Description)
-                {
-                }
+                column(PSA_Job_PSP_Line__Position_No___Control5; "Position No.") { }
+                column(PSA_Job_PSP_Line__Starting_Date__Control17; "Starting Date") { }
+                column(IndentStr_Description_Control23; IndentStr + Description) { }
                 column(PSA_Job_PSP_Line_Quantity; Quantity)
                 {
                     DecimalPlaces = 0 : 2;
@@ -210,37 +174,19 @@ report 50073 "HISHBP PSA Job PSP"
                 {
                     DecimalPlaces = 0 : 2;
                 }
-                column(PSA_Job_PSP_Line__Ending_date__Control1109600006; "Ending Date")
-                {
-                }
-                column(PSA_Job_PSP_Line__Work_Status__Control1109600016; "Work Status")
-                {
-                }
-                column(PSA_Job_PSP_Line__Unit_of_Measure_Code_; "Unit of Measure Code")
-                {
-                }
+                column(PSA_Job_PSP_Line__Ending_date__Control1109600006; "Ending Date") { }
+                column(PSA_Job_PSP_Line__Work_Status__Control1109600016; "Work Status") { }
+                column(PSA_Job_PSP_Line__Unit_of_Measure_Code_; "Unit of Measure Code") { }
                 column(PSA_Job_PSP_Line__Sales_Quantity_; "Invoicing Quantity")
                 {
                     DecimalPlaces = 0 : 2;
                 }
-                column(PSA_Job_PSP_Line__SalesUnit_of_Measure_Code_; "Invoicing Unit of Measure Code")
-                {
-                }
-                column(PSA_Job_PSP_Line__Position_No___Control91; "Position No.")
-                {
-                }
-                column(PSA_Job_PSP_Line__Starting_Date__Control95; "Starting Date")
-                {
-                }
-                column(IndentStr_Description_Control96; IndentStr + Description)
-                {
-                }
-                column(PSA_Job_PSP_Line__Ending_date__Control1109600007; "Ending Date")
-                {
-                }
-                column(PSA_Job_PSP_Line__Work_Status__Control1109600017; "Work Status")
-                {
-                }
+                column(PSA_Job_PSP_Line__SalesUnit_of_Measure_Code_; "Invoicing Unit of Measure Code") { }
+                column(PSA_Job_PSP_Line__Position_No___Control91; "Position No.") { }
+                column(PSA_Job_PSP_Line__Starting_Date__Control95; "Starting Date") { }
+                column(IndentStr_Description_Control96; IndentStr + Description) { }
+                column(PSA_Job_PSP_Line__Ending_date__Control1109600007; "Ending Date") { }
+                column(PSA_Job_PSP_Line__Work_Status__Control1109600017; "Work Status") { }
                 column(PSA_Job_PSP_Line__PSA_Job_PSP_Line___Subtotal_Total_Price__Control108; "PSA Job PSP Line"."Subtotal Total Price (LCY)")
                 {
                     DecimalPlaces = 0 : 2;
@@ -253,124 +199,48 @@ report 50073 "HISHBP PSA Job PSP"
                 {
                     DecimalPlaces = 0 : 2;
                 }
-                column(IndentStr_Description_Control111; IndentStr + Description)
-                {
-                }
-                column(PSA_Job_PSP_Line__Starting_Date__Control112; "Starting Date")
-                {
-                }
-                column(PSA_Job_PSP_Line__Position_No___Control116; "Position No.")
-                {
-                }
-                column(PSA_Job_PSP_Line__Ending_date__Control1109600008; "Ending Date")
-                {
-                }
-                column(PSA_Job_PSP_Line__Work_Status__Control1109600018; "Work Status")
-                {
-                }
-                column(PSA_Job_PSP_Line__Unit_of_Measure_Code__Control1109600023; "Unit of Measure Code")
-                {
-                }
+                column(IndentStr_Description_Control111; IndentStr + Description) { }
+                column(PSA_Job_PSP_Line__Starting_Date__Control112; "Starting Date") { }
+                column(PSA_Job_PSP_Line__Position_No___Control116; "Position No.") { }
+                column(PSA_Job_PSP_Line__Ending_date__Control1109600008; "Ending Date") { }
+                column(PSA_Job_PSP_Line__Work_Status__Control1109600018; "Work Status") { }
+                column(PSA_Job_PSP_Line__Unit_of_Measure_Code__Control1109600023; "Unit of Measure Code") { }
                 column(PSA_Job_PSP_Line__Subtotal_Total_Sales_Qty___Control1113300004; "Subtotal Total Sales Qty.")
                 {
                     DecimalPlaces = 0 : 2;
                 }
-                column(PSA_Job_PSP_Line__Position_No___Control5Caption; PSA_Job_PSP_Line__Position_No___Control5CaptionLbl)
-                {
-                }
-                column(Start_datumCaption; Start_datumCaptionLbl)
-                {
-                }
-                column(BeschreibungCaption; BeschreibungCaptionLbl)
-                {
-                }
-                column(PSA_Job_PSP_Line_QuantityCaption; FieldCaption(Quantity))
-                {
-                }
-                column(Einstands_betragCaption; Einstands_betragCaptionLbl)
-                {
-                }
-                column(Verkaufs_betragCaption; Verkaufs_betragCaptionLbl)
-                {
-                }
-                column(Einstands_preisCaption; Einstands_preisCaptionLbl)
-                {
-                }
-                column(VK__PreisCaption; VK__PreisCaptionLbl)
-                {
-                }
-                column(EnddatumCaption; EnddatumCaptionLbl)
-                {
-                }
-                column(ArbeitsstatusCaption; ArbeitsstatusCaptionLbl)
-                {
-                }
-                column(PSA_Job_Budget_Line__Unit_of_Measure_Code_Caption; PSA_Job_Budget_Line__Unit_of_Measure_Code_CaptionLbl)
-                {
-                }
-                column(Verkaufs__mengeCaption; Verkaufs__mengeCaptionLbl)
-                {
-                }
-                column(Verkaufs__einheitencodeCaption; Verkaufs__einheitencodeCaptionLbl)
-                {
-                }
-                column(PSA_Job_PSP_Line__Position_No__Caption; FieldCaption("Position No."))
-                {
-                }
-                column(Verkaufs_betragCaption_Control36; Verkaufs_betragCaption_Control36Lbl)
-                {
-                }
-                column(Einstands_preisCaption_Control64; Einstands_preisCaption_Control64Lbl)
-                {
-                }
-                column(Einstands_betragCaption_Control34; Einstands_betragCaption_Control34Lbl)
-                {
-                }
-                column(PSA_Job_PSP_Line_QuantityCaption_Control70; FieldCaption(Quantity))
-                {
-                }
-                column(Start_datumCaption_Control54; Start_datumCaption_Control54Lbl)
-                {
-                }
-                column(VK__PreisCaption_Control81; VK__PreisCaption_Control81Lbl)
-                {
-                }
-                column(BeschreibungCaption_Control56; BeschreibungCaption_Control56Lbl)
-                {
-                }
-                column(EnddatumCaption_Control1109600003; EnddatumCaption_Control1109600003Lbl)
-                {
-                }
-                column(ArbeitsstatusCaption_Control1109600012; ArbeitsstatusCaption_Control1109600012Lbl)
-                {
-                }
-                column(PSA_Job_Budget_Line__Unit_of_Measure_Code_Caption_Control1109600021; PSA_Job_Budget_Line__Unit_of_Measure_Code_Caption_Control1109600021Lbl)
-                {
-                }
-                column(PSA_Job_Budget_Line__No__Caption; "PSA Job Budget Line".FieldCaption("No."))
-                {
-                }
-                column(PSA_Job_Budget_Line_TypeCaption; "PSA Job Budget Line".FieldCaption(Type))
-                {
-                }
-                column(Verkaufs__mengeCaption_Control1113300001; Verkaufs__mengeCaption_Control1113300001Lbl)
-                {
-                }
-                column(Verkaufs__einheitencodeCaption_Control1140002; Verkaufs__einheitencodeCaption_Control1140002Lbl)
-                {
-                }
-                column(PSA_Job_PSP_Line_Job_No_; "Job No.")
-                {
-                }
-                column(PSA_Job_PSP_Line_Job_Budget_Name; "Job Budget Name")
-                {
-                }
-                column(PSA_Job_PSP_Line_Version_No_; "Version No.")
-                {
-                }
-                column(PSA_Job_PSP_Line_Line_No_; "Line No.")
-                {
-                }
+                column(PSA_Job_PSP_Line__Position_No___Control5Caption; PSA_Job_PSP_Line__Position_No___Control5CaptionLbl) { }
+                column(Start_datumCaption; Start_datumCaptionLbl) { }
+                column(BeschreibungCaption; BeschreibungCaptionLbl) { }
+                column(PSA_Job_PSP_Line_QuantityCaption; FieldCaption(Quantity)) { }
+                column(Einstands_betragCaption; Einstands_betragCaptionLbl) { }
+                column(Verkaufs_betragCaption; Verkaufs_betragCaptionLbl) { }
+                column(Einstands_preisCaption; Einstands_preisCaptionLbl) { }
+                column(VK__PreisCaption; VK__PreisCaptionLbl) { }
+                column(EnddatumCaption; EnddatumCaptionLbl) { }
+                column(ArbeitsstatusCaption; ArbeitsstatusCaptionLbl) { }
+                column(PSA_Job_Budget_Line__Unit_of_Measure_Code_Caption; PSA_Job_Budget_Line__Unit_of_Measure_Code_CaptionLbl) { }
+                column(Verkaufs__mengeCaption; Verkaufs__mengeCaptionLbl) { }
+                column(Verkaufs__einheitencodeCaption; Verkaufs__einheitencodeCaptionLbl) { }
+                column(PSA_Job_PSP_Line__Position_No__Caption; FieldCaption("Position No.")) { }
+                column(Verkaufs_betragCaption_Control36; Verkaufs_betragCaption_Control36Lbl) { }
+                column(Einstands_preisCaption_Control64; Einstands_preisCaption_Control64Lbl) { }
+                column(Einstands_betragCaption_Control34; Einstands_betragCaption_Control34Lbl) { }
+                column(PSA_Job_PSP_Line_QuantityCaption_Control70; FieldCaption(Quantity)) { }
+                column(Start_datumCaption_Control54; Start_datumCaption_Control54Lbl) { }
+                column(VK__PreisCaption_Control81; VK__PreisCaption_Control81Lbl) { }
+                column(BeschreibungCaption_Control56; BeschreibungCaption_Control56Lbl) { }
+                column(EnddatumCaption_Control1109600003; EnddatumCaption_Control1109600003Lbl) { }
+                column(ArbeitsstatusCaption_Control1109600012; ArbeitsstatusCaption_Control1109600012Lbl) { }
+                column(PSA_Job_Budget_Line__Unit_of_Measure_Code_Caption_Control1109600021; PSA_Job_Budget_Line__Unit_of_Measure_Code_Caption_Control1109600021Lbl) { }
+                column(PSA_Job_Budget_Line__No__Caption; "PSA Job Budget Line".FieldCaption("No.")) { }
+                column(PSA_Job_Budget_Line_TypeCaption; "PSA Job Budget Line".FieldCaption(Type)) { }
+                column(Verkaufs__mengeCaption_Control1113300001; Verkaufs__mengeCaption_Control1113300001Lbl) { }
+                column(Verkaufs__einheitencodeCaption_Control1140002; Verkaufs__einheitencodeCaption_Control1140002Lbl) { }
+                column(PSA_Job_PSP_Line_Job_No_; "Job No.") { }
+                column(PSA_Job_PSP_Line_Job_Budget_Name; "Job Budget Name") { }
+                column(PSA_Job_PSP_Line_Version_No_; "Version No.") { }
+                column(PSA_Job_PSP_Line_Line_No_; "Line No.") { }
                 dataitem("PSP Job Text Line"; "PSP Job Text Line")
                 {
                     DataItemLink = "Job No." = FIELD("Job No."), "Version No." = FIELD("Version No."), "Table Line" = FIELD("Line No.");

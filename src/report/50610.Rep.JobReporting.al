@@ -239,39 +239,17 @@ report 50610 "HISJob Reporting"
             {
                 DataItemTableView = SORTING(Type, Sequence);
                 UseTemporary = true;
-                column(Description_SoP; Description)
-                {
-                }
-                column(PlanQty_SoP; "Plan Qty.")
-                {
-                }
-                column(PlanUnitPriceLCY_SoP; "Plan Unit Cost (LCY)")
-                {
-                }
-                column(PlanTotalPriceLCY_SoP; "Plan Total Cost (LCY)")
-                {
-                }
-                column(ActualQty_SoP; "Actual Qty.")
-                {
-                }
-                column(ActualUnitPriceLCY_SoP; "Actual Unit Cost (LCY)")
-                {
-                }
-                column(ActualTotalPriceLCY_SoP; "Actual Total Cost (LCY)")
-                {
-                }
-                column(ForecastQty_SoP; "Forecast Qty.")
-                {
-                }
-                column(ForecastUnitPriceLCY_SoP; "Forecast Unit Cost (LCY)")
-                {
-                }
-                column(ForecastTotalPriceLCY_SoP; "Forecast Total Cost (LCY)")
-                {
-                }
-                column(EntryNo_SoP; "Entry No.")
-                {
-                }
+                column(Description_SoP; Description) { }
+                column(PlanQty_SoP; "Plan Qty.") { }
+                column(PlanUnitPriceLCY_SoP; "Plan Unit Cost (LCY)") { }
+                column(PlanTotalPriceLCY_SoP; "Plan Total Cost (LCY)") { }
+                column(ActualQty_SoP; "Actual Qty.") { }
+                column(ActualUnitPriceLCY_SoP; "Actual Unit Cost (LCY)") { }
+                column(ActualTotalPriceLCY_SoP; "Actual Total Cost (LCY)") { }
+                column(ForecastQty_SoP; "Forecast Qty.") { }
+                column(ForecastUnitPriceLCY_SoP; "Forecast Unit Cost (LCY)") { }
+                column(ForecastTotalPriceLCY_SoP; "Forecast Total Cost (LCY)") { }
+                column(EntryNo_SoP; "Entry No.") { }
 
                 trigger OnAfterGetRecord()
                 begin
@@ -282,39 +260,17 @@ report 50610 "HISJob Reporting"
             {
                 DataItemTableView = SORTING(Type, Sequence);
                 UseTemporary = true;
-                column(Description_IntEff; Description)
-                {
-                }
-                column(PlanQty_IntEff; "Plan Qty.")
-                {
-                }
-                column(PlanUnitPriceLCY_IntEff; "Plan Unit Cost (LCY)")
-                {
-                }
-                column(PlanTotalPriceLCY_IntEff; "Plan Total Cost (LCY)")
-                {
-                }
-                column(ActualQty_IntEff; "Actual Qty.")
-                {
-                }
-                column(ActualUnitPriceLCY_IntEff; "Actual Unit Cost (LCY)")
-                {
-                }
-                column(ActualTotalPriceLCY_IntEff; "Actual Total Cost (LCY)")
-                {
-                }
-                column(ForecastQty_IntEff; "Forecast Qty.")
-                {
-                }
-                column(ForecastUnitPriceLCY_IntEff; "Forecast Unit Cost (LCY)")
-                {
-                }
-                column(ForecastTotalPriceLCY_IntEff; "Forecast Total Cost (LCY)")
-                {
-                }
-                column(EntryNo_IntEff; "Entry No.")
-                {
-                }
+                column(Description_IntEff; Description) { }
+                column(PlanQty_IntEff; "Plan Qty.") { }
+                column(PlanUnitPriceLCY_IntEff; "Plan Unit Cost (LCY)") { }
+                column(PlanTotalPriceLCY_IntEff; "Plan Total Cost (LCY)") { }
+                column(ActualQty_IntEff; "Actual Qty.") { }
+                column(ActualUnitPriceLCY_IntEff; "Actual Unit Cost (LCY)") { }
+                column(ActualTotalPriceLCY_IntEff; "Actual Total Cost (LCY)") { }
+                column(ForecastQty_IntEff; "Forecast Qty.") { }
+                column(ForecastUnitPriceLCY_IntEff; "Forecast Unit Cost (LCY)") { }
+                column(ForecastTotalPriceLCY_IntEff; "Forecast Total Cost (LCY)") { }
+                column(EntryNo_IntEff; "Entry No.") { }
 
                 trigger OnAfterGetRecord()
                 begin
@@ -325,24 +281,12 @@ report 50610 "HISJob Reporting"
             {
                 DataItemTableView = SORTING(Type, Sequence);
                 UseTemporary = true;
-                column(Description_ExtEff; Description)
-                {
-                }
-                column(ForeignPlanLCY_ExtEff; "Plan Total Cost (LCY)")
-                {
-                }
-                column(ForeignActualLCY_ExtEff; "Actual Total Cost (LCY)")
-                {
-                }
-                column(ForecastLCY_ExtEff; "Forecast Total Cost (LCY)")
-                {
-                }
-                column(EntryNo_ExtEff; "Entry No.")
-                {
-                }
-                column(DifferenceLCY_ExtEff; "Difference (LCY)")
-                {
-                }
+                column(Description_ExtEff; Description) { }
+                column(ForeignPlanLCY_ExtEff; "Plan Total Cost (LCY)") { }
+                column(ForeignActualLCY_ExtEff; "Actual Total Cost (LCY)") { }
+                column(ForecastLCY_ExtEff; "Forecast Total Cost (LCY)") { }
+                column(EntryNo_ExtEff; "Entry No.") { }
+                column(DifferenceLCY_ExtEff; "Difference (LCY)") { }
 
                 trigger OnAfterGetRecord()
                 begin
@@ -353,12 +297,8 @@ report 50610 "HISJob Reporting"
             {
                 DataItemTableView = SORTING(Type, Sequence);
                 UseTemporary = true;
-                column(Description_TravCost; Description)
-                {
-                }
-                column(PlanQty_TravCost; "Plan Qty.")
-                {
-                }
+                column(Description_TravCost; Description) { }
+                column(PlanQty_TravCost; "Plan Qty.") { }
                 column(PlanUnitPriceLCY_TravCost; "Plan Unit Cost (LCY)")
                 {
                     DecimalPlaces = 2 : 2;
@@ -367,9 +307,7 @@ report 50610 "HISJob Reporting"
                 {
                     DecimalPlaces = 2 : 2;
                 }
-                column(ActualQty_TravCost; "Actual Qty.")
-                {
-                }
+                column(ActualQty_TravCost; "Actual Qty.") { }
                 column(ActualUnitPriceLCY_TravCost; "Actual Unit Cost (LCY)")
                 {
                     DecimalPlaces = 2 : 2;
@@ -378,9 +316,7 @@ report 50610 "HISJob Reporting"
                 {
                     DecimalPlaces = 2 : 2;
                 }
-                column(ForecastQty_TravCost; "Forecast Qty.")
-                {
-                }
+                column(ForecastQty_TravCost; "Forecast Qty.") { }
                 column(ForecastUnitPriceLCY_TravCost; "Forecast Unit Cost (LCY)")
                 {
                     DecimalPlaces = 2 : 2;
@@ -389,9 +325,7 @@ report 50610 "HISJob Reporting"
                 {
                     DecimalPlaces = 2 : 2;
                 }
-                column(EntryNo_TravCost; "Entry No.")
-                {
-                }
+                column(EntryNo_TravCost; "Entry No.") { }
 
                 trigger OnAfterGetRecord()
                 begin
@@ -402,39 +336,21 @@ report 50610 "HISJob Reporting"
             {
                 DataItemLink = "Job No." = FIELD("No.");
                 DataItemTableView = SORTING("No.", "Document Type") WHERE("Document Type" = CONST(Order));
-                column(DocNo_PH; "No.")
-                {
-                }
-                column(VendorNo_PH; "Buy-from Vendor No.")
-                {
-                }
-                column(VendorName_PH; "Buy-from Vendor Name")
-                {
-                }
-                column(OrderDate_PH; "Order Date")
-                {
-                }
-                column(ShortcutDimension1Code_PH; "Shortcut Dimension 1 Code")
-                {
-                }
-                column(Amt_PH; Amount)
-                {
-                }
-                column(OutStAmtexVATLCY_PH; "Outst. Amt. (LCY)")
-                {
-                }
-                column(OutstAmtwOHLvl2LCY_PurchaseHeader; "Outst. Amt. w. OH Lvl 2 (LCY)")
-                {
-                }
+                column(DocNo_PH; "No.") { }
+                column(VendorNo_PH; "Buy-from Vendor No.") { }
+                column(VendorName_PH; "Buy-from Vendor Name") { }
+                column(OrderDate_PH; "Order Date") { }
+                column(ShortcutDimension1Code_PH; "Shortcut Dimension 1 Code") { }
+                column(Amt_PH; Amount) { }
+                column(OutStAmtexVATLCY_PH; "Outst. Amt. (LCY)") { }
+                column(OutstAmtwOHLvl2LCY_PurchaseHeader; "Outst. Amt. w. OH Lvl 2 (LCY)") { }
             }
             dataitem("Cust. Ledger Entry"; "Cust. Ledger Entry")
             {
                 CalcFields = "Amount (LCY)", "Remaining Amt. (LCY)";
                 DataItemLink = "Job No." = FIELD("No.");
                 DataItemTableView = SORTING("Job No.", "Posting Date", Advance, "Document Type") WHERE(Open = CONST(true));
-                column(InvStatusCap_CLE; InvStatusCap)
-                {
-                }
+                column(InvStatusCap_CLE; InvStatusCap) { }
                 column(DocNo_CLE; "Document No.")
                 {
                     IncludeCaption = true;
@@ -456,9 +372,7 @@ report 50610 "HISJob Reporting"
                     AutoFormatExpression = '';
                     AutoFormatType = 1;
                 }
-                column(ClosedatDate_CLE; LastClosingDate)
-                {
-                }
+                column(ClosedatDate_CLE; LastClosingDate) { }
                 column(RemainingAmtLCY_CLE; "Remaining Amt. (LCY)")
                 {
                     IncludeCaption = true;
@@ -467,9 +381,7 @@ report 50610 "HISJob Reporting"
                 {
                     IncludeCaption = true;
                 }
-                column(EntryNo_CLE; "Entry No.")
-                {
-                }
+                column(EntryNo_CLE; "Entry No.") { }
 
                 trigger OnAfterGetRecord()
                 var
@@ -500,9 +412,7 @@ report 50610 "HISJob Reporting"
             dataitem(AccScheduleName; "Job Acc. Schedule Name")
             {
                 DataItemTableView = SORTING(Name);
-                column(AccScheduleName_Name; Name)
-                {
-                }
+                column(AccScheduleName_Name; Name) { }
                 dataitem("Job Acc. Schedule Line"; "Job Acc. Schedule Line")
                 {
                     DataItemLink = "Schedule Name" = FIELD(Name);
@@ -702,15 +612,9 @@ report 50610 "HISJob Reporting"
             dataitem(GLIntegrationCodes; "G/L Integration Code")
             {
                 DataItemTableView = SORTING("Job Reporting Order") WHERE("Print in Job Reporting" = CONST(true));
-                column(Code_GLInt; Code)
-                {
-                }
-                column(Description_GLInt; "Text for Job Reporting")
-                {
-                }
-                column(GLValue_GLInt; GLIntegrationValue)
-                {
-                }
+                column(Code_GLInt; Code) { }
+                column(Description_GLInt; "Text for Job Reporting") { }
+                column(GLValue_GLInt; GLIntegrationValue) { }
 
                 trigger OnAfterGetRecord()
                 begin
@@ -1117,8 +1021,7 @@ report 50610 "HISJob Reporting"
         IntAccCreditForecast: Decimal;
         IntAccDebitForecast: Decimal;
 
-    [Scope('Internal')]
-    procedure SetOptions(DateFilterPar: Text; ReportingTypeChoicePar: Option FromSetup,Slim,Extended,ByAmount; ReportingTypeAmtChoicePar: Decimal; ShowErrorPar: Option "None","Division by Zero","Period Error",Both; UpdateJobAccEntriesPar: Boolean; MaxRemBudgetFilterPar: Decimal; MinRemBudgetFilterPar: Decimal; MinJobResultFullCostFilterPar: Decimal; MaxJobResultFullCostFilterPar: Decimal; UseAlternativeLayoutPar: Boolean; JobColumnLayoutNamePar: Code[10]; JobAccScheduleNamePar: Code[10])
+    internal procedure SetOptions(DateFilterPar: Text; ReportingTypeChoicePar: Option FromSetup,Slim,Extended,ByAmount; ReportingTypeAmtChoicePar: Decimal; ShowErrorPar: Option "None","Division by Zero","Period Error",Both; UpdateJobAccEntriesPar: Boolean; MaxRemBudgetFilterPar: Decimal; MinRemBudgetFilterPar: Decimal; MinJobResultFullCostFilterPar: Decimal; MaxJobResultFullCostFilterPar: Decimal; UseAlternativeLayoutPar: Boolean; JobColumnLayoutNamePar: Code[10]; JobAccScheduleNamePar: Code[10])
     begin
         DateFilter := DateFilterPar;
         ReportingTypeChoice := ReportingTypeChoicePar;
@@ -1393,7 +1296,7 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcPlanCosts(JobPar: Record Job) TotalRetVal: Decimal
     var
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         with PSAJobPSPLineLoc do begin
             Reset;
@@ -1403,7 +1306,7 @@ report 50610 "HISJob Reporting"
             SetFilter("Starting Date", DateFilterWoStartingDate);
             SetFilter("Date Filter", DateFilter);
             SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)");
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     TotalRetVal := TotalRetVal + "Budget Total Cost w. Oh. (LCY)";
                 until Next = 0;
@@ -1427,7 +1330,7 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcForecastOrderValue(): Decimal
     var
-        JobForecastLineLoc: Record "Job Forecast Line";
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
         with JobForecastLineLoc do begin
             Reset;
@@ -1440,7 +1343,7 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcForecastCosts(): Decimal
     var
-        JobForecastLineLoc: Record "Job Forecast Line";
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
         with JobForecastLineLoc do begin
             Reset;
@@ -1454,7 +1357,7 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcForeCastSOP(EffortRangePar: Record "Effort Range"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
     var
-        JobForecastLineLoc: Record "Job Forecast Line";
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
         QtyVar := 0;
         UnitCostVar := 0;
@@ -1502,12 +1405,12 @@ report 50610 "HISJob Reporting"
     local procedure CalcPlannedCommitment(JobPar: Record Job) PlannedCommitRetVal: Decimal
     var
         EffortTypeLoc: Record "Effort Type";
-        PSAJobBudgetLineLoc: Record "PSA Job Budget Line";
+        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
         PlannedAmtLoc: Decimal;
     begin
         EffortTypeLoc.Reset;
         EffortTypeLoc.SetRange("Effort Source", EffortTypeLoc."Effort Source"::External);
-        if not EffortTypeLoc.FindSet(false, false) then begin
+        if not EffortTypeLoc.FINDSET(FALSE) then begin
             exit(0);
         end;
 
@@ -1519,7 +1422,7 @@ report 50610 "HISJob Reporting"
                 SetRange("Effort Type Code", EffortTypeLoc.Code);
                 SetFilter("Starting Date", DateFilterWoStartingDate);
                 SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)", "Usg. Total Cost with Oh. (LCY)", "Commitment w. OH Lvl 2 (LCY)");
-                if FindSet(false, false) then begin
+                if FINDSET(FALSE) then begin
                     repeat
                         PlannedAmtLoc :=
                            "Budget Total Cost w. Oh. (LCY)" - "Usg. Total Cost with Oh. (LCY)" - "Commitment w. OH Lvl 2 (LCY)";
@@ -1535,7 +1438,7 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcBonusValuePlanLCY(JobPar: Record Job): Decimal
     var
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         if OutlineAgreementSetup."Work Package Accruals" = '' then begin
             exit(0);

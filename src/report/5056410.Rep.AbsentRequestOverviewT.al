@@ -74,216 +74,76 @@ report 5056410 "HISAbsent Request Overview/T"
             {
                 DataItemLink = "Employee No." = FIELD("No.");
                 DataItemTableView = SORTING("Employee No.", "From Date", "To Date", "Line No.");
-                column(Vorgangs_No; "Absent Time Application/T"."Process No.")
-                {
-                }
-                column(Employee_No; "Absent Time Application/T"."Employee No.")
-                {
-                }
-                column(Employee_Name; "Absent Time Application/T".Name)
-                {
-                }
-                column(TA_No_Absent_Day_1; "Absent Time Application/T"."TA Descr. Absent Day 1")
-                {
-                }
-                column(TA_No_Absent_Day_2; "Absent Time Application/T"."TA Descr. Absent Day 2")
-                {
-                }
-                column(Form_Date; "From Date")
-                {
-                }
-                column(To_Date; "To Date")
-                {
-                }
-                column(From_Date_To_Date; 'Von ' + Format("From Date") + ' bis ' + Format("To Date"))
-                {
-                }
-                column(Status_Appl_Management; "Status Appl. Management")
-                {
-                }
-                column(Comment; Comment)
-                {
-                }
-                column(Stand_In_Name_1; "Absent Time Application/T"."Stand-In Name 1")
-                {
-                }
-                column(Stand_In_Confirmation_y_1; "Absent Time Application/T"."Stand-In Confirmation y 1")
-                {
-                }
-                column(Stand_In_Confirmation_n_1; "Absent Time Application/T"."Stand-In Confirmation n 1")
-                {
-                }
-                column(Comment_on_Stand_In_1; "Absent Time Application/T"."Comment on Stand-In 1")
-                {
-                }
-                column(Stand_In_Date_1; "Absent Time Application/T"."Stand-In Date 1")
-                {
-                }
-                column(Stand_In_Name_2; "Absent Time Application/T"."Stand-In Name 2")
-                {
-                }
-                column(Stand_In_Confirmation_y_2; "Absent Time Application/T"."Stand-In Confirmation y 2")
-                {
-                }
-                column(Stand_In_Confirmation_n_2; "Absent Time Application/T"."Stand-In Confirmation n 2")
-                {
-                }
-                column(Comment_on_Stand_In_2; "Absent Time Application/T"."Comment on Stand-In 2")
-                {
-                }
-                column(Stand_In_Date_2; "Absent Time Application/T"."Stand-In Date 2")
-                {
-                }
-                column(Stand_In_Name_3; "Absent Time Application/T"."Stand-In Name 3")
-                {
-                }
-                column(Stand_In_Confirmation_y_3; "Absent Time Application/T"."Stand-In Confirmation y 3")
-                {
-                }
-                column(Stand_In_Confirmation_n_3; "Absent Time Application/T"."Stand-In Confirmation n 3")
-                {
-                }
-                column(Comment_on_Stand_In_3; "Absent Time Application/T"."Comment on Stand-In 3")
-                {
-                }
-                column(Stand_In_Date_3; "Absent Time Application/T"."Stand-In Date 3")
-                {
-                }
-                column(Stand_In_Name_4; "Absent Time Application/T"."Stand-In Name 4")
-                {
-                }
-                column(Stand_In_Confirmation_y_4; "Absent Time Application/T"."Stand-In Confirmation y 4")
-                {
-                }
-                column(Stand_In_Confirmation_n_4; "Absent Time Application/T"."Stand-In Confirmation n 4")
-                {
-                }
-                column(Comment_on_Stand_In_4; "Absent Time Application/T"."Comment on Stand-In 4")
-                {
-                }
-                column(Stand_In_Date_4; "Absent Time Application/T"."Stand-In Date 4")
-                {
-                }
-                column(Stand_In_Name_5; "Absent Time Application/T"."Stand-In Name 5")
-                {
-                }
-                column(Stand_In_Confirmation_y_5; "Absent Time Application/T"."Stand-In Confirmation y 5")
-                {
-                }
-                column(Stand_In_Confirmation_n_5; "Absent Time Application/T"."Stand-In Confirmation n 5")
-                {
-                }
-                column(Comment_on_Stand_In_5; "Absent Time Application/T"."Comment on Stand-In 5")
-                {
-                }
-                column(Stand_In_Date_5; "Absent Time Application/T"."Stand-In Date 5")
-                {
-                }
-                column(Stand_In_Name_6; "Absent Time Application/T"."Stand-In Name 6")
-                {
-                }
-                column(Stand_In_Confirmation_y_6; "Absent Time Application/T"."Stand-In Confirmation y 6")
-                {
-                }
-                column(Stand_In_Confirmation_n_6; "Absent Time Application/T"."Stand-In Confirmation n 6")
-                {
-                }
-                column(Comment_on_Stand_In_6; "Absent Time Application/T"."Comment on Stand-In 6")
-                {
-                }
-                column(Stand_In_Date_6; "Absent Time Application/T"."Stand-In Date 6")
-                {
-                }
-                column(Superior_Name_1; "Absent Time Application/T"."Superior Name 1")
-                {
-                }
-                column(Superior_In_Confirmation_y_1; "Absent Time Application/T"."Superior Confirmation y 1")
-                {
-                }
-                column(Superior_In_Confirmation_n_1; "Absent Time Application/T"."Superior Confirmation n 1")
-                {
-                }
-                column(Comment_on_Superior_In_1; "Absent Time Application/T"."Comment on Superior 1")
-                {
-                }
-                column(Superior_Date_1; "Absent Time Application/T"."Superior Date 1")
-                {
-                }
-                column(Superior_Name_2; "Absent Time Application/T"."Superior Name 2")
-                {
-                }
-                column(Superior_In_Confirmation_y_2; "Absent Time Application/T"."Superior Confirmation y 2")
-                {
-                }
-                column(Superior_In_Confirmation_n_2; "Absent Time Application/T"."Superior Confirmation n 2")
-                {
-                }
-                column(Comment_on_Superior_In_2; "Absent Time Application/T"."Comment on Superior 2")
-                {
-                }
-                column(Superior_Date_2; "Absent Time Application/T"."Superior Date 2")
-                {
-                }
-                column(Superior_Name_3; "Absent Time Application/T"."Superior Name 3")
-                {
-                }
-                column(Superior_In_Confirmation_y_3; "Absent Time Application/T"."Superior Confirmation y 3")
-                {
-                }
-                column(Superior_In_Confirmation_n_3; "Absent Time Application/T"."Superior Confirmation n 3")
-                {
-                }
-                column(Comment_on_Superior_In_3; "Absent Time Application/T"."Comment on Superior 3")
-                {
-                }
-                column(Superior_Date_3; "Absent Time Application/T"."Superior Date 3")
-                {
-                }
-                column(Superior_Name_4; "Absent Time Application/T"."Superior Name 4")
-                {
-                }
-                column(Superior_In_Confirmation_y_4; "Absent Time Application/T"."Superior Confirmation y 4")
-                {
-                }
-                column(Superior_In_Confirmation_n_4; "Absent Time Application/T"."Superior Confirmation n 4")
-                {
-                }
-                column(Comment_on_Superior_In_4; "Absent Time Application/T"."Comment on Superior 4")
-                {
-                }
-                column(Superior_Date_4; "Absent Time Application/T"."Superior Date 4")
-                {
-                }
-                column(Superior_Name_5; "Absent Time Application/T"."Superior Name 5")
-                {
-                }
-                column(Superior_In_Confirmation_y_5; "Absent Time Application/T"."Superior Confirmation y 5")
-                {
-                }
-                column(Superior_In_Confirmation_n_5; "Absent Time Application/T"."Superior Confirmation n 5")
-                {
-                }
-                column(Comment_on_Superior_In_5; "Absent Time Application/T"."Comment on Superior 5")
-                {
-                }
-                column(Superior_Date_5; "Absent Time Application/T"."Superior Date 5")
-                {
-                }
-                column(Superior_Name_6; "Absent Time Application/T"."Superior Name 6")
-                {
-                }
-                column(Superior_In_Confirmation_y_6; "Absent Time Application/T"."Superior Confirmation y 6")
-                {
-                }
-                column(Superior_In_Confirmation_n_6; "Absent Time Application/T"."Superior Confirmation n 6")
-                {
-                }
-                column(Comment_on_Superior_In_6; "Absent Time Application/T"."Comment on Superior 6")
-                {
-                }
-                column(Superior_Date_6; "Absent Time Application/T"."Superior Date 6")
-                {
-                }
+                column(Vorgangs_No; "Absent Time Application/T"."Process No.") { }
+                column(Employee_No; "Absent Time Application/T"."Employee No.") { }
+                column(Employee_Name; "Absent Time Application/T".Name) { }
+                column(TA_No_Absent_Day_1; "Absent Time Application/T"."TA Descr. Absent Day 1") { }
+                column(TA_No_Absent_Day_2; "Absent Time Application/T"."TA Descr. Absent Day 2") { }
+                column(Form_Date; "From Date") { }
+                column(To_Date; "To Date") { }
+                column(From_Date_To_Date; 'Von ' + Format("From Date") + ' bis ' + Format("To Date")) { }
+                column(Status_Appl_Management; "Status Appl. Management") { }
+                column(Comment; Comment) { }
+                column(Stand_In_Name_1; "Absent Time Application/T"."Stand-In Name 1") { }
+                column(Stand_In_Confirmation_y_1; "Absent Time Application/T"."Stand-In Confirmation y 1") { }
+                column(Stand_In_Confirmation_n_1; "Absent Time Application/T"."Stand-In Confirmation n 1") { }
+                column(Comment_on_Stand_In_1; "Absent Time Application/T"."Comment on Stand-In 1") { }
+                column(Stand_In_Date_1; "Absent Time Application/T"."Stand-In Date 1") { }
+                column(Stand_In_Name_2; "Absent Time Application/T"."Stand-In Name 2") { }
+                column(Stand_In_Confirmation_y_2; "Absent Time Application/T"."Stand-In Confirmation y 2") { }
+                column(Stand_In_Confirmation_n_2; "Absent Time Application/T"."Stand-In Confirmation n 2") { }
+                column(Comment_on_Stand_In_2; "Absent Time Application/T"."Comment on Stand-In 2") { }
+                column(Stand_In_Date_2; "Absent Time Application/T"."Stand-In Date 2") { }
+                column(Stand_In_Name_3; "Absent Time Application/T"."Stand-In Name 3") { }
+                column(Stand_In_Confirmation_y_3; "Absent Time Application/T"."Stand-In Confirmation y 3") { }
+                column(Stand_In_Confirmation_n_3; "Absent Time Application/T"."Stand-In Confirmation n 3") { }
+                column(Comment_on_Stand_In_3; "Absent Time Application/T"."Comment on Stand-In 3") { }
+                column(Stand_In_Date_3; "Absent Time Application/T"."Stand-In Date 3") { }
+                column(Stand_In_Name_4; "Absent Time Application/T"."Stand-In Name 4") { }
+                column(Stand_In_Confirmation_y_4; "Absent Time Application/T"."Stand-In Confirmation y 4") { }
+                column(Stand_In_Confirmation_n_4; "Absent Time Application/T"."Stand-In Confirmation n 4") { }
+                column(Comment_on_Stand_In_4; "Absent Time Application/T"."Comment on Stand-In 4") { }
+                column(Stand_In_Date_4; "Absent Time Application/T"."Stand-In Date 4") { }
+                column(Stand_In_Name_5; "Absent Time Application/T"."Stand-In Name 5") { }
+                column(Stand_In_Confirmation_y_5; "Absent Time Application/T"."Stand-In Confirmation y 5") { }
+                column(Stand_In_Confirmation_n_5; "Absent Time Application/T"."Stand-In Confirmation n 5") { }
+                column(Comment_on_Stand_In_5; "Absent Time Application/T"."Comment on Stand-In 5") { }
+                column(Stand_In_Date_5; "Absent Time Application/T"."Stand-In Date 5") { }
+                column(Stand_In_Name_6; "Absent Time Application/T"."Stand-In Name 6") { }
+                column(Stand_In_Confirmation_y_6; "Absent Time Application/T"."Stand-In Confirmation y 6") { }
+                column(Stand_In_Confirmation_n_6; "Absent Time Application/T"."Stand-In Confirmation n 6") { }
+                column(Comment_on_Stand_In_6; "Absent Time Application/T"."Comment on Stand-In 6") { }
+                column(Stand_In_Date_6; "Absent Time Application/T"."Stand-In Date 6") { }
+                column(Superior_Name_1; "Absent Time Application/T"."Superior Name 1") { }
+                column(Superior_In_Confirmation_y_1; "Absent Time Application/T"."Superior Confirmation y 1") { }
+                column(Superior_In_Confirmation_n_1; "Absent Time Application/T"."Superior Confirmation n 1") { }
+                column(Comment_on_Superior_In_1; "Absent Time Application/T"."Comment on Superior 1") { }
+                column(Superior_Date_1; "Absent Time Application/T"."Superior Date 1") { }
+                column(Superior_Name_2; "Absent Time Application/T"."Superior Name 2") { }
+                column(Superior_In_Confirmation_y_2; "Absent Time Application/T"."Superior Confirmation y 2") { }
+                column(Superior_In_Confirmation_n_2; "Absent Time Application/T"."Superior Confirmation n 2") { }
+                column(Comment_on_Superior_In_2; "Absent Time Application/T"."Comment on Superior 2") { }
+                column(Superior_Date_2; "Absent Time Application/T"."Superior Date 2") { }
+                column(Superior_Name_3; "Absent Time Application/T"."Superior Name 3") { }
+                column(Superior_In_Confirmation_y_3; "Absent Time Application/T"."Superior Confirmation y 3") { }
+                column(Superior_In_Confirmation_n_3; "Absent Time Application/T"."Superior Confirmation n 3") { }
+                column(Comment_on_Superior_In_3; "Absent Time Application/T"."Comment on Superior 3") { }
+                column(Superior_Date_3; "Absent Time Application/T"."Superior Date 3") { }
+                column(Superior_Name_4; "Absent Time Application/T"."Superior Name 4") { }
+                column(Superior_In_Confirmation_y_4; "Absent Time Application/T"."Superior Confirmation y 4") { }
+                column(Superior_In_Confirmation_n_4; "Absent Time Application/T"."Superior Confirmation n 4") { }
+                column(Comment_on_Superior_In_4; "Absent Time Application/T"."Comment on Superior 4") { }
+                column(Superior_Date_4; "Absent Time Application/T"."Superior Date 4") { }
+                column(Superior_Name_5; "Absent Time Application/T"."Superior Name 5") { }
+                column(Superior_In_Confirmation_y_5; "Absent Time Application/T"."Superior Confirmation y 5") { }
+                column(Superior_In_Confirmation_n_5; "Absent Time Application/T"."Superior Confirmation n 5") { }
+                column(Comment_on_Superior_In_5; "Absent Time Application/T"."Comment on Superior 5") { }
+                column(Superior_Date_5; "Absent Time Application/T"."Superior Date 5") { }
+                column(Superior_Name_6; "Absent Time Application/T"."Superior Name 6") { }
+                column(Superior_In_Confirmation_y_6; "Absent Time Application/T"."Superior Confirmation y 6") { }
+                column(Superior_In_Confirmation_n_6; "Absent Time Application/T"."Superior Confirmation n 6") { }
+                column(Comment_on_Superior_In_6; "Absent Time Application/T"."Comment on Superior 6") { }
+                column(Superior_Date_6; "Absent Time Application/T"."Superior Date 6") { }
 
                 trigger OnAfterGetRecord()
                 var
@@ -538,7 +398,7 @@ report 5056410 "HISAbsent Request Overview/T"
 
     var
         GuStdServices: Codeunit "StandardServices/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrAbsentTimeApplikation: Record "Absent Time Application/T";
         GrTimeAccountGroupLine: Record "Time Account Group Line/T";
         GbInclAllModDea: Boolean;

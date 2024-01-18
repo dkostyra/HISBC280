@@ -1,15 +1,8 @@
 table 50010 "HISRelease Limit"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS091  2020-06-18  DAKO    100056228    New Object
-
     Caption = 'Freigabelimit';
-    DrillDownPageID = "Release Limits";
-    LookupPageID = "Release Limits";
+    DrillDownPageID = "HISRelease Limits";
+    LookupPageID = "HISRelease Limits";
 
     fields
     {
@@ -25,11 +18,11 @@ table 50010 "HISRelease Limit"
             trigger OnValidate()
             var
                 rResource: Record Resource;
-                rCCResp: Record "Cost Center Responsibility";
+                rCCResp: Record "HISCost Center Responsibility";
             begin
                 rResource.SetRange("HISRelease Limit Code", Code);
                 rResource.LockTable;
-                if rResource.FindSet(true, false) then
+                if rResource.FindSet(true) then
                     rResource.ModifyAll("HISRelease Limit Amount", Limit);
                 rCCResp.SetRange("HISRelease Limit Code", Code);
                 rCCResp.LockTable;

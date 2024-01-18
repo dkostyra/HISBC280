@@ -19,15 +19,9 @@ page 50616 "HISTime Check Stages Subform"
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("From Minimum Working Time (H.)"; "From Minimum Working Time (H.)")
-                {
-                }
-                field("Minimum Break (H.)"; "Minimum Break (H.)")
-                {
-                }
-                field(Allowed; Allowed)
-                {
-                }
+                field("From Minimum Working Time (H.)"; "From Minimum Working Time (H.)") { }
+                field("Minimum Break (H.)"; "Minimum Break (H.)") { }
+                field(Allowed; Allowed) { }
             }
         }
     }

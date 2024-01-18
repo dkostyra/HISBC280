@@ -21,18 +21,10 @@ page 50206 "HISSAP Inc. G/L Data Error Log"
         {
             repeater(Group)
             {
-                field("G/L Data Transaction No."; "G/L Data Transaction No.")
-                {
-                }
-                field("G/L Data Line No."; "G/L Data Line No.")
-                {
-                }
-                field("Line No."; "Line No.")
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("G/L Data Transaction No."; "G/L Data Transaction No.") { }
+                field("G/L Data Line No."; "G/L Data Line No.") { }
+                field("Line No."; "Line No.") { }
+                field(Description; Description) { }
             }
         }
     }

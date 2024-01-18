@@ -17,12 +17,8 @@ page 50505 "HISJob Loss Reasons"
         {
             repeater(Group)
             {
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
             }
         }
         area(factboxes)

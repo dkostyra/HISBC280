@@ -17,12 +17,8 @@ page 50211 "HISRelease Reasons"
         {
             repeater(Group)
             {
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
             }
         }
     }

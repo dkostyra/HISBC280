@@ -230,7 +230,7 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         // START KVS001.stw
         i := 0;
         ValueCaption.SetRange("Show in Evaluation Template", true);
-        if not ValueCaption.FindSet(false, false) then begin
+        if not ValueCaption.FINDSET(FALSE) then begin
             exit;
         end;
         if FieldNoPar = 1 then begin

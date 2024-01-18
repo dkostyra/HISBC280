@@ -9,15 +9,9 @@ page 5408910 "HISMask List"
         {
             repeater(Group)
             {
-                field(UID; UID)
-                {
-                }
-                field(Name; Name)
-                {
-                }
-                field(Value; Value)
-                {
-                }
+                field(UID; UID) { }
+                field(Name; Name) { }
+                field(Value; Value) { }
             }
         }
     }

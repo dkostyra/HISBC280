@@ -7,7 +7,7 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 000 2021-11-30  stw     286          New Field "Finish Entry"
+    // 000 2021-11-30  stw     286          New Field HISFinishEntry
     // 
     // ---------------------------------------------------------------
     // KUMAVISION ECM
@@ -21,7 +21,7 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
     // ---------------------------------------------------------------
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 HIS080  2020-05-11   DAKO   100054386    New Field "Purchase Order Type", "Finish Entry"
+    // 001 HIS080  2020-05-11   DAKO   100054386    New Field "Purchase Order Type", HISFinishEntry
     // 002 HIS     2021-11-10   DAKO   (LUDU 600)   Added FilePlan
     // 003 HIS     2022-10-26   DAKO   GoLive       SetVendorFilter
     layout
@@ -35,7 +35,7 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
         }
         addafter("Job Queue Status")
         {
-            field("HISFinish Entry"; "Finish Entry")
+            field("HISFinish Entry"; HISFinishEntry)
             {
                 Description = 'KVS New';
             }
@@ -59,70 +59,70 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
         FilePlanActive: Boolean;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
-        //trigger OnAfterGetCurrRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetControlAppearance;
-        CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        SetControlAppearance;
-        CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+    //trigger OnAfterGetCurrRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetControlAppearance;
+    CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    SetControlAppearance;
+    CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
 
-        // START ECM001.stw
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
-
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetSecurityFilterOnRespCenter;
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        JobQueueActive := PurchasesPayablesSetup.JobQueueActive;
-        IsOfficeAddin := OfficeMgt.IsAvailable;
 
-        CopyBuyFromVendorFilter;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..6
+    //Unsupported feature: Code Modification on "OnOpenPage".
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
-        // STOP ECM001.stw
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetSecurityFilterOnRespCenter;
 
-        // HIS.DAKO++
-        SetVendorFilter;
-        // HIS.DAKO--
-        */
-        //end;
+    JobQueueActive := PurchasesPayablesSetup.JobQueueActive;
+    IsOfficeAddin := OfficeMgt.IsAvailable;
+
+    CopyBuyFromVendorFilter;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..6
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
+    // STOP ECM001.stw
+
+    // HIS.DAKO++
+    SetVendorFilter;
+    // HIS.DAKO--
+    */
+    //end;
 
     local procedure _HIS_()
     begin

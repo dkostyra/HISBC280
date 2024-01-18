@@ -17,7 +17,7 @@ codeunit 50610 "HISJob Reporting Subscribers"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnAfterValidateEvent', 'No.', false, false)]
-    local procedure FillEffortTypeInBudgetLineAfterValidateNo(var Rec: Record "PSA Job Budget Line"; var xRec: Record "PSA Job Budget Line"; CurrFieldNo: Integer)
+    local procedure FillEffortTypeInBudgetLineAfterValidateNo(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     var
         GLAccountLoc: Record "G/L Account";
         ResourceGroupLoc: Record "Resource Group";
@@ -97,7 +97,7 @@ codeunit 50610 "HISJob Reporting Subscribers"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnAfterValidateEvent', 'No.', false, false)]
-    local procedure FillEffortRangeInPSPLineAfterValidateNo(var Rec: Record "PSA Job PSP Line"; var xRec: Record "PSA Job PSP Line"; CurrFieldNo: Integer)
+    local procedure FillEffortRangeInPSPLineAfterValidateNo(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     var
         WorkPackageLoc: Record "Work Package";
     begin
@@ -125,7 +125,7 @@ codeunit 50610 "HISJob Reporting Subscribers"
     end;
 
     [EventSubscriber(ObjectType::Page, 5026056, 'OnAfterActionEvent', 'JobReporting', false, false)]
-    local procedure PrintJobReportingFromPagePSPLinesWithBudget(var Rec: Record "PSA Job PSP Line")
+    local procedure PrintJobReportingFromPagePSPLinesWithBudget(var Rec: Record KVSPSAJobPSPLine)
     var
         JobLoc: Record Job;
     begin

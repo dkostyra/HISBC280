@@ -144,7 +144,7 @@ table 5056446 "HISEmployee Field/T"
     end;
 
     var
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrUserLine2: Record "User Line Vol.2/T";
         GrEmployee: Record "Employee/T";
         GrEmplFieldLine: Record "Employee Field Line/T";

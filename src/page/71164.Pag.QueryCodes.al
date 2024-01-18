@@ -18,15 +18,9 @@ page 71164 "HISQuery Codes"
         {
             repeater(Group)
             {
-                field("Code"; Code)
-                {
-                }
-                field(Description; Description)
-                {
-                }
-                field("Allowance %"; "Allowance %")
-                {
-                }
+                field("Code"; Code) { }
+                field(Description; Description) { }
+                field("Allowance %"; "Allowance %") { }
             }
         }
     }

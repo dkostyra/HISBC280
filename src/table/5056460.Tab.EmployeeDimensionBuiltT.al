@@ -37,9 +37,9 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(8; "Post Code"; Code[20])
         {
             Caption = 'Post Code';
-            TableRelation = IF (CountryRegionCode = FILTER (<> '')) "Post Code".Code WHERE ("Country/Region Code" = FIELD (CountryRegionCode))
+            TableRelation = IF (CountryRegionCode = FILTER(<> '')) "Post Code".Code WHERE("Country/Region Code" = FIELD(CountryRegionCode))
             ELSE
-            IF (CountryRegionCode = FILTER (= '')) "Post Code".Code;
+            IF (CountryRegionCode = FILTER(= '')) "Post Code".Code;
             ValidateTableRelation = false;
         }
         field(9; City; Text[30])
@@ -145,7 +145,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         }
         field(68; "Time Object Description"; Text[10])
         {
-            CalcFormula = Lookup ("Time Object/T"."Description 2" WHERE ("No." = FIELD ("Time Object No.")));
+            CalcFormula = Lookup("Time Object/T"."Description 2" WHERE("No." = FIELD("Time Object No.")));
             Caption = 'Time Object Description';
             Editable = false;
             FieldClass = FlowField;
@@ -184,36 +184,36 @@ table 5056460 "HISEmployee Dimension Built/T"
         }
         field(88; "Standard Vac. Days taken"; Decimal)
         {
-            CalcFormula = Sum ("Time Entry/T"."Time Account Value" WHERE ("Employee No." = FIELD ("No."),
-                                                                         "TA Class (Vacation Reduction)" = CONST ("Reduction Agreed Vacation"),
-                                                                         "Current Date" = FIELD ("Vacation Taken - Filter")));
+            CalcFormula = Sum("Time Entry/T"."Time Account Value" WHERE("Employee No." = FIELD("No."),
+                                                                         "TA Class (Vacation Reduction)" = CONST("Reduction Agreed Vacation"),
+                                                                         "Current Date" = FIELD("Vacation Taken - Filter")));
             Caption = 'Standard Vac. Days taken';
             Editable = false;
             FieldClass = FlowField;
         }
         field(89; "Handic. Vac. 1 Days taken"; Decimal)
         {
-            CalcFormula = Sum ("Time Entry/T"."Time Account Value" WHERE ("Employee No." = FIELD ("No."),
-                                                                         "TA Class (Vacation Reduction)" = CONST ("Reduction Special Vacation 1"),
-                                                                         "Current Date" = FIELD ("Vacation Taken - Filter")));
+            CalcFormula = Sum("Time Entry/T"."Time Account Value" WHERE("Employee No." = FIELD("No."),
+                                                                         "TA Class (Vacation Reduction)" = CONST("Reduction Special Vacation 1"),
+                                                                         "Current Date" = FIELD("Vacation Taken - Filter")));
             Caption = 'Handic. Vac. 1 Days taken';
             Editable = false;
             FieldClass = FlowField;
         }
         field(90; "Special Vac. 2 Days taken"; Decimal)
         {
-            CalcFormula = Sum ("Time Entry/T"."Time Account Value" WHERE ("Employee No." = FIELD ("No."),
-                                                                         "TA Class (Vacation Reduction)" = CONST ("Reduction Special Vacation 2"),
-                                                                         "Current Date" = FIELD ("Vacation Taken - Filter")));
+            CalcFormula = Sum("Time Entry/T"."Time Account Value" WHERE("Employee No." = FIELD("No."),
+                                                                         "TA Class (Vacation Reduction)" = CONST("Reduction Special Vacation 2"),
+                                                                         "Current Date" = FIELD("Vacation Taken - Filter")));
             Caption = 'Special Vac. 2 Days taken';
             Editable = false;
             FieldClass = FlowField;
         }
         field(91; "Special Vac. 3 Days taken"; Decimal)
         {
-            CalcFormula = Sum ("Time Entry/T"."Time Account Value" WHERE ("Employee No." = FIELD ("No."),
-                                                                         "TA Class (Vacation Reduction)" = CONST ("Reduction Special Vacation 3"),
-                                                                         "Current Date" = FIELD ("Vacation Taken - Filter")));
+            CalcFormula = Sum("Time Entry/T"."Time Account Value" WHERE("Employee No." = FIELD("No."),
+                                                                         "TA Class (Vacation Reduction)" = CONST("Reduction Special Vacation 3"),
+                                                                         "Current Date" = FIELD("Vacation Taken - Filter")));
             Caption = 'Special Vac. 3 Days taken';
             Editable = false;
             FieldClass = FlowField;
@@ -224,36 +224,36 @@ table 5056460 "HISEmployee Dimension Built/T"
         }
         field(93; "Standard Vac. Days planned"; Decimal)
         {
-            CalcFormula = Sum ("Time Entry/T"."Time Account Value" WHERE ("Employee No." = FIELD ("No."),
-                                                                         "TA Class (Vacation Reduction)" = CONST ("Reduction Agreed Vacation"),
-                                                                         "Current Date" = FIELD ("Vacation Planned - Filter")));
+            CalcFormula = Sum("Time Entry/T"."Time Account Value" WHERE("Employee No." = FIELD("No."),
+                                                                         "TA Class (Vacation Reduction)" = CONST("Reduction Agreed Vacation"),
+                                                                         "Current Date" = FIELD("Vacation Planned - Filter")));
             Caption = 'Standard Vac. Days planned';
             Editable = false;
             FieldClass = FlowField;
         }
         field(94; "Handic. Vac. 1 Days planned"; Decimal)
         {
-            CalcFormula = Sum ("Time Entry/T"."Time Account Value" WHERE ("Employee No." = FIELD ("No."),
-                                                                         "TA Class (Vacation Reduction)" = CONST ("Reduction Special Vacation 1"),
-                                                                         "Current Date" = FIELD ("Vacation Planned - Filter")));
+            CalcFormula = Sum("Time Entry/T"."Time Account Value" WHERE("Employee No." = FIELD("No."),
+                                                                         "TA Class (Vacation Reduction)" = CONST("Reduction Special Vacation 1"),
+                                                                         "Current Date" = FIELD("Vacation Planned - Filter")));
             Caption = 'Handic. Vac. 1 Days planned';
             Editable = false;
             FieldClass = FlowField;
         }
         field(95; "Special Vac. 2 Days planned"; Decimal)
         {
-            CalcFormula = Sum ("Time Entry/T"."Time Account Value" WHERE ("Employee No." = FIELD ("No."),
-                                                                         "TA Class (Vacation Reduction)" = CONST ("Reduction Special Vacation 2"),
-                                                                         "Current Date" = FIELD ("Vacation Planned - Filter")));
+            CalcFormula = Sum("Time Entry/T"."Time Account Value" WHERE("Employee No." = FIELD("No."),
+                                                                         "TA Class (Vacation Reduction)" = CONST("Reduction Special Vacation 2"),
+                                                                         "Current Date" = FIELD("Vacation Planned - Filter")));
             Caption = 'Special Vac. 2 Days planned';
             Editable = false;
             FieldClass = FlowField;
         }
         field(96; "Special Vac. 3 Days planned"; Decimal)
         {
-            CalcFormula = Sum ("Time Entry/T"."Time Account Value" WHERE ("Employee No." = FIELD ("No."),
-                                                                         "TA Class (Vacation Reduction)" = CONST ("Reduction Special Vacation 3"),
-                                                                         "Current Date" = FIELD ("Vacation Planned - Filter")));
+            CalcFormula = Sum("Time Entry/T"."Time Account Value" WHERE("Employee No." = FIELD("No."),
+                                                                         "TA Class (Vacation Reduction)" = CONST("Reduction Special Vacation 3"),
+                                                                         "Current Date" = FIELD("Vacation Planned - Filter")));
             Caption = 'Special Vac. 3 Days planned';
             Editable = false;
             FieldClass = FlowField;
@@ -288,9 +288,9 @@ table 5056460 "HISEmployee Dimension Built/T"
         }
         field(104; "Standard Vac. Hours taken"; Decimal)
         {
-            CalcFormula = Sum ("Time Entry/T"."Time Account Value" WHERE ("Employee No." = FIELD ("No."),
-                                                                         "TA Class (Vacation Reduction)" = CONST ("Reduction Vacation in Hours"),
-                                                                         "Current Date" = FIELD ("Vacation Taken - Filter")));
+            CalcFormula = Sum("Time Entry/T"."Time Account Value" WHERE("Employee No." = FIELD("No."),
+                                                                         "TA Class (Vacation Reduction)" = CONST("Reduction Vacation in Hours"),
+                                                                         "Current Date" = FIELD("Vacation Taken - Filter")));
             Caption = 'Standard Vac. Hours taken';
             Editable = false;
             FieldClass = FlowField;
@@ -301,9 +301,9 @@ table 5056460 "HISEmployee Dimension Built/T"
         }
         field(106; "Standard Vac. Hours plan."; Decimal)
         {
-            CalcFormula = Sum ("Time Entry/T"."Time Account Value" WHERE ("Employee No." = FIELD ("No."),
-                                                                         "TA Class (Vacation Reduction)" = CONST ("Reduction Vacation in Hours"),
-                                                                         "Current Date" = FIELD ("Vacation Planned - Filter")));
+            CalcFormula = Sum("Time Entry/T"."Time Account Value" WHERE("Employee No." = FIELD("No."),
+                                                                         "TA Class (Vacation Reduction)" = CONST("Reduction Vacation in Hours"),
+                                                                         "Current Date" = FIELD("Vacation Planned - Filter")));
             Caption = 'Standard Vac. Hours plan.';
             Editable = false;
             FieldClass = FlowField;
@@ -314,9 +314,9 @@ table 5056460 "HISEmployee Dimension Built/T"
         }
         field(108; "Adaptation Vacation Hours"; Decimal)
         {
-            CalcFormula = Sum ("Time Entry/T"."Time Account Value" WHERE ("Employee No." = FIELD ("No."),
-                                                                         "TA Class (Vacation Reduction)" = CONST ("Adaptation Vacation in Hours"),
-                                                                         "Current Date" = FIELD ("Vacation Planned - Filter")));
+            CalcFormula = Sum("Time Entry/T"."Time Account Value" WHERE("Employee No." = FIELD("No."),
+                                                                         "TA Class (Vacation Reduction)" = CONST("Adaptation Vacation in Hours"),
+                                                                         "Current Date" = FIELD("Vacation Planned - Filter")));
             Caption = 'Adaptation Vacation Hours';
             Editable = false;
             FieldClass = FlowField;
@@ -393,7 +393,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         {
             Caption = 'Process Filter';
             FieldClass = FlowFilter;
-            TableRelation = "TempVision Remark Line/T"."No." WHERE ("Table Name" = CONST ("Log/T"));
+            TableRelation = "TempVision Remark Line/T"."No." WHERE("Table Name" = CONST("Log/T"));
         }
         field(165; "Vacation Taken - Filter"; Date)
         {
@@ -436,12 +436,12 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(321; "Access Group No."; Code[10])
         {
             Caption = 'Access Group No.';
-            TableRelation = "Org-Form/T"."Org-Form Code" WHERE ("Org-Form Type" = CONST ("Access Group"));
+            TableRelation = "Org-Form/T"."Org-Form Code" WHERE("Org-Form Type" = CONST("Access Group"));
         }
         field(322; "Access Group Description"; Text[10])
         {
-            CalcFormula = Lookup ("Org-Form/T"."Description 2" WHERE ("Org-Form Code" = FIELD ("Access Group No."),
-                                                                     "Org-Form Type" = CONST ("Access Group")));
+            CalcFormula = Lookup("Org-Form/T"."Description 2" WHERE("Org-Form Code" = FIELD("Access Group No."),
+                                                                     "Org-Form Type" = CONST("Access Group")));
             Caption = 'Access Group Descr.';
             Editable = false;
             FieldClass = FlowField;
@@ -465,7 +465,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         }
         field(5052; CountryRegionName; Text[50])
         {
-            CalcFormula = Lookup ("Country/Region".Name WHERE (Code = FIELD (CountryRegionCode)));
+            CalcFormula = Lookup("Country/Region".Name WHERE(Code = FIELD(CountryRegionCode)));
             Caption = 'CountryRegionName';
             Editable = false;
             FieldClass = FlowField;
@@ -499,7 +499,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         }
         field(5071; CountryOfBirthName; Text[50])
         {
-            CalcFormula = Lookup ("Country/Region".Name WHERE (Code = FIELD (CountryOfBirthCode)));
+            CalcFormula = Lookup("Country/Region".Name WHERE(Code = FIELD(CountryOfBirthCode)));
             Caption = 'CountryOfBirthName';
             Editable = false;
             FieldClass = FlowField;
@@ -559,7 +559,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         }
         field(5122; ProcessResponsibleEmplName; Text[50])
         {
-            CalcFormula = Lookup ("Employee/T".Name WHERE ("No." = FIELD (ProcessResponsibleEmplNo)));
+            CalcFormula = Lookup("Employee/T".Name WHERE("No." = FIELD(ProcessResponsibleEmplNo)));
             Caption = 'ProcessResponsibleEmplName';
             Editable = false;
             FieldClass = FlowField;
@@ -599,7 +599,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         }
         field(5142; ContactPersEmergeEmplName1; Text[50])
         {
-            CalcFormula = Lookup ("Employee/T".Name WHERE ("No." = FIELD (ContactPersEmergeEmplNo1)));
+            CalcFormula = Lookup("Employee/T".Name WHERE("No." = FIELD(ContactPersEmergeEmplNo1)));
             Caption = 'ContactPersEmergeEmplName1';
             Editable = false;
             FieldClass = FlowField;
@@ -611,7 +611,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         }
         field(5152; ContactPersEmergeEmplName2; Text[50])
         {
-            CalcFormula = Lookup ("Employee/T".Name WHERE ("No." = FIELD (ContactPersEmergeEmplNo2)));
+            CalcFormula = Lookup("Employee/T".Name WHERE("No." = FIELD(ContactPersEmergeEmplNo2)));
             Caption = 'ContactPersEmergeEmplName2';
             Editable = false;
             FieldClass = FlowField;
@@ -625,17 +625,17 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(5200; DenominationNo; Code[20])
         {
             Caption = 'DenominationNo';
-            TableRelation = "Property/TM"."No." WHERE (PropertyType = CONST (Denomination));
+            TableRelation = "Property/TM"."No." WHERE(PropertyType = CONST(Denomination));
         }
         field(5201; DenominationLineNo; Integer)
         {
             Caption = 'DenominationLineNo';
-            TableRelation = "Property/TM"."Line No." WHERE ("No." = FIELD (DenominationNo));
+            TableRelation = "Property/TM"."Line No." WHERE("No." = FIELD(DenominationNo));
         }
         field(5203; DenominationDescription; Text[250])
         {
-            CalcFormula = Lookup ("Property/TM".PropertyDescription WHERE ("No." = FIELD (DenominationNo),
-                                                                          "Line No." = FIELD (DenominationLineNo)));
+            CalcFormula = Lookup("Property/TM".PropertyDescription WHERE("No." = FIELD(DenominationNo),
+                                                                          "Line No." = FIELD(DenominationLineNo)));
             Caption = 'DenominationDescription';
             Editable = false;
             FieldClass = FlowField;
@@ -705,7 +705,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6001; "Dimension Value 1"; Code[20])
         {
             Caption = 'Dimension Value 1';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 1"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 1"));
         }
         field(6010; "Dimension Code 2"; Code[20])
         {
@@ -715,7 +715,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6011; "Dimension Value 2"; Code[20])
         {
             Caption = 'Dimension Value 2';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 2"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 2"));
         }
         field(6020; "Dimension Code 3"; Code[20])
         {
@@ -725,7 +725,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6021; "Dimension Value 3"; Code[20])
         {
             Caption = 'Dimension Value 3';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 3"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 3"));
         }
         field(6030; "Dimension Code 4"; Code[20])
         {
@@ -735,7 +735,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6031; "Dimension Value 4"; Code[20])
         {
             Caption = 'Dimension Value 4';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 4"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 4"));
         }
         field(6040; "Dimension Code 5"; Code[20])
         {
@@ -745,7 +745,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6041; "Dimension Value 5"; Code[20])
         {
             Caption = 'Dimension Value 5';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 5"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 5"));
         }
         field(6050; "Dimension Code 6"; Code[20])
         {
@@ -755,7 +755,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6051; "Dimension Value 6"; Code[20])
         {
             Caption = 'Dimension Value 6';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 6"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 6"));
         }
         field(6060; "Dimension Code 7"; Code[20])
         {
@@ -765,7 +765,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6061; "Dimension Value 7"; Code[20])
         {
             Caption = 'Dimension Value 7';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 7"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 7"));
         }
         field(6070; "Dimension Code 8"; Code[20])
         {
@@ -775,7 +775,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6071; "Dimension Value 8"; Code[20])
         {
             Caption = 'Dimension Value 8';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 8"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 8"));
         }
         field(6080; "Dimension Code 9"; Code[20])
         {
@@ -785,7 +785,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6081; "Dimension Value 9"; Code[20])
         {
             Caption = 'Dimension Value 9';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 9"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 9"));
         }
         field(6090; "Dimension Code 10"; Code[20])
         {
@@ -795,7 +795,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6091; "Dimension Value 10"; Code[20])
         {
             Caption = 'Dimension Value 10';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 10"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 10"));
         }
         field(6100; "Dimension Code 11"; Code[20])
         {
@@ -805,7 +805,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6101; "Dimension Value 11"; Code[20])
         {
             Caption = 'Dimension Value 11';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 11"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 11"));
         }
         field(6110; "Dimension Code 12"; Code[20])
         {
@@ -815,7 +815,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6111; "Dimension Value 12"; Code[20])
         {
             Caption = 'Dimension Value 12';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 12"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 12"));
         }
         field(6120; "Dimension Code 13"; Code[20])
         {
@@ -825,7 +825,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6121; "Dimension Value 13"; Code[20])
         {
             Caption = 'Dimension Value 13';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 13"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 13"));
         }
         field(6130; "Dimension Code 14"; Code[20])
         {
@@ -835,7 +835,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6131; "Dimension Value 14"; Code[20])
         {
             Caption = 'Dimension Value 14';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 14"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 14"));
         }
         field(6140; "Dimension Code 15"; Code[20])
         {
@@ -845,7 +845,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6141; "Dimension Value 15"; Code[20])
         {
             Caption = 'Dimension Value 15';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 15"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 15"));
         }
         field(6150; "Dimension Code 16"; Code[20])
         {
@@ -855,7 +855,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6151; "Dimension Value 16"; Code[20])
         {
             Caption = 'Dimension Value 16';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 16"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 16"));
         }
         field(6160; "Dimension Code 17"; Code[20])
         {
@@ -865,7 +865,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6161; "Dimension Value 17"; Code[20])
         {
             Caption = 'Dimension Value 17';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 17"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 17"));
         }
         field(6170; "Dimension Code 18"; Code[20])
         {
@@ -875,7 +875,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6171; "Dimension Value 18"; Code[20])
         {
             Caption = 'Dimension Value 18';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 18"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 18"));
         }
         field(6180; "Dimension Code 19"; Code[20])
         {
@@ -885,7 +885,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6181; "Dimension Value 19"; Code[20])
         {
             Caption = 'Dimension Value 19';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 19"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 19"));
         }
         field(6190; "Dimension Code 20"; Code[20])
         {
@@ -895,7 +895,7 @@ table 5056460 "HISEmployee Dimension Built/T"
         field(6191; "Dimension Value 20"; Code[20])
         {
             Caption = 'Dimension Value 20';
-            TableRelation = "DimensionValue/TM".DimensionValue WHERE (DimensionCode = FIELD ("Dimension Value 20"));
+            TableRelation = "DimensionValue/TM".DimensionValue WHERE(DimensionCode = FIELD("Dimension Value 20"));
         }
         field(8000; ReadyForRelocation; Boolean)
         {
@@ -941,10 +941,10 @@ table 5056460 "HISEmployee Dimension Built/T"
         }
         field(9005; EmployeeStatus; Option)
         {
-            CalcFormula = Lookup ("EmployeeControl/TM".StatusHistEmployeeStatus WHERE ("Employee No." = FIELD ("No."),
-                                                                                      ProcessingType = CONST ("Employee Property"),
-                                                                                      PropertyType = CONST ("Status History"),
-                                                                                      DimensionRefStatusSync = CONST (true)));
+            CalcFormula = Lookup("EmployeeControl/TM".StatusHistEmployeeStatus WHERE("Employee No." = FIELD("No."),
+                                                                                      ProcessingType = CONST("Employee Property"),
+                                                                                      PropertyType = CONST("Status History"),
+                                                                                      DimensionRefStatusSync = CONST(true)));
             Caption = 'EmployeeStatus';
             Editable = false;
             FieldClass = FlowField;
@@ -1001,7 +1001,7 @@ table 5056460 "HISEmployee Dimension Built/T"
 
     var
         GuStdServices: Codeunit "StandardServices/T";
-        GrSetup: Record "TempVision Setup Vol.1/T";
+        GrSetup: Record TempVisionSetupVol1TVX;
         GrSetup2: Record "TempVision Setup Vol.2/T";
         GrUserLine: Record "User Line Vol.1/T";
         GrUserLine2: Record "User Line Vol.2/T";

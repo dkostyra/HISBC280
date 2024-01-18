@@ -52,31 +52,17 @@ report 50018 "HISDisposition List"
             {
                 DataItemLink = Status = FIELD(Status), "Prod. Order No." = FIELD("No.");
                 DataItemTableView = SORTING(Status, "Prod. Order No.", "Prod. Order Line No.", "Line No.");
-                column(ItemNo_ProdOrderComp; "Item No.")
-                {
-                }
-                column(Desc_ProdOrderComp; Description)
-                {
-                }
-                column(Qtyper_ProdOrderComp; "Quantity per")
-                {
-                }
-                column(UOMCode_ProdOrderComp; "Unit of Measure Code")
-                {
-                }
-                column(RemainingQty_ProdOrderComp; "Remaining Quantity")
-                {
-                }
+                column(ItemNo_ProdOrderComp; "Item No.") { }
+                column(Desc_ProdOrderComp; Description) { }
+                column(Qtyper_ProdOrderComp; "Quantity per") { }
+                column(UOMCode_ProdOrderComp; "Unit of Measure Code") { }
+                column(RemainingQty_ProdOrderComp; "Remaining Quantity") { }
                 column(DueDate_ProdOrderComp; Format("Due Date"))
                 {
                     IncludeCaption = false;
                 }
-                column(BinCode_BinContent; BinContent."Bin Code")
-                {
-                }
-                column(Desc2_ProdOrderComp; Item."Description 2")
-                {
-                }
+                column(BinCode_BinContent; BinContent."Bin Code") { }
+                column(Desc2_ProdOrderComp; Item."Description 2") { }
 
                 trigger OnAfterGetRecord()
                 begin

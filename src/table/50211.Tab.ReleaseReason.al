@@ -8,8 +8,8 @@ table 50211 "HISRelease Reason"
     // 000 2021-11-11  stw     209         Created
 
     Caption = 'Release Reason';
-    DrillDownPageID = "Release Reasons";
-    LookupPageID = "Release Reasons";
+    DrillDownPageID = "HISRelease Reasons";
+    LookupPageID = "HISRelease Reasons";
 
     fields
     {

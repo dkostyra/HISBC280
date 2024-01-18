@@ -48,8 +48,7 @@ page 5050369 "CRK CopySetupToEmployeeParams"
         CopyDurationCalculation: Boolean;
         InstructionalTxt: Label 'Please checkmark the fields that should be transferred from the setup to all employees.';
 
-    [Scope('Internal')]
-    procedure GetParameters(var pCopyVoucherTypes: Boolean; var pCopyPeriod: Boolean; var pCopyDurationCalculation: Boolean)
+    internal procedure GetParameters(var pCopyVoucherTypes: Boolean; var pCopyPeriod: Boolean; var pCopyDurationCalculation: Boolean)
     begin
         pCopyVoucherTypes := CopyVoucherTypes;
         pCopyPeriod := CopyPeriod;

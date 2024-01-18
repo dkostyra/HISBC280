@@ -26,9 +26,7 @@ xmlport 50008 "HISImport TE Accounting HLG"
             tableelement("Gen. Journal Line"; "Gen. Journal Line")
             {
                 XmlName = 'GenJournalLine';
-                fieldelement(PostingDate; "Gen. Journal Line"."Posting Date")
-                {
-                }
+                fieldelement(PostingDate; "Gen. Journal Line"."Posting Date") { }
                 textelement(doctypeinput)
                 {
                     XmlName = 'DocType';
@@ -47,9 +45,7 @@ xmlport 50008 "HISImport TE Accounting HLG"
                 {
                     XmlName = 'empty';
                 }
-                fieldelement(DocDate; "Gen. Journal Line"."Document Date")
-                {
-                }
+                fieldelement(DocDate; "Gen. Journal Line"."Document Date") { }
                 fieldelement(DocNo; "Gen. Journal Line"."Document No.")
                 {
 
@@ -72,12 +68,8 @@ xmlport 50008 "HISImport TE Accounting HLG"
                         end;
                     end;
                 }
-                fieldelement(AccountNo; "Gen. Journal Line"."Account No.")
-                {
-                }
-                fieldelement(Description; "Gen. Journal Line".Description)
-                {
-                }
+                fieldelement(AccountNo; "Gen. Journal Line"."Account No.") { }
+                fieldelement(Description; "Gen. Journal Line".Description) { }
                 textelement(costcentercode)
                 {
                     XmlName = 'CostCenter';
@@ -87,22 +79,14 @@ xmlport 50008 "HISImport TE Accounting HLG"
                         CheckCostCenter(CostCenterCode);
                     end;
                 }
-                fieldelement(AmountLCY; "Gen. Journal Line"."Amount (LCY)")
-                {
-                }
-                fieldelement(AmountLCY2; "Gen. Journal Line"."Amount (LCY)")
-                {
-                }
+                fieldelement(AmountLCY; "Gen. Journal Line"."Amount (LCY)") { }
+                fieldelement(AmountLCY2; "Gen. Journal Line"."Amount (LCY)") { }
                 textelement(emptyline2)
                 {
                     XmlName = 'EmptyLine2';
                 }
-                fieldelement(EmptyLine3; "Gen. Journal Line"."VAT Bus. Posting Group")
-                {
-                }
-                fieldelement(GenProdPostGroup; "Gen. Journal Line"."VAT Prod. Posting Group")
-                {
-                }
+                fieldelement(EmptyLine3; "Gen. Journal Line"."VAT Bus. Posting Group") { }
+                fieldelement(GenProdPostGroup; "Gen. Journal Line"."VAT Prod. Posting Group") { }
                 fieldelement(CostObject; "Gen. Journal Line"."Shortcut Dimension 2 Code")
                 {
                     FieldValidate = yes;
@@ -228,8 +212,7 @@ xmlport 50008 "HISImport TE Accounting HLG"
         GenJnlBatchName: Code[10];
         KFZCode: Text[20];
 
-    [Scope('Internal')]
-    procedure SetGenJnlLineInfo(GenJnlTemplNamePar: Code[10]; GenJnlBatchNamePar: Code[10])
+    internal procedure SetGenJnlLineInfo(GenJnlTemplNamePar: Code[10]; GenJnlBatchNamePar: Code[10])
     begin
         GenJnlTemplName := GenJnlTemplNamePar;
         GenJnlBatchName := GenJnlBatchNamePar;

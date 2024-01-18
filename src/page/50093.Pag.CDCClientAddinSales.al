@@ -105,8 +105,7 @@ page 50093 "HISCDC Client Addin - Sales."
         Text003: Label '(1 page in total)';
         AddInWidth: Integer;
 
-    [Scope('Internal')]
-    procedure UpdateImage()
+    internal procedure UpdateImage()
     var
         TempDocFileInfo: Record "CDC Temp. Doc. File Info.";
         TempFile: Record "CDC Temp File" temporary;
@@ -160,8 +159,7 @@ page 50093 "HISCDC Client Addin - Sales."
             CaptureAddinLib.BuildTotalNoOfPagesTextCommand(StrSubstNo(Text001, Document."No. of Pages"), CaptureXmlDoc);
     end;
 
-    [Scope('Internal')]
-    procedure UpdateCurrPageNo(PageNo: Integer)
+    internal procedure UpdateCurrPageNo(PageNo: Integer)
     var
         TempFile: Record "CDC Temp File" temporary;
         ImageManagement: Codeunit "CDC Image Management";
@@ -187,8 +185,7 @@ page 50093 "HISCDC Client Addin - Sales."
         CaptureAddinLib.BuildSetActivePageCommand(PageNo, CurrentPageText, CaptureXmlDoc);
     end;
 
-    [Scope('Internal')]
-    procedure ParsePageText(PageText: Text[30])
+    internal procedure ParsePageText(PageText: Text[30])
     var
         NewPageNo: Integer;
     begin
@@ -204,8 +201,7 @@ page 50093 "HISCDC Client Addin - Sales."
             UpdateCurrPageNo(NewPageNo);
     end;
 
-    [Scope('Internal')]
-    procedure Zoom(ZoomPct: Decimal; UpdateUserProp: Boolean)
+    internal procedure Zoom(ZoomPct: Decimal; UpdateUserProp: Boolean)
     begin
         if ZoomPct < 1 then
             ZoomPct := 1;
@@ -229,8 +225,7 @@ page 50093 "HISCDC Client Addin - Sales."
         CaptureAddinLib.BuildZoomTextCommand(CurrentZoomText, CaptureXmlDoc);
     end;
 
-    [Scope('Internal')]
-    procedure SendCommand(var XmlDoc: Codeunit "CSC XML Document")
+    internal procedure SendCommand(var XmlDoc: Codeunit "CSC XML Document")
     var
         NewXmlDoc: Codeunit "CSC XML Document";
     begin
@@ -246,16 +241,14 @@ page 50093 "HISCDC Client Addin - Sales."
         Clear(CaptureXmlDoc);
     end;
 
-    [Scope('Internal')]
-    procedure SetConfig(NewHeaderFieldsFormName: Text[50]; NewLineFieldsFormName: Text[50]; NewChannel: Code[50])
+    internal procedure SetConfig(NewHeaderFieldsFormName: Text[50]; NewLineFieldsFormName: Text[50]; NewChannel: Code[50])
     begin
         HeaderFieldsFormName := NewHeaderFieldsFormName;
         LineFieldsFormName := NewLineFieldsFormName;
         Channel := NewChannel;
     end;
 
-    [Scope('Internal')]
-    procedure HandleSimpleCommand(Command: Text[1024])
+    internal procedure HandleSimpleCommand(Command: Text[1024])
     begin
         case Command of
             'ZoomIn':
@@ -294,8 +287,7 @@ page 50093 "HISCDC Client Addin - Sales."
         SendCommand(CaptureXmlDoc);
     end;
 
-    [Scope('Internal')]
-    procedure HandleXmlCommand(Command: Text[1024]; var InXmlDoc: Codeunit "CSC XML Document")
+    internal procedure HandleXmlCommand(Command: Text[1024]; var InXmlDoc: Codeunit "CSC XML Document")
     var
         XmlLib: Codeunit "CDC Xml Library";
         DocumentElement: Codeunit "CSC XML Node";
@@ -326,20 +318,17 @@ page 50093 "HISCDC Client Addin - Sales."
             SendCommand(CaptureXmlDoc);
     end;
 
-    [Scope('Internal')]
-    procedure SetSendAllPendingCommands(NewSendAllPendingCommands: Boolean)
+    internal procedure SetSendAllPendingCommands(NewSendAllPendingCommands: Boolean)
     begin
         SendAllPendingCommands := NewSendAllPendingCommands;
     end;
 
-    [Scope('Internal')]
-    procedure SetDisableCapture(NewDisableCapture: Boolean)
+    internal procedure SetDisableCapture(NewDisableCapture: Boolean)
     begin
         DisableCapture := NewDisableCapture;
     end;
 
-    [Scope('Internal')]
-    procedure ClearImage()
+    internal procedure ClearImage()
     var
         TempDocFileInfo: Record "CDC Temp. Doc. File Info.";
     begin
@@ -349,8 +338,7 @@ page 50093 "HISCDC Client Addin - Sales."
         CurrPage.Update(false);
     end;
 
-    [Scope('Internal')]
-    procedure UpdatePage()
+    internal procedure UpdatePage()
     begin
         UpdateImage;
         CaptureAddinLib.BuildCaptureEnabledCommand(false, CaptureXmlDoc);

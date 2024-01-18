@@ -42,9 +42,7 @@ page 50013 "HISJob Cockpit"
                     Editable = false;
                     TableRelation = Job."No.";
                 }
-                field(Description; Description)
-                {
-                }
+                field(Description; Description) { }
                 field("Description 2"; "Description 2")
                 {
                     Visible = false;
@@ -53,18 +51,12 @@ page 50013 "HISJob Cockpit"
                 {
                     Visible = false;
                 }
-                field(Status; Status)
-                {
-                }
-                field("Starting Date"; "Starting Date")
-                {
-                }
-                field("Ending Date"; "Ending Date")
-                {
-                }
+                field(Status; Status) { }
+                field("Starting Date"; "Starting Date") { }
+                field("Ending Date"; "Ending Date") { }
                 field("Global Dimension 1 Code"; "Global Dimension 1 Code")
                 {
-                    TableRelation = "Dimension Value".Code WHERE ("Global Dimension No." = CONST (1));
+                    TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
                     Visible = false;
                 }
                 field("Global Dimension 2 Code"; "Global Dimension 2 Code")
@@ -784,21 +776,21 @@ page 50013 "HISJob Cockpit"
         {
             part(Control60187; "Job FactBox")
             {
-                SubPageLink = "No." = FIELD ("No.");
+                SubPageLink = "No." = FIELD("No.");
             }
             part(Control60190; "Job Adv.-Invoice Plan FactBox")
             {
-                SubPageLink = "Job No." = FIELD ("No.");
+                SubPageLink = "Job No." = FIELD("No.");
                 Visible = false;
             }
             part(Control60193; "Job No. of Prices FactBox")
             {
-                SubPageLink = "No." = FIELD ("No.");
+                SubPageLink = "No." = FIELD("No.");
                 Visible = false;
             }
             part(Control60192; "Job WIP/Recognition FactBox")
             {
-                SubPageLink = "No." = FIELD ("No.");
+                SubPageLink = "No." = FIELD("No.");
                 Visible = false;
             }
         }
@@ -834,13 +826,13 @@ page 50013 "HISJob Cockpit"
                     Promoted = true;
                     PromotedCategory = Process;
                     RunObject = Page "Job Statistics PSA";
-                    RunPageLink = "No." = FIELD ("No."),
-                                  "Resource Filter" = FIELD ("Resource Filter"),
-                                  "Posting Date Filter" = FIELD ("Posting Date Filter"),
-                                  "Phase Filter" = FIELD ("Phase Filter"),
-                                  "Task Filter" = FIELD ("Task Filter"),
-                                  "Step Filter" = FIELD ("Step Filter"),
-                                  "Resource Gr. Filter" = FIELD ("Resource Gr. Filter");
+                    RunPageLink = "No." = FIELD("No."),
+                                  "Resource Filter" = FIELD("Resource Filter"),
+                                  "Posting Date Filter" = FIELD("Posting Date Filter"),
+                                  "Phase Filter" = FIELD("Phase Filter"),
+                                  "Task Filter" = FIELD("Task Filter"),
+                                  "Step Filter" = FIELD("Step Filter"),
+                                  "Resource Gr. Filter" = FIELD("Resource Gr. Filter");
                     ShortCutKey = 'F7';
                 }
                 action("Co&mments")
@@ -848,8 +840,8 @@ page 50013 "HISJob Cockpit"
                     Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Comment Sheet";
-                    RunPageLink = "Table Name" = CONST (Job),
-                                  "No." = FIELD ("No.");
+                    RunPageLink = "Table Name" = CONST(Job),
+                                  "No." = FIELD("No.");
                 }
                 action("<Action5025857>")
                 {
@@ -884,8 +876,8 @@ page 50013 "HISJob Cockpit"
                         Caption = 'Dimensions-Single';
                         Image = Dimensions;
                         RunObject = Page "Default Dimensions";
-                        RunPageLink = "Table ID" = CONST (167),
-                                      "No." = FIELD ("No.");
+                        RunPageLink = "Table ID" = CONST(167),
+                                      "No." = FIELD("No.");
                         ShortCutKey = 'Shift+Ctrl+D';
                     }
                     action("Dimensions-&Multiple")
@@ -915,8 +907,8 @@ page 50013 "HISJob Cockpit"
                         Promoted = true;
                         PromotedCategory = Process;
                         RunObject = Page "Job Ledger Entries";
-                        RunPageLink = "Job No." = FIELD ("No.");
-                        RunPageView = SORTING ("Job No.", "Posting Date");
+                        RunPageLink = "Job No." = FIELD("No.");
+                        RunPageView = SORTING("Job No.", "Posting Date");
                         ShortCutKey = 'Ctrl+F7';
                     }
                     action("Time Ledger Entries")
@@ -924,23 +916,23 @@ page 50013 "HISJob Cockpit"
                         Caption = 'Time Ledger Entries';
                         Image = JobLedger;
                         RunObject = Page "Job-Time Ledger Entries";
-                        RunPageLink = "Job No." = FIELD ("No.");
+                        RunPageLink = "Job No." = FIELD("No.");
                     }
                     action("Invoice Ledger Entry")
                     {
                         Caption = 'Invoice Ledger Entry';
                         Image = Entry;
                         RunObject = Page "Posted Invoice Ledger Entries";
-                        RunPageLink = "Job No." = FIELD ("No.");
-                        RunPageView = SORTING ("Job No.");
+                        RunPageLink = "Job No." = FIELD("No.");
+                        RunPageView = SORTING("Job No.");
                     }
                     action("Job Evaluation Entries")
                     {
                         Caption = 'Job Evaluation Entries';
                         Image = WIPEntries;
                         RunObject = Page "Job Evaluation Entries";
-                        RunPageLink = "Job No." = FIELD ("No.");
-                        RunPageView = SORTING ("Job No.", "Posting Date");
+                        RunPageLink = "Job No." = FIELD("No.");
+                        RunPageView = SORTING("Job No.", "Posting Date");
                     }
                 }
                 action("Change Log")
@@ -960,20 +952,18 @@ page 50013 "HISJob Cockpit"
                     Caption = 'Sales Doc - Job Budget-Changing Log';
                     Image = ChangeLog;
                     RunObject = Page "Sales - JobBudget Changing Log";
-                    RunPageLink = "Job No." = FIELD ("No.");
+                    RunPageLink = "Job No." = FIELD("No.");
                     RunPageMode = View;
-                    RunPageView = SORTING ("Job No.", "Changing Date");
+                    RunPageView = SORTING("Job No.", "Changing Date");
                 }
-                separator(Action60075)
-                {
-                }
+                separator(Action60075) { }
                 action("Interaction Log E&ntries")
                 {
                     Caption = 'Interaction Log E&ntries';
                     Image = InteractionLog;
                     RunObject = Page "Interaction Log Entries";
-                    RunPageLink = "Job No." = FIELD ("No.");
-                    RunPageView = SORTING ("Job No.", Date);
+                    RunPageLink = "Job No." = FIELD("No.");
+                    RunPageView = SORTING("Job No.", Date);
                 }
                 action("D&ocuments")
                 {
@@ -994,7 +984,7 @@ page 50013 "HISJob Cockpit"
                     Caption = 'Steps';
                     Image = "1099Form";
                     RunObject = Page Steps;
-                    RunPageLink = "Job No." = FIELD ("No.");
+                    RunPageLink = "Job No." = FIELD("No.");
                 }
                 action(Licenses)
                 {
@@ -1004,8 +994,8 @@ page 50013 "HISJob Cockpit"
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
                     RunObject = Page Page72033;
-                    RunPageLink = Field2 = FIELD ("No.");
-                    RunPageView = SORTING (Field1, Field2);
+                    RunPageLink = Field2 = FIELD("No.");
+                    RunPageView = SORTING(Field1, Field2);
                 }
                 group("&Job Evaluation")
                 {
@@ -1016,55 +1006,53 @@ page 50013 "HISJob Cockpit"
                         Caption = '&Progress';
                         Image = WIP;
                         RunObject = Page "Job Progress";
-                        RunPageLink = "Job No." = FIELD ("No.");
+                        RunPageLink = "Job No." = FIELD("No.");
                     }
                     action("Job &Evaluation Books")
                     {
                         Caption = 'Job &Evaluation Books';
                         Image = DepreciationBooks;
                         RunObject = Page "Job Evaluation Books";
-                        RunPageLink = "Job No." = FIELD ("No.");
+                        RunPageLink = "Job No." = FIELD("No.");
                     }
                     action("JobE&valuation")
                     {
                         Caption = 'JobE&valuation';
                         Image = WIP;
                         RunObject = Page "Job Evaluation";
-                        RunPageLink = "No." = FIELD ("No.");
+                        RunPageLink = "No." = FIELD("No.");
                     }
                     action("Evaluation &Templates")
                     {
                         Caption = 'Evaluation &Templates';
                         Image = Template;
                         RunObject = Page "Job Evaluation Template";
-                        RunPageLink = "Job No." = FIELD ("No.");
-                        RunPageView = SORTING ("Job No.", "Evaluation Book Code", "Posting Period");
+                        RunPageLink = "Job No." = FIELD("No.");
+                        RunPageView = SORTING("Job No.", "Evaluation Book Code", "Posting Period");
                     }
                     action("&Posted Evaluation Templates")
                     {
                         Caption = '&Posted Evaluation Templates';
                         Image = PostingEntries;
                         RunObject = Page "Posted Job Eval. Template List";
-                        RunPageLink = "Job No." = FIELD ("No.");
-                        RunPageView = SORTING ("Job No.", "Evaluation Book Code", "Posting Period");
+                        RunPageLink = "Job No." = FIELD("No.");
+                        RunPageView = SORTING("Job No.", "Evaluation Book Code", "Posting Period");
                     }
                 }
-                separator(Action60064)
-                {
-                }
+                separator(Action60064) { }
                 action("C&ontacts")
                 {
                     Caption = 'C&ontacts';
                     Image = ContactPerson;
                     RunObject = Page "Job Contacts";
-                    RunPageLink = "Job No." = FIELD ("No.");
+                    RunPageLink = "Job No." = FIELD("No.");
                 }
                 action("Job-Team")
                 {
                     Caption = 'Job-Team';
                     Image = Users;
                     RunObject = Page "Job Team Setup";
-                    RunPageLink = "Job No." = FIELD ("No.");
+                    RunPageLink = "Job No." = FIELD("No.");
                 }
                 action("Budget To-dos")
                 {
@@ -1087,11 +1075,9 @@ page 50013 "HISJob Cockpit"
                     Caption = 'Job IC Partners';
                     Image = IntercompanyOrder;
                     RunObject = Page "Job IC Partners";
-                    RunPageLink = "Job No." = FIELD ("No.");
+                    RunPageLink = "Job No." = FIELD("No.");
                 }
-                separator(Action60059)
-                {
-                }
+                separator(Action60059) { }
                 action("Pre Payment Plan")
                 {
                     Caption = 'Pre Payment Plan';
@@ -1111,11 +1097,11 @@ page 50013 "HISJob Cockpit"
                     Caption = 'Adv. Cust. Ledger Entries';
                     Image = CustomerLedger;
                     RunObject = Page "Cust.Advance Ledger Entries";
-                    RunPageLink = "Customer No." = FIELD ("Bill-to Customer No."),
-                                  "Adv. Source Type" = CONST (Job),
-                                  "Adv. Source No." = FIELD ("No.");
-                    RunPageView = SORTING ("Customer No.", "Advance Document Type", Advance, "Adv. Source Type", "Adv. Source No.", "Posting Date")
-                                  WHERE ("Advance Document Type" = FILTER (<> " "));
+                    RunPageLink = "Customer No." = FIELD("Bill-to Customer No."),
+                                  "Adv. Source Type" = CONST(Job),
+                                  "Adv. Source No." = FIELD("No.");
+                    RunPageView = SORTING("Customer No.", "Advance Document Type", Advance, "Adv. Source Type", "Adv. Source No.", "Posting Date")
+                                  WHERE("Advance Document Type" = FILTER(<> " "));
                     Visible = ShowAZ;
                 }
                 action("Ad&v. Statistic")
@@ -1157,28 +1143,28 @@ page 50013 "HISJob Cockpit"
                     Caption = 'Resource';
                     Image = Resource;
                     RunObject = Page "Job Resource Prices";
-                    RunPageLink = "Job No." = FIELD ("No.");
+                    RunPageLink = "Job No." = FIELD("No.");
                 }
                 action(Item)
                 {
                     Caption = 'Item';
                     Image = Item;
                     RunObject = Page "Job Item Prices";
-                    RunPageLink = "Job No." = FIELD ("No.");
+                    RunPageLink = "Job No." = FIELD("No.");
                 }
                 action("G/L Account")
                 {
                     Caption = 'G/L Account';
                     Image = JobPrice;
                     RunObject = Page "Job G/L Account Prices";
-                    RunPageLink = "Job No." = FIELD ("No.");
+                    RunPageLink = "Job No." = FIELD("No.");
                 }
                 action("IC Partner Resource Prices")
                 {
                     Caption = 'IC Partner Resource Prices';
                     Image = SalesPrices;
                     RunObject = Page "Job IC Partner Resource Prices";
-                    RunPageLink = "Job No." = FIELD ("No.");
+                    RunPageLink = "Job No." = FIELD("No.");
                 }
             }
             group("Hörmann")
@@ -1194,8 +1180,8 @@ page 50013 "HISJob Cockpit"
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
                     RunObject = Page "Job Addition Rates";
-                    RunPageLink = "Job No." = FIELD ("No.");
-                    RunPageView = SORTING ("Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
+                    RunPageLink = "Job No." = FIELD("No.");
+                    RunPageView = SORTING("Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
                     Visible = false;
                 }
             }
@@ -1227,7 +1213,7 @@ page 50013 "HISJob Cockpit"
                     Caption = 'PSP (List)';
                     Image = ResourcePlanning;
                     RunObject = Page "PSA Job PSP List";
-                    RunPageLink = "Job No." = FIELD ("No.");
+                    RunPageLink = "Job No." = FIELD("No.");
                 }
                 action("PSP with budget &view")
                 {
@@ -1349,7 +1335,7 @@ page 50013 "HISJob Cockpit"
                     Caption = 'Job Budget Calc. Defaults';
                     Image = CalculatePlanChange;
                     RunObject = Page "Job Budget Calc. Defaults";
-                    RunPageLink = "Job No." = FIELD ("No.");
+                    RunPageLink = "Job No." = FIELD("No.");
                 }
                 action("<Action5025889>")
                 {
@@ -1972,7 +1958,7 @@ page 50013 "HISJob Cockpit"
 
     local procedure CalcPlanCosts(JobPar: Record Job) TotalRetVal: Decimal
     var
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         with PSAJobPSPLineLoc do begin
             Reset;
@@ -1985,7 +1971,7 @@ page 50013 "HISJob Cockpit"
             // START KVS012.stw
             SetFilter("Date Filter", DateFilter);
             SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)");
-            if FindSet(false, false) then begin
+            if FINDSET(FALSE) then begin
                 repeat
                     TotalRetVal := TotalRetVal + "Budget Total Cost w. Oh. (LCY)";
                 until Next = 0;
@@ -2016,7 +2002,7 @@ page 50013 "HISJob Cockpit"
 
     local procedure CalcForecastOrderValue(): Decimal
     var
-        JobForecastLineLoc: Record "Job Forecast Line";
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
         with JobForecastLineLoc do begin
             Reset;
@@ -2029,7 +2015,7 @@ page 50013 "HISJob Cockpit"
 
     local procedure CalcForecastCosts(): Decimal
     var
-        JobForecastLineLoc: Record "Job Forecast Line";
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
         with JobForecastLineLoc do begin
             Reset;
@@ -2047,7 +2033,7 @@ page 50013 "HISJob Cockpit"
 
     local procedure CalcForeCastSOP(EffortRangePar: Record "Effort Range"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
     var
-        JobForecastLineLoc: Record "Job Forecast Line";
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
         QtyVar := 0;
         UnitCostVar := 0;
@@ -2103,12 +2089,12 @@ page 50013 "HISJob Cockpit"
     local procedure CalcPlannedCommitment(JobPar: Record Job) PlannedCommitRetVal: Decimal
     var
         EffortTypeLoc: Record "Effort Type";
-        PSAJobBudgetLineLoc: Record "PSA Job Budget Line";
+        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
         PlannedAmtLoc: Decimal;
     begin
         EffortTypeLoc.Reset;
         EffortTypeLoc.SetRange("Effort Source", EffortTypeLoc."Effort Source"::External);
-        if not EffortTypeLoc.FindSet(false, false) then begin
+        if not EffortTypeLoc.FINDSET(FALSE) then begin
             exit(0);
         end;
 
@@ -2123,7 +2109,7 @@ page 50013 "HISJob Cockpit"
                 // STOP KVS014.stw
                 // START KVS005.stw + KVS007.stw
                 SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)", "Usg. Total Cost with Oh. (LCY)", "Commitment w. OH Lvl 2 (LCY)");
-                if FindSet(false, false) then begin
+                if FINDSET(FALSE) then begin
                     repeat
                         PlannedAmtLoc :=
                            "Budget Total Cost w. Oh. (LCY)" - "Usg. Total Cost with Oh. (LCY)"
@@ -2135,7 +2121,7 @@ page 50013 "HISJob Cockpit"
                         if PlannedAmtLoc > 0 then begin
                             PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmtLoc;
                         end;
-                        // STOP KVS005.stw
+                    // STOP KVS005.stw
                     until Next = 0;
                 end;
             end;
@@ -2145,7 +2131,7 @@ page 50013 "HISJob Cockpit"
 
     local procedure CalcBonusValuePlanLCY(JobPar: Record Job): Decimal
     var
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         if OutlineAgreementSetup."Work Package Accruals" = '' then begin
             exit(0);
@@ -2271,14 +2257,12 @@ page 50013 "HISJob Cockpit"
             DateFilterWoStartingDate := '';
     end;
 
-    [Scope('Internal')]
-    procedure SetSelection(var JobPar: Record Job)
+    internal procedure SetSelection(var JobPar: Record Job)
     begin
         CurrPage.SetSelectionFilter(JobPar);
     end;
 
-    [Scope('Internal')]
-    procedure GetSelectionFilter(): Text
+    internal procedure GetSelectionFilter(): Text
     var
         RecRefLoc: RecordRef;
         JobLoc: Record Job;
@@ -2324,7 +2308,7 @@ page 50013 "HISJob Cockpit"
         JobAccScheduleLine.SetFilter("Job Filter", "No.");
         i := 1;
         j := 1;
-        if JobAccScheduleLine.FindSet(false, false) then
+        if JobAccScheduleLine.FINDSET(FALSE) then
             repeat
                 if JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard then
                     JobColumnLayout.SetRange("Column Layout Name", JobReportingSetup."Job Column Layout Name")
@@ -2333,7 +2317,7 @@ page 50013 "HISJob Cockpit"
                 JobColumnLayout.SetRange("Include in Project Control", true);
                 if not JobColumnLayout.FindFirst then
                     JobColumnLayout.SetRange("Include in Project Control");
-                if JobColumnLayout.FindSet(false, false) then
+                if JobColumnLayout.FINDSET(FALSE) then
                     repeat
                         ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
                         ColumnTextDisplayed[i, j] := JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header";

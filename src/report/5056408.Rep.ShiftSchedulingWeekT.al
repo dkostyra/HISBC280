@@ -560,8 +560,7 @@ report 5056408 "HISShift Scheduling Week/T"
         LF: Char;
         Objekt_5056408CaptionLbl: Label 'Object 5056328';
 
-    [Scope('Internal')]
-    procedure Fill(): Boolean
+    internal procedure Fill(): Boolean
     var
         LdDate: Date;
         LiI: Integer;
@@ -586,8 +585,7 @@ report 5056408 "HISShift Scheduling Week/T"
         exit(true);
     end;
 
-    [Scope('Internal')]
-    procedure ReadDaySymbol(PdDate: Date; var PtDescription: Text[250])
+    internal procedure ReadDaySymbol(PdDate: Date; var PtDescription: Text[250])
     begin
         PtDescription := '';
 
@@ -626,8 +624,7 @@ report 5056408 "HISShift Scheduling Week/T"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure ReadDaySymbolHeader(PdDate: Date) RtReturn: Text[30]
+    internal procedure ReadDaySymbolHeader(PdDate: Date) RtReturn: Text[30]
     begin
         RtReturn := '';
 
@@ -665,8 +662,7 @@ report 5056408 "HISShift Scheduling Week/T"
         exit(RtReturn);
     end;
 
-    [Scope('Internal')]
-    procedure ReadDayColor(PdDate: Date) RtColor: Text[30]
+    internal procedure ReadDayColor(PdDate: Date) RtColor: Text[30]
     var
         LcDayObjNo: Code[10];
         LcTaNo: Code[10];

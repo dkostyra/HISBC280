@@ -15,27 +15,13 @@ page 50114 "HISEquipment Missing Resources"
         {
             repeater(Group)
             {
-                field("No."; "No.")
-                {
-                }
-                field(Type; Type)
-                {
-                }
-                field(Name; Name)
-                {
-                }
-                field("Job Title"; "Job Title")
-                {
-                }
-                field("Employment Date"; "Employment Date")
-                {
-                }
-                field("Vendor No."; "Vendor No.")
-                {
-                }
-                field(Blocked; Blocked)
-                {
-                }
+                field("No."; "No.") { }
+                field(Type; Type) { }
+                field(Name; Name) { }
+                field("Job Title"; "Job Title") { }
+                field("Employment Date"; "Employment Date") { }
+                field("Vendor No."; "Vendor No.") { }
+                field(Blocked; Blocked) { }
             }
         }
     }
@@ -56,7 +42,7 @@ page 50114 "HISEquipment Missing Resources"
                 trigger OnAction()
                 var
                     rRes: Record Resource;
-                    rEq: Record Equipment;
+                    rEq: Record HISEquipment;
                     i: Integer;
                 begin
                     CurrPage.SetSelectionFilter(rRes);
@@ -87,7 +73,7 @@ page 50114 "HISEquipment Missing Resources"
 
     local procedure SearchMissingResources()
     var
-        rEq: Record Equipment;
+        rEq: Record HISEquipment;
         rRes: Record Resource;
     begin
         DeleteAll;

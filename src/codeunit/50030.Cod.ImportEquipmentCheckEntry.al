@@ -89,8 +89,8 @@ codeunit 50030 "Import Equipment Check Entry"
 
     local procedure ProcessInventoryEntry()
     var
-        rEq: Record Equipment;
-        rEqEntry: Record "Equipment Check Entry";
+        rEq: Record HISEquipment;
+        rEqEntry: Record "HISEquipment Check Entry";
     begin
         if rTmpInvEntry.FindSet then
             repeat
@@ -118,7 +118,7 @@ codeunit 50030 "Import Equipment Check Entry"
 
     local procedure CreateNewInventoryEntry()
     var
-        rEQEntry: Record "Equipment Check Entry";
+        rEQEntry: Record "HISEquipment Check Entry";
     begin
         rEQEntry.Init;
         rEQEntry.ID := rTmpInvEntry.ID;
@@ -156,8 +156,7 @@ codeunit 50030 "Import Equipment Check Entry"
             Message('Server File %1 could not be deleted', MyFileName);
     end;
 
-    [Scope('Internal')]
-    procedure GetSheetsNames(FileName: Text)
+    internal procedure GetSheetsNames(FileName: Text)
     var
         SheetNames: DotNet ArrayList;
         SheetName: Text[250];
@@ -187,8 +186,7 @@ codeunit 50030 "Import Equipment Check Entry"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure OpenFile(WindowTitle: Text[50]; DefaultFileName: Text; DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt; FilterString: Text[250]; "Action": Option Open,Save): Text
+    internal procedure OpenFile(WindowTitle: Text[50]; DefaultFileName: Text; DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt; FilterString: Text[250]; "Action": Option Open,Save): Text
     var
         [RunOnClient]
         FileDialog: DotNet FileDialog;
@@ -249,8 +247,7 @@ codeunit 50030 "Import Equipment Check Entry"
         end;
     end;
 
-    [Scope('Internal')]
-    procedure GetFilterString(FileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt): Text[255]
+    internal procedure GetFilterString(FileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt): Text[255]
     var
         Text003: Label 'Text Files (*.txt)|*.txt|All Files (*.*)|*.*';
         Text004: Label 'Microsoft Excel Files (*.xl*)|*.xl*|All Files (*.*)|*.*';

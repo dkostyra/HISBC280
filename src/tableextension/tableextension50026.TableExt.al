@@ -22,11 +22,11 @@ tableextension 50026 HIStableextension50026 extends "Sales Invoice Line"
             Caption = 'Customer Reference';
             DataClassification = ToBeClassified;
             Description = 'HIS126.DAKO';
-            TableRelation = "Customer Reference"."Customer Reference No.";
+            TableRelation = "HISCustomer Reference"."Customer Reference No.";
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Sales Invoice Line"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("Sales Invoice Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

@@ -27,24 +27,12 @@ page 50056 "HISAudit Sequence"
                     Editable = false;
                     Visible = false;
                 }
-                field("Starting Date"; "Starting Date")
-                {
-                }
-                field("Ending Date"; "Ending Date")
-                {
-                }
-                field("Audit Period"; "Audit Period")
-                {
-                }
-                field("Min. Net Amount"; "Min. Net Amount")
-                {
-                }
-                field("Audit Reference"; "Audit Reference")
-                {
-                }
-                field("Reference Name"; "Reference Name")
-                {
-                }
+                field("Starting Date"; "Starting Date") { }
+                field("Ending Date"; "Ending Date") { }
+                field("Audit Period"; "Audit Period") { }
+                field("Min. Net Amount"; "Min. Net Amount") { }
+                field("Audit Reference"; "Audit Reference") { }
+                field("Reference Name"; "Reference Name") { }
             }
         }
     }

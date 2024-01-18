@@ -23,8 +23,7 @@ codeunit 50119 "HISExt. ZDE-Header"
         CheckWarningIfNoCapForRes(Rec);
     end;
 
-    [Scope('Internal')]
-    procedure PrintTVCard(var ZDEHeaderVar: Record "ZDE-Header")
+    internal procedure PrintTVCard(var ZDEHeaderVar: Record "ZDE-Header")
     var
         EmployeeTLoc: Record "Employee/T";
         ResourceLoc: Record Resource;
@@ -42,8 +41,7 @@ codeunit 50119 "HISExt. ZDE-Header"
         TimeCardTLoc.RunModal;
     end;
 
-    [Scope('Internal')]
-    procedure PrintJobTimeEntryPerEmployee(var ZDEHeaderVar: Record "ZDE-Header")
+    internal procedure PrintJobTimeEntryPerEmployee(var ZDEHeaderVar: Record "ZDE-Header")
     var
         JobTimeLedgerEntryLoc: Record "Job-Time Ledger Entry";
     begin
@@ -55,8 +53,7 @@ codeunit 50119 "HISExt. ZDE-Header"
         REPORT.Run(REPORT::"Job-Time Entr. per Employee/J.", true, true, JobTimeLedgerEntryLoc);
     end;
 
-    [Scope('Internal')]
-    procedure PrintJobEntryPerEmployee(var ZDEHeaderVar: Record "ZDE-Header")
+    internal procedure PrintJobEntryPerEmployee(var ZDEHeaderVar: Record "ZDE-Header")
     var
         JobLedgerEntryLoc: Record "Job Ledger Entry";
     begin

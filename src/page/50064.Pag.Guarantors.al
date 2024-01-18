@@ -32,33 +32,15 @@ page 50064 HISGuarantors
         {
             repeater(Group)
             {
-                field("No."; "No.")
-                {
-                }
-                field(Name; Name)
-                {
-                }
-                field("Insurance No."; "Insurance No.")
-                {
-                }
-                field("Credit Line"; "Credit Line")
-                {
-                }
-                field("Possible Types of Guarantee"; "Possible Types of Guarantee")
-                {
-                }
-                field(Conditions; Conditions)
-                {
-                }
-                field("Request by"; "Request by")
-                {
-                }
-                field("E-Mail"; "E-Mail")
-                {
-                }
-                field("Online Url"; "Online Url")
-                {
-                }
+                field("No."; "No.") { }
+                field(Name; Name) { }
+                field("Insurance No."; "Insurance No.") { }
+                field("Credit Line"; "Credit Line") { }
+                field("Possible Types of Guarantee"; "Possible Types of Guarantee") { }
+                field(Conditions; Conditions) { }
+                field("Request by"; "Request by") { }
+                field("E-Mail"; "E-Mail") { }
+                field("Online Url"; "Online Url") { }
             }
         }
         area(factboxes)

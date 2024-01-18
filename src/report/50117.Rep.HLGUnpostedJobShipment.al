@@ -1812,7 +1812,7 @@ report 50117 "HISHLG - Unposted Job Shipment"
 
     local procedure GetRemainingQty(JobDocLine: Record "Job Document Line"): Decimal
     var
-        JobBudgetLine: Record "PSA Job Budget Line";
+        JobBudgetLine: Record "KVSPSA Job Budget Line";
     begin
         JobBudgetLine.SetRange("Job No.", JobDocLine."Job No.");
         //JobBudgetLine.SETRANGE(Type,JobDocLine.Type);

@@ -33,9 +33,7 @@ page 5408920 "HISWindows Language"
                 {
                     Caption = 'Abbreviated Name';
                 }
-                field(Name; Name)
-                {
-                }
+                field(Name; Name) { }
             }
         }
     }

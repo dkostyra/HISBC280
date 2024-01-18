@@ -447,7 +447,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
       exit;
 
     #4..13
-    if not ToRecRef.FindSet(true,false) then
+    if not ToRecRef.FINDSET(TRUE) then
       exit;
 
     if not Confirm(StrSubstNo(UpdateTemplateQst,RecIDMgt.GetFieldCaption(DATABASE::"CDC Template",FieldNumber),FieldCaption(

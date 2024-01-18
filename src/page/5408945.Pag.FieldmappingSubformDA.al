@@ -58,9 +58,7 @@ page 5408945 "HISFieldmapping Subform DA"
                 {
                     Editable = false;
                 }
-                field(Condition; Condition)
-                {
-                }
+                field(Condition; Condition) { }
                 field("NAV Field No."; "NAV Field No.")
                 {
                     LookupPageID = "Field";
@@ -79,9 +77,7 @@ page 5408945 "HISFieldmapping Subform DA"
                     DrillDown = true;
                     Lookup = true;
                 }
-                field(IsKeyField; IsKeyField)
-                {
-                }
+                field(IsKeyField; IsKeyField) { }
             }
         }
     }

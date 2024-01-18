@@ -50,8 +50,7 @@ codeunit 50081 "HISKWP Mgt"
         GenJnlBatchName: Code[20];
         IncDocSetup: Record "Incoming Documents Setup";
 
-    [Scope('Internal')]
-    procedure ImportKWPDocXMLFile(pFilename: Text[150])
+    internal procedure ImportKWPDocXMLFile(pFilename: Text[150])
     var
         ItemXMLFile: File;
         InStream: InStream;
@@ -354,8 +353,7 @@ codeunit 50081 "HISKWP Mgt"
         rLog.DeleteAll;
     end;
 
-    [Scope('Internal')]
-    procedure Set(pGenJnlTemplate: Code[20]; pGenJnlLineBatch: Code[20])
+    internal procedure Set(pGenJnlTemplate: Code[20]; pGenJnlLineBatch: Code[20])
     begin
         GenJnlTemplateName := pGenJnlTemplate;
         GenJnlBatchName := pGenJnlLineBatch;

@@ -89,9 +89,7 @@ report 50216 "HISSales - Return Receipt HIS"
             dataitem(CopyLoop; "Integer")
             {
                 DataItemTableView = SORTING(Number);
-                column(OutputNo; OutputNo)
-                {
-                }
+                column(OutputNo; OutputNo) { }
                 dataitem(StaticDocData; "Integer")
                 {
                     DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
@@ -1015,14 +1013,12 @@ report 50216 "HISSales - Return Receipt HIS"
         Bridge: Codeunit ECMBridge;
         GeneralLib: Codeunit "General Lib";
 
-    [Scope('Internal')]
-    procedure InitLogInteraction()
+    internal procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractTmplCode(20) <> '';
     end;
 
-    [Scope('Internal')]
-    procedure ForceNewPage()
+    internal procedure ForceNewPage()
     begin
         NewPageTrigger := NewPageTrigger + 1;
     end;

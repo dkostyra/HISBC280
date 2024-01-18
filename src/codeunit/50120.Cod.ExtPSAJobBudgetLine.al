@@ -21,10 +21,10 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeInsertEvent', '', false, false)]
-    local procedure InsertOwnFieldsBeforeInsert(var Rec: Record "PSA Job Budget Line"; RunTrigger: Boolean)
+    local procedure InsertOwnFieldsBeforeInsert(var Rec: Record "KVSPSA Job Budget Line"; RunTrigger: Boolean)
     var
         JobsSetupLoc: Record "Jobs Setup";
-        PSAJobPSPLineLoc: Record "PSA Job PSP Line";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         if not PSAJobPSPLineLoc.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.", Rec."PSP Line No.") then
             exit;
@@ -47,8 +47,7 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
         // HIS259.DAKO--
     end;
 
-    [Scope('Internal')]
-    procedure CalcStockLiability(var PSAJobBudgetLineVar: Record "PSA Job Budget Line"): Decimal
+    internal procedure CalcStockLiability(var PSAJobBudgetLineVar: Record "KVSPSA Job Budget Line"): Decimal
     var
         ItemLedgerEntryLoc: Record "Item Ledger Entry";
         ItemStockLiabilityLoc: Decimal;
@@ -65,7 +64,7 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
         ItemLedgerEntryLoc.SetRange(Open, true);
         ItemLedgerEntryLoc.SetRange("Entry Type", ItemLedgerEntryLoc."Entry Type"::Purchase);
         ItemLedgerEntryLoc.SetAutoCalcFields("Cost Amount (Expected)", "Cost Amount (Actual)");
-        if ItemLedgerEntryLoc.FindSet(false, false) then begin
+        if ItemLedgerEntryLoc.FINDSET(FALSE) then begin
             repeat
                 ItemStockLiabilityLoc :=
                   ItemStockLiabilityLoc +
@@ -76,8 +75,7 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
         exit(ItemStockLiabilityLoc);
     end;
 
-    [Scope('Internal')]
-    procedure GetGenProdPostingGrp(var PSAJobBudgetLineVar: Record "PSA Job Budget Line"): Code[20]
+    internal procedure GetGenProdPostingGrp(var PSAJobBudgetLineVar: Record "KVSPSA Job Budget Line"): Code[20]
     var
         GLAccountLoc: Record "G/L Account";
         ResourceGroupLoc: Record "Resource Group";
@@ -113,13 +111,12 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
                     exit(ItemLoc."Gen. Prod. Posting Group");
                 end;
             else begin
-                    PSAJobBudgetLineVar.FieldError(Type);
-                end;
+                PSAJobBudgetLineVar.FieldError(Type);
+            end;
         end;
     end;
 
-    [Scope('Internal')]
-    procedure SplitLineByAmount(var PSAJobBudgetLineVar: Record "PSA Job Budget Line")
+    internal procedure SplitLineByAmount(var PSAJobBudgetLineVar: Record "KVSPSA Job Budget Line")
     var
         SplitBudgetLineQuantityLoc: Report "Split Budget Line Dir. U. Cost";
     begin

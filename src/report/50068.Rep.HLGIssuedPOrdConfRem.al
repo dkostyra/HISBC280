@@ -50,240 +50,84 @@ report 50068 "HLG Issued P.Ord. Conf. Rem."
             dataitem("Integer"; "Integer")
             {
                 DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
-                column(FORMAT__Issued_P_Ord__Conf__Rem__Hdr____Document_Date__0_4_; Format("Issued P.Ord. Conf. Rem. Hdr."."Document Date", 0, 4))
-                {
-                }
-                column(Issued_P_Ord__Conf__Rem__Hdr____Your_Reference_; "Issued P.Ord. Conf. Rem. Hdr."."Your Reference")
-                {
-                }
-                column(Issued_P_Ord__Conf__Rem__Hdr____Due_Date_; "Issued P.Ord. Conf. Rem. Hdr."."Due Date")
-                {
-                }
-                column(Issued_P_Ord__Conf__Rem__Hdr____Vendor_No__; "Issued P.Ord. Conf. Rem. Hdr."."Vendor No.")
-                {
-                }
-                column(CompanyInfo__Home_Page_; CompanyInfo."Home Page")
-                {
-                }
-                column(CompanyInfo__Fax_No__; CompanyInfo."Fax No.")
-                {
-                }
-                column(EMail; EMail)
-                {
-                }
-                column(PhoneNo; PhoneNo)
-                {
-                }
-                column(Clerk; Clerk)
-                {
-                }
-                column(STRSUBSTNO_Text1140000_FORMAT_CurrReport_PAGENO__; StrSubstNo(Text1140000, Format(CurrReport.PageNo)))
-                {
-                }
-                column(PageCaption; Text1140000)
-                {
-                }
-                column(CompanyAddr2_6_; CompanyAddr2[6])
-                {
-                }
-                column(CompanyInfo2_Picture; CompanyInfo2.Picture)
-                {
-                }
-                column(CompanyAddr2_5_; CompanyAddr2[5])
-                {
-                }
-                column(ClerkText; ClerkText)
-                {
-                }
-                column(CompanyAddr2_4_; CompanyAddr2[4])
-                {
-                }
-                column(ReferenceText; ReferenceText)
-                {
-                }
-                column(CompanyInfo1_Picture; CompanyInfo1.Picture)
-                {
-                }
-                column(SenderWindow; SenderWindow)
-                {
-                }
-                column(Issued_P_Ord__Conf__Rem__Hdr____No__; "Issued P.Ord. Conf. Rem. Hdr."."No.")
-                {
-                }
-                column(CompanyAddr_4_; CompanyAddr[4])
-                {
-                }
-                column(CompanyInfo_Picture; CompanyInfo.Picture)
-                {
-                }
-                column(CompanyAddr_5_; CompanyAddr[5])
-                {
-                }
-                column(CompanyAddr_6_; CompanyAddr[6])
-                {
-                }
-                column(CompanyAddr_3_; CompanyAddr[3])
-                {
-                }
-                column(VendAddr_1_; VendAddr[1])
-                {
-                }
-                column(VendAddr_2_; VendAddr[2])
-                {
-                }
-                column(VendAddr_3_; VendAddr[3])
-                {
-                }
-                column(VendAddr_4_; VendAddr[4])
-                {
-                }
-                column(VendAddr_5_; VendAddr[5])
-                {
-                }
-                column(VendAddr_6_; VendAddr[6])
-                {
-                }
-                column(VendAddr_7_; VendAddr[7])
-                {
-                }
-                column(VendAddr_8_; VendAddr[8])
-                {
-                }
-                column(VendAddr_9_; VendAddr[9])
-                {
-                }
-                column(VendAddr_10_; VendAddr[10])
-                {
-                }
-                column(CompanyAddr2_3_; CompanyAddr2[3])
-                {
-                }
-                column(CompanyAddr_2_; CompanyAddr[2])
-                {
-                }
-                column(CompanyAddr2_2_; CompanyAddr2[2])
-                {
-                }
-                column(CompanyAddr_1_; CompanyAddr[1])
-                {
-                }
-                column(CompanyAddr2_1_; CompanyAddr2[1])
-                {
-                }
-                column(CompanyInfo_Picture_Control5048812; CompanyInfo.Picture)
-                {
-                }
-                column(CompanyInfo1_Picture_Control5048813; CompanyInfo1.Picture)
-                {
-                }
-                column(CompanyInfo2_Picture_Control5048814; CompanyInfo2.Picture)
-                {
-                }
-                column(Issued_P_Ord__Conf__Rem__Hdr____No___Control5048816; "Issued P.Ord. Conf. Rem. Hdr."."No.")
-                {
-                }
-                column(STRSUBSTNO_Text1140000_FORMAT_CurrReport_PAGENO___Control5048818; StrSubstNo(Text1140000, Format(CurrReport.PageNo)))
-                {
-                }
-                column(FORMAT__Issued_P_Ord__Conf__Rem__Hdr____Document_Date__0_4__Control5048819; Format("Issued P.Ord. Conf. Rem. Hdr."."Document Date", 0, 4))
-                {
-                }
-                column(FooterText_Left_2_; DocTextTranslation."Footer Text Left 2")
-                {
-                }
-                column(FooterText_Left_1_; DocTextTranslation."Footer Text Left 1")
-                {
-                }
-                column(FooterText_Left_3_; DocTextTranslation."Footer Text Left 3")
-                {
-                }
-                column(FooterText_Left_4_; DocTextTranslation."Footer Text Left 4")
-                {
-                }
-                column(FooterText_Center_Left_4_; DocTextTranslation."Footer Text Center-Left 4")
-                {
-                }
-                column(FooterText_Center_Left_3_; DocTextTranslation."Footer Text Center-Left 3")
-                {
-                }
-                column(FooterText_Center_Left_2_; DocTextTranslation."Footer Text Center-Left 2")
-                {
-                }
-                column(FooterText_Center_Left_1_; DocTextTranslation."Footer Text Center-Left 1")
-                {
-                }
-                column(FooterText_Center_Right_4_; DocTextTranslation."Footer Text Center-Right 4")
-                {
-                }
-                column(FooterText_Center_Right_3_; DocTextTranslation."Footer Text Center-Right 3")
-                {
-                }
-                column(FooterText_Center_Right_2_; DocTextTranslation."Footer Text Center-Right 2")
-                {
-                }
-                column(FooterText_Center_Right_1_; DocTextTranslation."Footer Text Center-Right 1")
-                {
-                }
-                column(FooterText_Right_1_; DocTextTranslation."Footer Text Right 1")
-                {
-                }
-                column(FooterText_Right_2_; DocTextTranslation."Footer Text Right 2")
-                {
-                }
-                column(FooterText_Right_3_; DocTextTranslation."Footer Text Right 3")
-                {
-                }
-                column(FooterText_Right_4_; DocTextTranslation."Footer Text Right 4")
-                {
-                }
-                column(FORMAT__Issued_P_Ord__Conf__Rem__Hdr____Document_Date__0_4_Caption; FORMAT__Issued_P_Ord__Conf__Rem__Hdr____Document_Date__0_4_CaptionLbl)
-                {
-                }
-                column(Telefonnr_Caption; Telefonnr_CaptionLbl)
-                {
-                }
-                column(CompanyInfo__Fax_No__Caption; CompanyInfo__Fax_No__CaptionLbl)
-                {
-                }
-                column(Issued_P_Ord__Conf__Rem__Hdr____Vendor_No__Caption; Issued_P_Ord__Conf__Rem__Hdr____Vendor_No__CaptionLbl)
-                {
-                }
-                column(E_MailCaption; E_MailCaptionLbl)
-                {
-                }
-                column(CompanyInfo__Home_Page_Caption; CompanyInfo__Home_Page_CaptionLbl)
-                {
-                }
-                column(Issued_P_Ord__Conf__Rem__Hdr____Due_Date_Caption; "Issued P.Ord. Conf. Rem. Hdr.".FieldCaption("Due Date"))
-                {
-                }
-                column("BestellbestätigungsanmahnungCaption"; BestellbestätigungsanmahnungCaptionLbl)
-                {
-                }
-                column("BestellbestätigungsanmahnungCaption_Control5048815"; BestellbestätigungsanmahnungCaption_Control5048815Lbl)
-                {
-                }
-                column(FORMAT__Issued_P_Ord__Conf__Rem__Hdr____Document_Date__0_4__Control5048819Caption; FORMAT__Issued_P_Ord__Conf__Rem__Hdr____Document_Date__0_4__Control5048819CaptionLbl)
-                {
-                }
-                column(Integer_Number; Number)
-                {
-                }
-                column(CustVendNoCaption; CustVendNoCaptionLbl)
-                {
-                }
-                column(YourVATNoCaption; txtYourVATNoCaption)
-                {
-                }
-                column(OurAccountNo; tOurAccountNo)
-                {
-                }
-                column(DocNoCaption; DocNoCaptionLbl)
-                {
-                }
-                column(PageCaptionLbl; PageCaptionLbl)
-                {
-                }
+                column(FORMAT__Issued_P_Ord__Conf__Rem__Hdr____Document_Date__0_4_; Format("Issued P.Ord. Conf. Rem. Hdr."."Document Date", 0, 4)) { }
+                column(Issued_P_Ord__Conf__Rem__Hdr____Your_Reference_; "Issued P.Ord. Conf. Rem. Hdr."."Your Reference") { }
+                column(Issued_P_Ord__Conf__Rem__Hdr____Due_Date_; "Issued P.Ord. Conf. Rem. Hdr."."Due Date") { }
+                column(Issued_P_Ord__Conf__Rem__Hdr____Vendor_No__; "Issued P.Ord. Conf. Rem. Hdr."."Vendor No.") { }
+                column(CompanyInfo__Home_Page_; CompanyInfo."Home Page") { }
+                column(CompanyInfo__Fax_No__; CompanyInfo."Fax No.") { }
+                column(EMail; EMail) { }
+                column(PhoneNo; PhoneNo) { }
+                column(Clerk; Clerk) { }
+                column(STRSUBSTNO_Text1140000_FORMAT_CurrReport_PAGENO__; StrSubstNo(Text1140000, Format(CurrReport.PageNo))) { }
+                column(PageCaption; Text1140000) { }
+                column(CompanyAddr2_6_; CompanyAddr2[6]) { }
+                column(CompanyInfo2_Picture; CompanyInfo2.Picture) { }
+                column(CompanyAddr2_5_; CompanyAddr2[5]) { }
+                column(ClerkText; ClerkText) { }
+                column(CompanyAddr2_4_; CompanyAddr2[4]) { }
+                column(ReferenceText; ReferenceText) { }
+                column(CompanyInfo1_Picture; CompanyInfo1.Picture) { }
+                column(SenderWindow; SenderWindow) { }
+                column(Issued_P_Ord__Conf__Rem__Hdr____No__; "Issued P.Ord. Conf. Rem. Hdr."."No.") { }
+                column(CompanyAddr_4_; CompanyAddr[4]) { }
+                column(CompanyInfo_Picture; CompanyInfo.Picture) { }
+                column(CompanyAddr_5_; CompanyAddr[5]) { }
+                column(CompanyAddr_6_; CompanyAddr[6]) { }
+                column(CompanyAddr_3_; CompanyAddr[3]) { }
+                column(VendAddr_1_; VendAddr[1]) { }
+                column(VendAddr_2_; VendAddr[2]) { }
+                column(VendAddr_3_; VendAddr[3]) { }
+                column(VendAddr_4_; VendAddr[4]) { }
+                column(VendAddr_5_; VendAddr[5]) { }
+                column(VendAddr_6_; VendAddr[6]) { }
+                column(VendAddr_7_; VendAddr[7]) { }
+                column(VendAddr_8_; VendAddr[8]) { }
+                column(VendAddr_9_; VendAddr[9]) { }
+                column(VendAddr_10_; VendAddr[10]) { }
+                column(CompanyAddr2_3_; CompanyAddr2[3]) { }
+                column(CompanyAddr_2_; CompanyAddr[2]) { }
+                column(CompanyAddr2_2_; CompanyAddr2[2]) { }
+                column(CompanyAddr_1_; CompanyAddr[1]) { }
+                column(CompanyAddr2_1_; CompanyAddr2[1]) { }
+                column(CompanyInfo_Picture_Control5048812; CompanyInfo.Picture) { }
+                column(CompanyInfo1_Picture_Control5048813; CompanyInfo1.Picture) { }
+                column(CompanyInfo2_Picture_Control5048814; CompanyInfo2.Picture) { }
+                column(Issued_P_Ord__Conf__Rem__Hdr____No___Control5048816; "Issued P.Ord. Conf. Rem. Hdr."."No.") { }
+                column(STRSUBSTNO_Text1140000_FORMAT_CurrReport_PAGENO___Control5048818; StrSubstNo(Text1140000, Format(CurrReport.PageNo))) { }
+                column(FORMAT__Issued_P_Ord__Conf__Rem__Hdr____Document_Date__0_4__Control5048819; Format("Issued P.Ord. Conf. Rem. Hdr."."Document Date", 0, 4)) { }
+                column(FooterText_Left_2_; DocTextTranslation."Footer Text Left 2") { }
+                column(FooterText_Left_1_; DocTextTranslation."Footer Text Left 1") { }
+                column(FooterText_Left_3_; DocTextTranslation."Footer Text Left 3") { }
+                column(FooterText_Left_4_; DocTextTranslation."Footer Text Left 4") { }
+                column(FooterText_Center_Left_4_; DocTextTranslation."Footer Text Center-Left 4") { }
+                column(FooterText_Center_Left_3_; DocTextTranslation."Footer Text Center-Left 3") { }
+                column(FooterText_Center_Left_2_; DocTextTranslation."Footer Text Center-Left 2") { }
+                column(FooterText_Center_Left_1_; DocTextTranslation."Footer Text Center-Left 1") { }
+                column(FooterText_Center_Right_4_; DocTextTranslation."Footer Text Center-Right 4") { }
+                column(FooterText_Center_Right_3_; DocTextTranslation."Footer Text Center-Right 3") { }
+                column(FooterText_Center_Right_2_; DocTextTranslation."Footer Text Center-Right 2") { }
+                column(FooterText_Center_Right_1_; DocTextTranslation."Footer Text Center-Right 1") { }
+                column(FooterText_Right_1_; DocTextTranslation."Footer Text Right 1") { }
+                column(FooterText_Right_2_; DocTextTranslation."Footer Text Right 2") { }
+                column(FooterText_Right_3_; DocTextTranslation."Footer Text Right 3") { }
+                column(FooterText_Right_4_; DocTextTranslation."Footer Text Right 4") { }
+                column(FORMAT__Issued_P_Ord__Conf__Rem__Hdr____Document_Date__0_4_Caption; FORMAT__Issued_P_Ord__Conf__Rem__Hdr____Document_Date__0_4_CaptionLbl) { }
+                column(Telefonnr_Caption; Telefonnr_CaptionLbl) { }
+                column(CompanyInfo__Fax_No__Caption; CompanyInfo__Fax_No__CaptionLbl) { }
+                column(Issued_P_Ord__Conf__Rem__Hdr____Vendor_No__Caption; Issued_P_Ord__Conf__Rem__Hdr____Vendor_No__CaptionLbl) { }
+                column(E_MailCaption; E_MailCaptionLbl) { }
+                column(CompanyInfo__Home_Page_Caption; CompanyInfo__Home_Page_CaptionLbl) { }
+                column(Issued_P_Ord__Conf__Rem__Hdr____Due_Date_Caption; "Issued P.Ord. Conf. Rem. Hdr.".FieldCaption("Due Date")) { }
+                column("BestellbestätigungsanmahnungCaption"; BestellbestätigungsanmahnungCaptionLbl) { }
+                column("BestellbestätigungsanmahnungCaption_Control5048815"; BestellbestätigungsanmahnungCaption_Control5048815Lbl) { }
+                column(FORMAT__Issued_P_Ord__Conf__Rem__Hdr____Document_Date__0_4__Control5048819Caption; FORMAT__Issued_P_Ord__Conf__Rem__Hdr____Document_Date__0_4__Control5048819CaptionLbl) { }
+                column(Integer_Number; Number) { }
+                column(CustVendNoCaption; CustVendNoCaptionLbl) { }
+                column(YourVATNoCaption; txtYourVATNoCaption) { }
+                column(OurAccountNo; tOurAccountNo) { }
+                column(DocNoCaption; DocNoCaptionLbl) { }
+                column(PageCaptionLbl; PageCaptionLbl) { }
                 dataitem("P.Ord. Conf. Rem. Comment Line"; "P.Ord. Conf. Rem. Comment Line")
                 {
                     DataItemLink = "No." = FIELD("No.");

@@ -48,7 +48,7 @@ report 50089 HISUpdateLanguageCodeVendCust
         Vendor.Reset;
         Vendor.ChangeCompany(CompName);
         Vendor.SetRange("Language Code", '');
-        if Vendor.FindSet(true, false) then begin
+        if Vendor.FINDSET(TRUE) then begin
             repeat
                 Vendor."Language Code" := GetLanguageCode(Vendor."Gen. Bus. Posting Group");
                 if Vendor."Country/Region Code" = '' then
@@ -66,7 +66,7 @@ report 50089 HISUpdateLanguageCodeVendCust
         Customer.Reset;
         Customer.ChangeCompany(CompName);
         Customer.SetRange("Language Code", '');
-        if Customer.FindSet(true, false) then begin
+        if Customer.FINDSET(TRUE) then begin
             repeat
                 Customer."Language Code" := GetLanguageCode(Customer."Gen. Bus. Posting Group");
                 if Customer."Country/Region Code" = '' then
