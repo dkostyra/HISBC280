@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="de-DE" original="Please update this value">
+    <body>
+      <group id="body">
+        <trans-unit id="XmlPort 1695218839 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import Travel Expense Accounting Data</source>
+          <target>Reisekostenabrechnungsdaten importieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import TE Accounting - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 3806816325 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export Object List</source>
+          <target>Export Objektliste</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Export Object List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 3941718295 - NamedType 2678256853" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 Lines imported.</source>
+          <target>Es wurden %1 Zeilen importiert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Datev Job Time Import - NamedType SuccessNoOfLinesImportedMsg</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 3808369249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Excel Mapping Definition ImEx</source>
+          <target>Excel Mapping Definition ImEx</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Excel Mapping Definition ImEx - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 3795763730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import Travel Expense Accounting Data</source>
+          <target>Reisekostenabrechnungsdaten importieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import TE Accounting HLG - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 414168305 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import/Export Roles KVS</source>
+          <target>Import/Export Rollen KVS</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import/Export Roles KVS - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 1726386660 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import/Export Permissions KVS</source>
+          <target>Import/Export Zugriffsrechte KVS</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import/Export Permissions KVS - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 4025677890 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import HR Cockpit Data</source>
+          <target>Personalstammdaten importieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import HR Cockpit Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 356603115 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export Payroll Data</source>
+          <target>Export lohnrerevanter Daten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Export Payroll Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 669087986 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import General Ledger Data</source>
+          <target>Finanzbuchhaltungsdaten importieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import General Ledger Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 2001767723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export Absence Data</source>
+          <target>Abwesenheitsdaten exportieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Export Absence Data - Property Caption</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>

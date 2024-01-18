@@ -1,0 +1,23 @@
+pageextension 50633 HISpageextension50633 extends "OPP Ext. G/L Account"
+{
+    // #1..8
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-11-23  stw     51           New Field Effort Type
+    layout
+    {
+        addafter("OPP Acc. Schedule Line 3")
+        {
+            field("HISEffort Type Code"; "Effort Type Code")
+            {
+                Description = 'KVS New';
+                Visible = false;
+            }
+        }
+    }
+}
+

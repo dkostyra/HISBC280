@@ -1,0 +1,24 @@
+pageextension 50099 HISpageextension50099 extends "Job Queue Category List"
+{
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS124  2020-09-11  DAKO    HIS124       New Fields "Monitoring","Send Alert to E-Mail"
+    layout
+    {
+        addafter(Description)
+        {
+            field(HISMonitoring; Monitoring)
+            {
+                Description = 'HIS New';
+            }
+            field("HISSend Alert to E-Mail"; "Send Alert to E-Mail")
+            {
+                Description = 'HIS New';
+            }
+        }
+    }
+}
+

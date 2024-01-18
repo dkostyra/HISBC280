@@ -1,0 +1,38 @@
+tableextension 50383 HIStableextension50383 extends "aWF - Time of Absence"
+{
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-11-16  stw     1116         New field 50000 "Replacement by" (Code 20)
+    //                         1116         New field 50001 "Manually Changed" (Boolean)
+    fields
+    {
+        field(50000; "HISReplacement by"; Code[20])
+        {
+            Caption = 'Replacement by';
+            Description = 'KVS001.stw';
+            TableRelation = "aWF - Employee".Code;
+
+            trigger OnValidate()
+            begin
+                // START KVS001.stw
+                if ("Replacement by" <> xRec."Replacement by") and
+                   (CurrFieldNo = FieldNo("Replacement by"))
+                then begin
+                    "Manually Changed" := true;
+                end;
+                // STOP KVS001.stw
+            end;
+        }
+        field(50001; "HISManually Changed"; Boolean)
+        {
+            Caption = 'Manually Changed';
+            DataClassification = CustomerContent;
+            Description = 'KVS001.stw';
+            Editable = false;
+        }
+    }
+}
+

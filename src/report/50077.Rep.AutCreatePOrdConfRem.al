@@ -1,0 +1,116 @@
+report 50077 "Aut. Create P.Ord. Conf. Rem."
+{
+    // HIS: Created (Probably Copy of 5048830)
+
+    Caption = 'Create P.Ord. Conf. Rem.';
+    ProcessingOnly = true;
+    UseRequestPage = false;
+
+    dataset
+    {
+        dataitem("Purchase Header"; "Purchase Header")
+        {
+            DataItemTableView = SORTING ("Document Type", "Buy-from Vendor No.", "No.") WHERE ("Document Type" = CONST (Order), "Purchase Order Type" = FILTER (<> 'WERKVERTRA'));
+            RequestFilterFields = "Buy-from Vendor No.", "No.";
+            dataitem("Purchase Line"; "Purchase Line")
+            {
+                DataItemLink = "Document Type" = FIELD ("Document Type"), "Document No." = FIELD ("No.");
+                DataItemTableView = SORTING ("Document Type", "Document No.", "Line No.") WHERE ("Outstanding Quantity" = FILTER (<> 0));
+                RequestFilterFields = Type, "No.";
+
+                trigger OnAfterGetRecord()
+                begin
+
+                    VendorChanged := "Purchase Header"."Buy-from Vendor No." <> LastVendorNo;
+                    if VendorChanged then
+                        Clear(CreatePurchOrdConfRem);
+                    if CreatePurchOrdConfRem.Remind(
+                         "Purchase Header", "Purchase Line", PurchOrdConfRemTerm, PurchOrdConfRemLevel, DateOfTheCurrentDay)
+                    then begin
+                        if VendorChanged then begin
+                            if PurchOrdConfRemHeader."Vendor No." <> '' then begin
+                                CreatePurchOrdConfRem.HeaderReminderLevelRefresh(PurchOrdConfRemHeader);
+                                CreatePurchOrdConfRem.UpdateLines(PurchOrdConfRemHeader);
+                            end;
+                            CreatePurchOrdConfRem.CreatePurchOrdConRemHeader(
+                              PurchOrdConfRemHeader, "Purchase Header", PurchOrdConfRemTerm, PurchOrdConfRemLevel, DateOfTheCurrentDay);
+                            LastVendorNo := "Purchase Header"."Buy-from Vendor No.";
+                            ReminderCounter := ReminderCounter + 1;
+                        end;
+                        CreatePurchOrdConfRem.CreatePurchOrdConRemLine(
+                          PurchOrdConfRemHeader, "Purchase Header", "Purchase Line", PurchOrdConfRemTerm, PurchOrdConfRemLevel, DateOfTheCurrentDay);
+                    end;
+                end;
+            }
+
+            trigger OnAfterGetRecord()
+            begin
+                if not Vendor.Get("Buy-from Vendor No.") then
+                    CurrReport.Skip;
+                if Vendor."P.Ord. Conf. Rem. Terms Code" = '' then
+                    CurrReport.Skip;
+
+                PurchOrdConfRemTerm.Get(Vendor."P.Ord. Conf. Rem. Terms Code");
+            end;
+        }
+    }
+
+    requestpage
+    {
+
+        layout
+        {
+        }
+
+        actions
+        {
+        }
+    }
+
+    labels
+    {
+    }
+
+    trigger OnPostReport()
+    var
+        NewPurchOrdConfRemHeader: Record "P.Ord. Conf. Rem. Header";
+        RegRem: Report "Issue P.Ord. Conf. Rem.";
+    begin
+        if PurchOrdConfRemHeader."Vendor No." <> '' then begin
+            CreatePurchOrdConfRem.HeaderReminderLevelRefresh(PurchOrdConfRemHeader);
+            CreatePurchOrdConfRem.UpdateLines(PurchOrdConfRemHeader);
+        end;
+        Commit;
+        PurchOrdConfRemHeader.Reset;
+        if PurchOrdConfRemHeader.FindSet then begin
+            //NewPurchOrdConfRemHeader := PurchOrdConfRemHeader;
+            //NewPurchOrdConfRemHeader.SETRECFILTER;
+            RegRem.UseRequestPage(false);
+            RegRem.RunModal;
+            //     (REPORT::"Issue P.Ord. Conf. Rem.",TRUE,TRUE,NewPurchOrdConfRemHeader);
+        end;
+    end;
+
+    trigger OnPreReport()
+    begin
+        LastVendorNo := '';
+        DateOfTheCurrentDay := WorkDate;
+        ReminderCounter := 0;
+    end;
+
+    var
+        Text1140000: Label 'Changing P.Ord. Order   #1#########\';
+        Text1140001: Label 'Changing Line          #2######';
+        Text1140002: Label '%1 P.Ord. Conf. Rem.s had been created.';
+        PurchOrdConfRemHeader: Record "P.Ord. Conf. Rem. Header";
+        PurchOrdConfRemTerm: Record "P.Ord. Conf. Rem. Term";
+        PurchOrdConfRemLevel: Record "P.Ord. Conf. Rem. Level";
+        Vendor: Record Vendor;
+        CreatePurchOrdConfRem: Codeunit "Create P.Ord. Conf. Rem.";
+        Window: Dialog;
+        ReminderCounter: Integer;
+        LastVendorNo: Code[20];
+        VendorChanged: Boolean;
+        DateOfTheCurrentDay: Date;
+}
+

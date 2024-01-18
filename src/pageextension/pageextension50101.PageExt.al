@@ -1,0 +1,24 @@
+pageextension 50101 HISpageextension50101 extends "Assembly Order Subform"
+{
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-12-02  stw     920          Insert fields "Net Weight","Total Weight"
+    layout
+    {
+        addafter("Appl.-from Item Entry")
+        {
+            field("HISNet Weight"; "Net Weight")
+            {
+                Description = 'KVS New';
+            }
+            field("HISTotal Weight"; "Total Weight")
+            {
+                Description = 'KVS New';
+            }
+        }
+    }
+}
+

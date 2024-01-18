@@ -1,0 +1,24 @@
+pageextension 50632 HISpageextension50632 extends "OPP Vendor Ledger Entries"
+{
+    // #1..12
+    // 
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS099  2020-07-27  DAKO    100057295    New Field "Purchases (LCY)"
+    layout
+    {
+        addafter(SinglePmt)
+        {
+            field("HISPurchase (LCY)"; "Purchase (LCY)")
+            {
+                Caption = 'Purchase (LCY)';
+                Description = 'HIS';
+                Editable = false;
+            }
+        }
+    }
+}
+

@@ -1,0 +1,52 @@
+page 50204 "HISIncoming HR Data Error List"
+{
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 000 2021-11-29  stw     131          Created
+
+    Caption = 'Incoming HR Data Error List';
+    DelayedInsert = false;
+    DeleteAllowed = false;
+    Editable = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = List;
+    SourceTable = "Incoming HR Data Error Log";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field(GetErrorMessage; GetErrorMessage)
+                {
+                    Caption = 'Error Message';
+
+                    trigger OnAssistEdit()
+                    begin
+                        ShowErrorMessage;
+                    end;
+                }
+                field("Inc. HR Data Header Entry No."; "Inc. HR Data Header Entry No.")
+                {
+                    Visible = false;
+                }
+                field("Inc. HR Data Accounting Unit"; "Inc. HR Data Accounting Unit")
+                {
+                }
+                field("Inc. HR Data Line No."; "Inc. HR Data Line No.")
+                {
+                }
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

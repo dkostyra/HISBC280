@@ -1,0 +1,478 @@
+pageextension 50014 HISpageextension50014 extends "Item Card"
+{
+    // #1..109
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-12-08  stw     51           New Field Effort Type
+    //                         257          Set Importance property from "Description 2" from "Additional" to default
+    //                         1021         New Field "Inventory Value Zero"
+    //                         1020         Insert new action "ItemLabel"
+    //                         1058         Insert new field "Bin"
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-12-08  stw     1594         Implemented ECM Back Again
+    // 
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS107  2020-08-11  DAKO    100057069    New FactBox Part Item Image
+    // 002 HIS151  2020-11-18  DAKO    KT425        New Field "Manufacturer Code"
+    // 003 HIS170  2021-01-11  DAKO    200042051    Fileplan integrated
+    // 004 HIS204  2021-02-09  DAKO    200043574    New Field "Qty. to Complete PSA Budget"
+    // 006 HIS251  2021-05-04  DAKO    200049639    New Field "Sales Price Export"
+    // 007 HIS255  2021-05-11  DAKO    200050007    New Field "Vendor Name"
+    // 008 HIS276  2021-06-15  DAKO    HIS276       New Field "Disable Job Bud. Price Finding"
+    // 009 HIS278  2021-06-15  DAKO    HIS278       New Field "No. of Attributes"
+    // 010 HIS365  2021-12-06  DAKO    HIS365       New Fields "EPlan No.", "EPlan Manufacturer Item No."
+    // 011 HIS     2023-01-31  DAKO    200089560    New Field "No. of Duplicates"
+    // 012 HIS     2023-04-28  DAKO                 New Fields "Latest Direct Unit Cost", "Latest Unit Price"
+    layout
+    {
+        modify("Description 2")
+        {
+            Importance = Standard;
+            Description = 'KVS/HIS: Importance STANDARD';
+        }
+        addafter("No.")
+        {
+            field("HISNo. 2"; "No. 2")
+            {
+                Description = 'HIS NEw';
+            }
+        }
+        addafter("Common Item No.")
+        {
+            field("HISNo. of Attributes"; "No. of Attributes")
+            {
+                Description = 'HIS New';
+            }
+        }
+        addafter("Shelf No.")
+        {
+            field(HISBin; Bin)
+            {
+                Description = 'KVS New';
+            }
+        }
+        addafter("Qty. on Asm. Component")
+        {
+            field(HISCalcJobBudgetOutstQty; CalcJobBudgetOutstQty)
+            {
+                Caption = 'Qty. in Job Budget';
+                DecimalPlaces = 0 : 5;
+                Editable = false;
+
+                trigger OnDrillDown()
+                var
+                    PSAJobBudgetLineLoc: Record "PSA Job Budget Line";
+                begin
+                    //start psa08.ms
+                    SetJobBudgetFilter(PSAJobBudgetLineLoc);
+                    PAGE.RunModal(0, PSAJobBudgetLineLoc);
+                    //stop psa08.ms
+                end;
+            }
+            field("HISQty. to Complete PSA Budget"; "Qty. to Complete PSA Budget")
+            {
+                Description = 'HIS NEw';
+            }
+        }
+        addafter("Unit List Price")
+        {
+            field("HISSales Price Export"; "Sales Price Export")
+            {
+                Description = 'HIS New';
+            }
+        }
+        addafter("Application Wksh. User ID")
+        {
+            field("HISInventory Value Zero"; "Inventory Value Zero")
+            {
+                Description = 'HIS New';
+                Visible = false;
+            }
+        }
+        addafter("Indirect Cost % (Consumption)")
+        {
+            field("HISDisable Job Bud. Price Finding"; "Disable Job Bud. Price Finding")
+            {
+                Description = 'HIS New';
+            }
+            field("HISLatest Direct Unit Cost"; "Latest Direct Unit Cost")
+            {
+            }
+            field("HISLatest Unit Price"; "Latest Unit Price")
+            {
+            }
+        }
+        addafter("Vendor Item No.")
+        {
+            field("HISVendor Name"; "Vendor Name")
+            {
+                Description = 'HIS New';
+                DrillDown = false;
+            }
+        }
+        addafter("Purchasing Blocked")
+        {
+            field("HISManufacturer Code"; "Manufacturer Code")
+            {
+            }
+        }
+        addafter("Expiration Calculation")
+        {
+            field("HISEPlan No."; "EPlan No.")
+            {
+                Description = 'HIS NEw';
+            }
+            field("HISEPlan Manufacturer Item No."; "EPlan Manufacturer Item No.")
+            {
+                Description = 'HIS New';
+            }
+            field(HISNoOfDuplicates; NoOfDuplicates)
+            {
+                Caption = 'No. of Duplicates';
+
+                trigger OnLookup(var Text: Text): Boolean
+                var
+                    rItem: Record Item;
+                    ItemList: Page "Item List";
+                begin
+                    rItem.SetFilter("No.", '<>%1', Rec."No.");
+                    if Rec.Description <> '' then begin
+                        rItem.SetRange(Description, Rec.Description);
+                        if rItem.FindSet then
+                            repeat
+                                rItem.Mark(true);
+                            until rItem.Next = 0;
+                        rItem.SetRange(Description);
+                    end;
+                    if Rec."Vendor Item No." <> '' then begin
+                        rItem.SetRange("Vendor Item No.", Rec."Vendor Item No.");
+                        if rItem.FindSet then
+                            repeat
+                                rItem.Mark(true);
+                            until rItem.Next = 0;
+                        rItem.SetRange("Vendor Item No.");
+                    end;
+                    rItem.MarkedOnly(true);
+                    if rItem.FindSet then begin
+                        ItemList.SetRecord(rItem);
+                        ItemList.SetTableView(rItem);
+                        ItemList.RunModal;
+                    end;
+                end;
+            }
+        }
+        addafter(Control1907509201)
+        {
+            group("HISJob Reporting")
+            {
+                Caption = 'Job Reporting';
+                field("HISEffort Type Code"; "Effort Type Code")
+                {
+                    Description = 'KVS NEw';
+                }
+            }
+            part(QueryPart; HitlistByPart)
+            {
+                Caption = 'DMS-Documents';
+                Description = 'ECM';
+                Visible = false;
+            }
+        }
+        addafter(Control1905767507)
+        {
+            part(FilePlan; FilePlan)
+            {
+                Caption = 'File Plan';
+                Description = 'ECM';
+            }
+        }
+    }
+    actions
+    {
+        modify(PricesandDiscounts)
+        {
+            Visible = false;
+        }
+        modify("Set Special Prices")
+        {
+            Enabled = false;
+        }
+        modify("Set Special Discounts")
+        {
+            Visible = false;
+        }
+        modify(PricesDiscountsOverview)
+        {
+            Visible = false;
+        }
+        modify(PurchPricesandDiscounts)
+        {
+            Visible = false;
+        }
+        modify(Action86)
+        {
+            Visible = false;
+        }
+        modify(Action85)
+        {
+            Visible = false;
+        }
+        modify(PurchPricesDiscountsOverview)
+        {
+            Visible = false;
+        }
+
+
+        //Unsupported feature: Code Modification on ""&Finish Item Maintenance"(Action 5048766).OnAction".
+
+        //trigger OnAction()
+        //Parameters and return type have not been exported.
+        //>>>> ORIGINAL CODE:
+        //begin
+        /*
+        // start KFW026.dde
+        MandFieldsLibLoc.FinishItem(Rec);
+        CurrPage.Editable(false);
+        // stop KFW026.dde
+        */
+        //end;
+        //>>>> MODIFIED CODE:
+        //begin
+        /*
+        // HIS.DAKO++
+        if Rec.CalcDuplicates <> 0 then
+          if not Confirm(ConfirmDuplicate,false,Description,"Vendor Item No.") then
+            exit;
+        // HIS.DAKO--
+
+        #1..4
+        */
+        //end;
+        addafter("Inventory Tracing")
+        {
+            action(HISItemLabel)
+            {
+                Caption = 'Item Label';
+                Description = 'kvs004.nu';
+                Image = PrintCheck;
+
+                trigger OnAction()
+                var
+                    ItemLoc: Record Item;
+                begin
+                    // start kvs004.nu
+                    ItemLoc := Rec;
+                    ItemLoc.SetRecFilter;
+                    REPORT.RunModal(REPORT::"Item Label", true, false, ItemLoc);
+                    // stop kvs004.nu
+                end;
+            }
+            group(HISUpdateNo2)
+            {
+                Caption = 'Update No. 2';
+                action(HISCurrentItem)
+                {
+                    Caption = 'Current Item';
+
+                    trigger OnAction()
+                    begin
+                        // HIS.DAKO++
+                        UpdateNo2(false);
+                        // HIS.DAKO--
+                    end;
+                }
+                action(HISAllItems)
+                {
+                    Caption = 'All Items';
+
+                    trigger OnAction()
+                    begin
+                        // HIS.DAKO++
+                        UpdateNo2(true);
+                        // HIS.DAKO--
+                    end;
+                }
+            }
+        }
+        addafter("Ven&dors")
+        {
+            action(HISPrices)
+            {
+                ApplicationArea = Advanced;
+                Caption = 'Prices';
+                Image = Price;
+                RunObject = Page "Purchase Prices";
+                RunPageLink = "Item No." = FIELD ("No.");
+                RunPageView = SORTING ("Item No.");
+                ToolTip = 'View or set up different prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+            }
+            action("HISLine Discounts")
+            {
+                ApplicationArea = Advanced;
+                Caption = 'Line Discounts';
+                Image = LineDiscount;
+                RunObject = Page "Purchase Line Discounts";
+                RunPageLink = "Item No." = FIELD ("No.");
+                RunPageView = SORTING ("Item No.");
+                ToolTip = 'View or set up different discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+            }
+        }
+        addfirst("S&ales")
+        {
+            action(HISSales_Prices)
+            {
+                ApplicationArea = Suite;
+                Caption = 'Prices';
+                Image = Price;
+                RunObject = Page "Sales Prices";
+                RunPageLink = "Item No." = FIELD ("No.");
+                RunPageView = SORTING ("Item No.");
+                ToolTip = 'View or set up different prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+            }
+            action(HISSales_LineDiscounts)
+            {
+                ApplicationArea = Suite;
+                Caption = 'Line Discounts';
+                Image = LineDiscount;
+                RunObject = Page "Sales Line Discounts";
+                RunPageLink = Type = CONST (Item),
+                              Code = FIELD ("No.");
+                RunPageView = SORTING (Type, Code);
+                ToolTip = 'View or set up different discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+            }
+        }
+    }
+
+    var
+        _ECMLoc_: Boolean;
+        ECMManagementLoc: Codeunit "ECM Management";
+
+    var
+        _ECM_: Boolean;
+        [InDataSet]
+        FilePlanActive: Boolean;
+        [InDataSet]
+        QueryActive: Boolean;
+        NoOfDuplicates: Integer;
+        ConfirmDuplicate: Label 'Item with Description %1 or Vendor Item No. %2 already exists. Do you want to continue?';
+
+
+        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+
+        //trigger OnAfterGetCurrRecord()
+        //>>>> ORIGINAL CODE:
+        //begin
+        /*
+        CreateItemFromTemplate;
+        EnableControls;
+        if CRMIntegrationEnabled then begin
+        #4..16
+        EnabledApprovalWorkflowsExist := WorkflowManagement.EnabledWorkflowExist(DATABASE::Item,EventFilter);
+
+        CurrPage.ItemAttributesFactbox.PAGE.LoadItemAttributesData("No.");
+
+        // START KFW027.stw
+        SetRecordIDInFactBoxes;
+        #23..26
+          CurrPage.ComplianceStatus.PAGE.SetRecordVariant(Rec);
+        end;
+        // stop zpe-002.mkl
+        */
+        //end;
+        //>>>> MODIFIED CODE:
+        //begin
+        /*
+        #1..19
+        NoOfDuplicates := CalcDuplicates;
+        #20..29
+        */
+        //end;
+
+
+        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+
+        //trigger OnAfterGetRecord()
+        //>>>> ORIGINAL CODE:
+        //begin
+        /*
+        // start KFW026.dde
+        ActivateFields;
+        // stop KFW026.dde
+
+        // start KFW026.dde + KFW025.wme
+        if Maintenance = Maintenance::"Maintenance Completed" then begin
+          CurrPage.Editable(false);
+        end else begin
+          CurrPage.Editable(true);
+        end;
+        // stop KFW026.dde + KFW025.wme
+        */
+        //end;
+        //>>>> MODIFIED CODE:
+        //begin
+        /*
+        #1..5
+        CurrPage.Editable := Maintenance <> Maintenance::"Maintenance Completed";
+        // stop KFW026.dde + KFW025.wme
+
+        // START ECM001.stw
+        if FilePlanActive then
+          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+        if QueryActive then
+          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+        // STOP ECM001.stw
+        */
+        //end;
+
+
+        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+
+        //trigger (Variable: _ECMLoc_)()
+        //Parameters and return type have not been exported.
+        //begin
+        /*
+        */
+        //end;
+
+
+        //Unsupported feature: Code Modification on "OnOpenPage".
+
+        //trigger OnOpenPage()
+        //>>>> ORIGINAL CODE:
+        //begin
+        /*
+        IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
+        EnableControls;
+        SetNoFieldVisible;
+        #4..11
+        // start zpe-002.mkl
+        IsComplianceActive := ModuleMgtZPE.IsComplianceActive;
+        // stop zpe-002.mkl
+        */
+        //end;
+        //>>>> MODIFIED CODE:
+        //begin
+        /*
+        #1..14
+
+        // START ECM001.stw
+        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Item,2);
+        QueryActive := ECMManagementLoc.ECMActive(DATABASE::Item,1);
+        // STO PECM001.stw
+        */
+        //end;
+}
+

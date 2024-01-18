@@ -1,0 +1,15 @@
+{
+  "al.codeAnalyzers": [
+    "${CodeCop}",
+    "${PerTenantExtensionCop}",
+    "${UICop}"
+  ],
+  "al.enableCodeAnalysis": false,
+  "al.backgroundCodeAnalysis": "Project",
+  "CRS.AlSubFolderName": "src",
+  "CRS.FileNamePattern": "<ObjectId>.<ObjectTypeShort>.<ObjectNameShort>.al",
+  "CRS.FileNamePatternExtensions": "<ObjectNameShort>.<ObjectTypeShortPascalCase>.al",
+  "CRS.ObjectNamePrefix": "HIS",
+  "CRS.OnSaveAlFileAction":"DoNothing",
+  "CRS.RemovePrefixFromFilename": true
+}

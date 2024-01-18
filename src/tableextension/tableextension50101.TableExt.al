@@ -1,0 +1,33 @@
+tableextension 50101 HIStableextension50101 extends "Pstd. Phys. Invt. Order Hdr"
+{
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS098  2020-08-19  DAKO    100056876Cor New Fields "Responsible Resource No.", "Responsible Resource Name"
+    fields
+    {
+        field(50002; "HISResponsible Resource No."; Code[20])
+        {
+            Caption = 'Responsible Resource No.';
+            DataClassification = ToBeClassified;
+            Description = 'HIS';
+            TableRelation = Resource."No.";
+
+            trigger OnValidate()
+            begin
+                CalcFields("Responsible Resource Name");
+            end;
+        }
+        field(50003; "HISResponsible Resource Name"; Text[100])
+        {
+            CalcFormula = Lookup (Resource.Name WHERE ("No." = FIELD ("Responsible Resource No.")));
+            Caption = 'Responsible Name';
+            Description = 'HIS';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+    }
+}
+

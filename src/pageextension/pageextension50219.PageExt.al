@@ -1,0 +1,107 @@
+pageextension 50219 HISpageextension50219 extends "Job Shipment List"
+{
+    // #1..16
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-11-26  stw     174          Insert new action "PrintShipment","PrintFinishingMessage","PrintOrderConfirmation"
+    //                         932          Set action "Print" Visible=TRUE
+    //                         1053         Insert field "Job Description"
+    layout
+    {
+        addafter("Job No.")
+        {
+            field("HISJob Description"; "Job Description")
+            {
+                Description = 'KVS New';
+                DrillDown = false;
+            }
+        }
+    }
+    actions
+    {
+        addfirst(reporting)
+        {
+        }
+        addafter("&Print")
+        {
+            action(HISPrintShipment)
+            {
+                Caption = 'Print Shipment';
+                Description = 'KVS New';
+                Ellipsis = true;
+                Image = Print;
+                Promoted = true;
+                PromotedCategory = "Report";
+
+                trigger OnAction()
+                var
+                    TypeOfPrintLoc: Option Shipment,"Finishing Message","Order Confirmation";
+                begin
+                    // START KVS001.stw
+                    PrintUnpostedJobShipment(TypeOfPrintLoc::Shipment);
+                    // STOP KVS001.stw
+                end;
+            }
+            action(HISPrintFinishingMessage)
+            {
+                Caption = 'Print Finishing Message';
+                Description = 'KVS New';
+                Ellipsis = true;
+                Image = Print;
+                Promoted = true;
+                PromotedCategory = "Report";
+
+                trigger OnAction()
+                var
+                    TypeOfPrintLoc: Option Shipment,"Finishing Message","Order Confirmation";
+                begin
+                    // START KVS001.stw
+                    PrintUnpostedJobShipment(TypeOfPrintLoc::"Finishing Message");
+                    // STOP KVS001.stw
+                end;
+            }
+            action(HISPrintOrderConfirmation)
+            {
+                Caption = 'Print Order Confirmation';
+                Description = 'KVS New';
+                Ellipsis = true;
+                Image = Print;
+                Promoted = true;
+                PromotedCategory = "Report";
+
+                trigger OnAction()
+                var
+                    TypeOfPrintLoc: Option Shipment,"Finishing Message","Order Confirmation";
+                begin
+                    // START KVS001.stw
+                    PrintUnpostedJobShipment(TypeOfPrintLoc::"Order Confirmation");
+                    // STOP KVS001.stw
+                end;
+            }
+        }
+    }
+
+    local procedure _KVSF_()
+    begin
+    end;
+
+    local procedure PrintUnpostedJobShipment(TypeOfPrintPar: Option Shipment,"Finishing Message","Order Confirmation")
+    var
+        JobDocumentHeaderLoc: Record "Job Document Header";
+        UnpostedJobShipmentLoc: Report "HIS Unposted Job - Shipment";
+    begin
+        // START KVS001.stw
+        // HIS.DAKO: Report changed to 50084!
+        JobDocumentHeaderLoc.SetRange("No.", "No.");
+        UnpostedJobShipmentLoc.SetTableView(JobDocumentHeaderLoc);
+        UnpostedJobShipmentLoc.SetTypeOfPrint(TypeOfPrintPar);
+        UnpostedJobShipmentLoc.RunModal;
+        CurrPage.Update(false);
+        // STOP KVS001stw
+    end;
+}
+

@@ -1,0 +1,28 @@
+pageextension 50004 HISpageextension50004 extends "Chart of Accounts"
+{
+    // #1..37
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-12-08  stw     51           New Field Effort Type
+    //                                      New Field "Search Name"
+    layout
+    {
+        addafter("Datev Account No.")
+        {
+            field("HISEffort Type Code"; "Effort Type Code")
+            {
+                Description = 'KVS New';
+                Visible = false;
+            }
+            field("HISSearch Name"; "Search Name")
+            {
+                Description = 'KVS New';
+            }
+        }
+    }
+}
+

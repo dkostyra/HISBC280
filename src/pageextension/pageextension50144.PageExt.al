@@ -1,0 +1,34 @@
+pageextension 50144 HISpageextension50144 extends "Posted Phys. Invt. Recording"
+{
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS098  2020-08-19  DAKO    100056876    New Fields "Responsible Resource No.", "Responsible Resource Name", Recording Resource No.", "Recorded Resource Name"
+    layout
+    {
+        addafter("Allow Recording Without Order")
+        {
+            field("HISResponsible Resource No."; "Responsible Resource No.")
+            {
+                Description = 'HIS New';
+            }
+            field("HISResponsible Resource Name"; "Responsible Resource Name")
+            {
+                Description = 'HIS New';
+                DrillDown = false;
+            }
+            field("HISRecording Resource No."; "Recording Resource No.")
+            {
+                Description = 'HIS New';
+            }
+            field("HISRecording Resource Name"; "Recording Resource Name")
+            {
+                Description = 'HIS New';
+                DrillDown = false;
+            }
+        }
+    }
+}
+

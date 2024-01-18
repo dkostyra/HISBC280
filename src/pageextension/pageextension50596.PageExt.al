@@ -1,0 +1,202 @@
+pageextension 50596 HISpageextension50596 extends "EmployeeToDoList1/TM"
+{
+    layout
+    {
+        modify("Employee No.")
+        {
+            ApplicationArea = All;
+        }
+        modify("Line No.")
+        {
+            ApplicationArea = All;
+        }
+        modify(Name)
+        {
+            ApplicationArea = All;
+        }
+        modify(CockpitToDoNo)
+        {
+            ApplicationArea = All;
+        }
+        modify(CockpitToDoDescr)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCCockpitToDoLineNo)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCCockpitToDoLineDescription)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCCockpitToDoLineDescription2)
+        {
+            ApplicationArea = All;
+        }
+        modify(FinishedEmplNo)
+        {
+            ApplicationArea = All;
+        }
+        modify(FinishedEmplName)
+        {
+            ApplicationArea = All;
+        }
+        modify(FinishedEmplGroupNo)
+        {
+            ApplicationArea = All;
+        }
+        modify(FinishedEmplGroupDescr)
+        {
+
+            //Unsupported feature: Property Modification (ImplicitType) on "FinishedEmplGroupDescr(Control 1000000000)".
+
+            ApplicationArea = All;
+        }
+        modify(Finished)
+        {
+            ApplicationArea = All;
+        }
+        modify(FinishedDate)
+        {
+            ApplicationArea = All;
+        }
+        modify(FinishedTime)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCEmployeeDateType)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCEmployeeDatePriority)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCEmployeeDateCheck)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCEmployeeDateYears)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCEmployeeDateComment)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCPropertyType)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCPropertySubType)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCPropertyPriority)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCPropertyNo)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCPropertyLineNo)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCPropertyDescr)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCPropertyDateCheck)
+        {
+            ApplicationArea = All;
+        }
+        modify(RCPropertyComment)
+        {
+            ApplicationArea = All;
+        }
+        modify(ProcessingType)
+        {
+            ApplicationArea = All;
+        }
+        modify(Comment)
+        {
+            ApplicationArea = All;
+        }
+        modify(RecordDateModify)
+        {
+            ApplicationArea = All;
+        }
+        modify(RecordTimeModify)
+        {
+            ApplicationArea = All;
+        }
+        modify(RecordUserNoModify)
+        {
+            ApplicationArea = All;
+        }
+    }
+    var
+        GuStdServices: Codeunit "StandardServices/T";
+
+    var
+        GoPermissionType: Option "read/write",read,blocked;
+        GbPermissionEnabled: Boolean;
+
+    var
+        TgError999: Label 'Modifying not allowed for this user';
+
+
+        //Unsupported feature: Code Insertion on "OnDeleteRecord".
+
+        //trigger OnDeleteRecord(): Boolean
+        //begin
+        /*
+        if GoPermissionType = GoPermissionType::read then begin
+          Error(TgError999);
+        end;
+        */
+        //end;
+
+
+        //Unsupported feature: Code Insertion on "OnModifyRecord".
+
+        //trigger OnModifyRecord(): Boolean
+        //begin
+        /*
+        if GoPermissionType = GoPermissionType::read then begin
+          Error(TgError999);
+        end;
+        */
+        //end;
+
+
+        //Unsupported feature: Code Modification on "OnOpenPage".
+
+        //trigger OnOpenPage()
+        //>>>> ORIGINAL CODE:
+        //begin
+        /*
+        GuApplServices.TMUserAccessCheck('P5056825');
+
+        GrSetupTM.Get('1');
+        */
+        //end;
+        //>>>> MODIFIED CODE:
+        //begin
+        /*
+        GuStdServices.TvUserPermissionCheckPage(CurrPage.ObjectId(false),GoPermissionType);
+        if GoPermissionType = GoPermissionType::read then begin
+          CurrPage.Editable(false);
+          GbPermissionEnabled := false;
+        end else begin
+          GbPermissionEnabled := true;
+        end;
+
+        GrSetupTM.Get('1');
+        */
+        //end;
+}
+

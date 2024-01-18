@@ -1,0 +1,24 @@
+pageextension 50628 HISpageextension50628 extends "OPP Apply Vend. Ledger Entries"
+{
+    // #1..9
+    // 
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS099  2020-07-27  DAKO    100057295    New Field "Purchases (LCY)"
+    layout
+    {
+        addafter("Entry No.")
+        {
+            field("HISPurchase (LCY)"; "Purchase (LCY)")
+            {
+                Description = 'KVS New';
+                Editable = false;
+                StyleExpr = ColouredLineStyleExpr;
+            }
+        }
+    }
+}
+

@@ -1,0 +1,1607 @@
+Type;TableNo;TableName;FieldNo;FieldName;Len;OptionString;Class
+table;3;Payment Terms;71150;Due Date Calc. (Purch.);4;Document Date,Posting Date,Receipt Date;Normal
+table;4;Currency;67420;Advance Realized Gains Acc.;20;;Normal
+table;4;Currency;67421;Advance Realized Losses Acc.;20;;Normal
+table;10;Shipment Method;50000;Do not print Shipping Address;4;;Normal
+table;13;Salesperson/Purchaser;50000;Blocked;4;;Normal
+table;13;Salesperson/Purchaser;50001;Release Limit Code;10;;Normal
+table;13;Salesperson/Purchaser;50002;Release Limit Amount;12;;Normal
+table;14;Location;50000;Responsible No.;20;;Normal
+table;14;Location;50001;Responsible Name;100;;FlowField
+table;14;Location;50002;Whse. Clerk No.;20;;Normal
+table;14;Location;50003;Whse. Clerk Name;100;;FlowField
+table;15;G/L Account;50610;Effort Type Code;20;;Normal
+table;15;G/L Account;71150;Account Identification;4;LG,IFRS,Both;Normal
+table;17;G/L Entry;50000;FA Posting Type Dim. Value;20;;Normal
+table;17;G/L Entry;67420;Adv. Source Entry No.;4;;Normal
+table;17;G/L Entry;67422;Adv. Source Type;4;Sales,Job,Purchase;Normal
+table;17;G/L Entry;67423;Adv. Source No.;20;;Normal
+table;17;G/L Entry;67424;Adv. Source Line No.;4;;Normal
+table;17;G/L Entry;71154;Invoice Receipt No.;20;;Normal
+table;17;G/L Entry;90000;Job No. Filter;20;;FlowField
+table;18;Customer;50017;Credit Booking;4;;Normal
+table;18;Customer;50018;Audit Result;12;;FlowField
+table;18;Customer;50019;Optional Audit Result;12;;FlowField
+table;18;Customer;67420;Cumulative Advance;4;;Normal
+table;18;Customer;67421;Advance Filter;4;;FlowFilter
+table;18;Customer;67422;Debit Adv.Payment (LCY);12;;FlowField
+table;18;Customer;67423;Credit Adv.Payment (LCY);12;;FlowField
+table;18;Customer;67424;No. of Invoices Adv.;4;;FlowField
+table;18;Customer;67425;No. of Credit Memos Adv.;4;;FlowField
+table;18;Customer;67426;No. of Pstd. Invoices Adv.;4;;FlowField
+table;18;Customer;67427;No. of Pstd. Credit Memos Adv.;4;;FlowField
+table;18;Customer;67428;Bill-To No. of Invoices Adv.;4;;FlowField
+table;18;Customer;67429;Bill-To No. of Credit Memos Ad;4;;FlowField
+table;18;Customer;67430;Bill-To No. of Pstd. Inv. Adv.;4;;FlowField
+table;18;Customer;67431;Bill-To No. of Pstd. Cr.M. Adv;4;;FlowField
+table;18;Customer;91000;Sanction Check Status;4;Pending,Failed,Passed,Not Required,Skipped;Normal
+table;18;Customer;91001;Skip Sanction Check;4;;Normal
+table;21;Cust. Ledger Entry;50000;Due Date adjusted;4;;Normal
+table;21;Cust. Ledger Entry;67420;Advance;4;;Normal
+table;21;Cust. Ledger Entry;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;21;Cust. Ledger Entry;67422;Adv. Source Type;4;Sales,Job;Normal
+table;21;Cust. Ledger Entry;67423;Adv. Source No.;20;;Normal
+table;21;Cust. Ledger Entry;67424;Net Amount;12;;FlowField
+table;21;Cust. Ledger Entry;67425;Net Remaining Amount;12;;FlowField
+table;21;Cust. Ledger Entry;67426;Net Original Amt. (LCY);12;;FlowField
+table;21;Cust. Ledger Entry;67427;Net Remaining Amt. (LCY);12;;FlowField
+table;21;Cust. Ledger Entry;67428;Net Amount (LCY);12;;FlowField
+table;21;Cust. Ledger Entry;67429;Amount Paid;12;;FlowField
+table;21;Cust. Ledger Entry;67430;Amount Paid (LCY);12;;FlowField
+table;21;Cust. Ledger Entry;67431;Amount Credit;12;;FlowField
+table;21;Cust. Ledger Entry;67432;Amount Credit (LCY);12;;FlowField
+table;21;Cust. Ledger Entry;67433;Amount Closing;12;;FlowField
+table;21;Cust. Ledger Entry;67434;Amount Closing (LCY);12;;FlowField
+table;21;Cust. Ledger Entry;67435;VAT Factor;12;;Normal
+table;21;Cust. Ledger Entry;67436;Net Amount Paid;12;;FlowField
+table;21;Cust. Ledger Entry;67437;Net Amount Paid (LCY);12;;FlowField
+table;21;Cust. Ledger Entry;67438;Net Amount Credit;12;;FlowField
+table;21;Cust. Ledger Entry;67439;Net Amount Credit (LCY);12;;FlowField
+table;21;Cust. Ledger Entry;67440;Net Amount Closing;12;;FlowField
+table;21;Cust. Ledger Entry;67441;Net Amount Closing (LCY);12;;FlowField
+table;21;Cust. Ledger Entry;67442;Amount Closing of Paym.;12;;FlowField
+table;21;Cust. Ledger Entry;67443;Amount Closing (LCY) of Paym.;12;;FlowField
+table;21;Cust. Ledger Entry;67444;Net Amount Closing of Paym.;12;;FlowField
+table;21;Cust. Ledger Entry;67445;Net Amount Closing (LCY) of Pa;12;;FlowField
+table;21;Cust. Ledger Entry;67446;Adv.Pay.Exch.Rate Amt;12;;FlowField
+table;21;Cust. Ledger Entry;67447;Adv.Pay.Exch.Rate NetAmt;12;;FlowField
+table;21;Cust. Ledger Entry;67448;Real. Invoices;4;;FlowField
+table;21;Cust. Ledger Entry;67449;Real. Credit Memos;4;;FlowField
+table;21;Cust. Ledger Entry;67450;Exch.Rate Amt Clos. (LCY);12;;FlowField
+table;21;Cust. Ledger Entry;67451;Exch.Rate NetAmt Clos. (LCY);12;;FlowField
+table;21;Cust. Ledger Entry;90000;Job No. Filter;20;;FlowField
+table;23;Vendor;50020;Min. Order Value;12;;Normal
+table;23;Vendor;50100;No. of Attributes;4;;FlowField
+table;23;Vendor;50110;Audit Result;12;;FlowField
+table;23;Vendor;50111;Optional Audit Result;12;;FlowField
+table;23;Vendor;67420;Cumulative Advance;4;;Normal
+table;23;Vendor;67421;Advance Filter;4;;FlowFilter
+table;23;Vendor;67422;Debit Adv.Payment (LCY);12;;FlowField
+table;23;Vendor;67423;Credit Adv.Payment (LCY);12;;FlowField
+table;23;Vendor;67424;No. of Invoices Adv.;4;;FlowField
+table;23;Vendor;67425;No. of Credit Memos Adv.;4;;FlowField
+table;23;Vendor;67426;No. of Pstd. Invoices Adv.;4;;FlowField
+table;23;Vendor;67427;No. of Pstd. Credit Memos Adv.;4;;FlowField
+table;23;Vendor;67428;Pay-to No. of Invoices Adv.;4;;FlowField
+table;23;Vendor;67429;Pay-to No. of Credit Memos Adv;4;;FlowField
+table;23;Vendor;67430;Pay-to No. of Pstd. Inv. Adv.;4;;FlowField
+table;23;Vendor;67431;Pay-to No. of Pstd. Cr.M. Adv.;4;;FlowField
+table;23;Vendor;91000;Sanction Check Status;4;Pending,Failed,Passed,Not Required,Skipped;Normal
+table;23;Vendor;91001;Skip Sanction Check;4;;Normal
+table;25;Vendor Ledger Entry;67420;Advance;4;;Normal
+table;25;Vendor Ledger Entry;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;25;Vendor Ledger Entry;67422;Adv. Source Type;4;Purchase;Normal
+table;25;Vendor Ledger Entry;67423;Adv. Source No.;20;;Normal
+table;25;Vendor Ledger Entry;67424;Net Amount;12;;FlowField
+table;25;Vendor Ledger Entry;67425;Net Remaining Amount;12;;FlowField
+table;25;Vendor Ledger Entry;67426;Net Original Amt. (LCY);12;;FlowField
+table;25;Vendor Ledger Entry;67427;Net Remaining Amt. (LCY);12;;FlowField
+table;25;Vendor Ledger Entry;67428;Net Amount (LCY);12;;FlowField
+table;25;Vendor Ledger Entry;67429;Amount Paid;12;;FlowField
+table;25;Vendor Ledger Entry;67430;Amount Paid (LCY);12;;FlowField
+table;25;Vendor Ledger Entry;67431;Amount Credit;12;;FlowField
+table;25;Vendor Ledger Entry;67432;Amount Credit (LCY);12;;FlowField
+table;25;Vendor Ledger Entry;67433;Amount Closing;12;;FlowField
+table;25;Vendor Ledger Entry;67434;Amount Closing (LCY);12;;FlowField
+table;25;Vendor Ledger Entry;67435;VAT Factor;12;;Normal
+table;25;Vendor Ledger Entry;67436;Net Amount Paid;12;;FlowField
+table;25;Vendor Ledger Entry;67437;Net Amount Paid (LCY);12;;FlowField
+table;25;Vendor Ledger Entry;67438;Net Amount Credit;12;;FlowField
+table;25;Vendor Ledger Entry;67439;Net Amount Credit (LCY);12;;FlowField
+table;25;Vendor Ledger Entry;67440;Net Amount Closing;12;;FlowField
+table;25;Vendor Ledger Entry;67441;Net Amount Closing (LCY);12;;FlowField
+table;25;Vendor Ledger Entry;67442;Amount Closing of Paym.;12;;FlowField
+table;25;Vendor Ledger Entry;67443;Amount Closing (LCY) of Paym.;12;;FlowField
+table;25;Vendor Ledger Entry;67444;Net Amount Closing of Paym.;12;;FlowField
+table;25;Vendor Ledger Entry;67445;Net Amount Closing (LCY) of Pa;12;;FlowField
+table;25;Vendor Ledger Entry;67446;Adv.Pay.Exch.Rate Amt;12;;FlowField
+table;25;Vendor Ledger Entry;67447;Adv.Pay.Exch.Rate NetAmt;12;;FlowField
+table;25;Vendor Ledger Entry;67450;Exch.Rate Amt Clos. (LCY);12;;FlowField
+table;25;Vendor Ledger Entry;67451;Exch.Rate NetAmt Clos. (LCY);12;;FlowField
+table;27;Item;50000;Bin;20;;FlowField
+table;27;Item;50004;No. of Attributes;4;;FlowField
+table;27;Item;50005;Qty. to Complete PSA Budget;12;;FlowField
+table;27;Item;50010;EPlan No.;100;;Normal
+table;27;Item;50011;EPlan Manufacturer Item No.;30;;Normal
+table;27;Item;50020;Sales Price Export;12;;Normal
+table;27;Item;50025;Disable Job Bud. Price Finding;4;;Normal
+table;27;Item;50030;Vendor Name;100;;FlowField
+table;27;Item;50040;Latest Direct Unit Cost;12;;Normal
+table;27;Item;50041;Latest Unit Price;12;;Normal
+table;27;Item;50610;Effort Type Code;20;;Normal
+table;32;Item Ledger Entry;90000;Job No. Filter;20;;FlowField
+table;36;Sales Header;50000;Finish Entry;4;;Normal
+table;36;Sales Header;50010;Company Contact No.;20;;Normal
+table;36;Sales Header;50011;Company Location Code;20;;Normal
+table;36;Sales Header;67420;Advance;4;;Normal
+table;36;Sales Header;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;36;Sales Header;67422;Adv. Source Type;4;Sales,Job;Normal
+table;36;Sales Header;67423;Adv. Source No.;20;;Normal
+table;36;Sales Header;67424;Post ClosingInvoice;4; ,Keine SR,SR erstellen;Normal
+table;36;Sales Header;67425;Posted ClosingCreditMemoNo;20;;Normal
+table;36;Sales Header;67426;Output of Message;4;;Normal
+table;36;Sales Header;67427;Real. Adv.Invoice Entry No.;4;;Normal
+table;36;Sales Header;67429;Clos.CM Currency Factor;12;;Normal
+table;36;Sales Header;67430;Clos.CM Currency Code;10;;Normal
+table;36;Sales Header;90000;Job No. Filter;20;;FlowField
+table;36;Sales Header;95000;Unp. Document to archive ECM;4;;Normal
+table;37;Sales Line;50000;Customer Reference;30;;Normal
+table;37;Sales Line;67420;Advance;4;;Normal
+table;37;Sales Line;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;37;Sales Line;67422;Adv. Source Type;4;Sales,Job;Normal
+table;37;Sales Line;67423;Adv. Source No.;20;;Normal
+table;37;Sales Line;67424;Entry No. Planning Entry;4;;Normal
+table;37;Sales Line;67425;Entry No. Advance Entry;4;;Normal
+table;37;Sales Line;67426;Ex.Rate Diff.Advance;12;;FlowField
+table;37;Sales Line;67429;Cumulative Advance;4;;Normal
+table;37;Sales Line;67430;Adv.Invoice Line No.;4;;Normal
+table;37;Sales Line;90000;Job No. Filter;20;;FlowField
+table;38;Purchase Header;50000;Finish Entry;4;;Normal
+table;38;Purchase Header;50005;Calc. Order No.;20;;FlowField
+table;38;Purchase Header;50010;aWF - Project No.;20;;Normal
+table;38;Purchase Header;50011;aWF - Responsibility Center;10;;Normal
+table;38;Purchase Header;50012;aWF Amount;12;;Normal
+table;38;Purchase Header;50013;aWF Status Code;4;;Normal
+table;38;Purchase Header;50014;aWF Status Name;30;;Normal
+table;38;Purchase Header;50015;aWF Work Package Code;20;;Normal
+table;38;Purchase Header;50016;aWF Part Project Leader;20;;Normal
+table;38;Purchase Header;50017;aWF Archive;4;;Normal
+table;38;Purchase Header;50060;Ship-to Customer No.;20;;Normal
+table;38;Purchase Header;50061;Ship-to Customer Address Code;10;;Normal
+table;38;Purchase Header;50062;Ship-to Vendor No.;20;;Normal
+table;38;Purchase Header;50063;Ship-to Vendor Address Code;10;;Normal
+table;38;Purchase Header;50064;Customer Reference;30;;Normal
+table;38;Purchase Header;50065;Receipt not later than;4;;Normal
+table;38;Purchase Header;50077;Audit mandatory;4;;Normal
+table;38;Purchase Header;50078;Company Contact No.;20;;Normal
+table;38;Purchase Header;50079;Bid Deadline;4;;Normal
+table;38;Purchase Header;50080;Vendor Quote No.;30;;Normal
+table;38;Purchase Header;50100;Origin E-Mail Date;8;;Normal
+table;38;Purchase Header;50101;Origin E-Mail Subject;50;;Normal
+table;38;Purchase Header;50105;Remaining Pmt. Disc. Possible;12;;Normal
+table;38;Purchase Header;50600;Outst. Amt. w. OH Lvl 1 (LCY);12;;FlowField
+table;38;Purchase Header;50601;Outst. Amt. w. OH Lvl 2 (LCY);12;;FlowField
+table;38;Purchase Header;50602;Outst. Amt. (LCY);12;;FlowField
+table;38;Purchase Header;67420;Advance;4;;Normal
+table;38;Purchase Header;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;38;Purchase Header;67422;Adv. Source Type;4;Purchase;Normal
+table;38;Purchase Header;67423;Adv. Source No.;20;;Normal
+table;38;Purchase Header;67424;Post ClosingInvoice;4; ,Keine SR,SR erstellen;Normal
+table;38;Purchase Header;67425;Posted ClosingCreditMemoNo;20;;Normal
+table;38;Purchase Header;67426;Output of Message;4;;Normal
+table;38;Purchase Header;71150;Invoice Receipt No.;20;;Normal
+table;38;Purchase Header;71151;Invoice Amount;12;;Normal
+table;38;Purchase Header;71153;Receipt Date;4;;Normal
+table;38;Purchase Header;90000;Job No. Filter;20;;FlowField
+table;38;Purchase Header;95000;Unp. Document to archive ECM;4;;Normal
+table;38;Purchase Header;95002;Barcode;30;;Normal
+table;38;Purchase Header;95003;Archived ECM;4;;Normal
+table;39;Purchase Line;50000;Actual Quantity;12;;Normal
+table;39;Purchase Line;50001;Order Line Relationship;4;;FlowField
+table;39;Purchase Line;50002;Invoice Line Relationship;4;;FlowField
+table;39;Purchase Line;50005;Purch. Account;20;;FlowField
+table;39;Purchase Line;50006;No. 2;20;;Normal
+table;39;Purchase Line;50020;Guarantee Statement No.;20;;Normal
+table;39;Purchase Line;50021;Guarantee Statement Status;4; ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged);FlowField
+table;39;Purchase Line;50030;Causer of Demand;50;;Normal
+table;39;Purchase Line;50031;Causer of Demand Name;80;;FlowField
+table;39;Purchase Line;50064;Customer Reference;30;;Normal
+table;39;Purchase Line;50065;Receipt not later than;4;;Normal
+table;39;Purchase Line;50600;Outst. Amt. w. OH Lvl 1 (LCY);12;;Normal
+table;39;Purchase Line;50601;Outst. Amt. w. OH Lvl 2 (LCY);12;;Normal
+table;39;Purchase Line;67420;Advance;4;;Normal
+table;39;Purchase Line;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;39;Purchase Line;67422;Adv. Source Type;4;Einkauf;Normal
+table;39;Purchase Line;67423;Adv. Source No.;20;;Normal
+table;39;Purchase Line;67424;Entry No. Planning Entry;4;;Normal
+table;39;Purchase Line;67425;Entry No. Advance Entry;4;;Normal
+table;39;Purchase Line;67426;Ex.Rate Diff.Advance;12;;FlowField
+table;39;Purchase Line;67429;Cumulative Advance;4;;Normal
+table;39;Purchase Line;67430;Adv.Invoice Line No.;4;;Normal
+table;39;Purchase Line;90000;Job No. Filter;20;;FlowField
+table;49;Invoice Post. Buffer;67420;Line No.;4;;Normal
+table;49;Invoice Post. Buffer;67421;Line Description;100;;Normal
+table;79;Company Information;50000;Certificate Picture;8;;Normal
+table;81;Gen. Journal Line;50000;Shortcut Dimension 3 Code;20;;Normal
+table;81;Gen. Journal Line;50001;Shortcut Dimension 4 Code;20;;Normal
+table;81;Gen. Journal Line;50002;Shortcut Dimension 5 Code;20;;Normal
+table;81;Gen. Journal Line;50003;Shortcut Dimension 6 Code;20;;Normal
+table;81;Gen. Journal Line;50004;Shortcut Dimension 7 Code;20;;Normal
+table;81;Gen. Journal Line;50005;Shortcut Dimension 8 Code;20;;Normal
+table;81;Gen. Journal Line;50100;Remaining Pmt. Disc. Possible;12;;Normal
+table;81;Gen. Journal Line;67420;Advance;4;;Normal
+table;81;Gen. Journal Line;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;81;Gen. Journal Line;67422;Adv. Source Type;4;Sales,Job,Purchase;Normal
+table;81;Gen. Journal Line;67423;Adv. Source No.;20;;Normal
+table;81;Gen. Journal Line;67424;Adv. Net Amount;12;;Normal
+table;81;Gen. Journal Line;67425;Adv. VAT Factor;12;;Normal
+table;81;Gen. Journal Line;67426;Cust./Vend. Posting Group;20;;Normal
+table;81;Gen. Journal Line;67427;Adv. Source Line No.;4;;Normal
+table;81;Gen. Journal Line;71150;Invoice Receipt No.;20;;Normal
+table;81;Gen. Journal Line;71151;Invoice Amount;12;;Normal
+table;81;Gen. Journal Line;71155;Receipt Date;4;;Normal
+table;81;Gen. Journal Line;90000;Job No. Filter;20;;FlowField
+table;83;Item Journal Line;90000;Job No. Filter;20;;FlowField
+table;91;User Setup;50000;Allow Job Status Change;4;;Normal
+table;91;User Setup;50001;Allow Job Posting Quote Change;4;;Normal
+table;91;User Setup;50002;Company Location Code;10;;Normal
+table;91;User Setup;50005;User Full Name;80;;FlowField
+table;91;User Setup;50007;Equipment Admin;4;;Normal
+table;91;User Setup;50008;Cost Center Filter ZDE;50;;Normal
+table;91;User Setup;50009;Responsibility Center Filter;100;;Normal
+table;91;User Setup;50010;Allow Sales Posting wo Job No.;4;;Normal
+table;91;User Setup;50011;Allow Purch Posting wo Job No.;4;;Normal
+table;91;User Setup;50020;Allow Purch. Order Release;4;;Normal
+table;91;User Setup;50021;Allow Purch. Invoice Release;4;;Normal
+table;91;User Setup;50025;Allow aWF To-Do deletion;4;;Normal
+table;91;User Setup;50026;Allow Equipment License;4;;Normal
+table;91;User Setup;50027;Allow Equipment OccSafety;4;;Normal
+table;91;User Setup;50030;All Vendors visible;4;;Normal
+table;91;User Setup;50200;SAP Interface Administrator;4;;Normal
+table;91;User Setup;50201;Compliance Officer;4;;Normal
+table;91;User Setup;50600;Edit Job Closing;4;;Normal
+table;91;User Setup;50601;Edit Job Sales Correction;4;;Normal
+table;91;User Setup;50602;Set Job Status to Completed;4;;Normal
+table;91;User Setup;50603;Update Prices In Entries;4;;Normal
+table;92;Customer Posting Group;67420;Receiv. Account Advance;20;;Normal
+table;92;Customer Posting Group;67421;Receiv. Unreal. Advance;20;;Normal
+table;93;Vendor Posting Group;67420;Payab. Account Advance;20;;Normal
+table;93;Vendor Posting Group;67421;Payab. Unreal. Advance;20;;Normal
+table;98;General Ledger Setup;50000;Don't Update Doc. Date Auto.;4;;Normal
+table;98;General Ledger Setup;50010;Guarantee Statement Nos.;20;;Normal
+table;98;General Ledger Setup;50011;Guarantor Nos.;20;;Normal
+table;98;General Ledger Setup;50012;Equipment Nos.;10;;Normal
+table;99;Item Vendor;50000;Vendor Name;100;;FlowField
+table;110;Sales Shipment Header;50011;Company Location Code;20;;Normal
+table;110;Sales Shipment Header;90000;Job No. Filter;20;;FlowField
+table;110;Sales Shipment Header;95001;Document Archived;4;;Normal
+table;111;Sales Shipment Line;90000;Job No. Filter;20;;FlowField
+table;112;Sales Invoice Header;50010;Company Contact No.;20;;Normal
+table;112;Sales Invoice Header;50011;Company Location Code;20;;Normal
+table;112;Sales Invoice Header;67420;Advance;4;;Normal
+table;112;Sales Invoice Header;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;112;Sales Invoice Header;67422;Adv. Source Type;4;Sales,Job;Normal
+table;112;Sales Invoice Header;67423;Adv. Source No.;20;;Normal
+table;112;Sales Invoice Header;67424;Post ClosingInvoice;4; ,Keine SR,SR erstellen;Normal
+table;112;Sales Invoice Header;67425;Posted ClosingCreditMemoNo;20;;Normal
+table;112;Sales Invoice Header;67427;Real. Adv.Invoice Entry No.;4;;Normal
+table;112;Sales Invoice Header;67428;Print Closing Invoice;4;;FlowField
+table;112;Sales Invoice Header;90000;Job No. Filter;20;;FlowField
+table;112;Sales Invoice Header;95001;Document Archived;4;;Normal
+table;113;Sales Invoice Line;50000;Customer Reference;30;;Normal
+table;113;Sales Invoice Line;67420;Advance;4;;Normal
+table;113;Sales Invoice Line;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;113;Sales Invoice Line;67422;Adv. Source Type;4;Sales,Job;Normal
+table;113;Sales Invoice Line;67423;Adv. Source No.;20;;Normal
+table;113;Sales Invoice Line;67424;Entry No. Planning Entry;4;;Normal
+table;113;Sales Invoice Line;67425;Entry No. Advance Entry;4;;Normal
+table;113;Sales Invoice Line;67426;Ex.Rate Diff.Advance;12;;Normal
+table;113;Sales Invoice Line;67429;Cumulative Advance;4;;Normal
+table;113;Sales Invoice Line;90000;Job No. Filter;20;;FlowField
+table;114;Sales Cr.Memo Header;50010;Company Contact No.;20;;Normal
+table;114;Sales Cr.Memo Header;50011;Company Location Code;20;;Normal
+table;114;Sales Cr.Memo Header;67420;Advance;4;;Normal
+table;114;Sales Cr.Memo Header;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;114;Sales Cr.Memo Header;67422;Adv. Source Type;4;Sales,Job;Normal
+table;114;Sales Cr.Memo Header;67423;Adv. Source No.;20;;Normal
+table;114;Sales Cr.Memo Header;67425;Posted ClosingCreditMemoNo;20;;Normal
+table;114;Sales Cr.Memo Header;67427;Real. Adv.Invoice Entry No.;4;;Normal
+table;114;Sales Cr.Memo Header;67429;Clos. CM Currency Factor;12;;Normal
+table;114;Sales Cr.Memo Header;67430;Clos.CM Currency Code;10;;Normal
+table;114;Sales Cr.Memo Header;90000;Job No. Filter;20;;FlowField
+table;114;Sales Cr.Memo Header;95001;Document Archived;4;;Normal
+table;115;Sales Cr.Memo Line;67420;Advance;4;;Normal
+table;115;Sales Cr.Memo Line;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;115;Sales Cr.Memo Line;67422;Adv. Source Type;4;Sales,Job;Normal
+table;115;Sales Cr.Memo Line;67423;Adv. Source No.;20;;Normal
+table;115;Sales Cr.Memo Line;67424;Entry No. Planning Entry;4;;Normal
+table;115;Sales Cr.Memo Line;67425;Entry No. Advance Entry;4;;Normal
+table;115;Sales Cr.Memo Line;67426;Ex.Rate Diff.Advance;12;;FlowField
+table;115;Sales Cr.Memo Line;67429;Cumulative Advance;4;;Normal
+table;115;Sales Cr.Memo Line;90000;Job No. Filter;20;;FlowField
+table;120;Purch. Rcpt. Header;50077;Audit mandatory;4;;Normal
+table;120;Purch. Rcpt. Header;90000;Job No. Filter;10;;FlowField
+table;120;Purch. Rcpt. Header;95001;Document Archived;4;;Normal
+table;121;Purch. Rcpt. Line;90000;Job No. Filter;10;;FlowField
+table;122;Purch. Inv. Header;50010;aWF - Project No.;20;;Normal
+table;122;Purch. Inv. Header;50011;aWF - Responsibility Center;10;;Normal
+table;122;Purch. Inv. Header;50012;aWF Amount;12;;Normal
+table;122;Purch. Inv. Header;50013;aWF Status Code;4;;Normal
+table;122;Purch. Inv. Header;50014;aWF Status Name;30;;Normal
+table;122;Purch. Inv. Header;50015;aWF Work Package Code;20;;Normal
+table;122;Purch. Inv. Header;50016;aWF Part Project Leader;20;;Normal
+table;122;Purch. Inv. Header;50017;aWF Archive;4;;Normal
+table;122;Purch. Inv. Header;50064;Customer Reference;30;;Normal
+table;122;Purch. Inv. Header;50065;Order No. Calculated;20;;FlowField
+table;122;Purch. Inv. Header;50077;Audit Mandatory;4;;Normal
+table;122;Purch. Inv. Header;50078;Company Contact No.;20;;Normal
+table;122;Purch. Inv. Header;50100;Origin E-Mail Date;8;;Normal
+table;122;Purch. Inv. Header;50101;Origin E-Mail Subject;50;;Normal
+table;122;Purch. Inv. Header;67420;Advance;4;;Normal
+table;122;Purch. Inv. Header;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;122;Purch. Inv. Header;67422;Adv. Source Type;4;Purchase;Normal
+table;122;Purch. Inv. Header;67423;Adv. Source No.;20;;Normal
+table;122;Purch. Inv. Header;67424;Post ClosingInvoice;4; ,no CI,create CI;Normal
+table;122;Purch. Inv. Header;67425;Posted ClosingCreditMemoNo;20;;Normal
+table;122;Purch. Inv. Header;67428;Print Closing Invoice;4;;FlowField
+table;122;Purch. Inv. Header;71150;Invoice Receipt No.;20;;Normal
+table;122;Purch. Inv. Header;71151;Invoice Amount;12;;Normal
+table;122;Purch. Inv. Header;90000;Job No. Filter;10;;FlowField
+table;122;Purch. Inv. Header;95001;Document Archived;4;;Normal
+table;122;Purch. Inv. Header;95002;Barcode;30;;Normal
+table;123;Purch. Inv. Line;50020;Guarantee Statement No.;20;;Normal
+table;123;Purch. Inv. Line;50021;Guarantee Statement Status;4; ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged);FlowField
+table;123;Purch. Inv. Line;67420;Advance;4;;Normal
+table;123;Purch. Inv. Line;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;123;Purch. Inv. Line;67422;Adv. Source Type;4;Purchase,Job;Normal
+table;123;Purch. Inv. Line;67423;Adv. Source No.;20;;Normal
+table;123;Purch. Inv. Line;67424;Entry No. Planning Entry;4;;Normal
+table;123;Purch. Inv. Line;67425;Entry No. Advance Entry;4;;Normal
+table;123;Purch. Inv. Line;67426;Ex.Rate Diff.Advance;12;;Normal
+table;123;Purch. Inv. Line;67429;Cumulative Advance;4;;Normal
+table;123;Purch. Inv. Line;90000;Job No. Filter;10;;FlowField
+table;124;Purch. Cr. Memo Hdr.;50010;aWF - Project No.;20;;Normal
+table;124;Purch. Cr. Memo Hdr.;50011;aWF - Responsibility Center;10;;Normal
+table;124;Purch. Cr. Memo Hdr.;50012;aWF Amount;12;;Normal
+table;124;Purch. Cr. Memo Hdr.;50013;aWF Status Code;4;;Normal
+table;124;Purch. Cr. Memo Hdr.;50014;aWF Status Name;30;;Normal
+table;124;Purch. Cr. Memo Hdr.;50015;aWF Work Package Code;20;;Normal
+table;124;Purch. Cr. Memo Hdr.;50016;aWF Part Project Leader;20;;Normal
+table;124;Purch. Cr. Memo Hdr.;50017;aWF Archive;4;;Normal
+table;124;Purch. Cr. Memo Hdr.;50100;Origin E-Mail Date;8;;Normal
+table;124;Purch. Cr. Memo Hdr.;50101;Origin E-Mail Subject;50;;Normal
+table;124;Purch. Cr. Memo Hdr.;67420;Advance;4;;Normal
+table;124;Purch. Cr. Memo Hdr.;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;124;Purch. Cr. Memo Hdr.;67422;Adv. Source Type;4;Purchase;Normal
+table;124;Purch. Cr. Memo Hdr.;67423;Adv. Source No.;20;;Normal
+table;124;Purch. Cr. Memo Hdr.;71150;Invoice Receipt No.;20;;Normal
+table;124;Purch. Cr. Memo Hdr.;71151;Invoice Amount;12;;Normal
+table;124;Purch. Cr. Memo Hdr.;90000;Job No. Filter;10;;FlowField
+table;124;Purch. Cr. Memo Hdr.;95001;Document Archived;4;;Normal
+table;124;Purch. Cr. Memo Hdr.;95002;Barcode;30;;Normal
+table;125;Purch. Cr. Memo Line;67420;Advance;4;;Normal
+table;125;Purch. Cr. Memo Line;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;125;Purch. Cr. Memo Line;67422;Adv. Source Type;4;Purchase,Job;Normal
+table;125;Purch. Cr. Memo Line;67423;Adv. Source No.;20;;Normal
+table;125;Purch. Cr. Memo Line;67424;Entry No. Planning Entry;4;;Normal
+table;125;Purch. Cr. Memo Line;67425;Entry No. Advance Entry;4;;Normal
+table;125;Purch. Cr. Memo Line;67426;Ex.Rate Diff.Advance;12;;FlowField
+table;125;Purch. Cr. Memo Line;67429;Cumulative Advance;4;;Normal
+table;125;Purch. Cr. Memo Line;90000;Job No. Filter;10;;FlowField
+table;131;Incoming Documents Setup;50000;CSV Port KWP;20;;Normal
+table;152;Resource Group;50610;Effort Type Code;20;;Normal
+table;156;Resource;50000;Release Limit Code;10;;Normal
+table;156;Resource;50001;Release Limit Amount;12;;Normal
+table;156;Resource;50002;Retired Employee;4;;Normal
+table;156;Resource;50010;Blocked Since;4;;Normal
+table;156;Resource;50038;Supervisor No.;20;;Normal
+table;156;Resource;50039;Supervisor Name;100;;FlowField
+table;156;Resource;50040;Organizationally respons. Code;20;;Normal
+table;156;Resource;50041;Organizationally respons. Name;100;;FlowField
+table;156;Resource;50500;Agiles Substitute No.;50;;Normal
+table;156;Resource;50501;Agiles Substitute Name;90;;FlowField
+table;156;Resource;50502;Responsibility Center;10;;Normal
+table;156;Resource;50503;Resp. Center Name;50;;FlowField
+table;156;Resource;50504;User ID;50;;FlowField
+table;156;Resource;50505;Salesperson/Purchaser Code;20;;FlowField
+table;156;Resource;50506;User E-Mail;100;;FlowField
+table;156;Resource;50507;Job No.;20;;Normal
+table;156;Resource;50508;Employee Job Title;30;;FlowField
+table;156;Resource;50509;E-Mail Salesperson/Purchaser;100;;FlowField
+table;156;Resource;50610;Effort Type Code;20;;Normal
+table;167;Job;50000;Postings Allowed Until;4;;Normal
+table;167;Job;50001;Warranty Begin Date;4;;Normal
+table;167;Job;50002;Warranty End Date;4;;Normal
+table;167;Job;50003;Warranty Duration;32;;Normal
+table;167;Job;50004;Planned Warranty Begin Date;4;;Normal
+table;167;Job;50008;Priority;4; ,A,B,C,D,E,F,G;Normal
+table;167;Job;50009;Order Estimation;4;;Normal
+table;167;Job;50010;Post. Sales Inv. Amount Adv.;12;;FlowField
+table;167;Job;50011;Job Proceeds;12;;FlowField
+table;167;Job;50012;Request Date;4;;Normal
+table;167;Job;50013;Offer Date;4;;Normal
+table;167;Job;50014;Post. Sales CrM. Amount Adv.;12;;FlowField
+table;167;Job;50015;No. of archived Purch. Orders;4;;FlowField
+table;167;Job;50017;Credit Booking;4;;Normal
+table;167;Job;50020;No. of Sub Jobs;4;;FlowField
+table;167;Job;50030;Order Date;4;;Normal
+table;167;Job;50031;Shipping Date;4;;Normal
+table;167;Job;50032;Planned Ending Date;4;;Normal
+table;167;Job;50040;Business Area;20;;Normal
+table;167;Job;50050;Job Content;250;;Normal
+table;167;Job;50051;Job Phase;20;;Normal
+table;167;Job;50052;Strategy;250;;Normal
+table;167;Job;50053;PM;4;;Normal
+table;167;Job;50054;AT FT;4;;Normal
+table;167;Job;50055;AT RGB;4;;Normal
+table;167;Job;50056;HiLIS WMS;4;;Normal
+table;167;Job;50057;No. of FT-Drives;12;;Normal
+table;167;Job;50058;Storage Type;4;built-in,silo;Normal
+table;167;Job;50059;No. of Pitches;12;;Normal
+table;167;Job;50060;No. of Robots;12;;Normal
+table;167;Job;50061;Penalized;4;;Normal
+table;167;Job;50062;Branch of Contact;10;;FlowField
+table;167;Job;50063;Start of Assembly;4;;Normal
+table;167;Job;50064;SOP;4;;Normal
+table;167;Job;50065;DB1;12;;Normal
+table;167;Job;50066;DB2;12;;Normal
+table;167;Job;50067;Branch Description;100;;FlowField
+table;167;Job;50068;No. of RBG;12;;Normal
+table;167;Job;50070;VT Job No.;20;;Normal
+table;167;Job;50071;Job Classification;4; ,A,B,C;Normal
+table;167;Job;50075;Product Comm. Grp. Code;10;;Normal
+table;167;Job;50080;No. of Ports;12;;Normal
+table;167;Job;50081;Bin Size;4; ,220mm,330mm,425mm;Normal
+table;167;Job;50082;ERP System Customer;50;;Normal
+table;167;Job;50083;Goods in /h;12;;Normal
+table;167;Job;50084;Picks /h;12;;Normal
+table;167;Job;50085;PL AT;20;;Normal
+table;167;Job;50086;PL AT Name;100;;FlowField
+table;167;Job;50087;PL IT;20;;Normal
+table;167;Job;50088;PL IT Name;100;;FlowField
+table;167;Job;50090;Audit Result;12;;FlowField
+table;167;Job;50091;Optional Audit Result;12;;FlowField
+table;167;Job;50099;Commission Posted (SP2);4;;Normal
+table;167;Job;50100;Commission Posted (SP);4;;Normal
+table;167;Job;50500;Individual Field Caption 1;50;;Normal
+table;167;Job;50501;Individual Field Value 1;50;;Normal
+table;167;Job;50502;Individual Field Caption 2;50;;Normal
+table;167;Job;50503;Individual Field Value 2;50;;Normal
+table;167;Job;50504;Individual Field Caption 3;50;;Normal
+table;167;Job;50505;Individual Field Value 3;50;;Normal
+table;167;Job;50506;Individual Field Caption 4;50;;Normal
+table;167;Job;50507;Individual Field Value 4;50;;Normal
+table;167;Job;50508;Individual Field Caption 5;50;;Normal
+table;167;Job;50509;Individual Field Value 5;50;;Normal
+table;167;Job;50510;Individual Field Caption 6;50;;Normal
+table;167;Job;50512;Individual Field Value 6;50;;Normal
+table;167;Job;50520;Job Loss Reason Code;20;;Normal
+table;167;Job;50521;Job Loss Reason Description;50;;FlowField
+table;167;Job;50525;Final Invoice Created;4;;Normal
+table;167;Job;50600;Job Posting in Quote;4;;Normal
+table;167;Job;50601;Deactivated with Cl. Invoice;4;;Normal
+table;167;Job;50610;Quote Value (LCY);12;;Normal
+table;167;Job;50611;Purch. Liability w. OH.L1(LCY);12;;FlowField
+table;167;Job;50612;Purch. Liability w. OH.L2(LCY);12;;FlowField
+table;167;Job;50800;Outline Agreement No.;20;;Normal
+table;167;Job;90000;Job No. Filter;20;;FlowField
+table;169;Job Ledger Entry;50000;Price Source Document No.;20;;Normal
+table;169;Job Ledger Entry;50001;Commission Posted;4;;Normal
+table;169;Job Ledger Entry;50002;Posted Purch. Inv. No.;20;;FlowField
+table;169;Job Ledger Entry;50500;Overhead Level 1 (LCY);12;;Normal
+table;169;Job Ledger Entry;50501;Overhead Level 2 (LCY);12;;Normal
+table;169;Job Ledger Entry;50502;Administration Overhead (LCY);12;;Normal
+table;169;Job Ledger Entry;50503;Sales Overhead (LCY);12;;Normal
+table;169;Job Ledger Entry;50504;Risk Overhead (LCY);12;;Normal
+table;169;Job Ledger Entry;50505;Interest Overhead (LCY);12;;Normal
+table;169;Job Ledger Entry;50509;Total Cost with Overhead (LCY);12;;Normal
+table;169;Job Ledger Entry;50800;Outline Agreement No.;20;;Normal
+table;169;Job Ledger Entry;67420;Advance;4;;Normal
+table;169;Job Ledger Entry;90000;Job No. Filter;20;;FlowField
+table;203;Res. Ledger Entry;90000;Job No. Filter;20;;FlowField
+table;207;Res. Journal Line;90000;Job No. Filter;20;;FlowField
+table;210;Job Journal Line;67420;Advance;4;;Normal
+table;210;Job Journal Line;90000;Job No. Filter;20;;FlowField
+table;242;Source Code Setup;67420;Advance Sales;10;;Normal
+table;242;Source Code Setup;67421;Advance Purchase;10;;Normal
+table;246;Requisition Line;50000;Customer Reference;30;;Normal
+table;246;Requisition Line;50001;Ship-to Vendor No.;20;;Normal
+table;246;Requisition Line;50002;Ship-to Vendor Address;10;;Normal
+table;246;Requisition Line;50003;Ship-to Customer No.;20;;Normal
+table;246;Requisition Line;50004;Ship-to Customer Address;10;;Normal
+table;246;Requisition Line;50005;Ship-to Job Address;4;;Normal
+table;246;Requisition Line;50006;To-Do No.;10;;Normal
+table;246;Requisition Line;50007;Vendor Name;100;;FlowField
+table;246;Requisition Line;50030;Causer of Demand;50;;Normal
+table;246;Requisition Line;50031;Causer of Demand Name;80;;FlowField
+table;246;Requisition Line;90000;Job No. Filter;20;;FlowField
+table;251;Gen. Product Posting Group;50500;Use Indirect Cost %;4;;Normal
+table;252;General Posting Setup;50000;Direct Cost Capacity Account;20;;Normal
+table;252;General Posting Setup;50001;Overhead Capacity Account;20;;Normal
+table;252;General Posting Setup;50002;Revaluation Inv. Adjmt. Acc.;20;;Normal
+table;252;General Posting Setup;50003;Phys. Inventory Adjmt. Account;20;;Normal
+table;254;VAT Entry;67420;Sales Advance Invoice;4;;Normal
+table;254;VAT Entry;67421;Purchase Advance Invoice;4;;Normal
+table;254;VAT Entry;67423;Cust./Vend. Posting Group;20;;Normal
+table;254;VAT Entry;67424;Adv.GenLedEntryNo.;4;;Normal
+table;265;Document Entry;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;274;Bank Acc. Reconciliation Line;90000;Job No. Filter;20;;FlowField
+table;293;Reminder Level;50000;Alternative Headline;50;;Normal
+table;293;Reminder Level;50001;Alternative Salesperson;20;;Normal
+table;298;Issued Reminder Line;90000;Job No. Filter;20;;FlowField
+table;311;Sales & Receivables Setup;50000;Text Code for Sales Invoice;20;;Normal
+table;311;Sales & Receivables Setup;50001;Text Code for Sales Cr. Memo;20;;Normal
+table;311;Sales & Receivables Setup;50002;Print Paym. Info on Sales Inv.;4;;Normal
+table;311;Sales & Receivables Setup;50003;Performance Date Necessary;4;No,Release,Posting;Normal
+table;311;Sales & Receivables Setup;50005;Print Resp.-Center Addr.;4;;Normal
+table;311;Sales & Receivables Setup;50010;No Document Posting wo Job No.;4;;Normal
+table;311;Sales & Receivables Setup;50015;Allow not to print Sales Lines;4;;Normal
+table;311;Sales & Receivables Setup;50020;Print VAT Registration No.;4;Customer,Company,None,Both;Normal
+table;311;Sales & Receivables Setup;50021;Advance Entry mandatory;4;;Normal
+table;311;Sales & Receivables Setup;50022;Use Job Commission Grp.;4;;Normal
+table;311;Sales & Receivables Setup;67420;Advance Invoice Nos.;20;;Normal
+table;311;Sales & Receivables Setup;67421;Post. Advance Invoice Nos.;20;;Normal
+table;311;Sales & Receivables Setup;67422;Advance Credit Memo Nos.;20;;Normal
+table;311;Sales & Receivables Setup;67423;Post. Advance Credit Memo Nos.;20;;Normal
+table;311;Sales & Receivables Setup;67424;Advance Closing Cred.Memo Nos.;20;;Normal
+table;311;Sales & Receivables Setup;67425;Post. Advance Closing CM.Nos.;20;;Normal
+table;311;Sales & Receivables Setup;67426;Adv. Invoice in Closing CM;4;Paid,All;Normal
+table;311;Sales & Receivables Setup;67428;Auto. Posting Closing Invoice;4; ,Create,Create+Post;Normal
+table;311;Sales & Receivables Setup;67429;Several orders in invoice;4;Skip Closing Invoice,Error,Post Closing Invoice;Normal
+table;311;Sales & Receivables Setup;67430;Auto. Posting Rem.Amount CM;4; ,Create,Create+Post;Normal
+table;311;Sales & Receivables Setup;67431;Post Exchange Rate Diff. ClCM;4;;Normal
+table;311;Sales & Receivables Setup;67432;Def. Numbering of Real.Invoice;4;Extension,NoSeries;Normal
+table;311;Sales & Receivables Setup;67433;Real. Invoice Extenstion;3;;Normal
+table;311;Sales & Receivables Setup;67434;Real. Invoice Nos.;20;;Normal
+table;311;Sales & Receivables Setup;67435;Auto. Post. of Real.Invoice;4; ,,Create+Post;Normal
+table;311;Sales & Receivables Setup;67436;Post. Real. Invoice Nos.;20;;Normal
+table;311;Sales & Receivables Setup;67437;Def. Numbering Corr.Clos.CM;4;Extension,NoSeries;Normal
+table;311;Sales & Receivables Setup;67438;Corr.Clos.CM Extension;3;;Normal
+table;311;Sales & Receivables Setup;67439;Corr.Clos.CM Nos.;20;;Normal
+table;311;Sales & Receivables Setup;67440;Post. Corr.Clos.CM Nos.;20;;Normal
+table;311;Sales & Receivables Setup;67441;Message Adv.Amt > Order Amt;4;;Normal
+table;311;Sales & Receivables Setup;67442;Amt Cl.Cred.Memo max. Inv.Amt;4;;Normal
+table;311;Sales & Receivables Setup;67443;Max Amt. to credit at Overpmt.;12;;Normal
+table;311;Sales & Receivables Setup;67444;Def. Numbering of Overpaid CM;4;Extension,NoSeries;Normal
+table;311;Sales & Receivables Setup;67445;OverPaid CM Extenstion;3;;Normal
+table;311;Sales & Receivables Setup;67446;OverPaid CM Nos.;20;;Normal
+table;311;Sales & Receivables Setup;67447;Post. OverPaid CM Nos.;20;;Normal
+table;312;Purchases & Payables Setup;50000;Text Code for Purch. Spec.;20;;Normal
+table;312;Purchases & Payables Setup;50001;Archiving Purchase Invoice;4;;Normal
+table;312;Purchases & Payables Setup;50005;Set Purchaser in Purch. Doc.;4;;Normal
+table;312;Purchases & Payables Setup;50006;Initial Purchase Order Type;10;;Normal
+table;312;Purchases & Payables Setup;50007;Interdict Del. of Released PO;4;;Normal
+table;312;Purchases & Payables Setup;50008;Use Item Descr. for CrossRef;4;;Normal
+table;312;Purchases & Payables Setup;50010;No Document Posting wo Job No.;4;;Normal
+table;312;Purchases & Payables Setup;50020;Check Min. Order Value;4; ,Release,Finish;Normal
+table;312;Purchases & Payables Setup;50030;Use Finish Entry;4;;Normal
+table;312;Purchases & Payables Setup;50031;Always continue Workflow;4;;Normal
+table;312;Purchases & Payables Setup;50040;Mail Address Order Conf.;50;;Normal
+table;312;Purchases & Payables Setup;50050;Post released Documents only;4;;Normal
+table;312;Purchases & Payables Setup;50060;Vendor Filter;250;;Normal
+table;312;Purchases & Payables Setup;50061;Skip VAT Reg.-No. Validation;4;;Normal
+table;312;Purchases & Payables Setup;50070;Get Rcpt. Lines Order Compare;4;;Normal
+table;312;Purchases & Payables Setup;50080;Check Dimension on Post;20;;Normal
+table;312;Purchases & Payables Setup;50081;Check Dim. Gen. Post. G Filter;100;;Normal
+table;312;Purchases & Payables Setup;50090;Archive Order on Release;4;;Normal
+table;312;Purchases & Payables Setup;50095;Req. create Order per Job;4;;Normal
+table;312;Purchases & Payables Setup;50300;Cr. Purch. Quo. Perm. RoleID;20;;Normal
+table;312;Purchases & Payables Setup;50301;Cr. Purch. Ord. Perm. RoleID;20;;Normal
+table;312;Purchases & Payables Setup;50302;Cr. Purch. Inv. Perm. RoleID;20;;Normal
+table;312;Purchases & Payables Setup;50303;Cr. Purch. CrMe. Perm. RoleID;20;;Normal
+table;312;Purchases & Payables Setup;50304;Cr. Purch. BlOrd. Perm. RoleID;20;;Normal
+table;312;Purchases & Payables Setup;50305;Cr. Purch. RetO. Perm. RoleID;20;;Normal
+table;312;Purchases & Payables Setup;50400;Dummy Vendor No.;20;;Normal
+table;312;Purchases & Payables Setup;50900;Show Workflows Order;4;;Normal
+table;312;Purchases & Payables Setup;50901;Show Workflows Invoice;4;;Normal
+table;312;Purchases & Payables Setup;50902;Show Workflows Credit Memo;4;;Normal
+table;312;Purchases & Payables Setup;67420;Advance Invoice Nos.;20;;Normal
+table;312;Purchases & Payables Setup;67421;Post. Advance Invoice Nos.;20;;Normal
+table;312;Purchases & Payables Setup;67422;Advance Credit Memo Nos.;20;;Normal
+table;312;Purchases & Payables Setup;67423;Post. Advance Credit Memo Nos.;20;;Normal
+table;312;Purchases & Payables Setup;67424;Advance Closing Cred.Memo Nos.;20;;Normal
+table;312;Purchases & Payables Setup;67425;Post. Advance Closing CM.Nos.;20;;Normal
+table;312;Purchases & Payables Setup;67426;Adv. Invoice in Closing CM;4;Paid,All;Normal
+table;312;Purchases & Payables Setup;67428;Auto. Posting Closing Invoice;4; ,Create,Create+Post;Normal
+table;312;Purchases & Payables Setup;67429;Several orders in invoice;4;Skip Closing Invoice,Error,Post Closing Invoice;Normal
+table;312;Purchases & Payables Setup;67430;Auto. Posting Rem.Amount CM;4; ,Create,Create+Post;Normal
+table;312;Purchases & Payables Setup;67431;Post Exchange Rate Diff. ClCM;4;;Normal
+table;312;Purchases & Payables Setup;67432;Def. Numbering of Real.Invoice;4;Extension,NoSeries;Normal
+table;312;Purchases & Payables Setup;67433;Real. Invoice Extenstion;3;;Normal
+table;312;Purchases & Payables Setup;67434;Real. Invoice Nos.;20;;Normal
+table;312;Purchases & Payables Setup;67435;Auto. Post. of Real.Invoice;4; ,,Create+Post;Normal
+table;312;Purchases & Payables Setup;67436;Post. Real. Invoice Nos.;20;;Normal
+table;312;Purchases & Payables Setup;67437;Def. Numbering Corr.Clos.CM;4;Extension,NoSeries;Normal
+table;312;Purchases & Payables Setup;67438;Corr.Clos.CM Extenstion;3;;Normal
+table;312;Purchases & Payables Setup;67439;Corr.Clos.CM Nos.;20;;Normal
+table;312;Purchases & Payables Setup;67440;Post. Corr.Clos.CM Nos.;20;;Normal
+table;312;Purchases & Payables Setup;67441;Message Adv.Amt > Order Amt;4;;Normal
+table;312;Purchases & Payables Setup;67442;Amt Cl.Cred.Memo max. Inv.Amt;4;;Normal
+table;312;Purchases & Payables Setup;71150;Invoice Receipt Nos.;20;;Normal
+table;313;Inventory Setup;50000;Update Shelf No.;4;;Normal
+table;313;Inventory Setup;50001;Location Filter Shelf Update;30;;Normal
+table;313;Inventory Setup;50002;Auto-create Item Barcode;4;;Normal
+table;313;Inventory Setup;50003;Calculate No.2;4;;Normal
+table;313;Inventory Setup;50004;Post Inv. Adjmt. with Changes;4;;Normal
+table;315;Jobs Setup;50000;Item No. for Job Shipment;20;;Normal
+table;315;Jobs Setup;50001;Conf. Release Close Job Card;4;;Normal
+table;315;Jobs Setup;50002;Allow Neg. Values in Forecast;4;;Normal
+table;315;Jobs Setup;50003;Absence repl. from last abs.;4;;Normal
+table;315;Jobs Setup;50010;Overhead Surcharge %;12;;Normal
+table;315;Jobs Setup;50020;Upd. Unit Cost for Job Shipmt.;4;;Normal
+table;315;Jobs Setup;50050;GoldEd Job Template Code;20;;Normal
+table;315;Jobs Setup;50060;Adv. Payment Term from Job;4;;Normal
+table;315;Jobs Setup;50070;No Quote Check Job finish;4;;Normal
+table;315;Jobs Setup;50100;Default Vendor Job Budget;20;;Normal
+table;315;Jobs Setup;50101;Default Ship-to Job Address;4;;Normal
+table;315;Jobs Setup;50110;No. Ser. Job Shipment from SO;20;;Normal
+table;315;Jobs Setup;50111;Fixed Budget on new PSP;4;;Normal
+table;315;Jobs Setup;50112;Use HLG Job Fields;4;;Normal
+table;315;Jobs Setup;50500;Ignore No. Series Job Template;4;;Normal
+table;315;Jobs Setup;50501;Budget Block in Order;4;;Normal
+table;315;Jobs Setup;50600;Def. Job Value Forecast Filter;12;;Normal
+table;324;VAT Product Posting Group;67420;Adv. Realized VAT PP-Group;20;;Normal
+table;325;VAT Posting Setup;67420;Receiv. Real. Advance Acc.;20;;Normal
+table;325;VAT Posting Setup;67421;Payabl. Real. Advance Acc.;20;;Normal
+table;325;VAT Posting Setup;67422;Adv. Real. VAT Prod. Post. Grp;20;;Normal
+table;349;Dimension Value;50000;Description;50;;FlowField
+table;349;Dimension Value;50001;Job No.;20;;FlowField
+table;349;Dimension Value;50002;Responsible Name;100;;FlowField
+table;349;Dimension Value;50003;Job Cost center;20;;FlowField
+table;349;Dimension Value;50004;Job Description;100;;FlowField
+table;349;Dimension Value;50005;Responsible Code;20;;FlowField
+table;349;Dimension Value;50006;Identification Code;20;;FlowField
+table;349;Dimension Value;50010;No. of Sets Used;4;;FlowField
+table;349;Dimension Value;50100;Admin. Project Code;4;;Normal
+table;372;Payment Buffer;67420;Advance;4;;Normal
+table;372;Payment Buffer;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;372;Payment Buffer;67422;Adv. Source Type;4;Sales,Job,Purchase;Normal
+table;372;Payment Buffer;67423;Adv. Source No.;20;;Normal
+table;372;Payment Buffer;67424;Adv. Net Amount;12;;Normal
+table;372;Payment Buffer;67425;Adv. VAT Factor;12;;Normal
+table;379;Detailed Cust. Ledg. Entry;67420;Advance;4;;Normal
+table;379;Detailed Cust. Ledg. Entry;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;379;Detailed Cust. Ledg. Entry;67422;Net Amount;12;;Normal
+table;379;Detailed Cust. Ledg. Entry;67423;Net Amount (LCY);12;;Normal
+table;379;Detailed Cust. Ledg. Entry;67424;Adv. Source Type;4;Sales,Job;Normal
+table;379;Detailed Cust. Ledg. Entry;67425;Adv. Source No.;20;;Normal
+table;379;Detailed Cust. Ledg. Entry;67426;Adv.Inv.Ledg.EntryNo;4;;Normal
+table;380;Detailed Vendor Ledg. Entry;67420;Advance;4;;Normal
+table;380;Detailed Vendor Ledg. Entry;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;380;Detailed Vendor Ledg. Entry;67422;Net Amount;12;;Normal
+table;380;Detailed Vendor Ledg. Entry;67423;Net Amount (LCY);12;;Normal
+table;380;Detailed Vendor Ledg. Entry;67424;Adv. Source Type;4;Purchase;Normal
+table;380;Detailed Vendor Ledg. Entry;67425;Adv. Source No.;20;;Normal
+table;380;Detailed Vendor Ledg. Entry;67426;Adv.Inv.Ledg.EntryNo;4;;Normal
+table;382;CV Ledger Entry Buffer;67420;Advance;4;;Normal
+table;382;CV Ledger Entry Buffer;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;382;CV Ledger Entry Buffer;67422;Adv. Source Type;4;Sales,Job;Normal
+table;382;CV Ledger Entry Buffer;67423;Adv. Source No.;20;;Normal
+table;382;CV Ledger Entry Buffer;67424;Net Amount;12;;Normal
+table;382;CV Ledger Entry Buffer;67425;Net Remaining Amount;12;;Normal
+table;382;CV Ledger Entry Buffer;67426;Net Original Amt. (LCY);12;;Normal
+table;382;CV Ledger Entry Buffer;67427;Net Remaining Amt. (LCY);12;;Normal
+table;382;CV Ledger Entry Buffer;67428;Net Amount (LCY);12;;Normal
+table;382;CV Ledger Entry Buffer;67429;Amount Paid;12;;Normal
+table;382;CV Ledger Entry Buffer;67430;Amount Paid (LCY);12;;Normal
+table;382;CV Ledger Entry Buffer;67431;Amount Credit;12;;Normal
+table;382;CV Ledger Entry Buffer;67432;Amount Credit (LCY);12;;Normal
+table;382;CV Ledger Entry Buffer;67433;Amount Closing;12;;Normal
+table;382;CV Ledger Entry Buffer;67434;Amount Closing (LCY);12;;Normal
+table;382;CV Ledger Entry Buffer;67435;VAT Factor;12;;Normal
+table;383;Detailed CV Ledg. Entry Buffer;67420;Advance;4;;Normal
+table;383;Detailed CV Ledg. Entry Buffer;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;383;Detailed CV Ledg. Entry Buffer;67422;Net Amount;12;;Normal
+table;383;Detailed CV Ledg. Entry Buffer;67423;Net Amount (LCY);12;;Normal
+table;383;Detailed CV Ledg. Entry Buffer;67424;Adv. Source Type;4;Sales,Job;Normal
+table;383;Detailed CV Ledg. Entry Buffer;67425;Adv. Source No.;20;;Normal
+table;383;Detailed CV Ledg. Entry Buffer;67426;Adv.Inv.Ledg.EntryNo;4;;Normal
+table;471;Job Queue Category;50000;Monitoring;4;;Normal
+table;471;Job Queue Category;50001;Send Alert to E-Mail;100;;Normal
+table;900;Assembly Header;50000;Total Cost Amount;12;;FlowField
+table;900;Assembly Header;50001;Total Weight;12;;FlowField
+table;901;Assembly Line;50000;Net Weight;12;;Normal
+table;901;Assembly Line;50001;Total Weight;12;;Normal
+table;950;Time Sheet Header;50000;Resource Name;100;;FlowField
+table;950;Time Sheet Header;50001;Expense Amount;12;;FlowField
+table;950;Time Sheet Header;90000;Job No. Filter2;20;;FlowField
+table;951;Time Sheet Line;50000;Expenses;4;;FlowField
+table;951;Time Sheet Line;90000;Job No. Filter;20;;FlowField
+table;952;Time Sheet Detail;50000;Work Package Code;20;;Normal
+table;952;Time Sheet Detail;50001;Expenses;4;;FlowField
+table;952;Time Sheet Detail;90000;Job No. Filter;20;;FlowField
+table;954;Time Sheet Header Archive;90000;Job No. Filter2;20;;FlowField
+table;955;Time Sheet Line Archive;90000;Job No. Filter;20;;FlowField
+table;956;Time Sheet Detail Archive;90000;Job No. Filter;20;;FlowField
+table;1001;Job Task;90000;Job No. Filter;20;;FlowField
+table;1002;Job Task Dimension;90000;Job No. Filter;20;;FlowField
+table;1003;Job Planning Line;90000;Job No. Filter;20;;FlowField
+table;1004;Job WIP Entry;90000;Job No. Filter;20;;FlowField
+table;1005;Job WIP G/L Entry;90000;Job No. Filter;20;;FlowField
+table;1007;Job WIP Warning;90000;Job No. Filter;20;;FlowField
+table;1012;Job Resource Price;90000;Job No. Filter;20;;FlowField
+table;1013;Job Item Price;90000;Job No. Filter;20;;FlowField
+table;1014;Job G/L Account Price;90000;Job No. Filter;20;;FlowField
+table;1021;Job WIP Total;90000;Job No. Filter;20;;FlowField
+table;1022;Job Planning Line Invoice;90000;Job No. Filter;20;;FlowField
+table;5050;Contact;50010;Creation Date;4;;Normal
+table;5050;Contact;50011;Created by;50;;Normal
+table;5050;Contact;50012;Blocked;4;;Normal
+table;5050;Contact;50013;No. of Arch. Purch. Quotes;4;;FlowField
+table;5050;Contact;50014;No. of Awards;4;;FlowField
+table;5050;Contact;50015;Last Job No. Sales;20;;FlowField
+table;5050;Contact;50016;Last Job Name Sales;100;;FlowField
+table;5050;Contact;50017;No. of Arch. Sales Quotes;4;;FlowField
+table;5050;Contact;50018;Audit Result;12;;FlowField
+table;5050;Contact;50019;Optional Audit Result;12;;FlowField
+table;5050;Contact;50020;Last Job Date Purchase;4;;FlowField
+table;5050;Contact;50021;Last Date Purchase;4;;FlowField
+table;5050;Contact;50022;Last opt. Audit No.;4;;FlowField
+table;5050;Contact;50023;Last opt. Audit Result;12;;FlowField
+table;5050;Contact;50025;Last Purchase Invoice No.;20;;FlowField
+table;5050;Contact;90000;Vendor No. Filter;20;;FlowField
+table;5056;Contact Mailing Group;50000;E-Mail;100;;FlowField
+table;5056;Contact Mailing Group;50001;Address;100;;FlowField
+table;5056;Contact Mailing Group;50002;Address 2;100;;FlowField
+table;5056;Contact Mailing Group;50003;Post Code;20;;FlowField
+table;5056;Contact Mailing Group;50004;City;30;;FlowField
+table;5056;Contact Mailing Group;50005;First Name;30;;FlowField
+table;5056;Contact Mailing Group;50006;Surname;30;;FlowField
+table;5056;Contact Mailing Group;50007;Job Title;30;;FlowField
+table;5056;Contact Mailing Group;50008;Phone No.;30;;FlowField
+table;5056;Contact Mailing Group;50009;Mobile Phone No.;30;;FlowField
+table;5056;Contact Mailing Group;50010;Country/Region Code;10;;FlowField
+table;5056;Contact Mailing Group;50011;Language Code;10;;FlowField
+table;5056;Contact Mailing Group;50012;Salesperson Code;20;;FlowField
+table;5056;Contact Mailing Group;50013;Salesperson Name;80;;Normal
+table;5056;Contact Mailing Group;50014;Resource blocked;4;;FlowField
+table;5058;Contact Industry Group;50000;Description;250;;Normal
+table;5088;Profile Questionnaire Line;50000;Audit mandatory;4;;Normal
+table;5107;Sales Header Archive;50010;Company Contact No.;20;;Normal
+table;5107;Sales Header Archive;90000;Job No. Filter;20;;FlowField
+table;5108;Sales Line Archive;50000;Customer Reference;30;;Normal
+table;5108;Sales Line Archive;90000;Job No. Filter;20;;FlowField
+table;5109;Purchase Header Archive;50010;aWF - Project No.;20;;Normal
+table;5109;Purchase Header Archive;50011;aWF - Responsibility Center;10;;Normal
+table;5109;Purchase Header Archive;50012;aWF Amount;12;;Normal
+table;5109;Purchase Header Archive;50013;aWF Status Code;4;;Normal
+table;5109;Purchase Header Archive;50014;aWF Status Name;30;;Normal
+table;5109;Purchase Header Archive;50015;aWF Work Package Code;20;;Normal
+table;5109;Purchase Header Archive;50016;aWF Part Project Leader;20;;Normal
+table;5109;Purchase Header Archive;50017;aWF Archive;4;;Normal
+table;5109;Purchase Header Archive;50020;Invoice Deleted By;4; ,Deletion,Posting;Normal
+table;5109;Purchase Header Archive;50060;Ship-to Customer No.;20;;Normal
+table;5109;Purchase Header Archive;50061;Ship-to Customer Address Code;10;;Normal
+table;5109;Purchase Header Archive;50062;Ship-to Vendor No.;20;;Normal
+table;5109;Purchase Header Archive;50063;Ship-to Vendor Address Code;10;;Normal
+table;5109;Purchase Header Archive;50064;Customer Reference;30;;Normal
+table;5109;Purchase Header Archive;50065;Receipt not later than;4;;Normal
+table;5109;Purchase Header Archive;50077;Audit mandatory;4;;Normal
+table;5109;Purchase Header Archive;50078;Company Contact No.;20;;Normal
+table;5109;Purchase Header Archive;50079;Bid Deadline;4;;Normal
+table;5109;Purchase Header Archive;50080;Vendor Quote No.;30;;Normal
+table;5109;Purchase Header Archive;50100;Origin E-Mail Date;8;;Normal
+table;5109;Purchase Header Archive;50101;Origin E-Mail Subject;50;;Normal
+table;5109;Purchase Header Archive;50105;Remaining Pmt. Disc. Possible;12;;Normal
+table;5109;Purchase Header Archive;90000;Job No. Filter;20;;FlowField
+table;5110;Purchase Line Archive;50020;Guarantee Statement No.;20;;Normal
+table;5110;Purchase Line Archive;50021;Guarantee Statement Status;4; ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged);FlowField
+table;5110;Purchase Line Archive;90000;Job No. Filter;20;;FlowField
+table;5218;Human Resources Setup;50000;Use Agiles Workflow;4;;Normal
+table;5405;Production Order;50000;Net Weight;12;;FlowField
+table;5407;Prod. Order Component;50000;Total Net Weight;12;;Normal
+table;5600;Fixed Asset;71151;Start Group;4;;Normal
+table;5600;Fixed Asset;71152;End Group;4;;Normal
+table;5601;FA Ledger Entry;50000;FA Posting Type Dim. Value;20;;Normal
+table;5628;Insurance;50000;Scope of Coverage Code;20;;Normal
+table;5628;Insurance;50001;Period of Notice;32;;Normal
+table;5628;Insurance;50002;Scope of Coverage Description;250;;Normal
+table;5628;Insurance;50003;Insurance Broker Contact No.;20;;Normal
+table;5628;Insurance;50004;Insurance Broker Name;100;;FlowField
+table;5628;Insurance;50005;Transaction No. Broker;100;;Normal
+table;5628;Insurance;50006;Necessary Messages;250;;Normal
+table;5628;Insurance;50007;Responsible Resource No.;20;;Normal
+table;5628;Insurance;50008;Insurance Vendor Name;100;;FlowField
+table;5628;Insurance;50009;Responsible Resource Name;100;;FlowField
+table;5628;Insurance;50010;Time of Message;4;;Normal
+table;5628;Insurance;50011;Status;4;active,inactive,canceled on expiry date;Normal
+table;5628;Insurance;50012;Policyholder;20;;Normal
+table;5628;Insurance;50013;Policyholder Name;100;;FlowField
+table;5628;Insurance;50014;Time of Message Text;80;;Normal
+table;5637;FA G/L Posting Buffer;50000;FA Posting Type Dim. Value;20;;Normal
+table;5718;Nonstock Item;50000;Description 2;50;;Normal
+table;5718;Nonstock Item;50001;Vendor Name;100;;FlowField
+table;5718;Nonstock Item;50002;GTIN;20;;Normal
+table;5718;Nonstock Item;50003;Obsolete;4;;Normal
+table;5718;Nonstock Item;50004;Treated;4;;Normal
+table;5718;Nonstock Item;50010;Creation DateTime;8;;Normal
+table;5718;Nonstock Item;50020;Qty. per Unit of Measure;12;;Normal
+table;5719;Nonstock Item Setup;50000;Item Nos.;20;;Normal
+table;5723;Product Group;50000;Item Category Description;100;;FlowField
+table;5802;Value Entry;90000;Job No. Filter;20;;FlowField
+table;5813;Inventory Posting Setup;50000;Consumption Account No.;20;;Normal
+table;5813;Inventory Posting Setup;50001;AccNo Change f. Semifin. Goods;20;;Normal
+table;5813;Inventory Posting Setup;50002;AccNo Change f. Finished Goods;20;;Normal
+table;5813;Inventory Posting Setup;50003;Mfg. Overhead Account No.;20;;Normal
+table;5875;Phys. Invt. Order Header;50002;Responsible Resource No.;20;;Normal
+table;5875;Phys. Invt. Order Header;50003;Responsible Resource Name;100;;FlowField
+table;5877;Phys. Invt. Record Header;50002;Responsible Resource No.;20;;Normal
+table;5877;Phys. Invt. Record Header;50003;Responsible Resource Name;100;;FlowField
+table;5877;Phys. Invt. Record Header;50004;Recording Resource No.;20;;Normal
+table;5877;Phys. Invt. Record Header;50005;Recording Resource Name;100;;FlowField
+table;5879;Pstd. Phys. Invt. Order Hdr;50002;Responsible Resource No.;20;;Normal
+table;5879;Pstd. Phys. Invt. Order Hdr;50003;Responsible Resource Name;100;;FlowField
+table;5881;Pstd. Phys. Invt. Record Hdr;50002;Responsible Resource No.;20;;Normal
+table;5881;Pstd. Phys. Invt. Record Hdr;50003;Responsible Resource Name;100;;FlowField
+table;5881;Pstd. Phys. Invt. Record Hdr;50004;Recording Resource No.;20;;Normal
+table;5881;Pstd. Phys. Invt. Record Hdr;50005;Recording Resource Name;100;;FlowField
+table;6650;Return Shipment Header;90000;Job No. Filter;20;;FlowField
+table;6650;Return Shipment Header;95001;Document Archived;4;;Normal
+table;6651;Return Shipment Line;90000;Job No. Filter;20;;FlowField
+table;6660;Return Receipt Header;90000;Job No. Filter;20;;FlowField
+table;6660;Return Receipt Header;95001;Document Archived;4;;Normal
+table;6661;Return Receipt Line;90000;Job No. Filter;20;;FlowField
+table;9055;Purchase Cue;50000;Purchase Quotes;4;;FlowField
+table;9057;Job Cue;50500;Lost Jobs as PM;4;;FlowField
+table;9057;Job Cue;50600;Open Forecasts;4;;FlowField
+table;9154;My Job;90000;Job No. Filter;20;;FlowField
+table;9178;Application Area Setup;67420;KVSAZBase;4;;Normal
+table;9178;Application Area Setup;69480;KVSICR;4;;Normal
+table;50000;Cost Center Responsibility;50000;Release Limit Code;10;;Normal
+table;50000;Cost Center Responsibility;50001;Release Limit Amount;12;;Normal
+table;50000;Cost Center Responsibility;50002;Global Dimension Name;50;;FlowField
+table;50005;Company Location;50000;VAT Registration No.;20;;Normal
+table;50012;Equipment;50000;Archived ECM;4;;Normal
+table;50012;Equipment;50001;RecID;448;;Normal
+table;50012;Equipment;50002;RecIDtxt;80;;Normal
+table;50012;Equipment;50003;Last Modified;8;;Normal
+table;50012;Equipment;50004;Last Modified UserID;50;;Normal
+table;50012;Equipment;50005;Insert Date;8;;Normal
+table;50012;Equipment;50006;Insert UserID;50;;Normal
+table;50012;Equipment;50010;Trigger Test Type;10;;Normal
+table;50012;Equipment;50011;Trigger Date;4;;Normal
+table;50012;Equipment;50020;Birth Date;4;;FlowField
+table;50012;Equipment;50021;Resource blocked;4;;FlowField
+table;50012;Equipment;50022;Area;50;;Normal
+table;50012;Equipment;50023;Site;50;;Normal
+table;50012;Equipment;50024;Resource Name;100;;FlowField
+table;50012;Equipment;50030;Agiles Substitute No.;50;;FlowField
+table;50012;Equipment;50031;Agiles Substitute Name;90;;FlowField
+table;50012;Equipment;50050;Contract No.;30;;Normal
+table;50012;Equipment;50051;Contract monthly rate;12;;Normal
+table;50012;Equipment;50052;Contract Begin Date;4;;Normal
+table;50012;Equipment;50053;Contract Ending Date;4;;Normal
+table;50012;Equipment;50054;Contractual Performance;12;;Normal
+table;50012;Equipment;50055;Contractual Performance UoM;20;;Normal
+table;50012;Equipment;50056;Contract total running Time;12;;Normal
+table;50012;Equipment;50057;Contract running Time;12;;Normal
+table;50012;Equipment;50058;Contract Latest Termination;32;;Normal
+table;50012;Equipment;50059;Contract Gross List Price;12;;Normal
+table;50012;Equipment;50060;Contract Comment;250;;Normal
+table;50012;Equipment;50061;Contract First Registr. Date;4;;Normal
+table;50012;Equipment;50062;Contract Successor necessary;4;;Normal
+table;50012;Equipment;50063;Order Successor to;4;;Normal
+table;50012;Equipment;50064;Succsessor ordered;4;;Normal
+table;50012;Equipment;50065;Successor Equipment No.;20;;Normal
+table;50012;Equipment;50066;Contract Latest Term. Date;4;;Normal
+table;50013;Equipment Check Entry;50000;Shortcut Dimension 1 Code;20;;FlowField
+table;50013;Equipment Check Entry;50035;Resource blocked;4;;FlowField
+table;50013;Equipment Check Entry;50036;Department Code;10;;Normal
+table;50013;Equipment Check Entry;50037;Department Name;100;;FlowField
+table;50013;Equipment Check Entry;50038;Supervisor No.;20;;FlowField
+table;50013;Equipment Check Entry;50039;Supervisor Name;100;;FlowField
+table;50013;Equipment Check Entry;50040;Organizationally respons. Code;20;;FlowField
+table;50013;Equipment Check Entry;50041;Organizationally respons. Name;100;;FlowField
+table;50013;Equipment Check Entry;50042;Blocked Since;4;;FlowField
+table;50013;Equipment Check Entry;50043;Current Location Code;20;;FlowField
+table;50026;Export KWP;50000;Export No.;4;;Normal
+table;50026;Export KWP;50001;Ledger Entry No.;4;;Normal
+table;50026;Export KWP;50002;Exported;4;;Normal
+table;50026;Export KWP;50003;User ID;50;;Normal
+table;50026;Export KWP;50004;Export Date Time;8;;Normal
+table;50031;EPlan BOM Import;50001;Ship-to Vendor No.;20;;Normal
+table;50031;EPlan BOM Import;50002;Ship-to Vendor Address;10;;Normal
+table;50031;EPlan BOM Import;50003;Ship-to Customer No.;20;;Normal
+table;50031;EPlan BOM Import;50004;Ship-to Customer Address;10;;Normal
+table;50031;EPlan BOM Import;50005;Ship-to Job Address;4;;Normal
+table;50031;EPlan BOM Import;50007;Matching Budget Line found;4;;Normal
+table;50031;EPlan BOM Import;50010;Qty. Available;12;;Normal
+table;50031;EPlan BOM Import;50011;Take Over Qty.;12;;Normal
+table;50031;EPlan BOM Import;50012;Total Group Quantity;12;;Normal
+table;50031;EPlan BOM Import;50020;Work Package Mapped;20;;Normal
+table;50031;EPlan BOM Import;50021;Item Description;80;;Normal
+table;50031;EPlan BOM Import;50022;Last Error;250;;FlowField
+table;50032;HLG Sales Budget view;50010;Vendor Item No.;30;;FlowField
+table;50032;HLG Sales Budget view;50700;Purch. Quote No.;20;;FlowField
+table;50032;HLG Sales Budget view;50701;Requested Receipt Date;4;;FlowField
+table;50032;HLG Sales Budget view;50702;Ship-to Vendor Addr. Code;10;;FlowField
+table;50032;HLG Sales Budget view;50703;Ship-to Customer Addr. Code;10;;FlowField
+table;50032;HLG Sales Budget view;50704;Ship-to Job Address;10;;FlowField
+table;50032;HLG Sales Budget view;50705;Lead Time;32;;Normal
+table;50032;HLG Sales Budget view;50706;Delivery offer valid until;4;;Normal
+table;50032;HLG Sales Budget view;50710;Purch. Order No.;10;;FlowField
+table;50032;HLG Sales Budget view;50711;Remain. Order Quantity (Base);12;;FlowField
+table;50032;HLG Sales Budget view;50712;Vendor Order No.;30;;FlowField
+table;50032;HLG Sales Budget view;50713;Promised Receipt Date;4;;FlowField
+table;50032;HLG Sales Budget view;50720;Purch. Invoice No.;20;;FlowField
+table;50032;HLG Sales Budget view;50721;Invoiced Quantity (Base);12;;FlowField
+table;50032;HLG Sales Budget view;50722;Purchase Amount (LCY);12;;FlowField
+table;50032;HLG Sales Budget view;50723;Sales Amount (LCY);12;;FlowField
+table;50032;HLG Sales Budget view;50730;Receipt No.;20;;FlowField
+table;50032;HLG Sales Budget view;50731;Qty. Received;12;;FlowField
+table;50032;HLG Sales Budget view;50732;Serial No.;50;;Normal
+table;50032;HLG Sales Budget view;50733;Receipt Date;4;;FlowField
+table;50032;HLG Sales Budget view;50740;Sales Quote No.;20;;FlowField
+table;50032;HLG Sales Budget view;50741;Shipment Offer valid until;4;;Normal
+table;50032;HLG Sales Budget view;50742;Lead Time Sales;32;;Normal
+table;50032;HLG Sales Budget view;50743;Quote Printed after Mod.;4;;Normal
+table;50032;HLG Sales Budget view;50750;Sales Order No.;20;;FlowField
+table;50032;HLG Sales Budget view;50751;Customer Reference;50;;FlowField
+table;50032;HLG Sales Budget view;50752;Promised Shipment Date;4;;Normal
+table;50032;HLG Sales Budget view;50753;Order Printed after Mod.;4;;Normal
+table;50032;HLG Sales Budget view;50760;Sales Invoice No.;20;;FlowField
+table;50032;HLG Sales Budget view;50761;Open Balance;12;;Normal
+table;50032;HLG Sales Budget view;50762;Shipment Date;4;;FlowField
+table;50032;HLG Sales Budget view;50770;Sales Shipment No.;20;;FlowField
+table;50032;HLG Sales Budget view;50771;No. Printed Sales Shpt.;4;;FlowField
+table;50200;SAP Interface Setup;50000;S. Check Endpoint Address 2;250;;Normal
+table;50502;Addition Rate;90000;Job No. Filter;20;;FlowField
+table;50600;Job Forecast Detail Line;50001;Shortcut Dimension 1 Code;20;;Normal
+table;50600;Job Forecast Detail Line;50002;Shortcut Dimension 2 Code;20;;Normal
+table;50600;Job Forecast Detail Line;50003;Dimension Set ID;4;;Normal
+table;50600;Job Forecast Detail Line;50004;Gen. Prod. Posting Group;20;;Normal
+table;50600;Job Forecast Detail Line;50005;Responsibility Center;20;;Normal
+table;50600;Job Forecast Detail Line;50010;Usg.Total Cost wo. Oh. (LCY);12;;FlowField
+table;50600;Job Forecast Detail Line;50500;FC Overhead Level 1 (LCY);12;;Normal
+table;50600;Job Forecast Detail Line;50501;FC Overhead Level 2 (LCY);12;;Normal
+table;50600;Job Forecast Detail Line;50502;FC Administration Oh. (LCY);12;;Normal
+table;50600;Job Forecast Detail Line;50503;FC Sales Overhead (LCY);12;;Normal
+table;50600;Job Forecast Detail Line;50504;FC Risk Overhead (LCY);12;;Normal
+table;50600;Job Forecast Detail Line;50505;FC Interest Overhead (LCY);12;;Normal
+table;50600;Job Forecast Detail Line;50509;FC Total Cost with Oh. (LCY);12;;Normal
+table;50600;Job Forecast Detail Line;50510;Usg. Overhead Level 1 (LCY);12;;FlowField
+table;50600;Job Forecast Detail Line;50511;Usg. Overhead Level 2 (LCY);12;;FlowField
+table;50600;Job Forecast Detail Line;50512;Usg. Administration Oh. (LCY);12;;FlowField
+table;50600;Job Forecast Detail Line;50513;Usg. Sales Overhead (LCY);12;;FlowField
+table;50600;Job Forecast Detail Line;50514;Usg. Risk Overhead (LCY);12;;FlowField
+table;50600;Job Forecast Detail Line;50515;Usg. Interest Overhead (LCY);12;;FlowField
+table;50600;Job Forecast Detail Line;50519;Usg. Total Cost with Oh. (LCY);12;;FlowField
+table;50600;Job Forecast Detail Line;50601;Job Account No.;20;;Normal
+table;50600;Job Forecast Detail Line;50602;Sales Job Account No.;20;;Normal
+table;50600;Job Forecast Detail Line;90000;Job No. Filter;20;;FlowField
+table;50601;Job Forecast Entry;90000;Job No. Filter;20;;FlowField
+table;50610;Job Reporting Setup;50000;Job Control Schedule Usage;4;Standard,Alternative;Normal
+table;50610;Job Reporting Setup;50001;Calc Actual Result from Plan;4;;Normal
+table;50610;Job Reporting Setup;50002;Surcharge % Material;12;;Normal
+table;50610;Job Reporting Setup;50003;Surcharge % Foreign Power;12;;Normal
+table;50610;Job Reporting Setup;50004;Row No. Prime Costs;10;;Normal
+table;50610;Job Reporting Setup;50005;Line No. Actual Value;10;;Normal
+table;50610;Job Reporting Setup;50006;Row No. Invoiced;10;;Normal
+table;50801;Outline Agreement;50000;Agreement Partner Type;4;Customer,Vendor;Normal
+table;50801;Outline Agreement;50001;Ending Date;4;;Normal
+table;67420;Advance Planning Entry;50000;G/L Account No.;20;;Normal
+table;67420;Advance Planning Entry;50001;Posting Date;4;;FlowField
+table;67420;Advance Planning Entry;50002;Description 2;50;;Normal
+table;67420;Advance Planning Entry;50003;Customer Reference No.;30;;Normal
+table;67420;Advance Planning Entry;50004;Remaining Amount;12;;FlowField
+table;67420;Advance Planning Entry;50005;Advance Credit Memo No.;20;;Normal
+table;67420;Advance Planning Entry;50006;Purch. Inv. Posting Date;4;;FlowField
+table;67420;Advance Planning Entry;50007;Purchase Remaining Amount;12;;FlowField
+table;67420;Advance Planning Entry;50010;Milestone Date;4;;Normal
+table;67420;Advance Planning Entry;50011;Milestone UserID;50;;Normal
+table;67420;Advance Planning Entry;50020;Guarantee Statement No.;20;;Normal
+table;67420;Advance Planning Entry;50021;Guarantee Statement Status;4; ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged),expired;FlowField
+table;67420;Advance Planning Entry;90000;Job No. Filter;20;;FlowField
+table;67421;Advance Closing Cred.M. Entry;67420;Advance;4;;Normal
+table;67421;Advance Closing Cred.M. Entry;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;67421;Advance Closing Cred.M. Entry;67422;Net Amount;12;;Normal
+table;67421;Advance Closing Cred.M. Entry;67423;Net Amount (LCY);12;;Normal
+table;67421;Advance Closing Cred.M. Entry;67424;Correction;4;;Normal
+table;67421;Advance Closing Cred.M. Entry;67430;C/V Ledg. Entry No. Adv. Pay.;4;;Normal
+table;67421;Advance Closing Cred.M. Entry;67431;Adv. Payment Amount;12;;Normal
+table;67421;Advance Closing Cred.M. Entry;67432;Adv. Payment Amount (LCY);12;;Normal
+table;67421;Advance Closing Cred.M. Entry;67433;Adv. Payment Net Amount;12;;Normal
+table;67421;Advance Closing Cred.M. Entry;67434;Adv. Payment Net Amount (LCY);12;;Normal
+table;67421;Advance Closing Cred.M. Entry;67435;C/V Ledg. Entry No. Adv. Inv.;4;;Normal
+table;67421;Advance Closing Cred.M. Entry;67436;Entry Sourcetype;4; ,Customer,Vendor;Normal
+table;67421;Advance Closing Cred.M. Entry;67437;Adv. Closing Amount (LCY);12;;Normal
+table;67421;Advance Closing Cred.M. Entry;67438;Adv. Closing Net Amount (LCY);12;;Normal
+table;67421;Advance Closing Cred.M. Entry;67439;Adv. Cl. Exch. Rate. Diff.;12;;Normal
+table;67421;Advance Closing Cred.M. Entry;67440;Adv. Cl. Exch. Rate. Net Diff.;12;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67420;Advance;4;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67421;Advance Document Type;4; ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo;Normal
+table;67422;Post Adv. Closing C.M. Entry;67422;Net Amount;12;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67423;Net Amount (LCY);12;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67424;Correction;4;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67430;C/V Ledg. Entry No. Adv. Pay.;4;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67431;Adv. Payment Amount;12;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67432;Adv. Payment Amount (LCY);12;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67433;Adv. Payment Net Amount;12;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67434;Adv. Payment Net Amount (LCY);12;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67435;C/V Ledg. Entry No. Adv. Inv.;4;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67436;Entry Sourcetype;4; ,Customer,Vendor;Normal
+table;67422;Post Adv. Closing C.M. Entry;67437;Adv. Closing Amount (LCY);12;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67438;Adv. Closing Net Amount (LCY);12;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67439;Adv. Cl. Exch.Rate. Diff.;12;;Normal
+table;67422;Post Adv. Closing C.M. Entry;67440;Adv. Cl. Exch.Rate. Net Diff.;12;;Normal
+table;5000221;Project Account Setup;50100;Dim. Code Responsibility Cent.;20;;Normal
+table;5005350;Phys. Inventory Order Header;50002;Responsible Resource No.;20;;Normal
+table;5005350;Phys. Inventory Order Header;50003;Responsible Resource Name;100;;FlowField
+table;5005352;Phys. Invt. Recording Header;50002;Responsible Resource No.;20;;Normal
+table;5005352;Phys. Invt. Recording Header;50003;Responsible Resource Name;100;;FlowField
+table;5005352;Phys. Invt. Recording Header;50004;Recording Resource No.;20;;Normal
+table;5005352;Phys. Invt. Recording Header;50005;Recording Resource Name;100;;FlowField
+table;5005354;Post. Phys. Invt. Order Header;50002;Responsible Resource No.;20;;Normal
+table;5005354;Post. Phys. Invt. Order Header;50003;Responsible Resource Name;100;;FlowField
+table;5005356;Posted Phys. Invt. Rec. Header;50002;Responsible Resource No.;20;;Normal
+table;5005356;Posted Phys. Invt. Rec. Header;50003;Responsible Resource Name;100;;FlowField
+table;5005356;Posted Phys. Invt. Rec. Header;50004;Recording Resource No.;20;;Normal
+table;5005356;Posted Phys. Invt. Rec. Header;50005;Recording Resource Name;100;;FlowField
+table;5025850;Job-Time Journal Line;90000;Job No. Filter;20;;FlowField
+table;5025854;Job-Time Ledger Entry;90000;Job No. Filter;20;;FlowField
+table;5025858;Main Job Line;90000;Job No. Filter;20;;FlowField
+table;5025861;Step;90000;Job No. Filter;20;;FlowField
+table;5025864;Job Column Layout;50000;Include in Project Control;4;;Normal
+table;5025866;Job Acc. Schedule Line;50000;Include in Project Control;4;;Normal
+table;5025866;Job Acc. Schedule Line;50610;Addition Type;4;Normal,Level 1,Administration,Sales,Risk,Interest,Level 2,Total With Level 2;Normal
+table;5025869;Job Account;50000;Amt. Rcd. Not Inv. (LCY);12;;FlowField
+table;5025871;Invoice Suggestion Line;90000;Job No. Filter;20;;FlowField
+table;5025875;Job Budget Calc Defaults;90000;Job No. Filter;20;;FlowField
+table;5025876;Job Template;50000;Responsibility Center;10;;Normal
+table;5025876;Job Template;50001;Adv./Paym. Planning Level;4;Job,PSP-Line;Normal
+table;5025876;Job Template;50500;Individual Field Caption 1;50;;Normal
+table;5025876;Job Template;50501;Individual Field Value 1;50;;Normal
+table;5025876;Job Template;50502;Individual Field Caption 2;50;;Normal
+table;5025876;Job Template;50503;Individual Field Value 2;50;;Normal
+table;5025876;Job Template;50504;Individual Field Caption 3;50;;Normal
+table;5025876;Job Template;50505;Individual Field Value 3;50;;Normal
+table;5025876;Job Template;50506;Individual Field Caption 4;50;;Normal
+table;5025876;Job Template;50507;Individual Field Value 4;50;;Normal
+table;5025876;Job Template;50508;Individual Field Caption 5;50;;Normal
+table;5025876;Job Template;50509;Individual Field Value 5;50;;Normal
+table;5025876;Job Template;50510;Individual Field Caption 6;50;;Normal
+table;5025876;Job Template;50512;Individual Field Value 6;50;;Normal
+table;5025876;Job Template;50513;Administration Job;4;;Normal
+table;5025876;Job Template;50800;Outline Agreement No.;20;;Normal
+table;5025878;PSA Job PSP Line Template;50005;Print Order No. Addition;4;;Normal
+table;5025878;PSA Job PSP Line Template;50020;Differ. Budget Calculation;4;;Normal
+table;5025878;PSA Job PSP Line Template;50025;Sub-Project Manager;20;;Normal
+table;5025878;PSA Job PSP Line Template;50800;Outline Agreement Performance;4;;Normal
+table;5025880;Sales-Budget-Changing Log;90000;Job No. Filter;20;;FlowField
+table;5025881;Job Payment Planning Entry;90000;Job No. Filter;20;;FlowField
+table;5025884;Job Team Setup;50000;Resource Group Code;20;;Normal
+table;5025884;Job Team Setup;50001;Resource Group Name;50;;FlowField
+table;5025884;Job Team Setup;90000;Job No. Filter;20;;FlowField
+table;5025886;PSA Job Budget Line Template;50000;Purchase By Vendor;20;;Normal
+table;5025886;PSA Job Budget Line Template;50001;Direct Unit Cost (LCY);12;;Normal
+table;5025886;PSA Job Budget Line Template;50050;Budget Calculation;4;;Normal
+table;5025886;PSA Job Budget Line Template;50610;Effort Type Code;20;;Normal
+table;5025887;Inv. Suggestion Message;90000;Job No. Filter;20;;FlowField
+table;5025889;Budget Line Task Link;90000;Job No. Filter;20;;FlowField
+table;5025890;HR Cockpit Setup;50000;Use No. from Employee/Vendor;4;;Normal
+table;5025890;HR Cockpit Setup;50001;Use No. from Employee/Res.;4;;Normal
+table;5025890;HR Cockpit Setup;50610;Default Effort Type Code;20;;Normal
+table;5025891;HR Cockpit;50000;Create aWF Employee;4;;Normal
+table;5025891;HR Cockpit;50001;aWF Employee No.;50;;Normal
+table;5025891;HR Cockpit;50002;Company Location Code;20;;Normal
+table;5025891;HR Cockpit;50010;Vendor Background Release;4;;Normal
+table;5025891;HR Cockpit;50100;Employee Type;4;Internal,External;Normal
+table;5025891;HR Cockpit;50110;Administration Project No.;20;;Normal
+table;5025891;HR Cockpit;50111;E-Mail Purchaser/Salespers.;100;;Normal
+table;5025891;HR Cockpit;50610;Effort Type Code;20;;Normal
+table;5025895;PSP Line Milestone Link;90000;Job No. Filter;20;;FlowField
+table;5025900;PSP Line Skill;90000;Job No. Filter;20;;FlowField
+table;5025906;Budget Overview;90000;Job No. Filter;20;;FlowField
+table;5025920;Job Document Header;50000;Purchaser Code;20;;Normal
+table;5025920;Job Document Header;50001;Your order;20;;Normal
+table;5025920;Job Document Header;50002;Order No.;20;;Normal
+table;5025920;Job Document Header;50003;Total Gross Weight;12;;FlowField
+table;5025920;Job Document Header;50004;Shipping Contact;100;;Normal
+table;5025920;Job Document Header;50010;Ship-to Contact No.;20;;Normal
+table;5025920;Job Document Header;90000;Job No. Filter;20;;FlowField
+table;5025921;Job Document Line;50003;Total Gross Weight;12;;Normal
+table;5025921;Job Document Line;90000;Job No. Filter;20;;FlowField
+table;5025923;Posted Job Document Header;50000;Purchaser Code;20;;Normal
+table;5025923;Posted Job Document Header;50001;Your order;20;;Normal
+table;5025923;Posted Job Document Header;50002;Order No.;20;;Normal
+table;5025923;Posted Job Document Header;50003;Total Gross Weight;12;;FlowField
+table;5025923;Posted Job Document Header;50004;Shipping Contact;100;;Normal
+table;5025923;Posted Job Document Header;50010;Ship-to Contact No.;20;;Normal
+table;5025923;Posted Job Document Header;90000;Job No. Filter;20;;FlowField
+table;5025924;Posted Job Document Line;50003;Total Gross Weight;12;;Normal
+table;5025924;Posted Job Document Line;90000;Job No. Filter;20;;FlowField
+table;5025969;Purchase Line Job Split Line;90000;Job No. Filter;20;;FlowField
+table;5025970;Post. Purch. L. Job Split Line;90000;Job No. Filter;20;;FlowField
+table;5025975;Job Analysis View Entry;90000;Job No. Filter;20;;FlowField
+table;5025976;Job Analysis View Budget Entry;90000;Job No. Filter;20;;FlowField
+table;5025985;Evaluation Template;50000;Show in Job Evaluation;4;;Normal
+table;5025985;Evaluation Template;50610;Addition Type;4;Normal,Level 1,Administration,Sales,Risk,Interest,Level 2,Total With Level 2;Normal
+table;5025986;Job Evaluation Template Header;50000;Responsibility Center;10;;FlowField
+table;5025986;Job Evaluation Template Header;50600;Job Description;100;;FlowField
+table;5025986;Job Evaluation Template Header;50601;Value 1;12;;Normal
+table;5025986;Job Evaluation Template Header;50602;Value 2;12;;Normal
+table;5025986;Job Evaluation Template Header;50603;Value 3;12;;Normal
+table;5025986;Job Evaluation Template Header;50604;Value 4;12;;Normal
+table;5025986;Job Evaluation Template Header;50605;Value 5;12;;Normal
+table;5025986;Job Evaluation Template Header;50606;Value 6;12;;Normal
+table;5025986;Job Evaluation Template Header;50607;Value 7;12;;Normal
+table;5025986;Job Evaluation Template Header;50608;Value 8;12;;Normal
+table;5025986;Job Evaluation Template Header;50609;Value 9;12;;Normal
+table;5025986;Job Evaluation Template Header;50610;Value 10;12;;Normal
+table;5025986;Job Evaluation Template Header;50611;Value Type 1;20;;Normal
+table;5025986;Job Evaluation Template Header;50612;Value Type 2;20;;Normal
+table;5025986;Job Evaluation Template Header;50613;Value Type 3;20;;Normal
+table;5025986;Job Evaluation Template Header;50614;Value Type 4;20;;Normal
+table;5025986;Job Evaluation Template Header;50615;Value Type 5;20;;Normal
+table;5025986;Job Evaluation Template Header;50616;Value Type 6;20;;Normal
+table;5025986;Job Evaluation Template Header;50617;Value Type 7;20;;Normal
+table;5025986;Job Evaluation Template Header;50618;Value Type 8;20;;Normal
+table;5025986;Job Evaluation Template Header;50619;Value Type 9;20;;Normal
+table;5025986;Job Evaluation Template Header;50620;Value Type 10;20;;Normal
+table;5025986;Job Evaluation Template Header;90000;Job No. Filter;20;;FlowField
+table;5025987;Job Evaluation Template Line;50610;Addition Type;4;Normal,Level 1,Administration,Sales,Risk,Interest,Level 2,Total With Level 2;Normal
+table;5025987;Job Evaluation Template Line;90000;Job No. Filter;20;;FlowField
+table;5025989;Posted Job Eval. Templ. Header;50000;Responsibility Center;10;;FlowField
+table;5025989;Posted Job Eval. Templ. Header;50600;Job Description;100;;FlowField
+table;5025989;Posted Job Eval. Templ. Header;50601;Value 1;12;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50602;Value 2;12;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50603;Value 3;12;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50604;Value 4;12;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50605;Value 5;12;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50606;Value 6;12;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50607;Value 7;12;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50608;Value 8;12;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50609;Value 9;12;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50610;Value 10;12;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50611;Value Type 1;20;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50612;Value Type 2;20;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50613;Value Type 3;20;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50614;Value Type 4;20;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50615;Value Type 5;20;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50616;Value Type 6;20;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50617;Value Type 7;20;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50618;Value Type 8;20;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50619;Value Type 9;20;;Normal
+table;5025989;Posted Job Eval. Templ. Header;50620;Value Type 10;20;;Normal
+table;5025989;Posted Job Eval. Templ. Header;90000;Job No. Filter;20;;FlowField
+table;5025990;Posted Job Eval. Template Line;50610;Addition Type;4;Normal,Level 1,Administration,Sales,Risk,Interest,Level 2,Total With Level 2;Normal
+table;5025990;Posted Job Eval. Template Line;90000;Job No. Filter;20;;FlowField
+table;5025991;G/L Integration Code;50600;Show in Evaluation Template;4;;Normal
+table;5025991;G/L Integration Code;50601;Evaluation after Cl. Invoice;4;;Normal
+table;5025991;G/L Integration Code;50610;Print in Job Reporting;4;;Normal
+table;5025991;G/L Integration Code;50611;Text for Job Reporting;50;;Normal
+table;5025991;G/L Integration Code;50612;Job Reporting Order;4;;Normal
+table;5025995;My Job-Budget ToDos;90000;Job No. Filter;20;;FlowField
+table;5026100;Job Forecast Header;50000;Degree of Completion;4;;Normal
+table;5026100;Job Forecast Header;50001;Project Phase;50;;Normal
+table;5026100;Job Forecast Header;50002;Status Summary;250;;Normal
+table;5026100;Job Forecast Header;50005;Budget Status;4;green,yellow,red;Normal
+table;5026100;Job Forecast Header;50006;Appointment Status;4;green,yellow,red;Normal
+table;5026100;Job Forecast Header;50007;Quality Status;4;green,yellow,red;Normal
+table;5026100;Job Forecast Header;50008;Resource Status;4;green,yellow,red;Normal
+table;5026100;Job Forecast Header;50009;Risk Status;4;green,yellow,red;Normal
+table;5026100;Job Forecast Header;50010;Acceptance Date;4;;Normal
+table;5026100;Job Forecast Header;50600;Job Responsibility Center;10;;Normal
+table;5026100;Job Forecast Header;50601;Job Person Responsible;20;;Normal
+table;5026100;Job Forecast Header;50602;Job Responsible Name;100;;FlowField
+table;5026100;Job Forecast Header;50603;Job Person Responsible Subst.;20;;Normal
+table;5026100;Job Forecast Header;50604;Job Responsible Subst. Name;100;;FlowField
+table;5026100;Job Forecast Header;90000;Job No. Filter;20;;FlowField
+table;5026101;Job Forecast Line;50001;Shortcut Dimension 1 Code;20;;Normal
+table;5026101;Job Forecast Line;50002;Shortcut Dimension 2 Code;20;;Normal
+table;5026101;Job Forecast Line;50500;FC Overhead Level 1 (LCY);12;;Normal
+table;5026101;Job Forecast Line;50501;FC Overhead Level 2 (LCY);12;;Normal
+table;5026101;Job Forecast Line;50502;FC Administration Oh. (LCY);12;;Normal
+table;5026101;Job Forecast Line;50503;FC Sales Overhead (LCY);12;;Normal
+table;5026101;Job Forecast Line;50504;FC Risk Overhead (LCY);12;;Normal
+table;5026101;Job Forecast Line;50505;FC Interest Overhead (LCY);12;;Normal
+table;5026101;Job Forecast Line;50509;FC Total Cost with Oh. (LCY);12;;Normal
+table;5026101;Job Forecast Line;50510;FC DL Overhead Level 1 (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50511;FC DL Overhead Level 2 (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50512;FC DL Administr. Oh. (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50513;FC DL Sales Overhead (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50514;FC DL Risk Overhead (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50515;FC DL Interest Overhead (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50519;FC DL Total Cost w. Oh. (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50520;Usg. Overhead Level 1 (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50521;Usg. Overhead Level 2 (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50522;Usg. Administration Oh. (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50523;Usg. Sales Overhead (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50524;Usg. Risk Overhead (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50525;Usg. Interest Overhead (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50529;Usg. Total Cost with Oh. (LCY);12;;FlowField
+table;5026101;Job Forecast Line;50601;Job Account No.;20;;Normal
+table;5026101;Job Forecast Line;50602;Sales Job Account No.;20;;Normal
+table;5026101;Job Forecast Line;50610;Effort Range Code;20;;Normal
+table;5026101;Job Forecast Line;90000;Job No. Filter;20;;FlowField
+table;5026102;FC Hist. Data;50500;Overhead Level 1 (LCY);12;;Normal
+table;5026102;FC Hist. Data;50501;Overhead Level 2 (LCY);12;;Normal
+table;5026102;FC Hist. Data;50502;Administration Overhead (LCY);12;;Normal
+table;5026102;FC Hist. Data;50503;Sales Overhead (LCY);12;;Normal
+table;5026102;FC Hist. Data;50504;Risk Overhead (LCY);12;;Normal
+table;5026102;FC Hist. Data;50505;Interest Overhead (LCY);12;;Normal
+table;5026102;FC Hist. Data;50509;Total Cost with Overhead (LCY);12;;Normal
+table;5026102;FC Hist. Data;50600;Job Forecast Detail Line No.;4;;Normal
+table;5026102;FC Hist. Data;50601;Budget Line No.;4;;Normal
+table;5026102;FC Hist. Data;90000;Job No. Filter;20;;FlowField
+table;5026105;Job with Budget To-do;90000;Job No. Filter;20;;FlowField
+table;5026106;PSP-Job Budget To-do Overview;90000;Job No. Filter;20;;FlowField
+table;5026202;Interface :project TempVision;90000;Job No. Filter;20;;FlowField
+table;5026205;Calendar Code Setup;50200;SAP Region Code;10;;Normal
+table;5026230;Job Evaluation Entry;50000;Responsibility Center;10;;FlowField
+table;5026230;Job Evaluation Entry;90000;Job No. Filter;20;;FlowField
+table;5026232;Job Evaluation Jnl Line;90000;Job No. Filter;20;;FlowField
+table;5026236;Job Evaluation Line;90000;Job No. Filter;20;;FlowField
+table;5026237;Job Evaluation Book;50000;Responsibility Center;10;;FlowField
+table;5026237;Job Evaluation Book;90000;Job No. Filter;20;;FlowField
+table;5026243;ZDE-Line;90000;Job No. Filter;20;;FlowField
+table;5026244;ZDE-Header;90000;Job No. Filter;20;;FlowField
+table;5026246;Post. ZDE-Line;90000;Job No. Filter;20;;FlowField
+table;5026247;Post. ZDE-Header;90000;Job No. Filter;20;;FlowField
+table;5026260;PSP Job Text Line;90000;Job No. Filter;20;;FlowField
+table;5026261;PSA Job Budget Line;50000;Customer Reference;30;;Normal
+table;5026261;PSA Job Budget Line;50001;Ship-to Vendor No.;20;;Normal
+table;5026261;PSA Job Budget Line;50002;Ship-to Vendor Address;10;;Normal
+table;5026261;PSA Job Budget Line;50003;Ship-to Customer No.;20;;Normal
+table;5026261;PSA Job Budget Line;50004;Ship-to Customer Address;10;;Normal
+table;5026261;PSA Job Budget Line;50005;Ship-to Job Address;4;;Normal
+table;5026261;PSA Job Budget Line;50010;Vendor Item No.;30;;Normal
+table;5026261;PSA Job Budget Line;50011;Purchase By Vendor Name;100;;FlowField
+table;5026261;PSA Job Budget Line;50020;Expected Rcpt. Date;4;;Normal
+table;5026261;PSA Job Budget Line;50021;Promised Delivery Date;4;;FlowField
+table;5026261;PSA Job Budget Line;50022;Date Shipped;4;;FlowField
+table;5026261;PSA Job Budget Line;50030;Causer of Demand;50;;Normal
+table;5026261;PSA Job Budget Line;50031;Causer of Demand Name;80;;FlowField
+table;5026261;PSA Job Budget Line;50032;Purch. Order No.;20;;FlowField
+table;5026261;PSA Job Budget Line;50040;EPlan Import;4;;Normal
+table;5026261;PSA Job Budget Line;50050;Budget Calculation;4;;Normal
+table;5026261;PSA Job Budget Line;50051;Supplement Number;20;;Normal
+table;5026261;PSA Job Budget Line;50100;Calc. Unit Cost;12;;Normal
+table;5026261;PSA Job Budget Line;50101;Calc. Quantity;12;;Normal
+table;5026261;PSA Job Budget Line;50102;Calc. Cost Amount;12;;Normal
+table;5026261;PSA Job Budget Line;50500;Budget Overhead Level 1 (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50501;Budget Overhead Level 2 (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50502;Budget Administr. Oh. (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50503;Budget Sales Overhead (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50504;Budget Risk Overhead (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50505;Budget Interest Overhead (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50509;Budget Total Cost w. Oh. (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50510;Usg. Overhead Level 1 (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50511;Usg. Overhead Level 2 (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50512;Usg. Administration Oh. (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50513;Usg. Sales Overhead (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50514;Usg. Risk Overhead (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50515;Usg. Interest Overhead (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50519;Usg. Total Cost with Oh. (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50610;Effort Type Code;20;;Normal
+table;5026261;PSA Job Budget Line;50615;Commitment w. OH Lvl 1 (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;50616;Commitment w. OH Lvl 2 (LCY);12;;FlowField
+table;5026261;PSA Job Budget Line;90000;Job No. Filter;20;;FlowField
+table;5026262;PSA Job Budget Entry;50500;Overhead Level 1 (LCY);12;;Normal
+table;5026262;PSA Job Budget Entry;50501;Overhead Level 2 (LCY);12;;Normal
+table;5026262;PSA Job Budget Entry;50502;Administration Overhead (LCY);12;;Normal
+table;5026262;PSA Job Budget Entry;50503;Sales Overhead (LCY);12;;Normal
+table;5026262;PSA Job Budget Entry;50504;Risk Overhead (LCY);12;;Normal
+table;5026262;PSA Job Budget Entry;50505;Interest Overhead (LCY);12;;Normal
+table;5026262;PSA Job Budget Entry;50509;Total Cost with Overhead (LCY);12;;Normal
+table;5026262;PSA Job Budget Entry;90000;Job No. Filter;20;;FlowField
+table;5026264;PSA Job PSP Line;50000;Customer Reference;30;;Normal
+table;5026264;PSA Job PSP Line;50005;Print Order No. Addition;4;;Normal
+table;5026264;PSA Job PSP Line;50010;Job Decription;100;;FlowField
+table;5026264;PSA Job PSP Line;50020;Differ. Budget Calculation;4;;Normal
+table;5026264;PSA Job PSP Line;50051;Supplement Number;20;;Normal
+table;5026264;PSA Job PSP Line;50100;Calc. Amount;12;;FlowField
+table;5026264;PSA Job PSP Line;50500;PSP Overhead Level 1 (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50501;PSP Overhead Level 2 (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50502;PSP Administration Oh. (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50503;PSP Sales Overhead (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50504;PSP Risk Overhead (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50505;PSP Interest Overhead (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50509;PSP Total Cost with Oh. (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50510;Budget Overhead Level 1 (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50511;Budget Overhead Level 2 (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50512;Budget Administr. Oh. (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50513;Budget Sales Overhead (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50514;Budget Risk Overhead (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50515;Budget Interest Overhead (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50519;Budget Total Cost w. Oh. (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50520;Usg. Overhead Level 1 (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50521;Usg. Overhead Level 2 (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50522;Usg. Administration Oh. (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50523;Usg. Sales Overhead (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50524;Usg. Risk Overhead (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50525;Usg. Interest Overhead (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50529;Usg. Total Cost with Oh. (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50530;FC Overhead Level 1 (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50531;FC Overhead Level 2 (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50532;FC Administration Oh. (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50533;FC Sales Overhead (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50534;FC Risk Overhead (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50535;FC Interest Overhead (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50539;FC Total Cost with Oh. (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50590;Subt.PSP Total Cost w.Oh.(LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50591;SubtBudg. TotalCost w.Oh.(LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50592;Subt.Usg.Total Cost w.Oh.(LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50593;Subt.FC Total Cost w.Oh.(LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50600;Quantity FC;12;;Normal
+table;5026264;PSA Job PSP Line;50601;Total Cost (LCY) FC;12;;Normal
+table;5026264;PSA Job PSP Line;50602;Total Price (LCY) FC;12;;Normal
+table;5026264;PSA Job PSP Line;50605;Subtotal Quantity FC;12;;Normal
+table;5026264;PSA Job PSP Line;50606;Subtotal Total Cost (LCY) FC;12;;Normal
+table;5026264;PSA Job PSP Line;50610;Addendum;4;;Normal
+table;5026264;PSA Job PSP Line;50611;Effort Range Code;20;;Normal
+table;5026264;PSA Job PSP Line;50615;Commitment w. OH Lvl 1 (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50616;Subtotal Commit w. OH L1 (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50617;Commitment w. OH Lvl 2 (LCY);12;;FlowField
+table;5026264;PSA Job PSP Line;50618;Subtotal Commit w. OH L2 (LCY);12;;Normal
+table;5026264;PSA Job PSP Line;50800;Outline Agreement Performance;4;;Normal
+table;5026264;PSA Job PSP Line;50801;Outline Agreement No.;20;;Normal
+table;5026264;PSA Job PSP Line;90000;Job No. Filter;20;;FlowField
+table;5026266;PSA Job PSP-Header;90000;Job No. Filter;20;;FlowField
+table;5026269;Work Package;50000;Work Status;4; ,open,in progress,on hold,finished,checked,canceled;Normal
+table;5026269;Work Package;50001;Add. Order No. Text;20;;Normal
+table;5026269;Work Package;50002;Sales Budget Blocked;4;;Normal
+table;5026269;Work Package;50003;Hierarchy 1;50;;Normal
+table;5026269;Work Package;50004;Hierarchy 2;50;;Normal
+table;5026269;Work Package;50020;Differ. Budget Calculation;4;;Normal
+table;5026269;Work Package;50030;Gen. Prod. Posting Group;20;;Normal
+table;5026269;Work Package;50500;Check Usage On Closing Invoice;4;;Normal
+table;5026269;Work Package;50610;Effort Range Code;20;;Normal
+table;5026269;Work Package;50611;Addendum;4;;Normal
+table;5026272;PSA Job Account Entry;50500;Overhead Level 1 (LCY);12;;Normal
+table;5026272;PSA Job Account Entry;50501;Overhead Level 2 (LCY);12;;Normal
+table;5026272;PSA Job Account Entry;50502;Administration Overhead (LCY);12;;Normal
+table;5026272;PSA Job Account Entry;50503;Sales Overhead (LCY);12;;Normal
+table;5026272;PSA Job Account Entry;50504;Risk Overhead (LCY);12;;Normal
+table;5026272;PSA Job Account Entry;50505;Interest Overhead (LCY);12;;Normal
+table;5026272;PSA Job Account Entry;50509;Total Cost with Overhead (LCY);12;;Normal
+table;5026272;PSA Job Account Entry;90000;Job No. Filter;20;;FlowField
+table;5026274;Compare Budget Line;90000;Job No. Filter;20;;FlowField
+table;5026275;PSP Line Task Link;90000;Job No. Filter;20;;FlowField
+table;5026276;PSA Work-Hour Template;50615;Default Start Time ZDE;4;;Normal
+table;5026276;PSA Work-Hour Template;50616;Default End Time ZDE;4;;Normal
+table;5026281;Invoice Ledger Entry;90000;Job No. Filter;20;;FlowField
+table;5026282;Posted Invoice Ledger Entry;90000;Job No. Filter;20;;FlowField
+table;5026284;Job Contact;90000;Job No. Filter;20;;FlowField
+table;5026296;Purch. Inv. Ledger Entry;90000;Job No. Filter;20;;FlowField
+table;5026297;Post. Purch. Inv. Ledger Entry;90000;Job No. Filter;20;;FlowField
+table;5026298;Time Sheet Posting Log;90000;Job No. Filter;20;;FlowField
+table;5026301;Resource-Job Planning;90000;Job No. Filter;20;;FlowField
+table;5026302;Resource-Job Planning Archive;90000;Job No. Filter;20;;FlowField
+table;5041050;Datev Setup;50001;Adviser No.;4;;Normal
+table;5041050;Datev Setup;50002;Datev Company No.;4;;Normal
+table;5041050;Datev Setup;50003;Name Code;2;;Normal
+table;5041050;Datev Setup;50004;Fiscal Year;4;;Normal
+table;5041050;Datev Setup;50006;Export File Folder;250;;Normal
+table;5041050;Datev Setup;50007;Last Clearing No.;4;;FlowField
+table;5041050;Datev Setup;50008;Last Export of G/L Accounts;4;;FlowField
+table;5041050;Datev Setup;50009;Last Export of Vendors;4;;FlowField
+table;5041050;Datev Setup;50010;Last Export of Customers;4;;FlowField
+table;5041050;Datev Setup;50012;G/L Account Description;4;;Normal
+table;5041050;Datev Setup;50013;Customer Master Data;4;;Normal
+table;5041050;Datev Setup;50014;Vendor Master Data;4;;Normal
+table;5041050;Datev Setup;50015;G/L Entry Postings;4;;Normal
+table;5041050;Datev Setup;50016;Customer Master Data From Date;4;;Normal
+table;5041050;Datev Setup;50017;Vendor Master Data From Date;4;;Normal
+table;5041050;Datev Setup;50019;Advisor Name;9;;Normal
+table;5041050;Datev Setup;50020;Length of Datev Account Nos.;1;;Normal
+table;5041050;Datev Setup;50021;Check Length of Account Nos.;4;;Normal
+table;5041050;Datev Setup;50022;Use Ext. Doc. No. on Sales;4;;Normal
+table;5041050;Datev Setup;50023;Use Ext. Doc. No. on Purch.;4;;Normal
+table;5041050;Datev Setup;50024;Suspense Account No.;20;;Normal
+table;5041050;Datev Setup;50025;Use Foreign Currency;4;;Normal
+table;5041050;Datev Setup;50026;Summarize Postings;4;;Normal
+table;5041050;Datev Setup;50027;Use Appl. Doc. Nos. (Payment);4;;Normal
+table;5041050;Datev Setup;50028;Balance Only;4;;Normal
+table;5041050;Datev Setup;50029;Suspense Acc. No. Balance Exp.;20;;Normal
+table;5041050;Datev Setup;50030;Date Filter;4;;FlowFilter
+table;5041050;Datev Setup;50031;From Posting Date;4;;Normal
+table;5041050;Datev Setup;50032;To Posting Date;4;;Normal
+table;5041050;Datev Setup;50033;Avoid Document Split;4;;Normal
+table;5041050;Datev Setup;50034;Set Due Date Customer;4;as posted,corrected,do not use;Normal
+table;5041050;Datev Setup;50035;Document No. Filter;20;;FlowFilter
+table;5041050;Datev Setup;50036;From Document No.;20;;Normal
+table;5041050;Datev Setup;50037;To Document No.;20;;Normal
+table;5041050;Datev Setup;50038;Use Susp. Account Bal. Export;4;No,Postings without document type,Allways;Normal
+table;5041050;Datev Setup;50039;Closing Date;4;;Normal
+table;5041050;Datev Setup;50040;Default Vendor No.;20;;Normal
+table;5041050;Datev Setup;50041;Default Customer No.;20;;Normal
+table;5041050;Datev Setup;50042;Document Date Filter;4;;FlowFilter
+table;5041050;Datev Setup;50043;From Document Date;4;;Normal
+table;5041050;Datev Setup;50044;To Document Date;4;;Normal
+table;5041050;Datev Setup;50045;Dimension 1 Code;20;;Normal
+table;5041050;Datev Setup;50046;Dimension 2 Code;20;;Normal
+table;5041050;Datev Setup;50047;Do not Modify G/L Entries;4;;Normal
+table;5041050;Datev Setup;50048;Export Cost Quantities;4;;Normal
+table;5041050;Datev Setup;50049;Acc. Received Prepayments;20;;Normal
+table;5041050;Datev Setup;50050;G/L Entries Debit Amount;12;;FlowField
+table;5041050;Datev Setup;50051;G/L Entries Credit Amount;12;;FlowField
+table;5041050;Datev Setup;50052;Not exported G/L Entries;4;;FlowField
+table;5041050;Datev Setup;50053;Start Report for Master Data;4;;Normal
+table;5041050;Datev Setup;50054;Start Report Name;40;;FlowField
+table;5041050;Datev Setup;50055;Import Data Type;4;Postings + Master Data,Postings,Master Data;Normal
+table;5041050;Datev Setup;50056;Without Carry-Forward Accounts;4;;Normal
+table;5041050;Datev Setup;50057;Invoices/Credit Memos Only;4;;Normal
+table;5041050;Datev Setup;50058;Only Source Codes;4;All,Purchase,Sale,Purchase+Sale,Exclude Inventory Post Cost,Individual;Normal
+table;5041050;Datev Setup;50059;Document Type Filter;4; ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund;FlowFilter
+table;5041050;Datev Setup;50060;Source Code Filter;10;;FlowFilter
+table;5041050;Datev Setup;50061;Due Date Type Customer;4;Due Date,Discount Date;Normal
+table;5041050;Datev Setup;50062;Balances Export;4;No,Include Closed and Open Items,Only Open Items included,Only Closed Items included;Normal
+table;5041050;Datev Setup;50090;Add. Info Type;4;;Normal
+table;5041050;Datev Setup;50091;Add. Info Description;4;;Normal
+table;5041050;Datev Setup;50092;Add. Info Type Name;50;;Normal
+table;5041050;Datev Setup;50093;Add. Info Description Name;50;;Normal
+table;5041050;Datev Setup;50094;Report Gen. Journ. - Test Imp.;4;;Normal
+table;5041050;Datev Setup;50095;Report Gen. Journal Net Change;4;;Normal
+table;5041050;Datev Setup;50096;Use Susp. Acc. Acc. eq. BalAcc;4;;Normal
+table;5041050;Datev Setup;50100;Skip Step;4;;Normal
+table;5041050;Datev Setup;50101;XML Testfile Export Folder;250;;Normal
+table;5041050;Datev Setup;60000;LODAS Import File;250;;Normal
+table;5041050;Datev Setup;60001;LODAS Journal Template Name;10;;Normal
+table;5041050;Datev Setup;60002;LODAS Journal Batch Name;10;;Normal
+table;5041051;Datev Clearing;50000;Cancelled;4;;Normal
+table;5048758;Order Flow Entry;90000;Job No. Filter;20;;FlowField
+table;5048765;Document Text Translation;50000;Footer Text Left 5;100;;Normal
+table;5048765;Document Text Translation;50001;Footer Text Left 6;100;;Normal
+table;5048765;Document Text Translation;50002;Footer Text Left 7;100;;Normal
+table;5048765;Document Text Translation;50003;Footer Text Right 5;150;;Normal
+table;5048765;Document Text Translation;50004;Footer Text Right 6;150;;Normal
+table;5048765;Document Text Translation;50005;Footer Text Right 7;150;;Normal
+table;5048765;Document Text Translation;50006;Footer Text Center 1;50;;Normal
+table;5048765;Document Text Translation;50007;Footer Text Center 2;50;;Normal
+table;5048765;Document Text Translation;50008;Footer Text Center 3;50;;Normal
+table;5048765;Document Text Translation;50009;Footer Text Center 4;50;;Normal
+table;5048765;Document Text Translation;50010;Footer Text Center 5;50;;Normal
+table;5048765;Document Text Translation;50011;Footer Text Center 6;50;;Normal
+table;5048765;Document Text Translation;50012;Footer Text Center 7;60;;Normal
+table;5048882;Commission Rate;50000;Job Commission;4;;Normal
+table;5048883;Commission Entry;50000;Job Commission;4;;Normal
+table;5048883;Commission Entry;50001;Job No.;20;;Normal
+table;5048883;Commission Entry;50002;Job Ledger Entry No.;4;;Normal
+table;5048883;Commission Entry;50003;Job Postings Allowed Until;4;;Normal
+table;5048885;Commission Journal Line;50000;Job Commission;4;;Normal
+table;5048885;Commission Journal Line;50001;Job No.;20;;Normal
+table;5048885;Commission Journal Line;50002;Job Ledger Entry No.;4;;Normal
+table;5048885;Commission Journal Line;50003;Job Postings Allowed Until;4;;Normal
+table;5050253;CRK Setup;50000;Daily Total;12;;Normal
+table;5050253;CRK Setup;50001;Voucher Type Lodging fix rate;20;;Normal
+table;5050253;CRK Setup;50002;Voucher Type Lodging taxable;20;;Normal
+table;5050253;CRK Setup;50003;Voucher Type Lodging taxed;20;;Normal
+table;5050253;CRK Setup;50004;Travel-Type Freileitung;20;;Normal
+table;5050253;CRK Setup;50005;Daily Total 2;12;;Normal
+table;5050253;CRK Setup;50006;Vouch. Type Lodging fix rate 2;20;;Normal
+table;5050253;CRK Setup;50007;Voucher Type Lodging taxable 2;20;;Normal
+table;5050253;CRK Setup;50008;Voucher Type Lodging taxed 2;20;;Normal
+table;5050254;CRK Account;95000;Barcode;30;;Normal
+table;5050254;CRK Account;95001;Archived in ECM;4;;Normal
+table;5050255;CRK Part Account;95000;Barcode;30;;Normal
+table;5050264;CRK Posted Account;95000;Barcode;30;;Normal
+table;5050265;CRK Posted Part Account;95000;Barcode;30;;Normal
+table;5050278;CRK Day Table;50000;Lodging fix rate;12;;Normal
+table;5050278;CRK Day Table;50001;Lodging fix rate taxable;12;;Normal
+table;5050278;CRK Day Table;50002;Lodging fix rate taxed;12;;Normal
+table;5056262;Employee Field Line/T;50000;Agiles Substitute No.;20;;FlowField
+table;5056262;Employee Field Line/T;50001;Agiles Subtitute Name;80;;FlowField
+table;5056321;Absent Time Application/T;50000;Agiles Substitute No.;20;;Normal
+table;5056321;Absent Time Application/T;50001;Agiles Substitute Name;80;;FlowField
+table;5056443;TempVision Setup Vol.3/T;50000;H™R/DATEVConsultantNo;20;;Normal
+table;5056443;TempVision Setup Vol.3/T;50001;H™R/DATEVCompanyNo;20;;Normal
+table;5056443;TempVision Setup Vol.3/T;50010;H™R/PubHolApproval;4;;Normal
+table;5056443;TempVision Setup Vol.3/T;50011;H™R/TAClassIndividual;4; ,Time Account 1,Time Account 2,Time Account 3,Time Account 4,Time Account 5,Time Account 6,Time Account 7,Time Account 8,Time Account 9,Time Account 10;Normal
+table;5056443;TempVision Setup Vol.3/T;50020;GE/Export Agiles;4;;Normal
+table;5056443;TempVision Setup Vol.3/T;50021;GE/Agiles Superior;4;;Normal
+table;5127906;aWF - Temporary Attach. Doc.;90001;User ID;50;;Normal
+table;5127906;aWF - Temporary Attach. Doc.;90002;Entry No.;4;;Normal
+table;5127906;aWF - Temporary Attach. Doc.;90010;Description;50;;Normal
+table;5128004;aWF - To-do Template;50000;E-Mail Subject;100;;Normal
+table;5128004;aWF - To-do Template;50001;Show in Notes;4;;Normal
+table;5128012;aWF - Workflow Comment Line;50000;Show in Notes;4;;Normal
+table;5128017;aWF - Time of Absence;50000;Replacement by;20;;Normal
+table;5128017;aWF - Time of Absence;50001;Manually Changed;4;;Normal
+table;5128047;aWF - Decision Option Value;50000;Mandatory Comment;4;;Normal
+table;5157885;OPP G/L Account Mapping;90000;Job No. Filter;20;;FlowField
+table;5157886;OPP G/L Entry Buffer;90000;Job No. Filter;20;;FlowField
+table;5157897;OPP Payment Proposal Line;50000;Guarantee Statement No.;20;;FlowField
+table;5157897;OPP Payment Proposal Line;50001;Guarantee Statement Status;4; ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged);FlowField
+table;5157940;OPP CH Payment Setup;50005;ESR Kunden-ID CHF;6;;Normal
+table;5157940;OPP CH Payment Setup;50006;ESR Teilnehmernr. CHF;11;;Normal
+table;5157940;OPP CH Payment Setup;50007;ESR Bankort;30;;Normal
+table;5157940;OPP CH Payment Setup;50008;ESR Bankname;30;;Normal
+table;5157940;OPP CH Payment Setup;50009;Oberer Rand;4;;Normal
+table;5157940;OPP CH Payment Setup;50010;Version QR Code Specification;9;;Normal
+table;5157940;OPP CH Payment Setup;50011;QR IBAN / ESR IBAN;50;;Normal
+table;5157940;OPP CH Payment Setup;50012;IBAN;50;;Normal
+table;5157940;OPP CH Payment Setup;50013;ESR Kunden-ID EUR;6;;Normal
+table;5157940;OPP CH Payment Setup;50014;ESR Teilnehmernr. EUR;11;;Normal
+table;5157940;OPP CH Payment Setup;50015;Last Used Reference No.;8;;Normal
+table;5157940;OPP CH Payment Setup;50016;Swiss-Cross;8;;Normal
+table;5157940;OPP CH Payment Setup;50017;Calc QR-Ref. like ESR-Ref.;4;;Normal
+table;5157940;OPP CH Payment Setup;50018;Default Reference Type;20;;Normal
+table;5157940;OPP CH Payment Setup;60000;BCC ID SIX;10;;Normal
+table;5157940;OPP CH Payment Setup;60001;DTA LSV Test;4;;Normal
+table;5157940;OPP CH Payment Setup;60002;ID Invoicing Party PostFinance;17;;Normal
+table;5408911;ECMBridge Setup;50000;EDI Purchase Shipment Nos.;10;;Normal
+table;5408911;ECMBridge Setup;50001;EDI Purchase Invoice Nos.;10;;Normal
+table;5408911;ECMBridge Setup;50002;Export Posted Sales Shipment;4;;Normal
+table;5408911;ECMBridge Setup;50003;Export Posted Sales Invoice;4;;Normal
+table;5408911;ECMBridge Setup;50004;Export Post. Sales Cr. Memo;4;;Normal
+table;5408911;ECMBridge Setup;50005;Export Posted Purch. Invoice;4;;Normal
+table;5408911;ECMBridge Setup;50006;Export Issued Reminders;4;;Normal
+table;5408911;ECMBridge Setup;50007;NAV Authentication Simple;4;;Normal
+table;5408911;ECMBridge Setup;50008;NAV Authentication Simple User;50;;Normal
+table;5408911;ECMBridge Setup;50014;FieldMapInvLedgerEntriesQry;4;;Normal
+table;5408911;ECMBridge Setup;61102;FieldMappingEDIFiles;4;;Normal
+table;5408911;ECMBridge Setup;61103;ArchiveEDIFiles;4;;Normal
+table;5408911;ECMBridge Setup;95000;FieldMapInvLedgerEntries;4;;Normal
+table;5408911;ECMBridge Setup;95001;Archive Post. Ledg. Entries;4;;Normal
+table;5408911;ECMBridge Setup;95002;Barcode Travel Document;10;;Normal
+table;5408911;ECMBridge Setup;95003;FieldMapInvIncDoc;4;;Normal
+table;5408911;ECMBridge Setup;95004;FieldMapCrMemoIncDoc;4;;Normal
+table;5408911;ECMBridge Setup;95005;FieldMapPurchInvPosting;4;;Normal
+table;5408911;ECMBridge Setup;95006;FieldMapPurchCrMemoPosting;4;;Normal
+table;5408911;ECMBridge Setup;95007;FieldMapCustBarFlag;4;;Normal
+table;5408911;ECMBridge Setup;95008;FieldMapVendorBarFlag;4;;Normal
+table;5408911;ECMBridge Setup;95009;FieldMapPurchPDFInvPosting;4;;Normal
+table;5408911;ECMBridge Setup;95010;FieldMapPurchPDFCMPosting;4;;Normal
+table;5408911;ECMBridge Setup;95011;FieldMapPurchPDFInvPosting2;4;;Normal
+table;5408911;ECMBridge Setup;95012;FieldMapPurchPDFCMPosting2;4;;Normal
+table;5408911;ECMBridge Setup;95013;FieldMapAdvPlanContract;4;;Normal
+table;5408911;ECMBridge Setup;95014;FieldMapAdvPlanInvoice;4;;Normal
+table;5408911;ECMBridge Setup;95015;FieldMapGlobalSearch;4;;Normal
+table;5488131;Pseudo Item Purchase Price;50001;Last UserID Modified;50;;Normal
+table;5488131;Pseudo Item Purchase Price;50002;Last Date Modified;4;;Normal
+table;5488131;Pseudo Item Purchase Price;50003;Creation UserID;50;;Normal
+table;5488131;Pseudo Item Purchase Price;50004;Creation Date;4;;Normal
+table;5488131;Pseudo Item Purchase Price;50005;Description;100;;FlowField
+table;5488131;Pseudo Item Purchase Price;50006;Vendor Name;100;;FlowField
+table;5488131;Pseudo Item Purchase Price;50007;Vendor Item No.;20;;Normal
+table;5488137;Archived Order Quote Line;50000;Order No.;20;;Normal
+table;6085573;CDC Document Capture Setup;50000;Fieldmapping Guar. Cust.;4;;Normal
+table;6085573;CDC Document Capture Setup;50001;Fieldmapping Guar. Vend.;4;;Normal
+table;6085573;CDC Document Capture Setup;75001;Multi-Line Recognition Mode;4; ,Manually,Comfort;Normal
+table;6085573;CDC Document Capture Setup;75010;Multi-Line Wizard Example 1;8;;Normal
+table;6085573;CDC Document Capture Setup;75011;Multi-Line Wizard Example 2;8;;Normal
+table;6085573;CDC Document Capture Setup;75012;Multi-Line Wizard Example 3;8;;Normal
+table;6085573;CDC Document Capture Setup;75013;Multi-Line Wizard Example 4;8;;Normal
+table;6085575;CDC Document Category;50000;Document Type;4;Default,Order Confirmation;Normal
+table;6085575;CDC Document Category;50001;Fieldmapping for ECM;4;;Normal
+table;6085579;CDC Template;50000;Arch. Order on Register;4;;Normal
+table;6085579;CDC Template;50001;Hint for unmatched order lines;4;Warning,Error,No Hint;Normal
+table;6085579;CDC Template;50002;Update Order Lines on Reg.;4;;Normal
+table;6085579;CDC Template;50003;Transfer Prices to Order Lines;4;;Normal
+table;6085579;CDC Template;50004;Transfer Qty. from Order Conf.;4;;Normal
+table;6085579;CDC Template;75770;Update Adv. Plan on Register;4;;Normal
+table;6085579;CDC Template;75771;Allow Create Adv. Entry;4;;Normal
+table;6085580;CDC Template Field;50000;Compare with Header Field No.;4;;Normal
+table;6085580;CDC Template Field;50001;Compare with Line Field No.;4;;Normal
+table;6085580;CDC Template Field;50002;Tolerance allowed - Absolute;12;;Normal
+table;6085580;CDC Template Field;50003;Tolerance allowed - Percentage;12;;Normal
+table;6085580;CDC Template Field;50004;Tolerance allowed - Date forw.;32;;Normal
+table;6085580;CDC Template Field;50005;Tolerance allowed - Date back.;32;;Normal
+table;6085580;CDC Template Field;50006;Calendar Week Conversion;4; ,First Weekday,First Workday,Last Weekday,Last Workday;Normal
+table;6085580;CDC Template Field;50007;Calendar Week Specification;4;First CW then Year,First Year then CW;Normal
+table;6085580;CDC Template Field;75000;Multiline Field;4;;Normal
+table;6085580;CDC Template Field;75001;Multiline Reference Field;20;;Normal
+table;6085580;CDC Template Field;75002;Multiline Offset Left;4;;Normal
+table;6085580;CDC Template Field;75003;Multiline Offset Right;4;;Normal
+table;6085580;CDC Template Field;75004;Multiline Offset Top;4;;Normal
+table;6085580;CDC Template Field;75005;Multiline Offset Bottom;4;;Normal
+table;6085580;CDC Template Field;75006;Multiline Variable Height;4; ,Above Main Line,Below Main Line;Normal
+table;6085580;CDC Template Field;75007;Multiline across Positions;4;;Normal
+table;6085580;CDC Template Field;75008;Multiline has separate Caption;4;;Normal
+table;6085580;CDC Template Field;75009;Multiline Caption Offset Left;4;;Normal
+table;6085580;CDC Template Field;75010;Multiline Caption Offset Right;4;;Normal
+table;6085580;CDC Template Field;75011;Multiline Caption Offset Top;4;;Normal
+table;6085580;CDC Template Field;75012;Multiline Caption Offset Botm.;4;;Normal
+table;6085599;CDC Temp. Document Page;50000;E-Mail Date;8;;FlowField
+table;6085599;CDC Temp. Document Page;50001;E-Mail Subject;200;;FlowField
+table;6085700;CDC Purch. Doc. Match;50000;Document Type;4;Default,Order Confirmation;Normal
+table;99000771;Production BOM Header;50000;Total Cost Amount;12;;FlowField
+table;99000771;Production BOM Header;50001;Total Weight;12;;FlowField
+table;99000772;Production BOM Line;50000;Unit Cost;12;;Normal
+table;99000772;Production BOM Line;50001;Cost Amount;12;;Normal
+table;99000772;Production BOM Line;50002;Net Weight;12;;Normal
+table;99000772;Production BOM Line;50003;Total Weight;12;;Normal
+table;99000772;Production BOM Line;50004;Direct Unit Cost;12;;FlowField
+table;99000772;Production BOM Line;50005;Gross Weight;12;;Normal
+table;99000772;Production BOM Line;50006;Total Gross Weight;12;;Normal

@@ -1,0 +1,20 @@
+pageextension 50248 HISpageextension50248 extends "Post. ZDE-Card"
+{
+    // #1..26
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-11-25  stw     85           Hide Reason Absence
+    layout
+    {
+        modify("Reason Absence Code")
+        {
+            Description = 'KVS Visible FALSe';
+            Visible = false;
+        }
+    }
+}
+

@@ -1,0 +1,51 @@
+pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
+{
+    // #1..42
+    // 
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS140  2020-12-01  DAKO    HIS140       New Action "New Audit"
+    // 002 HIS248  2021-05-04  DAKO    200049949    New Field "Posting Description"
+    // 003 HIS277  2021-06-15  DAKO    200052109    New Field "Your Reference"
+    layout
+    {
+        addafter("Posting Date")
+        {
+            field("HISPosting Description"; "Posting Description")
+            {
+                Description = 'HIS New';
+                Visible = false;
+            }
+            field("HISYour Reference"; "Your Reference")
+            {
+                Description = 'HIS New';
+            }
+        }
+    }
+    actions
+    {
+        addafter("C&ommission Entries")
+        {
+            action("HISNew Audit")
+            {
+                Caption = 'New Audit';
+                Description = 'HIS New';
+                Image = Answers;
+
+                trigger OnAction()
+                var
+                    HisMgt: Codeunit "HIS Management";
+                begin
+                    // HIS140.DAKO++
+                    HisMgt.CreateAudit(2 /*Customer*/, "Sell-to Customer No.", 6 /*Posted Sales Invoice*/, "No.", '');
+                    // HIS140.DAKO--
+
+                end;
+            }
+        }
+    }
+}
+

@@ -1,0 +1,170 @@
+table 50033 "HISJob Budget Change Log"
+{
+    Caption = 'Job Budget Change Log';
+
+    fields
+    {
+        field(1; "Entry No."; Integer)
+        {
+            AutoIncrement = true;
+            Caption = 'Entry No.';
+        }
+        field(2; "Date"; Date)
+        {
+            Caption = 'Date';
+        }
+        field(3; "Job No."; Code[20])
+        {
+            Caption = 'Job No.';
+            TableRelation = Job."No.";
+        }
+        field(4; "Version No."; Code[20])
+        {
+            Caption = 'Version No.';
+        }
+        field(5; "Work Package Code"; Code[70])
+        {
+            Caption = 'Work Package Code';
+            TableRelation = "KVSPSAWork Package".Code WHERE(Code = FIELD("Work Package Code"));
+        }
+        field(6; "Line No."; Integer)
+        {
+            Caption = 'Line No.';
+        }
+        field(7; "Starting Date"; Date)
+        {
+            Caption = 'Starting Date';
+        }
+        field(8; Description; Text[100])
+        {
+            Caption = 'Description';
+        }
+        field(9; "Total Price (LCY)"; Decimal)
+        {
+            Caption = 'Total Price (LCY)';
+        }
+        field(10; Active; Boolean)
+        {
+            Caption = 'Active';
+        }
+        field(11; "Work Status"; Integer)
+        {
+            Caption = 'Work Status';
+        }
+        field(12; "Customer Reference"; Text[50])
+        {
+            Caption = 'Customer Reference';
+        }
+        field(20; "Old Value"; Text[250])
+        {
+            Caption = 'Old Value';
+        }
+        field(21; "New Value"; Text[250])
+        {
+            Caption = 'New Value';
+        }
+        field(22; Difference; Decimal)
+        {
+            Caption = 'Difference';
+        }
+        field(23; "Change Log Entry No."; Integer)
+        {
+            Caption = 'Change Log Entry No.';
+            TableRelation = "Change Log Entry"."Entry No." WHERE("Entry No." = FIELD("Change Log Entry No."));
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Entry No.")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    [Scope('Internal')]
+    procedure InsertNewRecord(ChangeLogEntry: Record "Change Log Entry")
+    var
+        JobBudEntry: Record "Job Budget Change Log";
+        RecRef: RecordRef;
+        JobPSPLine: Record "KVSPSAJobPSPLine";
+        KeyString: Text[250];
+        DecOldValue: Decimal;
+        DecNewValue: Decimal;
+        RecFound: Boolean;
+    begin
+        if ChangeLogEntry."Table No." <> DATABASE::"KVSPSAJobPSPLine" then
+            exit;
+        if ChangeLogEntry."Field No." <> JobPSPLine.FieldNo("Total Price (LCY)") then
+            exit;
+        RecFound := false;
+        if RecRef.Get(ChangeLogEntry."Record ID") then begin
+            KeyString := RecRef.GetPosition(true);
+
+            //JobPSPLine.SETPOSITION(KeyString);
+            JobPSPLine.SetView(StrSubstNo('WHERE(%1)', KeyString));
+            if JobPSPLine.FindFirst then begin
+                with JobBudEntry do begin
+                    RecFound := true;
+                    Init;
+                    Date := Today;
+                    "Job No." := JobPSPLine."Job No.";
+                    "Version No." := JobPSPLine."Version No.";
+                    "Work Package Code" := JobPSPLine."No.";
+                    "Line No." := JobPSPLine."Line No.";
+                    "Starting Date" := JobPSPLine."Starting Date";
+                    Description := JobPSPLine.Description;
+                    //"Total Price (LCY)" := JobPSPLine."Total Price (LCY)";
+                    Active := JobPSPLine.Active;
+                    "Work Status" := JobPSPLine."Work Status";
+                    "Customer Reference" := JobPSPLine."Customer Reference";
+                    if ChangeLogEntry.GetLocalOldValue <> '' then begin
+                        Evaluate(DecOldValue, ChangeLogEntry.GetLocalOldValue);
+                        "Old Value" := Format(DecOldValue, 0); //,'<Sign><Integer><Decimals>');
+                    end else begin
+                        "Old Value" := '0';
+                        DecOldValue := 0;
+                    end;
+
+                    if ChangeLogEntry.GetLocalNewValue <> '' then begin
+                        Evaluate(DecNewValue, ChangeLogEntry.GetLocalNewValue);
+                        "New Value" := Format(DecNewValue, 0); //,'<Sign><Integer><Decimals>');
+                    end else begin
+                        "New Value" := '0';
+                        DecNewValue := 0;
+                    end;
+                    Difference := DecNewValue - DecOldValue;
+                    "Total Price (LCY)" := DecNewValue;
+                    "Change Log Entry No." := ChangeLogEntry."Entry No.";
+                    Insert;
+                end;
+            end;
+        end;
+        if not RecFound then begin
+            with JobBudEntry do begin
+                Init;
+                Date := Today;
+                if ChangeLogEntry.GetLocalOldValue = '' then
+                    DecOldValue := 0
+                else
+                    Evaluate(DecOldValue, ChangeLogEntry.GetLocalOldValue);
+                if ChangeLogEntry.GetLocalNewValue = '' then
+                    DecNewValue := 0
+                else
+                    Evaluate(DecNewValue, ChangeLogEntry.GetLocalNewValue);
+                "Job No." := ChangeLogEntry."Primary Key Field 1 Value";
+                "Old Value" := Format(DecOldValue, 0); //,'<Sign><Integer><Decimals>');
+                "New Value" := Format(DecNewValue, 0); //,'<Sign><Integer><Decimals>');
+                Difference := DecNewValue - DecOldValue;
+                "Total Price (LCY)" := DecNewValue;
+                "Change Log Entry No." := ChangeLogEntry."Entry No.";
+                Insert;
+            end;
+        end;
+    end;
+}
+

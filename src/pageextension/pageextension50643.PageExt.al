@@ -1,0 +1,20 @@
+pageextension 50643 HISpageextension50643 extends "CDC Purch. Invoice Match Subp."
+{
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS142  2020-10-27  DAKO    100061406    New Field "Vendor Item No."
+    layout
+    {
+        addafter(Quantity)
+        {
+            field("HISVendor Item No."; "Vendor Item No.")
+            {
+                Description = 'HIS';
+            }
+        }
+    }
+}
+

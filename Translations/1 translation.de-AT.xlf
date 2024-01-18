@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="de-AT" original="Please update this value">
+    <body>
+      <group id="body">
+        <trans-unit id="Page 1958573133 - Control 1450094168 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoicing</source>
+          <target>Faktura</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sales Order with Image - Control Invoicing - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1809072717 - Control 2845650833 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Posted Service Invoice</source>
+          <target>Archiviere geb. Service-Rechnung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page ECMBridge Setup - Control Archive Service Posted Invoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1809072717 - Control 1793650485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Posted Service Credit Memo</source>
+          <target>Archiviere geb. Service-Gutschrift</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page ECMBridge Setup - Control Archive Service Posted Cr.Memo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1809072717 - Control 1994368993 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Posted Service Shipment</source>
+          <target>Archiviere geb. Service-Lieferung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page ECMBridge Setup - Control Archive Service Posted Shipm. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1809072717 - Control 1372676212 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Posted Purch. Invoice</source>
+          <target>Archiviere geb. EK-Rechnung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page ECMBridge Setup - Control Archive Purch. Posted Invoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1809072717 - Control 3050455704 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Purch. Posted Credit Memo</source>
+          <target>Archiviere geb. EK-Gutschrift</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page ECMBridge Setup - Control Archive Purch. Posted Cr. Memo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1809072717 - Control 4052256943 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Purch. Posted Receipt</source>
+          <target>Archiviere geb. EK-Lieferung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page ECMBridge Setup - Control Archive Purch. Posted Receipt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1809072717 - Control 489323059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Posted Purchase Return Shipment</source>
+          <target>Archiviere geb. EK-Rücklieferung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page ECMBridge Setup - Control Archive Post. Purch. Ret. Ship - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1809072717 - Control 4277433366 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Issued Delivery Reminder</source>
+          <target>Archiviere Lieferanmahnung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page ECMBridge Setup - Control Archive Issued Del. Reminder - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1809072717 - Control 3667316224 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Posted Whse. Shipment</source>
+          <target>Archiviere geb. Warenausgang</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page ECMBridge Setup - Control Archive Posted Whse. Shipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1809072717 - Control 2601744249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Sales Blanket Order</source>
+          <target>Archiviere VK Rahmenauftrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page ECMBridge Setup - Control Archive Sales Blanket Order - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1809072717 - Control 705035378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Sales Return Order</source>
+          <target>Archiviere VK Reklamation</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page ECMBridge Setup - Control Archive Sales Return Order - Property Caption</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>

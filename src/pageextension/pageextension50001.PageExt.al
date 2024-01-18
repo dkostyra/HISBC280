@@ -1,0 +1,37 @@
+pageextension 50001 HISpageextension50001 extends "Company Information"
+{
+    // #1..51
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-12-08  stw     251          Insert field "Certificate Picture"
+    //                         906          New Action: CompanyLocations
+    layout
+    {
+        addafter("Line Indent (pt)")
+        {
+            field("HISCertificate Picture"; "Certificate Picture")
+            {
+                Description = 'KVS NEw';
+            }
+        }
+    }
+    actions
+    {
+        addafter("Report Layouts")
+        {
+            action(HISCompanyLocations)
+            {
+                Caption = 'Company Locations';
+                Image = Home;
+                Promoted = true;
+                PromotedCategory = Process;
+                RunObject = Page "Company Location List";
+            }
+        }
+    }
+}
+

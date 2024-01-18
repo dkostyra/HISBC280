@@ -1,0 +1,42 @@
+pageextension 50647 HISpageextension50647 extends "CDC Purchase Credit Memos"
+{
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-11-23  stw     286          New Field "Finish Entry"
+    // 
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS080  2020-05-11   DAKO   100054386    New Field "Purchase Order Type"
+    // 002 HIS335  2021-09-25   DAKO   HIS335       New Field "aWF Status Name"
+    layout
+    {
+        addafter("Location Code")
+        {
+            field("HISPurchase Order Type"; "Purchase Order Type")
+            {
+                Description = 'HIS New';
+            }
+        }
+        addafter("Vendor Cr. Memo No.")
+        {
+            field("HISaWF Status Name"; "aWF Status Name")
+            {
+                Description = 'HIS New';
+            }
+        }
+        addafter("Applies-to Doc. Type")
+        {
+            field("HISFinish Entry"; "Finish Entry")
+            {
+                Description = 'KVS New';
+            }
+        }
+    }
+}
+

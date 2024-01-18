@@ -1,0 +1,34 @@
+pageextension 50059 HISpageextension50059 extends "Posted Sales Shipments"
+{
+    // #1..16
+    // 
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS140  2020-12-01  DAKO    HIS140       New Action "New Audit"
+    actions
+    {
+        addafter(PrintCertificateofSupply)
+        {
+            action("HISNew Audit")
+            {
+                Caption = 'New Audit';
+                Description = 'HIS New';
+                Image = Answers;
+
+                trigger OnAction()
+                var
+                    HisMgt: Codeunit "HIS Management";
+                begin
+                    // HIS140.DAKO++
+                    HisMgt.CreateAudit(2 /*Customer*/, "Sell-to Customer No.", 3 /*Posted Sales Shipment*/, "No.", '');
+                    // HIS140.DAKO--
+
+                end;
+            }
+        }
+    }
+}
+

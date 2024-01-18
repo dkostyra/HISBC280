@@ -1,0 +1,20 @@
+pageextension 50243 HISpageextension50243 extends "Post. ZDE-Header Subform"
+{
+    // #1..14
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-11-25  stw     85           Hide Reason Absence
+    layout
+    {
+        modify("Reason Absence Code")
+        {
+            Description = 'KVS Visible FALSE';
+            Visible = false;
+        }
+    }
+}
+

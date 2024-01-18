@@ -1,0 +1,95 @@
+page 50096 "HISVendor Notes Sub"
+{
+    PageType = ListPart;
+    SourceTable = "Record Link";
+    SourceTableTemporary = true;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field(BlobText; BlobText)
+                {
+                }
+                field(Created; Created)
+                {
+                }
+                field("User ID"; "User ID")
+                {
+                }
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        BlobText := GetRecordLinkNote(Rec);
+    end;
+
+    trigger OnOpenPage()
+    begin
+        //SetVendor('30000');
+    end;
+
+    var
+        BlobText: Text[250];
+        Vendor: Record Vendor;
+        VendorRecID: RecordID;
+        ViewOption: Option All,Vendor,Document,"Record";
+
+    [Scope('Internal')]
+    procedure SetVendor(VendorNo: Code[20])
+    begin
+        if Vendor.Get(VendorNo) then
+            VendorRecID := Vendor.RecordId
+        else
+            Clear(VendorRecID);
+        DeleteAll;
+        GetNote;
+        CurrPage.Update(false);
+    end;
+
+    local procedure GetNote()
+    var
+        RecordLink: Record "Record Link";
+        MyInStream: InStream;
+        MyText: Text[250];
+    begin
+        RecordLink.SetRange("Record ID", VendorRecID);
+        RecordLink.SetRange(Type, RecordLink.Type::Note);
+        if RecordLink.FindSet then begin
+            repeat
+                Rec.Init;
+                if RecordLink.Note.HasValue then
+                    RecordLink.CalcFields(Note);
+                Rec.TransferFields(RecordLink);
+                Rec.Insert;
+            until RecordLink.Next = 0;
+        end;
+    end;
+
+    local procedure GetRecordLinkNote(recordLinkPar: Record "Record Link"): Text
+    var
+        recordLinkLoc: Record "Record Link";
+        inStreamLoc: InStream;
+        encodingLoc: DotNet Encoding;
+        binaryReaderLoc: DotNet BinaryReader;
+    begin
+        // returns the message of a given "Record Link" (notification in RoleCenter)
+
+        if recordLinkPar.Note.HasValue then begin
+            recordLinkPar.CalcFields(Note);
+            recordLinkPar.Note.CreateInStream(inStreamLoc);
+            encodingLoc := encodingLoc.UTF8;
+            binaryReaderLoc := binaryReaderLoc.BinaryReader(inStreamLoc, encodingLoc);
+            exit(CopyStr(binaryReaderLoc.ReadString, 1, 250));
+        end;
+    end;
+}
+

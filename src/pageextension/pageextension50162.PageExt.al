@@ -1,0 +1,232 @@
+pageextension 50162 HISpageextension50162 extends "Purchase Order List"
+{
+    // #1..57
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-11-30  stw     286          New Field "Finish Entry"
+    //                         679          New Field: "Created by"
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ECMModule
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-11-30  stw     600,956      Implemented ECM Back Again
+    // 
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS0471  2020-01-10  DAKO   100048461    New Fields "Outst. Amt. w. OH Lvl 1 (LCY)"
+    //                                                         "Outst. Amt. w. OH Lvl 2 (LCY)"
+    //                                                         "Outst. Amt. (LCY)"
+    // 003 HIS080  2020-05-11   DAKO   100054386    New Field "Purchase Order Type", "Vendor Posting Group"
+    // 004 HIS145  2020-10-28   DAKO   100054357    New Field "aWF Status"
+    // 005 HIS146  2020-10-29   DAKO   HIS146       New Field "Customer Reference"
+    // 006 HIS231  2021-03-16   DAKO   200047413    New Field "Promised Receipt Date"
+    // 007 HIS285  2021-06-16   DAKO   200052162    Promised Delivery Date editable
+    // 008 HIS     2021-11-10   DAKO   (LUDU 600)   Added FilePlan
+    layout
+    {
+
+        //Unsupported feature: Property Modification (Name) on ""No."(Control 2)".
+
+        modify("Posting Description")
+        {
+            Description = 'HIS New';
+        }
+        addafter("Posting Description")
+        {
+            field("HISVendor Posting Group"; "Vendor Posting Group")
+            {
+                Editable = false;
+            }
+        }
+        addafter("Vendor Authorization No.")
+        {
+            field("HISCustomer Reference"; "Customer Reference")
+            {
+                Description = 'HIS New';
+            }
+        }
+        addafter("Posting Date")
+        {
+            field("HISPromised Receipt Date"; "Promised Receipt Date")
+            {
+                Description = 'HIS New';
+            }
+        }
+        addafter("Purchaser Code")
+        {
+            field("HISPurchase Order Type"; "Purchase Order Type")
+            {
+                Description = 'HIS New';
+            }
+        }
+        addafter(Status)
+        {
+            field("HISaWF Status Name"; "aWF Status Name")
+            {
+                Description = 'HIS New';
+            }
+        }
+        addafter("Amount Including VAT")
+        {
+            field("HISOutst. Amt. w. OH Lvl 1 (LCY)"; "Outst. Amt. w. OH Lvl 1 (LCY)")
+            {
+                Description = 'KVS New';
+            }
+            field("HISOutst. Amt. w. OH Lvl 2 (LCY)"; "Outst. Amt. w. OH Lvl 2 (LCY)")
+            {
+                Description = 'KVS New';
+            }
+            field("HISOutst. Amt. (LCY)"; "Outst. Amt. (LCY)")
+            {
+                Description = 'KVS New';
+            }
+            field("HISFinish Entry"; "Finish Entry")
+            {
+                Description = 'KVS New';
+            }
+            field("HISCreated By"; "Created By")
+            {
+                Description = 'KVS New';
+            }
+        }
+        addafter(Control1905767507)
+        {
+            part(FilePlan; FilePlan)
+            {
+                Caption = 'File Plan';
+                Description = 'ECM';
+                Visible = true;
+            }
+        }
+        moveafter("Buy-from Vendor Name"; "Posting Description")
+    }
+    actions
+    {
+        addafter("Co&mments")
+        {
+            action("HISLine List")
+            {
+                Caption = 'Line List';
+                Image = Line;
+
+                trigger OnAction()
+                var
+                    pLineList: Page "Purch. Order Lines HLG";
+                    rPurchLine: Record "Purchase Line";
+                begin
+                    // HIS.Dako++
+                    rPurchLine.SetRange("Document No.", "No.");
+                    pLineList.SetTableView(rPurchLine);
+                    pLineList.RunModal;
+                    // HIS.Dako--
+                end;
+            }
+        }
+    }
+
+    var
+        _ECMLoc_: Boolean;
+        ECMManagementLoc: Codeunit "ECM Management";
+
+    var
+        _ECM_: Boolean;
+        FilePlanActive: Boolean;
+
+
+        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+
+        //trigger OnAfterGetCurrRecord()
+        //>>>> ORIGINAL CODE:
+        //begin
+        /*
+        SetControlAppearance;
+        CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+        */
+        //end;
+        //>>>> MODIFIED CODE:
+        //begin
+        /*
+        SetControlAppearance;
+        CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+
+        // START ECM001.stw
+        if FilePlanActive then begin
+          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+        end;
+        // STOP ECM001.stw
+        */
+        //end;
+
+
+        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+
+        //trigger (Variable: _ECMLoc_)()
+        //Parameters and return type have not been exported.
+        //begin
+        /*
+        */
+        //end;
+
+
+        //Unsupported feature: Code Modification on "OnOpenPage".
+
+        //trigger OnOpenPage()
+        //>>>> ORIGINAL CODE:
+        //begin
+        /*
+        if GetFilter(Receive) <> '' then
+          FilterPartialReceived;
+        if GetFilter(Invoice) <> '' then
+        #4..7
+        JobQueueActive := PurchasesPayablesSetup.JobQueueActive;
+
+        CopyBuyFromVendorFilter;
+        */
+        //end;
+        //>>>> MODIFIED CODE:
+        //begin
+        /*
+        #1..10
+
+        // START ECM001.stw
+        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
+        // STOP ECM001.stw
+
+        // HIS.DAKO++
+        SetVendorFilter;
+        // HIS.DAKO--
+        */
+        //end;
+
+    local procedure _HIS_()
+    begin
+    end;
+
+    local procedure SetVendorFilter()
+    var
+        rUserSetup: Record "User Setup";
+        rPurchSetup: Record "Purchases & Payables Setup";
+    begin
+        rUserSetup.Get(UserId);
+        if rUserSetup."All Vendors visible" then
+            exit;
+        rPurchSetup.Get;
+        if rPurchSetup."Vendor Filter" <> '' then begin
+            FilterGroup(2);
+            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
+            FilterGroup(0);
+        end;
+    end;
+}
+

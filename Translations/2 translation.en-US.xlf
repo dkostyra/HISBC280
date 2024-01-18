@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="en-US" original="Please update this value">
+    <body>
+      <group id="body">
+        <trans-unit id="XmlPort 1695218839 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import Travel Expense Accounting Data</source>
+          <target>Import Travel Expense Accounting Data</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import TE Accounting - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 3806816325 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export Object List</source>
+          <target>Export Object List</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Export Object List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 3941718295 - NamedType 2678256853" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 Lines imported.</source>
+          <target>%1 Lines imported.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Datev Job Time Import - NamedType SuccessNoOfLinesImportedMsg</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 3808369249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Excel Mapping Definition ImEx</source>
+          <target>Excel Mapping Definition ImEx</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Excel Mapping Definition ImEx - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 3795763730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import Travel Expense Accounting Data</source>
+          <target>Import Travel Expense Accounting Data</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import TE Accounting HLG - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 132623739 - NamedType 865491468" size-unit="char" translate="yes" xml:space="preserve">
+          <source>""</source>
+          <target>""</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Export KWP Cust. Ledg. Entries - NamedType EmptyText</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 132623739 - Method 1375387554 - NamedType 2607271475" size-unit="char" translate="yes" xml:space="preserve">
+          <source>"</source>
+          <target>"</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Export KWP Cust. Ledg. Entries - Method TextFormat - NamedType GF</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 414168305 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import/Export Roles KVS</source>
+          <target>Import/Export Roles KVS</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import/Export Roles KVS - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 1726386660 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import/Export Permissions KVS</source>
+          <target>Import/Export Permissions KVS</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import/Export Permissions KVS - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 4025677890 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import HR Cockpit Data</source>
+          <target>Import HR Cockpit Data</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import HR Cockpit Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 356603115 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export Payroll Data</source>
+          <target>Export Payroll Data</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Export Payroll Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 669087986 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import General Ledger Data</source>
+          <target>Import General Ledger Data</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import General Ledger Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 2001767723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export Absence Data</source>
+          <target>Export Absence Data</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Export Absence Data - Property Caption</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>

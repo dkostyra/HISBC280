@@ -1,0 +1,36 @@
+pageextension 50250 HISpageextension50250 extends "Job Evaluation Entries"
+{
+    // #1..22
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-11-25  stw     922          Show field "G/L Integration"
+    // 
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS104  2020-08-25  DAKO    100057732    New Field "Responsibility Center"
+    layout
+    {
+        addafter("No.")
+        {
+            field("HISG/L Integration"; "G/L Integration")
+            {
+                Description = 'KVS New';
+            }
+        }
+        addafter("Job No.")
+        {
+            field("HISResponsibility Center"; "Responsibility Center")
+            {
+                Description = 'HIS New';
+            }
+        }
+    }
+}
+

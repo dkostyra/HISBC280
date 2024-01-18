@@ -1,0 +1,82 @@
+pageextension 50050 HISpageextension50050 extends "Posted Sales Invoice Subform"
+{
+    // #1..66
+    // 
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS042  2020-01-10  DAKO                 New Fields "Order No." and "Order Line No." inserted, new Action OpenLinkedOrder
+    // 002 HIS094  2020-07-01  DAKO    100056590    New Fields "VAT Bus. Posting Group", "VAT Prod. Posting Group"
+    // 003 HIS     2022-12-07  DAKO                 New Field "Description 2"
+    layout
+    {
+        addafter(Description)
+        {
+            field("HISDescription 2"; "Description 2")
+            {
+            }
+        }
+        addafter("After Text")
+        {
+            field("HISOrder No."; "Order No.")
+            {
+                Description = 'HIS NEw';
+                Editable = false;
+                TableRelation = "Purchase Header"."No." WHERE ("Document Type" = CONST (Order));
+                Visible = false;
+            }
+            field("HISOrder Line No."; "Order Line No.")
+            {
+                Description = 'HIS NEw';
+                Editable = false;
+                Visible = false;
+            }
+        }
+        addafter("ShortcutDimCode[8]")
+        {
+            field("HISVAT Bus. Posting Group"; "VAT Bus. Posting Group")
+            {
+                Description = 'HIS New';
+            }
+            field("HISVAT Prod. Posting Group"; "VAT Prod. Posting Group")
+            {
+                Description = 'HIS New';
+            }
+        }
+    }
+    actions
+    {
+        addafter(DocumentLineTracking)
+        {
+            action(HIS_OpenLinkedOrder)
+            {
+                Caption = 'Open Order';
+                Description = 'HIS NEw';
+                Image = "Order";
+
+                trigger OnAction()
+                var
+                    PurchaseHeaderLoc: Record "Purchase Header";
+                    PurchaseHeaderArchiveLoc: Record "Purchase Header Archive";
+                begin
+                    //dako++
+                    if PurchaseHeaderLoc.Get(PurchaseHeaderLoc."Document Type"::Order, "Order No.") then
+                        PAGE.RunModal(PAGE::"Purchase Order", PurchaseHeaderLoc)
+                    else begin
+                        PurchaseHeaderArchiveLoc.Reset;
+                        PurchaseHeaderArchiveLoc.SetRange("Document Type", PurchaseHeaderArchiveLoc."Document Type"::Order);
+                        PurchaseHeaderArchiveLoc.SetRange("No.", "Order No.");
+                        // Multiple Version No. / Occurrences can exist!
+                        if PurchaseHeaderArchiveLoc.FindLast then begin
+                            PAGE.RunModal(PAGE::"Purchase Order Archive", PurchaseHeaderArchiveLoc);
+                        end;
+                    end;
+                    //dako--
+                end;
+            }
+        }
+    }
+}
+

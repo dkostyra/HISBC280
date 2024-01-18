@@ -1,0 +1,77 @@
+pageextension 50116 HISpageextension50116 extends "Purchase Quote Archive"
+{
+    // #1..44
+    // 
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 KT1530  2021-06-17  DAKO    KT1539       New Fields "Created by", "Created on", "Changed by", "Changed on"
+    // 002 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
+    layout
+    {
+        addafter("Interaction Exist")
+        {
+            field("HISCreated by"; "Created by")
+            {
+                Description = 'HIS New';
+            }
+            field("HISCreated on"; "Created on")
+            {
+                Description = 'HIS New';
+            }
+            field("HISChanged by"; "Changed by")
+            {
+                Description = 'HIS New';
+            }
+            field("HISChanged on"; "Changed on")
+            {
+                Description = 'HIS New';
+            }
+        }
+    }
+
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    IsBuyFromCountyVisible := FormatAddress.UseCounty("Buy-from Country/Region Code");
+    IsPayToCountyVisible := FormatAddress.UseCounty("Pay-to Country/Region Code");
+    IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..3
+    // HIS.DAKO++
+    SetVendorFilter;
+    // HIS.DAKO--
+    */
+    //end;
+
+    local procedure _HISFct_()
+    begin
+    end;
+
+    local procedure SetVendorFilter()
+    var
+        rUserSetup: Record "User Setup";
+        rPurchSetup: Record "Purchases & Payables Setup";
+    begin
+        rUserSetup.Get(UserId);
+        if rUserSetup."All Vendors visible" then
+            exit;
+        rPurchSetup.Get;
+        if rPurchSetup."Vendor Filter" <> '' then begin
+            FilterGroup(2);
+            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
+            FilterGroup(0);
+        end;
+    end;
+}
+

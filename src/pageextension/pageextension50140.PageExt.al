@@ -1,0 +1,62 @@
+pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
+{
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS098  2020-08-19  DAKO    100056876    New Field "Responsible Resource No.", "Responsible Resource Name", "Recording Resource No.", "Recording Resource Name"
+    // 001 HIS098  2020-08-19  DAKO    100056876    Person Responsible, Person Recorded VISIBLE = FALSE
+    layout
+    {
+        modify("Person Responsible")
+        {
+            Description = 'HIS Visible FALSE';
+            Visible = false;
+        }
+        modify("Person Recorded")
+        {
+            Description = 'HIS Visible FALSE';
+            Visible = false;
+        }
+        addafter("Person Recorded")
+        {
+            field("HISRecording Resource No."; "Recording Resource No.")
+            {
+                Description = 'HIS New';
+
+                trigger OnValidate()
+                begin
+                    // HIS098.DAKO++
+                    CurrPage.Update;
+                    // HIS098.DAKO--
+                end;
+            }
+            field("HISRecording Resource Name"; "Recording Resource Name")
+            {
+                Description = 'HIS New';
+                DrillDown = false;
+            }
+        }
+        addafter("Allow Recording Without Order")
+        {
+            field("HISResponsible Resource No."; "Responsible Resource No.")
+            {
+                Description = 'HIS New';
+
+                trigger OnValidate()
+                begin
+                    // HIS098.DAKO++
+                    CurrPage.Update;
+                    // HIS098.DAKO--
+                end;
+            }
+            field("HISResponsible Resource Name"; "Responsible Resource Name")
+            {
+                Description = 'HIS New';
+                DrillDown = false;
+            }
+        }
+    }
+}
+

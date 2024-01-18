@@ -1,0 +1,153 @@
+table 50020 "HISEPlan Item Im-/Export"
+{
+
+    fields
+    {
+        field(1; "Entry No."; Integer)
+        {
+            AutoIncrement = false;
+            Caption = 'Entry No.';
+        }
+        field(2; "EPlan No."; Code[250])
+        {
+            Caption = 'Item No.';
+            Description = 'Artikelnummer';
+
+            trigger OnValidate()
+            begin
+                ePlanMgt.CheckItemsForLine(Rec);
+            end;
+        }
+        field(3; "Item No."; Code[20])
+        {
+            Caption = 'NAV Item No.';
+            Description = 'ERP Nummer';
+            TableRelation = Item."No.";
+            //This property is currently not supported
+            //TestTableRelation = false;
+            ValidateTableRelation = false;
+
+            trigger OnValidate()
+            begin
+                ePlanMgt.CheckItemsForLine(Rec);
+            end;
+        }
+        field(4; "Vendor Item No."; Code[250])
+        {
+            Caption = 'Vendor Item No.';
+            Description = 'Bestellnummer';
+        }
+        field(5; "Description 2"; Text[250])
+        {
+            Caption = 'Type No.';
+            Description = 'Typnummer';
+        }
+        field(6; "Vendor Short"; Text[250])
+        {
+            Caption = 'Vendor Short';
+            Description = 'Hersteller kurz';
+        }
+        field(7; Vendor; Text[250])
+        {
+            Caption = 'Vendor Long';
+            Description = 'Hersteller lang';
+
+            trigger OnValidate()
+            begin
+                ePlanMgt.CheckItemsForLine(Rec);
+            end;
+        }
+        field(8; "EPlan Description"; Text[250])
+        {
+            Caption = 'Description';
+            Description = 'Bezeichnung 1';
+        }
+        field(9; "EPlan Description ENU"; Text[250])
+        {
+            Caption = 'Description ENU';
+            Description = 'Bezeichnung 1 ENU';
+        }
+        field(10; "Eplan Description 2"; Text[250])
+        {
+            Caption = 'Description 2';
+            Description = 'Bezeichnung 2';
+        }
+        field(11; "Eplan Description 2 ENU"; Text[250])
+        {
+            Caption = 'Description 2 ENU';
+            Description = 'Bezeichnung 2 ENU';
+        }
+        field(12; "Spare Part"; Text[100])
+        {
+            Caption = 'Spare Part';
+            Description = 'Ersatzteil';
+        }
+        field(13; "Unit of Measure"; Text[30])
+        {
+            Caption = 'Unit of Measure';
+            Description = 'Mengeneinheit';
+
+            trigger OnValidate()
+            begin
+                ePlanMgt.CheckItemsForLine(Rec);
+            end;
+        }
+        field(14; Blocked; Boolean)
+        {
+            Caption = 'Blocked';
+            Description = 'Auslaufartikel';
+        }
+        field(100; Direction; Option)
+        {
+            Caption = 'Direction';
+            OptionCaption = 'Import,Export';
+            OptionMembers = Import,Export;
+        }
+        field(101; Treated; Boolean)
+        {
+            Caption = 'Treated';
+        }
+        field(150; "Creation DateTime"; DateTime)
+        {
+            Caption = 'Creation DateTime';
+        }
+        field(151; "Creation UserID"; Code[50])
+        {
+            Caption = 'Creation User ID';
+        }
+        field(152; "No. of Errors"; Integer)
+        {
+            CalcFormula = Count ("EPlan Log" WHERE (Type = CONST (Error),
+                                                   "Item No." = FIELD ("Item No."),
+                                                   "Import Entry No." = FIELD ("Entry No.")));
+            Caption = 'No. of Errors';
+            FieldClass = FlowField;
+        }
+        field(153; "Ignore Error"; Boolean)
+        {
+            Caption = 'Ignore Error';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Entry No.")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnInsert()
+    begin
+        "Creation DateTime" := CurrentDateTime;
+        "Creation UserID" := UserId;
+    end;
+
+    var
+        ePlanMgt: Codeunit "EPlan Mgt";
+}
+

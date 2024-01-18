@@ -1,0 +1,73 @@
+pageextension 50005 HISpageextension50005 extends "G/L Account Card"
+{
+    // #1..49
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-12-08  stw     51           New Field Effort Type
+    //                         66           New Field added
+    //                                       - Debit Amount
+    //                                       - Credit Amount
+    // 
+    // ---------------------------------------------------------------
+    // Hörmann Informationssysteme GmbH
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2023-02-14  DAKO                 New Datev Fields
+    // 002 2023-10-31  DAKO                 New Fields OPP Account Group 1/2
+    layout
+    {
+        addafter("Omit Default Descr. in Jnl.")
+        {
+            field("HISDebit Amount"; "Debit Amount")
+            {
+                Description = 'KVS New';
+            }
+            field("HISCredit Amount"; "Credit Amount")
+            {
+                Description = 'KVS New';
+            }
+        }
+        addafter("Default Deferral Template Code")
+        {
+            field("HISOPP Account Group 1"; "OPP Account Group 1")
+            {
+            }
+            field("HISOPP Account Group 2"; "OPP Account Group 2")
+            {
+            }
+        }
+        addafter("Product Comm. Grp. Code")
+        {
+            field("HISDatev Account Type"; "Datev Account Type")
+            {
+                Visible = false;
+            }
+            field("HISDatev Account No."; "Datev Account No.")
+            {
+                Visible = false;
+            }
+            field("HISDatev Account Name"; "Datev Account Name")
+            {
+                Visible = false;
+            }
+        }
+        addafter("Cost Accounting")
+        {
+            group("HISJob Reporting")
+            {
+                Caption = 'Job Reporting';
+                Description = 'KVS New';
+                field("HISEffort Type Code"; "Effort Type Code")
+                {
+                    Description = 'KVS New';
+                }
+            }
+        }
+    }
+}
+

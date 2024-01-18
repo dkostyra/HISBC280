@@ -1,0 +1,67 @@
+codeunit 50118 "HISExt. Job Forecast Line"
+{
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-11-15  stw     54           New Functions for Addition Calculation
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Table, 5026101, 'OnBeforeInsertEvent', '', false, false)]
+    local procedure FillJobAccountSetupOnBeforeInsert(var Rec: Record "Job Forecast Line"; RunTrigger: Boolean)
+    begin
+        FillJobAccountSetup(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, 5026101, 'OnBeforeModifyEvent', '', false, false)]
+    local procedure FillJobAccountSetupOnBeforeModify(var Rec: Record "Job Forecast Line"; var xRec: Record "Job Forecast Line"; RunTrigger: Boolean)
+    begin
+        FillJobAccountSetup(Rec);
+    end;
+
+    [Scope('Internal')]
+    procedure GetGenProductPostingGrp(var JobForecastLineVar: Record "Job Forecast Line"): Code[10]
+    var
+        WorkPackageLoc: Record "Work Package";
+        ExtWorkPackageLoc: Codeunit "Ext. Work Package";
+    begin
+        if (JobForecastLineVar.Type <> JobForecastLineVar.Type::"Work Package") or
+           (JobForecastLineVar."Work Package Code" = '')
+        then begin
+            exit('');
+        end;
+        WorkPackageLoc.Get(JobForecastLineVar."Work Package Code");
+        exit(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
+    end;
+
+    local procedure FillJobAccountSetup(var JobForecastLineVar: Record "Job Forecast Line")
+    var
+        JobLoc: Record Job;
+        JobAccountSetupLoc: Record "Job Account Setup";
+        SalesAccountLoc: Code[20];
+        UsageAccountLoc: Code[20];
+        ProductPostGrpLoc: Code[10];
+    begin
+        if JobForecastLineVar.Type <> JobForecastLineVar.Type::"Work Package" then begin
+            exit;
+        end;
+        SalesAccountLoc := '';
+        UsageAccountLoc := '';
+        JobForecastLineVar.TestField("Job No.");
+        JobLoc.Get(JobForecastLineVar."Job No.");
+
+        ProductPostGrpLoc := GetGenProductPostingGrp(JobForecastLineVar);
+
+        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."Job Type", JobForecastLineVar."Work Package Code", SalesAccountLoc, UsageAccountLoc);
+        JobForecastLineVar."Sales Job Account No." := SalesAccountLoc;
+
+        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."Job Type", JobForecastLineVar."Work Package Code", SalesAccountLoc, UsageAccountLoc);
+        JobForecastLineVar."Job Account No." := UsageAccountLoc;
+    end;
+}
+

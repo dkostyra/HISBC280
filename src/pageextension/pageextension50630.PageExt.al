@@ -1,0 +1,23 @@
+pageextension 50630 HISpageextension50630 extends "OPP General Ledger Entries"
+{
+    // #1..8
+    // 
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-11-23  stw     51           New Field Effort Type
+    layout
+    {
+        addafter("Default IC Partner G/L Acc. No")
+        {
+            field("HISEffort Type Code"; "Effort Type Code")
+            {
+                Description = 'KVS ';
+                Visible = false;
+            }
+        }
+    }
+}
+
