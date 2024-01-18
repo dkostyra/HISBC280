@@ -1,4 +1,4 @@
-tableextension 50003 HIStableextension50003 extends Location
+tableextension 50003 HISLocation extends Location
 {
     // #1..40
     // 
@@ -21,9 +21,7 @@ tableextension 50003 HIStableextension50003 extends Location
 
             trigger OnValidate()
             begin
-                // START HIS001.stw
-                CalcFields("HISResponsible Name");
-                // STOP HIS001.stw
+                Rec.CalcFields("HISResponsible Name");
             end;
         }
         field(50001; "HISResponsible Name"; Text[100])
@@ -43,16 +41,14 @@ tableextension 50003 HIStableextension50003 extends Location
             var
                 Equipment: Record HISEquipment;
             begin
-                // START HIS001.stw
-                CalcFields("HISWhse. Clerk Name");
-                // STOP HIS001.stw
+                Rec.CalcFields("HISWhse. Clerk Name");
 
-                Equipment.SetRange("Location Code", Code);
+                Equipment.SetRange("Location Code", Rec.Code);
                 Equipment.SetRange(Responsible, xRec."HISWhse. Clerk No.");
                 Equipment.SetRange(Status, Equipment.Status::ready);
                 if Equipment.FindSet(true) then begin
                     repeat
-                        Equipment.Validate("Location Code", Code);
+                        Equipment.Validate("Location Code", Rec.Code);
                         Equipment.Modify;
                     until Equipment.Next = 0;
                 end;
