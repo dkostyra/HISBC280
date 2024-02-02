@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50024 "HISPurchase Invoice Archives"
 {
     // ---------------------------------------------------------------
@@ -38,116 +39,116 @@ page 50024 "HISPurchase Invoice Archives"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.") { }
-                field("Version No."; "Version No.") { }
-                field("Date Archived"; "Date Archived") { }
-                field("Time Archived"; "Time Archived") { }
-                field("Archived By"; "Archived By") { }
-                field("Interaction Exist"; "Interaction Exist") { }
-                field("Buy-from Vendor No."; "Buy-from Vendor No.") { }
-                field("Order Address Code"; "Order Address Code")
+                field("No."; Rec."No.") { }
+                field("Version No."; Rec."Version No.") { }
+                field("Date Archived"; Rec."Date Archived") { }
+                field("Time Archived"; Rec."Time Archived") { }
+                field("Archived By"; Rec."Archived By") { }
+                field("Interaction Exist"; Rec."Interaction Exist") { }
+                field("Buy-from Vendor No."; Rec."Buy-from Vendor No.") { }
+                field("Order Address Code"; Rec."Order Address Code")
                 {
                     Visible = false;
                 }
-                field("Buy-from Vendor Name"; "Buy-from Vendor Name") { }
-                field("Vendor Authorization No."; "Vendor Authorization No.") { }
-                field("Buy-from Post Code"; "Buy-from Post Code")
+                field("Buy-from Vendor Name"; Rec."Buy-from Vendor Name") { }
+                field("Vendor Authorization No."; Rec."Vendor Authorization No.") { }
+                field("Buy-from Post Code"; Rec."Buy-from Post Code")
                 {
                     Visible = false;
                 }
-                field("Buy-from Country/Region Code"; "Buy-from Country/Region Code")
+                field("Buy-from Country/Region Code"; Rec."Buy-from Country/Region Code")
                 {
                     Visible = false;
                 }
-                field("Buy-from Contact"; "Buy-from Contact")
+                field("Buy-from Contact"; Rec."Buy-from Contact")
                 {
                     Visible = false;
                 }
-                field("Pay-to Vendor No."; "Pay-to Vendor No.")
+                field("Pay-to Vendor No."; Rec."Pay-to Vendor No.")
                 {
                     Visible = false;
                 }
-                field("Pay-to Name"; "Pay-to Name")
+                field("Pay-to Name"; Rec."Pay-to Name")
                 {
                     Visible = false;
                 }
-                field("Pay-to Post Code"; "Pay-to Post Code")
+                field("Pay-to Post Code"; Rec."Pay-to Post Code")
                 {
                     Visible = false;
                 }
-                field("Pay-to Country/Region Code"; "Pay-to Country/Region Code")
+                field("Pay-to Country/Region Code"; Rec."Pay-to Country/Region Code")
                 {
                     Visible = false;
                 }
-                field("Pay-to Contact"; "Pay-to Contact")
+                field("Pay-to Contact"; Rec."Pay-to Contact")
                 {
                     Visible = false;
                 }
-                field("Ship-to Code"; "Ship-to Code")
+                field("Ship-to Code"; Rec."Ship-to Code")
                 {
                     Visible = false;
                 }
-                field("Ship-to Name"; "Ship-to Name")
+                field("Ship-to Name"; Rec."Ship-to Name")
                 {
                     Visible = false;
                 }
-                field("Ship-to Post Code"; "Ship-to Post Code")
+                field("Ship-to Post Code"; Rec."Ship-to Post Code")
                 {
                     Visible = false;
                 }
-                field("Ship-to Country/Region Code"; "Ship-to Country/Region Code")
+                field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
                 {
                     Visible = false;
                 }
-                field("Ship-to Contact"; "Ship-to Contact")
+                field("Ship-to Contact"; Rec."Ship-to Contact")
                 {
                     Visible = false;
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     Visible = false;
                 }
-                field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
+                field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
                     Visible = false;
                 }
-                field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
+                field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
                     Visible = false;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     Visible = true;
                 }
-                field("Purchaser Code"; "Purchaser Code")
+                field("Purchaser Code"; Rec."Purchaser Code")
                 {
                     Visible = false;
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     Visible = false;
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     Visible = false;
                 }
-                field("Payment Terms Code"; "Payment Terms Code")
+                field("Payment Terms Code"; Rec."Payment Terms Code")
                 {
                     Visible = false;
                 }
-                field("Due Date"; "Due Date")
+                field("Due Date"; Rec."Due Date")
                 {
                     Visible = false;
                 }
-                field("Payment Discount %"; "Payment Discount %")
+                field("Payment Discount %"; Rec."Payment Discount %")
                 {
                     Visible = false;
                 }
-                field("Payment Method Code"; "Payment Method Code")
+                field("Payment Method Code"; Rec."Payment Method Code")
                 {
                     Visible = false;
                 }
-                field("Shipment Method Code"; "Shipment Method Code")
+                field("Shipment Method Code"; Rec."Shipment Method Code")
                 {
                     Visible = false;
                 }
@@ -163,11 +164,12 @@ page 50024 "HISPurchase Invoice Archives"
             {
                 Visible = true;
             }
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
+            // ToDo : ECM File Plan for Purchase Invoice Archive
+            // part(FilePlan; HISFilePlan)
+            // {
+            //     Caption = 'File Plan';
+            //     Description = 'ECM';
+            // }
         }
     }
 
@@ -188,7 +190,7 @@ page 50024 "HISPurchase Invoice Archives"
 
                     trigger OnAction()
                     begin
-                        ShowDimensions;
+                        Rec.ShowDimensions;
                     end;
                 }
                 action("Co&mments")
@@ -206,21 +208,21 @@ page 50024 "HISPurchase Invoice Archives"
         }
     }
 
-    trigger OnAfterGetCurrRecord()
-    begin
-        // START ECM001.stw
-        if FilePlanActive then begin
-            CurrPage.FilePlan.PAGE.InitECMBridge(TableName, GetPosition(false), 0, 0, true, CurrPage.ObjectId);
-            CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        // STOP ECM001.stw
-    end;
+    // trigger OnAfterGetCurrRecord()
+    // begin
+    //     // START ECM001.stw
+    //     if FilePlanActive then begin
+    //         CurrPage.FilePlan.PAGE.InitECMBridge(TableName, GetPosition(false), 0, 0, true, CurrPage.ObjectId);
+    //         CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    //     end;
+    //     // STOP ECM001.stw
+    // end;
 
     trigger OnOpenPage()
     var
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
     begin
-        SetSecurityFilterOnRespCenter;
+        Rec.SetSecurityFilterOnRespCenter;
 
         // START ECM001.stw
         FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header Archive", 2);
@@ -243,14 +245,16 @@ page 50024 "HISPurchase Invoice Archives"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

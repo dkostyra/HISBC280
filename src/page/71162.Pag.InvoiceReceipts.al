@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 71162 "HISInvoice Receipts"
 {
     // ---------------------------------------------
@@ -14,7 +15,7 @@ page 71162 "HISInvoice Receipts"
 
     Caption = 'Invoice Receipts';
     PageType = Worksheet;
-    SourceTable = "Invoice Receipt";
+    SourceTable = "HISInvoice Receipt";
 
     layout
     {
@@ -32,79 +33,79 @@ page 71162 "HISInvoice Receipts"
             }
             repeater(InvRecLines)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit(xRec) then
+                        if Rec.AssistEdit(xRec) then
                             CurrPage.Update;
                     end;
                 }
-                field("Entry Date"; "Entry Date")
+                field("Entry Date"; Rec."Entry Date")
                 {
                     Visible = false;
                 }
-                field("User ID"; "User ID")
+                field("User ID"; Rec."User ID")
                 {
                     Visible = false;
                 }
-                field(Status; Status) { }
-                field("Forwarded to"; "Forwarded to") { }
-                field("Forward Date"; "Forward Date") { }
-                field("Document Type"; "Document Type") { }
-                field("Receipt Date"; "Receipt Date") { }
-                field("Vendor No."; "Vendor No.") { }
-                field("Contact No."; "Contact No.")
+                field(Status; Rec.Status) { }
+                field("Forwarded to"; Rec."Forwarded to") { }
+                field("Forward Date"; Rec."Forward Date") { }
+                field("Document Type"; Rec."Document Type") { }
+                field("Receipt Date"; Rec."Receipt Date") { }
+                field("Vendor No."; Rec."Vendor No.") { }
+                field("Contact No."; Rec."Contact No.")
                 {
                     Visible = false;
                 }
-                field(Name; Name) { }
-                field("Invoice Date"; "Invoice Date") { }
-                field("Ext. Document No."; "Ext. Document No.") { }
-                field("Order No."; "Order No.")
+                field(Name; Rec.Name) { }
+                field("Invoice Date"; Rec."Invoice Date") { }
+                field("Ext. Document No."; Rec."Ext. Document No.") { }
+                field("Order No."; Rec."Order No.")
                 {
                     Visible = false;
                 }
-                field("Gen. Bus. Posting Group"; "Gen. Bus. Posting Group")
+                field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
                 {
                     Visible = false;
                 }
-                field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
+                field("VAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
                 {
                     Caption = 'VAT Bus. Posting Group';
                     Visible = false;
                 }
-                field("Global Dimension 1 Code"; "Global Dimension 1 Code")
+                field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code")
                 {
                     Visible = false;
                 }
-                field("Global Dimension 2 Code"; "Global Dimension 2 Code")
+                field("Global Dimension 2 Code"; Rec."Global Dimension 2 Code")
                 {
                     Visible = false;
                 }
-                field(Description; Description) { }
-                field("Currency Code"; "Currency Code") { }
-                field("Invoice Amount Gross"; "Invoice Amount Gross") { }
-                field("Invoice Amount Net"; "Invoice Amount Net")
+                field(Description; Rec.Description) { }
+                field("Currency Code"; Rec."Currency Code") { }
+                field("Invoice Amount Gross"; Rec."Invoice Amount Gross") { }
+                field("Invoice Amount Net"; Rec."Invoice Amount Net")
                 {
                     Visible = false;
                 }
-                field("Payment Terms Code"; "Payment Terms Code") { }
-                field("Due Date"; "Due Date") { }
-                field("Pmt. Discount Date"; "Pmt. Discount Date") { }
-                field(Comment; Comment)
+                field("Payment Terms Code"; Rec."Payment Terms Code") { }
+                field("Due Date"; Rec."Due Date") { }
+                field("Pmt. Discount Date"; Rec."Pmt. Discount Date") { }
+                field(Comment; Rec.Comment)
                 {
                     Visible = false;
                 }
-                field("Posting Date"; "Posting Date") { }
-                field("Posted Document No."; "Posted Document No.") { }
-                field("Document No."; "Document No.") { }
-                field("Journal Template Name"; "Journal Template Name")
+                field("Posting Date"; Rec."Posting Date") { }
+                field("Posted Document No."; Rec."Posted Document No.") { }
+                field("Document No."; Rec."Document No.") { }
+                field("Journal Template Name"; Rec."Journal Template Name")
                 {
                     Visible = false;
                 }
-                field("Journal Batch Name"; "Journal Batch Name")
+                field("Journal Batch Name"; Rec."Journal Batch Name")
                 {
                     Visible = false;
                 }
@@ -143,31 +144,31 @@ page 71162 "HISInvoice Receipts"
                         GenJnl: Page "General Journal";
                         GenJnlMgt: Codeunit GenJnlManagement;
                     begin
-                        if Status = Status::"Document created" then begin
-                            case "Creation Type" of
-                                "Creation Type"::Invoice:
+                        if Rec.Status = Rec.Status::"Document created" then begin
+                            case Rec."Creation Type" of
+                                Rec."Creation Type"::Invoice:
                                     begin
                                         PurchHeader.SetRange("Document Type", PurchHeader."Document Type"::Invoice);
-                                        PurchHeader.SetRange("No.", "Document No.");
+                                        PurchHeader.SetRange("No.", Rec."Document No.");
                                         PAGE.Run(PAGE::"Purchase Invoice", PurchHeader);
                                     end;
-                                "Creation Type"::Journal:
+                                Rec."Creation Type"::Journal:
                                     begin
-                                        if GenJnlTempl.Get("Journal Template Name") then begin
+                                        if GenJnlTempl.Get(Rec."Journal Template Name") then begin
                                             if GenJnlTempl."Page ID" = 254 then begin
-                                                PurchJnl.SetBatchName("Journal Batch Name");
+                                                PurchJnl.SetBatchName(Rec."Journal Batch Name");
                                                 PurchJnl.Run;
                                             end;
                                             if GenJnlTempl."Page ID" = 39 then begin
-                                                GenJnl.SetBatchName("Journal Batch Name");
+                                                GenJnl.SetBatchName(Rec."Journal Batch Name");
                                                 GenJnl.Run;
                                             end;
                                         end;
                                     end;
-                                "Creation Type"::"Credit Memo":
+                                Rec."Creation Type"::"Credit Memo":
                                     begin
                                         PurchHeader.SetRange("Document Type", PurchHeader."Document Type"::"Credit Memo");
-                                        PurchHeader.SetRange("No.", "Document No.");
+                                        PurchHeader.SetRange("No.", Rec."Document No.");
                                         PAGE.Run(PAGE::"Purchase Credit Memo", PurchHeader);
                                     end;
                             end;
@@ -201,7 +202,7 @@ page 71162 "HISInvoice Receipts"
 
                     trigger OnAction()
                     begin
-                        InvRec.SetRange("No.", "No.");
+                        InvRec.SetRange(Rec."No.", Rec."No.");
                         REPORT.RunModal(REPORT::"Create Inv. Receipt Document", true, true, InvRec);
                         CurrPage.Update;
                     end;
@@ -219,23 +220,23 @@ page 71162 "HISInvoice Receipts"
                         Salesperson: Record "Salesperson/Purchaser";
                         SalespersonList: Page "Salespersons/Purchasers";
                     begin
-                        if Status <> Status::Registered then
+                        if Rec.Status <> Rec.Status::Registered then
                             Error(C_GL006);
-                        if "Forwarded to" = '' then begin
+                        if Rec."Forwarded to" = '' then begin
                             Clear(SalespersonList);
                             SalespersonList.LookupMode(true);
                             SalespersonList.SetTableView(Salesperson);
                             SalespersonList.SetRecord(Salesperson);
                             if SalespersonList.RunModal = ACTION::LookupOK then begin
                                 SalespersonList.GetRecord(Salesperson);
-                                "Forwarded to" := Salesperson.Code;
+                                Rec."Forwarded to" := Salesperson.Code;
                             end else
                                 exit;
                         end;
                         if Confirm(C_GL005) then begin
-                            Status := Status::Forwarded;
-                            "Forward Date" := Today;
-                            Modify;
+                            Rec.Status := Rec.Status::Forwarded;
+                            Rec."Forward Date" := Today;
+                            Rec.Modify;
                         end;
                     end;
                 }
@@ -248,12 +249,12 @@ page 71162 "HISInvoice Receipts"
 
                     trigger OnAction()
                     begin
-                        if Status = Status::Forwarded then begin
+                        if Rec.Status = Rec.Status::Forwarded then begin
                             if Confirm(C_GL007) then begin
-                                Status := Status::Registered;
-                                "Forward Date" := 0D;
-                                "Forwarded to" := '';
-                                Modify;
+                                Rec.Status := Rec.Status::Registered;
+                                Rec."Forward Date" := 0D;
+                                Rec."Forwarded to" := '';
+                                Rec.Modify;
                             end;
                         end;
                     end;
@@ -271,18 +272,18 @@ page 71162 "HISInvoice Receipts"
                     begin
                         // Start gl04.sk
                         //IF (Status <> Status::Registered) THEN
-                        if not (Status in [Status::Registered, Status::Cancelled]) then
+                        if not (Rec.Status in [Rec.Status::Registered, Rec.Status::Cancelled]) then
                             Error(C_GL008);
                         // Stop gl04.sk
                         if Confirm(C_GL003) then begin
-                            OldStatus := Status;
-                            if OldStatus = Status::Registered then begin
-                                Status := Status::Cancelled;
-                                Modify;
+                            OldStatus := Rec.Status;
+                            if OldStatus = Rec.Status::Registered then begin
+                                Rec.Status := Rec.Status::Cancelled;
+                                Rec.Modify;
                             end;
-                            if OldStatus = Status::Cancelled then begin
-                                Status := Status::Registered;
-                                Modify;
+                            if OldStatus = Rec.Status::Cancelled then begin
+                                Rec.Status := Rec.Status::Registered;
+                                Rec.Modify;
                             end;
                         end;
                     end;
@@ -307,7 +308,7 @@ page 71162 "HISInvoice Receipts"
 
                 trigger OnAction()
                 begin
-                    if Status = Status::"Document posted" then
+                    if Rec.Status = Rec.Status::"Document posted" then
                         Navigate
                     else
                         Error(C_GL009);
@@ -323,7 +324,7 @@ page 71162 "HISInvoice Receipts"
     end;
 
     var
-        InvRec: Record "Invoice Receipt";
+        InvRec: Record "HISInvoice Receipt";
         StatusFilter: Option " ",Registered,Forwarded,"Document created","Document posted",Reversed;
         C_GL001: Label 'Insert is only possible without filter or Status filter "Registered".';
         C_GL002: Label 'There exists no Invoice Receipt with this Status. The Filter is reset.';
@@ -337,29 +338,29 @@ page 71162 "HISInvoice Receipts"
 
     internal procedure SetInvRecFilter()
     begin
-        FilterGroup(2);
-        Reset;
+        Rec.FilterGroup(2);
+        Rec.Reset;
         case StatusFilter of
             StatusFilter::" ":
-                Reset;
+                Rec.Reset;
             StatusFilter::Registered:
-                SetRange(Status, Status::Registered);
+                Rec.SetRange(Status, Rec.Status::Registered);
             StatusFilter::"Document created":
-                SetRange(Status, Status::"Document created");
+                Rec.SetRange(Status, Rec.Status::"Document created");
             StatusFilter::Forwarded:
-                SetRange(Status, Status::Forwarded);
+                Rec.SetRange(Status, Rec.Status::Forwarded);
             StatusFilter::"Document posted":
-                SetRange(Status, Status::"Document posted");
+                Rec.SetRange(Status, Rec.Status::"Document posted");
             StatusFilter::Reversed:
-                SetRange(Status, Status::Cancelled);
+                Rec.SetRange(Status, Rec.Status::Cancelled);
 
         end;
-        if not Find('-') then begin
-            Reset;
+        if not Rec.Find('-') then begin
+            Rec.Reset;
             StatusFilter := StatusFilter::" ";
             Message(C_GL004);
         end;
-        FilterGroup(0);
+        Rec.FilterGroup(0);
         CurrPage.Update(false);
     end;
 
@@ -369,4 +370,6 @@ page 71162 "HISInvoice Receipts"
         SetInvRecFilter;
     end;
 }
+
+#pragma implicitwith restore
 

@@ -47,11 +47,11 @@ tableextension 50029 HIStableextension50029 extends "Purch. Rcpt. Header"
             Description = 'ECM';
         }
     }
-    keys
-    {
-        key(Key1; "Document Archived")
-        {
-        }
-    }
+    // keys
+    // {
+    //     key(Key1; "Document Archived")
+    //     {
+    //     }
+    // }
 }
 

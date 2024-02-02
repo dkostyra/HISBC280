@@ -1,4 +1,4 @@
-pageextension 50192 HISpageextension50192 extends "Job Statistics PSA"
+pageextension 50192 HISpageextension50192 extends "KVSPSAJob Statistics PSA"
 {
     // #1..38
     // 
@@ -10,14 +10,14 @@ pageextension 50192 HISpageextension50192 extends "Job Statistics PSA"
     // 001 2021-11-26  stw     77           Add Forecast Value, FC value for Job Progress Calculation
     layout
     {
-        modify(JobProgress)
-        {
+        // modify(JobProgressCtrlrogress)
+        // {
 
-            //Unsupported feature: Property Insertion (DecimalPlaces) on "JobProgress(Control 5025961)".
+        //     //Unsupported feature: Property Insertion (DecimalPlaces) on "JobProgress(Control 5025961)".
 
-            Description = 'KVS Add Decimalplaces';
-        }
-        addafter("Budget (LCY)")
+        //     Description = 'KVS Add Decimalplaces';
+        // }
+        addafter(BudgetLCY)
         {
             field(HISForecastTotalCostLCY; ForecastTotalCostLCY)
             {
@@ -104,8 +104,8 @@ pageextension 50192 HISpageextension50192 extends "Job Statistics PSA"
         PSAJobPSPLineLoc.SetRange("Job No.", "No.");
         PSAJobPSPLineLoc.SetRange(Active, true);
         PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
-        PSAJobPSPLineLoc.CalcSums("Total Cost (LCY) FC");
-        ForecastTotalCostLCY := PSAJobPSPLineLoc."Total Cost (LCY) FC";
+        PSAJobPSPLineLoc.CalcSums("HISTotal Cost (LCY) FC");
+        ForecastTotalCostLCY := PSAJobPSPLineLoc."HISTotal Cost (LCY) FC";
         if ForecastTotalCostLCY = 0 then begin
             exit(0);
         end;

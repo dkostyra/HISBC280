@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50288 HISpageextension50288 extends "CRK Account"
 {
     // #1..15
@@ -13,6 +14,7 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
     Caption = 'TE-Account professional examination';
     layout
     {
+        /*
         modify("No.")
         {
             ApplicationArea = ALL;
@@ -417,7 +419,7 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
 
         addfirst(FactBoxes)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'KVS002 Visible TRUE';
@@ -430,8 +432,8 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
             {
                 ApplicationArea = All;
                 Provider = SubformControllTETravel;
-                SubPageLink = "Account No." = FIELD ("Account No."),
-                              "Part Account No." = FIELD ("Part Account No.");
+                SubPageLink = "Account No." = FIELD("Account No."),
+                              "Part Account No." = FIELD("Part Account No.");
             }
         }
     }
@@ -576,7 +578,7 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""&Post Batch"(Action 1113400006)".
 
-        moveafter("<Action86>"; "Manage Documents")
+        //moveafter("<Action86>"; "Manage Documents")
     }
 
 
@@ -593,33 +595,33 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
     var
         Text010: Label 'Wollen Sie das Dokument überschreiben?';
         Text012: Label 'Wollen Sie das Dokument löschen?';
-        [InDataSet]
+
         ShortcutDimension1CodeVisible: Boolean;
-        [InDataSet]
+
         ShortcutDimension2CodeVisible: Boolean;
-        [InDataSet]
+
         PeriodStartDateVisible: Boolean;
-        [InDataSet]
+
         PeriodFinalDateVisible: Boolean;
-        [InDataSet]
+
         AccountDateVisible: Boolean;
-        [InDataSet]
+
         CountryCodeVisible: Boolean;
-        [InDataSet]
+
         CurrencyCodeVisible: Boolean;
-        [InDataSet]
+
         ShortcutDimension1CodeEditable: Boolean;
-        [InDataSet]
+
         ShortcutDimension2CodeEditable: Boolean;
-        [InDataSet]
+
         PeriodStartDateEditable: Boolean;
-        [InDataSet]
+
         PeriodFinalDateEditable: Boolean;
-        [InDataSet]
+
         AccountDateEditable: Boolean;
-        [InDataSet]
+
         CountryCodeEditable: Boolean;
-        [InDataSet]
+
         CurrencyCodeEditable: Boolean;
         ReasonCodeVisible: Boolean;
         ReasonCodeEditable: Boolean;
@@ -630,98 +632,98 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
         TravelTypeVisible: Boolean;
         TravelTypeEditable: Boolean;
         DocumentUnvisible: Boolean;
-        [InDataSet]
+
         JobVisible: Boolean;
-        [InDataSet]
+
         JobEditable: Boolean;
         JobTaskVisible: Boolean;
         JobTaskEditable: Boolean;
         _ECMGlobal_: Boolean;
-        GeneralLib: Codeunit "ECM Management";
-        [InDataSet]
+        GeneralLib: Codeunit "HISECM Management";
+
         FilePlanActive: Boolean;
-        [InDataSet]
+
         QueryActive: Boolean;
-        ECMBridge: Codeunit ECMBridge;
+        ECMBridge: Codeunit HISECMBridge;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CalcFields("Account Group Authorization");
-        CalcFields("Employee Authorization");
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        CalcFields("Account Group Authorization");
-        CalcFields("Employee Authorization");
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    CalcFields("Account Group Authorization");
+    CalcFields("Employee Authorization");
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    CalcFields("Account Group Authorization");
+    CalcFields("Employee Authorization");
 
-        //Start KVS001
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        // Stop KVS001
-        */
-        //end;
+    //Start KVS001
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    // Stop KVS001
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnNextRecord".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // Start KVS001
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // Start KVS001
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    exit(Steps);
+    // Stop KVS001
+    */
+    //end;
+
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    //Returncode Warranty
+    //1 no filter
+    //2 Employee
+    #4..28
+      FilterGroup(0);
+      CurrPage.SubformControllTETravel.PAGE.SetProof;
+    end;
+
+    TESetup.Get;
+    case TESetup."Permission Steps Grant" of
+    #35..72
+          "Date Examined 4Visible" := false;
         end;
-        exit(Steps);
-        // Stop KVS001
-        */
-        //end;
+    end;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..31
+    SetFieldVisibility();
+    #32..75
 
-
-        //Unsupported feature: Code Modification on "OnOpenPage".
-
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        //Returncode Warranty
-        //1 no filter
-        //2 Employee
-        #4..28
-          FilterGroup(0);
-          CurrPage.SubformControllTETravel.PAGE.SetProof;
-        end;
-
-        TESetup.Get;
-        case TESetup."Permission Steps Grant" of
-        #35..72
-              "Date Examined 4Visible" := false;
-            end;
-        end;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..31
-        SetFieldVisibility();
-        #32..75
-
-        // Start KVS001
-        FilePlanActive := GeneralLib.ECMActive(ECMBridge.GetTableID(TableName),2);
-        // QueryActive := GeneralLib.ECMActive(ECMBridge.GetTableID(TABLENAME),1);
-        // Stopp KVS001
-        */
-        //end;
+    // Start KVS001
+    FilePlanActive := GeneralLib.ECMActive(ECMBridge.GetTableID(TableName),2);
+    // QueryActive := GeneralLib.ECMActive(ECMBridge.GetTableID(TABLENAME),1);
+    // Stopp KVS001
+    */
+    //end;
 
     procedure SetFieldVisibility()
     var
@@ -731,19 +733,19 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
         lSetup.Get;
         DocumentUnvisible := lSetup."Scan Document Unvisible";
 
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Shortcut Dimension 1 Code"), ShortcutDimension1CodeVisible, ShortcutDimension1CodeEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Shortcut Dimension 2 Code"), ShortcutDimension2CodeVisible, ShortcutDimension2CodeEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Period Start Date"), PeriodStartDateVisible, PeriodStartDateEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Period Final Date"), PeriodFinalDateVisible, PeriodFinalDateEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Account Date"), AccountDateVisible, AccountDateEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Country Code"), CountryCodeVisible, CountryCodeEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Currency Code"), CurrencyCodeVisible, CurrencyCodeEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Job No./ Customer"), JobVisible, JobEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Job Task"), JobTaskVisible, JobTaskEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Reason Code"), ReasonCodeVisible, ReasonCodeEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Expenses Group"), ExpensesGroupVisible, ExpensesGroupEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Resource No."), ResourceVisible, ResourceEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", FieldNo("Travel-Type"), TravelTypeVisible, TravelTypeEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Shortcut Dimension 1 Code"), ShortcutDimension1CodeVisible, ShortcutDimension1CodeEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Shortcut Dimension 2 Code"), ShortcutDimension2CodeVisible, ShortcutDimension2CodeEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Period Start Date"), PeriodStartDateVisible, PeriodStartDateEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Period Final Date"), PeriodFinalDateVisible, PeriodFinalDateEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Account Date"), AccountDateVisible, AccountDateEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Country Code"), CountryCodeVisible, CountryCodeEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Currency Code"), CurrencyCodeVisible, CurrencyCodeEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Job No./ Customer"), JobVisible, JobEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Job Task"), JobTaskVisible, JobTaskEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Reason Code"), ReasonCodeVisible, ReasonCodeEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Expenses Group"), ExpensesGroupVisible, ExpensesGroupEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Resource No."), ResourceVisible, ResourceEditable);
+        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Travel-Type"), TravelTypeVisible, TravelTypeEditable);
 
         //in dieser Page soll der Schreibschutz ignoriert werden...
         ShortcutDimension1CodeEditable := true;
@@ -761,4 +763,6 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
         TravelTypeEditable := true;
     end;
 }
+
+#pragma implicitwith restore
 

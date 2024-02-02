@@ -1,4 +1,4 @@
-tableextension 50211 HIStableextension50211 extends "PSA Work-Hour Template"
+tableextension 50211 HIStableextension50211 extends "kvsPSA Work-Hour Template"
 {
     // #1..13
     // 

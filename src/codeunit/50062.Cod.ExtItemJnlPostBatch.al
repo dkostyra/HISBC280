@@ -33,11 +33,11 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
 
         if ItemLoc.Get(ItemJournalLine."Item No.") then begin
             InventorySetupLoc.Get();
-            if (InventorySetupLoc."Update Shelf No.") and
+            if (InventorySetupLoc."HISUpdate Shelf No.") and
                 (ItemLoc."Shelf No." <> ItemJournalLine."New Bin Code") and
                 (ItemJournalLine."New Bin Code" <> '')
             then begin
-                if StrPos(ItemJournalLine."New Bin Code", InventorySetupLoc."Location Filter Shelf Update") = 0 then begin
+                if StrPos(ItemJournalLine."New Bin Code", InventorySetupLoc."HISLocation Filter Shelf Update") = 0 then begin
                     //IF CONFIRM(UpdateShelfQst,TRUE,ItemLoc."No.",ItemLoc."Shelf No.",ItemJournalLine."New Bin Code") THEN BEGIN
                     ItemLoc."Shelf No." := ItemJournalLine."New Bin Code";
                     ItemLoc.Modify(false);

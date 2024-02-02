@@ -150,30 +150,30 @@ tableextension 50277 HIStableextension50277 extends "CRK Setup"
         CalcFields(ObjectNameProcessInterfaceData);
         */
         //end;
-        field(420; HISReasonMandRejectTravelRequest; Boolean)
-        {
-            Caption = 'Reason mandatory if travel request is rejected';
-        }
-        field(430; HISReasonMandRejectFactExam; Boolean)
-        {
-            Caption = 'Reason mandatory if factual examination is rejected';
-        }
-        field(750; HISPeriodendFormula; DateFormula)
-        {
-            Caption = 'Formula Periodend';
-            InitValue = 'CM';
-        }
-        field(1050; HISDateForPayrollTransfer; Option)
-        {
-            Caption = 'Date for Payroll Transfer';
-            Description = 'Welches Datum soll für die Lohnübertragung verwendet werden';
-            OptionCaption = 'Account Date,Posting Date';
-            OptionMembers = "Account Date","Posting Date";
-        }
-        field(3045; HISReCalcMealDeductionUnvisible; Boolean)
-        {
-            Caption = 'Ignore recalculation meal deduction';
-        }
+        // field(420; HISReasonMandRejectTravelRequest; Boolean)
+        // {
+        //     Caption = 'Reason mandatory if travel request is rejected';
+        // }
+        // field(430; HISReasonMandRejectFactExam; Boolean)
+        // {
+        //     Caption = 'Reason mandatory if factual examination is rejected';
+        // }
+        // field(750; HISPeriodendFormula; DateFormula)
+        // {
+        //     Caption = 'Formula Periodend';
+        //     InitValue = 'CM';
+        // }
+        // field(1050; HISDateForPayrollTransfer; Option)
+        // {
+        //     Caption = 'Date for Payroll Transfer';
+        //     Description = 'Welches Datum soll für die Lohnübertragung verwendet werden';
+        //     OptionCaption = 'Account Date,Posting Date';
+        //     OptionMembers = "Account Date","Posting Date";
+        // }
+        // field(3045; HISReCalcMealDeductionUnvisible; Boolean)
+        // {
+        //     Caption = 'Ignore recalculation meal deduction';
+        // }
         field(50000; "HISDaily Total"; Decimal)
         {
             Caption = 'Daily Total (Arrival / departure days)';

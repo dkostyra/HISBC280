@@ -1,4 +1,4 @@
-tableextension 50117 HIStableextension50117 extends "Project Account Setup"
+tableextension 50117 HIStableextension50117 extends KVSPSAJobAccountSetupNew
 {
     // ---------------------------------------------------------------
     // KUMAVISION

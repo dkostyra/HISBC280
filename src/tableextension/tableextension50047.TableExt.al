@@ -16,12 +16,12 @@ tableextension 50047 HIStableextension50047 extends "Gen. Product Posting Group"
 
             trigger OnValidate()
             var
-                AdditionRateLoc: Record "Addition Rate";
+                AdditionRateLoc: Record "HISAddition Rate";
                 ItemLoc: Record Item;
                 Item2Loc: Record Item;
             begin
                 // START KVS001.stw
-                if "Use Indirect Cost %" then begin
+                if "HISUse Indirect Cost %" then begin
                     AdditionRateLoc.SetRange("Gen. Product Posting Group", Code);
                     if not AdditionRateLoc.IsEmpty then begin
                         if not Confirm(KVS_RatesExistQst, false, TableCaption, Code) then begin

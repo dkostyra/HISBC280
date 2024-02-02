@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50089 "HISAudit To-Dos"
 {
     Caption = 'Audit To-Dos';
@@ -12,69 +13,69 @@ page 50089 "HISAudit To-Dos"
         {
             repeater(Group)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     Editable = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     Editable = false;
                 }
-                field("Audit Type Code"; "Audit Type Code")
+                field("Audit Type Code"; Rec."Audit Type Code")
                 {
                     Editable = false;
                 }
-                field("Audit Type"; "Audit Type")
+                field("Audit Type"; Rec."Audit Type")
                 {
                     Editable = false;
                 }
-                field("Audit Reference"; "Audit Reference")
+                field("Audit Reference"; Rec."Audit Reference")
                 {
                     Editable = false;
                 }
-                field("Reference Name"; "Reference Name")
+                field("Reference Name"; Rec."Reference Name")
                 {
                     Editable = false;
                 }
-                field("Job No."; "Job No.")
+                field("Job No."; Rec."Job No.")
                 {
                     Editable = false;
                 }
-                field("Job Status"; "Job Status")
+                field("Job Status"; Rec."Job Status")
                 {
                     Editable = false;
                 }
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     Editable = false;
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     Editable = false;
                 }
-                field("Document Date"; "Document Date") { }
-                field(Amount; Amount) { }
-                field("Responsible Resource No."; "Responsible Resource No.")
+                field("Document Date"; Rec."Document Date") { }
+                field(Amount; Rec.Amount) { }
+                field("Responsible Resource No."; Rec."Responsible Resource No.")
                 {
                     Editable = false;
                 }
-                field("Salesperson/Purchaser Code"; "Salesperson/Purchaser Code")
+                field("Salesperson/Purchaser Code"; Rec."Salesperson/Purchaser Code")
                 {
                     Editable = false;
                 }
-                field("Relevant to Assessment"; "Relevant to Assessment") { }
-                field(Optional; Optional) { }
-                field(Mandatory; Mandatory) { }
+                field("Relevant to Assessment"; Rec."Relevant to Assessment") { }
+                field(Optional; Rec.Optional) { }
+                field(Mandatory; Rec.Mandatory) { }
                 field("Existing Audit"; AuditNo)
                 {
                     Caption = 'Existing Audit';
-                    DrillDownPageID = "Audit List";
+                    DrillDownPageID = "HISAudit List";
                     Editable = false;
-                    LookupPageID = "Audit List";
+                    LookupPageID = "HISAudit List";
                     TableRelation = "HISAudit Header"."No.";
                     Visible = false;
                 }
-                field("Begin Date"; "Begin Date")
+                field("Begin Date"; Rec."Begin Date")
                 {
                     Visible = false;
                 }
@@ -107,7 +108,7 @@ page 50089 "HISAudit To-Dos"
 
                 trigger OnAction()
                 var
-                    AuditMgt: Codeunit "New Audit Management";
+                    AuditMgt: Codeunit "HISNew Audit Management";
                     cDocNo: Code[20];
                 begin
 
@@ -128,13 +129,13 @@ page 50089 "HISAudit To-Dos"
     var
         rAuditType: Record "HISAudit Type";
     begin
-        if rAuditType.Get("Audit Type Code") then
+        if rAuditType.Get(Rec."Audit Type Code") then
             AuditNo := AuditMgt.GetExistingAudit(rAuditType,
-                                                 "Audit Reference",
-                                                 Date,
-                                                 "Job No.",
-                                                 "Document Type",
-                                                 "Document No.")
+                                                 Rec."Audit Reference",
+                                                 Rec.Date,
+                                                 Rec."Job No.",
+                                                 Rec."Document Type",
+                                                 Rec."Document No.")
         else
             AuditNo := 0;
     end;
@@ -145,7 +146,7 @@ page 50089 "HISAudit To-Dos"
     end;
 
     var
-        AuditMgt: Codeunit "New Audit Management";
+        AuditMgt: Codeunit "HISNew Audit Management";
         AuditNo: Integer;
         AuditTypeCode: Code[20];
 
@@ -154,4 +155,6 @@ page 50089 "HISAudit To-Dos"
         AuditTypeCode := pAuditTypeCode;
     end;
 }
+
+#pragma implicitwith restore
 

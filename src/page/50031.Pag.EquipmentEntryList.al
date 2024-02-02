@@ -6,7 +6,7 @@ page 50031 "HISEquipment Entry List"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = List;
-    SourceTable = "Equipment Check Entry";
+    SourceTable = "HISEquipment Check Entry";
 
     layout
     {

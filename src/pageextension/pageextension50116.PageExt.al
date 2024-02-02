@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50116 HISpageextension50116 extends "Purchase Quote Archive"
 {
     // #1..44
@@ -13,19 +14,19 @@ pageextension 50116 HISpageextension50116 extends "Purchase Quote Archive"
     {
         addafter("Interaction Exist")
         {
-            field("HISCreated by"; "Created by")
+            field("HISCreated by"; Rec."HISCreated by")
             {
                 Description = 'HIS New';
             }
-            field("HISCreated on"; "Created on")
+            field("HISCreated on"; Rec."HISCreated on")
             {
                 Description = 'HIS New';
             }
-            field("HISChanged by"; "Changed by")
+            field("HISChanged by"; Rec."HISChanged by")
             {
                 Description = 'HIS New';
             }
-            field("HISChanged on"; "Changed on")
+            field("HISChanged on"; Rec."HISChanged on")
             {
                 Description = 'HIS New';
             }
@@ -64,14 +65,16 @@ pageextension 50116 HISpageextension50116 extends "Purchase Quote Archive"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

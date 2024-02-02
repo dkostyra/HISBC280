@@ -2,7 +2,7 @@ page 50080 "HISAssembly Spare Parts"
 {
     AutoSplitKey = true;
     PageType = ListPart;
-    SourceTable = "Assembly Spare Part";
+    SourceTable = "HISAssembly Spare Part";
     SourceTableView = SORTING("No.", Type, "Line No.")
                       ORDER(Ascending)
                       WHERE(Type = CONST("Spare Part"));

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
 {
     // #1..68
@@ -22,7 +23,7 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
     //                                              - Order Date, Invoice Entrance Date, Campaign No., some more fields
     // 002 HIS058  2020-02-05  DAKO    100050264    New Fields "Origin E-Mail Date", "Origin E-Mail Subject"
     // 003 HIS060  2020-03-17  DAKO    100050268    New Field "aWF Amount"
-    // 004 HIS146  2020-10-29  DAKO    HIS146       New Field "Customer Reference"
+    // 004 HIS146  2020-10-29  DAKO    HIS146       New Field "HISCustomer Reference"
     // 005 HIS140  2020-12-01  DAKO    HIS140       New Action "New Audit"
     // 006 KVS008  2021-11-10  DAKO    (mfe 246)    Show FilePlan
     // 007 HIS390  2022-02-10  DAKO    200066614    New Action "Equipment"
@@ -32,7 +33,7 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
     {
         addafter("Posting Date")
         {
-            field("HISOrder Date"; "Order Date")
+            field("HISOrder Date"; Rec."Order Date")
             {
                 Description = 'HIS New';
                 Editable = false;
@@ -40,7 +41,7 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         }
         addafter("Document Date")
         {
-            field("HISOPP Invoice Entrance Date"; "OPP Invoice Entrance Date")
+            field("HISOPP Invoice Entrance Date"; Rec."OPP Invoice Entrance Date")
             {
                 Description = 'HIS New';
                 Editable = false;
@@ -48,21 +49,21 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         }
         addafter("Order No.")
         {
-            field("HISOrder No. Calculated"; "Order No. Calculated")
+            field("HISOrder No. Calculated"; Rec."HISOrder No. Calculated")
             {
             }
         }
         addafter("Vendor Order No.")
         {
-            field("HISCustomer Reference"; "Customer Reference")
+            field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 Description = 'HIS New';
                 Editable = false;
             }
         }
-        addafter("Purchase Order Type")
+        addafter("Vendor Order No.")
         {
-            field("HISCampaign No."; "Campaign No.")
+            field("HISCampaign No."; Rec."Campaign No.")
             {
                 Description = 'HIS New';
                 Editable = false;
@@ -74,33 +75,33 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
             {
                 Caption = 'Workflow';
                 Description = 'HIS';
-                field("HISaWF - Project No."; "aWF - Project No.")
+                field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
                     Description = 'HIS';
                     Editable = false;
                 }
-                field("HISaWF - Responsibility Center"; "aWF - Responsibility Center")
+                field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
                     Description = 'HIS';
                     Editable = false;
                 }
-                field("HISaWF Amount"; "aWF Amount")
+                field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
                     Description = 'HIS';
                 }
-                field("HISaWF Status Code"; "aWF Status Code")
+                field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
                     Description = 'HIS';
                 }
-                field("HISaWF Status Name"; "aWF Status Name")
+                field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
                     Description = 'HIS';
                 }
-                field("HISaWF Work Package Code"; "aWF Work Package Code")
+                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
                     Description = 'HIS';
                 }
-                field("HISaWF Part Project Leader"; "aWF Part Project Leader")
+                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
                     Description = 'HIS';
                 }
@@ -108,12 +109,12 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         }
         addafter("Payment Terms Code")
         {
-            field("HISOPP Payment Bank Code"; "OPP Payment Bank Code")
+            field("HISOPP Payment Bank Code"; Rec."OPP Payment Bank Code")
             {
                 Description = 'HIS New';
                 Editable = false;
             }
-            field("HISOPP Mandate ID"; "OPP Mandate ID")
+            field("HISOPP Mandate ID"; Rec."OPP Mandate ID")
             {
                 Description = 'HIS New';
                 Editable = false;
@@ -121,73 +122,74 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         }
         addafter("Creditor No.")
         {
-            field("HISPrices Including VAT"; "Prices Including VAT")
+            field("HISPrices Including VAT"; Rec."Prices Including VAT")
             {
                 Description = 'HIS NEw';
                 Editable = false;
             }
-            field("HISVAT Bus. Posting Group"; "VAT Bus. Posting Group")
+            field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 Description = 'HIS New';
                 Editable = false;
             }
-            field("HISPosting Description"; "Posting Description")
+            field("HISPosting Description"; Rec."Posting Description")
             {
                 Description = 'HIS New';
                 Editable = false;
             }
-            field("HISOrigin E-Mail Date"; "Origin E-Mail Date")
-            {
-                Description = 'HIS New';
-                Importance = Additional;
-            }
-            field("HISOrigin E-Mail Subject"; "Origin E-Mail Subject")
+            field("HISOrigin E-Mail Date"; Rec."HISOrigin E-Mail Date")
             {
                 Description = 'HIS New';
                 Importance = Additional;
             }
-            field("HISTransaction Type"; "Transaction Type")
+            field("HISOrigin E-Mail Subject"; Rec."HISOrigin E-Mail Subject")
+            {
+                Description = 'HIS New';
+                Importance = Additional;
+            }
+            field("HISTransaction Type"; Rec."Transaction Type")
             {
                 Description = 'HIS NEw';
                 Editable = false;
             }
-            field("HISTransaction Specification"; "Transaction Specification")
+            field("HISTransaction Specification"; Rec."Transaction Specification")
             {
                 Description = 'HIS New';
                 Editable = false;
             }
-            field("HISTransport Method"; "Transport Method")
+            field("HISTransport Method"; Rec."Transport Method")
             {
                 Description = 'HIS NEw';
                 Editable = false;
             }
-            field("HISEntry Point"; "Entry Point")
+            field("HISEntry Point"; Rec."Entry Point")
             {
                 Description = 'HIS NEw';
                 Editable = false;
             }
-            field(HISArea; Area)
+            field(HISArea; Rec."Area")
             {
                 Description = 'HIS NEw';
                 Editable = false;
             }
         }
-        addafter("Shipping and Payment")
-        {
-            part(QueryPart; HitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Visible = false;
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // ToDo : ECM File Plan integration, HitListByParts
+        // addafter("Shipping and Payment")
+        // {
+        //     part(QueryPart; HISHitlistByPart)
+        //     {
+        //         Caption = 'DMS-Documents';
+        //         Visible = false;
+        //     }
+        // }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
     actions
     {
@@ -201,12 +203,12 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
 
                 trigger OnAction()
                 var
-                    AuditMgt: Codeunit "Old Audit Management";
-                    NewAuditMgt: Codeunit "New Audit Management";
+
+                    NewAuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS140.DAKO++
                     //AuditMgt.CreateAudit(1 {Vendor},"Buy-from Vendor No.",5 {Posted Purchase Invoice},"No.",'',"Document Date");
-                    NewAuditMgt.CreateAudit(1, "Buy-from Vendor No.", 5, "No.", '', "Document Date", "Job No.");
+                    NewAuditMgt.CreateAudit(1, Rec."Buy-from Vendor No.", 5, Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                     // HIS140.DAKO--
                 end;
             }
@@ -222,7 +224,7 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
                     irPurchLine: Record "Purch. Inv. Line";
                 begin
                     // HIS390.DAKO++
-                    irPurchLine.SetRange("Document No.", "No.");
+                    irPurchLine.SetRange("Document No.", Rec."No.");
                     if irPurchLine.FindSet then
                         repeat
                             irEq.SetRange("Posted Purchase Invoice No.", irPurchLine."Document No.");
@@ -244,13 +246,13 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+    //ECMManagementLoc: Codeunit "ECM Management";
 
     var
         _ECM_: Boolean;
-        [InDataSet]
+
         FilePlanActive: Boolean;
-        [InDataSet]
+
         QueryActive: Boolean;
 
 
@@ -342,14 +344,16 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

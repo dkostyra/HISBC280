@@ -33,7 +33,7 @@ codeunit 50113 "Ext. PSA Job Budget Line Templ"
         CalcUnitCost(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5025886, 'OnAfterValidateEvent', 'Purchase By Vendor', false, false)]
+    [EventSubscriber(ObjectType::Table, 5025886, 'OnAfterValidateEvent', 'HISPurchase By Vendor', false, false)]
     local procedure CalcUnitCostAfterValidatePurchaseByVendor(var Rec: Record "KVSPSA Job BudgetLine Template"; var xRec: Record "KVSPSA Job BudgetLine Template"; CurrFieldNo: Integer)
     begin
         CalcUnitCost(Rec);
@@ -66,7 +66,7 @@ codeunit 50113 "Ext. PSA Job Budget Line Templ"
             TempJobBudgetLineLoc."Starting Date" := Today;
             TempJobBudgetLineLoc."Work Type Code" := PSAJobBudgetLineTemplateVar."Work Type Code";
             TempJobBudgetLineLoc.Type := PSAJobBudgetLineTemplateVar.Type;
-            TempJobBudgetLineLoc."Purchase By Vendor" := PSAJobBudgetLineTemplateVar."Purchase By Vendor";
+            TempJobBudgetLineLoc."Purchase By Vendor" := PSAJobBudgetLineTemplateVar."HISPurchase By Vendor";
             TempJobBudgetLineLoc.Validate("No.", PSAJobBudgetLineTemplateVar."No.");
             if (PSAJobBudgetLineTemplateVar."Unit of Measure Code" = '') and (PSAJobBudgetLineTemplateVar.Type = PSAJobBudgetLineTemplateVar.Type::Resource) then begin
                 ResourceLoc.Get(PSAJobBudgetLineTemplateVar."No.");
@@ -78,7 +78,7 @@ codeunit 50113 "Ext. PSA Job Budget Line Templ"
             TempJobBudgetLineLoc.Quantity := PSAJobBudgetLineTemplateVar.Quantity;
             TempJobBudgetLineLoc.Insert(false);
             TempJobBudgetLineLoc.FindUnitCost(0);
-            PSAJobBudgetLineTemplateVar."Direct Unit Cost (LCY)" := TempJobBudgetLineLoc."Direct Unit Cost (LCY)";
+            PSAJobBudgetLineTemplateVar."HISDirect Unit Cost (LCY)" := TempJobBudgetLineLoc."Direct Unit Cost (LCY)";
         end;
     end;
 
@@ -91,10 +91,10 @@ codeunit 50113 "Ext. PSA Job Budget Line Templ"
         then begin
             ItemVendLoc.Init;
             ItemVendLoc.SetRange("Item No.", PSAJobBudgetLineTemplateVar."No.");
-            ItemVendLoc.SetRange("Vendor No.", PSAJobBudgetLineTemplateVar."Purchase By Vendor");
+            ItemVendLoc.SetRange("Vendor No.", PSAJobBudgetLineTemplateVar."HISPurchase By Vendor");
             if not ItemVendLoc.FindLast then begin
                 ItemVendLoc."Item No." := PSAJobBudgetLineTemplateVar."No.";
-                ItemVendLoc."Vendor No." := PSAJobBudgetLineTemplateVar."Purchase By Vendor";
+                ItemVendLoc."Vendor No." := PSAJobBudgetLineTemplateVar."HISPurchase By Vendor";
             end;
             ItemVendLoc.SetRange("Vendor No.");
             if PAGE.RunModal(0, ItemVendLoc) = ACTION::LookupOK then begin
@@ -103,7 +103,7 @@ codeunit 50113 "Ext. PSA Job Budget Line Templ"
             end;
             exit(false);
         end else begin
-            VendorVar."No." := PSAJobBudgetLineTemplateVar."Purchase By Vendor";
+            VendorVar."No." := PSAJobBudgetLineTemplateVar."HISPurchase By Vendor";
             exit(PAGE.RunModal(0, VendorVar) = ACTION::LookupOK);
         end;
     end;

@@ -1,4 +1,4 @@
-pageextension 50203 HISpageextension50203 extends "PSA Project Manager Activities"
+pageextension 50203 HISpageextension50203 extends KVSPSAProjectManagerActivit
 {
     // #1..53
     // 
@@ -10,9 +10,9 @@ pageextension 50203 HISpageextension50203 extends "PSA Project Manager Activitie
     // 001 2021-11-26  stw     153          Add new "Lost Jobs"-Stack
     layout
     {
-        addafter("Completed Jobs as PM")
+        addafter(CompletedJobsasPM)
         {
-            field("HISLost Jobs as PM"; "Lost Jobs as PM")
+            field("HISLost Jobs as PM"; Rec."HISLost Jobs as PM")
             {
                 Description = 'KVS New';
             }

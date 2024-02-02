@@ -1,4 +1,5 @@
-pageextension 50214 HISpageextension50214 extends "G/L Integration Codes"
+#pragma implicitwith disable
+pageextension 50214 HISpageextension50214 extends "KVSPSAG/L Integration Codes"
 {
     // #1..15
     // 
@@ -14,31 +15,33 @@ pageextension 50214 HISpageextension50214 extends "G/L Integration Codes"
     {
         addafter(Description)
         {
-            field("HISShow in Evaluation Template"; "Show in Evaluation Template")
+            field("HISShow in Evaluation Template"; Rec."HISShow in Evaluation Template")
             {
                 Description = 'KVS New';
             }
-            field("HISEvaluation after Cl. Invoice"; "Evaluation after Cl. Invoice")
+            field("HISEvaluation after Cl. Invoice"; Rec."HISEvaluation after Cl. Invoice")
             {
                 Description = 'KVS New';
             }
         }
-        addafter("Credit Account Deactivation")
+        addafter(CreditAccountDeactivation)
         {
-            field("HISPrint in Job Reporting"; "Print in Job Reporting")
+            field("HISPrint in Job Reporting"; Rec."HISPrint in Job Reporting")
             {
                 Description = 'KVS New';
             }
-            field("HISText for Job Reporting"; "Text for Job Reporting")
+            field("HISText for Job Reporting"; Rec."HISText for Job Reporting")
             {
                 Description = 'KVS New';
                 ToolTip = 'If empty, the description will be printed.';
             }
-            field("HISJob Reporting Order"; "Job Reporting Order")
+            field("HISJob Reporting Order"; Rec."HISJob Reporting Order")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

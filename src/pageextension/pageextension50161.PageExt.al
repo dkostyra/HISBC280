@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50161 HISpageextension50161 extends "Purchase Quotes"
 {
     // #1..36
@@ -29,76 +30,76 @@ pageextension 50161 HISpageextension50161 extends "Purchase Quotes"
     {
         addafter("Location Code")
         {
-            field("HISResponsibility Center"; "Responsibility Center")
+            field("HISResponsibility Center"; Rec."Responsibility Center")
             {
             }
         }
         addafter("Currency Code")
         {
-            field("HISBid Deadline"; "Bid Deadline")
+            field("HISBid Deadline"; Rec."HISBid Deadline")
             {
             }
-            field("HISVendor Quote No."; "Vendor Quote No.")
+            field("HISVendor Quote No."; Rec."HISVendor Quote No.")
             {
             }
         }
         addafter(Status)
         {
-            field("HISFinish Entry"; HISFinishEntry)
+            field("HISFinish Entry"; Rec.HISFinishEntry)
             {
                 Description = 'KVS NEw';
             }
-            field("HISaWF - Project No."; "aWF - Project No.")
+            field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
                 Visible = false;
             }
-            field("HISaWF - Responsibility Center"; "aWF - Responsibility Center")
+            field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
                 Visible = false;
             }
-            field("HISaWF Amount"; "aWF Amount")
+            field("HISaWF Amount"; Rec."HISaWF Amount")
             {
                 Visible = false;
             }
-            field("HISaWF Status Code"; "aWF Status Code")
+            field("HISaWF Status Code"; Rec."HISaWF Status Code")
             {
                 Visible = false;
             }
-            field("HISaWF Status Name"; "aWF Status Name")
+            field("HISaWF Status Name"; Rec."HISaWF Status Name")
             {
                 Visible = false;
             }
-            field("HISaWF Work Package Code"; "aWF Work Package Code")
+            field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
             {
                 Visible = false;
             }
-            field("HISaWF Part Project Leader"; "aWF Part Project Leader")
+            field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
             {
                 Visible = false;
             }
-            field("HISaWF Archive"; "aWF Archive")
+            field("HISaWF Archive"; Rec."HISaWF Archive")
             {
                 Visible = false;
             }
         }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // ToDo : ECM File Plan Integration
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        //}
     }
 
-    var
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
 
-    var
-        _ECM_: Boolean;
-        FilePlanActive: Boolean;
 
+
+    // var
+    //     _ECM_: Boolean;
+    //     FilePlanActive: Boolean;
+    //ECMManagementLoc: Codeunit "HISECM Management";
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
@@ -172,14 +173,16 @@ pageextension 50161 HISpageextension50161 extends "Purchase Quotes"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

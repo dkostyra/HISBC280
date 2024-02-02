@@ -7,7 +7,7 @@ report 50111 "Abgleich Rueckstellungen Neu"
     {
         dataitem(Job; Job)
         {
-            RequestFilterFields = "No.", "Final Invoice Created", "Postings Allowed Until";
+            RequestFilterFields = "No.", "HISFinal Invoice Created", "HISPostings Allowed Until";
             column(Job_No; Job."No.")
             {
             }
@@ -17,7 +17,7 @@ report 50111 "Abgleich Rueckstellungen Neu"
             column(Job_Description_2; Job."Description 2")
             {
             }
-            column(Job_FinalInv; Job."Final Invoice Created")
+            column(Job_FinalInv; Job."HISFinal Invoice Created")
             {
             }
             column(TotalDiff; TotalDiff)
@@ -95,12 +95,12 @@ report 50111 "Abgleich Rueckstellungen Neu"
             column(SumResAmt; SumResAmt)
             {
             }
-            dataitem("G/L Integration Code"; "G/L Integration Code")
+            dataitem("G/L Integration Code"; "KVSPSAG/L Integration Code")
             {
 
                 trigger OnAfterGetRecord()
                 var
-                    JobEvalEntry: Record "Job Evaluation Entry";
+                    JobEvalEntry: Record "KVSPSAJob Evaluation Entry";
                 begin
                     if "G/L Integration Code".Code = IntCodeAN then begin
                         //DiffAN := CalcTotalDiff(Job."No.",IntCodeAN,GlobalActAmtAN,GlobalDeActAmtAN);
@@ -201,15 +201,15 @@ report 50111 "Abgleich Rueckstellungen Neu"
             }
             dataitem("Job Ledger Entry"; "Job Ledger Entry")
             {
-                DataItemTableView = SORTING("Job No.", "Job Task No.", "Entry Type", "Posting Date") WHERE(Type = CONST(Resource), "Entry Type" = CONST(Usage), "Post. Purch. Inv. Ledg. Entry" = CONST(0), "Document No." = CONST(''));
+                DataItemTableView = SORTING("Job No.", "Job Task No.", "Entry Type", "Posting Date") WHERE(Type = CONST(Resource), "Entry Type" = CONST(Usage), "KVSPSAPostPurchInvLedgEntry" = CONST(0), "Document No." = CONST(''));
                 column(JobEntry_JobNo; "Job Ledger Entry"."Job No.") { }
                 column(JobEntry_EntryNo; "Job Ledger Entry"."Entry No.") { }
                 column(JobEntry_PostingDate; "Job Ledger Entry"."Posting Date") { }
-                column(JobEntry_ToDoNo; "Job Ledger Entry"."To-Do No.") { }
+                column(JobEntry_ToDoNo; "Job Ledger Entry"."KVSPSATo-Do No.19") { }
                 column(JobEntry_Type; "Job Ledger Entry".Type) { }
                 column(JobEntry_No; "Job Ledger Entry"."No.") { }
                 column(JobEntry_Description; "Job Ledger Entry".Description) { }
-                column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)" - "Job Ledger Entry"."Overhead Level 1 (LCY)") { }
+                column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)" - "Job Ledger Entry"."HISOverhead Level 1 (LCY)") { }
 
                 trigger OnAfterGetRecord()
                 var
@@ -218,7 +218,7 @@ report 50111 "Abgleich Rueckstellungen Neu"
 
 
                     rResource.Get("Job Ledger Entry"."No.");
-                    if not rResource."Use Purch. Inv. Ledger" then
+                    if not rResource."KVSPSAUse Purch. Inv. Ledger" then
                         CurrReport.Skip;
                 end;
 
@@ -323,13 +323,13 @@ report 50111 "Abgleich Rueckstellungen Neu"
 
     local procedure CalcTotalDiff(JobNo: Code[20]; IntCode: Code[20]; var ActAmt: Decimal; var DeActAmt: Decimal): Decimal
     var
-        JobEvalEntry: Record "Job Evaluation Entry";
-        GLIntegration: Record "G/L Integration Code";
+        JobEvalEntry: Record "KVSPSAJob Evaluation Entry";
+        GLIntegration: Record "KVSPSAG/L Integration Code";
         Amt: Decimal;
     begin
         if NextEntryNo = 0 then
             NextEntryNo := 1;
-        GLIntegration.SetRange("Evaluation after Cl. Invoice", true);
+        GLIntegration.SetRange("HISEvaluation after Cl. Invoice", true);
         if GLIntegration.FindSet then
             repeat
 
@@ -381,12 +381,12 @@ report 50111 "Abgleich Rueckstellungen Neu"
         JobLEntry.SetRange("Job No.", JobNo);
         JobLEntry.SetRange(Type, JobLEntry.Type::Resource);
         JobLEntry.SetFilter("Document No.", '%1', '');
-        JobLEntry.SetRange(JobLEntry."Post. Purch. Inv. Ledg. Entry", 0);
+        JobLEntry.SetRange(JobLEntry."KVSPSAPostPurchInvLedgEntry", 0);
         if JobLEntry.FindSet then
             repeat
                 rRes.Get(JobLEntry."No.");
-                if rRes."Use Purch. Inv. Ledger" then
-                    TotalResAmt += JobLEntry."Total Cost (LCY)" - JobLEntry."Overhead Level 1 (LCY)";
+                if rRes."KVSPSAUse Purch. Inv. Ledger" then
+                    TotalResAmt += JobLEntry."Total Cost (LCY)" - JobLEntry."HISOverhead Level 1 (LCY)";
             until JobLEntry.Next = 0;
     end;
 }

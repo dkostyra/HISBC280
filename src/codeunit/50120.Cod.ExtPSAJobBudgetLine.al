@@ -29,21 +29,21 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
         if not PSAJobPSPLineLoc.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.", Rec."PSP Line No.") then
             exit;
         // HIS126.DAKO++
-        Rec.Validate("Customer Reference", PSAJobPSPLineLoc."Customer Reference");
+        Rec.Validate("HISCustomer Reference", PSAJobPSPLineLoc."HISCustomer Reference");
         // HIS126.DAKO--
 
         // HIS336.DAKO++
         JobsSetupLoc.Get;
-        if JobsSetupLoc."Default Ship-to Job Address" then begin
-            Rec.Validate("Ship-to Job Address", true);
+        if JobsSetupLoc."HISDefault Ship-to Job Address" then begin
+            Rec.Validate("HISShip-to Job Address", true);
         end;
-        if JobsSetupLoc."Default Vendor Job Budget" <> '' then begin
-            Rec.Validate("Ship-to Vendor No.", JobsSetupLoc."Default Vendor Job Budget");
+        if JobsSetupLoc."HISDefault Vendor Job Budget" <> '' then begin
+            Rec.Validate("HISShip-to Vendor No.", JobsSetupLoc."HISDefault Vendor Job Budget");
         end;
         // HIS336.DAKO--
 
         // HIS259.DAKO++
-        Rec."Causer of Demand" := UserId;
+        Rec."HISCauser of Demand" := UserId;
         // HIS259.DAKO--
     end;
 
@@ -54,13 +54,13 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
     begin
         ItemStockLiabilityLoc := 0;
 
-        ItemLedgerEntryLoc.SetCurrentKey("Job No.", "Work Package Code");
+        ItemLedgerEntryLoc.SetCurrentKey("Job No.", "KVSPSAWork Package Code");
         ItemLedgerEntryLoc.SetRange("Job No.", PSAJobBudgetLineVar."Job No.");
-        ItemLedgerEntryLoc.SetRange("Work Package Code", PSAJobBudgetLineVar."No.");
-        ItemLedgerEntryLoc.SetRange("Phase Code", PSAJobBudgetLineVar."Phase Code");
-        ItemLedgerEntryLoc.SetRange("Task Code", PSAJobBudgetLineVar."Task Code");
-        ItemLedgerEntryLoc.SetRange("Step Code", PSAJobBudgetLineVar."Step Code");
-        ItemLedgerEntryLoc.SetRange("Budget Line No.", PSAJobBudgetLineVar."Line No.");
+        ItemLedgerEntryLoc.SetRange("KVSPSAWork Package Code", PSAJobBudgetLineVar."No.");
+        ItemLedgerEntryLoc.SetRange("KVSPSAPhase Code", PSAJobBudgetLineVar."Phase Code");
+        ItemLedgerEntryLoc.SetRange("KVSPSATask Code", PSAJobBudgetLineVar."Task Code");
+        ItemLedgerEntryLoc.SetRange("KVSPSAStep Code", PSAJobBudgetLineVar."Step Code");
+        ItemLedgerEntryLoc.SetRange("KVSPSABudget Line No.", PSAJobBudgetLineVar."Line No.");
         ItemLedgerEntryLoc.SetRange(Open, true);
         ItemLedgerEntryLoc.SetRange("Entry Type", ItemLedgerEntryLoc."Entry Type"::Purchase);
         ItemLedgerEntryLoc.SetAutoCalcFields("Cost Amount (Expected)", "Cost Amount (Actual)");
@@ -86,7 +86,7 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
             exit;
         end;
         case PSAJobBudgetLineVar.Type of
-            PSAJobBudgetLineVar.Type::"Account (G/L)":
+            PSAJobBudgetLineVar.Type::"G/L Account":
                 begin
                     GLAccountLoc.Get(PSAJobBudgetLineVar."No.");
                     GLAccountLoc.TestField("Gen. Prod. Posting Group");
@@ -95,8 +95,8 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
             PSAJobBudgetLineVar.Type::"Group (Resource)":
                 begin
                     ResourceGroupLoc.Get(PSAJobBudgetLineVar."No.");
-                    ResourceGroupLoc.TestField("Gen. Product Posting Group");
-                    exit(ResourceGroupLoc."Gen. Product Posting Group");
+                    ResourceGroupLoc.TestField(KVSPSAGenProductPostingGroup);
+                    exit(ResourceGroupLoc.KVSPSAGenProductPostingGroup);
                 end;
             PSAJobBudgetLineVar.Type::Resource:
                 begin

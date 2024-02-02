@@ -18,43 +18,36 @@ pageextension 50046 HISpageextension50046 extends "General Ledger Setup"
     // 003 HIS     22-03-11    DAKO                 New Field "Equipment Nos."
     layout
     {
-        modify("Bank Account Nos.")
+        addafter("Bank Account Nos.")
         {
-            Description = 'KVS - Moved to numbering group';
-        }
-        addafter("Use Legacy G/L Entry Locking")
-        {
-            field("Don't Update Doc. Date Auto."; "Don't Update Doc. Date Auto.")
+            field("Don't Update Doc. Date Auto."; Rec."Don't Update Doc. Date Auto.")
             {
                 Description = 'KVS New';
             }
-        }
-        addafter(General)
-        {
+
             group(HISKVSNumberingGrp)
             {
                 Caption = 'Numbering';
                 Description = 'KVS New';
             }
-        }
-        addafter("Bank Account Nos.")
-        {
-            field("HISSales VAT Advance Notif. Nos."; "Sales VAT Advance Notif. Nos.")
+            // ToDo : Elster Integration
+
+            field("HISSales VAT Advance Notif. Nos."; Rec."Sales VAT Advance Notif. Nos.")
             {
             }
-            field("HISGuarantor Nos."; "Guarantor Nos.")
-            {
-                Description = 'HIS New';
-            }
-            field("HISGuarantee Statement Nos."; "Guarantee Statement Nos.")
+            field("HISGuarantor Nos."; Rec."HISGuarantor Nos.")
             {
                 Description = 'HIS New';
             }
-            field("HISEquipment Nos."; "Equipment Nos.")
+            field("HISGuarantee Statement Nos."; Rec."HISGuarantee Statement Nos.")
+            {
+                Description = 'HIS New';
+            }
+            field("HISEquipment Nos."; Rec."HISEquipment Nos.")
             {
             }
         }
-        moveafter("VAT Rounding Type"; "Bill-to/Sell-to VAT Calc.")
+        //moveafter("VAT Rounding Type"; "Bill-to/Sell-to VAT Calc.")
     }
 }
 

@@ -13,7 +13,7 @@ pageextension 50073 HISpageextension50073 extends "Vendor Item Catalog"
 
         addafter("Vendor No.")
         {
-            field("HISVendor Name"; "Vendor Name")
+            field("HISVendor Name"; Rec."HISVendor Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;

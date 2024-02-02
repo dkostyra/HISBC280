@@ -6,7 +6,7 @@ report 50112 "Add Contacts to Mailing Group"
     {
         dataitem(Job; Job)
         {
-            RequestFilterFields = "No.", "Starting Date", "Salesperson Code", "Sell-to Contact No.";
+            RequestFilterFields = "No.", "Starting Date", "KVSPSASalesperson Code", "Sell-to Contact No.";
 
             trigger OnAfterGetRecord()
             var
@@ -33,7 +33,7 @@ report 50112 "Add Contacts to Mailing Group"
                 end;
                 if bCheckPurchCont then begin
                     tDateFilter := Job.GetFilter("Starting Date");
-                    PurchInv.SetRange("Job No.", Job."No.");
+                    PurchInv.SetRange("KVSPSAJob No.", Job."No.");
                     PurchInv.SetFilter("Buy-from Contact No.", '<>%1', '');
                     if tDateFilter <> '' then
                         PurchInv.SetFilter("Posting Date", tDateFilter);
@@ -129,7 +129,7 @@ report 50112 "Add Contacts to Mailing Group"
         MailingList: Record "Contact Mailing Group";
         Cont: Record Contact;
         PurchInv: Record "Purch. Inv. Header";
-        JobCont: Record "Job Contact";
+        JobCont: Record "KVSPSAJob Contact";
         tDateFilter: Text[30];
         bCheckPurchCont: Boolean;
         bCheckSalesCont: Boolean;
@@ -145,9 +145,9 @@ report 50112 "Add Contacts to Mailing Group"
         lCont: Record Contact;
     begin
         lCont.Get(ContNo);
-        if lCont."E-Mail Allowed" = lCont."E-Mail Allowed"::No then
-            exit(true);
-        if lCont.Blocked then
+        // if lCont."E-Mail Allowed" = lCont."E-Mail Allowed"::No then
+        //     exit(true);
+        if lCont.HISBlocked then
             exit(true);
         if lCont."Exclude from Segment" then
             exit(true);

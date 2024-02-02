@@ -11,9 +11,9 @@ pageextension 50285 HISpageextension50285 extends "CRK Voucher Type Chart"
 
         //Unsupported feature: Property Deletion (Visible) on ""Pay Type Payment Reverse"(Control 1113400007)".
 
-        addafter(Blocked)
+        addafter(BlockedFld)
         {
-            field(HISShowAtDocumentEntry; ShowAtDocumentEntry)
+            field(HISShowAtDocumentEntry; Rec.ShowAtDocumentEntry)
             {
                 ApplicationArea = All;
                 ToolTip = 'This tick can be used to determine whether or not this document type is displayed in the selection when entering the document type.';

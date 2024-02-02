@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
 {
     // #1..53
@@ -27,53 +28,46 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
     {
         addafter("Document Date")
         {
-            field("HISPosting Description"; "Posting Description")
+            field("HISPosting Description"; Rec."Posting Description")
             {
                 Description = 'HIS NEw';
                 Editable = false;
             }
         }
-        addafter("Purchase Order Type")
-        {
-            field("HISCampaign No."; "Campaign No.")
-            {
-                Description = 'HIS New';
-                Editable = false;
-            }
-        }
+
         addafter(PurchCrMemoLines)
         {
             group(HISWorkflow)
             {
                 Caption = 'Workflow';
                 Description = 'HIS';
-                field("HISaWF - Project No."; "aWF - Project No.")
+                field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
                     Description = 'HIS';
                     Editable = false;
                 }
-                field("HISaWF - Responsibility Center"; "aWF - Responsibility Center")
+                field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
                     Description = 'HIS';
                     Editable = false;
                 }
-                field("HISaWF Amount"; "aWF Amount")
+                field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
                     Description = 'HIS';
                 }
-                field("HISaWF Status Code"; "aWF Status Code")
+                field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
                     Description = 'HIS';
                 }
-                field("HISaWF Status Name"; "aWF Status Name")
+                field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
                     Description = 'HIS';
                 }
-                field("HISaWF Work Package Code"; "aWF Work Package Code")
+                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
                     Description = 'HIS';
                 }
-                field("HISaWF Part Project Leader"; "aWF Part Project Leader")
+                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
                     Description = 'HIS';
                 }
@@ -81,161 +75,162 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
         }
         addafter("Applies-to Doc. No.")
         {
-            field("HISOrigin E-Mail Date"; "Origin E-Mail Date")
+            field("HISOrigin E-Mail Date"; Rec."HISOrigin E-Mail Date")
             {
                 Description = 'HIS New';
                 Importance = Additional;
             }
-            field("HISOrigin E-Mail Subject"; "Origin E-Mail Subject")
+            field("HISOrigin E-Mail Subject"; Rec."HISOrigin E-Mail Subject")
             {
                 Description = 'HIS New';
                 Importance = Additional;
             }
-            field("HISInvoice Receipt No."; "Invoice Receipt No.")
-            {
-                Description = 'HIS NEw';
-                Editable = false;
-            }
-            field("HISInvoice Amount"; "Invoice Amount")
+            // field("HISInvoice Receipt No."; Rec."Invoice Receipt No.")
+            // {
+            //     Description = 'HIS NEw';
+            //     Editable = false;
+            // }
+            // field("HISInvoice Amount"; Rec."Invoice Amount")
+            // {
+            //     Description = 'HIS New';
+            //     Editable = false;
+            // }
+            field("HISPayment Terms Code"; Rec."Payment Terms Code")
             {
                 Description = 'HIS New';
                 Editable = false;
             }
-            field("HISPayment Terms Code"; "Payment Terms Code")
-            {
-                Description = 'HIS New';
-                Editable = false;
-            }
-            field("HISOPP Mandate ID"; "OPP Mandate ID")
+            field("HISOPP Mandate ID"; Rec."OPP Mandate ID")
             {
                 Description = 'HIS New';
                 Editable = false;
             }
         }
-        addafter("Shipping and Payment")
-        {
-            part(QueryPart; HitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-                Visible = true;
-            }
-        }
+        // ToDo : ECM File Plan integration, HitListByPart
+        // addafter("Shipping and Payment")
+        // {
+        //     part(QueryPart; HISHitlistByPart)
+        //     {
+        //         Caption = 'DMS-Documents';
+        //         Description = 'ECM';
+        //         Visible = false;
+        //     }
+        // }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //         Visible = true;
+        //     }
+        // }
     }
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+    //ECMManagementLoc: Codeunit "ECM Management";
 
     var
         _ECM_: Boolean;
-        [InDataSet]
+
         FilePlanActive: Boolean;
-        [InDataSet]
+
         QueryActive: Boolean;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        PurchCorrectiveCrMemoExists := CancelledDocument.FindPurchCorrectiveCrMemo("No.");
-        //<DC>
-        if ContiniaLicenseMgt.HasLicenseAccessToDC then begin
-        #4..7
-        end else
-          ApprovalFlowCode := '';
-        //</DC>
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..10
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    PurchCorrectiveCrMemoExists := CancelledDocument.FindPurchCorrectiveCrMemo("No.");
+    //<DC>
+    if ContiniaLicenseMgt.HasLicenseAccessToDC then begin
+    #4..7
+    end else
+      ApprovalFlowCode := '';
+    //</DC>
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..10
 
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnNextRecord".
-
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction();
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetSecurityFilterOnRespCenter;
-        IsOfficeAddin := OfficeMgt.IsAvailable;
-        IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
-        #4..9
-        SetRange("Advance Document Type","Advance Document Type"::" ");
-        FilterGroup(0);
-        // stop az01.mz
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..12
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purch. Cr. Memo Hdr.",2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Purch. Cr. Memo Hdr.",1);
-        // STOP ECM001.stw
 
-        // HIS.DAKO++
-        SetVendorFilter;
-        // HIS.DAKO--
-        */
-        //end;
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetSecurityFilterOnRespCenter;
+    IsOfficeAddin := OfficeMgt.IsAvailable;
+    IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
+    #4..9
+    SetRange("Advance Document Type","Advance Document Type"::" ");
+    FilterGroup(0);
+    // stop az01.mz
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..12
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purch. Cr. Memo Hdr.",2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Purch. Cr. Memo Hdr.",1);
+    // STOP ECM001.stw
+
+    // HIS.DAKO++
+    SetVendorFilter;
+    // HIS.DAKO--
+    */
+    //end;
 
     local procedure _HISFct_()
     begin
@@ -247,14 +242,16 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

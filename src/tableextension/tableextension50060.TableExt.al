@@ -81,7 +81,7 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
         }
         field(50001; "HISTotal Weight"; Decimal)
         {
-            CalcFormula = Sum("Assembly Line"."Total Weight" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Sum("Assembly Line"."HISTotal Weight" WHERE("Document Type" = FIELD("Document Type"),
                                                                     "Document No." = FIELD("No.")));
             Caption = 'Total Weight';
             DecimalPlaces = 0 : 5;
@@ -130,7 +130,7 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
 
     local procedure InitSparePartQuantity()
     var
-        AssemblySparePart: Record "Assembly Spare Part";
+        AssemblySparePart: Record "HISAssembly Spare Part";
     begin
         // HIS.DAKO++
         AssemblySparePart.SetRange("No.", "No.");
@@ -145,6 +145,6 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
 
     var
         _HIS_: Boolean;
-        AssSparePart: Record "Assembly Spare Part";
+        AssSparePart: Record "HISAssembly Spare Part";
 }
 

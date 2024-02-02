@@ -15,7 +15,7 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
     // ---------------------------------------------------------------
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 HIS126  2020-10-01  DAKO    HIS126_2     New Field "Customer Reference"
+    // 001 HIS126  2020-10-01  DAKO    HIS126_2     New Field "HISCustomer Reference"
     // 002 HIS     2023-01-25  DAKO                 Funct. GetActivitySingleLine: Rec.TESTFIELD("Line No.");
     // 003 HIS     2023-03-02  DAKO                 Take Job."Product Comm. Grp. Code" in account
     fields
@@ -77,7 +77,7 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
         //trigger OnLookup(var Text: Text): Boolean
         //var
         //_HISLoc_: Boolean;
-        //rAdvPlanEntry: Record "Advance Planning Entry";
+        //rAdvPlanEntry: Record "KVSADVAdvance Planning Entry";
         //pAdvPlanEntries: Page "Sales Advance Planning Entries";
         //begin
         /*
@@ -136,7 +136,7 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
         /*
         #1..57
         // HIS126.DAKO++
-        "Customer Reference" := JobBudgetLineLoc."Customer Reference";
+        "HISCustomer Reference" := JobBudgetLineLoc."HISCustomer Reference";
         // HIS126.DAKO--
         #58..76
         */
@@ -189,7 +189,7 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
                 fCustRef.SetTableView(rCustRef);
                 if fCustRef.RunModal = ACTION::LookupOK then begin
                     fCustRef.GetRecord(rCustRef);
-                    "Customer Reference" := rCustRef."Customer Reference No.";
+                    "HISCustomer Reference" := rCustRef."Customer Reference No.";
                 end;
                 // HIS126.DAKO--
             end;

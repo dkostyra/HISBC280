@@ -33,4 +33,8 @@ enum 50002 HISAuditDocumentTypes
     {
         caption = 'Quote';
     }
+    value(8; "Purchase Order")
+    {
+        caption = 'Purchase Order';
+    }
 }

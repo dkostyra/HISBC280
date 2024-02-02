@@ -816,7 +816,7 @@ page 50013 "HISJob Cockpit"
                         JobLoc: Record Job;
                     begin
                         JobLoc.CopyFilters(Rec);
-                        REPORT.RunModal(REPORT::"Job Control 2 Excel", true, false, JobLoc);
+                        REPORT.RunModal(REPORT::"HISJob Control 2 Excel", true, false, JobLoc);
                     end;
                 }
                 action(Statistics)
@@ -825,7 +825,7 @@ page 50013 "HISJob Cockpit"
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = Process;
-                    RunObject = Page "Job Statistics PSA";
+                    RunObject = Page "KVSPSAJob Statistics PSA";
                     RunPageLink = "No." = FIELD("No."),
                                   "Resource Filter" = FIELD("Resource Filter"),
                                   "Posting Date Filter" = FIELD("Posting Date Filter"),
@@ -915,14 +915,14 @@ page 50013 "HISJob Cockpit"
                     {
                         Caption = 'Time Ledger Entries';
                         Image = JobLedger;
-                        RunObject = Page "Job-Time Ledger Entries";
+                        RunObject = Page "KVSPSAJob-Time Ledger Entries";
                         RunPageLink = "Job No." = FIELD("No.");
                     }
                     action("Invoice Ledger Entry")
                     {
                         Caption = 'Invoice Ledger Entry';
                         Image = Entry;
-                        RunObject = Page "Posted Invoice Ledger Entries";
+                        RunObject = Page KVSPSAPostedInvoiceLedgEntries;
                         RunPageLink = "Job No." = FIELD("No.");
                         RunPageView = SORTING("Job No.");
                     }
@@ -930,7 +930,7 @@ page 50013 "HISJob Cockpit"
                     {
                         Caption = 'Job Evaluation Entries';
                         Image = WIPEntries;
-                        RunObject = Page "Job Evaluation Entries";
+                        RunObject = Page "KVSPSAJob Evaluation Entries";
                         RunPageLink = "Job No." = FIELD("No.");
                         RunPageView = SORTING("Job No.", "Posting Date");
                     }
@@ -951,7 +951,7 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'Sales Doc - Job Budget-Changing Log';
                     Image = ChangeLog;
-                    RunObject = Page "Sales - JobBudget Changing Log";
+                    RunObject = Page KVSPSASalesJobBudgetChangLog;
                     RunPageLink = "Job No." = FIELD("No.");
                     RunPageMode = View;
                     RunPageView = SORTING("Job No.", "Changing Date");
@@ -962,8 +962,8 @@ page 50013 "HISJob Cockpit"
                     Caption = 'Interaction Log E&ntries';
                     Image = InteractionLog;
                     RunObject = Page "Interaction Log Entries";
-                    RunPageLink = "Job No." = FIELD("No.");
-                    RunPageView = SORTING("Job No.", Date);
+                    RunPageLink = "KVSPSAJob No." = FIELD("No.");
+                    RunPageView = SORTING("KVSPSAJob No.", Date);
                 }
                 action("D&ocuments")
                 {
@@ -1299,7 +1299,7 @@ page 50013 "HISJob Cockpit"
                     var
                         BudgetOverviewLoc: Record "Budget Overview";
                         BudgetOverviewPageLoc: Page "Budget Overview";
-                        PSAJobPSPHeaderLoc: Record "PSA Job PSP-Header";
+                        PSAJobPSPHeaderLoc: Record KVSPSAJobPSPHeader;
                     begin
                         // Start PSA056.dde
                         TestField("No.");
@@ -1675,7 +1675,7 @@ page 50013 "HISJob Cockpit"
 
     var
         JobReportingSetup: Record "Job Reporting Setup";
-        JobForecastHeader: Record "Job Forecast Header";
+        JobForecastHeader: Record "KVSPSAJob Forecast Header";
         AnalysisView: Record "Analysis View";
         GLSetup: Record "General Ledger Setup";
         OutlineAgreementSetup: Record "Outline Agreement Setup";
@@ -2061,7 +2061,7 @@ page 50013 "HISJob Cockpit"
 
     local procedure CalcForeCastByEffortType(EffortTypePar: Record "Effort Type"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
     var
-        JobForecastDetailLineLoc: Record "Job Forecast Detail Line";
+        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
     begin
         QtyVar := 0;
         UnitCostVar := 0;

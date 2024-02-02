@@ -35,7 +35,7 @@ codeunit 50116 "HISExt. Job Document Header"
         if UserSetupLoc."Salespers./Purch. Code" = '' then begin
             exit;
         end;
-        Rec."Purchaser Code" := UserSetupLoc."Salespers./Purch. Code";
+        Rec."HISPurchaser Code" := UserSetupLoc."Salespers./Purch. Code";
     end;
 
     [EventSubscriber(ObjectType::Table, 5025920, 'OnAfterValidateEvent', 'Language Code', false, false)]
@@ -91,7 +91,7 @@ codeunit 50116 "HISExt. Job Document Header"
         UpdateUnitCostAndWeight(JobDocumentHeaderVar);
     end;
 
-    [EventSubscriber(ObjectType::Page, 5026010, 'OnBeforeActionEvent', 'Action5025863', false, false)]
+    [EventSubscriber(ObjectType::Page, 5026010, 'OnBeforeActionEvent', Print, false, false)]
     local procedure UpdateUnitCostAndWeightBeforeRelease(var Rec: Record "KVSPSAJob Document Header")
     begin
         Rec.TestField(Status, Rec.Status::Open);
@@ -106,7 +106,7 @@ codeunit 50116 "HISExt. Job Document Header"
     begin
         // HIS069.DAKO++
         JobsSetupLoc.Get;
-        if not JobsSetupLoc."Upd. Unit Cost for Job Shipmt." then
+        if not JobsSetupLoc."HISUpdUnitCost for Job Shipmt." then
             exit;
         rJobDocLine.SetRange("Document Type", JobDocumentHeaderVar."Document Type");
         rJobDocLine.SetRange("Document No.", JobDocumentHeaderVar."No.");

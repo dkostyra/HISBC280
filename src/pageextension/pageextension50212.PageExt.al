@@ -1,4 +1,5 @@
-pageextension 50212 HISpageextension50212 extends "Job Eval. Template List"
+#pragma implicitwith disable
+pageextension 50212 HISpageextension50212 extends "kvspsaJob Eval. Template List"
 {
     // #1..15
     // 
@@ -19,57 +20,57 @@ pageextension 50212 HISpageextension50212 extends "Job Eval. Template List"
     // 003 HIS086  2020-06-15  stw     1223         Implement KT1223 (HIS086)
     layout
     {
-        addafter("Job No.")
+        addafter(JobNo)
         {
-            field("HISJob Description"; "Job Description")
+            field("HISJob Description"; Rec."HISJob Description")
             {
                 Description = 'KVS New';
                 DrillDown = false;
             }
         }
-        addafter("Posting Period")
+        addafter(PostingPeriod)
         {
-            field("HISResponsibility Center"; "Responsibility Center")
+            field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
                 Description = 'HIS New';
             }
-            field("HISValue 1"; "Value 1")
+            field("HISValue 1"; Rec."HISValue 1")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 2"; "Value 2")
+            field("HISValue 2"; Rec."HISValue 2")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 3"; "Value 3")
+            field("HISValue 3"; Rec."HISValue 3")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 4"; "Value 4")
+            field("HISValue 4"; Rec."HISValue 4")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 5"; "Value 5")
+            field("HISValue 5"; Rec."HISValue 5")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 6"; "Value 6")
+            field("HISValue 6"; Rec."HISValue 6")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 7"; "Value 7")
+            field("HISValue 7"; Rec."HISValue 7")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 8"; "Value 8")
+            field("HISValue 8"; Rec."HISValue 8")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 9"; "Value 9")
+            field("HISValue 9"; Rec."HISValue 9")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 10"; "Value 10")
+            field("HISValue 10"; Rec."HISValue 10")
             {
                 Description = 'KVS New';
             }
@@ -632,54 +633,54 @@ pageextension 50212 HISpageextension50212 extends "Job Eval. Template List"
                 Image = Delete;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Report "Delete Job Eval. Templates";
+                RunObject = Report "hisDelete Job Eval. Templates";
             }
             action("HISExcel Export")
             {
                 Caption = 'Excel Export';
                 Description = 'KVS New';
                 Image = Excel;
-                RunObject = Report "Job Evaluation 2 Excel";
+                RunObject = Report "hisJob Evaluation 2 Excel";
             }
         }
     }
 
     var
         _HIS_: Integer;
-        EvalTemplate: Record "Evaluation Template";
+        EvalTemplate: Record "kvspsaEvaluation Template";
         ColumnValuesDisplayed: array[10, 10] of Decimal;
         ColumnTextDisplayed: array[10, 10] of Text;
         EvalTemplateCode: Code[20];
 
 
-        //Unsupported feature: Code Insertion on "OnAfterGetRecord".
+    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //begin
-        /*
-        // START KVS001.stw
-        CalcJobEvalFields(Rec);
-        // STOP KVS001.stw
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //begin
+    /*
+    // START KVS001.stw
+    CalcJobEvalFields(Rec);
+    // STOP KVS001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //begin
-        /*
-        // START KVS001.stw
-        GetEvalBook;
-        SetHeadlines;
-        // STOP KVS001.stw
-        */
-        //end;
+    //trigger OnOpenPage()
+    //begin
+    /*
+    // START KVS001.stw
+    GetEvalBook;
+    SetHeadlines;
+    // STOP KVS001.stw
+    */
+    //end;
 
     local procedure GetEvalBook()
     begin
         // START KVS001.stw
-        EvalTemplate.SetRange("Show in Job Evaluation", true);
+        EvalTemplate.SetRange("hisShow in Job Evaluation", true);
         if EvalTemplate.FindFirst then begin
             EvalTemplateCode := EvalTemplate."Evaluation Book Code";
         end;
@@ -689,13 +690,13 @@ pageextension 50212 HISpageextension50212 extends "Job Eval. Template List"
     local procedure SetHeadlines()
     var
         k: Integer;
-        JobEvalTemplLine: Record "Job Evaluation Template Line";
+        JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi;
         i: Integer;
         j: Integer;
     begin
         // START KVS001.stw
         EvalTemplate.SetRange("Evaluation Book Code", EvalTemplateCode);
-        EvalTemplate.SetRange("Show in Job Evaluation", true);
+        EvalTemplate.SetRange("hisShow in Job Evaluation", true);
 
         if EvalTemplate.FindSet then begin
             i := 1;
@@ -722,17 +723,17 @@ pageextension 50212 HISpageextension50212 extends "Job Eval. Template List"
         // STOP KVS001.stw
     end;
 
-    local procedure CalcJobEvalFields(pJobEvalHeader: Record "Job Evaluation Template Header")
+    local procedure CalcJobEvalFields(pJobEvalHeader: Record KVSPSAJobEvaluationTemplateHdr)
     var
         k: Integer;
-        JobEvalTemplLine: Record "Job Evaluation Template Line";
+        JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi;
         i: Integer;
         j: Integer;
     begin
         // START KVS001.stw
         EvalTemplate.Reset;
         EvalTemplate.SetRange("Evaluation Book Code", EvalTemplateCode);
-        EvalTemplate.SetRange("Show in Job Evaluation", true);
+        EvalTemplate.SetRange("hisShow in Job Evaluation", true);
 
         if EvalTemplate.FindSet then begin
             i := 1;
@@ -775,4 +776,6 @@ pageextension 50212 HISpageextension50212 extends "Job Eval. Template List"
         // STOP KVS001.stw
     end;
 }
+
+#pragma implicitwith restore
 

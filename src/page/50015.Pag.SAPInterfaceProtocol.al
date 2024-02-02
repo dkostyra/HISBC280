@@ -1,15 +1,8 @@
 page 50015 "HISSAP Interface Protocol"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS030  2019-11-16  DAKO                 Object created
-
     Editable = false;
     PageType = List;
-    SourceTable = "SAP Interface Protocol";
+    SourceTable = "HISSAP Interface Protocol";
 
     layout
     {

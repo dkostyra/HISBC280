@@ -29,7 +29,8 @@ report 50510 "Split Budget Line Dir. U. Cost"
                     {
                         Caption = 'Type';
                         Editable = false;
-                        OptionCaption = 'Resource,Item,Account (G/L),Group (Resource)';
+
+                        //OptionCaption = 'Resource,Item,Account (G/L),Group (Resource)';
                     }
                     field("PSAJobBudgetLine.""No."""; PSAJobBudgetLine."No.")
                     {
@@ -201,7 +202,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
         PSAJobBudgetLine: Record "KVSPSA Job Budget Line";
         NoNewLineErr: Label 'It is not possible to create a new budget line at this line.';
         TransferExtendedText: Codeunit "Transfer Extended Text";
-        SingleInstanceMgt: Codeunit "Single Instance Mgt";
+        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
         SaveExtTxt: Boolean;
         PriceForOldLine: Decimal;
         PriceForNewLine: Decimal;
@@ -210,7 +211,6 @@ report 50510 "Split Budget Line Dir. U. Cost"
         NewQty: Decimal;
         NewDirectUCost: Decimal;
         NewCost: Decimal;
-        [InDataSet]
         ChangeNewLineToResource: Boolean;
         LastErrorText: Text;
         EnterDataErr: Label 'Please enter resource no. and quantity.';
@@ -345,8 +345,8 @@ report 50510 "Split Budget Line Dir. U. Cost"
 
     local procedure CopyCommentsToNewLine(NewLineNoPar: Integer)
     var
-        OldCommentLoc: Record "PSP Job Comment/Line Text";
-        NewCommentLoc: Record "PSP Job Comment/Line Text";
+        OldCommentLoc: Record KVSPSAPSPJobCommentLineText;
+        NewCommentLoc: Record KVSPSAPSPJobCommentLineText;
     begin
         OldCommentLoc.SetRange("Table Name", OldCommentLoc."Table Name"::"Job Budget Line");
         OldCommentLoc.SetRange("No.", PSAJobBudgetLine."Job No.");
@@ -367,8 +367,8 @@ report 50510 "Split Budget Line Dir. U. Cost"
 
     local procedure HandleExtTexts(var NewPSAJobBudgetLineVar: Record "KVSPSA Job Budget Line")
     var
-        OldPSPJobTextLineLoc: Record "PSP Job Text Line";
-        NewPSPLineTextLoc: Record "PSP Job Text Line";
+        OldPSPJobTextLineLoc: Record "KVSPSAPSP Job Text Line";
+        NewPSPLineTextLoc: Record "KVSPSAPSP Job Text Line";
     begin
         if not SaveExtTxt then begin
             TransferExtendedText.AutomLineTypeNo2BudgetText(NewPSAJobBudgetLineVar);

@@ -1,3 +1,4 @@
+/*
 page 50088 "HISHR Cockpit FactBox"
 {
     Editable = false;
@@ -72,7 +73,7 @@ page 50088 "HISHR Cockpit FactBox"
         UserSetup: Record "User Setup";
         User: Record User;
         SalesPurchPers: Record "Salesperson/Purchaser";
-        EmployeeT: Record "Employee/T";
+        EmployeeT: Record "EmployeeTVX";
 
     local procedure Reload()
     begin
@@ -97,4 +98,4 @@ page 50088 "HISHR Cockpit FactBox"
             CRKEmployee.Init;
     end;
 }
-
+*/

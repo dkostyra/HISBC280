@@ -15,7 +15,7 @@ xmlport 50007 "Excel Mapping Definition ImEx"
     {
         textelement(Root)
         {
-            tableelement("Excel Mapping Header"; "Excel Mapping Header")
+            tableelement("Excel Mapping Header"; "HISExcel Mapping Header")
             {
                 XmlName = 'ExMapHeader';
                 fieldelement(No; "Excel Mapping Header"."Nr.") { }
@@ -48,7 +48,7 @@ xmlport 50007 "Excel Mapping Definition ImEx"
                 fieldelement(NoHeaderInfo; "Excel Mapping Header"."No Header Info") { }
                 fieldelement(FirstDataRow; "Excel Mapping Header"."First Data Row") { }
                 fieldelement(ImpRefColumnNo; "Excel Mapping Header"."Import Reference Column No.") { }
-                tableelement("Excel Mapping"; "Excel Mapping")
+                tableelement("Excel Mapping"; "HISExcel Mapping")
                 {
                     LinkFields = "Report No." = FIELD("Nr.");
                     LinkTable = "Excel Mapping Header";

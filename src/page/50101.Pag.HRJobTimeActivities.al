@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50101 "HISHR Job Time Activities"
 {
     // ---------------------------------------------------------------
@@ -9,7 +10,7 @@ page 50101 "HISHR Job Time Activities"
 
     Caption = 'Aktivitäten';
     PageType = CardPart;
-    SourceTable = "Resource Cue";
+    SourceTable = "KVSPSAResource Cue";
 
     layout
     {
@@ -25,13 +26,13 @@ page 50101 "HISHR Job Time Activities"
                     {
                         Caption = 'ZDE Card';
                         Image = TileYellow;
-                        RunObject = Page "ZDE-Card";
+                        RunObject = Page "KVSPSAZDE-Card";
                     }
                     action("ZDE Time Recording")
                     {
                         Caption = 'ZDE Time Recording';
                         Image = TilePeople;
-                        RunObject = Page "ZDE Time Recording";
+                        RunObject = Page "KVSPSAZDE Time Recording";
                     }
                 }
             }
@@ -60,7 +61,7 @@ page 50101 "HISHR Job Time Activities"
                     {
                         Caption = 'Soft-Terminal Full-Client';
                         Image = TileCamera;
-                        RunObject = Page "Soft-Terminal/T";
+                        RunObject = Page "SoftTerminalTVX";
                     }
                 }
             }
@@ -79,13 +80,13 @@ page 50101 "HISHR Job Time Activities"
                         var
                             userSetupLoc: Record "User Setup";
                             resourceLoc: Record Resource;
-                            jobTimeControllLoc: Report "Job-Time Controll";
+                            jobTimeControllLoc: Report "KVSPSAJob-Time Controll";
                             startDateLoc: Date;
                             endDateLoc: Date;
                         begin
                             if userSetupLoc.Get(UserId) then begin
                                 if SelectMonth(startDateLoc, endDateLoc) then begin
-                                    resourceLoc.SetFilter("No.", userSetupLoc."Resource No.");
+                                    resourceLoc.SetFilter("No.", userSetupLoc."KVSPSAResource No.");
                                     resourceLoc.SetRange("Date Filter", startDateLoc, endDateLoc);
                                     // start psa006.mr
                                     //jobTimeControllLoc.USEREQUESTPAGE(FALSE);
@@ -105,8 +106,8 @@ page 50101 "HISHR Job Time Activities"
                         var
                             jobLoc: Record Job;
                             userSetupLoc: Record "User Setup";
-                            activityConfirmationLoc: Report "Activity Confirmation";
-                            jobTimeProjectsLoc: Page "Job Time Job-Selection";
+                            activityConfirmationLoc: Report "KVSPSAActivity Confirmation";
+                            jobTimeProjectsLoc: Page "KVSPSAJob Time Job-Selection";
                             startDateLoc: Date;
                             endDateLoc: Date;
                         begin
@@ -117,7 +118,7 @@ page 50101 "HISHR Job Time Activities"
                                     jobLoc.SetFilter("No.", jobLoc."No.");
                                     if SelectMonth(startDateLoc, endDateLoc) then begin
                                         jobLoc.SetRange("Posting Date Filter", startDateLoc, endDateLoc);
-                                        jobLoc.SetFilter("Resource Filter", userSetupLoc."Resource No.");
+                                        jobLoc.SetFilter("Resource Filter", userSetupLoc."KVSPSAResource No.");
                                         activityConfirmationLoc.SetTableView(jobLoc);
                                         // start psa006.mr
                                         //activityConfirmationLoc.USEREQUESTPAGE(FALSE);
@@ -133,14 +134,14 @@ page 50101 "HISHR Job Time Activities"
             cuegroup("Posted Times")
             {
                 Caption = 'Posted Times';
-                field("Time Qty. last Week"; "Time Qty. last Week")
+                field("Time Qty. last Week"; Rec."Time Qty. last Week")
                 {
                     DecimalPlaces = 0 : 2;
 
                     trigger OnDrillDown()
                     begin
                         // START PSA007.stw
-                        DrillDownFields(FieldNo("Time Qty. last Week"));
+                        DrillDownFields(Rec.FieldNo("Time Qty. last Week"));
                         // STOP PSA007.stw
                     end;
                 }
@@ -151,13 +152,13 @@ page 50101 "HISHR Job Time Activities"
                     Caption = 'Last Week';
                     Visible = UserHasReadPermission;
                 }
-                field("Time Qty. this Week"; "Time Qty. this Week")
+                field("Time Qty. this Week"; Rec."Time Qty. this Week")
                 {
                     DecimalPlaces = 0 : 2;
 
                     trigger OnDrillDown()
                     begin
-                        DrillDownFields(FieldNo("Time Qty. this Week"));
+                        DrillDownFields(Rec.FieldNo("Time Qty. this Week"));
                     end;
                 }
                 field(PercThisWeek; PercThisWeek)
@@ -179,14 +180,14 @@ page 50101 "HISHR Job Time Activities"
     begin
         // START PSA005.stw
         if UserHasReadPermission then begin
-            CalcFields("Res. Capacity t. Week", "Res. Capacity l. Week");
+            Rec.CalcFields("Res. Capacity t. Week", "Res. Capacity l. Week");
 
-            if "Res. Capacity t. Week" > 0 then begin
-                PercThisWeek := "Time Qty. this Week" / "Res. Capacity t. Week";
+            if Rec."Res. Capacity t. Week" > 0 then begin
+                PercThisWeek := Rec."Time Qty. this Week" / Rec."Res. Capacity t. Week";
             end;
 
-            if "Res. Capacity l. Week" > 0 then begin
-                PercLastWeek := "Time Qty. last Week" / "Res. Capacity l. Week";
+            if Rec."Res. Capacity l. Week" > 0 then begin
+                PercLastWeek := Rec."Time Qty. last Week" / Rec."Res. Capacity l. Week";
             end;
         end;
         // STOP PSA005.stw
@@ -195,18 +196,18 @@ page 50101 "HISHR Job Time Activities"
     trigger OnOpenPage()
     var
         ResCapacityEntryLoc: Record "Res. Capacity Entry";
-        JobTimeLedgerEntryLoc: Record "Job-Time Ledger Entry";
+        JobTimeLedgerEntryLoc: Record "KVSPSAJobTimeLedgerEntry";
     begin
-        Reset;
-        if not Get then begin
-            Init;
-            Insert;
+        Rec.Reset;
+        if not Rec.Get then begin
+            Rec.Init;
+            Rec.Insert;
         end;
 
-        SetFilter("Date Filter this Week", '%1..%2', CalcDate('<-WD1>'), Today);
-        SetFilter("Date Filter last Week", '%1..%2', CalcDate('<-WD1-1W>'), CalcDate('<-WD7>'));
+        Rec.SetFilter("Date Filter this Week", '%1..%2', CalcDate('<-WD1>'), Today);
+        Rec.SetFilter("Date Filter last Week", '%1..%2', CalcDate('<-WD1-1W>'), CalcDate('<-WD7>'));
         if UserSetup.Get(UserId) then;
-        SetFilter("Resource Filter", '%1', UserSetup."Resource No.");
+        Rec.SetFilter("Resource Filter", '%1', UserSetup."KVSPSAResource No.");
 
         PercThisWeek := 0;
         PercLastWeek := 0;
@@ -219,7 +220,7 @@ page 50101 "HISHR Job Time Activities"
         PercThisWeek: Decimal;
         PercLastWeek: Decimal;
         C_PSA001: Label 'Please choose a month.';
-        [InDataSet]
+
         UserHasReadPermission: Boolean;
 
     local procedure SelectMonth(var startDateVar: Date; var endDateVar: Date): Boolean
@@ -254,4 +255,6 @@ page 50101 "HISHR Job Time Activities"
         exit(true);
     end;
 }
+
+#pragma implicitwith restore
 

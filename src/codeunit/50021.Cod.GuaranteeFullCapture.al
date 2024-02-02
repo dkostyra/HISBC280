@@ -1,12 +1,5 @@
 codeunit 50021 "HISGuarantee - Full Capture"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // ---------------------------------------------------------------
-    // No. Date        Dev  ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2022-02-01  TEN   1622        Guarantee Statements: Object created
-
     Permissions = TableData "CDC Purch. Doc. Match" = rimd;
     TableNo = "CDC Document";
 
@@ -20,19 +13,19 @@ codeunit 50021 "HISGuarantee - Full Capture"
         TemplSearchText: Text[200];
         Customer: Record Customer;
     begin
-        DeleteComments(DocumentComment.Area::Capture);
+        Rec.DeleteComments(DocumentComment.Area::Capture);
 
-        SourceNo := GetSourceID;
+        SourceNo := Rec.GetSourceID;
 
-        Template.Get("Template No.");
+        Template.Get(Rec."Template No.");
         TemplSearchText := Template."Search Text";
-        if "Source Record Table ID" = DATABASE::Vendor then begin
+        if Rec."Source Record Table ID" = DATABASE::Vendor then begin
             if not Vendor.Get(SourceNo) then begin
-                Error(VendorNotFountErr, SourceNo, TemplSearchText, "Template No.");
+                Error(VendorNotFountErr, SourceNo, TemplSearchText, Rec."Template No.");
             end;
         end else begin
             if not Customer.Get(SourceNo) then begin
-                Error(CustomerNotFountErr, SourceNo, TemplSearchText, "Template No.");
+                Error(CustomerNotFountErr, SourceNo, TemplSearchText, Rec."Template No.");
             end;
         end;
 
@@ -40,7 +33,7 @@ codeunit 50021 "HISGuarantee - Full Capture"
     end;
 
     var
-        GuaranteeMgt: Codeunit "Guarantee Mgt.";
+        GuaranteeMgt: Codeunit "HISGuarantee Mgt.";
         VendorNotFountErr: Label 'Vendor %1 doesn''t exist. Please, remove search text %2 from template %3.';
         CustomerNotFountErr: Label 'Vendor %1 doesn''t exist. Please, remove search text %2 from template %3.';
 }

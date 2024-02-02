@@ -1,4 +1,4 @@
-pageextension 50243 HISpageextension50243 extends "Post. ZDE-Header Subform"
+pageextension 50243 HISpageextension50243 extends "KVSPSAPost. ZDE-Header Subform"
 {
     // #1..14
     // 
@@ -10,7 +10,7 @@ pageextension 50243 HISpageextension50243 extends "Post. ZDE-Header Subform"
     // 001 2021-11-25  stw     85           Hide Reason Absence
     layout
     {
-        modify("Reason Absence Code")
+        modify("ReasonAbsenceCode")
         {
             Description = 'KVS Visible FALSE';
             Visible = false;

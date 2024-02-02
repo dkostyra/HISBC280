@@ -1,4 +1,4 @@
-tableextension 50131 HIStableextension50131 extends "Invoice Suggestion Line"
+tableextension 50131 HIStableextension50131 extends "KVSPSAInvoice Suggestion Line"
 {
     // #1..50
     // 

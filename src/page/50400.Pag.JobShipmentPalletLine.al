@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50400 "HISJob Shipment Pallet Line"
 {
     // ---------------------------------------------------------------
@@ -13,7 +14,7 @@ page 50400 "HISJob Shipment Pallet Line"
     LinksAllowed = false;
     MultipleNewLines = true;
     PageType = CardPart;
-    SourceTable = "Job Shipment Pallet Line";
+    SourceTable = "HISJob Shipment Pallet Line";
 
     layout
     {
@@ -21,13 +22,13 @@ page 50400 "HISJob Shipment Pallet Line"
         {
             repeater(Group)
             {
-                field(Position; Position) { }
-                field(Quantity; Quantity) { }
-                field("Unit of Measure Code"; "Unit of Measure Code") { }
-                field("Unit of Measure"; "Unit of Measure") { }
-                field(Measures; Measures) { }
-                field(Weight; Weight) { }
-                field(Description; Description) { }
+                field(Position; Rec.Position) { }
+                field(Quantity; Rec.Quantity) { }
+                field("Unit of Measure Code"; Rec."Unit of Measure Code") { }
+                field("Unit of Measure"; Rec."Unit of Measure") { }
+                field(Measures; Rec.Measures) { }
+                field(Weight; Rec.Weight) { }
+                field(Description; Rec.Description) { }
             }
         }
     }
@@ -36,4 +37,6 @@ page 50400 "HISJob Shipment Pallet Line"
     {
     }
 }
+
+#pragma implicitwith restore
 

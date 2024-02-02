@@ -33,7 +33,7 @@ tableextension 50166 HIStableextension50166 extends "KVSPSAFC Hist. Data"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50502; "HISAdministration Overhead (LCY)"; Decimal)
+        field(50502; "HISAdministrationOverhead(LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -73,7 +73,7 @@ tableextension 50166 HIStableextension50166 extends "KVSPSAFC Hist. Data"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50509; "HISTotal Cost with Overhead (LCY)"; Decimal)
+        field(50509; "HISTotalCostwithOverhead (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -110,7 +110,7 @@ tableextension 50166 HIStableextension50166 extends "KVSPSAFC Hist. Data"
     // {
     //     key(Key1; "Job Forecast No.", "Job Forecast Line No.", "Job Forecast Detail Line No.")
     //     {
-    //         SumIndexFields = "Overhead Level 1 (LCY)", "Overhead Level 2 (LCY)", "Administration Overhead (LCY)", "Sales Overhead (LCY)", "Risk Overhead (LCY)", "Interest Overhead (LCY)", "Total Cost with Overhead (LCY)";
+    //         SumIndexFields = "Overhead Level 1 (LCY)", "Overhead Level 2 (LCY)", "Administration Overhead (LCY)", "HISSales Overhead (LCY)", "Risk Overhead (LCY)", "Interest Overhead (LCY)", "Total Cost with Overhead (LCY)";
     //     }
     // }
 }

@@ -10,7 +10,7 @@ page 50004 "HISJQ Status Log"
     Caption = 'Job Queue Status Log';
     Editable = false;
     PageType = List;
-    SourceTable = "Job Queue Log";
+    SourceTable = "HISJob Queue Log";
 
     layout
     {
@@ -40,7 +40,7 @@ page 50004 "HISJQ Status Log"
                 Caption = 'Get current Status';
                 Image = RefreshLines;
                 Promoted = true;
-                RunObject = Report "Get JQ Errors";
+                RunObject = Report "HISGet JQ Errors";
             }
         }
     }

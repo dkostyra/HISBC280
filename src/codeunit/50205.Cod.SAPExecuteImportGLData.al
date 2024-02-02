@@ -34,7 +34,7 @@ codeunit 50205 "HISSAP Execute Import G/L Data"
 
         UserSetupLoc.Get(UserId);
         if not UserSetupLoc."SAP Interface Administrator" then begin
-            UserSetupLoc.TestField("SAP Interface Administrator", true);
+            UserSetupLoc.TestField("HISSAP Interface Administrator", true);
             exit(false);
         end;
 

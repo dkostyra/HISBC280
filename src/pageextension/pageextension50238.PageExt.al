@@ -1,4 +1,5 @@
-pageextension 50238 HISpageextension50238 extends "HR Cockpit Card"
+#pragma implicitwith disable
+pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
 {
     // #1..18
     // 
@@ -28,61 +29,61 @@ pageextension 50238 HISpageextension50238 extends "HR Cockpit Card"
     // 003 HIS     2022-11-17  DAKO                 New Fields <Administration Project No.>,<E-Mail Purchaser/Salespers.>
     layout
     {
-        modify("User ID")
-        {
-            Description = 'KVS EditUSERID as editable Condition';
-            Editable = EditUSERID;
-        }
-        modify(Sex)
-        {
-            Description = 'KVS EditSAPFields as Condition';
-            Editable = EditSAPFields;
-        }
-        modify("First Name")
-        {
-            Description = 'KVS EditSAPFields as Condition';
-            Editable = EditSAPFields;
-        }
-        modify("Last Name")
-        {
-            Description = 'KVS EditSAPFields as Condition';
-            Editable = EditSAPFields;
-        }
-        modify(Address)
-        {
-            Description = 'KVS EditSAPFields as Condition';
-            Editable = EditSAPFields;
-        }
-        modify("Post Code")
-        {
-            Description = 'KVS EditSAPFields as Condition';
-            Editable = EditSAPFields;
-        }
-        modify(City)
-        {
-            Description = 'KVS EditSAPFields as Condition';
-            Editable = EditSAPFields;
-        }
-        modify(County)
-        {
-            Description = 'KVS EditSAPFields as Condition';
-            Editable = EditSAPFields;
-        }
-        modify("Country/Region Code")
-        {
-            Description = 'KVS EditSAPFields as Condition';
-            Editable = EditSAPFields;
-        }
-        modify("Employment Date")
-        {
-            Description = 'KVS EditSAPFields as Condition';
-            Editable = EditSAPFields;
-        }
-        modify("ShortcutDimCode[1]")
-        {
-            Description = 'KVS EditSAPFields as Condition';
-            Editable = EditSAPFields;
-        }
+        // modify("User ID")
+        // {
+        //     Description = 'KVS EditUSERID as editable Condition';
+        //     Editable = EditUSERID;
+        // }
+        // modify(Sex)
+        // {
+        //     Description = 'KVS EditSAPFields as Condition';
+        //     Editable = EditSAPFields;
+        // }
+        // modify("First Name")
+        // {
+        //     Description = 'KVS EditSAPFields as Condition';
+        //     Editable = EditSAPFields;
+        // }
+        // modify("Last Name")
+        // {
+        //     Description = 'KVS EditSAPFields as Condition';
+        //     Editable = EditSAPFields;
+        // }
+        // modify(Address)
+        // {
+        //     Description = 'KVS EditSAPFields as Condition';
+        //     Editable = EditSAPFields;
+        // }
+        // modify("Post Code")
+        // {
+        //     Description = 'KVS EditSAPFields as Condition';
+        //     Editable = EditSAPFields;
+        // }
+        // modify(City)
+        // {
+        //     Description = 'KVS EditSAPFields as Condition';
+        //     Editable = EditSAPFields;
+        // }
+        // modify(County)
+        // {
+        //     Description = 'KVS EditSAPFields as Condition';
+        //     Editable = EditSAPFields;
+        // }
+        // modify("Country/Region Code")
+        // {
+        //     Description = 'KVS EditSAPFields as Condition';
+        //     Editable = EditSAPFields;
+        // }
+        // modify("Employment Date")
+        // {
+        //     Description = 'KVS EditSAPFields as Condition';
+        //     Editable = EditSAPFields;
+        // }
+        // modify("ShortcutDimCode[1]")
+        // {
+        //     Description = 'KVS EditSAPFields as Condition';
+        //     Editable = EditSAPFields;
+        // }
 
 
         //Unsupported feature: Code Modification on ""Employee No."(Control 5025870).OnAssistEdit".
@@ -108,24 +109,24 @@ pageextension 50238 HISpageextension50238 extends "HR Cockpit Card"
         //end;
         addafter(Type)
         {
-            field("HISEmployee Type"; "Employee Type")
+            field("HISEmployee Type"; Rec."HISEmployee Type")
             {
                 Description = 'HIS New';
             }
         }
         addafter("E-Mail Business")
         {
-            field("HISE-Mail Purchaser/Salespers."; "E-Mail Purchaser/Salespers.")
+            field("HISE-Mail Purchaser/Salespers."; Rec."HISE-Mail Purchaser/Salespers.")
             {
             }
         }
         addafter("Grounds for Term. Code")
         {
-            field("HISCompany Location Code"; "Company Location Code")
+            field("HISCompany Location Code"; Rec."HISCompany Location Code")
             {
                 Description = 'KVS New';
             }
-            field("HISAdministration Project No."; "Administration Project No.")
+            field("HISAdministration Project No."; Rec."HISAdministration Project No.")
             {
 
                 trigger OnValidate()
@@ -134,21 +135,21 @@ pageextension 50238 HISpageextension50238 extends "HR Cockpit Card"
                 end;
             }
         }
-        addafter("Create Vendor")
+        addafter("Create Resource")
         {
-            field("HISVendor Background Release"; "Vendor Background Release")
+            field("HISVendor Background Release"; Rec."HISVendor Background Release")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Resource No.")
         {
-            field("HISCreate aWF Employee"; "Create aWF Employee")
+            field("HISCreate aWF Employee"; Rec."HISCreate aWF Employee")
             {
                 Description = 'KVS NEw';
                 Visible = ShowAwffields;
             }
-            field("HISaWF Employee No."; "aWF Employee No.")
+            field("HISaWF Employee No."; Rec."HISaWF Employee No.")
             {
                 Description = 'KVS New';
                 Visible = ShowAWFFields;
@@ -156,14 +157,14 @@ pageextension 50238 HISpageextension50238 extends "HR Cockpit Card"
         }
         addafter(Blocked)
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS New';
             }
         }
         addfirst(factboxes)
         {
-            part(Control50009; "HR Cockpit FactBox")
+            part(Control50009; "HISHR Cockpit FactBox")
             {
                 SubPageLink = "Employee No." = FIELD("Employee No.");
             }
@@ -196,13 +197,13 @@ pageextension 50238 HISpageextension50238 extends "HR Cockpit Card"
 
     var
         _KVS_: Boolean;
-        [InDataSet]
+
         EditSAPFields: Boolean;
-        [InDataSet]
+
         EditUserID: Boolean;
-        [InDataSet]
+
         ShowAWFFields: Boolean;
-        ExtHRCockpit: Codeunit "Ext. HR Cockpit";
+        ExtHRCockpit: Codeunit "HISExt. HR Cockpit";
         C_HIS_CreateExternalUserQst: Label 'Do you want to create or modify an external emlpoyee?''';
 
 
@@ -266,7 +267,7 @@ pageextension 50238 HISpageextension50238 extends "HR Cockpit Card"
 
     // START KVS001.stw
     CheckSAPInterfaceActive;
-    ShowAWFFields := HRSetupLoc."Use Agiles Workflow";
+    ShowAWFFields := HRSetupLoc."HISUse Agiles Workflow";
     // STOP KVS001.stw
     */
     //end;
@@ -283,7 +284,7 @@ pageextension 50238 HISpageextension50238 extends "HR Cockpit Card"
         SAPInterfaceSetupLoc.Get;
         if SAPInterfaceSetupLoc."SAP Interface active" then begin
             EditSAPFields := false;
-            EditUserID := Type = Type::New;
+            EditUserID := Rec.Type = Rec.Type::New;
         end else begin
             EditSAPFields := true;
         end;
@@ -291,4 +292,6 @@ pageextension 50238 HISpageextension50238 extends "HR Cockpit Card"
         // STOP KVS001.stw
     end;
 }
+
+#pragma implicitwith restore
 

@@ -28,33 +28,33 @@ codeunit 50300 "HISPurch. Header Permission"
         case Rec."Document Type" of
             Rec."Document Type"::Quote:
                 begin
-                    PermSetLoc := PurchSetupLoc."Cr. Purch. Quo. Perm. RoleID";
+                    PermSetLoc := PurchSetupLoc."HISCr. Purch. Quo. Perm. RoleID";
                 end;
             Rec."Document Type"::Order:
                 begin
-                    PermSetLoc := PurchSetupLoc."Cr. Purch. Ord. Perm. RoleID";
+                    PermSetLoc := PurchSetupLoc."HISCr. Purch. Ord. Perm. RoleID";
                 end;
             Rec."Document Type"::Invoice:
                 begin
-                    PermSetLoc := PurchSetupLoc."Cr. Purch. Inv. Perm. RoleID";
+                    PermSetLoc := PurchSetupLoc."HISCr. Purch. Inv. Perm. RoleID";
                 end;
             Rec."Document Type"::"Credit Memo":
                 begin
-                    PermSetLoc := PurchSetupLoc."Cr. Purch. CrMe. Perm. RoleID";
+                    PermSetLoc := PurchSetupLoc."HISCr. Purch. CrMe. Perm. RoleID";
                 end;
             Rec."Document Type"::"Blanket Order":
                 begin
-                    PermSetLoc := PurchSetupLoc."Cr. Purch. BlOrd. Perm. RoleID";
+                    PermSetLoc := PurchSetupLoc."HISCr. Purch. BlOrd. Perm. RoleID";
                 end;
             Rec."Document Type"::"Return Order":
                 begin
-                    PermSetLoc := PurchSetupLoc."Cr. Purch. RetO. Perm. RoleID";
+                    PermSetLoc := PurchSetupLoc."HISCr. Purch. RetO. Perm. RoleID";
                 end;
             else
                 Rec.FieldError("Document Type");
         end;
         if not UserHasPermission(PermSetLoc) then begin
-            Error(C_KVS_PurchHeaderCrErr, Rec."Document Type", PurchSetupLoc."Cr. Purch. Quo. Perm. RoleID");
+            Error(C_KVS_PurchHeaderCrErr, Rec."Document Type", PurchSetupLoc."HISCr. Purch. Quo. Perm. RoleID");
         end;
     end;
 
@@ -105,23 +105,23 @@ codeunit 50300 "HISPurch. Header Permission"
             PurchasesPayablesSetupLoc.ChangeCompany(CompanyLoc.Name);
             if PurchasesPayablesSetupLoc.Get then begin
                 PurchasesPayablesSetup2Loc := PurchasesPayablesSetupLoc;
-                if PurchasesPayablesSetupLoc."Cr. Purch. Quo. Perm. RoleID" = xRec."Role ID" then begin
-                    PurchasesPayablesSetupLoc."Cr. Purch. Quo. Perm. RoleID" := Rec."Role ID";
+                if PurchasesPayablesSetupLoc."HISCr. Purch. Quo. Perm. RoleID" = xRec."Role ID" then begin
+                    PurchasesPayablesSetupLoc."HISCr. Purch. Quo. Perm. RoleID" := Rec."Role ID";
                 end;
-                if PurchasesPayablesSetupLoc."Cr. Purch. Ord. Perm. RoleID" = xRec."Role ID" then begin
-                    PurchasesPayablesSetupLoc."Cr. Purch. Ord. Perm. RoleID" := Rec."Role ID";
+                if PurchasesPayablesSetupLoc."HISCr. Purch. Ord. Perm. RoleID" = xRec."Role ID" then begin
+                    PurchasesPayablesSetupLoc."HISCr. Purch. Ord. Perm. RoleID" := Rec."Role ID";
                 end;
-                if PurchasesPayablesSetupLoc."Cr. Purch. Inv. Perm. RoleID" = xRec."Role ID" then begin
-                    PurchasesPayablesSetupLoc."Cr. Purch. Inv. Perm. RoleID" := Rec."Role ID";
+                if PurchasesPayablesSetupLoc."HISCr. Purch. Inv. Perm. RoleID" = xRec."Role ID" then begin
+                    PurchasesPayablesSetupLoc."HISCr. Purch. Inv. Perm. RoleID" := Rec."Role ID";
                 end;
-                if PurchasesPayablesSetupLoc."Cr. Purch. CrMe. Perm. RoleID" = xRec."Role ID" then begin
-                    PurchasesPayablesSetupLoc."Cr. Purch. CrMe. Perm. RoleID" := Rec."Role ID";
+                if PurchasesPayablesSetupLoc."HISCr. Purch. CrMe. Perm. RoleID" = xRec."Role ID" then begin
+                    PurchasesPayablesSetupLoc."HISCr. Purch. CrMe. Perm. RoleID" := Rec."Role ID";
                 end;
-                if PurchasesPayablesSetupLoc."Cr. Purch. BlOrd. Perm. RoleID" = xRec."Role ID" then begin
-                    PurchasesPayablesSetupLoc."Cr. Purch. BlOrd. Perm. RoleID" := Rec."Role ID";
+                if PurchasesPayablesSetupLoc."HISCr. Purch. BlOrd. Perm. RoleID" = xRec."Role ID" then begin
+                    PurchasesPayablesSetupLoc."HISCr. Purch. BlOrd. Perm. RoleID" := Rec."Role ID";
                 end;
-                if PurchasesPayablesSetupLoc."Cr. Purch. RetO. Perm. RoleID" = xRec."Role ID" then begin
-                    PurchasesPayablesSetupLoc."Cr. Purch. RetO. Perm. RoleID" := Rec."Role ID";
+                if PurchasesPayablesSetupLoc."HISCr. Purch. RetO. Perm. RoleID" = xRec."Role ID" then begin
+                    PurchasesPayablesSetupLoc."HISCr. Purch. RetO. Perm. RoleID" := Rec."Role ID";
                 end;
                 if Format(PurchasesPayablesSetupLoc) <> Format(PurchasesPayablesSetup2Loc) then begin
                     PurchasesPayablesSetupLoc.Modify(false);
@@ -135,17 +135,15 @@ codeunit 50300 "HISPurch. Header Permission"
     var
         PurchSetupLoc: Record "Purchases & Payables Setup";
     begin
-        with PurchaseHeader do begin
-            PurchSetupLoc.Get;
-            if PurchSetupLoc."Dummy Vendor No." = '' then begin
-                exit;
-            end;
-            PurchSetupLoc.TestField("Dummy Vendor No.");
-            if ("Buy-from Vendor No." = PurchSetupLoc."Dummy Vendor No.") or
-               ("Pay-to Vendor No." = PurchSetupLoc."Dummy Vendor No.")
-            then begin
-                Error(C_KVS_NoPostingWithDummyVendorErr);
-            end;
+        PurchSetupLoc.Get;
+        if PurchSetupLoc."HISDummy Vendor No." = '' then begin
+            exit;
+        end;
+        PurchSetupLoc.TestField("HISDummy Vendor No.");
+        if (PurchaseHeader."Buy-from Vendor No." = PurchSetupLoc."HISDummy Vendor No.") or
+           (PurchaseHeader."Pay-to Vendor No." = PurchSetupLoc."HISDummy Vendor No.")
+        then begin
+            Error(C_KVS_NoPostingWithDummyVendorErr);
         end;
     end;
 }

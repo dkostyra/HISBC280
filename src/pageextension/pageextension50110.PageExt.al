@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50110 HISpageextension50110 extends "Contact List"
 {
     // #1..48
@@ -20,52 +21,53 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
     {
         addafter("Parental Consent Received")
         {
-            field("HISCreation Date"; "Creation Date")
+            field("HISCreation Date"; Rec."HISCreation Date")
             {
             }
-            field("HISCreated by"; "Created by")
+            field("HISCreated by"; Rec."HISCreated by")
             {
             }
-            field(HISBlocked; Blocked)
+            field(HISBlocked; Rec.HISBlocked)
             {
             }
-            field("HISE-Mail Allowed"; "E-Mail Allowed")
-            {
-            }
-            field("HISNo. of Job Responsibilities"; "No. of Job Responsibilities")
-            {
-                Visible = false;
-            }
-            field("HISNo. of Industry Groups"; "No. of Industry Groups")
+            // ToDo : HLG Contact E-Mail Allowed
+            // field("HISE-Mail Allowed"; "HISE-Mail Allowed")
+            // {
+            // }
+            field("HISNo. of Job Responsibilities"; Rec."No. of Job Responsibilities")
             {
                 Visible = false;
             }
-            field("HISNo. of Business Relations"; "No. of Business Relations")
+            field("HISNo. of Industry Groups"; Rec."No. of Industry Groups")
             {
                 Visible = false;
             }
-            field("HISNo. of Mailing Groups"; "No. of Mailing Groups")
+            field("HISNo. of Business Relations"; Rec."No. of Business Relations")
             {
                 Visible = false;
             }
-            field("HISNo. of Interactions"; "No. of Interactions")
+            field("HISNo. of Mailing Groups"; Rec."No. of Mailing Groups")
             {
                 Visible = false;
             }
-            field("HISNo. of Purchase Quotes"; "No. of Purchase Quotes")
-            {
-            }
-            field("HISNo. of Arch. Purch. Quotes"; "No. of Arch. Purch. Quotes")
-            {
-            }
-            field("HISNo. of Awards"; "No. of Awards")
+            field("HISNo. of Interactions"; Rec."No. of Interactions")
             {
                 Visible = false;
             }
-            field("HISLast Job Date Purchase"; "Last Job Date Purchase")
+            // field("HISNo. of Purchase Quotes"; "No. of Purchase Quotes")
+            // {
+            // }
+            field("HISNo. of Arch. Purch. Quotes"; Rec."HISNo. of Arch. Purch. Quotes")
             {
             }
-            field("HISLast Purchase Invoice No."; "Last Purchase Invoice No.")
+            field("HISNo. of Awards"; Rec."HISNo. of Awards")
+            {
+                Visible = false;
+            }
+            field("HISLast Job Date Purchase"; Rec."HISLast Job Date Purchase")
+            {
+            }
+            field("HISLast Purchase Invoice No."; Rec."HISLast Purchase Invoice No.")
             {
             }
             field("HISLast Job No. Purchase"; LastJobNo)
@@ -79,31 +81,32 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
                 Caption = 'Last Job Descr. Purchase';
                 Editable = false;
             }
-            field("HISLast Job No. Sales"; "Last Job No. Sales")
+            field("HISLast Job No. Sales"; Rec."HISLast Job No. Sales")
             {
                 Visible = false;
             }
-            field("HISLast Job Name Sales"; "Last Job Name Sales")
+            field("HISLast Job Name Sales"; Rec."HISLast Job Name Sales")
             {
                 Visible = false;
             }
-            field("HISNo. of Arch. Sales Quotes"; "No. of Arch. Sales Quotes")
+            field("HISNo. of Arch. Sales Quotes"; Rec."HISNo. of Arch. Sales Quotes")
             {
                 Visible = false;
             }
-            field("HISAudit Result"; "Audit Result")
+            field("HISAudit Result"; Rec."HISAudit Result")
             {
                 Visible = false;
             }
         }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Visible = false;
-            }
-        }
+        // ToDo : ECM File Plan integration
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Visible = false;
+        //     }
+        // }
     }
     actions
     {
@@ -118,10 +121,10 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
 
                 trigger OnAction()
                 var
-                    AuditMgt: Codeunit "New Audit Management";
+                    AuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS140.DAKO++
-                    AuditMgt.CreateAudit(4 /*Contact*/, "No.", 0 /**/, '', '', 0D, '');
+                    AuditMgt.CreateAudit(4 /*Contact*/, Rec."No.", 0 /**/, '', '', 0D, '');
                     // HIS140.DAKO--
 
                 end;
@@ -131,99 +134,98 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+    //ECMManagementLoc: Codeunit "ECM Management";
 
     var
         _ECM_: Integer;
-        [InDataSet]
         FilePlanActive: Boolean;
         _HISVAR_: Integer;
         LastJobNo: Code[20];
         LastJobDescription: Text[100];
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
-        //trigger OnAfterGetCurrRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        EnableFields;
-        if CRMIntegrationEnabled then
-          CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RecordId);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..3
+    //trigger OnAfterGetCurrRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    EnableFields;
+    if CRMIntegrationEnabled then
+      CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RecordId);
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..3
 
-        // START ECM001.stw
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
-
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        StyleIsStrong := Type = Type::Company;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        StyleIsStrong := Type = Type::Company;
-        CalcFields("Last Purchase Invoice No.");
-        // HIS.DAKO++
-        LastJobNo := GetLastJobNoPurch;
-        LastJobDescription := GetJobDescription;
-
-        // HIS.DAKO--
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    StyleIsStrong := Type = Type::Company;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    StyleIsStrong := Type = Type::Company;
+    CalcFields("Last Purchase Invoice No.");
+    // HIS.DAKO++
+    LastJobNo := GetLastJobNoPurch;
+    LastJobDescription := GetJobDescription;
+
+    // HIS.DAKO--
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // start zpe-001.mkl
-        CallsVisible := ModuleMgtZPE.CallsVisible;
-        // stop zpe-001.mkl
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..5
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Contact,2);
-        // STOP ECM001.stw
-        */
-        //end;
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+
+    // start zpe-001.mkl
+    CallsVisible := ModuleMgtZPE.CallsVisible;
+    // stop zpe-001.mkl
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..5
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Contact,2);
+    // STOP ECM001.stw
+    */
+    //end;
 
     local procedure _HIS_()
     begin
@@ -235,13 +237,13 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetRange(Internal, false);
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetRange("KVSKBA Internal", false);
+            Rec.FilterGroup(0);
         end;
     end;
 
@@ -249,10 +251,11 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
     var
         PurchInv: Record "Purch. Inv. Header";
     begin
-        if PurchInv.Get("Last Purchase Invoice No.") then
-            exit(PurchInv."Job No.")
-        else
-            exit('');
+        // ToDo : Last Purchase Invoice No. 
+        // if PurchInv.Get(Rec."Last Purchase Invoice No.") then
+        //     exit(PurchInv."KVSPSAJob No.")
+        // else
+        //     exit('');
     end;
 
     local procedure GetJobDescription(): Text[100]
@@ -265,4 +268,6 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
             exit('');
     end;
 }
+
+#pragma implicitwith restore
 

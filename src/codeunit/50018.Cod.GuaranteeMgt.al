@@ -34,7 +34,7 @@ codeunit 50018 "HISGuarantee Mgt."
         SourceNo: Code[20];
         GuaranteeType: Code[20];
         IsVendor: Boolean;
-        GuaranteeStatement: Record "Guarantee Statement";
+        GuaranteeStatement: Record "HISGuarantee Statement";
         Field2: Record "CDC Template Field";
         CaptureMgt: Codeunit "CDC Capture Management";
         TemplateField: Record "CDC Template Field";
@@ -98,7 +98,7 @@ codeunit 50018 "HISGuarantee Mgt."
 
     internal procedure UpdateFieldsFromGuarantee(var Document: Record "CDC Document")
     var
-        GuaranteeStatement: Record "Guarantee Statement";
+        GuaranteeStatement: Record "HISGuarantee Statement";
         Comment: Record "CDC Document Comment";
         "Field": Record "CDC Template Field";
         CaptureMgt: Codeunit "CDC Capture Management";

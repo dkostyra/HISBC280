@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50105 "HKN HR Management Activities"
 {
     // ---------------------------------------------------------------
@@ -10,7 +11,7 @@ page 50105 "HKN HR Management Activities"
 
     Caption = 'Aktivitäten';
     PageType = CardPart;
-    SourceTable = "Resource Cue";
+    SourceTable = "KVSPSAResource Cue";
 
     layout
     {
@@ -19,27 +20,27 @@ page 50105 "HKN HR Management Activities"
             cuegroup(JobTimeRecording)
             {
                 Caption = 'Job Time Recording';
-                field(TimeSheetCount; TimeSheetCount)
-                {
-                    Caption = 'Arbeitszeittabellen
+                // ToDo : DrillDown TimeSheetCount
+                // field(TimeSheetCount; TimeSheetCount)
+                // {
+                //     Caption = 'Arbeitszeittabellen';
 
 
-ENU=Time Sheet List';
 
-                    trigger OnDrillDown()
-                    begin
-                        // Start KVS001.LUDU
-                        PAGE.Run(PAGE::"Time Sheet List PSA", TimeSheetHeader);
-                        // Stop KVS001.LUDU
-                    end;
-                }
+                //     trigger OnDrillDown()
+                //     begin
+                //         // Start KVS001.LUDU
+                //         PAGE.Run(PAGE::"KVSPSATime Sheet List PSA", TimeSheetHeader);
+                //         // Stop KVS001.LUDU
+                //     end;
+                // }
 
                 actions
                 {
                     action("Time Sheet List")
                     {
                         Caption = 'Time Sheet List';
-                        RunObject = Page "Time Sheet List PSA";
+                        RunObject = Page "KVSPSATime Sheet List PSA";
                     }
                     action("Create Time Sheets")
                     {
@@ -49,19 +50,19 @@ ENU=Time Sheet List';
                     action("Post Time Sheets")
                     {
                         Caption = 'Post Time Sheets';
-                        RunObject = Codeunit "Time Sheet Line-Post";
+                        RunObject = Codeunit "KVSPSATime Sheet Line-Post";
                     }
                     action("ZDE Card")
                     {
                         Caption = 'ZDE Card';
                         Image = TileYellow;
-                        RunObject = Page "ZDE-Card";
+                        RunObject = Page "KVSPSAZDE-Card";
                     }
                     action("ZDE Time Recording")
                     {
                         Caption = 'ZDE Time Recording';
                         Image = TilePeople;
-                        RunObject = Page "ZDE Time Recording";
+                        RunObject = Page "KVSPSAZDE Time Recording";
                     }
                 }
             }
@@ -154,7 +155,7 @@ ENU=Time Sheet List';
                     trigger OnDrillDown()
                     begin
                         // Start KVS001.LUDU
-                        PAGE.Run(PAGE::"Incoming HR Data Error List");
+                        PAGE.Run(PAGE::"HISIncoming HR Data Error List");
                         // Stop KVS001.LUDU
                     end;
                 }
@@ -164,7 +165,7 @@ ENU=Time Sheet List';
                     action("HR Cockpit")
                     {
                         Caption = 'HR Cockpit';
-                        RunObject = Page "HR Cockpit";
+                        RunObject = Page "KVSPSAHR Cockpit";
                     }
                     action("Eingehende HR-Daten Übersicht")
                     {
@@ -187,7 +188,7 @@ ENU=Time Sheet List';
                     trigger OnDrillDown()
                     begin
                         // Start KVS001.LUDU
-                        PAGE.Run(PAGE::"Employee List/T", EmployeeT);
+                        PAGE.Run(PAGE::"EmployeeListTVX", EmployeeT);
                         // Stop KVS001.LUDU
                     end;
                 }
@@ -205,27 +206,27 @@ ENU=Time Sheet List';
                     action("Open Entries")
                     {
                         Caption = 'Open Entries';
-                        RunObject = Page "Open Entries/T";
+                        RunObject = Page "OpenEntriesTVX";
                     }
                     action(Employees)
                     {
                         Caption = 'Employees';
-                        RunObject = Page "Employee List/T";
+                        RunObject = Page "EmployeeListTVX";
                     }
                     action("Time Processing")
                     {
                         Caption = 'Time Processing';
-                        RunObject = Page "Time Processing/T JS";
+                        RunObject = Page "TimeProcessingTVX";
                     }
                     action("Employee Planning")
                     {
                         Caption = 'Employee Planning';
-                        RunObject = Page "Employee Planning/T JS";
+                        RunObject = Page "EmployeePlanningTVX";
                     }
                     action(Periodenbewertung)
                     {
                         Caption = 'Periodenbewertung';
-                        RunObject = Page "Period Evaluate/T";
+                        RunObject = Page "PeriodEvaluateTVX";
                     }
                 }
             }
@@ -239,7 +240,7 @@ ENU=Time Sheet List';
                     trigger OnDrillDown()
                     begin
                         // Start KVS001.LUDU
-                        PAGE.Run(PAGE::"Incoming SAP G/L Data List");
+                        PAGE.Run(PAGE::"HISIncoming SAP G/L Data List");
                         // Stop KVS001.LUDU
                     end;
                 }
@@ -250,7 +251,7 @@ ENU=Time Sheet List';
                     trigger OnDrillDown()
                     begin
                         // Start KVS001.LUDU
-                        PAGE.Run(PAGE::"SAP Inc. G/L Data Error Log");
+                        PAGE.Run(PAGE::"HISSAP Inc. G/L Data Error Log");
                         // Stop KVS001.LUDU
                     end;
                 }
@@ -260,7 +261,7 @@ ENU=Time Sheet List';
                     action("Incoming SAP G/L Data")
                     {
                         Caption = 'Incoming SAP G/L Data';
-                        RunObject = Page "Incoming SAP G/L Data List";
+                        RunObject = Page "HISIncoming SAP G/L Data List";
                     }
                 }
             }
@@ -274,14 +275,14 @@ ENU=Time Sheet List';
     trigger OnAfterGetRecord()
     begin
         if UserHasReadPermission then begin
-            CalcFields("Res. Capacity t. Week", "Res. Capacity l. Week");
+            Rec.CalcFields("Res. Capacity t. Week", "Res. Capacity l. Week");
 
-            if "Res. Capacity t. Week" > 0 then begin
-                PercThisWeek := "Time Qty. this Week" / "Res. Capacity t. Week";
+            if Rec."Res. Capacity t. Week" > 0 then begin
+                PercThisWeek := Rec."Time Qty. this Week" / Rec."Res. Capacity t. Week";
             end;
 
-            if "Res. Capacity l. Week" > 0 then begin
-                PercLastWeek := "Time Qty. last Week" / "Res. Capacity l. Week";
+            if Rec."Res. Capacity l. Week" > 0 then begin
+                PercLastWeek := Rec."Time Qty. last Week" / Rec."Res. Capacity l. Week";
             end;
         end;
 
@@ -291,18 +292,18 @@ ENU=Time Sheet List';
     trigger OnOpenPage()
     var
         ResCapacityEntryLoc: Record "Res. Capacity Entry";
-        JobTimeLedgerEntryLoc: Record "Job-Time Ledger Entry";
+        JobTimeLedgerEntryLoc: Record "KVSPSAJobTimeLedgerEntry";
     begin
-        Reset;
-        if not Get then begin
-            Init;
-            Insert;
+        Rec.Reset;
+        if not Rec.Get then begin
+            Rec.Init;
+            Rec.Insert;
         end;
 
-        SetFilter("Date Filter this Week", '%1..%2', CalcDate('<-WD1>'), Today);
-        SetFilter("Date Filter last Week", '%1..%2', CalcDate('<-WD1-1W>'), CalcDate('<-WD7>'));
+        Rec.SetFilter("Date Filter this Week", '%1..%2', CalcDate('<-WD1>'), Today);
+        Rec.SetFilter("Date Filter last Week", '%1..%2', CalcDate('<-WD1-1W>'), CalcDate('<-WD7>'));
         if UserSetup.Get(UserId) then;
-        SetFilter("Resource Filter", '%1', UserSetup."Resource No.");
+        Rec.SetFilter("Resource Filter", '%1', UserSetup."KVSPSAResource No.");
 
         PercThisWeek := 0;
         PercLastWeek := 0;
@@ -315,10 +316,9 @@ ENU=Time Sheet List';
         PercThisWeek: Decimal;
         PercLastWeek: Decimal;
         C_PSA001: Label 'Please choose a month.';
-        [InDataSet]
         UserHasReadPermission: Boolean;
         TimeSheetCount: Integer;
-        HRCockpit: Record "HR Cockpit";
+        HRCockpit: Record "KVSPSAHR Cockpit";
         TECollection: Integer;
         TEPostedAccount: Integer;
         NewHRCockpitCount: Integer;
@@ -328,7 +328,7 @@ ENU=Time Sheet List';
         GLImportCount: Integer;
         GLImportErrorCount: Integer;
         TEAccToApprove: Integer;
-        EmployeeT: Record "Employee/T";
+        EmployeeT: Record "EmployeeTVX";
         TimeSheetHeader: Record "Time Sheet Header";
 
     local procedure selectMonth(var startDateVar: Date; var endDateVar: Date): Boolean
@@ -368,9 +368,9 @@ ENU=Time Sheet List';
     local procedure SetCounter()
     var
         TECueDevicesLoc: Record "CRK Cue";
-        IncHRDataErrorLogLoc: Record "Incoming HR Data Error Log";
+        IncHRDataErrorLogLoc: Record "HISIncoming HR Data Error Log";
         SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
-        SAPIncGLDataErrorLogLoc: Record "SAP Inc. G/L Data Error Log";
+        SAPIncGLDataErrorLogLoc: Record "HISSAP Inc. G/L Data Error Log";
         TVSetupV1Loc: Record TempVisionSetupVol1TVX;
     begin
         TVSetupV1Loc.Get('1');
@@ -393,7 +393,7 @@ ENU=Time Sheet List';
 
     local procedure OpenHRCockpit(TypePar: Option New,Update)
     var
-        HRCockpitLoc: Page "HR Cockpit";
+        HRCockpitLoc: Page "KVSPSAHR Cockpit";
     begin
         if TypePar = TypePar::New then begin
             HRCockpit.SetRange(Type, HRCockpit.Type::New);
@@ -404,4 +404,6 @@ ENU=Time Sheet List';
         HRCockpitLoc.Run;
     end;
 }
+
+#pragma implicitwith restore
 

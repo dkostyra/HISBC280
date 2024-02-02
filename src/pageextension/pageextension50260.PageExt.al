@@ -1,4 +1,4 @@
-pageextension 50260 HISpageextension50260 extends "Compare PSP / actual"
+pageextension 50260 HISpageextension50260 extends "KVSPSACompare PSP / actual"
 {
     // #1..28
     // 
@@ -9,7 +9,7 @@ pageextension 50260 HISpageextension50260 extends "Compare PSP / actual"
     // ---------------------------------------------------------------
     // 001 2021-11-25  stw     54           Replace Commitment by Commitment with Overhead
 
-
+    // ToDo : Addition
     //Unsupported feature: Code Modification on "CalcPSPLines(PROCEDURE 5025850)".
 
     //procedure CalcPSPLines();

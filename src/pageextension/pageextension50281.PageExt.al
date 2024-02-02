@@ -13,7 +13,7 @@ pageextension 50281 HISpageextension50281 extends "Person in Charge Cockpit List
     {
         addafter(Control5048768)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -24,7 +24,7 @@ pageextension 50281 HISpageextension50281 extends "Person in Charge Cockpit List
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         _ECM_: Integer;
@@ -32,55 +32,55 @@ pageextension 50281 HISpageextension50281 extends "Person in Charge Cockpit List
         FilePlanActive: Boolean;
 
 
-        //Unsupported feature: Code Insertion on "OnAfterGetCurrRecord".
+    //Unsupported feature: Code Insertion on "OnAfterGetCurrRecord".
 
-        //trigger OnAfterGetCurrRecord()
-        //begin
-        /*
-        // START ECM001.stw
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
-
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnAfterGetCurrRecord()
+    //begin
+    /*
+    // START ECM001.stw
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // Start kfw013.mbr
-        if not UserSetup.Get(UserId) then begin
-          UserSetup.Init;
-        #4..7
-        // start zpe-001.mkl
-        CallsVisible := ModuleMgtZPE.CallsVisible;
-        // stop zpe-001.mkl
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..10
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Contact,2);
-        // STOP ECM001.stw
-        */
-        //end;
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    // Start kfw013.mbr
+    if not UserSetup.Get(UserId) then begin
+      UserSetup.Init;
+    #4..7
+    // start zpe-001.mkl
+    CallsVisible := ModuleMgtZPE.CallsVisible;
+    // stop zpe-001.mkl
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..10
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Contact,2);
+    // STOP ECM001.stw
+    */
+    //end;
 }
 

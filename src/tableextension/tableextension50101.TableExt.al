@@ -17,12 +17,12 @@ tableextension 50101 HIStableextension50101 extends "Pstd. Phys. Invt. Order Hdr
 
             trigger OnValidate()
             begin
-                CalcFields("Responsible Resource Name");
+                CalcFields("HISResponsible Resource Name");
             end;
         }
         field(50003; "HISResponsible Resource Name"; Text[100])
         {
-            CalcFormula = Lookup (Resource.Name WHERE ("No." = FIELD ("Responsible Resource No.")));
+            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISResponsible Resource No.")));
             Caption = 'Responsible Name';
             Description = 'HIS';
             Editable = false;

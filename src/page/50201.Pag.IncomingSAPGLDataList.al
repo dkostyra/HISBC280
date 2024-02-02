@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50201 "HISIncoming SAP G/L Data List"
 {
     // ---------------------------------------------------------------
@@ -13,7 +14,7 @@ page 50201 "HISIncoming SAP G/L Data List"
     ModifyAllowed = false;
     PageType = List;
     PromotedActionCategories = 'New,Process,Reports,General';
-    SourceTable = "SAP G/L Data Buffer";
+    SourceTable = "HISSAP G/L Data Buffer";
 
     layout
     {
@@ -21,29 +22,29 @@ page 50201 "HISIncoming SAP G/L Data List"
         {
             repeater(Group)
             {
-                field("Transaction No."; "Transaction No.") { }
-                field("Line No."; "Line No.")
+                field("Transaction No."; Rec."Transaction No.") { }
+                field("Line No."; Rec."Line No.")
                 {
                     Editable = false;
                 }
-                field("Qty. Errors"; "Qty. Errors") { }
-                field(Status; Status) { }
-                field("Accounting Unit"; "Accounting Unit")
+                field("Qty. Errors"; Rec."Qty. Errors") { }
+                field(Status; Rec.Status) { }
+                field("Accounting Unit"; Rec."Accounting Unit")
                 {
                     Editable = false;
                 }
-                field("Document Date"; "Document Date") { }
-                field("Posting Date"; "Posting Date") { }
-                field("G/L Account"; "G/L Account") { }
-                field("Fiscal Year"; "Fiscal Year") { }
-                field("Fiscal Period"; "Fiscal Period") { }
-                field("Accounting Period"; "Accounting Period") { }
-                field("Cost Center"; "Cost Center") { }
-                field("Currency Code"; "Currency Code") { }
-                field("Amount (LCY)"; "Amount (LCY)") { }
-                field("Amount Base (LCY)"; "Amount Base (LCY)") { }
-                field("Posting Description"; "Posting Description") { }
-                field("Created on/at"; "Created on/at") { }
+                field("Document Date"; Rec."Document Date") { }
+                field("Posting Date"; Rec."Posting Date") { }
+                field("G/L Account"; Rec."G/L Account") { }
+                field("Fiscal Year"; Rec."Fiscal Year") { }
+                field("Fiscal Period"; Rec."Fiscal Period") { }
+                field("Accounting Period"; Rec."Accounting Period") { }
+                field("Cost Center"; Rec."Cost Center") { }
+                field("Currency Code"; Rec."Currency Code") { }
+                field("Amount (LCY)"; Rec."Amount (LCY)") { }
+                field("Amount Base (LCY)"; Rec."Amount Base (LCY)") { }
+                field("Posting Description"; Rec."Posting Description") { }
+                field("Created on/at"; Rec."Created on/at") { }
             }
         }
     }
@@ -59,7 +60,7 @@ page 50201 "HISIncoming SAP G/L Data List"
                 Promoted = true;
                 PromotedCategory = Category4;
                 PromotedIsBig = true;
-                RunObject = Page "SAP Inc. G/L Data Error Log";
+                RunObject = Page "HISSAP Inc. G/L Data Error Log";
                 RunPageLink = "G/L Data Transaction No." = FIELD("Transaction No.");
             }
         }
@@ -76,7 +77,7 @@ page 50201 "HISIncoming SAP G/L Data List"
 
                 trigger OnAction()
                 var
-                    SAPIncomingGLDataMgtLoc: Codeunit "SAP Incoming G/L Data Mgt.";
+                    SAPIncomingGLDataMgtLoc: Codeunit "HISSAP Incoming G/L Data Mgt.";
                 begin
                     SAPIncomingGLDataMgtLoc.TransferData(Rec."Transaction No.");
                     CurrPage.Update(false);
@@ -92,7 +93,7 @@ page 50201 "HISIncoming SAP G/L Data List"
 
                 trigger OnAction()
                 var
-                    SAPIncomingGLDataMgtLoc: Codeunit "SAP Incoming G/L Data Mgt.";
+                    SAPIncomingGLDataMgtLoc: Codeunit "HISSAP Incoming G/L Data Mgt.";
                 begin
                     SAPIncomingGLDataMgtLoc.CheckGLData(Rec."Transaction No.");
                     CurrPage.Update(false);
@@ -108,7 +109,7 @@ page 50201 "HISIncoming SAP G/L Data List"
 
                 trigger OnAction()
                 var
-                    SAPIncomingGLDataMgtLoc: Codeunit "SAP Incoming G/L Data Mgt.";
+                    SAPIncomingGLDataMgtLoc: Codeunit "HISSAP Incoming G/L Data Mgt.";
                 begin
                     Rec."Transaction No." := '';
                     SAPIncomingGLDataMgtLoc.CheckGLData(Rec."Transaction No.");
@@ -125,7 +126,7 @@ page 50201 "HISIncoming SAP G/L Data List"
 
                 trigger OnAction()
                 var
-                    SAPIncomingGLDataMgtLoc: Codeunit "SAP Incoming G/L Data Mgt.";
+                    SAPIncomingGLDataMgtLoc: Codeunit "HISSAP Incoming G/L Data Mgt.";
                 begin
                     // Start KVS001.LUDU
                     SAPIncomingGLDataMgtLoc.IgnoreErrorLog(Rec);
@@ -135,4 +136,6 @@ page 50201 "HISIncoming SAP G/L Data List"
         }
     }
 }
+
+#pragma implicitwith restore
 

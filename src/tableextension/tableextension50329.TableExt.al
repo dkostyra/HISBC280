@@ -1,4 +1,4 @@
-tableextension 50329 HIStableextension50329 extends "Absent Time Application/T"
+tableextension 50329 HIStableextension50329 extends AbsentTimeApplicationTVX
 {
     // DS01 30.10.2020 Neue Felder für Agiles Workflow
     fields
@@ -8,7 +8,7 @@ tableextension 50329 HIStableextension50329 extends "Absent Time Application/T"
 
         modify("Created by User No.")
         {
-            TableRelation = "User Line Vol.1/T"."User No.";
+            TableRelation = UserLineVol1TVX."User No.";
         }
         field(50000; "HISAgiles Substitute No."; Code[20])
         {
@@ -17,9 +17,9 @@ tableextension 50329 HIStableextension50329 extends "Absent Time Application/T"
             Description = 'DS01';
             TableRelation = "aWF - Employee".Code;
         }
-        field(50001; "HISAgiles Substitute Name"; Text[80])
+        field(50001; "HISAgiles Substitute Name"; Text[90])
         {
-            CalcFormula = Lookup ("aWF - Employee".Name WHERE (Code = FIELD ("Agiles Substitute No.")));
+            CalcFormula = Lookup("aWF - Employee".Name WHERE(Code = FIELD("hisAgiles Substitute No.")));
             Caption = 'Agiles Substitute Name';
             Description = 'DS01';
             Editable = false;

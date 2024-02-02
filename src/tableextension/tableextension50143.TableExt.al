@@ -1,4 +1,4 @@
-tableextension 50143 HIStableextension50143 extends "HR Cockpit"
+tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
 {
     // #1..55
     // 
@@ -44,24 +44,24 @@ tableextension 50143 HIStableextension50143 extends "HR Cockpit"
     {
         modify("Employee No.")
         {
-            TableRelation = IF ("Employee Type" = CONST(Internal)) Employee
+            TableRelation = IF ("HISEmployee Type" = CONST(Internal)) Employee
             ELSE
-            IF ("Employee Type" = CONST(External)) Resource;
+            IF ("HISEmployee Type" = CONST(External)) Resource;
             Description = 'KVS: Changed Tablerelation';
         }
-        modify("Organization Value from 1")
-        {
-            TableRelation = "Org-Form/T";
-        }
-        modify("Organization Value to 1")
-        {
-            TableRelation = "Org-Form/T";
-        }
+        // modify("Organization Value from 1")
+        // {
+        //     TableRelation = "Org-Form/T";
+        // }
+        // modify("Organization Value to 1")
+        // {
+        //     TableRelation = "Org-Form/T";
+        // }
         modify("Resource No.")
         {
-            TableRelation = IF ("Employee Type" = CONST(Internal)) Resource WHERE(Type = FILTER(Person))
+            TableRelation = IF ("HISEmployee Type" = CONST(Internal)) Resource WHERE(Type = FILTER(Person))
             ELSE
-            IF ("Employee Type" = CONST(External)) Resource WHERE(Type = FILTER(Extern));
+            IF ("HISEmployee Type" = CONST(External)) Resource WHERE(Type = FILTER(External));
             Description = 'KVS: Changed Tablerelation';
         }
 
@@ -195,7 +195,7 @@ tableextension 50143 HIStableextension50143 extends "HR Cockpit"
             Caption = 'Company Location Code';
             DataClassification = ToBeClassified;
             Description = 'KVS001.stw';
-            TableRelation = "Company Location";
+            TableRelation = "HISCompany Location";
         }
         field(50010; "HISVendor Background Release"; Boolean)
         {
@@ -224,9 +224,9 @@ tableextension 50143 HIStableextension50143 extends "HR Cockpit"
                 rRespCenter: Record "Responsibility Center";
             begin
                 // HIS.DAKO++
-                if rJob.Get("Administration Project No.") then
-                    if rRespCenter.Get(rJob."Responsibility Center") then begin
-                        ValidateShortcutDimCode(1, rRespCenter."Global Dimension 1 Code");
+                if rJob.Get("hisAdministration Project No.") then
+                    if rRespCenter.Get(rJob."kvspsaResponsibility Center") then begin
+                        Rec.ValidateShortcutDimCode(1, rRespCenter."Global Dimension 1 Code");
                     end;
                 // HIS.DAKO--
             end;
@@ -888,7 +888,7 @@ tableextension 50143 HIStableextension50143 extends "HR Cockpit"
 
     local procedure HideInsertConfirm(): Boolean
     var
-        SAPSingleInstaceMgtLoc: Codeunit "SAP Single Instance Mgt";
+        SAPSingleInstaceMgtLoc: Codeunit "HISSAP Single Instance Mgt";
     begin
         // Start KVS008.LUDU
         exit(SAPSingleInstaceMgtLoc.GetHideHRCockpitInsertConfirm);

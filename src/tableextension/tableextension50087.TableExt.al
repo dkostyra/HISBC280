@@ -20,7 +20,7 @@ tableextension 50087 HIStableextension50087 extends "Human Resources Setup"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                if "Use Agiles Workflow" then begin
+                if "HISUse Agiles Workflow" then begin
                     CheckAWFSetup;
                 end;
                 // STOP KVS001.stw
@@ -53,7 +53,7 @@ tableextension 50087 HIStableextension50087 extends "Human Resources Setup"
           WorkflowSetupLoc."Update on Delete of Table 91" or
           WorkflowSetupLoc."Update on Rename of Table 91"
         then begin
-            Error(C_WflIsActivErr, WorkflowSetupLoc.TableCaption, Rec.FieldCaption("Use Agiles Workflow"), Rec.TableCaption, Rec."Use Agiles Workflow");
+            Error(C_WflIsActivErr, WorkflowSetupLoc.TableCaption, Rec.FieldCaption("HISUse Agiles Workflow"), Rec.TableCaption, Rec."HISUse Agiles Workflow");
         end;
         // STOP KVS001.stw
     end;

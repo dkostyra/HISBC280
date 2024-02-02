@@ -12,13 +12,13 @@ codeunit 50004 "HISJob Auto Dimension Mgt."
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 167, 'OnAfterValidateEvent', 'Job Type', false, false)]
+    [EventSubscriber(ObjectType::Table, 167, 'OnAfterValidateEvent', 'KVSPSAJob Type', false, false)]
     local procedure MaintainDimensionOnAfterValidateJobTypeOnJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     begin
         if (CurrFieldNo <> 0) and
-           (Rec."Job Type" <> xRec."Job Type")
+           (Rec."KVSPSAJob Type" <> xRec."KVSPSAJob Type")
         then begin
-            ValidateShortCutDimFromMapping(Rec, Rec.FieldNo("Job Type"), Rec."Job Type");
+            ValidateShortCutDimFromMapping(Rec, Rec.FieldNo("KVSPSAJob Type"), Rec."KVSPSAJob Type");
         end;
     end;
 
@@ -56,8 +56,8 @@ codeunit 50004 "HISJob Auto Dimension Mgt."
     [EventSubscriber(ObjectType::Table, 167, 'OnAfterInsertEvent', '', false, false)]
     local procedure MaintainDimensionOnAfterInsertJob(var Rec: Record Job; RunTrigger: Boolean)
     begin
-        if Rec."Job Type" <> '' then begin
-            ValidateShortCutDimFromMapping(Rec, Rec.FieldNo("Job Type"), Rec."Job Type");
+        if Rec."KVSPSAJob Type" <> '' then begin
+            ValidateShortCutDimFromMapping(Rec, Rec.FieldNo("KVSPSAJob Type"), Rec."KVSPSAJob Type");
         end;
     end;
 }

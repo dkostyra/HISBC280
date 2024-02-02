@@ -1,4 +1,4 @@
-pageextension 50232 HISpageextension50232 extends "Job Controling List Part"
+pageextension 50232 HISpageextension50232 extends "KVSPSAJob Controling List Part"
 {
     // #1..25
     // 
@@ -13,9 +13,9 @@ pageextension 50232 HISpageextension50232 extends "Job Controling List Part"
     //                                       - Bill to Name
     layout
     {
-        addafter("No.")
+        addafter(No)
         {
-            field("HISSell-to Name"; "Sell-to Name")
+            field("HISSell-to Name"; Rec."Sell-to Customer Name")
             {
                 Description = 'KVS New';
             }
@@ -24,9 +24,9 @@ pageextension 50232 HISpageextension50232 extends "Job Controling List Part"
                 Description = 'KVS New';
             }
         }
-        addafter("Person Responsible")
+        addafter(PersonResponsible)
         {
-            field("HISResponsible Name"; "Responsible Name")
+            field("HISResponsible Name"; Rec."KVSPSAResponsible Name")
             {
                 Description = 'KVS New';
                 DrillDown = false;

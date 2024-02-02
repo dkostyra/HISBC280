@@ -19,7 +19,7 @@ codeunit 50105 "Ext. Resource/Resource Group"
         CannotBeChangedErr: Label '%1 cannot be changed since unprocessed time sheet lines exist for this resource (%2).';
         EffortTypesDifferingMsg: Label 'In %1 %2 %3 %4 is entered, this differs from %3 %5 from %6 %7.';
 
-    [EventSubscriber(ObjectType::Table, 152, 'OnAfterValidateEvent', 'Effort Type Code', false, false)]
+    [EventSubscriber(ObjectType::Table, 152, 'OnAfterValidateEvent', 'HISEffort Type Code', false, false)]
     local procedure UpdateEffTypesInResourceAfterValidateEffortTypeCodeInResGroup(var Rec: Record "Resource Group"; var xRec: Record "Resource Group"; CurrFieldNo: Integer)
     begin
         UpdateEffortTypeInRessources(Rec, xRec);
@@ -29,16 +29,16 @@ codeunit 50105 "Ext. Resource/Resource Group"
     var
         ResourceLoc: Record Resource;
     begin
-        if xRecResourceGroup."Effort Type Code" = ResourceGroup."Effort Type Code" then begin
+        if xRecResourceGroup."HISEffort Type Code" = ResourceGroup."HISEffort Type Code" then begin
             exit;
         end;
 
         ResourceLoc.Reset;
         ResourceLoc.SetRange("Resource Group No.", ResourceGroup."No.");
-        ResourceLoc.SetRange("Effort Type Code", xRecResourceGroup."Effort Type Code");
+        ResourceLoc.SetRange("HISEffort Type Code", xRecResourceGroup."HISEffort Type Code");
         if not ResourceLoc.IsEmpty then begin
-            if Confirm(UpdateEffTypesInResQst, false, ResourceGroup.FieldCaption("Effort Type Code"), ResourceGroup."Effort Type Code") then begin
-                ResourceLoc.ModifyAll("Effort Type Code", ResourceGroup."Effort Type Code", false);
+            if Confirm(UpdateEffTypesInResQst, false, ResourceGroup.FieldCaption("HISEffort Type Code"), ResourceGroup."HISEffort Type Code") then begin
+                ResourceLoc.ModifyAll("HISEffort Type Code", ResourceGroup."HISEffort Type Code", false);
             end;
         end;
     end;
@@ -49,7 +49,7 @@ codeunit 50105 "Ext. Resource/Resource Group"
         CheckEffortTypeCombination(Rec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 156, 'OnAfterValidateEvent', 'Effort Type Code', false, false)]
+    [EventSubscriber(ObjectType::Table, 156, 'OnAfterValidateEvent', 'HISEffort Type Code', false, false)]
     local procedure CheckEffortTypeCombinationAfterValidateEffortTypeCodeNoInResource(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         CheckEffortTypeCombination(Rec, CurrFieldNo);
@@ -93,18 +93,18 @@ codeunit 50105 "Ext. Resource/Resource Group"
             exit;
         end;
         ResourceGroupLoc.Get(ResourceVar."Resource Group No.");
-        if ResourceGroupLoc."Effort Type Code" = '' then begin
+        if ResourceGroupLoc."HISEffort Type Code" = '' then begin
             exit;
         end;
-        if ResourceVar."Effort Type Code" = '' then begin
-            ResourceVar."Effort Type Code" := ResourceGroupLoc."Effort Type Code";
+        if ResourceVar."HISEffort Type Code" = '' then begin
+            ResourceVar."HISEffort Type Code" := ResourceGroupLoc."HISEffort Type Code";
         end else begin
-            if ResourceVar."Effort Type Code" <> ResourceGroupLoc."Effort Type Code" then begin
-                if CurrFieldNoPar in [ResourceVar.FieldNo("Resource Group No."), ResourceVar.FieldNo("Effort Type Code")] then begin
+            if ResourceVar."HISEffort Type Code" <> ResourceGroupLoc."HISEffort Type Code" then begin
+                if CurrFieldNoPar in [ResourceVar.FieldNo("Resource Group No."), ResourceVar.FieldNo("HISEffort Type Code")] then begin
                     Message(EffortTypesDifferingMsg,
                       ResourceGroupLoc.TableCaption, ResourceGroupLoc."No.",
-                      ResourceGroupLoc.FieldCaption("Effort Type Code"), ResourceGroupLoc."Effort Type Code",
-                      ResourceVar."Effort Type Code", ResourceVar.TableCaption, ResourceVar."No.");
+                      ResourceGroupLoc.FieldCaption("HISEffort Type Code"), ResourceGroupLoc."HISEffort Type Code",
+                      ResourceVar."HISEffort Type Code", ResourceVar.TableCaption, ResourceVar."No.");
                 end;
             end;
         end;

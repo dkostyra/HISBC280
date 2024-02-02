@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50145 HISpageextension50145 extends "Posted Phys. Invt. Rec. List"
 {
     // ---------------------------------------------------------------
@@ -10,12 +11,12 @@ pageextension 50145 HISpageextension50145 extends "Posted Phys. Invt. Rec. List"
     {
         addafter("Person Recorded")
         {
-            field("HISResponsible Resource Name"; "Responsible Resource Name")
+            field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
             }
-            field("HISRecording Resource Name"; "Recording Resource Name")
+            field("HISRecording Resource Name"; Rec."HISRecording Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
@@ -23,4 +24,6 @@ pageextension 50145 HISpageextension50145 extends "Posted Phys. Invt. Rec. List"
         }
     }
 }
+
+#pragma implicitwith restore
 

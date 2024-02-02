@@ -19,7 +19,7 @@ table 50502 "HISAddition Rate"
         field(1; "Addition Code"; Code[10])
         {
             Caption = 'Addition Code';
-            TableRelation = Addition;
+            TableRelation = HISAddition;
         }
         field(2; "Gen. Product Posting Group"; Code[20])
         {
@@ -33,8 +33,8 @@ table 50502 "HISAddition Rate"
             begin
                 if "Gen. Product Posting Group" <> '' then begin
                     GenProductPostingGroupLoc.Get("Gen. Product Posting Group");
-                    if GenProductPostingGroupLoc."Use Indirect Cost %" then begin
-                        if not Confirm(KVS_DoubleRateSetupQst, false, GenProductPostingGroupLoc.TableCaption, "Gen. Product Posting Group", GenProductPostingGroupLoc.FieldCaption("Use Indirect Cost %")) then begin
+                    if GenProductPostingGroupLoc."HISUse Indirect Cost %" then begin
+                        if not Confirm(KVS_DoubleRateSetupQst, false, GenProductPostingGroupLoc.TableCaption, "Gen. Product Posting Group", GenProductPostingGroupLoc.FieldCaption("HISUse Indirect Cost %")) then begin
                             Error('');
                         end;
                     end;
@@ -63,7 +63,7 @@ table 50502 "HISAddition Rate"
             begin
                 if "Job No." <> '' then begin
                     JobLoc.Get("Job No.");
-                    "Responsibility Center" := JobLoc."Responsibility Center";
+                    "Responsibility Center" := JobLoc."KVSPSAResponsibility Center";
                 end else begin
                     "Responsibility Center" := '';
                 end;
@@ -98,7 +98,7 @@ table 50502 "HISAddition Rate"
         }
         field(90000; "Job No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Addition Rate"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = Lookup("HISAddition Rate"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Editable = false;
             FieldClass = FlowField;
@@ -151,8 +151,8 @@ table 50502 "HISAddition Rate"
 
     local procedure AdaptOtherLines(FromInsertPar: Boolean)
     var
-        AdditionRateLoc: Record "Addition Rate";
-        AdditionRate2Loc: Record "Addition Rate";
+        AdditionRateLoc: Record "HISAddition Rate";
+        AdditionRate2Loc: Record "HISAddition Rate";
     begin
         // Find Line Before
         AdditionRateLoc.Reset;
@@ -196,7 +196,7 @@ table 50502 "HISAddition Rate"
 
     internal procedure UpdateDefaultRate()
     var
-        AdditionRateLoc: Record "Addition Rate";
+        AdditionRateLoc: Record "HISAddition Rate";
     begin
         if "Responsibility Center" <> '' then begin
             if not AdditionRateLoc.Get("Responsibility Center", '', "Addition Code", "Gen. Product Posting Group", "Starting Date") then begin

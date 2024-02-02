@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50132 HISpageextension50132 extends "Catalog Item List"
 {
     // ---------------------------------------------------------------
@@ -16,29 +17,29 @@ pageextension 50132 HISpageextension50132 extends "Catalog Item List"
     {
         addafter("Vendor No.")
         {
-            field("HISVendor Name"; "Vendor Name")
+            field("HISVendor Name"; Rec."HISVendor Name")
             {
                 Description = 'HIS New';
             }
         }
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."HISDescription 2")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Bar Code")
         {
-            field(HISGTIN; GTIN)
+            field(HISGTIN; Rec.HISGTIN)
             {
                 Description = 'HIS New';
             }
-            field(HISObsolete; Obsolete)
+            field(HISObsolete; Rec.hisObsolete)
             {
                 Description = 'HIS New';
             }
-            field(HISTreated; Treated)
+            field(HISTreated; Rec.hisTreated)
             {
                 Description = 'HIS New';
             }
@@ -110,4 +111,6 @@ pageextension 50132 HISpageextension50132 extends "Catalog Item List"
         }
     }
 }
+
+#pragma implicitwith restore
 

@@ -1,4 +1,4 @@
-tableextension 50206 HIStableextension50206 extends "PSA Job PSP-Header"
+tableextension 50206 HIStableextension50206 extends "KVSPSAJobPSPHeader"
 {
     // #1..73
     // 
@@ -53,7 +53,7 @@ tableextension 50206 HIStableextension50206 extends "PSA Job PSP-Header"
         //end;
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("PSA Job PSP-Header"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("KVSPSAJobPSPHeader"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50600 "HISJob Forecast Detail Subform"
 {
     // ---------------------------------------------------------------
@@ -22,7 +23,7 @@ page 50600 "HISJob Forecast Detail Subform"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = ListPart;
-    SourceTable = "Job Forecast Detail Line";
+    SourceTable = "HISJob Forecast Detail Line";
 
     layout
     {
@@ -32,66 +33,66 @@ page 50600 "HISJob Forecast Detail Subform"
             {
                 IndentationControls = Description;
                 ShowCaption = false;
-                field("Job No."; "Job No.")
+                field("Job No."; Rec."Job No.")
                 {
                     Editable = false;
                     Visible = false;
                 }
-                field(Type; Type) { }
-                field("No."; "No.") { }
-                field("Effort Type Code"; "Effort Type Code") { }
-                field("To-Do No."; "To-Do No.") { }
-                field(Description; Description)
+                field(Type; Rec.Type) { }
+                field("No."; Rec."No.") { }
+                field("Effort Type Code"; Rec."Effort Type Code") { }
+                field("To-Do No."; Rec."To-Do No.") { }
+                field(Description; Rec.Description)
                 {
                     Editable = false;
                 }
-                field("Work Package Code"; "Work Package Code")
+                field("Work Package Code"; Rec."Work Package Code")
                 {
                     Visible = false;
                 }
-                field("Phase Code"; "Phase Code")
+                field("Phase Code"; Rec."Phase Code")
                 {
                     Visible = false;
                 }
-                field("Task Code"; "Task Code")
+                field("Task Code"; Rec."Task Code")
                 {
                     Visible = false;
                 }
-                field("Step Code"; "Step Code")
+                field("Step Code"; Rec."Step Code")
                 {
                     Visible = false;
                 }
-                field("Starting Date"; "Starting Date")
-                {
-                    Editable = false;
-                    Visible = false;
-                }
-                field("Ending date"; "Ending date")
+                field("Starting Date"; Rec."Starting Date")
                 {
                     Editable = false;
                     Visible = false;
                 }
-                field("H EAC Prev. Version"; "H EAC Prev. Version")
+                field("Ending date"; Rec."Ending date")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+                field("H EAC Prev. Version"; Rec."H EAC Prev. Version")
                 {
                     BlankZero = true;
                 }
-                field("H Expected"; "H Expected")
+                field("H Expected"; Rec."H Expected")
                 {
                     BlankZero = true;
                 }
-                field("H Actual"; "H Actual")
+                field("H Actual"; Rec."H Actual")
                 {
                     BlankZero = true;
                 }
-                field("H Commitment"; "H Commitment")
+                field("H Commitment"; Rec."H Commitment")
                 {
                     BlankZero = true;
                 }
-                field("H Confirmation"; "H Confirmation")
+                field("H Confirmation"; Rec."H Confirmation")
                 {
                     BlankZero = true;
                 }
-                field("H Forecast"; "H Forecast")
+                field("H Forecast"; Rec."H Forecast")
                 {
                     BlankZero = true;
                     Editable = EditableForUnreleasedFC;
@@ -104,12 +105,12 @@ page 50600 "HISJob Forecast Detail Subform"
                         UpdatePage;
                     end;
                 }
-                field("H Forecast %"; "H Forecast %")
+                field("H Forecast %"; Rec."H Forecast %")
                 {
                     BlankZero = true;
                     Visible = false;
                 }
-                field("H EAC"; "H EAC")
+                field("H EAC"; Rec."H EAC")
                 {
                     BlankZero = true;
                 }
@@ -118,31 +119,31 @@ page 50600 "HISJob Forecast Detail Subform"
                     BlankZero = true;
                     Caption = 'Hourly Rate';
                 }
-                field("PC EAC Prev. Version"; "PC EAC Prev. Version")
+                field("PC EAC Prev. Version"; Rec."PC EAC Prev. Version")
                 {
                     BlankZero = true;
                 }
-                field("PC Expected"; "PC Expected")
+                field("PC Expected"; Rec."PC Expected")
                 {
                     BlankZero = true;
                 }
-                field("PC Actual"; "PC Actual")
+                field("PC Actual"; Rec."PC Actual")
                 {
                     BlankZero = true;
                 }
-                field("PC Commitment"; "PC Commitment")
+                field("PC Commitment"; Rec."PC Commitment")
                 {
                     BlankZero = true;
                 }
-                field("PC Purch. Comm."; "PC Purch. Comm.")
+                field("PC Purch. Comm."; Rec."PC Purch. Comm.")
                 {
                     BlankZero = true;
                 }
-                field("PC Confirmation"; "PC Confirmation")
+                field("PC Confirmation"; Rec."PC Confirmation")
                 {
                     BlankZero = true;
                 }
-                field("PC Forecast"; "PC Forecast")
+                field("PC Forecast"; Rec."PC Forecast")
                 {
                     BlankZero = true;
                     Editable = false;
@@ -152,125 +153,47 @@ page 50600 "HISJob Forecast Detail Subform"
                         UpdatePage;
                     end;
                 }
-                field("PC EAC"; "PC EAC")
+                field("PC EAC"; Rec."PC EAC")
                 {
                     BlankZero = true;
                 }
-                field("PC Earned Value (data date)"; "PC Earned Value (data date)")
+                field("PC Earned Value (data date)"; Rec."PC Earned Value (data date)")
                 {
                     BlankZero = true;
                 }
-                field("Difference PC"; "Difference PC")
+                field("Difference PC"; Rec."Difference PC")
                 {
                     BlankZero = true;
                 }
-                field("MC EAC Prev. Version"; "MC EAC Prev. Version")
+                field("MC EAC Prev. Version"; Rec."MC EAC Prev. Version")
                 {
                     BlankZero = true;
                 }
-                field("MC Expected"; "MC Expected")
+                field("MC Expected"; Rec."MC Expected")
                 {
                     BlankZero = true;
                 }
-                field("MC Actual"; "MC Actual")
+                field("MC Actual"; Rec."MC Actual")
                 {
                     BlankZero = true;
                 }
-                field("MC PrePayment"; "MC PrePayment")
+                field("MC PrePayment"; Rec."MC PrePayment")
                 {
                     BlankZero = true;
                 }
-                field("MC Commitment"; "MC Commitment")
+                field("MC Commitment"; Rec."MC Commitment")
                 {
                     BlankZero = true;
                 }
-                field("MC Stock Commitment"; "MC Stock Commitment")
+                field("MC Stock Commitment"; Rec."MC Stock Commitment")
                 {
                     BlankZero = true;
                 }
-                field("MC Confirmation"; "MC Confirmation")
+                field("MC Confirmation"; Rec."MC Confirmation")
                 {
                     BlankZero = true;
                 }
-                field("MC Forecast"; "MC Forecast")
-                {
-                    BlankZero = true;
-                    Editable = EditableForUnreleasedFC;
-                    ShowMandatory = EditableForUnreleasedFC;
-                    Style = StrongAccent;
-                    StyleExpr = TRUE;
-
-                    trigger OnValidate()
-                    begin
-                        UpdatePage;
-                    end;
-                }
-                field("MC EAC"; "MC EAC")
-                {
-                    BlankZero = true;
-                }
-                field("MC Earned Value (data date)"; "MC Earned Value (data date)")
-                {
-                    BlankZero = true;
-                }
-                field("Difference MC"; "Difference MC")
-                {
-                    BlankZero = true;
-                }
-                field("Total Cost Prev. Version"; "Total Cost Prev. Version")
-                {
-                    BlankZero = true;
-                }
-                field("Total Cost Expected"; "Total Cost Expected")
-                {
-                    BlankZero = true;
-                }
-                field("Total Cost Actual"; "Total Cost Actual")
-                {
-                    BlankZero = true;
-                }
-                field("Total Cost Commitment"; "Total Cost Commitment")
-                {
-                    BlankZero = true;
-                }
-                field("Total Cost Confirmation"; "Total Cost Confirmation")
-                {
-                    BlankZero = true;
-                }
-                field("Total Cost Forecast"; "Total Cost Forecast")
-                {
-                    BlankZero = true;
-
-                    trigger OnValidate()
-                    begin
-                        UpdatePage;
-                    end;
-                }
-                field("Total EAC"; "Total EAC")
-                {
-                    BlankZero = true;
-                }
-                field("Total Earned Value (Data date)"; "Total Earned Value (Data date)")
-                {
-                    BlankZero = true;
-                }
-                field("Difference Total"; "Difference Total")
-                {
-                    BlankZero = true;
-                }
-                field("Sales Profit EAC Prev. Version"; "Sales Profit EAC Prev. Version")
-                {
-                    BlankZero = true;
-                }
-                field("Sales Profit Expected"; "Sales Profit Expected")
-                {
-                    BlankZero = true;
-                }
-                field("Sales Profit Actual"; "Sales Profit Actual")
-                {
-                    BlankZero = true;
-                }
-                field("Sales Profit Forecast"; "Sales Profit Forecast")
+                field("MC Forecast"; Rec."MC Forecast")
                 {
                     BlankZero = true;
                     Editable = EditableForUnreleasedFC;
@@ -283,15 +206,93 @@ page 50600 "HISJob Forecast Detail Subform"
                         UpdatePage;
                     end;
                 }
-                field("Sales Profit EAC"; "Sales Profit EAC")
+                field("MC EAC"; Rec."MC EAC")
                 {
                     BlankZero = true;
                 }
-                field("To-Do Progress"; "To-Do Progress")
+                field("MC Earned Value (data date)"; Rec."MC Earned Value (data date)")
                 {
                     BlankZero = true;
                 }
-                field(Comment; Comment)
+                field("Difference MC"; Rec."Difference MC")
+                {
+                    BlankZero = true;
+                }
+                field("Total Cost Prev. Version"; Rec."Total Cost Prev. Version")
+                {
+                    BlankZero = true;
+                }
+                field("Total Cost Expected"; Rec."Total Cost Expected")
+                {
+                    BlankZero = true;
+                }
+                field("Total Cost Actual"; Rec."Total Cost Actual")
+                {
+                    BlankZero = true;
+                }
+                field("Total Cost Commitment"; Rec."Total Cost Commitment")
+                {
+                    BlankZero = true;
+                }
+                field("Total Cost Confirmation"; Rec."Total Cost Confirmation")
+                {
+                    BlankZero = true;
+                }
+                field("Total Cost Forecast"; Rec."Total Cost Forecast")
+                {
+                    BlankZero = true;
+
+                    trigger OnValidate()
+                    begin
+                        UpdatePage;
+                    end;
+                }
+                field("Total EAC"; Rec."Total EAC")
+                {
+                    BlankZero = true;
+                }
+                field("Total Earned Value (Data date)"; Rec."Total Earned Value (Data date)")
+                {
+                    BlankZero = true;
+                }
+                field("Difference Total"; Rec."Difference Total")
+                {
+                    BlankZero = true;
+                }
+                field("Sales Profit EAC Prev. Version"; Rec."Sales Profit EAC Prev. Version")
+                {
+                    BlankZero = true;
+                }
+                field("Sales Profit Expected"; Rec."Sales Profit Expected")
+                {
+                    BlankZero = true;
+                }
+                field("Sales Profit Actual"; Rec."Sales Profit Actual")
+                {
+                    BlankZero = true;
+                }
+                field("Sales Profit Forecast"; Rec."Sales Profit Forecast")
+                {
+                    BlankZero = true;
+                    Editable = EditableForUnreleasedFC;
+                    ShowMandatory = EditableForUnreleasedFC;
+                    Style = StrongAccent;
+                    StyleExpr = TRUE;
+
+                    trigger OnValidate()
+                    begin
+                        UpdatePage;
+                    end;
+                }
+                field("Sales Profit EAC"; Rec."Sales Profit EAC")
+                {
+                    BlankZero = true;
+                }
+                field("To-Do Progress"; Rec."To-Do Progress")
+                {
+                    BlankZero = true;
+                }
+                field(Comment; Rec.Comment)
                 {
 
                     trigger OnDrillDown()
@@ -301,20 +302,20 @@ page 50600 "HISJob Forecast Detail Subform"
                         CurrPage.Update(false);
                     end;
                 }
-                field("FC Overhead Level 1 (LCY)"; "FC Overhead Level 1 (LCY)") { }
-                field("FC Overhead Level 2 (LCY)"; "FC Overhead Level 2 (LCY)") { }
-                field("FC Administration Oh. (LCY)"; "FC Administration Oh. (LCY)") { }
-                field("FC Sales Overhead (LCY)"; "FC Sales Overhead (LCY)") { }
-                field("FC Risk Overhead (LCY)"; "FC Risk Overhead (LCY)") { }
-                field("FC Interest Overhead (LCY)"; "FC Interest Overhead (LCY)") { }
-                field("FC Total Cost with Oh. (LCY)"; "FC Total Cost with Oh. (LCY)") { }
-                field("Usg. Overhead Level 1 (LCY)"; "Usg. Overhead Level 1 (LCY)") { }
-                field("Usg. Overhead Level 2 (LCY)"; "Usg. Overhead Level 2 (LCY)") { }
-                field("Usg. Administration Oh. (LCY)"; "Usg. Administration Oh. (LCY)") { }
-                field("Usg. Sales Overhead (LCY)"; "Usg. Sales Overhead (LCY)") { }
-                field("Usg. Risk Overhead (LCY)"; "Usg. Risk Overhead (LCY)") { }
-                field("Usg. Interest Overhead (LCY)"; "Usg. Interest Overhead (LCY)") { }
-                field("Usg. Total Cost with Oh. (LCY)"; "Usg. Total Cost with Oh. (LCY)") { }
+                field("FC Overhead Level 1 (LCY)"; Rec."FC Overhead Level 1 (LCY)") { }
+                field("HISFC Overhead Level 2 (LCY)"; Rec."HISFC Overhead Level 2 (LCY)") { }
+                field("FC Administration Oh. (LCY)"; Rec."FC Administration Oh. (LCY)") { }
+                field("FC Sales Overhead (LCY)"; Rec."FC Sales Overhead (LCY)") { }
+                field("FC Risk Overhead (LCY)"; Rec."FC Risk Overhead (LCY)") { }
+                field("FC Interest Overhead (LCY)"; Rec."FC Interest Overhead (LCY)") { }
+                field("FC Total Cost with Oh. (LCY)"; Rec."FC Total Cost with Oh. (LCY)") { }
+                field("Usg. Overhead Level 1 (LCY)"; Rec."Usg. Overhead Level 1 (LCY)") { }
+                field("Usg. Overhead Level 2 (LCY)"; Rec."Usg. Overhead Level 2 (LCY)") { }
+                field("Usg. Administration Oh. (LCY)"; Rec."Usg. Administration Oh. (LCY)") { }
+                field("Usg. Sales Overhead (LCY)"; Rec."Usg. Sales Overhead (LCY)") { }
+                field("Usg. Risk Overhead (LCY)"; Rec."Usg. Risk Overhead (LCY)") { }
+                field("Usg. Interest Overhead (LCY)"; Rec."Usg. Interest Overhead (LCY)") { }
+                field("Usg. Total Cost with Oh. (LCY)"; Rec."Usg. Total Cost with Oh. (LCY)") { }
                 field("Usg. Total Cost wo. Oh"; UsgTotalCostwoOh)
                 {
                     BlankZero = true;
@@ -372,12 +373,12 @@ page 50600 "HISJob Forecast Detail Subform"
     trigger OnAfterGetRecord()
     begin
         // START HIS001.dako
-        UsgTotalCostwoOh := CalcUsgTotalCostwoOH;
+        UsgTotalCostwoOh := Rec.CalcUsgTotalCostwoOH;
         // STOP HIS001.dako
     end;
 
     var
-        JobForecastHeader: Record "Job Forecast Header";
+        JobForecastHeader: Record "KVSPSAJob Forecast Header";
         JobForecastFunc: Codeunit "Job Forecast Functions Detail";
         [InDataSet]
         EditableForUnreleasedFC: Boolean;
@@ -386,16 +387,16 @@ page 50600 "HISJob Forecast Detail Subform"
     local procedure ActJobLedgEntrPSA()
     var
         JobLedgerEntryLoc: Record "Job Ledger Entry";
-        JobForecastHeaderLoc: Record "Job Forecast Header";
+        JobForecastHeaderLoc: Record "KVSPSAJob Forecast Header";
     begin
-        JobLedgerEntryLoc.SetRange("Job No.", "Job No.");
-        JobLedgerEntryLoc.SetRange("Work Package Code", "Work Package Code");
-        JobLedgerEntryLoc.SetRange("Phase Code", "Phase Code");
-        JobLedgerEntryLoc.SetRange("Task Code", "Task Code");
-        JobLedgerEntryLoc.SetRange("Step Code", "Step Code");
-        JobLedgerEntryLoc.SetRange("Budget Line No.", "Budget Line No.");
-        TestField("Job Forecast No.");
-        JobForecastHeaderLoc.Get("Job Forecast No.");
+        JobLedgerEntryLoc.SetRange("Job No.", Rec."Job No.");
+        JobLedgerEntryLoc.SetRange("KVSPSAWork Package Code", Rec."Work Package Code");
+        JobLedgerEntryLoc.SetRange("KVSPSAPhase Code", Rec."Phase Code");
+        JobLedgerEntryLoc.SetRange("KVSPSATask Code", Rec."Task Code");
+        JobLedgerEntryLoc.SetRange("KVSPSAStep Code", Rec."Step Code");
+        JobLedgerEntryLoc.SetRange("KVSPSABudget Line No.", Rec."Budget Line No.");
+        Rec.TestField("Job Forecast No.");
+        JobForecastHeaderLoc.Get(Rec."Job Forecast No.");
         JobLedgerEntryLoc.SetRange("Entry No.", 0, JobForecastHeaderLoc."Last Job L.Entry No. Ref. Date");
 
         PAGE.RunModal(0, JobLedgerEntryLoc);
@@ -403,22 +404,22 @@ page 50600 "HISJob Forecast Detail Subform"
 
     local procedure GetForecastHdr()
     begin
-        if "Job Forecast No." <> '' then begin
-            JobForecastHeader.Get("Job Forecast No.");
+        if Rec."Job Forecast No." <> '' then begin
+            JobForecastHeader.Get(Rec."Job Forecast No.");
         end;
     end;
 
     local procedure ShowCommentLines()
     var
-        PSPJobCommentLineTextLoc: Record "PSP Job Comment/Line Text";
-        PSPCommentSheetLoc: Page "PSP Comment Sheet";
+        PSPJobCommentLineTextLoc: Record KVSPSAPSPJobCommentLineText;
+        PSPCommentSheetLoc: Page "KVSPSAPSP Comment Sheet";
     begin
         Clear(PSPJobCommentLineTextLoc);
         PSPJobCommentLineTextLoc.FilterGroup(2);
         PSPJobCommentLineTextLoc.SetRange("Table Name", PSPJobCommentLineTextLoc."Table Name"::"Job Forecast");
-        PSPJobCommentLineTextLoc.SetRange("No.", "Job Forecast No.");
-        PSPJobCommentLineTextLoc.SetRange("Table Line", "Job Forecast Line No.");
-        PSPJobCommentLineTextLoc.SetRange("Budget Line No.", "Detail Line No.");
+        PSPJobCommentLineTextLoc.SetRange("No.", Rec."Job Forecast No.");
+        PSPJobCommentLineTextLoc.SetRange("Table Line", Rec."Job Forecast Line No.");
+        PSPJobCommentLineTextLoc.SetRange("Budget Line No.", Rec."Detail Line No.");
         PSPJobCommentLineTextLoc.FilterGroup(0);
 
         PSPCommentSheetLoc.SetTableView(PSPJobCommentLineTextLoc);
@@ -431,4 +432,6 @@ page 50600 "HISJob Forecast Detail Subform"
         CurrPage.Update(JobForecastHeader."Forecast Status" = JobForecastHeader."Forecast Status"::Open);
     end;
 }
+
+#pragma implicitwith restore
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50162 HISpageextension50162 extends "Purchase Order List"
 {
     // #1..57
@@ -28,7 +29,7 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
     //                                                         "Outst. Amt. (LCY)"
     // 003 HIS080  2020-05-11   DAKO   100054386    New Field "Purchase Order Type", "Vendor Posting Group"
     // 004 HIS145  2020-10-28   DAKO   100054357    New Field "aWF Status"
-    // 005 HIS146  2020-10-29   DAKO   HIS146       New Field "Customer Reference"
+    // 005 HIS146  2020-10-29   DAKO   HIS146       New Field "HISCustomer Reference"
     // 006 HIS231  2021-03-16   DAKO   200047413    New Field "Promised Receipt Date"
     // 007 HIS285  2021-06-16   DAKO   200052162    Promised Delivery Date editable
     // 008 HIS     2021-11-10   DAKO   (LUDU 600)   Added FilePlan
@@ -43,72 +44,73 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
         }
         addafter("Posting Description")
         {
-            field("HISVendor Posting Group"; "Vendor Posting Group")
+            field("HISVendor Posting Group"; Rec."Vendor Posting Group")
             {
                 Editable = false;
             }
         }
         addafter("Vendor Authorization No.")
         {
-            field("HISCustomer Reference"; "Customer Reference")
+            field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Posting Date")
         {
-            field("HISPromised Receipt Date"; "Promised Receipt Date")
+            field("HISPromised Receipt Date"; Rec."Promised Receipt Date")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Purchaser Code")
         {
-            field("HISPurchase Order Type"; "Purchase Order Type")
+            field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 Description = 'HIS New';
             }
         }
         addafter(Status)
         {
-            field("HISaWF Status Name"; "aWF Status Name")
+            field("HISaWF Status Name"; Rec."HISaWF Status Name")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Amount Including VAT")
         {
-            field("HISOutst. Amt. w. OH Lvl 1 (LCY)"; "Outst. Amt. w. OH Lvl 1 (LCY)")
+            field("HISOutst. Amt. w. OH Lvl 1 (LCY)"; Rec."HISOutstAmt w. OH Lvl 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISOutst. Amt. w. OH Lvl 2 (LCY)"; "Outst. Amt. w. OH Lvl 2 (LCY)")
+            field("HISOutst. Amt. w. OH Lvl 2 (LCY)"; Rec."HISOutstAmt w. OH Lvl 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISOutst. Amt. (LCY)"; "Outst. Amt. (LCY)")
+            field("HISOutst. Amt. (LCY)"; Rec."HISOutst. Amt. (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISFinish Entry"; HISFinishEntry)
+            field("HISFinish Entry"; Rec.HISFinishEntry)
             {
                 Description = 'KVS New';
             }
-            field("HISCreated By"; "Created By")
-            {
-                Description = 'KVS New';
-            }
+            // field("HISCreated By"; "KVSPSACreated By")
+            // {
+            //     Description = 'KVS New';
+            // }
         }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-                Visible = true;
-            }
-        }
-        moveafter("Buy-from Vendor Name"; "Posting Description")
+        // ToDo : ECM File Plan Integration
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //         Visible = true;
+        //     }
+        // }
+        //moveafter("Buy-from Vendor Name"; "Posting Description")
     }
     actions
     {
@@ -121,11 +123,11 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
 
                 trigger OnAction()
                 var
-                    pLineList: Page "Purch. Order Lines HLG";
+                    pLineList: Page "HISPurch. Order Lines HLG";
                     rPurchLine: Record "Purchase Line";
                 begin
                     // HIS.Dako++
-                    rPurchLine.SetRange("Document No.", "No.");
+                    rPurchLine.SetRange("Document No.", Rec."No.");
                     pLineList.SetTableView(rPurchLine);
                     pLineList.RunModal;
                     // HIS.Dako--
@@ -136,7 +138,7 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+    //ECMManagementLoc: Codeunit "ECM Management";
 
     var
         _ECM_: Boolean;
@@ -219,14 +221,16 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

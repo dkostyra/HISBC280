@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50059 HISpageextension50059 extends "Posted Sales Shipments"
 {
     // #1..16
@@ -23,7 +24,7 @@ pageextension 50059 HISpageextension50059 extends "Posted Sales Shipments"
                     HisMgt: Codeunit "HIS Management";
                 begin
                     // HIS140.DAKO++
-                    HisMgt.CreateAudit(2 /*Customer*/, "Sell-to Customer No.", 3 /*Posted Sales Shipment*/, "No.", '');
+                    HisMgt.CreateAudit(2 /*Customer*/, Rec."Sell-to Customer No.", 3 /*Posted Sales Shipment*/, Rec."No.", '');
                     // HIS140.DAKO--
 
                 end;
@@ -31,4 +32,6 @@ pageextension 50059 HISpageextension50059 extends "Posted Sales Shipments"
         }
     }
 }
+
+#pragma implicitwith restore
 

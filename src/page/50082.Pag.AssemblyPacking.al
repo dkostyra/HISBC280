@@ -1,9 +1,10 @@
+#pragma implicitwith disable
 page 50082 "HISAssembly Packing"
 {
     AutoSplitKey = true;
     Caption = 'Assembly Packing';
     PageType = ListPart;
-    SourceTable = "Assembly Spare Part";
+    SourceTable = "HISAssembly Spare Part";
     SourceTableView = SORTING("No.", Type, "Line No.")
                       ORDER(Ascending)
                       WHERE(Type = CONST(Coverage));
@@ -14,12 +15,12 @@ page 50082 "HISAssembly Packing"
         {
             repeater(Group)
             {
-                field(Position; Position) { }
-                field(Quantity; Quantity) { }
-                field("Unit of Measure"; "Unit of Measure") { }
-                field(Dimension; Dimension) { }
-                field(Weight; Weight) { }
-                field(Description; Description) { }
+                field(Position; Rec.Position) { }
+                field(Quantity; Rec.Quantity) { }
+                field("Unit of Measure"; Rec."Unit of Measure") { }
+                field(Dimension; Rec.Dimension) { }
+                field(Weight; Rec.Weight) { }
+                field(Description; Rec.Description) { }
             }
         }
     }
@@ -28,4 +29,6 @@ page 50082 "HISAssembly Packing"
     {
     }
 }
+
+#pragma implicitwith restore
 

@@ -310,7 +310,7 @@ table 50013 "HISEquipment Check Entry"
         }
         field(50040; "Organizationally respons. Code"; Code[20])
         {
-            CalcFormula = Lookup(Resource."HISOrganizationally respons. Code" WHERE("No." = FIELD(Responsible)));
+            CalcFormula = Lookup(Resource.HISOrganizationallyResponsCode WHERE("No." = FIELD(Responsible)));
             Caption = 'Organizationally respons. No.';
             Editable = false;
             FieldClass = FlowField;

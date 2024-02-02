@@ -8,12 +8,12 @@ report 50070 "HISCreate BudgetViewLines"
 
     dataset
     {
-        dataitem("PSA Job Budget Line"; "PSA Job Budget Line")
+        dataitem("PSA Job Budget Line"; "KVSPSA Job Budget Line")
         {
 
             trigger OnAfterGetRecord()
             var
-                BudgetSalesView: Record "HLG Sales Budget view";
+                BudgetSalesView: Record "HISHLG Sales Budget view";
             begin
                 if not BudgetSalesView.Get("PSA Job Budget Line"."Job No.", "Job Budget Name", "Version No.", "PSP Line No.", "Line No.") then begin
                     BudgetSalesView.Init;

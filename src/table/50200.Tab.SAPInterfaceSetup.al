@@ -23,8 +23,8 @@ table 50200 "HISSAP Interface Setup"
     // 001 2022-10-17  dako                 New Field "S. Check Endpoint Address 2"
 
     Caption = 'SAP Interface Setup';
-    DrillDownPageID = "SAP Interface Setup";
-    LookupPageID = "SAP Interface Setup";
+    DrillDownPageID = "HISSAP Interface Setup";
+    LookupPageID = "HISSAP Interface Setup";
 
     fields
     {
@@ -41,7 +41,7 @@ table 50200 "HISSAP Interface Setup"
                 UserSetupLoc: Record "User Setup";
             begin
                 UserSetupLoc.Get(UserId);
-                UserSetupLoc.TestField("SAP Interface Administrator", true);
+                UserSetupLoc.TestField("HISSAP Interface Administrator", true);
             end;
         }
         field(3; "Accounting Unit"; Code[10])
@@ -56,7 +56,7 @@ table 50200 "HISSAP Interface Setup"
         field(5; "G/L Data Import Jnl. Batch"; Code[10])
         {
             Caption = 'G/L Data Import Jnl. Batch';
-            TableRelation = "Gen. Journal Batch".Name WHERE ("Journal Template Name" = FIELD ("G/L Data Import Jnl. Tmp. Name"));
+            TableRelation = "Gen. Journal Batch".Name WHERE("Journal Template Name" = FIELD("G/L Data Import Jnl. Tmp. Name"));
         }
         field(6; "Jnl. Tmp. Name f. bal. Vend."; Code[10])
         {
@@ -66,7 +66,7 @@ table 50200 "HISSAP Interface Setup"
         field(7; "Jnl. Batch f. bal. Vend"; Code[10])
         {
             Caption = 'Journal Batch Name for balance Vendor Ledger Entries';
-            TableRelation = "Gen. Journal Batch".Name WHERE ("Journal Template Name" = FIELD ("Jnl. Tmp. Name f. bal. Vend."));
+            TableRelation = "Gen. Journal Batch".Name WHERE("Journal Template Name" = FIELD("Jnl. Tmp. Name f. bal. Vend."));
         }
         field(8; "SAP Source Code"; Code[10])
         {
@@ -170,7 +170,7 @@ table 50200 "HISSAP Interface Setup"
         UserSetupLoc: Record "User Setup";
     begin
         UserSetupLoc.Get(UserId);
-        UserSetupLoc.TestField("SAP Interface Administrator", true);
+        UserSetupLoc.TestField("HISSAP Interface Administrator", true);
     end;
 }
 

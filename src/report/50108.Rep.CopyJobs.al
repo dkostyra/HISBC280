@@ -14,7 +14,7 @@ report 50108 "HISCopy Jobs"
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING ("No.");
+            DataItemTableView = SORTING("No.");
             RequestFilterFields = "No.", "Bill-to Customer No.";
 
             trigger OnAfterGetRecord()
@@ -67,6 +67,7 @@ report 50108 "HISCopy Jobs"
     var
         SourceJobNo: Code[20];
         C_SourceJobNoErr: Label 'The source project must be specified from which the copy is to be made.';
+
         SourceJob: Record Job;
         NewStartingDate: Date;
         txtConfCopy: Label 'Do you really want to copy %1 Jobs?';
@@ -81,25 +82,25 @@ report 50108 "HISCopy Jobs"
         NewJob.Validate("Sell-to Customer No.", Job."Sell-to Customer No.");
         NewJob.Validate(Status, Job.Status);
         NewJob.Validate("Person Responsible", Job."Person Responsible");
-        NewJob.Validate("Person Responsible Substitute", Job."Person Responsible Substitute");
-        NewJob.Validate("Salesperson Code", Job."Salesperson Code");
-        NewJob.Validate("Responsibility Center", Job."Responsibility Center");
+        NewJob.Validate(KVSPSAPersonResponsibleSubstit, Job.KVSPSAPersonResponsibleSubstit);
+        NewJob.Validate("KVSPSASalesperson Code", Job."KVSPSASalesperson Code");
+        NewJob.Validate("KVSPSAResponsibility Center", Job."KVSPSAResponsibility Center");
         NewJob.Validate(Description, Job.Description);
         NewJob."Description 2" := Job."Description 2";
-        NewJob."Individual Field Caption 1" := Job."Individual Field Caption 1";
-        NewJob."Individual Field Caption 2" := Job."Individual Field Caption 2";
-        NewJob."Individual Field Caption 3" := Job."Individual Field Caption 3";
-        NewJob."Individual Field Caption 4" := Job."Individual Field Caption 4";
-        NewJob."Individual Field Caption 5" := Job."Individual Field Caption 5";
-        NewJob."Individual Field Caption 6" := Job."Individual Field Caption 6";
-        NewJob."Individual Field Value 1" := Job."Individual Field Value 1";
-        NewJob."Individual Field Value 2" := Job."Individual Field Value 2";
-        NewJob."Individual Field Value 3" := Job."Individual Field Value 3";
-        NewJob."Individual Field Value 4" := Job."Individual Field Value 4";
-        NewJob."Individual Field Value 5" := Job."Individual Field Value 5";
-        NewJob."Individual Field Value 6" := Job."Individual Field Value 6";
-        NewJob.Validate("Job Type", Job."Job Type");
-        NewJob.Validate("Business Area", Job."Business Area");
+        NewJob."HISIndividual Field Caption 1" := Job."HISIndividual Field Caption 1";
+        NewJob."HISIndividual Field Caption 2" := Job."HISIndividual Field Caption 2";
+        NewJob."HISIndividual Field Caption 3" := Job."HISIndividual Field Caption 3";
+        NewJob."HISIndividual Field Caption 4" := Job."HISIndividual Field Caption 4";
+        NewJob."HISIndividual Field Caption 5" := Job."HISIndividual Field Caption 5";
+        NewJob."HISIndividual Field Caption 6" := Job."HISIndividual Field Caption 6";
+        NewJob."HISIndividual Field Value 1" := Job."HISIndividual Field Value 1";
+        NewJob."HISIndividual Field Value 2" := Job."HISIndividual Field Value 2";
+        NewJob."HISIndividual Field Value 3" := Job."HISIndividual Field Value 3";
+        NewJob."HISIndividual Field Value 4" := Job."HISIndividual Field Value 4";
+        NewJob."HISIndividual Field Value 5" := Job."HISIndividual Field Value 5";
+        NewJob."HISIndividual Field Value 6" := Job."HISIndividual Field Value 6";
+        NewJob.Validate("KVSPSAJob Type", Job."KVSPSAJob Type");
+        NewJob.Validate("HISBusiness Area", Job."HISBusiness Area");
         NewJob.Validate("Adv./Paym. Planing Level", Job."Adv./Paym. Planing Level");
         NewJob.Validate("Posting Level for Job Doc.", Job."Posting Level for Job Doc.");
         NewJob.Validate("Starting Date", NewStartingDate);

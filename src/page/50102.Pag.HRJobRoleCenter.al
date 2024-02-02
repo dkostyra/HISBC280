@@ -1,3 +1,5 @@
+/*
+// ToDo : Role Center HR Job
 page 50102 "HISHR Job Role Center"
 {
     // ---------------------------------------------------------------
@@ -444,3 +446,4 @@ page 50102 "HISHR Job Role Center"
     }
 }
 
+*/

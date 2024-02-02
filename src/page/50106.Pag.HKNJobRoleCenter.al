@@ -1,3 +1,5 @@
+/*
+// ToDo : Role Center Job KN
 page 50106 "HISHKN Job Role Center"
 {
     // ---------------------------------------------------------------
@@ -442,3 +444,4 @@ page 50106 "HISHKN Job Role Center"
     }
 }
 
+*/

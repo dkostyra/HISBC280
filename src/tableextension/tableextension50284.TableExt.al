@@ -11,26 +11,26 @@ tableextension 50284 HIStableextension50284 extends "CRK Posted Part Account"
     // 001 2021-12-20  stw     1594         Implemented ECM Back Again
     fields
     {
-        field(18; "HISVoucher Type Boarding Dep."; Code[20])
-        {
-            Caption = 'Vouch Type Boarding Dep.';
-            TableRelation = "CRK Voucher Type";
-        }
-        field(19; "HISVoucher Type Lodging Dep."; Code[20])
-        {
-            Caption = 'Vouch Type Lodging Dep.';
-            TableRelation = "CRK Voucher Type";
-        }
-        field(20; "HISVoucher Type Driving Dep."; Code[20])
-        {
-            Caption = 'Voucher Type Driving Dep.';
-            TableRelation = "CRK Voucher Type";
-        }
-        field(21; HISVouchTypeDrivingChangedMan; Boolean)
-        {
-            Caption = 'Voucher Type Driving changed manually';
-            Description = 'Über die Page 5050287';
-        }
+        // field(18; "HISVoucher Type Boarding Dep."; Code[20])
+        // {
+        //     Caption = 'Vouch Type Boarding Dep.';
+        //     TableRelation = "CRK Voucher Type";
+        // }
+        // field(19; "HISVoucher Type Lodging Dep."; Code[20])
+        // {
+        //     Caption = 'Vouch Type Lodging Dep.';
+        //     TableRelation = "CRK Voucher Type";
+        // }
+        // field(20; "HISVoucher Type Driving Dep."; Code[20])
+        // {
+        //     Caption = 'Voucher Type Driving Dep.';
+        //     TableRelation = "CRK Voucher Type";
+        // }
+        // field(21; HISVouchTypeDrivingChangedMan; Boolean)
+        // {
+        //     Caption = 'Voucher Type Driving changed manually';
+        //     Description = 'Über die Page 5050287';
+        // }
         field(95000; HISBarcode; Text[30])
         {
             Caption = 'Bar Code';

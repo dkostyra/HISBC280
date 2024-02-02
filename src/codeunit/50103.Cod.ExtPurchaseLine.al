@@ -25,7 +25,7 @@ codeunit 50103 "HISExt. Purchase Line"
     end;
 
     var
-        AdditionMgt: Codeunit "Addition Mgt.";
+        AdditionMgt: Codeunit "HISAddition Mgt.";
         goDescrDecision: Option " ","Keep Description","Overwrite Description";
         DCConnectionQst: Label 'Line %1  is related to a Document Capture process. Do you want to keep original Description of the Line?';
         KeepDescrAnswerQst: Label 'Do you want to keep your decision for further Document Lines? You will not be asked again until you restart BC.';
@@ -53,14 +53,14 @@ codeunit 50103 "HISExt. Purchase Line"
     [EventSubscriber(ObjectType::Table, 39, 'OnValidateNoOnCopyFromTempPurchLine', '', false, false)]
     local procedure KeepPriceOriginValidateNoOnCopyFromTempPurchLine(var PurchLine: Record "Purchase Line"; TempPurchaseLine: Record "Purchase Line" temporary)
     begin
-        PurchLine."Price Origin" := TempPurchaseLine."Price Origin";
+        PurchLine.KVSKBAPriceOrigin := TempPurchaseLine.KVSKBAPriceOrigin;
     end;
 
     [EventSubscriber(ObjectType::Table, 39, 'OnAfterAssignHeaderValues', '', false, false)]
     local procedure FillReceiptNotLasterThanAfterAssignHeaderValues(var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
     begin
         // HIS399.DAKO++
-        PurchLine."Receipt not later than" := PurchHeader."Receipt not later than";
+        PurchLine."HISReceipt not later than" := PurchHeader."HISReceipt not later than";
         // HIS399.DAKO--
     end;
 
@@ -73,17 +73,19 @@ codeunit 50103 "HISExt. Purchase Line"
     [EventSubscriber(ObjectType::Table, 39, 'OnAfterAssignItemValues', '', false, false)]
     local procedure FillIndirectCostAfterAssignItemValues(var PurchLine: Record "Purchase Line"; Item: Record Item)
     var
-        AdditionMgt: Codeunit "Addition Mgt.";
+        AdditionMgt: Codeunit "HISAddition Mgt.";
     begin
         PurchLine."Indirect Cost %" := Item."Indirect Cost %" + AdditionMgt.GetAdditionLevel1(PurchLine."Job No.", Item."Gen. Prod. Posting Group", PurchLine.GetDate, false);
-        PurchLine."No. 2" := Item."No. 2";
+        PurchLine."HISNo. 2" := Item."No. 2";
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5025971, 'OnAfterAssignFieldsForNoT39BeforeUpdatingCost', '', false, false)]
-    local procedure FillindirectCostAfterAssignFieldsForNoT39BeforeUpdatingCost(var PurchaseLineVar: Record "Purchase Line"; Resource: Record Resource)
-    begin
-        PurchaseLineVar."Indirect Cost %" := AdditionMgt.GetAdditionLevel1(PurchaseLineVar."Job No.", Resource."Gen. Prod. Posting Group", PurchaseLineVar.GetDate, false);
-    end;
+    // ToDo : Addition
+
+    // [EventSubscriber(ObjectType::Codeunit, 5025971, 'OnAfterAssignFieldsForNoT39BeforeUpdatingCost', '', false, false)]
+    // local procedure FillindirectCostAfterAssignFieldsForNoT39BeforeUpdatingCost(var PurchaseLineVar: Record "Purchase Line"; Resource: Record Resource)
+    // begin
+    //     PurchaseLineVar."Indirect Cost %" := AdditionMgt.GetAdditionLevel1(PurchaseLineVar."Job No.", Resource."Gen. Prod. Posting Group", PurchaseLineVar.GetDate, false);
+    // end;
 
     [EventSubscriber(ObjectType::Table, 39, 'OnBeforeValidateEvent', 'Job No.', false, false)]
     local procedure TestStatusBeforeValidateJobNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
@@ -109,13 +111,13 @@ codeunit 50103 "HISExt. Purchase Line"
     local procedure InitOutStdAmtWithGKAfterInitOutStandingAmount(var PurchLine: Record "Purchase Line"; xPurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header"; Currency: Record Currency)
     begin
         if PurchLine.Quantity = 0 then begin
-            PurchLine."Outst. Amt. w. OH Lvl 1 (LCY)" := 0;
-            PurchLine."Outst. Amt. w. OH Lvl 2 (LCY)" := 0;
+            PurchLine."HISOutstAmt w. OH Lvl 1 (LCY)" := 0;
+            PurchLine."HISOutstAmt w. OH Lvl 2 (LCY)" := 0;
         end else begin
-            PurchLine."Outst. Amt. w. OH Lvl 1 (LCY)" := Round(PurchLine."Outstanding Quantity" * PurchLine."Unit Cost (LCY)");
+            PurchLine."HISOutstAmt w. OH Lvl 1 (LCY)" := Round(PurchLine."Outstanding Quantity" * PurchLine."Unit Cost (LCY)");
             // BAse Value:
-            PurchLine."Outst. Amt. w. OH Lvl 2 (LCY)" :=
-              PurchLine."Outst. Amt. w. OH Lvl 1 (LCY)" * (1 + AdditionMgt.GetAdditionLevel2(PurchLine."Job No.", PurchLine."Gen. Prod. Posting Group", PurchLine.GetDate) / 100);
+            PurchLine."HISOutstAmt w. OH Lvl 2 (LCY)" :=
+              PurchLine."HISOutstAmt w. OH Lvl 1 (LCY)" * (1 + AdditionMgt.GetAdditionLevel2(PurchLine."Job No.", PurchLine."Gen. Prod. Posting Group", PurchLine.GetDate) / 100);
         end;
     end;
 
@@ -172,7 +174,7 @@ codeunit 50103 "HISExt. Purchase Line"
 
     internal procedure GetFAPostingDim(var PurchaseLineVar: Record "Purchase Line")
     var
-        FaPostingDimLoc: Record "FA Posting Type Dimensions";
+        FaPostingDimLoc: Record "HISFA Posting Type Dimensions";
         DimensionManagement: Codeunit DimensionManagement;
     begin
         if PurchaseLineVar.Type = PurchaseLineVar.Type::"Fixed Asset" then begin
@@ -188,7 +190,7 @@ codeunit 50103 "HISExt. Purchase Line"
         PurchHeader: Record "Purchase Header";
         PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
         DmyDoc: Record "CDC Document";
-        PurchSI: Codeunit "Purchase Order SI";
+        PurchSI: Codeunit "HISPurchase Order SI";
         PurchSetup: Record "Purchases & Payables Setup";
     begin
         // HIS426.DAKO++
@@ -200,7 +202,7 @@ codeunit 50103 "HISExt. Purchase Line"
         if Rec.Description <> xRec.Description then begin
             PurchHeader.Get(Rec."Document Type", Rec."Document No.");
             if PurchDocMgt.GetPurchaseDocument(PurchHeader, DmyDoc) then begin
-                if not PurchSetup."Always continue Workflow" then
+                if not PurchSetup."HISAlways continue Workflow" then
                     goDescrDecision := PurchSI.GetDecision
                 // HIS.DAKO++
                 else
@@ -244,7 +246,7 @@ codeunit 50103 "HISExt. Purchase Line"
 
         PurchaseHeader.TestField(Status, PurchaseHeader.Status::Open);
         PurchasesPayablesSetupLoc.Get;
-        if PurchasesPayablesSetupLoc."Use Finish Entry" then
+        if PurchasesPayablesSetupLoc."HISUse Finish Entry" then
             PurchaseHeader.TestField(HISFinishEntry, false);
         // HIS375.DAKO--
     end;
@@ -252,7 +254,8 @@ codeunit 50103 "HISExt. Purchase Line"
     [EventSubscriber(ObjectType::Table, 39, 'OnAfterModifyEvent', '', false, false)]
     internal procedure SendPromisedReceiptMail(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; RunTrigger: Boolean)
     var
-        cMail: Codeunit "SMTP Mail";
+        cMail: Codeunit "EMail";
+        MailMessage: codeunit "Email Message";
         MessageText: Text;
         Databasename: Text;
         ActiveSession: Record "Active Session";
@@ -271,7 +274,7 @@ codeunit 50103 "HISExt. Purchase Line"
         ActiveSession.FindFirst;
 
         if PurchHeader.Get(Rec."Document Type", Rec."Document No.") then begin
-            if UserSetup.Get(Rec."Causer of Demand") then begin
+            if UserSetup.Get(Rec."HISCauser of Demand") then begin
                 if UserSetup."E-Mail" <> '' then begin
 
                     MessageText := ActiveSession."Server Computer Name" + ' ' + ActiveSession."Database Name" + ' ' + CompanyName + ' Bestellung ' +
@@ -286,8 +289,10 @@ codeunit 50103 "HISExt. Purchase Line"
                             Confirmed := false;
                     if Confirmed then begin
                         Databasename := ActiveSession."Database Name" + ' - ' + ActiveSession."Server Computer Name";
-                        cMail.CreateMessage(Databasename, 'Noreply@hoermann-gruppe.com', UserSetup."E-Mail", StrSubstNo('Zugesagtes Wareneingangsdatum %1: %2', PurchHeader."No.", Rec."Promised Receipt Date"), MessageText, false);
-                        cMail.Send;
+                        MailMessage.Create(UserSetup."E-Mail", StrSubstNo('Zugesagtes Wareneingangsdatum %1: %2', PurchHeader."No.", Rec."Promised Receipt Date"), MessageText);
+
+                        //cMail.CreateMessage(Databasename, 'Noreply@hoermann-gruppe.com', UserSetup."E-Mail", StrSubstNo('Zugesagtes Wareneingangsdatum %1: %2', PurchHeader."No.", Rec."Promised Receipt Date"), MessageText, false);
+                        cMail.Send(MailMessage);
                     end;
                 end;
             end;

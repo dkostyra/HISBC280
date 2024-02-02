@@ -1,4 +1,5 @@
-pageextension 50221 HISpageextension50221 extends "PSA Job Account Entries"
+#pragma implicitwith disable
+pageextension 50221 HISpageextension50221 extends "KVSPSA Job Account Entries"
 {
     // #1..18
     // 
@@ -12,35 +13,37 @@ pageextension 50221 HISpageextension50221 extends "PSA Job Account Entries"
     {
         addafter("Total Price")
         {
-            field("HISOverhead Level 1 (LCY)"; "Overhead Level 1 (LCY)")
+            field("HISOverhead Level 1 (LCY)"; Rec."HISOverhead Level 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISOverhead Level 2 (LCY)"; "Overhead Level 2 (LCY)")
+            field("HISOverhead Level 2 (LCY)"; Rec."HISOverhead Level 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISAdministration Overhead (LCY)"; "Administration Overhead (LCY)")
+            field("HISAdministrationOverhead(LCY)"; Rec."HISAdministrationOverhead(LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISSales Overhead (LCY)"; "Sales Overhead (LCY)")
+            field("HISSales Overhead (LCY)"; Rec."HISSales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISRisk Overhead (LCY)"; "Risk Overhead (LCY)")
+            field("HISRisk Overhead (LCY)"; Rec."HISRisk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISInterest Overhead (LCY)"; "Interest Overhead (LCY)")
+            field("HISInterest Overhead (LCY)"; Rec."HISInterest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISTotal Cost with Overhead (LCY)"; "Total Cost with Overhead (LCY)")
+            field("HISTotalCostwithOverhead (LCY)"; Rec."HISTotalCostwithOverhead (LCY)")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

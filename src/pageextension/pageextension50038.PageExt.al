@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50038 HISpageextension50038 extends "Job List"
 {
     // #1..25
@@ -86,338 +87,343 @@ pageextension 50038 HISpageextension50038 extends "Job List"
     {
         addafter("Project Manager")
         {
-            field("HISPost. Sales CrM. Amount Adv."; "Post. Sales CrM. Amount Adv.")
-            {
-                Caption = 'Post. Sales CrM. Amount Adv.';
-            }
-            field("HISRequest Date"; "Request Date")
+            // ToDo : Advance Payment
+            // field("HISPost. Sales CrM. Amount Adv."; Rec."Post. Sales CrM. Amount Adv.")
+            // {
+            //     Caption = 'Post. Sales CrM. Amount Adv.';
+            // }
+            field("HISRequest Date"; Rec."hisRequest Date")
             {
                 Visible = false;
             }
-            field("HISCreation Date"; "Creation Date")
+            field("HISCreation Date"; Rec."Creation Date")
             {
                 Description = 'HIS New';
             }
-            field("HISOffer Date"; "Offer Date")
-            {
-                Description = 'HIS New';
-                Visible = false;
-            }
-            field("HISPlanned Warranty Begin Date"; "Planned Warranty Begin Date")
+            field("HISOffer Date"; Rec."hisOffer Date")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISWarranty Begin Date"; "Warranty Begin Date")
+            field("HISPlanned Warranty Begin Date"; Rec."hisPlanned Warranty Begin Date")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISWarranty Duration"; "Warranty Duration")
+            field("HISWarranty Begin Date"; Rec."hisWarranty Begin Date")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISWarranty End Date"; "Warranty End Date")
+            field("HISWarranty Duration"; Rec."hisWarranty Duration")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISOrder Estimation"; "Order Estimation")
+            field("HISWarranty End Date"; Rec."hisWarranty End Date")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field(HISPriority; Priority)
+            field("HISOrder Estimation"; Rec."hisOrder Estimation")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISBusiness Area"; "Business Area")
+            field(HISPriority; Rec.hisPriority)
+            {
+                Description = 'HIS New';
+                Visible = false;
+            }
+            field("HISBusiness Area"; Rec."hisBusiness Area")
             {
             }
-            field("HISOutline Agreement No."; "Outline Agreement No.")
+            field("HISOutline Agreement No."; Rec."hisOutline Agreement No.")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISQuote Value (LCY)"; "Quote Value (LCY)")
+            field("HISQuote Value (LCY)"; Rec."hisQuote Value (LCY)")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
                 Description = 'KVS New';
             }
-            field("HISBudgeted Cost PSP"; "Budgeted Cost PSP")
+            field("HISBudgeted Cost PSP"; Rec."kvspsaBudgeted Cost PSP")
             {
                 Description = 'KVS New';
             }
-            field("HISPurch. Liability w. OH.L1(LCY)"; "Purch. Liability w. OH.L1(LCY)")
+            field("HISPurch. Liability w. OH.L1(LCY)"; Rec."hisPurchLiability w OH.L1(LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISEnding Date"; "Ending Date")
+            field("HISEnding Date"; Rec."Ending Date")
             {
                 Description = 'KVS New';
             }
-            field("HISClosing Invoice created"; "Closing Invoice created")
+            field("HISClosing Invoice created"; Rec."KVSPSAClosing Invoice created")
             {
             }
-            field("HISClosing Date"; "Closing Date")
+            field("HISClosing Date"; Rec."kvspsaClosing Date")
             {
             }
-            field("HISInvoiced Line Amount (LCY)"; "Invoiced Line Amount (LCY)")
-            {
-                Description = 'KVS New';
-            }
-            field("HISPost. Sales Inv. Amount Adv."; "Post. Sales Inv. Amount Adv.")
+            field("HISInvoiced Line Amount (LCY)"; Rec.KVSPSAInvoicedLineAmountLCY)
             {
                 Description = 'KVS New';
             }
-            field(HISTotalPostedSalesAmount; "Post. Sales Inv. Amount Adv." - "Post. Sales CrM. Amount Adv.")
-            {
-                Caption = 'Posted Sales Adv. Total';
-                Description = 'KVS New';
-            }
-            field(HISBlocked; Blocked)
-            {
-                Description = 'KVS New';
-            }
-            field("HISGlobal Dimension 1 Code"; "Global Dimension 1 Code")
-            {
-                Description = 'KVS New';
-            }
-            field(HISMaintenance; Maintenance)
+            // // ToDo : Advance Payment
+            // field("HISPost. Sales Inv. Amount Adv."; Rec."Post. Sales Inv. Amount Adv.")
+            // {
+            //     Description = 'KVS New';
+            // }
+
+            // field(HISTotalPostedSalesAmount; Rec."Post. Sales Inv. Amount Adv." - Rec."Post. Sales CrM. Amount Adv.")
+            // {
+            //     Caption = 'Posted Sales Adv. Total';
+            //     Description = 'KVS New';
+            // }
+            field(HISBlocked; Rec.Blocked)
             {
                 Description = 'KVS New';
             }
-            field("HISTest Job-Team On Time-Posting"; "Test Job-Team On Time-Posting")
+            field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Job Template Code"; "PSP Job Template Code")
+
+            field(KVSKBAMaintenance; Rec.KVSPSAMaintenance)
             {
                 Description = 'KVS New';
             }
-            field("HISBill-to Address"; "Bill-to Address")
+            field("HISTest Job-Team On Time-Posting"; Rec.KVSPSATestJobTeamOnTimePosting)
             {
                 Description = 'KVS New';
             }
-            field("HISBill-to Country/Region Code"; "Bill-to Country/Region Code")
+            field("HISPSP Job Template Code"; Rec."kvspsaPSP Job Template Code")
             {
                 Description = 'KVS New';
             }
-            field("HISBill-to City"; "Bill-to City")
+            field("HISBill-to Address"; Rec."Bill-to Address")
             {
                 Description = 'KVS New';
             }
-            field("HISBill-to Post Code"; "Bill-to Post Code")
+            field("HISBill-to Country/Region Code"; Rec."Bill-to Country/Region Code")
             {
                 Description = 'KVS New';
             }
-            field("HISResponsible Name"; "Responsible Name")
+            field("HISBill-to City"; Rec."Bill-to City")
             {
                 Description = 'KVS New';
             }
-            field("HISPerson Responsible Substitute"; "Person Responsible Substitute")
+            field("HISBill-to Post Code"; Rec."Bill-to Post Code")
             {
                 Description = 'KVS New';
             }
-            field("HISResponsible Substitute Name"; "Responsible Substitute Name")
+            field("HISResponsible Name"; Rec."kvspsaResponsible Name")
             {
                 Description = 'KVS New';
             }
-            field("HISUsage Cost (LCY)"; "Usage Cost (LCY)")
+            field("HISPerson Responsible Substitute"; Rec."KVSPSAPersonResponsibleSubstit")
             {
                 Description = 'KVS New';
             }
-            field("HISSell-to Address"; "Sell-to Address")
+            field("HISResponsible Substitute Name"; Rec.KVSPSAResponsibleSubstitName)
             {
                 Description = 'KVS New';
             }
-            field("HISSell-to Country/Region Code"; "Sell-to Country/Region Code")
+            field("HISUsage Cost (LCY)"; Rec."kvspsaUsage Cost (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISSell-to City"; "Sell-to City")
+            field("HISSell-to Address"; Rec."Sell-to Address")
             {
                 Description = 'KVS New';
             }
-            field("HISSell-to Post Code"; "Sell-to Post Code")
+            field("HISSell-to Country/Region Code"; Rec."Sell-to Country/Region Code")
             {
                 Description = 'KVS New';
             }
-            field("HISTime Liability (LCY)"; "Time Liability (LCY)")
+            field("HISSell-to City"; Rec."Sell-to City")
             {
                 Description = 'KVS New';
             }
-            field("HISPayment Terms Code"; "Payment Terms Code")
+            field("HISSell-to Post Code"; Rec."Sell-to Post Code")
             {
                 Description = 'KVS New';
             }
-            field("HISOrder Date"; "Order Date")
+            field("HISTime Liability (LCY)"; Rec."kvspsaTime Liability (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISShipping Date"; "Shipping Date")
+            field("HISPayment Terms Code"; Rec."Payment Terms Code")
             {
                 Description = 'KVS New';
             }
-            field("HISPlanned Ending Date"; "Planned Ending Date")
+            field("HISOrder Date"; Rec."hisOrder Date")
             {
                 Description = 'KVS New';
             }
-            field("HISPostings Allowed Until"; "Postings Allowed Until")
+            field("HISShipping Date"; Rec."hisShipping Date")
+            {
+                Description = 'KVS New';
+            }
+            field("HISPlanned Ending Date"; Rec."hisPlanned Ending Date")
+            {
+                Description = 'KVS New';
+            }
+            field("HISPostings Allowed Until"; Rec."hisPostings Allowed Until")
             {
             }
-            field("HISJob Loss Reason Code"; "Job Loss Reason Code")
+            field("HISJob Loss Reason Code"; Rec."hisJob Loss Reason Code")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISJob Loss Reason Description"; "Job Loss Reason Description")
+            field("HISJob Loss Reason Description"; Rec."hisJob Loss Reason Description")
             {
                 Description = 'KVS New';
                 DrillDown = false;
                 Visible = false;
             }
-            field("HISIndividual Field Caption 1"; "Individual Field Caption 1")
+            field("HISIndividual Field Caption 1"; Rec."HISIndividual Field Caption 1")
             {
                 Description = 'KVS New';
             }
-            field("HISIndividual Field Value 1"; "Individual Field Value 1")
+            field("HISIndividual Field Value 1"; Rec."hisIndividual Field Value 1")
             {
-                CaptionClass = GetIndividualFieldCaption2(1);
+                CaptionClass = Rec.GetIndividualFieldCaption2(1);
                 Description = 'KVS New';
             }
-            field("HISIndividual Field Caption 2"; "Individual Field Caption 2")
-            {
-                Description = 'KVS New';
-            }
-            field("HISIndividual Field Value 2"; "Individual Field Value 2")
-            {
-                CaptionClass = GetIndividualFieldCaption2(2);
-                Description = 'KVS New';
-            }
-            field("HISIndividual Field Caption 3"; "Individual Field Caption 3")
+            field("HISIndividual Field Caption 2"; Rec."HISIndividual Field Caption 2")
             {
                 Description = 'KVS New';
             }
-            field("HISIndividual Field Value 3"; "Individual Field Value 3")
+            field("HISIndividual Field Value 2"; Rec."hisIndividual Field Value 2")
             {
-                CaptionClass = GetIndividualFieldCaption2(3);
+                CaptionClass = Rec.GetIndividualFieldCaption2(2);
                 Description = 'KVS New';
             }
-            field("HISIndividual Field Caption 4"; "Individual Field Caption 4")
-            {
-                Description = 'KVS New';
-            }
-            field("HISIndividual Field Value 4"; "Individual Field Value 4")
-            {
-                CaptionClass = GetIndividualFieldCaption2(4);
-                Description = 'KVS New';
-            }
-            field("HISIndividual Field Caption 5"; "Individual Field Caption 5")
+            field("HISIndividual Field Caption 3"; Rec."HISIndividual Field Caption 3")
             {
                 Description = 'KVS New';
             }
-            field("HISIndividual Field Value 5"; "Individual Field Value 5")
+            field("HISIndividual Field Value 3"; Rec."hisIndividual Field Value 3")
             {
-                CaptionClass = GetIndividualFieldCaption2(5);
+                CaptionClass = Rec.GetIndividualFieldCaption2(3);
                 Description = 'KVS New';
             }
-            field("HISIndividual Field Caption 6"; "Individual Field Caption 6")
+            field("HISIndividual Field Caption 4"; Rec."HISIndividual Field Caption 4")
             {
                 Description = 'KVS New';
             }
-            field("HISIndividual Field Value 6"; "Individual Field Value 6")
+            field("HISIndividual Field Value 4"; Rec."hisIndividual Field Value 4")
             {
-                CaptionClass = GetIndividualFieldCaption2(6);
+                CaptionClass = Rec.GetIndividualFieldCaption2(4);
                 Description = 'KVS New';
             }
-            field("HISFinal Invoice Created"; "Final Invoice Created")
+            field("HISIndividual Field Caption 5"; Rec."HISIndividual Field Caption 5")
+            {
+                Description = 'KVS New';
+            }
+            field("HISIndividual Field Value 5"; Rec."hisIndividual Field Value 5")
+            {
+                CaptionClass = Rec.GetIndividualFieldCaption2(5);
+                Description = 'KVS New';
+            }
+            field("HISIndividual Field Caption 6"; Rec."HISIndividual Field Caption 6")
+            {
+                Description = 'KVS New';
+            }
+            field("HISIndividual Field Value 6"; Rec."HISIndividual Field Value 6")
+            {
+                CaptionClass = Rec.GetIndividualFieldCaption2(6);
+                Description = 'KVS New';
+            }
+            field("HISFinal Invoice Created"; Rec."hisFinal Invoice Created")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISDeactivated with Cl. Invoice"; "Deactivated with Cl. Invoice")
+            // ToDo : Advanve Payment
+            // field("HISDeactivated with Cl. Invoice"; Rec."Deactivated with Cl. Invoice")
+            // {
+            //     Description = 'KVS New';
+            // }
+            field("HISJob Proceeds"; Rec."hisJob Proceeds")
             {
-                Description = 'KVS New';
             }
-            field("HISJob Proceeds"; "Job Proceeds")
-            {
-            }
-            field("HISNo. of Sub Jobs"; "No. of Sub Jobs")
-            {
-                Visible = HLGFieldVisible;
-            }
-            field("HISJob Content"; "Job Content")
+            field("HISNo. of Sub Jobs"; Rec."hisNo. of Sub Jobs")
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISJob Phase"; "Job Phase")
+            field("HISJob Content"; Rec."hisJob Content")
             {
                 Visible = HLGFieldVisible;
             }
-            field(HISStrategy; Strategy)
+            field("HISJob Phase"; Rec."hisJob Phase")
             {
                 Visible = HLGFieldVisible;
             }
-            field(HISPM; PM)
+            field(HISStrategy; Rec.hisStrategy)
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISAT FT"; "AT FT")
+            field(HISPM; Rec.hisPM)
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISAT RGB"; "AT RGB")
+            field("HISAT FT"; Rec."hisAT FT")
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISHiLIS WMS"; "HiLIS WMS")
+            field("HISAT RGB"; Rec."hisAT RGB")
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISNo. of FT-Drives"; "No. of FT-Drives")
+            field("HISHiLIS WMS"; Rec."hisHiLIS WMS")
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISStorage Type"; "Storage Type")
+            field("HISNo. of FT-Drives"; Rec."hisNo. of FT-Drives")
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISNo. of Pitches"; "No. of Pitches")
+            field("HISStorage Type"; Rec."hisStorage Type")
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISNo. of Robots"; "No. of Robots")
+            field("HISNo. of Pitches"; Rec."hisNo. of Pitches")
             {
                 Visible = HLGFieldVisible;
             }
-            field(HISPenalized; Penalized)
+            field("HISNo. of Robots"; Rec."hisNo. of Robots")
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISStart of Assembly"; "Start of Assembly")
+            field(HISPenalized; Rec.hisPenalized)
             {
                 Visible = HLGFieldVisible;
             }
-            field(HISSOP; SOP)
+            field("HISStart of Assembly"; Rec."hisStart of Assembly")
             {
                 Visible = HLGFieldVisible;
             }
-            field(HISDB1; DB1)
+            field(HISSOP; Rec.hisSOP)
             {
                 Visible = HLGFieldVisible;
             }
-            field(HISDB2; DB2)
+            field(HISDB1; Rec.hisDB1)
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISNo. of RBG"; "No. of RBG")
+            field(HISDB2; Rec.hisDB2)
+            {
+                Visible = HLGFieldVisible;
+            }
+            field("HISNo. of RBG"; Rec."hisNo. of RBG")
             {
                 Visible = HLGFieldVisible;
             }
@@ -436,7 +442,7 @@ pageextension 50038 HISpageextension50038 extends "Job List"
                     Caption = 'Guarantee Statements';
                     Description = 'HIS New';
                     Image = InsuranceRegisters;
-                    RunObject = Page "Guarantee Statement List";
+                    RunObject = Page "HISGuarantee Statement List";
                     RunPageLink = "Job No." = FIELD(FILTER("No."));
                     RunPageView = SORTING("No.");
                 }
@@ -453,9 +459,9 @@ pageextension 50038 HISpageextension50038 extends "Job List"
                         rJob: Record Job;
                     begin
                         // HIS044.dako++
-                        rJob.SetRange("Ext. Job No.", "No.");
+                        rJob.SetRange("kvspsaExt. Job No.", Rec."No.");
                         if not rJob.FindSet(false) then begin
-                            Message(TextSubJobExists, "No.");
+                            Message(TextSubJobExists, Rec."No.");
                             exit;
                         end;
                         PAGE.RunModal(PAGE::"Job List", rJob);
@@ -469,7 +475,7 @@ pageextension 50038 HISpageextension50038 extends "Job List"
                     Image = LineDiscount;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
-                    RunObject = Page "Job Addition Rates";
+                    RunObject = Page "hisJob Addition Rates";
                     RunPageLink = "Job No." = FIELD("No.");
                     RunPageView = SORTING("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
                     Visible = false;
@@ -482,7 +488,7 @@ pageextension 50038 HISpageextension50038 extends "Job List"
             {
                 Caption = 'Copy multiple Jobs';
                 Image = Process;
-                RunObject = Report "Copy Jobs";
+                RunObject = Report "hisCopy Jobs";
             }
         }
         addafter("<Action9>")
@@ -499,7 +505,7 @@ pageextension 50038 HISpageextension50038 extends "Job List"
                     trigger OnAction()
                     begin
                         // START KVS001.stw
-                        ShowPSPSales;
+                        Rec.ShowPSPSales;
                         // STOP KVS001.stw
                     end;
                 }
@@ -523,10 +529,10 @@ pageextension 50038 HISpageextension50038 extends "Job List"
                         iExcelMapList: Page "HISExcel Mapping List";
                     begin
                         // HIS105.DAKO++
-                        FilterGroup(0);
+                        Rec.FilterGroup(0);
                         irExcelMapHeader.SetRange("Page ID", PAGE::"Job Card");
                         irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
-                        FilterGroup(2);
+                        Rec.FilterGroup(2);
                         if not irExcelMapHeader.FindFirst then
                             Error(TextErrExcelMap);
                         iExcelMapList.SetTableView(irExcelMapHeader);
@@ -534,25 +540,26 @@ pageextension 50038 HISpageextension50038 extends "Job List"
                         // HIS105.DAKO--
                     end;
                 }
-                action(HISDMSSearch)
-                {
-                    Caption = 'DMS global search';
-                    Image = ViewDocumentLine;
-                    Promoted = false;
+                // ToDo : ECM Bridge DMS Global Search
+                // action(HISDMSSearch)
+                // {
+                //     Caption = 'DMS global search';
+                //     Image = ViewDocumentLine;
+                //     Promoted = false;
 
-                    trigger OnAction()
-                    var
-                        HitlistByButtonLoc: Page HitlistByButton;
-                        ECMBridgeSetupLoc: Record "ECMBridge Setup";
-                    begin
-                        // Start KVS015.hhx24
-                        Clear(HitlistByButtonLoc);
-                        ECMBridgeSetupLoc.Get;
-                        HitlistByButtonLoc.InitECMBridge(TableName, GetPosition(false), ECMBridgeSetupLoc.FieldMapGlobalSearch);
-                        HitlistByButtonLoc.Run;
-                        // Stop KVS015.hhx24
-                    end;
-                }
+                //     trigger OnAction()
+                //     var
+                //         HitlistByButtonLoc: Page hisHitlistByButton;
+                //         ECMBridgeSetupLoc: Record "ECMBridge Setup";
+                //     begin
+                //         // Start KVS015.hhx24
+                //         Clear(HitlistByButtonLoc);
+                //         ECMBridgeSetupLoc.Get;
+                //         HitlistByButtonLoc.InitECMBridge(Rec.TableName, Rec.GetPosition(false), ECMBridgeSetupLoc.FieldMapGlobalSearch);
+                //         HitlistByButtonLoc.Run;
+                //         // Stop KVS015.hhx24
+                //     end;
+                // }
             }
         }
         addafter("Send Job Quote")
@@ -566,17 +573,17 @@ pageextension 50038 HISpageextension50038 extends "Job List"
 
                 trigger OnAction()
                 var
-                    PSAJobPSPHeader: Record "PSA Job PSP-Header";
-                    RP50075: Report "HBP PSA Job PSP Costs";
+                    PSAJobPSPHeader: Record KVSPSAJobPSPHeader;
+                    RP50075: Report "hisHBP PSA Job PSP Costs";
                 begin
-                    PSAJobPSPHeader.SetRange("Job No.", "No.");
+                    PSAJobPSPHeader.SetRange("Job No.", Rec."No.");
                     if PSAJobPSPHeader.FindLast then begin
                         PSAJobPSPHeader.SetRecFilter;
                         PSAJobPSPHeader.SetFilter("Date Filter", 'Q');  // HIS.DAKO
                         RP50075.SetTableView(PSAJobPSPHeader);
                         RP50075.RunModal;
                     end else
-                        Message(HISText001, "No.");
+                        Message(HISText001, Rec."No.");
                 end;
             }
         }
@@ -627,10 +634,10 @@ pageextension 50038 HISpageextension50038 extends "Job List"
                         JobLoc: Record Job;
                     begin
                         // START KVS001.stw
-                        TestField("No.");
+                        Rec.TestField("No.");
                         JobLoc := Rec;
                         JobLoc.SetRecFilter;
-                        REPORT.RunModal(REPORT::"Order Opening", true, false, JobLoc);
+                        REPORT.RunModal(REPORT::"hisOrder Opening", true, false, JobLoc);
                         // STOP KVS001.stw
                     end;
                 }
@@ -645,7 +652,7 @@ pageextension 50038 HISpageextension50038 extends "Job List"
                     var
                         NoOfRecordsMsg: Label 'No. of Records in Filter %1: %2';
                     begin
-                        Message(NoOfRecordsMsg, GetFilters, Count);
+                        Message(NoOfRecordsMsg, Rec.GetFilters, Rec.Count);
                     end;
                 }
             }
@@ -681,8 +688,10 @@ pageextension 50038 HISpageextension50038 extends "Job List"
     begin
         // HIS.DAKO++
         JobSetup.Get;
-        HLGFieldVisible := JobSetup."Use HLG Job Fields";
+        HLGFieldVisible := JobSetup."hisUse HLG Job Fields";
         // HIS.DAKO--
     end;
 }
+
+#pragma implicitwith restore
 

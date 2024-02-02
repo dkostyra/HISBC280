@@ -1,3 +1,5 @@
+#pragma implicitwith disable
+// ToDo : ECM Integration
 pageextension 50037 HISpageextension50037 extends "Job Card"
 {
     // #1..28
@@ -90,147 +92,148 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
         //end;
         addafter("Search Description")
         {
-            field("HISPL AT"; "PL AT")
+            field("HISPL AT"; Rec."HISPL AT")
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISPL AT Name"; "PL AT Name")
+            field("HISPL AT Name"; Rec."HISPL AT Name")
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISPL IT"; "PL IT")
+            field("HISPL IT"; Rec."HISPL IT")
             {
                 Visible = HLGFieldVisible;
             }
-            field("HISPL IT Name"; "PL IT Name")
+            field("HISPL IT Name"; Rec."HISPL IT Name")
             {
                 Visible = HLGFieldVisible;
             }
         }
         addafter("Project Manager")
         {
-            field("HISIndividual Field Caption 1"; "Individual Field Caption 1")
+            field("HISIndividual Field Caption 1"; Rec."HISIndividual Field Caption 1")
             {
                 Description = 'KVS';
 
                 trigger OnValidate()
                 begin
                     // START KVS001.stw
-                    if "Individual Field Caption 1" <> xRec."Individual Field Caption 1" then begin
+                    if Rec."HISIndividual Field Caption 1" <> xRec."HISIndividual Field Caption 1" then begin
                         CurrPage.Update(true);
                     end;
                     // STOP KVS001.stw
                 end;
             }
-            field("HISIndividual Field Value 1"; "Individual Field Value 1")
+            field("HISIndividual Field Value 1"; Rec."HISIndividual Field Value 1")
             {
                 Description = 'KVS';
             }
-            field("HISIndividual Field Caption 2"; "Individual Field Caption 2")
+            field("HISIndividual Field Caption 2"; Rec."HISIndividual Field Caption 2")
             {
                 Description = 'KVS';
 
                 trigger OnValidate()
                 begin
                     // START KVS001.stw
-                    if "Individual Field Caption 2" <> xRec."Individual Field Caption 2" then begin
+                    if Rec."HISIndividual Field Caption 2" <> xRec."HISIndividual Field Caption 2" then begin
                         CurrPage.Update(true);
                     end;
                     // STOP KVS001.stw
                 end;
             }
-            field("HISIndividual Field Value 2"; "Individual Field Value 2")
+            field("HISIndividual Field Value 2"; Rec."HISIndividual Field Value 2")
             {
                 Description = 'KVS';
             }
-            field("HISIndividual Field Caption 3"; "Individual Field Caption 3")
+            field("HISIndividual Field Caption 3"; Rec."HISIndividual Field Caption 3")
             {
                 Description = 'KVS';
 
                 trigger OnValidate()
                 begin
                     // START KVS001.stw
-                    if "Individual Field Caption 3" <> xRec."Individual Field Caption 3" then begin
+                    if Rec."HISIndividual Field Caption 3" <> xRec."HISIndividual Field Caption 3" then begin
                         CurrPage.Update(true);
                     end;
                     // STOP KVS001.stw
                 end;
             }
-            field("HISIndividual Field Value 3"; "Individual Field Value 3")
+            field("HISIndividual Field Value 3"; Rec."HISIndividual Field Value 3")
             {
                 Description = 'KVS';
             }
-            field("HISIndividual Field Caption 4"; "Individual Field Caption 4")
+            field("HISIndividual Field Caption 4"; Rec."HISIndividual Field Caption 4")
             {
                 Description = 'KVS';
 
                 trigger OnValidate()
                 begin
                     // START KVS001.stw
-                    if "Individual Field Caption 4" <> xRec."Individual Field Caption 4" then begin
+                    if Rec."HISIndividual Field Caption 4" <> xRec."HISIndividual Field Caption 4" then begin
                         CurrPage.Update(true);
                     end;
                     // STOP KVS001.stw
                 end;
             }
-            field("HISIndividual Field Value 4"; "Individual Field Value 4")
+            field("HISIndividual Field Value 4"; Rec."HISIndividual Field Value 4")
             {
                 Description = 'KVS';
             }
-            field("HISIndividual Field Caption 5"; "Individual Field Caption 5")
+            field("HISIndividual Field Caption 5"; Rec."HISIndividual Field Caption 5")
             {
                 Description = 'KVS';
 
                 trigger OnValidate()
                 begin
                     // START KVS001.stw
-                    if "Individual Field Caption 5" <> xRec."Individual Field Caption 5" then begin
+                    if Rec."HISIndividual Field Caption 5" <> xRec."HISIndividual Field Caption 5" then begin
                         CurrPage.Update(true);
                     end;
                     // STOP KVS001.stw
                 end;
             }
-            field("HISIndividual Field Value 5"; "Individual Field Value 5")
+            field("HISIndividual Field Value 5"; Rec."HISIndividual Field Value 5")
             {
                 Description = 'KVS';
             }
-            field("HISIndividual Field Caption 6"; "Individual Field Caption 6")
+            field("HISIndividual Field Caption 6"; Rec."HISIndividual Field Caption 6")
             {
                 Description = 'KVS';
 
                 trigger OnValidate()
                 begin
                     // START KVS001.stw
-                    if "Individual Field Caption 6" <> xRec."Individual Field Caption 6" then begin
+                    if Rec."HISIndividual Field Caption 6" <> xRec."HISIndividual Field Caption 6" then begin
                         CurrPage.Update(true);
                     end;
                     // STOP KVS001.stw
                 end;
             }
-            field("HISIndividual Field Value 6"; "Individual Field Value 6")
+            field("HISIndividual Field Value 6"; Rec."HISIndividual Field Value 6")
             {
                 Description = 'KVS';
             }
         }
         addafter(Status)
         {
-            field("HISJob Loss Reason Code"; "Job Loss Reason Code")
+            field("HISJob Loss Reason Code"; Rec."HISJob Loss Reason Code")
             {
                 Description = 'KVS New';
             }
-            field("HISJob Loss Reason Description"; "Job Loss Reason Description")
+            field("HISJob Loss Reason Description"; Rec."HISJob Loss Reason Description")
             {
                 Description = 'KVS New';
                 DrillDown = false;
             }
-            field("HISFinal Invoice Created"; "Final Invoice Created")
+            field("HISFinal Invoice Created"; Rec."HISFinal Invoice Created")
             {
                 Description = 'KVS New';
             }
-            field("HISDeactivated with Cl. Invoice"; "Deactivated with Cl. Invoice")
-            {
-                Description = 'KVS New';
-            }
+            // ToDo : Advance payment
+            // field("HISDeactivated with Cl. Invoice"; Rec."Deactivated with Cl. Invoice")
+            // {
+            //     Description = 'KVS New';
+            // }
         }
         addafter(Posted)
         {
@@ -238,11 +241,11 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
             {
                 Caption = 'Hörmann';
                 Description = 'KVS New';
-                field("HISBusiness Area"; "Business Area")
+                field("HISBusiness Area"; Rec."HISBusiness Area")
                 {
                     Description = 'KVS New';
                 }
-                field("HISOutline Agreement No."; "Outline Agreement No.")
+                field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
                 {
                     Description = 'KVS New';
 
@@ -253,48 +256,49 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                         // STOP KVS001.stw
                     end;
                 }
-                field("HISJob Posting in Quote"; "Job Posting in Quote")
+                field("HISJob Posting in Quote"; Rec."HISJob Posting in Quote")
                 {
                     Description = 'KVS New';
                 }
-                field("HISCredit Booking"; "Credit Booking")
+                field("HISCredit Booking"; Rec."HISCredit Booking")
                 {
                     Description = 'KVS New';
                 }
-                field("HISPostings Allowed Until"; "Postings Allowed Until")
+                field("HISPostings Allowed Until"; Rec."HISPostings Allowed Until")
                 {
                     Description = 'KVS New';
-                    Editable = NOT "CLosing invoice created";
+                    Editable = NOT Rec."KVSPSAClosing Invoice created";
                 }
-                field("HISRequest Date"; "Request Date") { }
-                field("HISOffer Date"; "Offer Date") { }
-                field("HISOrder Date"; "Order Date") { }
-                field("HISShipping Date"; "Shipping Date") { }
-                field("HISPlanned Ending Date"; "Planned Ending Date") { }
-                field("HISPlanned Warranty Begin Date"; "Planned Warranty Begin Date") { }
-                field("HISWarranty Begin Date"; "Warranty Begin Date") { }
-                field("HISWarranty Duration"; "Warranty Duration") { }
-                field("HISWarranty End Date"; "Warranty End Date") { }
-                field("HISOrder Estimation"; "Order Estimation") { }
-                field(HISPriority; Priority) { }
-                field("HISPost. Sales Inv. Amount Adv."; "Post. Sales Inv. Amount Adv.") { }
-                field("HISPost. Sales CrM. Amount Adv."; "Post. Sales CrM. Amount Adv.")
-                {
-                    Caption = 'Post. Sales CrM. Amount Adv.';
-                }
-                field("HISNo. of archived Purch. Orders"; "No. of archived Purch. Orders") { }
-                field("HISJob Proceeds"; "Job Proceeds") { }
-                field("HISProduct Comm. Grp. Code"; "Product Comm. Grp. Code") { }
-                field("HISCommission Posted (SP)"; "Commission Posted (SP)") { }
-                field("HISCommission Posted (SP2)"; "Commission Posted (SP2)") { }
-                field("HISAudit Result"; "Audit Result") { }
-                field("HISOptional Audit Result"; "Optional Audit Result") { }
+                field("HISRequest Date"; Rec."HISRequest Date") { }
+                field("HISOffer Date"; Rec."HISOffer Date") { }
+                field("HISOrder Date"; Rec."HISOrder Date") { }
+                field("HISShipping Date"; Rec."HISShipping Date") { }
+                field("HISPlanned Ending Date"; Rec."HISPlanned Ending Date") { }
+                field("HISPlanned Warranty Begin Date"; Rec."HISPlanned Warranty Begin Date") { }
+                field("HISWarranty Begin Date"; Rec."HISWarranty Begin Date") { }
+                field("HISWarranty Duration"; Rec."HISWarranty Duration") { }
+                field("HISWarranty End Date"; Rec."HISWarranty End Date") { }
+                field("HISOrder Estimation"; Rec."HISOrder Estimation") { }
+                field(HISPriority; Rec.HISPriority) { }
+                // ToDo : Advance Payment
+                // field("HISPost. Sales Inv. Amount Adv."; Rec. "Post. Sales Inv. Amount Adv.") { }
+                // field("HISPost. Sales CrM. Amount Adv."; Rec."Post. Sales CrM. Amount Adv.")
+                // {
+                //     Caption = 'Post. Sales CrM. Amount Adv.';
+                // }
+                field("HISNo. of archived Purch. Orders"; Rec."HISNoOfArchivedPurchOrders") { }
+                field("HISJob Proceeds"; Rec."HISJob Proceeds") { }
+                field("HISProduct Comm. Grp. Code"; Rec."HISProduct Comm. Grp. Code") { }
+                field("HISCommission Posted (SP)"; Rec."HISCommission Posted (SP)") { }
+                field("HISCommission Posted (SP2)"; Rec."HISCommission Posted (SP2)") { }
+                field("HISAudit Result"; Rec."HISAudit Result") { }
+                field("HISOptional Audit Result"; Rec."HISOptional Audit Result") { }
             }
             group("Hörmann Logistik")
             {
                 Caption = 'Hörmann Logistik';
                 Visible = HLGFieldVisible;
-                field("HISNo. of Sub Jobs"; "No. of Sub Jobs")
+                field("HISNo. of Sub Jobs"; Rec."HISNo. of Sub Jobs")
                 {
                     Visible = HLGFieldVisible;
                 }
@@ -308,12 +312,12 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                         group(HISControl60002)
                         {
                             ShowCaption = false;
-                            field(HISStrategy; Strategy)
+                            field(HISStrategy; Rec.HISStrategy)
                             {
                                 MultiLine = true;
                                 Visible = HLGFieldVisible;
                             }
-                            field("HISJob Content"; "Job Content")
+                            field("HISJob Content"; Rec."HISJob Content")
                             {
                                 MultiLine = true;
                                 Visible = HLGFieldVisible;
@@ -321,99 +325,101 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                         }
                     }
                 }
-                field("HISJob Phase"; "Job Phase")
+                field("HISJob Phase"; Rec."HISJob Phase")
                 {
                     Visible = HLGFieldVisible;
                 }
-                field(HISPM; PM)
+                field(HISPM; Rec.HISPM)
                 {
                     Visible = HLGFieldVisible;
                 }
-                field("HISAT FT"; "AT FT")
+                field("HISAT FT"; Rec."HISAT FT")
                 {
                     Visible = HLGFieldVisible;
                 }
-                field("HISAT RGB"; "AT RGB")
+                field("HISAT RGB"; Rec."HISAT RGB")
                 {
                     Visible = HLGFieldVisible;
                 }
-                field("HISHiLIS WMS"; "HiLIS WMS")
+                field("HISHiLIS WMS"; Rec."HISHiLIS WMS")
                 {
                     Visible = HLGFieldVisible;
                 }
-                field("HISNo. of FT-Drives"; "No. of FT-Drives")
+                field("HISNo. of FT-Drives"; Rec."HISNo. of FT-Drives")
                 {
                     Visible = HLGFieldVisible;
                 }
-                field("HISStorage Type"; "Storage Type")
+                field("HISStorage Type"; Rec."HISStorage Type")
                 {
                     Visible = HLGFieldVisible;
                 }
-                field("HISNo. of Pitches"; "No. of Pitches")
+                field("HISNo. of Pitches"; Rec."HISNo. of Pitches")
                 {
                     Visible = HLGFieldVisible;
                 }
-                field("HISNo. of Robots"; "No. of Robots")
+                field("HISNo. of Robots"; Rec."HISNo. of Robots")
                 {
                     Visible = HLGFieldVisible;
                 }
-                field(HISPenalized; Penalized)
+                field(HISPenalized; Rec.HISPenalized)
                 {
                     Visible = HLGFieldVisible;
                 }
-                field("HISStart of Assembly"; "Start of Assembly")
+                field("HISStart of Assembly"; Rec."HISStart of Assembly")
                 {
                     Visible = HLGFieldVisible;
                 }
-                field(HISSOP; SOP)
+                field(HISSOP; Rec.HISSOP)
                 {
                     Visible = HLGFieldVisible;
                 }
-                field(HISDB1; DB1)
+                field(HISDB1; Rec.HISDB1)
                 {
                     Visible = HLGFieldVisible;
                 }
-                field(HISDB2; DB2)
+                field(HISDB2; Rec.HISDB2)
                 {
                     Visible = HLGFieldVisible;
                 }
-                field("HISNo. of RBG"; "No. of RBG")
+                field("HISNo. of RBG"; Rec."HISNo. of RBG")
                 {
                     Visible = HLGFieldVisible;
                 }
-                field("HISVT Job No."; "VT Job No.")
+                field("HISVT Job No."; Rec."HISVT Job No.")
                 {
                     Visible = HLGFieldVisible;
                 }
-                field("HISNo. of Ports"; "No. of Ports") { }
-                field("HISBin Size"; "Bin Size") { }
-                field("HISERP System Customer"; "ERP System Customer") { }
-                field("HISGoods in /h"; "Goods in /h") { }
-                field("HISPicks /h"; "Picks /h") { }
-                field("HISJob Classification"; "Job Classification") { }
+                field("HISNo. of Ports"; Rec."HISNo. of Ports") { }
+                field("HISBin Size"; Rec."HISBin Size") { }
+                // ToDo : New Fields For HLG Job Information
+                // field("HISERP System Customer"; "RP System Customer") { }
+                // field("HISGoods in /h"; "Goods in /h") { }
+                // field("HISPicks /h"; "Picks /h") { }
+                // field("HISJob Classification"; "Job Classification") { }
             }
             group("HISJob Reporting")
             {
                 Caption = 'Job Reporting';
                 Description = 'KVS New';
-                field("HISQuote Value (LCY)"; "Quote Value (LCY)") { }
+                field("HISQuote Value (LCY)"; Rec."HISQuote Value (LCY)") { }
             }
-            part(QueryPart; HitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
+            // ToDo : ECM Integration
+            // part(QueryPart; HISHitlistByPart)
+            // {
+            //     Caption = 'DMS-Documents';
+            //     Description = 'ECM';
+            //     Visible = false;
+            // }
         }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-                Visible = false;
-            }
-        }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //         Visible = false;
+        //     }
+        // }
     }
     actions
     {
@@ -427,7 +433,7 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                     Caption = 'Guarantee Statements';
                     Description = 'HIS New';
                     Image = InsuranceRegisters;
-                    RunObject = Page "Guarantee Statement List";
+                    RunObject = Page "HISGuarantee Statement List";
                     RunPageLink = "Job No." = FIELD(FILTER("No."));
                 }
                 action(HISLinkedJobs)
@@ -442,9 +448,9 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                         rJob: Record Job;
                     begin
                         // HIS044.dako++
-                        rJob.SetRange("Ext. Job No.", "No.");
+                        rJob.SetRange("KVSPSAExt. Job No.", Rec."No.");
                         if not rJob.FindSet(false) then begin
-                            Message(TextSubJobExists, "No.");
+                            Message(TextSubJobExists, Rec."No.");
                             exit;
                         end;
                         PAGE.RunModal(PAGE::"Job List", rJob);
@@ -459,7 +465,7 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                     Image = LineDiscount;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
-                    RunObject = Page "Job Addition Rates";
+                    RunObject = Page "HISJob Addition Rates";
                     RunPageLink = "Job No." = FIELD("No.");
                     RunPageView = SORTING("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
                     Visible = false;
@@ -487,7 +493,7 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                     trigger OnAction()
                     var
                         JobLoc: Record Job;
-                        CopyJobLoc: Report "Copy Job";
+                        CopyJobLoc: Report "HISCopy Job";
                     begin
                         // START KVS001.stw
                         JobLoc.SetRange("No.", Rec."No.");
@@ -500,7 +506,7 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                 {
                     Caption = 'Copy multiple Jobs';
                     Image = Process;
-                    RunObject = Report "Copy Jobs";
+                    RunObject = Report "HISCopy Jobs";
                 }
                 action("HISNew Audit")
                 {
@@ -510,10 +516,10 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
 
                     trigger OnAction()
                     var
-                        AuditMgt: Codeunit "Old Audit Management";
+                        AuditMgt: Codeunit "HISNew Audit Management";
                     begin
                         // HIS140.DAKO++
-                        AuditMgt.CreateAudit(3 /*Job*/, "No.", 0 /*Nothing*/, '', '', "Starting Date");
+                        AuditMgt.CreateAudit(3 /*Job*/, Rec."No.", 0 /*Nothing*/, '', '', Rec."Starting Date", Rec."No.");
                         // HIS140.DAKO--
 
                     end;
@@ -540,27 +546,28 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                         // HIS105.DAKO--
                     end;
                 }
-                action(HISDMSSearch)
-                {
-                    Caption = 'DMS global search';
-                    Image = ViewDocumentLine;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
+                // ToDo : ECM Bridge DMS Global Search
+                // action(HISDMSSearch)
+                // {
+                //     Caption = 'DMS global search';
+                //     Image = ViewDocumentLine;
+                //     Promoted = true;
+                //     PromotedCategory = Process;
+                //     PromotedIsBig = true;
 
-                    trigger OnAction()
-                    var
-                        HitlistByButtonLoc: Page HitlistByButton;
-                        ECMBridgeSetupLoc: Record "ECMBridge Setup";
-                    begin
-                        // Start KVS012.hhx24
-                        Clear(HitlistByButtonLoc);
-                        ECMBridgeSetupLoc.Get;
-                        HitlistByButtonLoc.InitECMBridge(TableName, GetPosition(false), ECMBridgeSetupLoc.FieldMapGlobalSearch);
-                        HitlistByButtonLoc.Run;
-                        // Stop KVS012.hhx24
-                    end;
-                }
+                //     trigger OnAction()
+                //     var
+                //         HitlistByButtonLoc: Page HISHitlistByButton;
+                //         ECMBridgeSetupLoc: Record "ECMBridge Setup";
+                //     begin
+                //         // Start KVS012.hhx24
+                //         Clear(HitlistByButtonLoc);
+                //         ECMBridgeSetupLoc.Get;
+                //         HitlistByButtonLoc.InitECMBridge(Rec.TableName, Rec.GetPosition(false), ECMBridgeSetupLoc.FieldMapGlobalSearch);
+                //         HitlistByButtonLoc.Run;
+                //         // Stop KVS012.hhx24
+                //     end;
+                // }
             }
         }
         addafter("Send Job Quote")
@@ -574,17 +581,17 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
 
                 trigger OnAction()
                 var
-                    PSAJobPSPHeader: Record "PSA Job PSP-Header";
-                    RP50075: Report "HBP PSA Job PSP Costs";
+                    PSAJobPSPHeader: Record KVSPSAJobPSPHeader;
+                    RP50075: Report "HISHBP PSA Job PSP Costs";
                 begin
-                    PSAJobPSPHeader.SetRange("Job No.", "No.");
+                    PSAJobPSPHeader.SetRange("Job No.", Rec."No.");
                     if PSAJobPSPHeader.FindLast then begin
                         PSAJobPSPHeader.SetRecFilter;
                         PSAJobPSPHeader.SetFilter("Date Filter", 'Q');
                         RP50075.SetTableView(PSAJobPSPHeader);
                         RP50075.RunModal;
                     end else
-                        Message(HISText001, "No.");
+                        Message(HISText001, Rec."No.");
                 end;
             }
             group(HISAction50007)
@@ -627,10 +634,10 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                         JobLoc: Record Job;
                     begin
                         // START KVS001.stw
-                        TestField("No.");
+                        Rec.TestField("No.");
                         JobLoc := Rec;
                         JobLoc.SetRecFilter;
-                        REPORT.RunModal(REPORT::"Order Opening", true, false, JobLoc);
+                        REPORT.RunModal(REPORT::"HISOrder Opening", true, false, JobLoc);
                         // STOP KVS001.stw
                     end;
                 }
@@ -645,7 +652,7 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                     trigger OnAction()
                     begin
                         // START KVS001.stw
-                        CreateJobShipment(Rec);
+                        Rec.CreateJobShipment(Rec);
                         // STOP KVS001.stw
                     end;
                 }
@@ -655,15 +662,14 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+    //ECMManagementLoc: Codeunit "ECM Management";
 
     var
         TextSubJobExists: Label 'No Jobs are linked to %1.';
         TextErrExcelMap: Label 'No Excel Mapping Definitions found.';
         _ECM_: Boolean;
-        [InDataSet]
+
         FilePlanActive: Boolean;
-        [InDataSet]
         QueryActive: Boolean;
         _KVS_: Boolean;
         SkipPageClosingConfirm: Boolean;
@@ -796,7 +802,7 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
     var
         C_ClosePageConfirm: Label 'Do you want to finish project maintenance?';
         JobSetupLoc: Record "Jobs Setup";
-        PSAMandatoryFieldsLibLoc: Codeunit "PSA Mandatory Fields Lib";
+        PSAMandatoryFieldsLibLoc: Codeunit "KVSPSA Mandatory Fields Lib";
     begin
         // START KVS001.stw
         if SkipPageClosingConfirm then begin
@@ -806,19 +812,20 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
         JobSetupLoc.Get;
 
         if (CloseActionVar <> ACTION::OK) or
-           not JobSetupLoc."Conf. Release Close Job Card"
+           not JobSetupLoc."HISConfRelease Close Job Card"
         then begin
             //EXIT;
             exit(true);  // HIS.DAKO
         end;
-        if Maintenance <> Maintenance::"In Progress" then begin
+        //ToDo : Sanction Check Maintenance
+        if Rec.KVSPSAMaintenance <> Rec.KVSPSAMaintenance::"In Progress" then begin
             // EXIT;
             exit(true);  // HIS.DAKO
         end;
 
         if Confirm(C_ClosePageConfirm, false) then begin
             PSAMandatoryFieldsLibLoc.FinishJob(Rec);
-            if Rec."Status Checking Mand. Fields" = Rec."Status Checking Mand. Fields"::Incomplete then begin
+            if Rec.KVSPSAStatusCheckingMandFields = Rec.KVSPSAStatusCheckingMandFields::Incomplete then begin
                 exit(false);
             end else begin
                 CurrPage.Editable(false);
@@ -839,8 +846,10 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
     begin
         // HIS.DAKO++
         JobSetup.Get;
-        HLGFieldVisible := JobSetup."Use HLG Job Fields";
+        HLGFieldVisible := JobSetup."HISUse HLG Job Fields";
         // HIS.DAKO--
     end;
 }
+
+#pragma implicitwith restore
 

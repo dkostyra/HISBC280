@@ -1,4 +1,5 @@
-pageextension 50160 HISpageextension50160 extends "Sales Order List"
+/*pageextension 50160 HISpageextension50160 extends "Sales Order List"
+// ToDo : Document Capture Integration
 {
     actions
     {
@@ -18,4 +19,4 @@ pageextension 50160 HISpageextension50160 extends "Sales Order List"
         }
     }
 }
-
+*/

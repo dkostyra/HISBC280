@@ -7,23 +7,23 @@ pageextension 50103 HISpageextension50103 extends "Posted Assembly Order"
     {
         addafter(Lines)
         {
-            part("Assembly Spare Parts"; "Posted Assembly Spare Parts")
+            part("Assembly Spare Parts"; "HISPosted Assembly Spare Parts")
             {
                 Caption = 'Assembly Spare Parts';
                 ShowFilter = false;
-                SubPageLink = "No." = FIELD ("No.");
-                SubPageView = SORTING ("No.", Type, "Line No.")
+                SubPageLink = "No." = FIELD("No.");
+                SubPageView = SORTING("No.", Type, "Line No.")
                               ORDER(Ascending)
-                              WHERE (Type = CONST ("Spare Part"));
+                              WHERE(Type = CONST("Spare Part"));
             }
-            part("Assembly Package"; "Posted Assembly Packing")
+            part("Assembly Package"; "HISPosted Assembly Packing")
             {
                 Caption = 'Assembly Package';
                 ShowFilter = false;
-                SubPageLink = "No." = FIELD ("No.");
-                SubPageView = SORTING ("No.", Type, "Line No.")
+                SubPageLink = "No." = FIELD("No.");
+                SubPageView = SORTING("No.", Type, "Line No.")
                               ORDER(Ascending)
-                              WHERE (Type = CONST (Coverage));
+                              WHERE(Type = CONST(Coverage));
             }
         }
     }

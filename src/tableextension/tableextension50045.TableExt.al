@@ -81,7 +81,7 @@ tableextension 50045 HIStableextension50045 extends "Requisition Line"
                 fCustRef.SetTableView(rCustRef);
                 if fCustRef.RunModal = ACTION::LookupOK then begin
                     fCustRef.GetRecord(rCustRef);
-                    "Customer Reference" := rCustRef."Customer Reference No.";
+                    "HISCustomer Reference" := rCustRef."Customer Reference No.";
                 end;
                 // HIS126.DAKO--
             end;
@@ -96,10 +96,10 @@ tableextension 50045 HIStableextension50045 extends "Requisition Line"
             trigger OnValidate()
             begin
                 // HIS135.dako++
-                "Ship-to Customer No." := '';
-                "Ship-to Customer Address" := '';
-                if "Ship-to Vendor No." = '' then
-                    "Ship-to Vendor Address" := '';
+                "HISShip-to Customer No." := '';
+                "HISShip-to Customer Address" := '';
+                if "HISShip-to Vendor No." = '' then
+                    "HISShip-to Vendor Address" := '';
                 // HIS135.dako--
             end;
         }
@@ -108,7 +108,7 @@ tableextension 50045 HIStableextension50045 extends "Requisition Line"
             Caption = 'Ship-to Vendor Address';
             DataClassification = CustomerContent;
             Description = 'HIS146.DAKO';
-            TableRelation = "Order Address".Code WHERE("Vendor No." = FIELD("Ship-to Vendor No."));
+            TableRelation = "Order Address".Code WHERE("Vendor No." = FIELD("HISShip-to Vendor No."));
         }
         field(50003; "HISShip-to Customer No."; Code[20])
         {
@@ -120,10 +120,10 @@ tableextension 50045 HIStableextension50045 extends "Requisition Line"
             trigger OnValidate()
             begin
                 // HIS135.dako++
-                "Ship-to Vendor No." := '';
-                "Ship-to Vendor Address" := '';
-                if "Ship-to Customer No." = '' then
-                    "Ship-to Customer Address" := '';
+                "HISShip-to Vendor No." := '';
+                "HISShip-to Vendor Address" := '';
+                if "HISShip-to Customer No." = '' then
+                    "HISShip-to Customer Address" := '';
                 // HIS135.dako--
             end;
         }
@@ -132,7 +132,7 @@ tableextension 50045 HIStableextension50045 extends "Requisition Line"
             Caption = 'Ship-to Customer Address';
             DataClassification = CustomerContent;
             Description = 'HIS146.DAKO';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Ship-to Customer No."));
+            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("HISShip-to Customer No."));
         }
         field(50005; "HISShip-to Job Address"; Boolean)
         {
@@ -145,14 +145,14 @@ tableextension 50045 HIStableextension50045 extends "Requisition Line"
                 lrJob: Record Job;
             begin
                 // HIS146.dako++
-                if "Ship-to Job Address" then begin
+                if "HISShip-to Job Address" then begin
                     TestField("KVSPSAJob No.");
                     lrJob.Get("KVSPSAJob No.");
-                    Validate("Ship-to Customer No.", lrJob."Sell-to Customer No.");
+                    Validate("HISShip-to Customer No.", lrJob."Sell-to Customer No.");
                     if lrJob."Ship-to Code" <> '' then
-                        Validate("Ship-to Customer Address", lrJob."Ship-to Code");
+                        Validate("HISShip-to Customer Address", lrJob."Ship-to Code");
                 end else
-                    Validate("Ship-to Customer No.", '');
+                    Validate("HISShip-to Customer No.", '');
                 // HIS146.dako--
             end;
         }
@@ -175,8 +175,8 @@ tableextension 50045 HIStableextension50045 extends "Requisition Line"
                 JobBudgetLineLoc.SetRange("Job No.", "KVSPSAJob No.");
                 JobBudgetLineLoc.SetRange(Active, true);
                 JobBudgetLinePageLoc.SetTableView(JobBudgetLineLoc);
-                if "To-Do No." <> '' then begin
-                    JobBudgetLineLoc.SetRange("To-Do No.", "To-Do No.");
+                if "KVSPSATo-Do No." <> '' then begin
+                    JobBudgetLineLoc.SetRange("To-Do No.", "KVSPSATo-Do No.");
                     if JobBudgetLineLoc.FindFirst then
                         JobBudgetLinePageLoc.SetRecord(JobBudgetLineLoc);
                     JobBudgetLineLoc.SetRange("To-Do No.");
@@ -184,7 +184,7 @@ tableextension 50045 HIStableextension50045 extends "Requisition Line"
 
                 if JobBudgetLinePageLoc.RunModal = ACTION::LookupOK then begin
                     JobBudgetLinePageLoc.GetRecord(JobBudgetLineLoc);
-                    Validate("To-Do No.", JobBudgetLineLoc."To-Do No.");
+                    Validate("KVSPSATo-Do No.", JobBudgetLineLoc."To-Do No.");
                 end;
             end;
 
@@ -213,7 +213,7 @@ tableextension 50045 HIStableextension50045 extends "Requisition Line"
         }
         field(50031; "HISCauser of Demand Name"; Text[80])
         {
-            CalcFormula = Lookup(User."Full Name" WHERE("User Name" = FIELD("Causer of Demand")));
+            CalcFormula = Lookup(User."Full Name" WHERE("User Name" = FIELD("HISCauser of Demand")));
             Caption = 'Causer of Demand Name';
             Description = 'HIS259.DAKO';
             Editable = false;

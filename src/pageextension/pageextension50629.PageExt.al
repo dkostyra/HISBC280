@@ -19,7 +19,7 @@ pageextension 50629 HISpageextension50629 extends "OPP Cash Book Journal"
     {
         addafter("Bill-to/Pay-to No.")
         {
-            field("HISBudget Line No."; "Budget Line No.")
+            field("HISBudget Line No."; Rec."KVSPSABudget Line No.")
             {
                 Description = 'KVS New';
             }

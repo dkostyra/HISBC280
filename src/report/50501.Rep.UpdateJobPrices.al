@@ -25,7 +25,7 @@ report 50501 "HISUpdate Job Prices"
         dataitem(Job; Job)
         {
             PrintOnlyIfDetail = true;
-            RequestFilterFields = "No.", Status, "Job Type";
+            RequestFilterFields = "No.", Status, "kvspsaJob Type";
             dataitem("Job Ledger Entry"; "Job Ledger Entry")
             {
                 DataItemLink = "Job No." = FIELD("No.");
@@ -55,7 +55,7 @@ report 50501 "HISUpdate Job Prices"
                 {
                     IncludeCaption = true;
                 }
-                column(WorkPackage_JLE; "Work Package Code")
+                column(WorkPackage_JLE; "KVSPSAWork Package Code")
                 {
                     IncludeCaption = true;
                 }
@@ -251,7 +251,7 @@ report 50501 "HISUpdate Job Prices"
         OpenProgressDlg;
         UserSetup.Get(UserId);
         if DoUpdate then begin
-            UserSetup.TestField("Update Prices In Entries", true);
+            UserSetup.TestField("HISUpdate Prices In Entries", true);
         end;
         GLSetup.Get;
 
@@ -271,7 +271,7 @@ report 50501 "HISUpdate Job Prices"
     var
         UserSetup: Record "User Setup";
         GLSetup: Record "General Ledger Setup";
-        SingleInstanceMgt: Codeunit "Single Instance Mgt";
+        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
         ProgressWindow: Dialog;
         TestTxt: Text;
         OldDirectUnitCost: Decimal;
@@ -284,7 +284,6 @@ report 50501 "HISUpdate Job Prices"
         C_PostingDateTxt: Label 'Posting Date %1 is not allowed.';
         AllowPostingFrom: Date;
         AllowPostingTo: Date;
-        [InDataSet]
         DoUpdate: Boolean;
         C_JobStatusTxt: Label 'Job %1 has Status %2.';
         C_JobBlockedTxt: Label 'Job %1 is blocked.';
@@ -321,11 +320,11 @@ report 50501 "HISUpdate Job Prices"
         JobJournalLineLoc.Init;
         JobJournalLineLoc.Validate("Posting Date", JobLedgerEntryVar."Posting Date");
         JobJournalLineLoc.Validate("Job No.", JobLedgerEntryVar."Job No.");
-        JobJournalLineLoc."Work Package Code" := JobLedgerEntryVar."Work Package Code";
-        JobJournalLineLoc."Phase Code" := JobLedgerEntryVar."Phase Code";
-        JobJournalLineLoc."Task Code" := JobLedgerEntryVar."Task Code";
-        JobJournalLineLoc."Step Code" := JobLedgerEntryVar."Step Code";
-        JobJournalLineLoc.Validate("Work Package Code");
+        JobJournalLineLoc."KVSPSAWork Package Code" := JobLedgerEntryVar."KVSPSAWork Package Code";
+        JobJournalLineLoc."KVSPSAPhase Code" := JobLedgerEntryVar."KVSPSAPhase Code";
+        JobJournalLineLoc."KVSPSATask Code" := JobLedgerEntryVar."KVSPSATask Code";
+        JobJournalLineLoc."KVSPSAStep Code" := JobLedgerEntryVar."KVSPSAStep Code";
+        JobJournalLineLoc.Validate("KVSPSAWork Package Code");
         JobJournalLineLoc.Validate(Type, JobLedgerEntryVar.Type);
         JobJournalLineLoc.Validate("No.", JobLedgerEntryVar."No.");
         JobJournalLineLoc.Validate("Gen. Prod. Posting Group", JobLedgerEntryVar."Gen. Prod. Posting Group");
@@ -353,10 +352,10 @@ report 50501 "HISUpdate Job Prices"
         JobLedgerEntryLoc."Total Cost" := NewTotalCost;
         JobLedgerEntryLoc."Total Cost (LCY)" := NewTotalCost;
         JobLedgerEntryLoc."Total Cost" := NewTotalCost;
-        JobLedgerEntryLoc."HGB Total Cost (LCY)" := NewTotalCost;
+        JobLedgerEntryLoc."KVSPSAHGB Total Cost (LCY)" := NewTotalCost;
         JobLedgerEntryLoc."Original Total Cost" := NewTotalCost;
         JobLedgerEntryLoc."Original Total Cost (LCY)" := NewTotalCost;
-        JobLedgerEntryLoc."Price Source Document No." := JobLedgerEntryVar."Document No.";
+        JobLedgerEntryLoc."HISPrice Source Document No." := JobLedgerEntryVar."Document No.";
         JobLedgerEntryLoc.Modify(false);
 
         JobLedgerEntryLoc.TestField(Type, JobLedgerEntryLoc.Type::Resource);

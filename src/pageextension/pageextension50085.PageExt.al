@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50085 HISpageextension50085 extends "Sales & Receivables Setup"
 {
     // #1..101
@@ -24,50 +25,52 @@ pageextension 50085 HISpageextension50085 extends "Sales & Receivables Setup"
     // 005 HIS     2022-09-29  DAKO                 New Field "Advance Entry mandatory"
     layout
     {
-        addafter("Post. OverPaid CM Nos.")
+        addafter(Archiving)
         {
-            field("HISAdvance Entry mandatory"; "Advance Entry mandatory")
+            field("HISAdvance Entry mandatory"; Rec."HISAdvance Entry mandatory")
             {
             }
             group("Hörmann")
             {
                 Caption = 'Hörmann';
                 Description = 'kvs002.nu';
-                field("HISText Code for Sales Invoice"; "Text Code for Sales Invoice")
+                field("HISText Code for Sales Invoice"; Rec."HISText Code for Sales Invoice")
                 {
                     Description = 'KVS New';
                 }
-                field("HISText Code for Sales Cr. Memo"; "Text Code for Sales Cr. Memo")
+                field("HISText Code for Sales Cr. Memo"; Rec."HISText Code for Sales Cr. Memo")
                 {
                     Description = 'KVS New';
                 }
-                field("HISPrint Paym. Info on Sales Inv."; "Print Paym. Info on Sales Inv.")
+                field("HISPrint Paym. Info on Sales Inv."; Rec."HISPrint Paym. Info on Sales Inv.")
                 {
                     Description = 'KVS New';
                 }
-                field("HISPrint VAT Registration No."; "Print VAT Registration No.")
+                field("HISPrint VAT Registration No."; Rec."HISPrint VAT Registration No.")
                 {
                     Description = 'HIS New';
                 }
-                field("HISNo Document Posting wo Job No."; "No Document Posting wo Job No.")
+                field("HISNo Document Posting wo Job No."; Rec."HISNo Document Posting wo Job No.")
                 {
                     Description = 'KVS New';
                 }
-                field("HISPerformance Date Necessary"; "Performance Date Necessary")
+                field("HISPerformance Date Necessary"; Rec."HISPerformance Date Necessary")
                 {
                     Description = 'KVS New';
                 }
-                field("HISAllow not to print Sales Lines"; "Allow not to print Sales Lines")
+                field("HISAllow not to print Sales Lines"; Rec."HISAllow not to print Sales Lines")
                 {
                     Description = 'HIS New';
                 }
-                field("HISPrint Resp.-Center Addr."; "Print Resp.-Center Addr.")
+                field("HISPrint Resp.-Center Addr."; Rec."HISPrint Resp.-Center Addr.")
                 {
                     Description = 'HIS New';
                 }
-                field("HISUse Job Commission Grp."; "Use Job Commission Grp.") { }
+                field("HISUse Job Commission Grp."; Rec."HISUse Job Commission Grp.") { }
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

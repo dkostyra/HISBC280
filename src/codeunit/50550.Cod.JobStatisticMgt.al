@@ -1,19 +1,11 @@
 codeunit 50550 "HISJob Statistic Mgt."
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     154          Created
-
-
     trigger OnRun()
     begin
     end;
 
     var
-        OutlineAgreementSetup: Record "Outline Agreement Setup";
+        OutlineAgreementSetup: Record "HISOutline Agreement Setup";
         HasGotOutlineAgreementSetup: Boolean;
 
     internal procedure CalcOrderValueLCY(JobPar: Record Job; AmountTypePar: Option Base,Addendum,Both; DateFilterPar: Text): Decimal
@@ -27,9 +19,9 @@ codeunit 50550 "HISJob Statistic Mgt."
         PSAJobPSPLineLoc.SetRange(Active, true);
         case AmountTypePar of
             AmountTypePar::Base:
-                PSAJobPSPLineLoc.SetRange(Addendum, false);
+                PSAJobPSPLineLoc.SetRange(HISAddendum, false);
             AmountTypePar::Addendum:
-                PSAJobPSPLineLoc.SetRange(Addendum, true);
+                PSAJobPSPLineLoc.SetRange(HISAddendum, true);
         end;
         PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
         if DateFilterPar <> '' then begin
@@ -56,7 +48,7 @@ codeunit 50550 "HISJob Statistic Mgt."
         JobLedgerEntryLoc.SetFilter("Posting Date", DateFilterPar);
         if not WithOutlineMgtAccrualsPar then begin
             if OutlineAgreementSetup."Work Package Accruals" <> '' then begin
-                JobLedgerEntryLoc.SetFilter("Work Package Code", '<>%1', OutlineAgreementSetup."Work Package Accruals");
+                JobLedgerEntryLoc.SetFilter("KVSPSAWork Package Code", '<>%1', OutlineAgreementSetup."Work Package Accruals");
             end;
         end;
         JobLedgerEntryLoc.CalcSums("Total Price (LCY)");

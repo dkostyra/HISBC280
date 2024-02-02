@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50051 "HISEPlan Mapping Entries"
 {
     // ---------------------------------------------------------------
@@ -8,7 +9,7 @@ page 50051 "HISEPlan Mapping Entries"
     // 000 ?       ?           DAKO    ?            ?
 
     PageType = List;
-    SourceTable = "EPlan Mapping";
+    SourceTable = "HISEPlan Mapping";
 
     layout
     {
@@ -16,19 +17,19 @@ page 50051 "HISEPlan Mapping Entries"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     Visible = false;
                 }
-                field(Type; Type) { }
-                field("Field Index"; "Field Index")
+                field(Type; Rec.Type) { }
+                field("Field Index"; Rec."Field Index")
                 {
                     DrillDownPageID = "Fields Lookup";
                     LookupPageID = "Fields Lookup";
                 }
-                field("Field Value"; "Field Value") { }
-                field("New Field Value"; "New Field Value") { }
-                field("Source Table No."; "Source Table No.") { }
+                field("Field Value"; Rec."Field Value") { }
+                field("New Field Value"; Rec."New Field Value") { }
+                field("Source Table No."; Rec."Source Table No.") { }
             }
         }
     }
@@ -39,11 +40,11 @@ page 50051 "HISEPlan Mapping Entries"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        Type := gType;
-        if Type = Type::Item then begin
-            "Source Table No." := DATABASE::"EPlan Item Im-/Export";
+        Rec.Type := gType;
+        if Rec.Type = Rec.Type::Item then begin
+            Rec."Source Table No." := DATABASE::"HISEPlan Item Im-/Export";
         end else begin
-            "Source Table No." := DATABASE::"EPlan BOM Import";
+            Rec."Source Table No." := DATABASE::"HISEPlan BOM Import";
         end;
     end;
 
@@ -55,4 +56,6 @@ page 50051 "HISEPlan Mapping Entries"
         gType := pType;
     end;
 }
+
+#pragma implicitwith restore
 

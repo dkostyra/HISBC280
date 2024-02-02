@@ -4,7 +4,7 @@ pageextension 50067 HISpageextension50067 extends "Incoming Documents Setup"
     {
         addafter("Require Approval To Create")
         {
-            field("HISCSV Port KWP"; "CSV Port KWP")
+            field("HISCSV Port KWP"; Rec."HISCSV Port KWP")
             {
             }
         }

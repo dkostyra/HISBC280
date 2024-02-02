@@ -9,7 +9,7 @@ page 50002 "HISFA Posting Type Dimensions"
 
     Caption = 'FA Posting Type Dimensions';
     PageType = List;
-    SourceTable = "FA Posting Type Dimensions";
+    SourceTable = "HISFA Posting Type Dimensions";
 
     layout
     {

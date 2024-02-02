@@ -24,16 +24,16 @@ pageextension 50156 HISpageextension50156 extends "Item Planning FactBox"
         BinContentTxt: Text;
 
 
-        //Unsupported feature: Code Insertion on "OnAfterGetRecord".
+    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //begin
-        /*
-        // START KVS001.stw
-        BinContentTxt := GetBinContent;
-        // STOP KVS00.stw
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //begin
+    /*
+    // START KVS001.stw
+    BinContentTxt := GetBinContent;
+    // STOP KVS00.stw
+    */
+    //end;
 
     local procedure _KVSF_()
     begin
@@ -46,7 +46,7 @@ pageextension 50156 HISpageextension50156 extends "Item Planning FactBox"
     begin
         // START KVS001.stw
         BinContentLoc.Reset;
-        BinContentLoc.SetRange("Item No.", "No.");
+        BinContentLoc.SetRange("Item No.", Rec."No.");
         BinContentLoc.SetFilter("Bin Code", '<>%1', '*WAGEN');
         BinContentLoc.SetAutoCalcFields(Quantity);
         if not BinContentLoc.FindFirst then begin

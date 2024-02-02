@@ -1,4 +1,5 @@
-codeunit 50007 "Update Currency Ex. Rates File"
+/*codeunit 50007 "Update Currency Ex. Rates File"
+// Check, if still necessary
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
@@ -54,3 +55,4 @@ codeunit 50007 "Update Currency Ex. Rates File"
         DataExDefCode: Code[20];
 }
 
+*/

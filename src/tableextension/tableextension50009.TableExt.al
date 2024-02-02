@@ -116,7 +116,7 @@ tableextension 50009 HIStableextension50009 extends Item
             DataClassification = ToBeClassified;
             Description = 'HIS251.DAKO';
         }
-        field(50025; "HISDisable Job Bud. Price Finding"; Boolean)
+        field(50025; "HISDisableJobBudPrice Finding"; Boolean)
         {
             Caption = 'Disable Job Bud. Price Finding';
             DataClassification = ToBeClassified;
@@ -150,10 +150,6 @@ tableextension 50009 HIStableextension50009 extends Item
         }
     }
 
-    local procedure _HIS_()
-    begin
-    end;
-
     procedure UpdateNo2(pAll: Boolean)
     var
         rItemCat: Record "Item Category";
@@ -164,7 +160,7 @@ tableextension 50009 HIStableextension50009 extends Item
     begin
         // HIS.DAKO++
         InvtSetup.Get;
-        if not InvtSetup."Calculate No.2" then
+        if not InvtSetup."HISCalculate No.2" then
             exit;
         if not pAll then
             irItem.SetRange("No.", "No.");
@@ -211,6 +207,28 @@ tableextension 50009 HIStableextension50009 extends Item
         end;
         exit(i);
     end;
+
+    procedure CalcJobBudgetOutstQty(): Decimal
+    var
+        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
+        OutstandingQtyLoc: Decimal;
+    begin
+        // ToDo : Calculate Qty. in active Budget Lines
+        // START PSA024.stw
+        // universal function to calculate the Qty. in active JobBudgetlines for the item
+        // SetJobBudgetFilter(PSAJobBudgetLineLoc);
+        // OutstandingQtyLoc := 0;
+        // PSAJobBudgetLineLoc.SETAUTOCALCFIELDS("PSP Line Status");
+        // PSAJobBudgetLineLoc.SETRANGE("PSP Line Status",PSAJobBudgetLineLoc."PSP Line Status"::Order);
+        // IF PSAJobBudgetLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        // REPEAT
+        //     OutstandingQtyLoc := OutstandingQtyLoc + PSAJobBudgetLineLoc.CalcOutStandingQtyBase;
+        // UNTIL PSAJobBudgetLineLoc.NEXT = 0;
+        // END;
+        // EXIT(OutstandingQtyLoc);
+        // STOP PSA024.stw 
+    end;
+
 
     var
         HIS_Text001: Label 'No Items updated.';

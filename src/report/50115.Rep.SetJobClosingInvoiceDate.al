@@ -9,15 +9,15 @@ report 50115 "Set Job Closing Invoice Date"
     {
         dataitem(SalesInv; "Sales Invoice Header")
         {
-            DataItemTableView = SORTING ("Job No.") WHERE ("Post ClosingInvoice" = CONST ("SR erstellen"), "Job No." = FILTER (<> ''), Correction = CONST (false));
+            DataItemTableView = SORTING("KVSPSAJob No.") WHERE("KVSADVPost ClosingInvoice" = CONST("Create CI"), "KVSPSAJob No." = FILTER(<> ''), Correction = CONST(false));
 
             trigger OnAfterGetRecord()
             var
                 Job: Record Job;
             begin
-                if Job.Get(SalesInv."Job No.") then begin
-                    if Job."Postings Allowed Until" = 0D then begin
-                        Job.Validate("Postings Allowed Until", SalesInv."Posting Date");
+                if Job.Get(SalesInv."KVSPSAJob No.") then begin
+                    if Job."HISPostings Allowed Until" = 0D then begin
+                        Job.Validate("HISPostings Allowed Until", SalesInv."Posting Date");
                         Job.Modify;
                     end else
                         CurrReport.Skip;

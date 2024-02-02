@@ -1,4 +1,5 @@
-pageextension 50208 HISpageextension50208 extends "Evaluation Template"
+#pragma implicitwith disable
+pageextension 50208 HISpageextension50208 extends "KVSPSAEvaluation Template"
 {
     // #1..14
     // 
@@ -54,20 +55,22 @@ pageextension 50208 HISpageextension50208 extends "Evaluation Template"
         #13..33
         */
         //end;
-        addafter("Prepay Amount Type")
+        addafter(PrintDescription)
         {
-            field("HISAddition Type"; "Addition Type")
+            field("HISAddition Type"; Rec."HISAddition Type")
             {
                 Description = 'KVS New';
             }
         }
         addafter(Show)
         {
-            field("HISShow in Job Evaluation"; "Show in Job Evaluation")
+            field("HISShow in Job Evaluation"; Rec."HISShow in Job Evaluation")
             {
                 Description = 'HIS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

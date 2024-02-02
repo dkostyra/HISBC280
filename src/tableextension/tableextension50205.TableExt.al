@@ -39,7 +39,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
     // ---------------------------------------------------------------
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 HIS127  2020-10-21  DAKO    HIS127       New Field "Customer Reference"
+    // 001 HIS127  2020-10-21  DAKO    HIS127       New Field "HISCustomer Reference"
     // 002 HIS146  2020-10-29  DAKO    HIS146       Update Customer reference in Budget Lines
     // 003 HIS148  2020-11-12  DAKO    200040539    New Field "Job Description" (FlowField)
     // 004 HIS168  2021-01-11  DAKO    100060217    Take Work Status from Work Package
@@ -60,14 +60,15 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             //Unsupported feature: Property Insertion (Editable) on ""Unit Cost (LCY)"(Field 13)".
 
         }
-        modify("Job Status")
-        {
-            OptionCaption = 'Planning,Quote,Order,Completed,,,,,Lost';
+        // ToDo : Job Status
+        // modify("Job Status")
+        // {
+        //     OptionCaption = 'Planning,Quote,Order,Completed,,,,,Lost';
 
-            //Unsupported feature: Property Modification (OptionString) on ""Job Status"(Field 40)".
+        //     //Unsupported feature: Property Modification (OptionString) on ""Job Status"(Field 40)".
 
-            Description = 'KVS Extend with Lost';
-        }
+        //     Description = 'KVS Extend with Lost';
+        // }
         modify("Job Progress %")
         {
 
@@ -340,7 +341,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
                 fCustRef.SetTableView(rCustRef);
                 if fCustRef.RunModal = ACTION::LookupOK then begin
                     fCustRef.GetRecord(rCustRef);
-                    Validate("Customer Reference", rCustRef."Customer Reference No.");
+                    Validate("HISCustomer Reference", rCustRef."Customer Reference No.");
                 end;
                 // HIS126.DAKO--
             end;
@@ -350,15 +351,15 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
                 rBudgetLine: Record "KVSPSA Job Budget Line";
             begin
                 // HIS146.DAKO++
-                if "Customer Reference" <> '' then begin
+                if "HISCustomer Reference" <> '' then begin
                     rBudgetLine.SetRange("Job No.", "Job No.");
                     rBudgetLine.SetRange("Job Budget Name", "Job Budget Name");
                     rBudgetLine.SetRange("Version No.", "Version No.");
                     rBudgetLine.SetRange("PSP Line No.", "Line No.");
                     if rBudgetLine.FindSet(true) then
                         repeat
-                            if rBudgetLine."Customer Reference" = '' then begin
-                                rBudgetLine."Customer Reference" := "Customer Reference";
+                            if rBudgetLine."HISCustomer Reference" = '' then begin
+                                rBudgetLine."HISCustomer Reference" := "HISCustomer Reference";
                                 rBudgetLine.Modify;
                             end;
                         until rBudgetLine.Next = 0;
@@ -377,10 +378,10 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
                 WorkPackage: Record "KVSPSAWork Package";
             begin
                 // HIS310.DAKO++
-                if "Print Order No. Addition" then begin
+                if "HISPrint Order No. Addition" then begin
                     TestField(Type, Type::"Work Package");
                     WorkPackage.Get("No.");
-                    WorkPackage.TestField("Add. Order No. Text");
+                    WorkPackage.TestField("HISAdd. Order No. Text");
                 end;
                 // HIS310.DAKO--
             end;
@@ -403,12 +404,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Caption = 'Supplement Number';
             DataClassification = ToBeClassified;
             Description = 'HIS.DAKO';
-            TableRelation = "Supplement Number".Code;
+            TableRelation = "HISSupplement Number".Code;
         }
         field(50100; "HISCalc. Amount"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Line"."Calc. Cost Amount" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("KVSPSA Job Budget Line"."HISCalc. Cost Amount" WHERE("Job No." = FIELD("Job No."),
                                                                                "Job Budget Name" = FIELD("Job Budget Name"),
                                                                                "Version No." = FIELD("Version No."),
                                                                                "PSP Line No." = FIELD("Line No.")));
@@ -437,7 +438,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50502; "HISPSP Administration Oh. (LCY)"; Decimal)
+        field(50502; "HISPSPAdministration Oh. (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -477,7 +478,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50509; "HISPSP Total Cost with Oh. (LCY)"; Decimal)
+        field(50509; "HISPSPTotalCost with Oh (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -487,12 +488,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50510; "HISBudget Overhead Level 1 (LCY)"; Decimal)
+        field(50510; "HISBudgetOverheadLevel 1 (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("PSA Job Budget Entry"."Overhead Level 1 (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISOverhead Level 1 (LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                      "Job Budget Name" = FIELD("Job Budget Name"),
                                                                                      "Version No." = FIELD("Version No."),
                                                                                      "PSP Line No." = FIELD("Line No."),
@@ -502,12 +503,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50511; "HISBudget Overhead Level 2 (LCY)"; Decimal)
+        field(50511; "HISBudgetOverheadLevel 2 (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."Overhead Level 2 (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISOverhead Level 2 (LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                      "Job Budget Name" = FIELD("Job Budget Name"),
                                                                                      "Version No." = FIELD("Version No."),
                                                                                      "PSP Line No." = FIELD("Line No."),
@@ -522,7 +523,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."Administration Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISAdministrationOverhead(LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                             "Job Budget Name" = FIELD("Job Budget Name"),
                                                                                             "Version No." = FIELD("Version No."),
                                                                                             "PSP Line No." = FIELD("Line No."),
@@ -537,7 +538,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."Sales Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISSales Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                    "Job Budget Name" = FIELD("Job Budget Name"),
                                                                                    "Version No." = FIELD("Version No."),
                                                                                    "PSP Line No." = FIELD("Line No."),
@@ -552,7 +553,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."Risk Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISRisk Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                   "Job Budget Name" = FIELD("Job Budget Name"),
                                                                                   "Version No." = FIELD("Version No."),
                                                                                   "PSP Line No." = FIELD("Line No."),
@@ -562,12 +563,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50515; "HISBudget Interest Overhead (LCY)"; Decimal)
+        field(50515; "HISBudgetInterestOverhead(LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."Interest Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISInterest Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                       "Job Budget Name" = FIELD("Job Budget Name"),
                                                                                       "Version No." = FIELD("Version No."),
                                                                                       "PSP Line No." = FIELD("Line No."),
@@ -577,12 +578,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50519; "HISBudget Total Cost w. Oh. (LCY)"; Decimal)
+        field(50519; "HISBudgetTotalCost w Oh (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."Total Cost with Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISTotalCostwithOverhead (LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                              "Job Budget Name" = FIELD("Job Budget Name"),
                                                                                              "Version No." = FIELD("Version No."),
                                                                                              "PSP Line No." = FIELD("Line No."),
@@ -597,7 +598,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."Overhead Level 1 (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("Job Ledger Entry"."HISOverhead Level 1 (LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                  "Entry Type" = CONST(Usage),
                                                                                  "Posting Date" = FIELD("Date Filter"),
                                                                                  "KVSPSAWork Package Code" = FIELD("No."),
@@ -618,7 +619,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."Overhead Level 2 (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("Job Ledger Entry"."HISOverhead Level 2 (LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                  "Entry Type" = CONST(Usage),
                                                                                  "Posting Date" = FIELD("Date Filter"),
                                                                                  "KVSPSAWork Package Code" = FIELD("No."),
@@ -634,12 +635,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50522; "HISUsg. Administration Oh. (LCY)"; Decimal)
+        field(50522; "HISUsgAdministration Oh (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."Administration Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("Job Ledger Entry"."HISAdministrationOverhead(LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                         "Entry Type" = CONST(Usage),
                                                                                         "Posting Date" = FIELD("Date Filter"),
                                                                                         "KVSPSAWork Package Code" = FIELD("No."),
@@ -660,7 +661,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."Sales Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("Job Ledger Entry"."HISSales Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                "Entry Type" = CONST(Usage),
                                                                                "Posting Date" = FIELD("Date Filter"),
                                                                                "KVSPSAWork Package Code" = FIELD("No."),
@@ -681,7 +682,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."Risk Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("Job Ledger Entry"."HISRisk Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                               "Entry Type" = CONST(Usage),
                                                                               "Posting Date" = FIELD("Date Filter"),
                                                                               "KVSPSAWork Package Code" = FIELD("No."),
@@ -697,12 +698,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50525; "HISUsg. Interest Overhead (LCY)"; Decimal)
+        field(50525; "HISUsgInterest Overhead (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."Interest Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("Job Ledger Entry"."HISInterest Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                   "Entry Type" = CONST(Usage),
                                                                                   "Posting Date" = FIELD("Date Filter"),
                                                                                   "KVSPSAWork Package Code" = FIELD("No."),
@@ -718,12 +719,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50529; "HISUsg. Total Cost with Oh. (LCY)"; Decimal)
+        field(50529; "HISUsgTotal Cost with Oh (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."Total Cost with Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
+            CalcFormula = Sum("Job Ledger Entry"."HISTotalCostwithOverhead (LCY)" WHERE("Job No." = FIELD("Job No."),
                                                                                          "Entry Type" = CONST(Usage),
                                                                                          "Posting Date" = FIELD("Date Filter"),
                                                                                          "KVSPSAWork Package Code" = FIELD("No."),
@@ -799,7 +800,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50539; "HISFC Total Cost with Oh. (LCY)"; Decimal)
+        field(50539; "HISFCTotal Cost with Oh. (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -809,7 +810,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50590; "HISSubt.PSP Total Cost w.Oh.(LCY)"; Decimal)
+        field(50590; "HISSubtPSPTotal Cost w Oh(LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -819,7 +820,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50591; "HISSubtBudg. TotalCost w.Oh.(LCY)"; Decimal)
+        field(50591; "HISSubtBudgTotalCost w Oh(LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -829,7 +830,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50592; "HISSubt.Usg.Total Cost w.Oh.(LCY)"; Decimal)
+        field(50592; "HISSubtUsgTotal Cost w Oh(LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -839,7 +840,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50593; "HISSubt.FC Total Cost w.Oh.(LCY)"; Decimal)
+        field(50593; "HISSubtFCTotal Cost w Oh(LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -887,7 +888,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50606; "HISSubtotal Total Cost (LCY) FC"; Decimal)
+        field(50606; "HISSubtotalTotal Cost (LCY) FC"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 2;
@@ -907,12 +908,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Caption = 'Effort Range Code';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
-            TableRelation = "Effort Range";
+            TableRelation = "HISEffort Range";
         }
-        field(50615; "HISCommitment w. OH Lvl 1 (LCY)"; Decimal)
+        field(50615; "HISCommitment w OH Lvl 1 (LCY)"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("Purchase Line"."Outst. Amt. w. OH Lvl 1 (LCY)" WHERE("Document Type" = CONST(Order),
+            CalcFormula = Sum("Purchase Line"."HISOutstAmt w. OH Lvl 1 (LCY)" WHERE("Document Type" = CONST(Order),
                                                                                      "Job No." = FIELD("Job No."),
                                                                                      "KVSPSAWork Package Code" = FIELD("No."),
                                                                                      "KVSPSAPhase Code" = FIELD("Phase Code"),
@@ -923,7 +924,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50616; "HISSubtotal Commit w. OH L1 (LCY)"; Decimal)
+        field(50616; "HISSubtotalCommit w OH L1(LCY)"; Decimal)
         {
             BlankZero = true;
             Caption = 'Subtotal Commitment with Overhead Level 1 (LCY)';
@@ -931,10 +932,10 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50617; "HISCommitment w. OH Lvl 2 (LCY)"; Decimal)
+        field(50617; "HISCommitment w OH Lvl 2 (LCY)"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("Purchase Line"."Outst. Amt. w. OH Lvl 2 (LCY)" WHERE("Document Type" = CONST(Order),
+            CalcFormula = Sum("Purchase Line"."HISOutstAmt w. OH Lvl 2 (LCY)" WHERE("Document Type" = CONST(Order),
                                                                                      "Job No." = FIELD("Job No."),
                                                                                      "KVSPSAWork Package Code" = FIELD("No."),
                                                                                      "KVSPSAPhase Code" = FIELD("Phase Code"),
@@ -945,7 +946,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50618; "HISSubtotal Commit w. OH L2 (LCY)"; Decimal)
+        field(50618; "HISSubtotalCommit w OH L2(LCY)"; Decimal)
         {
             BlankZero = true;
             Caption = 'Subtotal Commitment with Overhead Level 2 (LCY)';
@@ -953,7 +954,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50800; "HISOutline Agreement Performance"; Boolean)
+        field(50800; "HISOutlineAgreementPerformance"; Boolean)
         {
             Caption = 'Outline Agreement Performance';
             DataClassification = CustomerContent;
@@ -965,7 +966,7 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
-            TableRelation = "Outline Agreement";
+            TableRelation = "HISOutline Agreement";
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
@@ -977,160 +978,160 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
         }
     }
     keys
-    {
-        key(Key1; "Outline Agreement No.", Active)
-        {
-            SumIndexFields = "Total Price (LCY)";
-        }
-    }
+    // {
+    //     key(Key1; "HISOutline Agreement No.", Active)
+    //     {
+    //         SumIndexFields = "Total Price (LCY)";
+    //     }
+    // }
 
 
-    //Unsupported feature: Code Modification on "InitNewRecord(PROCEDURE 5025926)".
+        //Unsupported feature: Code Modification on "InitNewRecord(PROCEDURE 5025926)".
 
-    //procedure InitNewRecord();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    // START PSA193.stw
-    Type := xRec.Type;
+        //procedure InitNewRecord();
+        //Parameters and return type have not been exported.
+        //>>>> ORIGINAL CODE:
+        //begin
+        /*
+        // START PSA193.stw
+        Type := xRec.Type;
 
-    GetJob;
-    "Starting Date" := Job."Starting Date";
-    Validate("Ending Date",Job."Ending Date"); // Calc. of Duration
+        GetJob;
+        "Starting Date" := Job."Starting Date";
+        Validate("Ending Date",Job."Ending Date"); // Calc. of Duration
 
-    "Invoice Currency Factor" := Job."Invoice Currency Factor";
-    "Invoice Currency Date" := Job."Invoice Currency Date";
-    // STOP PSA193.stw
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..4
-    // START KVS001.stw
-    // "Starting Date" := Job."Starting Date";
-    "Starting Date" := ExtPSAJobPSPLine.GetStartingDate(Rec);
-    // STOP KVS001.stw
-    #6..10
-    */
-    //end;
-
-
-    //Unsupported feature: Code Modification on "BudgetIntoPSPLine(PROCEDURE 5025909)".
-
-    //procedure BudgetIntoPSPLine();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    // start psa171.mr
-    if not "Budget calculation" or Blocked then
-      exit;
-    //start psa223.mr
-    if not "WP-BOM in Usage" then
-    //stop psa223.mr
-      TransferBudgetQty;
-
-    //IF Quantity = 0 THEN
-    //  Quantity := 1;
-    #11..45
-
-    Modify(true);
-    // stop psa171.mr
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..4
-    if not "WP-BOM in Usage" then begin
-    //stop psa223.mr
-      // HIS301.DAKO++
-      if "Differ. Budget Calculation" then
-        ExtPSAJobPSPLine.DetailedBudgetIntoPSPLine(Rec,CostSum,PriceSum,DiscountSum,PriceSumFCY,DiscountSumFCY);
-      SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
-      if "Differ. Budget Calculation" then
-        ExtPSAJobPSPLine.TransferDetailedBudgetQty(Rec)
-      else
-      // HIS301.DAKO--
-        TransferBudgetQty;
-    end;
-
-    // START KVS001.stw
-    SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
-    // STOP KVS001.stw
-    #8..48
-
-    // START KVS001.stw
-    SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
-    // STOP KVS001.stw
-    */
-    //end;
-
-    //Unsupported feature: Property Deletion (Local) on "UpdateSalesPriceLCY(PROCEDURE 5025858)".
+        "Invoice Currency Factor" := Job."Invoice Currency Factor";
+        "Invoice Currency Date" := Job."Invoice Currency Date";
+        // STOP PSA193.stw
+        */
+        //end;
+        //>>>> MODIFIED CODE:
+        //begin
+        /*
+        #1..4
+        // START KVS001.stw
+        // "Starting Date" := Job."Starting Date";
+        "Starting Date" := ExtPSAJobPSPLine.GetStartingDate(Rec);
+        // STOP KVS001.stw
+        #6..10
+        */
+        //end;
 
 
+        //Unsupported feature: Code Modification on "BudgetIntoPSPLine(PROCEDURE 5025909)".
 
-    //Unsupported feature: Code Modification on "UpdateSalesPriceLCY(PROCEDURE 5025858)".
+        //procedure BudgetIntoPSPLine();
+        //Parameters and return type have not been exported.
+        //>>>> ORIGINAL CODE:
+        //begin
+        /*
+        // start psa171.mr
+        if not "Budget calculation" or Blocked then
+          exit;
+        //start psa223.mr
+        if not "WP-BOM in Usage" then
+        //stop psa223.mr
+          TransferBudgetQty;
 
-    //procedure UpdateSalesPriceLCY();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    GLSetupLoc.Get;
-    CalcFields("Job Invoice Currency Code");
-    if "Job Invoice Currency Code" <> '' then begin
-    #4..13
-    end else begin
-      "Unit Price (LCY)" := "Unit Price (ICY)";
-    end;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    // KVS: Set Global
-    #1..16
-    */
-    //end;
+        //IF Quantity = 0 THEN
+        //  Quantity := 1;
+        #11..45
+
+        Modify(true);
+        // stop psa171.mr
+        */
+        //end;
+        //>>>> MODIFIED CODE:
+        //begin
+        /*
+        #1..4
+        if not "WP-BOM in Usage" then begin
+        //stop psa223.mr
+          // HIS301.DAKO++
+          if "Differ. Budget Calculation" then
+            ExtPSAJobPSPLine.DetailedBudgetIntoPSPLine(Rec,CostSum,PriceSum,DiscountSum,PriceSumFCY,DiscountSumFCY);
+          SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+          if "Differ. Budget Calculation" then
+            ExtPSAJobPSPLine.TransferDetailedBudgetQty(Rec)
+          else
+          // HIS301.DAKO--
+            TransferBudgetQty;
+        end;
+
+        // START KVS001.stw
+        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+        // STOP KVS001.stw
+        #8..48
+
+        // START KVS001.stw
+        SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+        // STOP KVS001.stw
+        */
+        //end;
+
+        //Unsupported feature: Property Deletion (Local) on "UpdateSalesPriceLCY(PROCEDURE 5025858)".
 
 
-    //Unsupported feature: Code Modification on "FillSumLinesForPage(PROCEDURE 5025881)".
 
-    //procedure FillSumLinesForPage();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    // START PSA182.stw
-    CalcFields(
-      "Subtotal Total Qty.",
-    #4..50
-    // STOP PSA194.stw
+        //Unsupported feature: Code Modification on "UpdateSalesPriceLCY(PROCEDURE 5025858)".
 
-    // STOP PSA182.stw
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..53
+        //procedure UpdateSalesPriceLCY();
+        //Parameters and return type have not been exported.
+        //>>>> ORIGINAL CODE:
+        //begin
+        /*
+        GLSetupLoc.Get;
+        CalcFields("Job Invoice Currency Code");
+        if "Job Invoice Currency Code" <> '' then begin
+        #4..13
+        end else begin
+          "Unit Price (LCY)" := "Unit Price (ICY)";
+        end;
+        */
+        //end;
+        //>>>> MODIFIED CODE:
+        //begin
+        /*
+        // KVS: Set Global
+        #1..16
+        */
+        //end;
 
-    // START KVS001.stw
-    "Commitment w. OH Lvl 1 (LCY)" := "Subtotal Commit w. OH L1 (LCY)";
-    "Commitment w. OH Lvl 2 (LCY)" := "Subtotal Commit w. OH L2 (LCY)";
 
-    "PSP Total Cost with Oh. (LCY)" := "Subt.PSP Total Cost w.Oh.(LCY)";
-    "Budget Total Cost w. Oh. (LCY)" := "SubtBudg. TotalCost w.Oh.(LCY)";
-    "Usg. Total Cost with Oh. (LCY)" := "Subt.Usg.Total Cost w.Oh.(LCY)";
-    "FC Total Cost with Oh. (LCY)" := "Subt.FC Total Cost w.Oh.(LCY)";
-    "Quantity FC" := "Subtotal Quantity FC";
-    "Total Cost (LCY) FC" := "Subtotal Total Cost (LCY) FC";
-    // STOP KVS001.stw
-    */
-    //end;
+        //Unsupported feature: Code Modification on "FillSumLinesForPage(PROCEDURE 5025881)".
+
+        //procedure FillSumLinesForPage();
+        //Parameters and return type have not been exported.
+        //>>>> ORIGINAL CODE:
+        //begin
+        /*
+        // START PSA182.stw
+        CalcFields(
+          "Subtotal Total Qty.",
+        #4..50
+        // STOP PSA194.stw
+
+        // STOP PSA182.stw
+        */
+        //end;
+        //>>>> MODIFIED CODE:
+        //begin
+        /*
+        #1..53
+
+        // START KVS001.stw
+        "Commitment w. OH Lvl 1 (LCY)" := "Subtotal Commit w. OH L1 (LCY)";
+        "Commitment w. OH Lvl 2 (LCY)" := "Subtotal Commit w. OH L2 (LCY)";
+
+        "PSP Total Cost with Oh. (LCY)" := "Subt.PSP Total Cost w.Oh.(LCY)";
+        "Budget Total Cost w. Oh. (LCY)" := "SubtBudg. TotalCost w.Oh.(LCY)";
+        "Usg. Total Cost with Oh. (LCY)" := "Subt.Usg.Total Cost w.Oh.(LCY)";
+        "FC Total Cost with Oh. (LCY)" := "Subt.FC Total Cost w.Oh.(LCY)";
+        "Quantity FC" := "Subtotal Quantity FC";
+        "Total Cost (LCY) FC" := "Subtotal Total Cost (LCY) FC";
+        // STOP KVS001.stw
+        */
+        //end;
 
     local procedure _KVSF_()
     begin
@@ -1145,9 +1146,9 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
 
     var
         _KVSV_: Integer;
-        AdditionMgt: Codeunit "Addition Mgt.";
-        SingleInstanceMgt: Codeunit "Single Instance Mgt";
-        ExtPSAJobPSPLine: Codeunit "Ext. PSA Job PSP Line";
+        AdditionMgt: Codeunit "HISAddition Mgt.";
+        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+        ExtPSAJobPSPLine: Codeunit "HISExt. PSA Job PSP Line";
         WorkStatusErr: Integer;
         SkipBlockedCheck: Boolean;
 }

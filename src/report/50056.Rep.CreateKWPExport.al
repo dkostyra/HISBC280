@@ -2,7 +2,7 @@ report 50056 "HISCreate KWP Export"
 {
     // HIS!
 
-    Permissions = TableData "Export KWP" = rimd;
+    Permissions = TableData "HISExport KWP" = rimd;
     ProcessingOnly = true;
 
     dataset
@@ -13,8 +13,8 @@ report 50056 "HISCreate KWP Export"
             dataitem("Cust. Ledger Entry"; "Cust. Ledger Entry")
             {
                 CalcFields = "Amount (LCY)", "Remaining Amt. (LCY)";
-                DataItemLink = "Customer No." = FIELD ("No.");
-                DataItemTableView = SORTING ("Customer No.", "Document No.") ORDER(Ascending) WHERE ("Document Type" = FILTER (Invoice | "Credit Memo" | Payment | Refund));
+                DataItemLink = "Customer No." = FIELD("No.");
+                DataItemTableView = SORTING("Customer No.", "Document No.") ORDER(Ascending) WHERE("Document Type" = FILTER(Invoice | "Credit Memo" | Payment | Refund));
                 RequestFilterFields = "Posting Date";
 
                 trigger OnAfterGetRecord()
@@ -109,7 +109,7 @@ report 50056 "HISCreate KWP Export"
     end;
 
     var
-        KWPExportLine: Record "Export KWP";
+        KWPExportLine: Record "HISExport KWP";
         ExportNo: Integer;
         SkipAlreadyExported: Boolean;
         Text001: Label 'Cust. Ledger Entry No. %1 was already exported. Do you want to skip already exportded Ledger Entries?';
@@ -161,7 +161,7 @@ report 50056 "HISCreate KWP Export"
 
     local procedure GetNextExportNo()
     var
-        ExportLine: Record "Export KWP";
+        ExportLine: Record "HISExport KWP";
     begin
         if ExportLine.FindLast then
             ExportNo := ExportLine."Export No." + 1
@@ -218,7 +218,7 @@ report 50056 "HISCreate KWP Export"
 
     local procedure CheckAlreadyExported(pEntryNo: Integer): Boolean
     var
-        rExpKWP: Record "Export KWP";
+        rExpKWP: Record "HISExport KWP";
         bFound: Boolean;
     begin
         rExpKWP.SetCurrentKey("Ledger Entry No.");

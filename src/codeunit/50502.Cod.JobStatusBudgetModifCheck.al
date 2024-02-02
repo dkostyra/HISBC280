@@ -29,7 +29,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         C_KVS_BudgetEntryError: Label 'You are not allowed to insert, delete or modify a Budget Entry in Status Order.';
         C_KVS_BudgetEntryFieldError: Label 'You are not allowed modify field %1 in a Budget Entry in Status Order.';
         C_KVS_PSPLineError: Label 'You are not allowed to insert or delete or PSP Line (%1) in Status Order.';
-        SingleInstanceMgt: Codeunit "Single Instance Mgt";
+        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
         IntegerTMP: Record "Integer" temporary;
         C_KVS_PSPLineFieldError: Label 'You are not allowed to field %1 in PSP Line (%2) in Status Order.';
         C_KVS_BudgetLineError: Label 'You are not allowed to insert or delete budget line (%1) in Status Order.';
@@ -41,17 +41,17 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         C_KVS_JobLinkMissingErr: Label 'All lines must have a job no.. In document %1 %2, this is not fullfilled.';
         C_KVS_CancelByUserErr: Label 'Cancel by User.';
 
-    [EventSubscriber(ObjectType::Table, 167, 'OnBeforeValidateEvent', 'Job Posting in Quote', false, false)]
+    [EventSubscriber(ObjectType::Table, 167, 'OnBeforeValidateEvent', 'HISJob Posting in Quote', false, false)]
     local procedure CheckUserPermOnJobPostingBeforeValidateInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     var
         UserSetupLoc: Record "User Setup";
     begin
-        if Rec."Job Posting in Quote" = xRec."Job Posting in Quote" then begin
+        if Rec."HISJob Posting in Quote" = xRec."HISJob Posting in Quote" then begin
             exit;
         end;
         UserSetupLoc.Get(UserId);
-        if not UserSetupLoc."Allow Job Posting Quote Change" then begin
-            Error(C_KVS_NoAllowancetoChangePostingQuoteErr, UserSetupLoc.FieldCaption("Allow Job Posting Quote Change"), Rec.FieldCaption("Job Posting in Quote"));
+        if not UserSetupLoc."HISAllow Job Posting Quote Change" then begin
+            Error(C_KVS_NoAllowancetoChangePostingQuoteErr, UserSetupLoc.FieldCaption("HISAllow Job Posting Quote Change"), Rec.FieldCaption("HISJob Posting in Quote"));
         end;
     end;
 
@@ -74,11 +74,11 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             exit;
         end;
 
-        Error(C_KVS_NoAllowancetoChangeStatusErr, UserSetupLoc.FieldCaption("Allow Job Status Change"));
+        Error(C_KVS_NoAllowancetoChangeStatusErr, UserSetupLoc.FieldCaption("HISAllow Job Status Change"));
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeInsertEvent', '', false, false)]
-    local procedure CheckUserPermissionBeforeInsertBudgetEntry(var Rec: Record "PSA Job Budget Entry"; RunTrigger: Boolean)
+    local procedure CheckUserPermissionBeforeInsertBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; RunTrigger: Boolean)
     begin
         if ModificationIsNotAllowedBudgetEntry(Rec) then begin
             Error(C_KVS_BudgetEntryError);
@@ -86,16 +86,16 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeDeleteEvent', '', false, false)]
-    local procedure CheckUserPermissionBeforeDeleteBudgetEntry(var Rec: Record "PSA Job Budget Entry"; RunTrigger: Boolean)
+    local procedure CheckUserPermissionBeforeDeleteBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; RunTrigger: Boolean)
     begin
         if ModificationIsNotAllowedBudgetEntry(Rec) then begin
             Error(C_KVS_BudgetEntryError);
         end;
     end;
 
-    internal procedure CheckUserPermissionBeforeModificationBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; RunTrigger: Boolean)
+    internal procedure CheckUserPermissionBeforeModificationBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; RunTrigger: Boolean)
     var
-        RealxRec: Record "PSA Job Budget Entry";
+        RealxRec: Record "KVSPSA Job Budget Entry";
         RecordRefLoc: RecordRef;
         RealxRecRefLoc: RecordRef;
         FieldRefLoc: FieldRef;
@@ -122,13 +122,13 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         AddField(Rec.FieldNo(Quantity));
         AddField(Rec.FieldNo("Total Price (ICY)"));
         AddField(Rec.FieldNo("Line Discount Amount (ICY)"));
-        AddField(Rec.FieldNo("Overhead Level 1 (LCY)"));
-        AddField(Rec.FieldNo("Overhead Level 2 (LCY)"));
-        AddField(Rec.FieldNo("Administration Overhead (LCY)"));
-        AddField(Rec.FieldNo("Sales Overhead (LCY)"));
-        AddField(Rec.FieldNo("Risk Overhead (LCY)"));
-        AddField(Rec.FieldNo("Interest Overhead (LCY)"));
-        AddField(Rec.FieldNo("Total Cost with Overhead (LCY)"));
+        AddField(Rec.FieldNo("HISOverhead Level 1 (LCY)"));
+        AddField(Rec.FieldNo("HISOverhead Level 2 (LCY)"));
+        AddField(Rec.FieldNo("HISAdministrationOverhead(LCY)");
+        AddField(Rec.FieldNo("HISSales Overhead (LCY)"));
+        AddField(Rec.FieldNo("HISRisk Overhead (LCY)"));
+        AddField(Rec.FieldNo("HISInterest Overhead (LCY)"));
+        AddField(Rec.FieldNo("HISTotalCostwithOverhead (LCY)");
 
         IntegerTMP.FindSet(false);
         repeat
@@ -203,7 +203,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             AddField(FieldNo("Total Price (LCY)"));
             AddField(FieldNo("Invoicing Quantity"));
             AddField(FieldNo("Manual Invoicing Quantity"));
-            AddField(FieldNo("Invoicing Unit of Measure Code"));
+            AddField(FieldNo(KVSPSAInvoicUnitOfMeasureCode));
             AddField(FieldNo("Unit of Measure Code"));
             AddField(FieldNo("Line Discount %"));
             AddField(FieldNo("Line Discount Amount (LCY)"));
@@ -212,13 +212,13 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             AddField(FieldNo("Unit Price (ICY)"));
             AddField(FieldNo("Total Price (ICY)"));
             AddField(FieldNo("Line Discount Amount (ICY)"));
-            AddField(FieldNo("PSP Overhead Level 1 (LCY)"));
-            AddField(FieldNo("PSP Overhead Level 2 (LCY)"));
-            AddField(FieldNo("PSP Administration Oh. (LCY)"));
-            AddField(FieldNo("PSP Sales Overhead (LCY)"));
-            AddField(FieldNo("PSP Risk Overhead (LCY)"));
-            AddField(FieldNo("PSP Interest Overhead (LCY)"));
-            AddField(FieldNo("PSP Total Cost with Oh. (LCY)"));
+            AddField(FieldNo("HISPSP Overhead Level 1 (LCY)"));
+            AddField(FieldNo("HISPSP Overhead Level 2 (LCY)"));
+            AddField(FieldNo("HISPSPAdministration Oh. (LCY)"));
+            AddField(FieldNo("HISPSP Sales Overhead (LCY)"));
+            AddField(FieldNo("HISPSP Risk Overhead (LCY)"));
+            AddField(FieldNo("HISPSP Interest Overhead (LCY)"));
+            AddField(FieldNo("HISPSPTotalCost with Oh (LCY)"));
         end;
 
         IntegerTMP.FindSet(false);
@@ -279,10 +279,10 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             AddField(FieldNo("Unit Cost (LCY)"));
             AddField(FieldNo("Unit Price (LCY)"));
             AddField(FieldNo("Line Discount %"));
-            AddField(FieldNo("Invoicing Type"));
+            AddField(FieldNo("KVSPSAInvoicing Type"));
             AddField(FieldNo("Invoicing Qty. per UOM"));
             AddField(FieldNo("Invoicing Unit Cost (LCY)"));
-            AddField(FieldNo("Invoicing Unit of Measure Code"));
+            AddField(FieldNo(KVSPSAInvoicUnitOfMeasureCode));
             AddField(FieldNo("Invoicing Qty. %"));
             AddField(FieldNo("Sales Price in FCY"));
             AddField(FieldNo("Unit Price (ICY)"));
@@ -308,7 +308,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         end;
     end;
 
-    local procedure ModificationIsNotAllowedBudgetEntry(var PSAJobBudgetEntryVar: Record "PSA Job Budget Entry"): Boolean
+    local procedure ModificationIsNotAllowedBudgetEntry(var PSAJobBudgetEntryVar: Record "KVSPSA Job Budget Entry"): Boolean
     begin
         with PSAJobBudgetEntryVar do begin
             if IsTemporary then begin
@@ -376,7 +376,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     local procedure CheckActivatedBySetup(): Boolean
     begin
         JobsSetup.Get;
-        exit(JobsSetup."Budget Block in Order");
+        exit(JobsSetup."HISBudget Block in Order");
     end;
 
     local procedure UserHasPermission(): Boolean
@@ -384,7 +384,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         UserSetupLoc: Record "User Setup";
     begin
         UserSetupLoc.Get(UserId);
-        exit(UserSetupLoc."Allow Job Status Change");
+        exit(UserSetupLoc."HISAllow Job Status Change");
     end;
 
     local procedure AddField(FieldNoPar: Integer)
@@ -397,7 +397,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Quantity (Base)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateQuantityBaseInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateQuantityBaseInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Quantity (Base)") then begin
@@ -417,7 +417,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Total Cost (LCY)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateTotalCostLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateTotalCostLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Total Cost (LCY)") then begin
@@ -437,7 +437,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Total Price (LCY)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateTotalPriceLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateTotalPriceLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Total Price (LCY)") then begin
@@ -457,7 +457,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Line Discount %', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateLineDiscountInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateLineDiscountInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Line Discount %") then begin
@@ -477,7 +477,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Line Discount Amount (LCY)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateLineDiscountAmountLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateLineDiscountAmountLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Line Discount Amount (LCY)") then begin
@@ -497,7 +497,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Quantity', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateQuantityInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateQuantityInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo(Quantity) then begin
@@ -517,7 +517,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Total Price (ICY)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateTotalPriceICYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateTotalPriceICYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Total Price (ICY)") then begin
@@ -537,7 +537,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Line Discount Amount (ICY)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateLineDiscountAmountICYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    internal procedure CheckUserPermissionBeforeValidateLineDiscountAmountICYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
             if CurrFieldNo <> FieldNo("Line Discount Amount (ICY)") then begin
@@ -556,14 +556,14 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Overhead Level 1 (LCY)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateOverheadLevel1LCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISOverhead Level 1 (LCY)', false, false)]
+    internal procedure CheckUserPermissionBeforeValidateOverheadLevel1LCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("Overhead Level 1 (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISOverhead Level 1 (LCY)") then begin
                 exit;
             end;
-            if Rec."Overhead Level 1 (LCY)" = xRec."Overhead Level 1 (LCY)" then begin
+            if Rec."HISOverhead Level 1 (LCY)" = xRec."HISOverhead Level 1 (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -571,19 +571,19 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Overhead Level 1 (LCY)"));
+                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISOverhead Level 1 (LCY)"));
             end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Overhead Level 2 (LCY)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateOverheadLevel2LCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISOverhead Level 2 (LCY)', false, false)]
+    internal procedure CheckUserPermissionBeforeValidateOverheadLevel2LCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("Overhead Level 2 (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISOverhead Level 2 (LCY)") then begin
                 exit;
             end;
-            if Rec."Overhead Level 2 (LCY)" = xRec."Overhead Level 2 (LCY)" then begin
+            if Rec."HISOverhead Level 2 (LCY)" = xRec."HISOverhead Level 2 (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -591,19 +591,19 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Overhead Level 2 (LCY)"));
+                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISOverhead Level 2 (LCY)"));
             end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Administration Overhead (LCY)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateAdministrationOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISAdministrationOverhead(LCY)', false, false)]
+    internal procedure CheckUserPermissionBeforeValidateAdministrationOverheadLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("Administration Overhead (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISAdministrationOverhead(LCY)") then begin
                 exit;
             end;
-            if Rec."Administration Overhead (LCY)" = xRec."Administration Overhead (LCY)" then begin
+            if Rec."HISAdministrationOverhead(LCY)" = xRec."HISAdministrationOverhead(LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -611,19 +611,19 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Administration Overhead (LCY)"));
+                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISAdministrationOverhead(LCY)"));
             end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Sales Overhead (LCY)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateSalesOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISSales Overhead (LCY)', false, false)]
+    internal procedure CheckUserPermissionBeforeValidateSalesOverheadLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("Sales Overhead (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISSales Overhead (LCY)") then begin
                 exit;
             end;
-            if Rec."Sales Overhead (LCY)" = xRec."Sales Overhead (LCY)" then begin
+            if Rec."HISSales Overhead (LCY)" = xRec."HISSales Overhead (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -631,19 +631,19 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Sales Overhead (LCY)"));
+                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISSales Overhead (LCY)"));
             end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Risk Overhead (LCY)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateRiskOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISRisk Overhead (LCY)', false, false)]
+    internal procedure CheckUserPermissionBeforeValidateRiskOverheadLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("Risk Overhead (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISRisk Overhead (LCY)") then begin
                 exit;
             end;
-            if Rec."Risk Overhead (LCY)" = xRec."Risk Overhead (LCY)" then begin
+            if Rec."HISRisk Overhead (LCY)" = xRec."HISRisk Overhead (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -651,19 +651,19 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Risk Overhead (LCY)"));
+                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISRisk Overhead (LCY)"));
             end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Interest Overhead (LCY)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateInterestOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISInterest Overhead (LCY)', false, false)]
+    internal procedure CheckUserPermissionBeforeValidateInterestOverheadLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("Interest Overhead (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISInterest Overhead (LCY)") then begin
                 exit;
             end;
-            if Rec."Interest Overhead (LCY)" = xRec."Interest Overhead (LCY)" then begin
+            if Rec."HISInterest Overhead (LCY)" = xRec."HISInterest Overhead (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -671,19 +671,19 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Interest Overhead (LCY)"));
+                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISInterest Overhead (LCY)"));
             end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Total Cost with Overhead (LCY)', false, false)]
-    internal procedure CheckUserPermissionBeforeValidateTotalCostwithOverheadLCYInBudgetEntry(var Rec: Record "PSA Job Budget Entry"; var xRec: Record "PSA Job Budget Entry"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISTotalCostwithOverhead (LCY)', false, false)]
+    internal procedure CheckUserPermissionBeforeValidateTotalCostwithOverheadLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("Total Cost with Overhead (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISTotalCostwithOverhead (LCY)") then begin
                 exit;
             end;
-            if Rec."Total Cost with Overhead (LCY)" = xRec."Total Cost with Overhead (LCY)" then begin
+            if Rec."HISTotalCostwithOverhead (LCY)" = xRec."HISTotalCostwithOverhead (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -691,7 +691,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Total Cost with Overhead (LCY)"));
+                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISTotalCostwithOverhead (LCY)"));
             end;
         end;
     end;
@@ -916,14 +916,14 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Invoicing Unit of Measure Code', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'KVSPSAInvoicUnitOfMeasureCode', false, false)]
     internal procedure CheckUserPermissionBeforeValidateInvoicingUnitofMeasureCodeInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("Invoicing Unit of Measure Code") then begin
+            if CurrFieldNo <> FieldNo(KVSPSAInvoicUnitOfMeasureCode) then begin
                 exit;
             end;
-            if Rec."Invoicing Unit of Measure Code" = xRec."Invoicing Unit of Measure Code" then begin
+            if Rec.KVSPSAInvoicUnitOfMeasureCode = xRec.KVSPSAInvoicUnitOfMeasureCode then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -931,7 +931,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Invoicing Unit of Measure Code"), Rec.GetLineNoAndUniquePos);
+                Error(C_KVS_PSPLineFieldError, FieldCaption(KVSPSAInvoicUnitOfMeasureCode), Rec.GetLineNoAndUniquePos);
             end;
         end;
     end;
@@ -1098,14 +1098,14 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Overhead Level 1 (LCY)', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSP Overhead Level 1 (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPOverheadLevel1LCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("PSP Overhead Level 1 (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISPSP Overhead Level 1 (LCY)") then begin
                 exit;
             end;
-            if Rec."PSP Overhead Level 1 (LCY)" = xRec."PSP Overhead Level 1 (LCY)" then begin
+            if Rec."HISPSP Overhead Level 1 (LCY)" = xRec."HISPSP Overhead Level 1 (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -1113,19 +1113,19 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("PSP Overhead Level 1 (LCY)"), Rec.GetLineNoAndUniquePos);
+                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSP Overhead Level 1 (LCY)"), Rec.GetLineNoAndUniquePos);
             end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Overhead Level 2 (LCY)', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSP Overhead Level 2 (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPOverheadLevel2LCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("PSP Overhead Level 2 (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISPSP Overhead Level 2 (LCY)") then begin
                 exit;
             end;
-            if Rec."PSP Overhead Level 2 (LCY)" = xRec."PSP Overhead Level 2 (LCY)" then begin
+            if Rec."HISPSP Overhead Level 2 (LCY)" = xRec."HISPSP Overhead Level 2 (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -1133,19 +1133,19 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("PSP Overhead Level 2 (LCY)"), Rec.GetLineNoAndUniquePos);
+                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSP Overhead Level 2 (LCY)"), Rec.GetLineNoAndUniquePos);
             end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Administration Oh. (LCY)', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSPAdministration Oh. (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPAdministrationOhLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("PSP Administration Oh. (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISPSPAdministration Oh. (LCY)") then begin
                 exit;
             end;
-            if Rec."PSP Administration Oh. (LCY)" = xRec."PSP Administration Oh. (LCY)" then begin
+            if Rec."HISPSPAdministration Oh. (LCY)" = xRec."HISPSPAdministration Oh. (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -1153,19 +1153,19 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("PSP Administration Oh. (LCY)"), Rec.GetLineNoAndUniquePos);
+                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSPAdministration Oh. (LCY)"), Rec.GetLineNoAndUniquePos);
             end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Sales Overhead (LCY)', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSP Sales Overhead (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPSalesOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("PSP Sales Overhead (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISPSP Sales Overhead (LCY)") then begin
                 exit;
             end;
-            if Rec."PSP Sales Overhead (LCY)" = xRec."PSP Sales Overhead (LCY)" then begin
+            if Rec."HISPSP Sales Overhead (LCY)" = xRec."HISPSP Sales Overhead (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -1173,19 +1173,19 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("PSP Sales Overhead (LCY)"), Rec.GetLineNoAndUniquePos);
+                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSP Sales Overhead (LCY)"), Rec.GetLineNoAndUniquePos);
             end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Risk Overhead (LCY)', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSP Risk Overhead (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPRiskOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("PSP Risk Overhead (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISPSP Risk Overhead (LCY)") then begin
                 exit;
             end;
-            if Rec."PSP Risk Overhead (LCY)" = xRec."PSP Risk Overhead (LCY)" then begin
+            if Rec."HISPSP Risk Overhead (LCY)" = xRec."HISPSP Risk Overhead (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -1193,19 +1193,19 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("PSP Risk Overhead (LCY)"), Rec.GetLineNoAndUniquePos);
+                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSP Risk Overhead (LCY)"), Rec.GetLineNoAndUniquePos);
             end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Interest Overhead (LCY)', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSP Interest Overhead (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPInterestOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("PSP Interest Overhead (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISPSP Interest Overhead (LCY)") then begin
                 exit;
             end;
-            if Rec."PSP Interest Overhead (LCY)" = xRec."PSP Interest Overhead (LCY)" then begin
+            if Rec."HISPSP Interest Overhead (LCY)" = xRec."HISPSP Interest Overhead (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -1213,19 +1213,19 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("PSP Interest Overhead (LCY)"), Rec.GetLineNoAndUniquePos);
+                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSP Interest Overhead (LCY)"), Rec.GetLineNoAndUniquePos);
             end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'PSP Total Cost with Oh. (LCY)', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSPTotalCost with Oh (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPTotalCostwithOhLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("PSP Total Cost with Oh. (LCY)") then begin
+            if CurrFieldNo <> FieldNo("HISPSPTotalCost with Oh (LCY)") then begin
                 exit;
             end;
-            if Rec."PSP Total Cost with Oh. (LCY)" = xRec."PSP Total Cost with Oh. (LCY)" then begin
+            if Rec."HISPSPTotalCost with Oh (LCY)" = xRec."HISPSPTotalCost with Oh (LCY)" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -1233,7 +1233,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("PSP Total Cost with Oh. (LCY)"), Rec.GetLineNoAndUniquePos);
+                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSPTotalCost with Oh (LCY)"), Rec.GetLineNoAndUniquePos);
             end;
         end;
     end;
@@ -1358,14 +1358,14 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Invoicing Type', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'KVSPSAInvoicing Type', false, false)]
     internal procedure CheckUserPermissionBeforeValidateInvoicingTypeInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("Invoicing Type") then begin
+            if CurrFieldNo <> FieldNo("KVSPSAInvoicing Type") then begin
                 exit;
             end;
-            if Rec."Invoicing Type" = xRec."Invoicing Type" then begin
+            if Rec."KVSPSAInvoicing Type" = xRec."KVSPSAInvoicing Type" then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -1373,7 +1373,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Invoicing Type"), Rec.GetLineNoAndUniquePos);
+                Error(C_KVS_BudgetLineFieldError, FieldCaption("KVSPSAInvoicing Type"), Rec.GetLineNoAndUniquePos);
             end;
         end;
     end;
@@ -1418,14 +1418,14 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Invoicing Unit of Measure Code', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'KVSPSAInvoicUnitOfMeasureCode', false, false)]
     internal procedure CheckUserPermissionBeforeValidateInvoicingUnitofMeasureCodeInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo("Invoicing Unit of Measure Code") then begin
+            if CurrFieldNo <> FieldNo(KVSPSAInvoicUnitOfMeasureCode) then begin
                 exit;
             end;
-            if Rec."Invoicing Unit of Measure Code" = xRec."Invoicing Unit of Measure Code" then begin
+            if Rec.KVSPSAInvoicUnitOfMeasureCode = xRec.KVSPSAInvoicUnitOfMeasureCode then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -1433,7 +1433,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Invoicing Unit of Measure Code"), Rec.GetLineNoAndUniquePos);
+                Error(C_KVS_BudgetLineFieldError, FieldCaption(KVSPSAInvoicUnitOfMeasureCode), Rec.GetLineNoAndUniquePos);
             end;
         end;
     end;
@@ -1541,12 +1541,12 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     local procedure SetJobLost(var JobVar: Record Job)
     var
         UserSetupLoc: Record "User Setup";
-        JobLossReasonLoc: Record "Job Loss Reason";
+        JobLossReasonLoc: Record "HISJob Loss Reason";
     begin
         if CheckActivatedBySetup and
            not UserHasPermission
         then begin
-            Error(C_KVS_NoAllowancetoChangeStatusErr, UserSetupLoc.FieldCaption("Allow Job Status Change"));
+            Error(C_KVS_NoAllowancetoChangeStatusErr, UserSetupLoc.FieldCaption("HISAllow Job Status Change"));
         end;
 
         if not (JobVar.Status in [JobVar.Status::Quote, JobVar.Status::Planning, JobVar.Status::Lost]) then begin
@@ -1554,11 +1554,11 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         end;
 
         JobLossReasonLoc.Reset;
-        JobLossReasonLoc.Code := JobVar."Job Loss Reason Code";
+        JobLossReasonLoc.Code := JobVar."HISJob Loss Reason Code";
         if PAGE.RunModal(0, JobLossReasonLoc) <> ACTION::LookupOK then begin
             if JobVar.Status = JobVar.Status::Lost then begin
-                if Confirm(C_KVS_ResetStatusQst, false, JobVar.FieldCaption("Job Loss Reason Code")) then begin
-                    JobVar."Job Loss Reason Code" := '';
+                if Confirm(C_KVS_ResetStatusQst, false, JobVar.FieldCaption("HISJob Loss Reason Code")) then begin
+                    JobVar."HISJob Loss Reason Code" := '';
                     JobVar.Validate(Status, JobVar.Status::Quote);
                     JobVar.Modify(true);
                     exit;
@@ -1567,7 +1567,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             exit;
         end;
 
-        JobVar."Job Loss Reason Code" := JobLossReasonLoc.Code;
+        JobVar."HISJob Loss Reason Code" := JobLossReasonLoc.Code;
         JobVar.Validate(Status, JobVar.Status::Lost);
         JobVar.Modify(true);
     end;
@@ -1578,11 +1578,11 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         SetJobLost(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 38, 'OnAfterValidateEvent', 'Job No.', false, false)]
+    [EventSubscriber(ObjectType::Table, 38, 'OnAfterValidateEvent', 'KVSPSAJob No.', false, false)]
     local procedure CheckFinalInvoiceInJobAfterValidateJobNoInPurchaseHeader(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     begin
         if Rec."Document Type" = Rec."Document Type"::Order then begin
-            CheckFinalInvoiceInJob(Rec."Job No.", xRec."Job No.");
+            CheckFinalInvoiceInJob(Rec."KVSPSAJob No.", xRec."KVSPSAJob No.");
         end;
     end;
 
@@ -1594,7 +1594,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         if Rec."Document Type" = Rec."Document Type"::Order then begin
             // skip CheckFinalInvoiceInJob if message is already displayed on purchase header
             PurchaseHeaderLoc.Get(Rec."Document Type", Rec."Document No.");
-            if PurchaseHeaderLoc."Job No." <> Rec."Job No." then begin
+            if PurchaseHeaderLoc."KVSPSAJob No." <> Rec."Job No." then begin
                 CheckFinalInvoiceInJob(Rec."Job No.", xRec."Job No.");
             end;
         end;
@@ -1611,7 +1611,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         end;
 
         JobLoc.Get(JobNoPar);
-        if JobLoc."Final Invoice Created" then begin
+        if JobLoc."kvspsaclosing Invoice Created" then begin
             if not Confirm(C_KVS_JobFinalInvoiceErr, false, JobNoPar) then begin
                 Error(C_KVS_CancelByUserErr);
             end;
@@ -1638,12 +1638,12 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         LinewithoutJobFoundLoc: Boolean;
     begin
         SalesReceivablesSetupLoc.Get;
-        if not SalesReceivablesSetupLoc."No Document Posting wo Job No." then begin
+        if not SalesReceivablesSetupLoc."HISNo Document Posting wo Job No." then begin
             exit;
         end;
 
         UserSetupLoc.Get(UserId);
-        if UserSetupLoc."Allow Sales Posting wo Job No." then begin
+        if UserSetupLoc."HISAllow Sales Posting wo Job No." then begin
             exit;
         end;
 
@@ -1688,12 +1688,12 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         LinewithoutJobFoundLoc: Boolean;
     begin
         PurchasesPayablesSetupLoc.Get;
-        if not PurchasesPayablesSetupLoc."No Document Posting wo Job No." then begin
+        if not PurchasesPayablesSetupLoc."HISNo Document Posting wo Job No." then begin
             exit;
         end;
 
         UserSetupLoc.Get(UserId);
-        if UserSetupLoc."Allow Purch Posting wo Job No." then begin
+        if UserSetupLoc."HISAllow Purch Posting wo Job No." then begin
             exit;
         end;
 

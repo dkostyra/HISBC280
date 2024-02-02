@@ -13,7 +13,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
     FieldDelimiter = '<None>';
     FieldSeparator = ';';
     Format = VariableText;
-    Permissions = TableData "Export KWP" = rm;
+    Permissions = TableData "HISExport KWP" = rm;
     TextEncoding = WINDOWS;
     UseRequestPage = false;
 
@@ -21,7 +21,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
     {
         textelement(Root)
         {
-            tableelement("Export KWP"; "Export KWP")
+            tableelement("Export KWP"; "HISExport KWP")
             {
                 XmlName = 'ExportKWP';
                 SourceTableView = SORTING("Export No.", "Invoice No.") ORDER(Ascending) WHERE(Exported = CONST(false));

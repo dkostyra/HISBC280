@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50651 HISpageextension50651 extends "CDC Get Order Lines"
 {
     // ---------------------------------------------------------------
@@ -56,7 +57,7 @@ pageextension 50651 HISpageextension50651 extends "CDC Get Order Lines"
         }
         addafter("Variant Code")
         {
-            field("HISVendor Item No."; "Vendor Item No.")
+            field("HISVendor Item No."; Rec."Vendor Item No.")
             {
                 Description = 'HIS New';
                 Editable = false;
@@ -64,7 +65,7 @@ pageextension 50651 HISpageextension50651 extends "CDC Get Order Lines"
         }
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
                 Description = 'HIS New';
                 Editable = false;
@@ -72,11 +73,13 @@ pageextension 50651 HISpageextension50651 extends "CDC Get Order Lines"
         }
         addafter(Quantity)
         {
-            field("HISActual Quantity"; "Actual Quantity")
+            field("HISActual Quantity"; Rec."HISActual Quantity")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

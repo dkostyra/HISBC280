@@ -14,7 +14,7 @@ codeunit 50017 "HISGuarantee - Register"
     var
         DocCat: Record "CDC Document Category";
         Template: Record "CDC Template";
-        GuaranteeStatement: Record "Guarantee Statement";
+        GuaranteeStatement: Record "HISGuarantee Statement";
     begin
         ValidateDocument;
         Commit;
@@ -41,11 +41,11 @@ codeunit 50017 "HISGuarantee - Register"
         C_GuaranteeLbl: Label 'Guarantee Statement %1';
         PostingDisabledDueToItemTracking: Boolean;
 
-    internal procedure UpdateGuaranteeStatement(var Document: Record "CDC Document"; var GuaranteeStatment: Record "Guarantee Statement")
+    internal procedure UpdateGuaranteeStatement(var Document: Record "CDC Document"; var GuaranteeStatment: Record "HISGuarantee Statement")
     var
         DocumentCategoryLoc: Record "CDC Document Category";
         Template: Record "CDC Template";
-        GuaranteeMgt: Codeunit "Guarantee Mgt.";
+        GuaranteeMgt: Codeunit "HISGuarantee Mgt.";
     begin
         Template.Get(Document."Template No.");
         DocumentCategoryLoc.Get(Document."Document Category Code");
@@ -54,18 +54,18 @@ codeunit 50017 "HISGuarantee - Register"
         GuaranteeStatment.Modify(true);
     end;
 
-    internal procedure StoreDocReference(var Document: Record "CDC Document"; GuaranteeStatement: Record "Guarantee Statement")
+    internal procedure StoreDocReference(var Document: Record "CDC Document"; GuaranteeStatement: Record "HISGuarantee Statement")
     begin
         // *********************************************************************************************************************************
         // SAVE A REFERENCE TO THE DOCUMENT CREATE FOR LATER TRACKING ETC.
         // *********************************************************************************************************************************
-        Document."Created Doc. Table No." := DATABASE::"Guarantee Statement";
+        Document."Created Doc. Table No." := DATABASE::"HISGuarantee Statement";
         Document."Created Doc. No." := GuaranteeStatement."No.";
         Document.Description := StrSubstNo(C_GuaranteeLbl, GuaranteeStatement."No.");
         Document.Modify(false);
     end;
 
-    internal procedure PerformStep1(var Document: Record "CDC Document"; Template: Record "CDC Template"; var GuaranteeStatement: Record "Guarantee Statement")
+    internal procedure PerformStep1(var Document: Record "CDC Document"; Template: Record "CDC Template"; var GuaranteeStatement: Record "HISGuarantee Statement")
     var
         FieldRule: Record "CDC Template Field Rule";
         ShowError: Boolean;
@@ -95,7 +95,7 @@ codeunit 50017 "HISGuarantee - Register"
         end;
     end;
 
-    internal procedure TransferGuaranteeStatment(var GuaranteeStatement: Record "Guarantee Statement"; Document: Record "CDC Document")
+    internal procedure TransferGuaranteeStatment(var GuaranteeStatement: Record "HISGuarantee Statement"; Document: Record "CDC Document")
     var
         RecRef: RecordRef;
     begin
@@ -107,16 +107,16 @@ codeunit 50017 "HISGuarantee - Register"
     internal procedure ShowAfterRegister(var Document: Record "CDC Document")
     var
         WebClientMgt: Codeunit "CDC Web Client Management";
-        GuaranteeStatementLoc: Record "Guarantee Statement";
+        GuaranteeStatementLoc: Record "HISGuarantee Statement";
     begin
         GuaranteeStatementLoc.Get(Document."Created Doc. No.");
         if WebClientMgt.IsWebClient then
-            PAGE.Run(PAGE::"Guarantee Statement Card", GuaranteeStatementLoc)
+            PAGE.Run(PAGE::"HISGuarantee Statement Card", GuaranteeStatementLoc)
         else
-            PAGE.RunModal(PAGE::"Guarantee Statement Card", GuaranteeStatementLoc);
+            PAGE.RunModal(PAGE::"HISGuarantee Statement Card", GuaranteeStatementLoc);
     end;
 
-    local procedure ShowLastError(GuaranteeStatement: Record "Guarantee Statement"; MessageToShow: Text[250])
+    local procedure ShowLastError(GuaranteeStatement: Record "HISGuarantee Statement"; MessageToShow: Text[250])
     begin
         if GetLastErrorText = '' then
             exit;

@@ -10,7 +10,7 @@ pageextension 50621 HISpageextension50621 extends "aWF - To-do Templ Cmnt. Subf"
     {
         addafter("Public Comment")
         {
-            field("HISShow in Notes"; "Show in Notes")
+            field("HISShow in Notes"; Rec."hisShow in Notes")
             {
                 Description = 'KVS New';
                 ToolTip = 'If this check box is set, this comment will be transferred to the linked purchasing document when a task is completed.';

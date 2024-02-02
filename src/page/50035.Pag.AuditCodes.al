@@ -9,7 +9,7 @@ page 50035 "HISAudit Codes"
 
     Caption = 'Audit Codes';
     PageType = List;
-    SourceTable = "Audit Code";
+    SourceTable = "HISAudit Code";
 
     layout
     {

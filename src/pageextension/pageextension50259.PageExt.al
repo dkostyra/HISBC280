@@ -1,4 +1,5 @@
-pageextension 50259 HISpageextension50259 extends "Work Packages"
+#pragma implicitwith disable
+pageextension 50259 HISpageextension50259 extends "KVSPSAWork Packages"
 {
     // #1..56
     // 
@@ -23,52 +24,52 @@ pageextension 50259 HISpageextension50259 extends "Work Packages"
     // 005 HIS     2023-11-21  DAKO    200111686    New Fields "Hierarchy 1", "Hierarchy 2"
     layout
     {
-        addafter("Work Type Code")
+        addafter(WorkTypeCode)
         {
-            field("HISWork Status"; "Work Status")
+            field("HISWork Status"; Rec."HISWork Status")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Common Code")
+        addafter(CommonCode)
         {
-            field("HISAdd. Order No. Text"; "Add. Order No. Text")
+            field("HISAdd. Order No. Text"; Rec."HISAdd. Order No. Text")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Budget Allowed")
+        addafter(BudgetAllowed)
         {
-            field("HISDiffer. Budget Calculation"; "Differ. Budget Calculation")
+            field("HISDiffer. Budget Calculation"; Rec."HISDiffer. Budget Calculation")
             {
                 Description = 'HIS New';
             }
-            field("HISSales Budget Blocked"; "Sales Budget Blocked")
+            field("HISSales Budget Blocked"; Rec."HISSales Budget Blocked")
             {
                 Description = 'HIS';
             }
-        }
-        addafter("HOAI Resource Group No.")
-        {
-            field("HISEffort Range Code"; "Effort Range Code")
+
+            field("HISEffort Range Code"; Rec."HISEffort Range Code")
             {
                 Description = 'KVS New';
             }
-            field(HISAddendum; Addendum)
+            field(HISAddendum; Rec.HISAddendum)
             {
                 Description = 'KVS New';
             }
-            field("HISCheck Usage On Closing Invoice"; "Check Usage On Closing Invoice")
+            field("HISCheck Usage On Closing Invoice"; Rec."HISCheck Usage On Closing Invoice")
             {
                 Description = 'KVS New';
             }
-            field("HISHierarchy 1"; "Hierarchy 1")
+            field("HISHierarchy 1"; Rec."HISHierarchy 1")
             {
             }
-            field("HISHierarchy 2"; "Hierarchy 2")
+            field("HISHierarchy 2"; Rec."HISHierarchy 2")
             {
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

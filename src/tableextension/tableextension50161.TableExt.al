@@ -26,8 +26,8 @@ tableextension 50161 HIStableextension50161 extends "KVSPSAG/L Integration Code"
                 GLIntegrationCodeLoc: Record "KVSPSAG/L Integration Code";
             begin
                 // START KVS001.stw
-                if "Show in Evaluation Template" then begin
-                    GLIntegrationCodeLoc.SetRange("Show in Evaluation Template", true);
+                if "HISShow in Evaluation Template" then begin
+                    GLIntegrationCodeLoc.SetRange("HISShow in Evaluation Template", true);
                     GLIntegrationCodeLoc.SetFilter(Code, '<>%1', Code); // exclude the actual one!
                     if GLIntegrationCodeLoc.Count >= 10 then
                         Error(C_KVS_MaxNumberofCodesErr);
@@ -50,10 +50,10 @@ tableextension 50161 HIStableextension50161 extends "KVSPSAG/L Integration Code"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                if "Print in Job Reporting" and
-                   ("Text for Job Reporting" = '')
+                if "HISPrint in Job Reporting" and
+                   ("HISText for Job Reporting" = '')
                 then begin
-                    "Text for Job Reporting" := Description;
+                    "HISText for Job Reporting" := Description;
                 end;
                 // STOP KVS001.stw
             end;
@@ -71,12 +71,12 @@ tableextension 50161 HIStableextension50161 extends "KVSPSAG/L Integration Code"
             Description = 'KVS001.stw';
         }
     }
-    keys
-    {
-        key(Key1; "Job Reporting Order")
-        {
-        }
-    }
+    // keys
+    // {
+    //     key(Key1; "Job Reporting Order")
+    //     {
+    //     }
+    // }
 
     var
         C_KVS_MaxNumberofCodesErr: Label 'You can only mark 10 codes for display.';

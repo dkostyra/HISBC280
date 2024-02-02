@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50042 HISpageextension50042 extends "Sales Cr. Memo Subform"
 {
     // #1..86
@@ -7,16 +8,18 @@ pageextension 50042 HISpageextension50042 extends "Sales Cr. Memo Subform"
     // ---------------------------------------------------------------
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 HIS126  2020-10-13  DAKO    KT1296       New Field "Customer Reference"
+    // 001 HIS126  2020-10-13  DAKO    KT1296       New Field "HISCustomer Reference"
     layout
     {
-        addafter("Product Comm. Grp. Code")
+        addafter("Blanket Order No.")
         {
-            field("HISCustomer Reference"; "Customer Reference")
+            field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 Description = 'HIS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

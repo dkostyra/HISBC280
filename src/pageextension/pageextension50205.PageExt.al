@@ -1,4 +1,4 @@
-pageextension 50205 HISpageextension50205 extends "Job FactBox"
+pageextension 50205 HISpageextension50205 extends "KVSPSAJob FactBox"
 {
     // #1..16
     // ---------------------------------------------------------------
@@ -9,9 +9,9 @@ pageextension 50205 HISpageextension50205 extends "Job FactBox"
     // 001 2021-11-26  stw     1594         Calc. Liabilty with OH Lvl1- Values
     layout
     {
-        addafter("Purchase Liability (LCY)")
+        addafter(PurchaseLiabilityLCY)
         {
-            field("HISPurch. Liability w. OH.L1(LCY)"; "Purch. Liability w. OH.L1(LCY)")
+            field("HISPurch. Liability w. OH.L1(LCY)"; Rec."HISPurchLiability w OH.L1(LCY)")
             {
                 Description = 'KVS New';
             }

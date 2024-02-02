@@ -5,7 +5,7 @@ report 50083 "HISUpdate Equipment Relations"
 
     dataset
     {
-        dataitem(Equipment; Equipment)
+        dataitem(Equipment; HISEquipment)
         {
 
             trigger OnAfterGetRecord()

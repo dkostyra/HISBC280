@@ -15,9 +15,9 @@ pageextension 50121 HISpageextension50121 extends "Absence Registration"
                 Caption = 'Edit Replacement by';
                 Description = 'HIS New';
                 Image = Replan;
-                RunObject = Page "aWF - Time of Absence Edit";
-                RunPageLink = "Employee Code" = FIELD ("Employee No.");
-                RunPageView = SORTING ("Employee Code");
+                RunObject = Page "HISaWF - Time of Absence Edit";
+                RunPageLink = "Employee Code" = FIELD("Employee No.");
+                RunPageView = SORTING("Employee Code");
             }
         }
     }

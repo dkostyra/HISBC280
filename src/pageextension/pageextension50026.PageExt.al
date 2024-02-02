@@ -17,7 +17,7 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 HIS135  2020-10-13  DAKO    KT1298       New Field "Ship-to Customer No.", "Ship-to Customer Address Code", "Ship-to Vendor No.", "Ship-to Vendor Address Code"
-    // 002 HIS146  2020-10-29  DAKO    HIS146       New Field "Customer Reference"
+    // 002 HIS146  2020-10-29  DAKO    HIS146       New Field "HISCustomer Reference"
     //                                              Field Finish Entry
     // 004 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
     // 005 HIS     2023-02-16  DAKO                 New Field "Bid Deadline", "Vendor Quote No.", "Vendor Authorization No"
@@ -50,7 +50,7 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
         }
         addafter("Payment Reference")
         {
-            field("HISCustomer Reference"; "Customer Reference")
+            field("HISCustomer Reference"; "HISCustomer Reference")
             {
                 Description = 'HIS New';
             }
@@ -61,33 +61,33 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
             {
                 Caption = 'Workflow';
                 Description = 'HIS New';
-                field("HISaWF - Project No."; "aWF - Project No.")
+                field("HISaWF - Project No."; "HISaWF - Project No.")
                 {
                     Description = 'HIS New';
                     Editable = false;
                 }
-                field("HISaWF - Responsibility Center"; "aWF - Responsibility Center")
+                field("HISaWF - Responsibility Center"; "HISaWF - Responsibility Center")
                 {
                     Description = 'HIS New';
                     Editable = false;
                 }
-                field("HISaWF Amount"; "aWF Amount")
+                field("HISaWF Amount"; "HISaWF Amount")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Status Code"; "aWF Status Code")
+                field("HISaWF Status Code"; "HISaWF Status Code")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Status Name"; "aWF Status Name")
+                field("HISaWF Status Name"; "HISaWF Status Name")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Work Package Code"; "aWF Work Package Code")
+                field("HISaWF Work Package Code"; "HISaWF Work Package Code")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Part Project Leader"; "aWF Part Project Leader")
+                field("HISaWF Part Project Leader"; "HISaWF Part Project Leader")
                 {
                     Description = 'HIS New';
                 }
@@ -124,7 +124,7 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
         }
         addafter("Foreign Trade")
         {
-            part(QueryPart; HitlistByPart)
+            part(QueryPart; HISHitlistByPart)
             {
                 Caption = 'DMS-Documents';
                 Description = 'ECM';
@@ -133,7 +133,7 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
         }
         addafter(Control1905767507)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -145,7 +145,7 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
 
 
     //Unsupported feature: Property Modification (OptionString) on "ShipToOptions(Variable 1014)".
@@ -338,12 +338,12 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
+        if rPurchSetup."HISVendor Filter" <> '' then begin
             FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
+            SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
             FilterGroup(0);
         end;
     end;

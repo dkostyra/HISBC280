@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50111 HISpageextension50111 extends "Mailing Group Contacts"
 {
     // HIS.DAKO  2023-09-26  New FlowFields inserted.
@@ -5,67 +6,67 @@ pageextension 50111 HISpageextension50111 extends "Mailing Group Contacts"
     {
         addfirst(Control1)
         {
-            field("HISMailing Group Code"; "Mailing Group Code")
+            field("HISMailing Group Code"; Rec."Mailing Group Code")
             {
                 Visible = false;
             }
         }
         addafter("Contact Name")
         {
-            field("HISSalesperson Name"; "Salesperson Name")
+            field("HISSalesperson Name"; Rec."HISSalesperson Name")
             {
             }
-            field("HISMailing Group Description"; "Mailing Group Description")
+            field("HISMailing Group Description"; Rec."Mailing Group Description")
             {
             }
-            field("HISE-Mail"; "E-Mail")
+            field("HISE-Mail"; Rec."HISE-Mail")
             {
             }
-            field("HISResource blocked"; "Resource blocked")
+            field("HISResource blocked"; Rec."HISResource blocked")
             {
             }
-            field(HISAddress; Address)
-            {
-                Visible = false;
-            }
-            field("HISAddress 2"; "Address 2")
+            field(HISAddress; Rec.HISAddress)
             {
                 Visible = false;
             }
-            field("HISPost Code"; "Post Code")
-            {
-            }
-            field("HISCountry/Region Code"; "Country/Region Code")
+            field("HISAddress 2"; Rec."HISAddress 2")
             {
                 Visible = false;
             }
-            field(HISCity; City)
+            field("HISPost Code"; Rec."HISPost Code")
             {
             }
-            field("HISFirst Name"; "First Name")
-            {
-                Visible = false;
-            }
-            field(HISSurname; Surname)
+            field("HISCountry/Region Code"; Rec."HISCountry/Region Code")
             {
                 Visible = false;
             }
-            field("HISJob Title"; "Job Title")
+            field(HISCity; rec.HISCity)
+            {
+            }
+            field("HISFirst Name"; Rec."HISFirst Name")
             {
                 Visible = false;
             }
-            field("HISPhone No."; "Phone No.")
-            {
-            }
-            field("HISMobile Phone No."; "Mobile Phone No.")
+            field(HISSurname; Rec.HISSurname)
             {
                 Visible = false;
             }
-            field("HISLanguage Code"; "Language Code")
+            field("HISJob Title"; Rec."HISJob Title")
             {
                 Visible = false;
             }
-            field("HISSalesperson Code"; "Salesperson Code")
+            field("HISPhone No."; Rec."HISPhone No.")
+            {
+            }
+            field("HISMobile Phone No."; Rec."HISMobile Phone No.")
+            {
+                Visible = false;
+            }
+            field("HISLanguage Code"; Rec."HISLanguage Code")
+            {
+                Visible = false;
+            }
+            field("HISSalesperson Code"; Rec."HISSalesperson Code")
             {
             }
         }
@@ -87,4 +88,6 @@ pageextension 50111 HISpageextension50111 extends "Mailing Group Contacts"
         }
     }
 }
+
+#pragma implicitwith restore
 

@@ -1,4 +1,4 @@
-tableextension 50201 HIStableextension50201 extends "Post. ZDE-Header"
+tableextension 50201 HIStableextension50201 extends "KVSPSAPost. ZDE-Header"
 {
     // #1..31
     // 
@@ -19,7 +19,7 @@ tableextension 50201 HIStableextension50201 extends "Post. ZDE-Header"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Post. ZDE-Header"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("KVSPSAPost. ZDE-Header"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

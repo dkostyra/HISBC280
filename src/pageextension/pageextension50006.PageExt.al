@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50006 HISpageextension50006 extends "G/L Account List"
 {
     // #1..30
@@ -12,7 +13,7 @@ pageextension 50006 HISpageextension50006 extends "G/L Account List"
     {
         addafter("Default Deferral Template Code")
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS NEw';
                 Visible = false;
@@ -20,4 +21,6 @@ pageextension 50006 HISpageextension50006 extends "G/L Account List"
         }
     }
 }
+
+#pragma implicitwith restore
 

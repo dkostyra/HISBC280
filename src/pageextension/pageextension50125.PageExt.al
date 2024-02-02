@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50125 HISpageextension50125 extends "Insurance Card"
 {
     // #1..13
@@ -42,26 +43,11 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
         //end;
         addafter("Insurance Vendor No.")
         {
-            field("HISInsurance Vendor Name"; "Insurance Vendor Name")
+            field("HISInsurance Vendor Name"; Rec."HISInsurance Vendor Name")
             {
                 Description = 'HIS';
             }
-            field("HISInsurance Broker Contact No."; "Insurance Broker Contact No.")
-            {
-                Description = 'HIS';
-
-                trigger OnValidate()
-                begin
-                    // HIS370.DAKO++
-                    CurrPage.Update;
-                    // HIS370.DAKO--
-                end;
-            }
-            field("HISInsurance Broker Name"; "Insurance Broker Name")
-            {
-                Description = 'HIS';
-            }
-            field(HISPolicyholder; Policyholder)
+            field("HISInsurance Broker Contact No."; Rec."HISInsurance Broker Contact No.")
             {
                 Description = 'HIS';
 
@@ -72,18 +58,33 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
                     // HIS370.DAKO--
                 end;
             }
-            field("HISPolicyholder Name"; "Policyholder Name")
+            field("HISInsurance Broker Name"; Rec."HISInsurance Broker Name")
+            {
+                Description = 'HIS';
+            }
+            field(HISPolicyholder; Rec.HISPolicyholder)
+            {
+                Description = 'HIS';
+
+                trigger OnValidate()
+                begin
+                    // HIS370.DAKO++
+                    CurrPage.Update;
+                    // HIS370.DAKO--
+                end;
+            }
+            field("HISPolicyholder Name"; Rec."HISPolicyholder Name")
             {
                 Description = 'HIS';
             }
         }
         addafter("Expiration Date")
         {
-            field("HISPeriod of Notice"; "Period of Notice")
+            field("HISPeriod of Notice"; Rec."HISPeriod of Notice")
             {
                 Description = 'HIS';
             }
-            field(HISStatus; Status)
+            field(HISStatus; Rec.HISStatus)
             {
                 Description = 'HIS';
             }
@@ -94,41 +95,41 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
         }
         addafter("Policy No.")
         {
-            field("HISTransaction No. Broker"; "Transaction No. Broker")
+            field("HISTransaction No. Broker"; Rec."HISTransaction No. Broker")
             {
                 Description = 'HIS';
             }
-            field("HISNecessary Messages"; "Necessary Messages")
+            field("HISNecessary Messages"; Rec."HISNecessary Messages")
             {
                 Description = 'HIS';
             }
         }
         addafter("Policy Coverage")
         {
-            field("HISScope of Coverage Code"; "Scope of Coverage Code")
+            field("HISScope of Coverage Code"; Rec."HISScope of Coverage Code")
             {
             }
         }
         addafter("Last Date Modified")
         {
-            field("HISResponsible Resource No."; "Responsible Resource No.")
+            field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
                 Description = 'HIS';
             }
-            field("HISResponsible Resource Name"; "Responsible Resource Name")
+            field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 Description = 'HIS';
             }
-            field("HISTime of Message"; "Time of Message")
+            field("HISTime of Message"; Rec."HISTime of Message")
             {
                 Description = 'HIS';
                 Visible = false;
             }
-            field("HISTime of Message Text"; "Time of Message Text")
+            field("HISTime of Message Text"; Rec."HISTime of Message Text")
             {
                 Description = 'HIS';
             }
-            field("HISScope of Coverage Description"; "Scope of Coverage Description")
+            field("HISScope of Coverage Description"; Rec."HISScope of Coverage Description")
             {
                 Description = 'HIS';
                 Importance = Additional;
@@ -137,21 +138,21 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
         }
         addafter(Posting)
         {
-            part(Control50017; "Insurance Scope of Cov. Sub")
+            part(Control50017; "HISInsurance Scope of Cov. Sub")
             {
-                SubPageLink = Code = FIELD ("No.");
-                SubPageView = SORTING (Code, "Line No.");
+                SubPageLink = Code = FIELD("No.");
+                SubPageView = SORTING(Code, "Line No.");
             }
-            part(Control50018; "Insurance Text")
+            part(Control50018; "HISInsurance Text")
             {
-                SubPageLink = Code = FIELD ("No.");
-                SubPageView = SORTING ("Table No.", Code, "Line No.")
-                              WHERE ("Table No." = CONST (50039));
+                SubPageLink = Code = FIELD("No.");
+                SubPageView = SORTING("Table No.", Code, "Line No.")
+                              WHERE("Table No." = CONST(50039));
             }
         }
         addfirst(FactBoxes)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'KVS Visible TRUE';
@@ -163,19 +164,19 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
             part(Control50024; "Vendor Details FactBox")
             {
                 Description = 'HIS';
-                SubPageLink = "No." = FIELD ("Insurance Vendor No.");
+                SubPageLink = "No." = FIELD("Insurance Vendor No.");
                 Visible = false;
             }
             part(Control50023; "Vendor Statistics FactBox")
             {
                 Description = 'HIS';
-                SubPageLink = "No." = FIELD ("Insurance Vendor No.");
+                SubPageLink = "No." = FIELD("Insurance Vendor No.");
                 Visible = true;
             }
             part(Control50022; "Vendor Hist. Buy-from FactBox")
             {
                 Description = 'v';
-                SubPageLink = "No." = FIELD ("Insurance Vendor No.");
+                SubPageLink = "No." = FIELD("Insurance Vendor No.");
                 Visible = true;
             }
         }
@@ -183,54 +184,56 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
 
     var
         _ECM_: Boolean;
-        GeneralLib: Codeunit "ECM Management";
-        ECMBridge: Codeunit ECMBridge;
-        [InDataSet]
+        GeneralLib: Codeunit "HISECM Management";
+        ECMBridge: Codeunit HISECMBridge;
+
         FilePlanActive: Boolean;
-        [InDataSet]
+
         QueryActive: Boolean;
 
 
-        //Unsupported feature: Code Insertion on "OnAfterGetRecord".
+    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //begin
-        /*
-        // Stop KVS001
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        // Stop KVS001
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnNextRecord".
-
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // Stop KVS001
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        exit(Steps);
-        // Stop KVS001
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //begin
+    /*
+    // Stop KVS001
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    // Stop KVS001
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger OnOpenPage()
-        //begin
-        /*
-        // Start KVS001
-        FilePlanActive := GeneralLib.ECMActive(ECMBridge.GetTableID(TableName),2);
-        // Stop KVS001
-        */
-        //end;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // Stop KVS001
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    exit(Steps);
+    // Stop KVS001
+    */
+    //end;
+
+
+    //Unsupported feature: Code Insertion on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //begin
+    /*
+    // Start KVS001
+    FilePlanActive := GeneralLib.ECMActive(ECMBridge.GetTableID(TableName),2);
+    // Stop KVS001
+    */
+    //end;
 }
+
+#pragma implicitwith restore
 

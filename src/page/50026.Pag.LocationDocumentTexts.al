@@ -9,7 +9,7 @@ page 50026 "HISLocation Document Texts"
 
     Caption = 'Location Document Texts';
     PageType = List;
-    SourceTable = "Location Document Text";
+    SourceTable = "HISLocation Document Text";
 
     layout
     {

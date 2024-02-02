@@ -5,7 +5,7 @@ report 50072 "HISAdd Resources To Inventory"
 
     dataset
     {
-        dataitem(Equipment; Equipment)
+        dataitem(Equipment; HISEquipment)
         {
             DataItemTableView = WHERE(Type = CONST(Document));
             RequestFilterFields = "Equipment No.";

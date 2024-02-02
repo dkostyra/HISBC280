@@ -1,3 +1,5 @@
+/*
+// ToDo : ECM Integration
 codeunit 50052 "HISECM Management"
 {
     // ---------------------------------------------------------------
@@ -17,7 +19,7 @@ codeunit 50052 "HISECM Management"
     //       HIS.DAKO:  2015-06-25  jp   682          new function Reindex
     //       HIS.DAKO   2022-03-07                    LicPermission Check removed
 
-
+    // TODO : DotNet, Page Barcode Flag
     trigger OnRun()
     begin
     end;
@@ -61,8 +63,8 @@ codeunit 50052 "HISECM Management"
 
     internal procedure CreateBarcodeFlag(var barcodePar: Text; tablenamePar: Text; positionPar: Text)
     var
-        barcodeFlagRecLoc: Record "Barcode flag";
-        ecmBridgeLoc: Codeunit ECMBridge;
+        barcodeFlagRecLoc: Record "HISBarcode flag";
+        ecmBridgeLoc: Codeunit HISECMBridge;
         barcodeFlagPageLoc: Page "Barcode Flag";
         returnValueLoc: Text;
         [RunOnClient]
@@ -111,8 +113,8 @@ codeunit 50052 "HISECM Management"
 
     internal procedure CreateBarcodeFlagIncDoc(barcodePar: Text; tablenamePar: Text; positionPar: Text; fieldmapPar: Integer)
     var
-        barcodeFlagRecLoc: Record "Barcode flag";
-        ecmBridgeLoc: Codeunit ECMBridge;
+        barcodeFlagRecLoc: Record "HISBarcode flag";
+        ecmBridgeLoc: Codeunit HISECMBridge;
         barcodeFlagPageLoc: Page "Barcode Flag";
         returnValueLoc: Text;
         [RunOnClient]
@@ -161,8 +163,8 @@ codeunit 50052 "HISECM Management"
 
     internal procedure CreateBarcodeFlagViaJobQeue(var barcodePar: Text; tablenamePar: Text; positionPar: Text)
     var
-        barcodeFlagRecLoc: Record "Barcode flag";
-        ecmBridgeLoc: Codeunit ECMBridge;
+        barcodeFlagRecLoc: Record "HISBarcode flag";
+        ecmBridgeLoc: Codeunit HISECMBridge;
         barcodeFlagPageLoc: Page "Barcode Flag";
         returnValueLoc: Text;
         ecmBridgeIndexArchLoc: DotNet IndexArchiving;
@@ -213,7 +215,7 @@ codeunit 50052 "HISECM Management"
     internal procedure Reindex(tableNameOldPar: Text; positionOldPar: Text; tableNameNewPar: Text; positionNewPar: Text; FiledMapNoPar: Integer; barcodePar: Text[30]; FieldMapNoPDFPar: Integer; FieldMapNoPDFPar2: Integer)
     var
         parameterLoc: Text;
-        ecmBridgeLoc: Codeunit ECMBridge;
+        ecmBridgeLoc: Codeunit HISECMBridge;
         [RunOnClient]
         queryLoc: DotNet Query;
         [RunOnClient]
@@ -250,7 +252,7 @@ codeunit 50052 "HISECM Management"
 
     local procedure AssignCertificateOfAchievement(var SalesHeader: Record "Sales Header"; SalesInvHdrNo: Code[20])
     var
-        ECMBridgeLoc: Codeunit "ECMBridge Serverside";
+        ECMBridgeLoc: Codeunit "HISECMBridge Serverside";
         queryLoc: DotNet Query;
         SalesInvHdrLoc: Record "Sales Invoice Header";
         FieldmappingQueryCOALoc: Integer;
@@ -301,4 +303,4 @@ codeunit 50052 "HISECM Management"
         // HIS.DAKO--
     end;
 }
-
+*/

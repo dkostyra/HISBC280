@@ -162,8 +162,8 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
             repeat
                 PurchaseLineLoc.TestField("Gen. Bus. Posting Group", PurchaseHeader."Gen. Bus. Posting Group");
                 PurchaseLineLoc.TestField("VAT Bus. Posting Group", PurchaseHeader."VAT Bus. Posting Group");
-                if PurchaseHeader."Job No." <> '' then begin
-                    PurchaseLineLoc.TestField("Job No.", PurchaseHeader."Job No.");
+                if PurchaseHeader."KVSPSAJob No." <> '' then begin
+                    PurchaseLineLoc.TestField("Job No.", PurchaseHeader."KVSPSAJob No.");
                 end;
             until PurchaseLineLoc.Next = 0;
         end;

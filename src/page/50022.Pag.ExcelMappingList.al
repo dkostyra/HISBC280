@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50022 "HISExcel Mapping List"
 {
     // ---------------------------------------------------------------
@@ -10,7 +11,7 @@ page 50022 "HISExcel Mapping List"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = List;
-    SourceTable = "Excel Mapping Header";
+    SourceTable = "HISExcel Mapping Header";
     SourceTableView = SORTING("Nr.")
                       ORDER(Ascending)
                       WHERE(Status = CONST(Released));
@@ -21,26 +22,26 @@ page 50022 "HISExcel Mapping List"
         {
             repeater(Group)
             {
-                field("Nr."; "Nr.")
+                field("Nr."; Rec."Nr.")
                 {
                     Editable = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     Editable = false;
                 }
-                field("Main Table Description"; "Main Table Description") { }
-                field("Date Filter"; "Date Filter") { }
-                field("View Formula"; "View Formula")
+                field("Main Table Description"; Rec."Main Table Description") { }
+                field("Date Filter"; Rec."Date Filter") { }
+                field("View Formula"; Rec."View Formula")
                 {
                     Editable = false;
                     Visible = false;
                 }
-                field("Parameter Field Name"; "Parameter Field Name")
+                field("Parameter Field Name"; Rec."Parameter Field Name")
                 {
                     Editable = false;
                 }
-                field("Parameter Field Value"; "Parameter Field Value")
+                field("Parameter Field Value"; Rec."Parameter Field Value")
                 {
                     Visible = false;
                 }
@@ -62,10 +63,10 @@ page 50022 "HISExcel Mapping List"
 
                 trigger OnAction()
                 var
-                    rp50053: Report "X 2 Excel";
+                    rp50053: Report "X2Excel";
                 begin
-                    CalcFields("Parameter Field Name");
-                    rp50053.SetMainTable("Main Table No.", "Main Field No.", Rec."Nr.", false, Rec."Parameter Field Value", Rec."Parameter Field Name");
+                    Rec.CalcFields("Parameter Field Name");
+                    rp50053.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", false, Rec."Parameter Field Value", Rec."Parameter Field Name");
                     rp50053.RunModal;
                 end;
             }
@@ -77,10 +78,10 @@ page 50022 "HISExcel Mapping List"
 
                 trigger OnAction()
                 var
-                    rp50053: Report "X 2 Excel";
+                    rp50053: Report "X2Excel";
                 begin
-                    CalcFields("Parameter Field Name");
-                    rp50053.SetMainTable("Main Table No.", "Main Field No.", Rec."Nr.", true, Rec."Parameter Field Value", Rec."Parameter Field Name");
+                    Rec.CalcFields("Parameter Field Name");
+                    rp50053.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", true, Rec."Parameter Field Value", Rec."Parameter Field Name");
                     rp50053.RunModal;
                 end;
             }
@@ -90,4 +91,6 @@ page 50022 "HISExcel Mapping List"
     var
         Parameter: Text[50];
 }
+
+#pragma implicitwith restore
 

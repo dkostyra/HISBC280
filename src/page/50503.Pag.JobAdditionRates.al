@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50503 "HISJob Addition Rates"
 {
     // ---------------------------------------------------------------
@@ -10,7 +11,7 @@ page 50503 "HISJob Addition Rates"
 
     Caption = 'Job Addition Rates';
     PageType = List;
-    SourceTable = "Addition Rate";
+    SourceTable = "HISAddition Rate";
     SourceTableView = WHERE("Job No." = FILTER(<> ''));
 
     layout
@@ -20,21 +21,21 @@ page 50503 "HISJob Addition Rates"
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("Job No."; "Job No.")
+                field("Job No."; Rec."Job No.")
                 {
                     Editable = false;
                 }
-                field("Responsibility Center"; "Responsibility Center")
+                field("Responsibility Center"; Rec."Responsibility Center")
                 {
                     Editable = false;
                     Visible = false;
                 }
-                field("Addition Code"; "Addition Code") { }
-                field("Gen. Product Posting Group"; "Gen. Product Posting Group") { }
-                field("Starting Date"; "Starting Date") { }
-                field("Ending Date"; "Ending Date") { }
-                field("Addition %"; "Addition %") { }
-                field("Default Addition %"; "Default Addition %") { }
+                field("Addition Code"; Rec."Addition Code") { }
+                field("Gen. Product Posting Group"; Rec."Gen. Product Posting Group") { }
+                field("Starting Date"; Rec."Starting Date") { }
+                field("Ending Date"; Rec."Ending Date") { }
+                field("Addition %"; Rec."Addition %") { }
+                field("Default Addition %"; Rec."Default Addition %") { }
             }
         }
         area(factboxes)
@@ -62,7 +63,7 @@ page 50503 "HISJob Addition Rates"
 
                 trigger OnAction()
                 begin
-                    AdditionMgt.InsertJobSpecificRates("Job No.");
+                    AdditionMgt.InsertJobSpecificRates(Rec."Job No.");
                 end;
             }
             action("Update Additions")
@@ -71,7 +72,7 @@ page 50503 "HISJob Addition Rates"
                 Image = ExecuteBatch;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Report "Update Addition";
+                RunObject = Report "HISUpdate Addition";
             }
         }
     }
@@ -80,13 +81,15 @@ page 50503 "HISJob Addition Rates"
     var
         JobNoCodeLoc: Text;
     begin
-        JobNoCodeLoc := GetFilter("Job No.");
-        FilterGroup(2);
-        SetFilter("Job No.", JobNoCodeLoc);
-        FilterGroup(0);
+        JobNoCodeLoc := Rec.GetFilter("Job No.");
+        Rec.FilterGroup(2);
+        Rec.SetFilter("Job No.", JobNoCodeLoc);
+        Rec.FilterGroup(0);
     end;
 
     var
-        AdditionMgt: Codeunit "Addition Mgt.";
+        AdditionMgt: Codeunit "HISAddition Mgt.";
 }
+
+#pragma implicitwith restore
 

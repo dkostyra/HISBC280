@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
 {
     // ---------------------------------------------------------------
@@ -21,7 +22,7 @@ pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
         }
         addafter("Person Recorded")
         {
-            field("HISRecording Resource No."; "Recording Resource No.")
+            field("HISRecording Resource No."; Rec."HISRecording Resource No.")
             {
                 Description = 'HIS New';
 
@@ -32,7 +33,7 @@ pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
                     // HIS098.DAKO--
                 end;
             }
-            field("HISRecording Resource Name"; "Recording Resource Name")
+            field("HISRecording Resource Name"; Rec."HISRecording Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
@@ -40,7 +41,7 @@ pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
         }
         addafter("Allow Recording Without Order")
         {
-            field("HISResponsible Resource No."; "Responsible Resource No.")
+            field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
                 Description = 'HIS New';
 
@@ -51,7 +52,7 @@ pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
                     // HIS098.DAKO--
                 end;
             }
-            field("HISResponsible Resource Name"; "Responsible Resource Name")
+            field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
@@ -59,4 +60,6 @@ pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
         }
     }
 }
+
+#pragma implicitwith restore
 

@@ -94,19 +94,19 @@ pageextension 50645 HISpageextension50645 extends "CDC Purch. Cr. Memo With Imag
             group(HISWorkflow)
             {
                 Caption = 'Workflow';
-                field("HISaWF - Project No."; "aWF - Project No.")
+                field("HISaWF - Project No."; "HISaWF - Project No.")
                 {
                     Editable = false;
                 }
-                field("HISaWF - Responsibility Center"; "aWF - Responsibility Center")
+                field("HISaWF - Responsibility Center"; "HISaWF - Responsibility Center")
                 {
                     Editable = false;
                 }
-                field("HISaWF Amount"; "aWF Amount") { }
-                field("HISaWF Status Code"; "aWF Status Code") { }
-                field("HISaWF Status Name"; "aWF Status Name") { }
-                field("HISaWF Work Package Code"; "aWF Work Package Code") { }
-                field("HISaWF Part Project Leader"; "aWF Part Project Leader") { }
+                field("HISaWF Amount"; "HISaWF Amount") { }
+                field("HISaWF Status Code"; "HISaWF Status Code") { }
+                field("HISaWF Status Name"; "HISaWF Status Name") { }
+                field("HISaWF Work Package Code"; "HISaWF Work Package Code") { }
+                field("HISaWF Part Project Leader"; "HISaWF Part Project Leader") { }
             }
         }
         addafter(Application)
@@ -122,7 +122,7 @@ pageextension 50645 HISpageextension50645 extends "CDC Purch. Cr. Memo With Imag
         }
         addafter(CaptureUI)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -136,7 +136,7 @@ pageextension 50645 HISpageextension50645 extends "CDC Purch. Cr. Memo With Imag
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         _ECM_: Integer;

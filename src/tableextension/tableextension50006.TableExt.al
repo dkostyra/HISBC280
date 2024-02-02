@@ -11,7 +11,7 @@ tableextension 50006 HIStableextension50006 extends Customer
         {
             OptionCaption = ' ,Checking Mandatory Fields,User,Sanction Check,Mandat. Fields & Sanction Check,Sanction Check (Document)';
 
-            //Unsupported feature: Property Modification (OptionString) on ""Blocked By"(Field 5048782)".
+            //Unsupported feature: Property Modification (OptionString) on ""KVSKBABlockedBy"(Field 5048782)".
 
             Description = 'KVS: Extended Option String for Sanction';
             // TODO: möglicherweise neues Feld, und dann ist die logik alt in kombination zweier felder  kvskbablockedby + HISSanctionBlockedby zu definieren, wie es sich auf sperre auswikrt.

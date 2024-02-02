@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50106 HISpageextension50106 extends "Job G/L Journal"
 {
     // ---------------------------------------------------------------
@@ -13,7 +14,7 @@ pageextension 50106 HISpageextension50106 extends "Job G/L Journal"
     {
         addafter("VAT Difference")
         {
-            field("HISSales Posting"; "Sales Posting")
+            field("HISSales Posting"; Rec."KVSPSASales Posting")
             {
             }
         }
@@ -35,7 +36,7 @@ pageextension 50106 HISpageextension50106 extends "Job G/L Journal"
                     OPPCSVPortLoc: Record "OPP CSV Port";
                 begin
                     // START KVS001.stw
-                    OPPCSVPortLoc.SetRange("Table Caption", TableCaption);
+                    OPPCSVPortLoc.SetRange("Table Caption", Rec.TableCaption);
                     PAGE.Run(PAGE::"OPP CSV Port List", OPPCSVPortLoc);
                     // STOP KVS001.stw
                 end;
@@ -43,4 +44,6 @@ pageextension 50106 HISpageextension50106 extends "Job G/L Journal"
         }
     }
 }
+
+#pragma implicitwith restore
 

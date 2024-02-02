@@ -11,11 +11,11 @@ tableextension 50385 HIStableextension50385 extends "aWF - Employee"
     //                         1504         added Key "Name" for sorting and filtering in listpages
     Caption = 'Employee (AWF)';
     Description = 'KVS Caption Changed (Uniqueness)';
-    keys
-    {
-        key(Key1; Name)
-        {
-        }
-    }
+    // keys
+    // {
+    //     key(Key1; Name)
+    //     {
+    //     }
+    // }
 }
 

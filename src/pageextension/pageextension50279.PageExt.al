@@ -39,7 +39,7 @@ pageextension 50279 HISpageextension50279 extends "Person in Charge Cockpit"
                 field("HISLast opt. Audit No."; "Last opt. Audit No.") { }
                 field("HISLast opt. Audit Result"; "Last opt. Audit Result") { }
             }
-            part(QueryPart; HitlistByPart)
+            part(QueryPart; HISHitlistByPart)
             {
                 Caption = 'DMS-Documents';
                 Visible = false;
@@ -47,7 +47,7 @@ pageextension 50279 HISpageextension50279 extends "Person in Charge Cockpit"
         }
         addafter(Control5048753)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Visible = false;
@@ -67,7 +67,7 @@ pageextension 50279 HISpageextension50279 extends "Person in Charge Cockpit"
 
                 trigger OnAction()
                 var
-                    AuditMgt: Codeunit "New Audit Management";
+                    AuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS140.DAKO++
                     //AuditMgt.CreateAudit(4 {Contact},"No.",0 {},'','',0D);
@@ -80,7 +80,7 @@ pageextension 50279 HISpageextension50279 extends "Person in Charge Cockpit"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         _ECM_: Boolean;

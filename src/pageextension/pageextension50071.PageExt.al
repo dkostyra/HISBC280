@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50071 HISpageextension50071 extends "Req. Worksheet"
 {
     // #1..38
@@ -14,7 +15,7 @@ pageextension 50071 HISpageextension50071 extends "Req. Worksheet"
     // ---------------------------------------------------------------
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 HIS146  2020-10-28  DAKO    HIS146       New Ship-to Fields and new Field "Customer Reference"
+    // 001 HIS146  2020-10-28  DAKO    HIS146       New Ship-to Fields and new Field "HISCustomer Reference"
     // 002 HIS259  2021-05-17  DAKO    200044608    New Field "Causer of Demand Name"
     layout
     {
@@ -23,7 +24,7 @@ pageextension 50071 HISpageextension50071 extends "Req. Worksheet"
 
         addafter("Vendor No.")
         {
-            field("HISVendor Name"; "Vendor Name")
+            field("HISVendor Name"; Rec."HISVendor Name")
             {
                 Description = 'KVS New';
                 DrillDown = false;
@@ -31,41 +32,39 @@ pageextension 50071 HISpageextension50071 extends "Req. Worksheet"
         }
         addafter("Ship-to Code")
         {
-            field("HISShip-to Vendor No."; "Ship-to Vendor No.")
+            field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
             {
                 Description = 'HIS New';
             }
-            field("HISShip-to Vendor Address"; "Ship-to Vendor Address")
+            field("HISShip-to Vendor Address"; Rec."HISShip-to Vendor Address")
             {
                 Description = 'HIS New';
             }
-            field("HISShip-to Customer No."; "Ship-to Customer No.")
+            field("HISShip-to Customer No."; Rec."HISShip-to Customer No.")
             {
                 Description = 'HIS New';
             }
-            field("HISShip-to Customer Address"; "Ship-to Customer Address")
+            field("HISShip-to Customer Address"; Rec."HISShip-to Customer Address")
             {
                 Description = 'HIS New';
             }
-            field("HISShip-to Job Address"; "Ship-to Job Address")
+            field("HISShip-to Job Address"; Rec."HISShip-to Job Address")
             {
                 Description = 'HIS NEw';
             }
-            field("HISCustomer Reference"; "Customer Reference")
+            field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 Description = 'HIS New';
             }
         }
         addafter("ShortcutDimCode[8]")
         {
-            field("HISTo-Do No."; "To-Do No.")
+            field("HISTo-Do No."; Rec."KVSPSATo-Do No.")
             {
                 Description = 'KVS New';
             }
-        }
-        addafter("Assigned User ID")
-        {
-            field("HISCauser of Demand Name"; "Causer of Demand Name")
+
+            field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
                 Description = 'HIS New';
                 Visible = false;
@@ -73,4 +72,6 @@ pageextension 50071 HISpageextension50071 extends "Req. Worksheet"
         }
     }
 }
+
+#pragma implicitwith restore
 

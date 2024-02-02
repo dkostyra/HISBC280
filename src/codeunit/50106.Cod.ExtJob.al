@@ -46,7 +46,7 @@ codeunit 50106 "HISExt. Job"
         if Rec.Status <> xRec.Status then begin
             if Rec.Status in [Rec.Status::Completed, Rec.Status::Lost] then begin
                 UserSetupLoc.Get(UserId);
-                UserSetupLoc.TestField("Set Job Status to Completed", true);
+                UserSetupLoc.TestField("HISSet Job Status to Completed", true);
             end;
         end;
     end;
@@ -82,20 +82,20 @@ codeunit 50106 "HISExt. Job"
     [EventSubscriber(ObjectType::Codeunit, 5026325, 'OnCopyFieldsFromTmplate', '', false, false)]
     local procedure CopyFieldsFromTemplateOnJobCreation(var JobVar: Record Job; var JobTemplateVar: Record "KVSPSAJob Template")
     begin
-        JobVar."Individual Field Caption 1" := JobTemplateVar."Individual Field Caption 1";
-        JobVar."Individual Field Value 1" := JobTemplateVar."Individual Field Value 1";
-        JobVar."Individual Field Caption 2" := JobTemplateVar."Individual Field Caption 2";
-        JobVar."Individual Field Value 2" := JobTemplateVar."Individual Field Value 2";
-        JobVar."Individual Field Caption 3" := JobTemplateVar."Individual Field Caption 3";
-        JobVar."Individual Field Value 3" := JobTemplateVar."Individual Field Value 3";
-        JobVar."Individual Field Caption 4" := JobTemplateVar."Individual Field Caption 4";
-        JobVar."Individual Field Value 4" := JobTemplateVar."Individual Field Value 4";
-        JobVar."Individual Field Caption 5" := JobTemplateVar."Individual Field Caption 5";
-        JobVar."Individual Field Value 5" := JobTemplateVar."Individual Field Value 5";
-        JobVar."Individual Field Caption 6" := JobTemplateVar."Individual Field Caption 6";
-        JobVar."Individual Field Value 6" := JobTemplateVar."Individual Field Value 6";
-        JobVar.Validate("Outline Agreement No.", JobTemplateVar."Outline Agreement No.");
-        JobVar."KVSPSAResponsibility Center" := JobTemplateVar."Responsibility Center";
+        JobVar."HISIndividual Field Caption 1" := JobTemplateVar."HISIndividual Field Caption 1";
+        JobVar."HISIndividual Field Value 1" := JobTemplateVar."HISIndividual Field Value 1";
+        JobVar."HISIndividual Field Caption 2" := JobTemplateVar."HISIndividual Field Caption 2";
+        JobVar."HISIndividual Field Value 2" := JobTemplateVar."HISIndividual Field Value 2";
+        JobVar."HISIndividual Field Caption 3" := JobTemplateVar."HISIndividual Field Caption 3";
+        JobVar."HISIndividual Field Value 3" := JobTemplateVar."HISIndividual Field Value 3";
+        JobVar."HISIndividual Field Caption 4" := JobTemplateVar."HISIndividual Field Caption 4";
+        JobVar."HISIndividual Field Value 4" := JobTemplateVar."HISIndividual Field Value 4";
+        JobVar."HISIndividual Field Caption 5" := JobTemplateVar."HISIndividual Field Caption 5";
+        JobVar."HISIndividual Field Value 5" := JobTemplateVar."HISIndividual Field Value 5";
+        JobVar."HISIndividual Field Caption 6" := JobTemplateVar."HISIndividual Field Caption 6";
+        JobVar."HISIndividual Field Value 6" := JobTemplateVar."HISIndividual Field Value 6";
+        JobVar.Validate("HISOutline Agreement No.", JobTemplateVar."HISOutline Agreement No.");
+        JobVar."KVSPSAResponsibility Center" := JobTemplateVar."HISResponsibility Center";
     end;
 
     local procedure BlockPSP(JobNoPar: Code[20])

@@ -4,7 +4,7 @@ pageextension 50276 HISpageextension50276 extends "Commission Rates"
     {
         addafter("Salesperson Code")
         {
-            field("HISJob Commission"; "Job Commission")
+            field("HISJob Commission"; "HISJob Commission")
             {
             }
         }

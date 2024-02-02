@@ -23,7 +23,7 @@ table 50611 "HISJob Reporting Buffer"
 
             trigger OnValidate()
             var
-                EffortTypeLoc: Record "Effort Type";
+                EffortTypeLoc: Record "HISEffort Type";
             begin
                 if "Effort Type Code" <> '' then begin
                     EffortTypeLoc.Get("Effort Type Code");
@@ -47,11 +47,11 @@ table 50611 "HISJob Reporting Buffer"
         field(11; "Effort Range Code"; Code[20])
         {
             Caption = 'Effort Range Code';
-            TableRelation = "Effort Range";
+            TableRelation = "HISEffort Range";
 
             trigger OnValidate()
             var
-                EffortRangeLoc: Record "Effort Range";
+                EffortRangeLoc: Record "HISEffort Range";
             begin
                 if "Effort Range Code" <> '' then begin
                     EffortRangeLoc.Get("Effort Range Code");

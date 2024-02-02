@@ -13,7 +13,7 @@ pageextension 50305 HISpageextension50305 extends "CRK Entry Account Card"
     {
         addfirst(FactBoxes)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'KVS002 Visible TRUE';
@@ -24,79 +24,79 @@ pageextension 50305 HISpageextension50305 extends "CRK Entry Account Card"
 
     var
         "_ECM Global_": Boolean;
-        GeneralLib: Codeunit "ECM Management";
+        GeneralLib: Codeunit "HISECM Management";
         FilePlanActive: Boolean;
         QueryActive: Boolean;
-        ECMBridge: Codeunit ECMBridge;
+        ECMBridge: Codeunit HISECMBridge;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CalcFields("Account Group Authorization");
-        CalcFields("Employee Authorization");
-        CalcFields("Permission Group Authorization");
-        ShowShortcutDimCode(Shortcutdimcode);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..4
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    CalcFields("Account Group Authorization");
+    CalcFields("Employee Authorization");
+    CalcFields("Permission Group Authorization");
+    ShowShortcutDimCode(Shortcutdimcode);
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..4
 
-        //Start KVS001
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        // Stop KVS001
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnNextRecord".
-
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // Start KVS001
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        exit(Steps);
-        // Stop KVS001
-        */
-        //end;
+    //Start KVS001
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    // Stop KVS001
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        //Returncode Warranty
-        //1 no filter
-        //2 Employee
-        #4..36
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // Start KVS001
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    exit(Steps);
+    // Stop KVS001
+    */
+    //end;
 
-        if Proof then
-          if Rec.Get(TravelNo) then;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..39
 
-        // Start KVS001
-        FilePlanActive := GeneralLib.ECMActive(ECMBridge.GetTableID(TableName),2);
-        // Stopp KVS001
-        */
-        //end;
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    //Returncode Warranty
+    //1 no filter
+    //2 Employee
+    #4..36
+
+    if Proof then
+      if Rec.Get(TravelNo) then;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..39
+
+    // Start KVS001
+    FilePlanActive := GeneralLib.ECMActive(ECMBridge.GetTableID(TableName),2);
+    // Stopp KVS001
+    */
+    //end;
 }
 

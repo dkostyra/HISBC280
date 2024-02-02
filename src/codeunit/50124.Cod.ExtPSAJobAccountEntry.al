@@ -12,20 +12,20 @@ codeunit 50124 "HISExt. PSA Job Account Entry"
     begin
     end;
 
-    internal procedure GetGenProdPostingGrp(var PSAJobAccountEntryVar: Record "PSA Job Account Entry"): Code[20]
+    internal procedure GetGenProdPostingGrp(var PSAJobAccountEntryVar: Record "KVSPSA Job Account Entry"): Code[20]
     var
         GLAccountLoc: Record "G/L Account";
         ResourceGroupLoc: Record "Resource Group";
         ResourceLoc: Record Resource;
         ItemLoc: Record Item;
-        WorkPackageLoc: Record "Work Package";
-        ExtWorkPackageLoc: Codeunit "Ext. Work Package";
+        WorkPackageLoc: Record "KVSPSAWork Package";
+        ExtWorkPackageLoc: Codeunit "HISExt. Work Package";
     begin
         if PSAJobAccountEntryVar."No." = '' then begin
             exit;
         end;
         case PSAJobAccountEntryVar.Type of
-            PSAJobAccountEntryVar.Type::"Account (G/L)":
+            PSAJobAccountEntryVar.Type::"G/L Account":
                 begin
                     GLAccountLoc.Get(PSAJobAccountEntryVar."No.");
                     GLAccountLoc.TestField("Gen. Prod. Posting Group");

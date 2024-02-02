@@ -1,4 +1,4 @@
-tableextension 50343 HIStableextension50343 extends "EmployeeApplicationLine/TM"
+tableextension 50343 HIStableextension50343 extends EmployeeApplicationLine9TVX
 {
     fields
     {
@@ -59,7 +59,7 @@ tableextension 50343 HIStableextension50343 extends "EmployeeApplicationLine/TM"
         field(5212; HISRecipientEmplFilter; Text[250])
         {
             Caption = 'RecipientEmplFilter';
-            TableRelation = "Employee/T"."No.";
+            TableRelation = "EmployeeTVX"."No.";
         }
     }
 

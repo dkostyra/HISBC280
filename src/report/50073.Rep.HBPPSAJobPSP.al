@@ -41,7 +41,7 @@ report 50073 "HISHBP PSA Job PSP"
 
     dataset
     {
-        dataitem("PSA Job PSP-Header"; "PSA Job PSP-Header")
+        dataitem("PSA Job PSP-Header"; "KVSPSAJobPSPHeader")
         {
             DataItemTableView = SORTING("Job No.", "Job Budget Name", "Version No.");
             RequestFilterFields = "Job No.", "Job Budget Name", "Version No.";
@@ -241,7 +241,7 @@ report 50073 "HISHBP PSA Job PSP"
                 column(PSA_Job_PSP_Line_Job_Budget_Name; "Job Budget Name") { }
                 column(PSA_Job_PSP_Line_Version_No_; "Version No.") { }
                 column(PSA_Job_PSP_Line_Line_No_; "Line No.") { }
-                dataitem("PSP Job Text Line"; "PSP Job Text Line")
+                dataitem("PSP Job Text Line"; "KVSPSAPSP Job Text Line")
                 {
                     DataItemLink = "Job No." = FIELD("Job No."), "Version No." = FIELD("Version No."), "Table Line" = FIELD("Line No.");
                     DataItemTableView = SORTING("Table Name", "Job No.", "Job Budget Name", "Version No.", "Table Line", "Budget Line No.", Position, "Line No.") ORDER(Ascending) WHERE("Table Name" = CONST("PSA Job PSP Line"));
@@ -290,7 +290,7 @@ report 50073 "HISHBP PSA Job PSP"
                         end;
                     end;
                 }
-                dataitem("PSA Job Budget Line"; "PSA Job Budget Line")
+                dataitem("PSA Job Budget Line"; "KVSPSA Job Budget Line")
                 {
                     DataItemLink = "Job No." = FIELD("Job No."), "Job Budget Name" = FIELD("Job Budget Name"), "Version No." = FIELD("Version No."), "PSP Line No." = FIELD("Line No.");
                     DataItemTableView = SORTING("Job No.", "Job Budget Name", "Version No.", "PSP Line No.", "Line No.");
@@ -365,7 +365,7 @@ report 50073 "HISHBP PSA Job PSP"
                     {
                         DecimalPlaces = 0 : 2;
                     }
-                    dataitem(BudgetLineText; "PSP Job Text Line")
+                    dataitem(BudgetLineText; "KVSPSAPSP Job Text Line")
                     {
                         DataItemLink = "Job No." = FIELD("Job No."), "Job Budget Name" = FIELD("Job Budget Name"), "Version No." = FIELD("Version No."), "Table Line" = FIELD("PSP Line No."), "Budget Line No." = FIELD("Line No.");
                         DataItemTableView = SORTING("Table Name", "Job No.", "Job Budget Name", "Version No.", "Table Line", "Budget Line No.", Position, "Line No.") WHERE("Table Name" = CONST("PSA Job Budgetline"));

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 71165 "HISReport Periods"
 {
     // ---------------------------------------------
@@ -11,7 +12,7 @@ page 71165 "HISReport Periods"
     Caption = 'Report Periods';
     PageType = List;
     RefreshOnActivate = true;
-    SourceTable = "Report Period";
+    SourceTable = "HISReport Period";
 
     layout
     {
@@ -23,22 +24,22 @@ page 71165 "HISReport Periods"
                 repeater(Control56000)
                 {
                     ShowCaption = false;
-                    field("Report Period"; "Report Period")
+                    field("Report Period"; Rec."Report Period")
                     {
                     }
-                    field("Use for report"; "Use for report")
+                    field("Use for report"; Rec."Use for report")
                     {
                     }
-                    field("Report Name"; "Report Name")
+                    field("Report Name"; Rec."Report Name")
                     {
                     }
-                    field("From No. of days"; "From No. of days")
+                    field("From No. of days"; Rec."From No. of days")
                     {
                     }
-                    field("To No. of days"; "To No. of days")
+                    field("To No. of days"; Rec."To No. of days")
                     {
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                     }
                 }
@@ -51,7 +52,7 @@ page 71165 "HISReport Periods"
     }
 
     var
-        ObjectTab: Record "Object";
+       // ObjectTab: Record "Object";
         C_GL001: Label '%1 not exists.';
 
     local procedure CodeSelectSortOnPush()
@@ -66,4 +67,6 @@ page 71165 "HISReport Periods"
     begin
     end;
 }
+
+#pragma implicitwith restore
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform"
 {
     // #1..56
@@ -10,31 +11,29 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
     // 002 HIS094  2020-07-01  DAKO    100056590    New Fields "VAT Bus. Posting Group", "VAT Prod. Posting Group", Location Code, Inv. Discount Amount, Order No.
     layout
     {
-        addafter("Posting Code")
-        {
-            field("HISLocation Code"; "Location Code")
-            {
-                Description = 'HIS New';
-            }
-        }
         addafter("Allow Invoice Disc.")
         {
-            field("HISInv. Discount Amount"; "Inv. Discount Amount")
+            field("HISLocation Code"; Rec."Location Code")
             {
                 Description = 'HIS New';
             }
-            field("HISOrder No."; "Order No.")
+
+            field("HISInv. Discount Amount"; Rec."Inv. Discount Amount")
+            {
+                Description = 'HIS New';
+            }
+            field("HISOrder No."; Rec."Order No.")
             {
                 Description = 'HIS New';
             }
         }
         addafter("ShortcutDimCode[8]")
         {
-            field("HISVAT Bus. Posting Group"; "VAT Bus. Posting Group")
+            field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 Description = 'HIS NEw';
             }
-            field("HISVAT Prod. Posting Group"; "VAT Prod. Posting Group")
+            field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
                 Description = 'HIS New';
             }
@@ -42,7 +41,7 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
     }
     actions
     {
-        addafter("Navigate Doc. Proc. ID")
+        addafter(DocAttach)
         {
             action(HIS_ShowPurchOrder)
             {
@@ -55,7 +54,7 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
                     HISMgt: Codeunit "HIS Management";
                 begin
                     //dako++
-                    HISMgt.OpenRelatedPurchOrder(1, "Document No.", "Line No.", "Order No.", "Order Line No.");
+                    HISMgt.OpenRelatedPurchOrder(1, Rec."Document No.", Rec."Line No.", Rec."Order No.", Rec."Order Line No.");
                     //dako--
                 end;
             }
@@ -84,11 +83,11 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
 
                 trigger OnAction()
                 var
-                    pEqAss: Page "Equipment Assign";
+                    pEqAss: Page "HISEquipment Assign";
                 begin
                     // HIS410.DAKO++
                     pEqAss.LookupMode(true);
-                    pEqAss.SetSourceDocument(2, "Document No.");
+                    pEqAss.SetSourceDocument(2, Rec."Document No.");
                     pEqAss.RunModal;
                     // HIS410.DAKO--
                 end;
@@ -96,4 +95,6 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
         }
     }
 }
+
+#pragma implicitwith restore
 

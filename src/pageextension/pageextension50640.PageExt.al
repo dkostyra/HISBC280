@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50640 HISpageextension50640 extends "CDC Document List With Image"
 {
     // ---------------------------------------------------------------
@@ -10,15 +11,17 @@ pageextension 50640 HISpageextension50640 extends "CDC Document List With Image"
     {
         addafter("Delegated To User ID")
         {
-            field("HISE-Mail Date"; "E-Mail Date")
+            field("HISE-Mail Date"; Rec."E-Mail Date")
             {
                 Description = 'HIS New';
             }
-            field("HISE-Mail Subject"; "E-Mail Subject")
+            field("HISE-Mail Subject"; Rec."E-Mail Subject")
             {
                 Description = 'HIS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

@@ -9,7 +9,7 @@ report 50104 "HISCalculate CashPool"
             CalcFields = "Balance at Date";
             DataItemTableView = WHERE("Account Type" = CONST(Posting));
             RequestFilterFields = Name, "Date Filter";
-            dataitem("G/L Account Mapping CshPool"; "G/L Account Mapping CshPool")
+            dataitem("G/L Account Mapping CshPool"; "HISG/L Account Mapping CshPool")
             {
                 DataItemLink = "G/L Account Request" = FIELD("No.");
 

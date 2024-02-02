@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50013 HISpageextension50013 extends "Vendor Ledger Entries"
 {
     // #1..27
@@ -22,19 +23,19 @@ pageextension 50013 HISpageextension50013 extends "Vendor Ledger Entries"
         }
         addafter("OPP Installment Entry")
         {
-            field("HISDocument Date"; "Document Date")
+            field("HISDocument Date"; Rec."Document Date")
             {
                 Editable = false;
             }
-            field("HISVendor Posting Group"; "Vendor Posting Group")
+            field("HISVendor Posting Group"; Rec."Vendor Posting Group")
             {
                 Editable = false;
             }
-            field("HISPurchase (LCY)"; "Purchase (LCY)")
+            field("HISPurchase (LCY)"; Rec."Purchase (LCY)")
             {
                 Editable = false;
             }
-            part(VendorNotesSub; "Vendor Notes Sub")
+            part(VendorNotesSub; "HISVendor Notes Sub")
             {
                 Editable = false;
                 ShowFilter = false;
@@ -49,24 +50,24 @@ pageextension 50013 HISpageextension50013 extends "Vendor Ledger Entries"
         C_GL003: Label 'B:';
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
-        //trigger OnAfterGetCurrRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        HasIncomingDocument := IncomingDocument.PostedDocExists("Document No.","Posting Date");
-        CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
-        HasDocumentAttachment := HasPostedDocAttachment;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..3
-        CurrPage.VendorNotesSub.PAGE.SetVendor("Vendor No.");
-        */
-        //end;
+    //trigger OnAfterGetCurrRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    HasIncomingDocument := IncomingDocument.PostedDocExists("Document No.","Posting Date");
+    CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+    HasDocumentAttachment := HasPostedDocAttachment;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..3
+    CurrPage.VendorNotesSub.PAGE.SetVendor("Vendor No.");
+    */
+    //end;
 
     procedure _GL_()
     begin
@@ -90,8 +91,8 @@ pageextension 50013 HISpageextension50013 extends "Vendor Ledger Entries"
         SumAmount: Decimal;
     begin
         // Start gl01.sk
-        if MaxLength < MaxStrLen("Vendor No.") then
-            MaxLength := MaxStrLen("Vendor No.");
+        if MaxLength < MaxStrLen(Rec."Vendor No.") then
+            MaxLength := MaxStrLen(Rec."Vendor No.");
         if MaxLength > MaxStrLen(BalAccText) then
             MaxLength := MaxStrLen(BalAccText);
 
@@ -117,18 +118,18 @@ pageextension 50013 HISpageextension50013 extends "Vendor Ledger Entries"
 
         GLEntry1.Reset;
         GLEntry1.SetCurrentKey("Document No.", "Posting Date");
-        GLEntry1.SetRange("Document No.", "Document No.");
-        GLEntry1.SetRange("Posting Date", "Posting Date");
+        GLEntry1.SetRange("Document No.", Rec."Document No.");
+        GLEntry1.SetRange("Posting Date", Rec."Posting Date");
         if GLEntry1.Find('-') then
             repeat
-                if GLEntry1."Transaction No." = "Transaction No." then
+                if GLEntry1."Transaction No." = Rec."Transaction No." then
                     SumAmount := SumAmount + GLEntry1.Amount;
-                if (GLEntry1."G/L Account No." <> "Vendor No.") and
-                   (((GLEntry1.Amount * Amount) < 0) or not (OnlyRealBalAcc)) then begin
+                if (GLEntry1."G/L Account No." <> Rec."Vendor No.") and
+                   (((GLEntry1.Amount * Rec.Amount) < 0) or not (OnlyRealBalAcc)) then begin
                     if SubLedgerEntries then begin
                         if CustLedgEntry1.Get(GLEntry1."Entry No.") then begin
-                            if not (CustLedgEntry1."Entry No." = "Entry No.") then begin
-                                if GLEntry1."Transaction No." = "Transaction No." then begin
+                            if not (CustLedgEntry1."Entry No." = Rec."Entry No.") then begin
+                                if GLEntry1."Transaction No." = Rec."Transaction No." then begin
                                     TmpCust2."No." := CustLedgEntry1."Customer No.";
                                     if TmpCust2.Insert then;
                                 end;
@@ -138,8 +139,8 @@ pageextension 50013 HISpageextension50013 extends "Vendor Ledger Entries"
                         end
                         else
                             if VendLedgEntry1.Get(GLEntry1."Entry No.") then begin
-                                if not (VendLedgEntry1."Entry No." = "Entry No.") then begin
-                                    if GLEntry1."Transaction No." = "Transaction No." then begin
+                                if not (VendLedgEntry1."Entry No." = Rec."Entry No.") then begin
+                                    if GLEntry1."Transaction No." = Rec."Transaction No." then begin
                                         TmpVend2."No." := VendLedgEntry1."Vendor No.";
                                         if TmpVend2.Insert then;
                                     end;
@@ -149,7 +150,7 @@ pageextension 50013 HISpageextension50013 extends "Vendor Ledger Entries"
                             end
                             else
                                 if BankAccLedgEntry1.Get(GLEntry1."Entry No.") then begin
-                                    if GLEntry1."Transaction No." = "Transaction No." then begin
+                                    if GLEntry1."Transaction No." = Rec."Transaction No." then begin
                                         TempBankAcc2."No." := BankAccLedgEntry1."Bank Account No.";
                                         if TempBankAcc2.Insert then;
                                     end;
@@ -157,10 +158,10 @@ pageextension 50013 HISpageextension50013 extends "Vendor Ledger Entries"
                                     if TempBankAcc.Insert then;
                                 end
                                 else begin
-                                    if not (GLEntry1."Entry No." = "Entry No.") then begin
+                                    if not (GLEntry1."Entry No." = Rec."Entry No.") then begin
                                         TmpGLAcc."No." := GLEntry1."G/L Account No.";
                                         if TmpGLAcc.Insert then;
-                                        if GLEntry1."Transaction No." = "Transaction No." then begin
+                                        if GLEntry1."Transaction No." = Rec."Transaction No." then begin
                                             TmpGLAcc2."No." := GLEntry1."G/L Account No.";
                                             if TmpGLAcc2.Insert then;
                                         end;
@@ -168,12 +169,12 @@ pageextension 50013 HISpageextension50013 extends "Vendor Ledger Entries"
                                 end;
                     end
                     else begin
-                        CalcFields(Amount);
-                        if not (((GLEntry1.Amount * Amount) < 0) and (OnlyRealBalAcc)) then begin
-                            if not (GLEntry1."Entry No." = "Entry No.") then begin
+                        Rec.CalcFields(Amount);
+                        if not (((GLEntry1.Amount * Rec.Amount) < 0) and (OnlyRealBalAcc)) then begin
+                            if not (GLEntry1."Entry No." = Rec."Entry No.") then begin
                                 TmpGLAcc."No." := GLEntry1."G/L Account No.";
                                 if TmpGLAcc.Insert then;
-                                if GLEntry1."Transaction No." = "Transaction No." then begin
+                                if GLEntry1."Transaction No." = Rec."Transaction No." then begin
                                     TmpGLAcc2."No." := GLEntry1."G/L Account No.";
                                     if TmpGLAcc2.Insert then;
                                 end;
@@ -181,7 +182,7 @@ pageextension 50013 HISpageextension50013 extends "Vendor Ledger Entries"
                         end else begin
                             TmpGLAcc."No." := GLEntry1."G/L Account No.";
                             if TmpGLAcc.Insert then;
-                            if GLEntry1."Transaction No." = "Transaction No." then begin
+                            if GLEntry1."Transaction No." = Rec."Transaction No." then begin
                                 TmpGLAcc2."No." := GLEntry1."G/L Account No.";
                                 if TmpGLAcc2.Insert then;
                             end;
@@ -259,4 +260,6 @@ pageextension 50013 HISpageextension50013 extends "Vendor Ledger Entries"
         // Stop gl01.sk
     end;
 }
+
+#pragma implicitwith restore
 

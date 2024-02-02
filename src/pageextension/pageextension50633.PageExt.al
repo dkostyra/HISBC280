@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50633 HISpageextension50633 extends "OPP Ext. G/L Account"
 {
     // #1..8
@@ -12,7 +13,7 @@ pageextension 50633 HISpageextension50633 extends "OPP Ext. G/L Account"
     {
         addafter("OPP Acc. Schedule Line 3")
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS New';
                 Visible = false;
@@ -20,4 +21,6 @@ pageextension 50633 HISpageextension50633 extends "OPP Ext. G/L Account"
         }
     }
 }
+
+#pragma implicitwith restore
 

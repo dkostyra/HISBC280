@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 71164 "HISQuery Codes"
 {
     // ---------------------------------------------
@@ -10,7 +11,7 @@ page 71164 "HISQuery Codes"
     Caption = 'Query Codes';
     PageType = List;
     RefreshOnActivate = true;
-    SourceTable = "Query Code";
+    SourceTable = "HISQuery Code";
 
     layout
     {
@@ -18,9 +19,9 @@ page 71164 "HISQuery Codes"
         {
             repeater(Group)
             {
-                field("Code"; Code) { }
-                field(Description; Description) { }
-                field("Allowance %"; "Allowance %") { }
+                field("Code"; Rec.Code) { }
+                field(Description; Rec.Description) { }
+                field("Allowance %"; Rec."Allowance %") { }
             }
         }
     }
@@ -29,4 +30,6 @@ page 71164 "HISQuery Codes"
     {
     }
 }
+
+#pragma implicitwith restore
 

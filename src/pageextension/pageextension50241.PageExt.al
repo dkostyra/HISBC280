@@ -1,4 +1,4 @@
-pageextension 50241 HISpageextension50241 extends "ZDE Time Recording"
+pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
 {
     // #1..27
     // 
@@ -156,7 +156,7 @@ pageextension 50241 HISpageextension50241 extends "ZDE Time Recording"
 
     local procedure PrintTVCard()
     var
-        EmployeeTLoc: Record "Employee/T";
+        EmployeeTLoc: Record "EmployeeTVX";
         ResourceLoc: Record Resource;
         TimeCardTLoc: Report "Time Card/T";
     begin

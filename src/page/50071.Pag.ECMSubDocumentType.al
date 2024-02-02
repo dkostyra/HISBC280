@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50071 "HISECM-Sub Document Type"
 {
     // ---------------------------------------------------------------
@@ -9,7 +10,7 @@ page 50071 "HISECM-Sub Document Type"
 
     Caption = 'ECM-Sub Document Type';
     PageType = List;
-    SourceTable = "ECM-Sub Document Type";
+    SourceTable = "HISECM-Sub Document Type";
 
     layout
     {
@@ -17,9 +18,9 @@ page 50071 "HISECM-Sub Document Type"
         {
             repeater(Group)
             {
-                field("Document Type"; "Document Type") { }
-                field("Document Subtype"; "Document Subtype") { }
-                field(Description; Description) { }
+                field("Document Type"; Rec."Document Type") { }
+                field("Document Subtype"; Rec."Document Subtype") { }
+                field(Description; Rec.Description) { }
             }
         }
     }
@@ -28,4 +29,6 @@ page 50071 "HISECM-Sub Document Type"
     {
     }
 }
+
+#pragma implicitwith restore
 

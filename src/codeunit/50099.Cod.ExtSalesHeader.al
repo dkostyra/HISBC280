@@ -26,15 +26,16 @@ codeunit 50099 "HISExt. Sales Header"
         if SalesLine.Type = SalesLine.Type::" " then
             exit;
         // HIS146.DAKO++
-        SalesLine."Customer Reference" := TempSalesLine."Customer Reference";
+        SalesLine."HISCustomer Reference" := TempSalesLine."HISCustomer Reference";
         // HIS146.DAKO--
         // HIS445.DAKO++
-        SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
-        SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
-        if (SalesLine."Entry No. Planning Entry" <> 0) or (SalesLine."Entry No. Advance Entry" <> 0) then begin
-            SalesLine.Description := TempSalesLine.Description;
-            SalesLine."Description 2" := TempSalesLine."Description 2";
-        end;
+        // ToDo : Advance
+        // SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
+        // SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
+        // if (SalesLine."Entry No. Planning Entry" <> 0) or (SalesLine."Entry No. Advance Entry" <> 0) then begin
+        //     SalesLine.Description := TempSalesLine.Description;
+        //     SalesLine."Description 2" := TempSalesLine."Description 2";
+        // end;
         // HIS445.DAKO--
     end;
 }

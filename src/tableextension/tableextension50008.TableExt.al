@@ -19,11 +19,11 @@ tableextension 50008 HIStableextension50008 extends Vendor
 
         //Unsupported feature: Property Modification (CalcFormula) on ""No. of Pstd. Credit Memos Adv."(Field 67427)".
 
-        // modify("Blocked By")
+        // modify("KVSKBABlockedBy")
         // {
         //     OptionCaption = ' ,Checking Mandatory Fields,User,Sanction Check,Mandat. Fields & Sanction Check,Sanction Check (Document)';
 
-        //     //Unsupported feature: Property Modification (OptionString) on ""Blocked By"(Field 5048782)".
+        //     //Unsupported feature: Property Modification (OptionString) on ""KVSKBABlockedBy"(Field 5048782)".
 
         //     Description = 'KVS: Extended Option String for Sanction';
         // }
@@ -72,6 +72,7 @@ tableextension 50008 HIStableextension50008 extends Vendor
             Description = 'HIS';
             Editable = false;
             FieldClass = FlowField;
+
         }
         field(50111; "HISOptional Audit Result"; Decimal)
         {
@@ -102,8 +103,9 @@ tableextension 50008 HIStableextension50008 extends Vendor
             begin
                 // START KVS001.stw
                 if "HISSkip Sanction Check" <> xRec."HISSkip Sanction Check" then begin
-                    if Maintenance = Maintenance::"Maintenance Completed" then
-                        FieldError(Maintenance);
+
+                    if Rec.KVSKBAMaintenance = Rec.KVSKBAmaintenance::"maintenance completed" then
+                        fieldError(KVSKBAMaintenance);
                     SanctionCheckMgtLoc.InitVendSanctionCheckStatus(Rec);
                 end;
                 // STOP KVS001.stw

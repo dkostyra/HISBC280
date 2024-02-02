@@ -1,4 +1,4 @@
-pageextension 50176 HISpageextension50176 extends "Project Account Setup"
+pageextension 50176 HISpageextension50176 extends KVSPSAJobAccountSetupNew
 {
     // ---------------------------------------------------------------
     // KUMAVISION
@@ -9,17 +9,15 @@ pageextension 50176 HISpageextension50176 extends "Project Account Setup"
     //                                      show field "Dim. Code Responsibility Cent."
     layout
     {
-        addafter("Usage unit cost")
+        addafter(WorkPackageDescription)
         {
-            group("Hörmann")
+
+
+            field("HISDim. Code Responsibility Cent."; Rec."HISDim. Code Responsibility Cent.")
             {
-                Caption = 'Hörmann';
                 Description = 'KVS New';
-                field("HISDim. Code Responsibility Cent."; "Dim. Code Responsibility Cent.")
-                {
-                    Description = 'KVS New';
-                }
             }
+
         }
     }
 }

@@ -1,4 +1,4 @@
-pageextension 50170 HISpageextension50170 extends "Cost Account Ledger Entries"
+/*pageextension 50170 HISpageextension50170 extends "KVSCost Account Ledger Entries"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
@@ -10,11 +10,11 @@ pageextension 50170 HISpageextension50170 extends "Cost Account Ledger Entries"
     {
         addafter("Global Dimension 1 Code")
         {
-            field("HISGlobal Dimension 2 Code"; "Global Dimension 2 Code")
+            field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 Description = 'HIS';
             }
         }
     }
 }
-
+*/

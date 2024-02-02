@@ -24,21 +24,22 @@ tableextension 50108 HIStableextension50108 extends "Job Cue"
 
             Description = 'KVS Extend Filter with Lost';
         }
-        field(50500; "HISLost Jobs as PM"; Integer)
-        {
-            AccessByPermission = TableData Job = R;
-            CalcFormula = Count(Job WHERE(Status = CONST(Lost),
-                                           "Person Responsible" = FIELD("Resource Filter")));
-            Caption = 'Lost Jobs as PM';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+        // ToDo : Job Status
+        // field(50500; "HISLost Jobs as PM"; Integer)
+        // {
+        //     AccessByPermission = TableData Job = R;
+        //     CalcFormula = Count(Job WHERE(Status = CONST(Lost),
+        //                                    "Person Responsible" = FIELD("KVSPSAResource Filter")));
+        //     Caption = 'Lost Jobs as PM';
+        //     Description = 'KVS001.stw';
+        //     Editable = false;
+        //     FieldClass = FlowField;
+        // }
         field(50600; "HISOpen Forecasts"; Integer)
         {
             AccessByPermission = TableData "KVSPSAJob Forecast Header" = R;
             CalcFormula = Count("KVSPSAJob Forecast Header" WHERE("Forecast Status" = CONST(Open),
-                                                             "Job Person Responsible" = FIELD("Resource Filter")));
+                                                             "HISJob Person Responsible" = FIELD("KVSPSAResource Filter")));
             Caption = 'Open Forecasts';
             Description = 'KVS001.stw';
             Editable = false;

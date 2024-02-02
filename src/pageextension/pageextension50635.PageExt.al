@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50635 HISpageextension50635 extends "OPP Payment Proposal Lines"
 {
     // #1..8
@@ -7,13 +8,13 @@ pageextension 50635 HISpageextension50635 extends "OPP Payment Proposal Lines"
     {
         addafter("Shortcut Dimension 2 Code")
         {
-            field("HISGuarantee Statement No."; "Guarantee Statement No.")
+            field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
             {
                 Description = 'HIS New';
                 Editable = false;
                 Visible = false;
             }
-            field("HISGuarantee Statement Status"; "Guarantee Statement Status")
+            field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
             {
                 Description = 'HIS New';
                 Editable = false;
@@ -26,8 +27,8 @@ pageextension 50635 HISpageextension50635 extends "OPP Payment Proposal Lines"
             {
                 Caption = 'Document';
                 Description = 'HIS New';
-                SubPageLink = "No." = FIELD ("Applies-to Doc. No.");
-                SubPageView = SORTING ("No.");
+                SubPageLink = "No." = FIELD("Applies-to Doc. No.");
+                SubPageView = SORTING("No.");
                 Visible = false;
             }
         }
@@ -45,4 +46,6 @@ pageextension 50635 HISpageextension50635 extends "OPP Payment Proposal Lines"
     */
     //end;
 }
+
+#pragma implicitwith restore
 

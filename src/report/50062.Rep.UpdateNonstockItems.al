@@ -12,7 +12,7 @@ report 50062 "HISUpdate Nonstock Items"
             dataitem("Nonstock Item"; "Nonstock Item")
             {
                 DataItemLink = "Vendor No." = FIELD("Vendor No."), "Vendor Item No." = FIELD("Vendor Item No.");
-                DataItemTableView = SORTING("Vendor No.", "Vendor Item No.") WHERE(Obsolete = CONST(false));
+                DataItemTableView = SORTING("Vendor No.", "Vendor Item No.") WHERE(HISObsolete = CONST(false));
 
                 trigger OnAfterGetRecord()
                 begin

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50100 HISpageextension50100 extends "Assembly Order"
 {
     // ---------------------------------------------------------------
@@ -19,46 +20,46 @@ pageextension 50100 HISpageextension50100 extends "Assembly Order"
     {
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
                 Description = 'HIS New';
             }
         }
         addafter(Status)
         {
-            field("HISTotal Weight"; "Total Weight")
+            field("HISTotal Weight"; Rec."HISTotal Weight")
             {
                 Description = 'KVS New';
             }
-            field("HISTotal Cost Amount"; "Total Cost Amount")
+            field("HISTotal Cost Amount"; Rec."HISTotal Cost Amount")
             {
                 Description = 'KVS New';
             }
         }
         addafter(Lines)
         {
-            part("Spare Parts"; "Assembly Spare Parts")
+            part("Spare Parts"; "HISAssembly Spare Parts")
             {
                 Caption = 'Spare Parts';
                 Description = 'HIS';
-                SubPageLink = "No." = FIELD ("No.");
+                SubPageLink = "No." = FIELD("No.");
             }
-            part(Package; "Assembly Packing")
+            part(Package; "HISAssembly Packing")
             {
                 Caption = 'Package';
                 Description = 'HIS';
-                SubPageLink = "No." = FIELD ("No.");
-                SubPageView = SORTING ("No.", Type, "Line No.")
+                SubPageLink = "No." = FIELD("No.");
+                SubPageView = SORTING("No.", Type, "Line No.")
                               ORDER(Ascending)
-                              WHERE (Type = CONST (Coverage));
+                              WHERE(Type = CONST(Coverage));
             }
-            part(Comments; "Assembly Comment Sub")
+            part(Comments; "HISAssembly Comment Sub")
             {
                 Caption = 'Comments';
                 Description = 'HIS';
-                SubPageLink = "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("No."),
-                              "Document Line No." = CONST (0);
+                SubPageLink = "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("No."),
+                              "Document Line No." = CONST(0);
             }
         }
     }
@@ -87,4 +88,6 @@ pageextension 50100 HISpageextension50100 extends "Assembly Order"
         }
     }
 }
+
+#pragma implicitwith restore
 

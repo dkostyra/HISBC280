@@ -1,4 +1,4 @@
-tableextension 50162 HIStableextension50162 extends "Job Dim Value Report Buffer"
+tableextension 50162 HIStableextension50162 extends "KVSPSAJobDimValueReportBuffer"
 {
     // #1..19
     // 

@@ -100,23 +100,23 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         if not CheckSetupForWebservice then begin
             exit;
         end;
-        if CustVar.Maintenance = CustVar.Maintenance::"In Progress" then begin
-            if (CustVar."Blocked By" = CustVar."Blocked By"::"Checking Mandatory Fields") and
+        if CustVar.KVSKBAMaintenance = CustVar.KVSKBAMaintenance::"In Progress" then begin
+            if (CustVar."KVSKBABlockedBy" = CustVar."KVSKBABlockedBy"::"Checking Mandatory Fields") and
                (CustVar.Blocked <> CustVar.Blocked::" ")
             then begin
-                CustVar."Blocked By" := CustVar."Blocked By"::"Mandat. Fields & Sanction Check";
-                CustVar."Sanction Check Status" := CustVar."Sanction Check Status"::Pending;
+                CustVar."KVSKBABlockedBy" := CustVar."KVSKBABlockedBy"::"Mandat. Fields & Sanction Check";
+                CustVar."HISSanction Check Status" := CustVar."HISSanction Check Status"::Pending;
                 CustVar.Blocked := CustVar.Blocked::All;
             end;
             exit;
         end;
-        if CustVar."Sanction Check Status" = CustVar."Sanction Check Status"::Pending then begin
+        if CustVar."HISSanction Check Status" = CustVar."HISSanction Check Status"::Pending then begin
             // Fill Protocoll
             CurrTransactionNo := GetNextTransactionNo;
             if FillProtocolFromCust(CustVar, false) then begin
                 Commit;
-                CustVar."Blocked By" := CustVar."Blocked By"::" ";
-                CustVar."Sanction Check Status" := CustVar."Sanction Check Status"::Pending;
+                CustVar."KVSKBABlockedBy" := CustVar."KVSKBABlockedBy"::" ";
+                CustVar."HISSanction Check Status" := CustVar."HISSanction Check Status"::Pending;
                 CustVar.Blocked := CustVar.Blocked::" ";
                 CustVar.Modify(false);
             end;
@@ -128,23 +128,23 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         if not CheckSetupForWebservice then begin
             exit;
         end;
-        if VendVar.Maintenance = VendVar.Maintenance::"In Progress" then begin
-            if (VendVar."Blocked By" = VendVar."Blocked By"::"Checking Mandatory Fields") and
+        if VendVar.KVSKBAMaintenance = VendVar.KVSKBAMaintenance::"In Progress" then begin
+            if (VendVar."KVSKBABlockedBy" = VendVar."KVSKBABlockedBy"::"Checking Mandatory Fields") and
                (VendVar.Blocked <> VendVar.Blocked::" ")
             then begin
-                VendVar."Blocked By" := VendVar."Blocked By"::"Mandat. Fields & Sanction Check";
-                VendVar."Sanction Check Status" := VendVar."Sanction Check Status"::Pending;
+                VendVar."KVSKBABlockedBy" := VendVar."KVSKBABlockedBy"::"Mandat. Fields & Sanction Check";
+                VendVar."HISSanction Check Status" := VendVar."HISSanction Check Status"::Pending;
                 VendVar.Blocked := VendVar.Blocked::All;
             end;
             exit;
         end;
-        if VendVar."Sanction Check Status" = VendVar."Sanction Check Status"::Pending then begin
+        if VendVar."HISSanction Check Status" = VendVar."HISSanction Check Status"::Pending then begin
             // Fill Protocoll
             CurrTransactionNo := GetNextTransactionNo;
             if FillProtocolFromVend(VendVar, false) then begin
                 Commit;
-                VendVar."Blocked By" := VendVar."Blocked By"::" ";
-                VendVar."Sanction Check Status" := VendVar."Sanction Check Status"::Pending;
+                VendVar."KVSKBABlockedBy" := VendVar."KVSKBABlockedBy"::" ";
+                VendVar."HISSanction Check Status" := VendVar."HISSanction Check Status"::Pending;
                 VendVar.Blocked := VendVar.Blocked::" ";
                 VendVar.Modify(false);
             end;
@@ -155,7 +155,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     var
         TempCustomerLoc: Record Customer temporary;
         TempVendorLoc: Record Vendor temporary;
-        SanctionDataProtocolLoc: Record "Sanction Data Protocol";
+        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         LastTransactionNoLoc: Code[20];
     begin
         if not CheckSetupForWebservice then begin
@@ -195,7 +195,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
     local procedure FillProtocolFromCust(CustomerPar: Record Customer; FullCheckPar: Boolean) NewRecordsInserted: Boolean
     var
-        SanctionDataProtocolLoc: Record "Sanction Data Protocol";
+        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         BlockCounterLoc: Integer;
     begin
         NewRecordsInserted := false;
@@ -226,7 +226,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                 SanctionDataProtocolLoc.Insert(true);
                 NewRecordsInserted := true;
                 // set sanction status
-                CustomerPar."Sanction Check Status" := CustomerPar."Sanction Check Status"::Pending;
+                CustomerPar."HISSanction Check Status" := CustomerPar."HISSanction Check Status"::Pending;
                 CustomerPar.Modify(false);
                 ;
                 BlockCounterLoc += 1;
@@ -237,7 +237,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
     local procedure FillProtocolFromVend(VendorPar: Record Vendor; FullCheckPar: Boolean) NewRecordsInserted: Boolean
     var
-        SanctionDataProtocolLoc: Record "Sanction Data Protocol";
+        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         BlockCounterLoc: Integer;
     begin
         NewRecordsInserted := false;
@@ -269,7 +269,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                 NewRecordsInserted := true;
 
                 // set sanction status
-                VendorPar."Sanction Check Status" := VendorPar."Sanction Check Status"::Pending;
+                VendorPar."HISSanction Check Status" := VendorPar."HISSanction Check Status"::Pending;
                 VendorPar.Modify(false);
                 BlockCounterLoc += 1;
             end;     //HIS043.dako++
@@ -280,7 +280,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     begin
     end;
 
-    local procedure RunCheck(var SanctionDataVar: Record "Sanction Data Protocol")
+    local procedure RunCheck(var SanctionDataVar: Record "HISSanction Data Protocol")
     var
         ResponseInStreamLoc: InStream;
         ResponseOutStreamLoc: OutStream;
@@ -323,7 +323,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         end;
     end;
 
-    local procedure CreateRequest(var SanctionDataVar: Record "Sanction Data Protocol")
+    local procedure CreateRequest(var SanctionDataVar: Record "HISSanction Data Protocol")
     var
         FileMgtLoc: Codeunit "File Management";
         XMLFileNameLoc: Text;
@@ -352,7 +352,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
     end;
 
-    local procedure BuildRequestBody(var TempBlobVar: Record TempBlob; var SanctionDataProtocolVar: Record "Sanction Data Protocol")
+    local procedure BuildRequestBody(var TempBlobVar: Record TempBlob; var SanctionDataProtocolVar: Record "HISSanction Data Protocol")
     var
         XMLMgtLoc: Codeunit "XML DOM Management";
         XMLOutStreamLoc: OutStream;
@@ -431,7 +431,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
     internal procedure RunSingleCheckFromLog(TransactionNoPar: Code[20])
     var
-        SanctionDataProtocolLoc: Record "Sanction Data Protocol";
+        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
     begin
         if not HasSetup then begin
             if not CheckSetupForWebservice then begin
@@ -451,7 +451,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
     local procedure HandleResponse(TransactionNoPar: Code[20])
     var
-        SanctionDataProtocolLoc: Record "Sanction Data Protocol";
+        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         TempItemXMLBufferLoc: Record "XML Buffer" temporary;
         TempItemXMLBufferLoc2: Record "XML Buffer" temporary;
         TempAuditItemElementXMLBufferLoc: Record "XML Buffer" temporary;
@@ -591,16 +591,16 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         exit(DMY2Date(DayLoc, MonthLoc, YearLoc));
     end;
 
-    internal procedure ReleaseRecordFromLog(var SanctionDataProtocolVar: Record "Sanction Data Protocol")
+    internal procedure ReleaseRecordFromLog(var SanctionDataProtocolVar: Record "HISSanction Data Protocol")
     begin
         // Called on Table 50210 "Release Reason Code - OnValidate()"
         SanctionDataProtocolVar.TestField("Release given", true);
         ProcessPositiveResponse(SanctionDataProtocolVar."Transaction No.", SanctionDataProtocolVar.Type, SanctionDataProtocolVar."No.");
     end;
 
-    internal procedure ProcessNegativeResponse(var DataProtocolVar: Record "Sanction Data Protocol")
+    internal procedure ProcessNegativeResponse(var DataProtocolVar: Record "HISSanction Data Protocol")
     var
-        SanctionDataProtocolLoc: Record "Sanction Data Protocol";
+        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         RecRefLoc: RecordRef;
         FieldRefLoc: FieldRef;
         BlockedByValueLoc: Integer;
@@ -696,7 +696,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
     local procedure ProcessPositiveResponse(TransationNoPar: Code[20]; TypePar: Integer; NoPar: Code[20])
     var
-        SanctionDataProtocolLoc: Record "Sanction Data Protocol";
+        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         RecRefLoc: RecordRef;
         FieldRefLoc: FieldRef;
         FieldRefValueLoc: Integer;
@@ -773,7 +773,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     var
         TempEmailItemLoc: Record "Email Item" temporary;
         CompInfoLoc: Record "Company Information";
-        SanctionDataProtocolLoc: Record "Sanction Data Protocol";
+        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         FileMgtLoc: Codeunit "File Management";
         MailMgtLoc: Codeunit "Mail Management";
         TransferExtendedTextLoc: Codeunit "Transfer Extended Text";
@@ -800,7 +800,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                 TempEmailItemLoc.SetBodyText(BodyTextLoc);
             end;
             FileNameLoc := CopyStr(FileMgtLoc.ServerTempFileName('pdf'), 1, 250);
-            REPORT.SaveAsPdf(REPORT::"Zerberus Sanction Check Log", FileNameLoc, SanctionDataProtocolLoc);
+            REPORT.SaveAsPdf(REPORT::"HISZerberus Sanction Check Log", FileNameLoc, SanctionDataProtocolLoc);
             TempEmailItemLoc."Attachment File Path" := FileNameLoc;
             TempEmailItemLoc."Attachment Name" :=
               StrSubstNo(C_AttachmentName, SanctionDataProtocolLoc.FieldCaption("Transaction No."),
@@ -825,16 +825,16 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         CheckSetup;
         if SAPInterfaceSetup."Sanction check active" then begin
             SalesSetupLoc.Get;
-            if SalesSetupLoc."Check Mandatory Fields Cust." then begin
-                Rec."Blocked By" := Rec."Blocked By"::"Mandat. Fields & Sanction Check";
+            if SalesSetupLoc.KVSKBACheckMandatoryFieldsCust then begin
+                Rec."KVSKBABlockedBy" := Rec."KVSKBABlockedBy"::"Mandat. Fields & Sanction Check";
                 Rec.Blocked := Rec.Blocked::All;
             end else begin
-                Rec."Blocked By" := Rec."Blocked By"::"Sanction Check";
+                Rec."KVSKBABlockedBy" := Rec."KVSKBABlockedBy"::"Sanction Check";
                 Rec.Blocked := Rec.Blocked::All;
             end;
-            Rec."Sanction Check Status" := Rec."Sanction Check Status"::Pending;
+            Rec."HISSanction Check Status" := Rec."HISSanction Check Status"::Pending;
         end else begin
-            Rec."Skip Sanction Check" := true;
+            Rec."HISSkip Sanction Check" := true;
         end;
     end;
 
@@ -849,16 +849,16 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         CheckSetup;
         if SAPInterfaceSetup."Sanction check active" then begin
             PurchSetupLoc.Get;
-            if PurchSetupLoc."Check Mandatory Fields Vendor" then begin
-                Rec."Blocked By" := Rec."Blocked By"::"Mandat. Fields & Sanction Check";
+            if PurchSetupLoc.KVSKBACheckMandFieldsVendor then begin
+                Rec."KVSKBABlockedBy" := Rec."KVSKBABlockedBy"::"Mandat. Fields & Sanction Check";
                 Rec.Blocked := Rec.Blocked::All;
             end else begin
-                Rec."Blocked By" := Rec."Blocked By"::"Sanction Check";
+                Rec."KVSKBABlockedBy" := Rec."KVSKBABlockedBy"::"Sanction Check";
                 Rec.Blocked := Rec.Blocked::All;
             end;
-            Rec."Sanction Check Status" := Rec."Sanction Check Status"::Pending;
+            Rec."HISSanction Check Status" := Rec."HISSanction Check Status"::Pending;
         end else begin
-            Rec."Skip Sanction Check" := true;
+            Rec."HISSkip Sanction Check" := true;
         end;
     end;
 
@@ -886,7 +886,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
             if EditRecordPar then begin
                 CustVar.Blocked := CustVar.Blocked::All;
             end else begin
-                CustVar."Sanction Check Status" := CustVar."Sanction Check Status"::Pending;
+                CustVar."HISSanction Check Status" := CustVar."HISSanction Check Status"::Pending;
             end;
         end;
     end;
@@ -917,7 +917,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
             if EditRecordPar then begin
                 VendVar.Blocked := VendVar.Blocked::All;
             end else begin
-                VendVar."Sanction Check Status" := VendVar."Sanction Check Status"::Pending;
+                VendVar."HISSanction Check Status" := VendVar."HISSanction Check Status"::Pending;
             end;
         end;
     end;
@@ -928,7 +928,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
     local procedure CheckOpenEntriesWithJobQueue()
     var
-        SanctionDataProtocolLoc: Record "Sanction Data Protocol";
+        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         LastTransactionNoLoc: Code[20];
     begin
         if not CheckSetupForWebservice then begin
@@ -958,9 +958,9 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         end;
     end;
 
-    local procedure SkipSanctionCheckForSuspectRecord(var DataProtocolVar: Record "Sanction Data Protocol"): Boolean
+    local procedure SkipSanctionCheckForSuspectRecord(var DataProtocolVar: Record "HISSanction Data Protocol"): Boolean
     var
-        SanctionDataProtocolLoc: Record "Sanction Data Protocol";
+        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
     begin
         // Mail vom 20.05.19
         // Keine Sperrung wenn…
@@ -986,7 +986,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         exit(false);
     end;
 
-    local procedure CheckAddessSetHasChanged(SanctionDataProtocolPar: Record "Sanction Data Protocol"): Boolean
+    local procedure CheckAddessSetHasChanged(SanctionDataProtocolPar: Record "HISSanction Data Protocol"): Boolean
     var
         FieldNoToCheckLoc: array[50] of Integer;
         ILoc: Integer;
@@ -1063,8 +1063,8 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     begin
         //HIS043.dako++
         if (pCust.Blocked = pCust.Blocked::All) and
-           (pCust."Sanction Check Status" = pCust."Sanction Check Status"::Failed) and
-           (pCust."Blocked By" = pCust."Blocked By"::"Sanction Check")
+           (pCust."HISSanction Check Status" = pCust."HISSanction Check Status"::Failed) and
+           (pCust."KVSKBABlockedBy" = pCust."KVSKBABlockedBy"::"Sanction Check")
         then
             exit(true);
         exit(false);
@@ -1075,8 +1075,8 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     begin
         //HIS043.dako++
         if (pVend.Blocked = pVend.Blocked::All) and
-           (pVend."Sanction Check Status" = pVend."Sanction Check Status"::Failed) and
-           (pVend."Blocked By" = pVend."Blocked By"::"Sanction Check")
+           (pVend."HISSanction Check Status" = pVend."HISSanction Check Status"::Failed) and
+           (pVend."KVSKBABlockedBy" = pVend."KVSKBABlockedBy"::"Sanction Check")
         then
             exit(true);
         exit(false);

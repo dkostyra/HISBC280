@@ -1,8 +1,9 @@
+#pragma implicitwith disable
 page 50116 "HISSupplement Numbers"
 {
     Caption = 'Supplement Numbers';
     PageType = List;
-    SourceTable = "Supplement Number";
+    SourceTable = "HISSupplement Number";
 
     layout
     {
@@ -10,8 +11,8 @@ page 50116 "HISSupplement Numbers"
         {
             repeater(Group)
             {
-                field("Code"; Code) { }
-                field(Description; Description) { }
+                field("Code"; Rec.Code) { }
+                field(Description; Rec.Description) { }
             }
         }
     }
@@ -20,4 +21,6 @@ page 50116 "HISSupplement Numbers"
     {
     }
 }
+
+#pragma implicitwith restore
 

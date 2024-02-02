@@ -1,3 +1,5 @@
+#pragma implicitwith disable
+// ToDo : ECM File Plan integration, HitListByPart
 pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
 {
     // #1..76
@@ -21,32 +23,30 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
     {
         addafter("Payment Method Code")
         {
-            field("HISPosting Description"; "Posting Description")
+            field("HISPosting Description"; Rec."Posting Description")
             {
                 Description = 'HIS NEw';
                 Editable = false;
             }
+
+            // part(QueryPart; HitlistByPart)
+            // {
+            //     Caption = 'DMS-Documents';
+            //     Visible = false;
+            // }
         }
-        addafter(Commission)
-        {
-            part(QueryPart; HitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Visible = false;
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
     actions
     {
-        addafter("C&ommission Entries")
+        addafter(ActivityLog)
         {
             action("HISNew Audit")
             {
@@ -58,18 +58,15 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
                 trigger OnAction()
                 var
                     HisMgt: Codeunit "HIS Management";
-                    AuditMgt: Codeunit "Old Audit Management";
-                    NewAuditMgt: Codeunit "New Audit Management";
+                    NewAuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS140.DAKO++
                     //AuditMgt.CreateAudit(2 {Customer},"Sell-to Customer No.",6 {Posted Sales Invoice},"No.",'',"Document Date");
-                    NewAuditMgt.CreateAudit(2, "Sell-to Customer No.", 6, "No.", '', "Document Date", "Job No.");
+                    NewAuditMgt.CreateAudit(2, Rec."Sell-to Customer No.", 6, Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                     // HIS140.DAKO--
                 end;
             }
-        }
-        addafter(ActivityLog)
-        {
+
             action(HISEMailWithAttachment)
             {
                 Caption = 'E-Mail with Attachments';
@@ -93,98 +90,98 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+    //ECMManagementLoc: Codeunit "ECM Management";
 
     var
         _ECMGlobal_: Boolean;
-        [InDataSet]
+
         FilePlanActive: Boolean;
-        [InDataSet]
+
         QueryActive: Boolean;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        DocExchStatusStyle := GetDocExchStatusStyle;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        DocExchStatusStyle := GetDocExchStatusStyle;
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    DocExchStatusStyle := GetDocExchStatusStyle;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    DocExchStatusStyle := GetDocExchStatusStyle;
 
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnNextRecord".
-
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction();
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetSecurityFilterOnRespCenter;
-        CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        #4..12
-        SetRange("Advance Document Type","Advance Document Type"::" ");
-        FilterGroup(0);
-        // stop az01.mz
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..15
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Invoice Header",2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Invoice Header",1);
-        // STOP ECM001.stw
-        */
-        //end;
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetSecurityFilterOnRespCenter;
+    CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+
+    #4..12
+    SetRange("Advance Document Type","Advance Document Type"::" ");
+    FilterGroup(0);
+    // stop az01.mz
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..15
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Invoice Header",2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Invoice Header",1);
+    // STOP ECM001.stw
+    */
+    //end;
 
     local procedure _ECM_()
     begin
@@ -192,60 +189,63 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
 
     local procedure CreateEmailWithAttachments()
     var
-        CompanyInformation: Record "Company Information";
-        [RunOnClient]
-        "Query": DotNet Query;
-        [RunOnClient]
-        Archiving: DotNet IndexArchiving;
-        ECMBridge: Codeunit ECMBridge;
-        ClientSession: Text;
-        DocumentCount: Integer;
-        Parameters: Text;
-        ErrNoDocs: Label 'no matching documents found';
-        Index: Integer;
-        EMail: Codeunit "ECMBridge Mail";
-        Path: Text;
-        FileManagement: Codeunit "File Management";
-        Filename: Text;
-        Attachments: array[100] of Text;
+    // ToDo : ECM E-Mail
+    // CompanyInformation: Record "Company Information";
+    // [RunOnClient]
+    // "Query": DotNet Query;
+    // [RunOnClient]
+    // Archiving: DotNet IndexArchiving;
+    // ECMBridge: Codeunit HISECMBridge;
+    // ClientSession: Text;
+    // DocumentCount: Integer;
+    // Parameters: Text;
+    // ErrNoDocs: Label 'no matching documents found';
+    // Index: Integer;
+    // EMail: Codeunit "ECMBridge Mail";
+    // Path: Text;
+    // FileManagement: Codeunit "File Management";
+    // Filename: Text;
+    // Attachments: array[100] of Text;
     begin
-        ClientSession := ECMBridge.InitECMBridge();
-        Query := Query.Query(ClientSession);
-        Parameters := ECMBridge.PerformDefaultMapping(2, TableName, GetPosition(false));
-        Query.SetFieldValues(Parameters);
-        DocumentCount := Query.Search();
-        if DocumentCount <= 0 then
-            Error(ErrNoDocs);
+        // ClientSession := ECMBridge.InitECMBridge();
+        // Query := Query.Query(ClientSession);
+        // Parameters := ECMBridge.PerformDefaultMapping(2, TableName, GetPosition(false));
+        // Query.SetFieldValues(Parameters);
+        // DocumentCount := Query.Search();
+        // if DocumentCount <= 0 then
+        //     Error(ErrNoDocs);
 
-        CompanyInformation.Get;
+        // CompanyInformation.Get;
 
-        Archiving := Archiving.IndexArchiving(ClientSession);
-        Index := 0;
-        //Invoice is first in pdf file
-        repeat
-            if Query.GetValue('$Category') = 'PSA/Verkauf/Verkaufsrechnungen' then begin
-                Archiving.AddFileAsByteArray(Format(Index) + '-' + Query.FileName(0), Query.GetFileData(0));
-                Filename := Query.GetValue('GebuchteNr');
-                break;
-            end;
-        until Query.Next() = false;
-        //add all Attachments
-        Query.First();
-        repeat
-            if Query.GetValue('$Category') = 'PSA/Verkauf/Leistungsnachweise' then begin
-                Index += 1;
-                Archiving.AddFileAsByteArray(Format(Index) + '-' + Query.FileName(0), Query.GetFileData(0));
-            end;
-        until Query.Next() = false;
+        // Archiving := Archiving.IndexArchiving(ClientSession);
+        // Index := 0;
+        // //Invoice is first in pdf file
+        // repeat
+        //     if Query.GetValue('$Category') = 'PSA/Verkauf/Verkaufsrechnungen' then begin
+        //         Archiving.AddFileAsByteArray(Format(Index) + '-' + Query.FileName(0), Query.GetFileData(0));
+        //         Filename := Query.GetValue('GebuchteNr');
+        //         break;
+        //     end;
+        // until Query.Next() = false;
+        // //add all Attachments
+        // Query.First();
+        // repeat
+        //     if Query.GetValue('$Category') = 'PSA/Verkauf/Leistungsnachweise' then begin
+        //         Index += 1;
+        //         Archiving.AddFileAsByteArray(Format(Index) + '-' + Query.FileName(0), Query.GetFileData(0));
+        //     end;
+        // until Query.Next() = false;
 
-        Path := FileManagement.CreateClientTempSubDirectory();
-        Attachments[1] := FileManagement.CombinePath(Path, CompanyInformation.Name + ' - Rechnung ' + Filename + '.pdf');
-        Archiving.JoinFiles(Attachments[1]);
+        // Path := FileManagement.CreateClientTempSubDirectory();
+        // Attachments[1] := FileManagement.CombinePath(Path, CompanyInformation.Name + ' - Rechnung ' + Filename + '.pdf');
+        // Archiving.JoinFiles(Attachments[1]);
 
-        EMail.NewMessage('', '', '', '', Attachments, true);
+        // EMail.NewMessage('', '', '', '', Attachments, true);
 
-        FileManagement.DeleteClientFile(Attachments[1]);
-        FileManagement.DeleteClientDirectory(Path);
+        // FileManagement.DeleteClientFile(Attachments[1]);
+        // FileManagement.DeleteClientDirectory(Path);
     end;
 }
+
+#pragma implicitwith restore
 

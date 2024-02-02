@@ -13,9 +13,9 @@ codeunit 50069 "Ext. JobEvaluationJnlPost Line"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 5026215, 'OnAfterJobEvaluationJnlLinePost', '', false, false)]
-    local procedure UpdateJobDeactiviatedAfterJobEvaluationJnlLinePost(JobEvaluationJnlLinePar: Record "Job Evaluation Jnl Line"; JobEvaluationEntryPar: Record "Job Evaluation Entry")
+    local procedure UpdateJobDeactiviatedAfterJobEvaluationJnlLinePost(JobEvaluationJnlLinePar: Record "KVSPSAJob Evaluation Jnl Line"; JobEvaluationEntryPar: Record "KVSPSAJob Evaluation Entry")
     var
-        GLIntegrationCodeLoc: Record "G/L Integration Code";
+        GLIntegrationCodeLoc: Record "KVSPSAG/L Integration Code";
         JobLoc: Record Job;
     begin
         if JobEvaluationEntryPar."Evaluation Type" <> JobEvaluationEntryPar."Evaluation Type"::Deactivation then begin
@@ -26,17 +26,17 @@ codeunit 50069 "Ext. JobEvaluationJnlPost Line"
             exit;
         end;
 
-        if GLIntegrationCodeLoc."Evaluation after Cl. Invoice" then begin
+        if GLIntegrationCodeLoc."HISEvaluation after Cl. Invoice" then begin
             exit;
         end;
 
         JobEvaluationEntryPar.TestField("Job No.");
         JobLoc.Get(JobEvaluationEntryPar."Job No.");
-        if JobLoc."Deactivated with Cl. Invoice" then begin
+        if JobLoc."HISDeactivated with Cl Invoice" then begin
             exit;
         end;
 
-        JobLoc."Deactivated with Cl. Invoice" := true;
+        JobLoc."HISDeactivated with Cl Invoice" := true;
         JobLoc.Modify(false);
     end;
 }

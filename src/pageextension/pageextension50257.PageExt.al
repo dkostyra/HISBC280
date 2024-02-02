@@ -1,4 +1,4 @@
-pageextension 50257 HISpageextension50257 extends "PSA Job PSP-Header"
+pageextension 50257 HISpageextension50257 extends "KVSPSAJobPSPHeader"
 {
     // #1..28
     // 
@@ -11,19 +11,19 @@ pageextension 50257 HISpageextension50257 extends "PSA Job PSP-Header"
     //                         54           Forecast Entries - new Action
     actions
     {
-        addafter("Job Account Entries")
+        addafter(JobAccountEntries)
         {
             action(HISKVS_ForecastEntries)
             {
                 Caption = 'Job Forecast Entries';
                 Description = 'KVS New';
                 Image = Entries;
-                RunObject = Page "Job Forecast Entries";
-                RunPageLink = "Job No." = FIELD ("Job No.");
-                RunPageView = SORTING ("Job No.");
+                RunObject = Page "HISJob Forecast Entries";
+                RunPageLink = "Job No." = FIELD("Job No.");
+                RunPageView = SORTING("Job No.");
             }
         }
-        addafter("&Print")
+        addafter("Print")
         {
             group("Hörmann")
             {

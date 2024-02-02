@@ -1,58 +1,59 @@
+#pragma implicitwith disable
 pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
 {
     layout
     {
-        modify("TEEmployee.""Client Type""")
-        {
+        // modify("TEEmployee.""Client Type""")
+        // {
 
-            //Unsupported feature: Property Modification (Name) on ""TEEmployee.""Client Type"""(Control 1113400025)".
-
-
-            //Unsupported feature: Property Modification (SourceExpr) on ""TEEmployee.""Client Type"""(Control 1113400025)".
-
-            Visible = false;
-
-            //Unsupported feature: Property Insertion (ImplicitType) on ""TEEmployee.""Client Type"""(Control 1113400025)".
-
-        }
-        modify("Starting Day")
-        {
-            Visible = false;
-        }
-        modify(Period)
-        {
-            ToolTip = 'Date formula for calculating the start date of the accounting period. The calculation is based on the set up working date.';
-            CaptionClass = PeriodStartCaption;
-            Editable = PeriodEditable;
-        }
-
-        //Unsupported feature: Property Deletion (Importance) on ""Starting Day"(Control 61)".
+        //     //Unsupported feature: Property Modification (Name) on ""TEEmployee.""Client Type"""(Control 1113400025)".
 
 
-        //Unsupported feature: Code Insertion on "Period(Control 34)".
+        //     //Unsupported feature: Property Modification (SourceExpr) on ""TEEmployee.""Client Type"""(Control 1113400025)".
 
-        //trigger OnValidate()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        CurrPage.Update();
-        */
-        //end;
-        modify("Phase Code")
-        {
-            Visible = false;
-        }
-        modify("Task Code")
-        {
-            Visible = false;
-        }
-        modify("Job Task")
-        {
-            Visible = false;
-        }
+        //     Visible = false;
+
+        //     //Unsupported feature: Property Insertion (ImplicitType) on ""TEEmployee.""Client Type"""(Control 1113400025)".
+
+        // }
+        // modify("Starting Day")
+        // {
+        //     Visible = false;
+        // }
+        // modify(Period)
+        // {
+        //     ToolTip = 'Date formula for calculating the start date of the accounting period. The calculation is based on the set up working date.';
+        //     CaptionClass = PeriodStartCaption;
+        //     Editable = PeriodEditable;
+        // }
+
+        // //Unsupported feature: Property Deletion (Importance) on ""Starting Day"(Control 61)".
+
+
+        // //Unsupported feature: Code Insertion on "Period(Control 34)".
+
+        // //trigger OnValidate()
+        // //Parameters and return type have not been exported.
+        // //begin
+        // /*
+        // CurrPage.Update();
+        // */
+        // //end;
+        // modify("Phase Code")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Task Code")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Job Task")
+        // {
+        //     Visible = false;
+        // }
         addafter("Employee No. (Pay)")
         {
-            field("HISno transfer to payroll"; "no transfer to payroll")
+            field("HISno transfer to payroll"; Rec."no transfer to payroll")
             {
                 ApplicationArea = ALL;
                 ToolTip = 'For this employee, no data will be transferred to the payroll interface set in the travel-expenses-setup.';
@@ -60,14 +61,14 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
         }
         addafter("Job No.")
         {
-            field("HISJob Task"; "Job Task")
+            field("HISJob Task"; Rec."Job Task")
             {
                 ApplicationArea = ALL;
             }
         }
         addafter("Starting Day")
         {
-            field(HISNoPeriodDefault; NoPeriodDefault)
+            field(HISNoPeriodDefault; Rec.NoPeriodDefault)
             {
                 ApplicationArea = ALL;
                 Importance = Promoted;
@@ -75,13 +76,13 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
 
                 trigger OnValidate()
                 begin
-                    PeriodEditable := not NoPeriodDefault;
+                    PeriodEditable := not Rec.NoPeriodDefault;
                 end;
             }
         }
         addafter(Period)
         {
-            field(HISPeriodendFormula; PeriodendFormula)
+            field(HISPeriodendFormula; Rec.PeriodendFormula)
             {
                 ApplicationArea = ALL;
                 CaptionClass = PeriodEndCaption;
@@ -146,14 +147,14 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
         CurrPage.Update;
         */
         //end;
-        modify("&Update Masterdata")
-        {
-            Visible = false;
-        }
-        modify("&Time calc. employee")
-        {
-            Visible = false;
-        }
+        // modify("&Update Masterdata")
+        // {
+        //     Visible = false;
+        // }
+        // modify("&Time calc. employee")
+        // {
+        //     Visible = false;
+        // }
     }
 
 
@@ -173,39 +174,41 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
         PeriodEndCaption: Text;
 
 
-        //Unsupported feature: Code Insertion on "OnAfterGetRecord".
+    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //begin
-        /*
-        PeriodStartCaption := Rec.GetPeriodStartCaption();
-        PeriodEndCaption := Rec.GetPeriodEndCaption();
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //begin
+    /*
+    PeriodStartCaption := Rec.GetPeriodStartCaption();
+    PeriodEndCaption := Rec.GetPeriodEndCaption();
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Modification on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        //Returncode Warranty
-        //1 no filter
-        //2 Employee
-        #4..82
-        end;
-        Neukalkulation := true;
-        //CER7.12.142.02 - HKN - END
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..85
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    //Returncode Warranty
+    //1 no filter
+    //2 Employee
+    #4..82
+    end;
+    Neukalkulation := true;
+    //CER7.12.142.02 - HKN - END
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..85
 
-        PeriodEditable := not NoPeriodDefault;
-        */
-        //end;
+    PeriodEditable := not NoPeriodDefault;
+    */
+    //end;
 }
+
+#pragma implicitwith restore
 

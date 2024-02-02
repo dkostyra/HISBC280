@@ -14,15 +14,15 @@ report 50511 "Update Blocked on finish. Jobs"
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING("No.") WHERE("Final Invoice Created" = CONST(true), "Closing Invoice created" = CONST(false));
+            DataItemTableView = SORTING("No.") WHERE("HISFinal Invoice Created" = CONST(true), "KVSPSAClosing Invoice created" = CONST(false));
 
             trigger OnAfterGetRecord()
             begin
-                if (Today > "Postings Allowed Until") and
-                   ("Blocked (User)" <> "Blocked (User)"::All)
+                if (Today > "HISPostings Allowed Until") and
+                   ("KVSPSABlocked (User)" <> "KVSPSABlocked (User)"::All)
                 then begin
                     if not (true in [PurchLinesExist("No."), TravelAccountExist("No.")]) then begin
-                        "Blocked (User)" := "Blocked (User)"::All;
+                        "KVSPSABlocked (User)" := "KVSPSABlocked (User)"::All;
                         Modify(false);
                     end;
                 end;
@@ -30,7 +30,7 @@ report 50511 "Update Blocked on finish. Jobs"
 
             trigger OnPreDataItem()
             begin
-                SetFilter("Postings Allowed Until", '<>%1', 0D);
+                SetFilter("HISPostings Allowed Until", '<>%1', 0D);
             end;
         }
     }
@@ -68,7 +68,7 @@ report 50511 "Update Blocked on finish. Jobs"
     begin
         CRKAccountLoc.Reset;
         CRKAccountLoc.SetRange("Job No./ Customer", JobNoPar);
-        CRKAccountLoc.SetRange("Account State", CRKAccountLoc."Account State"::Entry, CRKAccountLoc."Account State"::HISFinishEntry);
+        CRKAccountLoc.SetRange("Account State", CRKAccountLoc."Account State"::Entry, CRKAccountLoc."Account State"::"Finish Entry");
         exit(not CRKAccountLoc.IsEmpty);
     end;
 }

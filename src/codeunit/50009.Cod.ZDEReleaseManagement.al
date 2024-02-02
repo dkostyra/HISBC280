@@ -1,3 +1,5 @@
+/*
+// ToDo : ZDE Release Mgt,
 codeunit 50009 "HISZDE Release Management"
 {
     // ---------------------------------------------------------------
@@ -14,16 +16,16 @@ codeunit 50009 "HISZDE Release Management"
     end;
 
     var
-        TempVisionSetupVol3T: Record "TempVision Setup Vol.3/T";
+        TempVisionSetupVol3T: Record TempVisionSetupVol3TVX;
         PostingNotApprovedErr: Label 'Time posting on a Sunday or holiday without approval is not allowed. Please make a request via soft terminal!';
         NoTimeAccountFoundErr: Label 'No approval account was found.  This is required for the activated vacation approval.';
         AccountClassInvalidErr: Label '%1 muss in %2, für eine aktivierte Feiertagsgenehmigung, einen Wert enthalten.';
 
     [EventSubscriber(ObjectType::Codeunit, 5026223, 'OnBeforeCode', '', false, false)]
-    local procedure ReleaseZDECardOnBeforePost(var ZDEHeaderVar: Record "ZDE-Header"; var NoMessagesVar: Boolean)
+    local procedure ReleaseZDECardOnBeforePost(var ZDEHeaderVar: Record "KVSPSAZDE-Header"; var NoMessagesVar: Boolean)
     var
-        ReleaseZDECardLoc: Codeunit "Release ZDE Card";
-        TimeCheckSetupLoc: Record "Time Check Setup";
+        ReleaseZDECardLoc: Codeunit "KVSPSARelease ZDE Card";
+        TimeCheckSetupLoc: Record "HISTime Check Setup";
     begin
         if ZDEHeaderVar.IsTemporary then
             exit;
@@ -37,7 +39,7 @@ codeunit 50009 "HISZDE Release Management"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 5026225, 'OnBeforeReleaseZDEHeader', '', false, false)]
-    local procedure CheckZDEApprovalOnBeforeReleaseZDECard(var ZDEHeaderVar: Record "ZDE-Header")
+    local procedure CheckZDEApprovalOnBeforeReleaseZDECard(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
     begin
         if ZDEHeaderVar.IsTemporary then
             exit;
@@ -70,7 +72,7 @@ codeunit 50009 "HISZDE Release Management"
         ResourcesSetupLoc.Get;
 
         DateLoc.Get(DateLoc."Period Type"::Date, PostingDatePar);
-        if (CalendarMgtLoc.CheckCustomizedDateStatus(0, '', '', ResourcesSetupLoc."Base Calendar Code", PostingDatePar, TempText)) and
+        if (CalendarMgtLoc.CheckCustomizedDateStatus(0, '', '', ResourcesSetupLoc."KVSPSABase Calendar Code", PostingDatePar, TempText)) and
            (DateLoc."Period No." <> 6) // Saturday
         then
             exit(true);
@@ -79,16 +81,16 @@ codeunit 50009 "HISZDE Release Management"
 
     local procedure CheckTimeEntry(PostingDatePar: Date; ResourceNoPar: Code[20])
     var
-        EmployeeFieldLineLoc: Record "Employee Field Line/T";
+        EmployeeFieldLineLoc: Record EmployeeFieldLineTVX;
         UserSetupLoc: Record "User Setup";
-        EmployeeLoc: Record "Employee/T";
-        TimeAccountLoc: Record "Time Account/T";
+        EmployeeLoc: Record "EmployeeTVX";
+        TimeAccountLoc: Record TimeAccountTVX;
         FoundLoc: Boolean;
     begin
         FoundLoc := false;
 
         // Find User and tempvision employee
-        UserSetupLoc.SetRange("Resource No.", ResourceNoPar);
+        UserSetupLoc.SetRange("KVSPSAResource No.", ResourceNoPar);
         UserSetupLoc.FindFirst;
         EmployeeLoc.SetRange("Employee User ID", UserSetupLoc."User ID");
         EmployeeLoc.FindFirst;
@@ -114,21 +116,21 @@ codeunit 50009 "HISZDE Release Management"
     end;
 
     [EventSubscriber(ObjectType::Table, 5026243, 'OnAfterModifyEvent', '', false, false)]
-    internal procedure Sub_T5026243_OnAfterModify(var Rec: Record "ZDE-Line"; var xRec: Record "ZDE-Line"; RunTrigger: Boolean)
+    internal procedure Sub_T5026243_OnAfterModify(var Rec: Record "KVSPSAZDE-Line"; var xRec: Record "KVSPSAZDE-Line"; RunTrigger: Boolean)
     begin
         CalcZDEHEaderBreakTime(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, 5026243, 'OnAfterDeleteEvent', '', false, false)]
-    internal procedure Sub_T5026243_OnAfterDelete(var Rec: Record "ZDE-Line"; RunTrigger: Boolean)
+    internal procedure Sub_T5026243_OnAfterDelete(var Rec: Record "KVSPSAZDE-Line"; RunTrigger: Boolean)
     begin
         CalcZDEHEaderBreakTime(Rec);
     end;
 
-    local procedure CalcZDEHEaderBreakTime(ZDELinePar: Record "ZDE-Line")
+    local procedure CalcZDEHEaderBreakTime(ZDELinePar: Record "KVSPSAZDE-Line")
     var
-        ZDEHeaderLoc: Record "ZDE-Header";
-        ZDELineLoc: Record "ZDE-Line";
+        ZDEHeaderLoc: Record "KVSPSAZDE-Header";
+        ZDELineLoc: Record "KVSPSAZDE-Line";
     begin
         ZDEHeaderLoc.SetRange("No.", ZDELinePar."ZDE No.");
         ZDEHeaderLoc.SetRange(Date, ZDELinePar.Date);
@@ -158,4 +160,4 @@ codeunit 50009 "HISZDE Release Management"
         end;
     end;
 }
-
+*/

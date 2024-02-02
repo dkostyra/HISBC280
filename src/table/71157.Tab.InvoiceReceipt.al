@@ -21,7 +21,7 @@ table 71157 "HISInvoice Receipt"
     // 001 2021-09-09  stw     1593         Fixes for BC14 (No. Series, Posting Group Length, USer ID)
 
     Caption = 'Invoice Receipt';
-    LookupPageID = "Invoice Receipt List";
+    LookupPageID = "HISInvoice Receipt List";
 
     fields
     {
@@ -470,7 +470,7 @@ table 71157 "HISInvoice Receipt"
         SalesPerson: Record "Salesperson/Purchaser";
         VATPostSetup: Record "VAT Posting Setup";
         GenBusPostingGrp: Record "Gen. Business Posting Group";
-        InvReceipt: Record "Invoice Receipt";
+        InvReceipt: Record "HISInvoice Receipt";
         C_GL001: Label 'You can not make any modifications if the %1 is %2.';
         C_GL002: Label 'Contact %1 %2 is related to a different company than vendor %3.';
         C_GL003: Label 'Contact %1 %2 is not related to vendor %3.';
@@ -532,7 +532,7 @@ table 71157 "HISInvoice Receipt"
 
     local procedure CheckExternalDocNo()
     var
-        invrcpt: Record "Invoice Receipt";
+        invrcpt: Record "HISInvoice Receipt";
     begin
         // Lokale Funktion, prüft, ob ext. Belegnr. bereits vorhandne ist.
         // Start GL02.sst

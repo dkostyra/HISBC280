@@ -17,8 +17,8 @@ table 50601 "HISJob Forecast Entry"
     //                         195          New Field 90000 "Job No. Filter" Code20
 
     Caption = 'Job Forecast Entry';
-    DrillDownPageID = "Job Forecast Entries";
-    LookupPageID = "Job Forecast Entries";
+    DrillDownPageID = "HISJob Forecast Entries";
+    LookupPageID = "HISJob Forecast Entries";
 
     fields
     {
@@ -121,7 +121,7 @@ table 50601 "HISJob Forecast Entry"
             Caption = 'Administration Overhead (LCY)';
             Editable = false;
         }
-        field(63; "Sales Overhead (LCY)"; Decimal)
+        field(63; "HISSales Overhead (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -197,7 +197,7 @@ table 50601 "HISJob Forecast Entry"
         }
         field(90000; "Job No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Job Forecast Entry"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = Lookup("HISJob Forecast Entry"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Editable = false;
             FieldClass = FlowField;
@@ -213,7 +213,7 @@ table 50601 "HISJob Forecast Entry"
         key(Key2; "Job No.", "Job Account No.", "Latest Version")
         {
             MaintainSQLIndex = false;
-            SumIndexFields = "Total EAC", "Overhead Level 1 (LCY)", "Overhead Level 2 (LCY)", "Administration Overhead (LCY)", "Sales Overhead (LCY)", "Risk Overhead (LCY)", "Interest Overhead (LCY)", "Total Cost with Overhead (LCY)";
+            SumIndexFields = "Total EAC", "Overhead Level 1 (LCY)", "Overhead Level 2 (LCY)", "Administration Overhead (LCY)", "HISSales Overhead (LCY)", "Risk Overhead (LCY)", "Interest Overhead (LCY)", "Total Cost with Overhead (LCY)";
         }
         key(Key3; "Job No.", "Sales Job Account No.", "Latest Version")
         {
@@ -244,7 +244,7 @@ table 50601 "HISJob Forecast Entry"
         ResourceLoc: Record Resource;
         ItemLoc: Record Item;
         WorkPackageLoc: Record "KVSPSAWork Package";
-        ExtWorkPackageLoc: Codeunit "Ext. Work Package";
+        ExtWorkPackageLoc: Codeunit "HISExt. Work Package";
     begin
         if "No." = '' then begin
             exit;

@@ -6,7 +6,7 @@ report 50064 "HISEquipment Handover Protocol"
 
     dataset
     {
-        dataitem(Equipment; Equipment)
+        dataitem(Equipment; HISEquipment)
         {
             CalcFields = "Vendor Name";
             column(Eq_ID; Equipment."Equipment No.")
@@ -88,13 +88,13 @@ report 50064 "HISEquipment Handover Protocol"
                     column(FooterText_Left4; DocTextTranslation."Footer Text Left 4")
                     {
                     }
-                    column(FooterText_Left5; DocTextTranslation."Footer Text Left 5")
+                    column(FooterText_Left5; DocTextTranslation."HISFooter Text Left 5")
                     {
                     }
-                    column(FooterText_Left6; DocTextTranslation."Footer Text Left 6")
+                    column(FooterText_Left6; DocTextTranslation."HISFooter Text Left 6")
                     {
                     }
-                    column(FooterText_Left7; DocTextTranslation."Footer Text Left 7")
+                    column(FooterText_Left7; DocTextTranslation."HISFooter Text Left 7")
                     {
                     }
                     column(FooterText_Right1; DocTextTranslation."Footer Text Right 1")
@@ -109,13 +109,13 @@ report 50064 "HISEquipment Handover Protocol"
                     column(FooterText_Right4; DocTextTranslation."Footer Text Right 4")
                     {
                     }
-                    column(FooterText_Right5; DocTextTranslation."Footer Text Right 5")
+                    column(FooterText_Right5; DocTextTranslation."HISFooter Text Right 5")
                     {
                     }
-                    column(FooterText_Right6; DocTextTranslation."Footer Text Right 6")
+                    column(FooterText_Right6; DocTextTranslation."HISFooter Text Right 6")
                     {
                     }
-                    column(FooterText_Right7; DocTextTranslation."Footer Text Right 7")
+                    column(FooterText_Right7; DocTextTranslation."HISFooter Text Right 7")
                     {
                     }
                     column(Eq_Picture; Equipment.Picture)
@@ -141,7 +141,7 @@ report 50064 "HISEquipment Handover Protocol"
                         {
                         }
                     }
-                    dataitem("Equipment Spare Part"; "Equipment Spare Part")
+                    dataitem("Equipment Spare Part"; "HISEquipment Spare Part")
                     {
                         DataItemLink = "No." = FIELD("Equipment No.");
                         DataItemLinkReference = Equipment;
@@ -156,7 +156,7 @@ report 50064 "HISEquipment Handover Protocol"
                         {
                         }
                     }
-                    dataitem("Equipment Check Entry"; "Equipment Check Entry")
+                    dataitem("Equipment Check Entry"; "HISEquipment Check Entry")
                     {
                         DataItemLink = "Equipment No." = FIELD("Equipment No.");
                         DataItemLinkReference = Equipment;
@@ -252,7 +252,7 @@ report 50064 "HISEquipment Handover Protocol"
 
     var
         CompanyInfo: Record "Company Information";
-        DocTextTranslation: Record "Document Text Translation";
+        DocTextTranslation: Record KVSKBADocumentTextTranslation;
         ContinuedCaptionLbl: Label 'Continued';
         NoOfCopies: Integer;
         NoOfLoops: Integer;

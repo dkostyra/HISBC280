@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50130 HISpageextension50130 extends "Responsibility Center List"
 {
     // ---------------------------------------------------------------
@@ -17,22 +18,22 @@ pageextension 50130 HISpageextension50130 extends "Responsibility Center List"
     {
         addafter("Location Code")
         {
-            field("HISName 2"; "Name 2")
+            field("HISName 2"; Rec."Name 2")
             {
                 Description = 'HIS';
                 Visible = false;
             }
-            field("HISName 3"; "Name 3")
+            // field("HISName 3"; "Name 3")
+            // {
+            //     Description = 'HIS';
+            //     Visible = false;
+            // }
+            field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
             {
                 Description = 'HIS';
                 Visible = false;
             }
-            field("HISGlobal Dimension 1 Code"; "Global Dimension 1 Code")
-            {
-                Description = 'HIS';
-                Visible = false;
-            }
-            field("HISGlobal Dimension 2 Code"; "Global Dimension 2 Code")
+            field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 Description = 'HIS';
                 Visible = false;
@@ -54,12 +55,14 @@ pageextension 50130 HISpageextension50130 extends "Responsibility Center List"
                     Image = LineDiscount;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
-                    RunObject = Page "Addition Rates";
-                    RunPageLink = "Responsibility Center" = FIELD (Code);
-                    RunPageView = SORTING ("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
+                    RunObject = Page "HISAddition Rates";
+                    RunPageLink = "Responsibility Center" = FIELD(Code);
+                    RunPageView = SORTING("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
                 }
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

@@ -108,7 +108,7 @@ tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
             Caption = 'Ship-to Customer Address Code';
             DataClassification = ToBeClassified;
             Description = 'HIS135';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Ship-to Customer No."));
+            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("HISShip-to Customer No."));
 
             trigger OnValidate()
             var
@@ -134,7 +134,7 @@ tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
             Caption = 'Ship-to Vendor Address Code';
             DataClassification = ToBeClassified;
             Description = 'HIS135';
-            TableRelation = "Order Address".Code WHERE("Vendor No." = FIELD("Ship-to Vendor No."));
+            TableRelation = "Order Address".Code WHERE("Vendor No." = FIELD("HISShip-to Vendor No."));
 
             trigger OnValidate()
             var

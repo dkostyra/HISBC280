@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50044 HISpageextension50044 extends "Purch. Cr. Memo Subform"
 {
     // #1..67
@@ -20,42 +21,43 @@ pageextension 50044 HISpageextension50044 extends "Purch. Cr. Memo Subform"
     {
         addafter(ShortcutDimCode8)
         {
-            field("HISGen. Prod. Posting Group"; "Gen. Prod. Posting Group")
+            // field("HISGen. Prod. Posting Group"; "Gen. Prod. Posting Group")
+            // {
+            //     Description = 'HIS New';
+            // }
+            field("HISPurch. Account"; Rec."HISPurch. Account")
             {
                 Description = 'HIS New';
             }
-            field("HISPurch. Account"; "Purch. Account")
-            {
-                Description = 'HIS New';
-            }
-        }
-        addafter("After Text")
-        {
-            field(HISAdvance; Advance)
+
+            field(HISAdvance; Rec.KVSADVAdvance)
             {
                 Editable = false;
                 Visible = false;
             }
-            field("HISAdvance Document Type"; "Advance Document Type")
+            field("HISAdvance Document Type"; Rec."KVSADVAdvance Document Type")
             {
                 Editable = false;
                 Visible = false;
             }
-            field("HISAdv. Source Type"; "Adv. Source Type")
-            {
-                Editable = false;
-                Visible = false;
-            }
-            field("HISAdv. Source No."; "Adv. Source No.")
-            {
-                Editable = false;
-                Visible = false;
-            }
-            field("HISEntry No. Planning Entry"; "Entry No. Planning Entry")
+            // field("HISAdv. Source Type"; "Adv. Source Type")
+            // {
+            //     Editable = false;
+            //     Visible = false;
+            // }
+            // field("HISAdv. Source No."; "Adv. Source No.")
+            // {
+            //     Editable = false;
+            //     Visible = false;
+            // }
+
+            field("HISEntry No. Planning Entry"; Rec."KVSADVEntry No. Planning Entry")
             {
                 Visible = false;
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

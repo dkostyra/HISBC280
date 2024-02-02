@@ -1,4 +1,4 @@
-tableextension 50132 HIStableextension50132 extends "Job Budget Calc Defaults"
+tableextension 50132 HIStableextension50132 extends "KVSPSAJob Budget Calc Defaults"
 {
     // #1..8
     // 
@@ -12,7 +12,7 @@ tableextension 50132 HIStableextension50132 extends "Job Budget Calc Defaults"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Job Budget Calc Defaults"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("KVSPSAJob Budget Calc Defaults"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

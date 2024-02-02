@@ -1,13 +1,5 @@
 codeunit 50204 "HISSAP Execute Import HR Data"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     134          Created
-
-
     trigger OnRun()
     begin
     end;
@@ -15,7 +7,7 @@ codeunit 50204 "HISSAP Execute Import HR Data"
     var
         C_XMLError: Label 'The imported XML structure could not be transfered.';
 
-    procedure RunImport(var AccUnitPar: Code[10]; var ImportHRCockpitDataVar: XMLport "Import HR Cockpit Data"): Boolean
+    procedure RunImport(var AccUnitPar: Code[10]; var ImportHRCockpitDataVar: XMLport "HISImport HR Cockpit Data"): Boolean
     var
         SAPIncomingHRCockpitDataLoc: Codeunit "SAP Incoming HR Cockpit Data";
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
@@ -32,8 +24,8 @@ codeunit 50204 "HISSAP Execute Import HR Data"
             end;
         end;
         UserSetupLoc.Get(UserId);
-        if not UserSetupLoc."SAP Interface Administrator" then begin
-            UserSetupLoc.TestField("SAP Interface Administrator", true);
+        if not UserSetupLoc."HISSAP Interface Administrator" then begin
+            UserSetupLoc.TestField("HISSAP Interface Administrator", true);
             exit(false);
         end;
 

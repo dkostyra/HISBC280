@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
 {
     // #1..47
@@ -26,7 +27,7 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
     {
         addafter(Status)
         {
-            field("HISPosting Description"; "Posting Description")
+            field("HISPosting Description"; Rec."Posting Description")
             {
                 Description = 'HIS New';
             }
@@ -37,33 +38,33 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
             {
                 Caption = 'Workflow';
                 Description = 'HIS';
-                field("HISaWF - Project No."; "aWF - Project No.")
+                field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
                     Description = 'HIS';
                     Editable = false;
                 }
-                field("HISaWF - Responsibility Center"; "aWF - Responsibility Center")
+                field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
                     Description = 'HIS';
                     Editable = false;
                 }
-                field("HISaWF Amount"; "aWF Amount")
+                field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
                     Description = 'HIS';
                 }
-                field("HISaWF Status Code"; "aWF Status Code")
+                field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
                     Description = 'HIS';
                 }
-                field("HISaWF Status Name"; "aWF Status Name")
+                field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
                     Description = 'HIS';
                 }
-                field("HISaWF Work Package Code"; "aWF Work Package Code")
+                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
                     Description = 'HIS';
                 }
-                field("HISaWF Part Project Leader"; "aWF Part Project Leader")
+                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
                     Description = 'HIS';
                 }
@@ -71,23 +72,23 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
         }
         addafter("Interaction Exist")
         {
-            field("HISCreated by"; "Created by")
+            field("HISCreated by"; Rec."HISCreated by")
             {
                 Description = 'HIS New';
             }
-            field("HISCreated on"; "Created on")
+            field("HISCreated on"; Rec."HISCreated on")
             {
                 Description = 'HIS New';
             }
-            field("HISChanged by"; "Changed by")
+            field("HISChanged by"; Rec."HISChanged by")
             {
                 Description = 'HIS New';
             }
-            field("HISChanged on"; "Changed on")
+            field("HISChanged on"; Rec."HISChanged on")
             {
                 Description = 'HIS New';
             }
-            part(QueryPart; HitlistByPart)
+            part(QueryPart; HISHitlistByPart)
             {
                 Caption = 'DMS-Documents';
                 Description = 'ECM';
@@ -96,7 +97,7 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
         }
         addafter(Control1905767507)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -106,88 +107,88 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         _ECM_: Boolean;
-        [InDataSet]
+
         FilePlanActive: Boolean;
-        [InDataSet]
+
         QueryActive: Boolean;
 
 
-        //Unsupported feature: Code Insertion on "OnAfterGetRecord".
+    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //begin
-        /*
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnNextRecord".
-
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger OnAfterGetRecord()
+    //begin
+    /*
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction();
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        IsBuyFromCountyVisible := FormatAddress.UseCounty("Buy-from Country/Region Code");
-        IsPayToCountyVisible := FormatAddress.UseCounty("Pay-to Country/Region Code");
-        IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..3
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header Archive",2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header Archive",1);
-        // STOP ECM001.stw
-        // HIS.DAKO++
-        SetVendorFilter;
-        // HIS.DAKO--
-        */
-        //end;
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    IsBuyFromCountyVisible := FormatAddress.UseCounty("Buy-from Country/Region Code");
+    IsPayToCountyVisible := FormatAddress.UseCounty("Pay-to Country/Region Code");
+    IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..3
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header Archive",2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header Archive",1);
+    // STOP ECM001.stw
+    // HIS.DAKO++
+    SetVendorFilter;
+    // HIS.DAKO--
+    */
+    //end;
 
     local procedure _HISFct_()
     begin
@@ -199,14 +200,16 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

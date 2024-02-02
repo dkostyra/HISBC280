@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50011 HISpageextension50011 extends "Vendor Card"
 {
     // #1..135
@@ -22,24 +23,25 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
     // 005 HIS     2023-05-09  DAKO                  New Fields "OPP Advise..."
     // 006 HIS     2023-06-21  DAKO                  New Function "CalcNoOfAgreements"
     layout
-    {
-        addafter("Status Checking Mand. Fields")
+    {   // ToDo : Sanction Check Fields
+        // addafter(Blocked)
+        // {
+        //     field("HISSanction Check Status"; Rec."Sanction Check Status")
+        //     {
+        //     }
+        // }
+
+        addafter(Blocked)
         {
-            field("HISSanction Check Status"; "Sanction Check Status")
-            {
-            }
-        }
-        addafter(NoOfDocuments)
-        {
-            field("HISNo. of Attributes"; "No. of Attributes")
+            field("HISNo. of Attributes"; Rec."HISNo. of Attributes")
             {
                 Description = 'HIS';
             }
-            field("HISAudit Result"; "Audit Result")
+            field("HISAudit Result"; Rec."HISAudit Result")
             {
                 Description = 'HIS';
             }
-            field("HISOptional Audit Result"; "Optional Audit Result")
+            field("HISOptional Audit Result"; Rec."HISOptional Audit Result")
             {
             }
             field(HISCalcNoOfAgreements; CalcNoOfAgreements)
@@ -50,51 +52,52 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
 
                 trigger OnLookup(var Text: Text): Boolean
                 var
-                    pOutlAgree: Page "Outline Agreements";
-                    rOutlAgree: Record "Outline Agreement";
+                    pOutlAgree: Page "HISOutline Agreements";
+                    rOutlAgree: Record "HISOutline Agreement";
                 begin
                     rOutlAgree.SetRange("Agreement Partner Type", rOutlAgree."Agreement Partner Type"::Vendor);
-                    rOutlAgree.SetRange("Customer No.", "No.");
+                    rOutlAgree.SetRange("Customer No.", Rec."No.");
                     rOutlAgree.SetFilter("Ending Date", '>%1|%2', WorkDate, 0D);
                     pOutlAgree.SetTableView(rOutlAgree);
                     pOutlAgree.RunModal;
                 end;
             }
         }
-        addafter("Bonus Group Code")
+        addafter(General)
         {
-            field("HISMin. Order Value"; "Min. Order Value")
+            field("HISMin. Order Value"; Rec."HISMin. Order Value")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Creditor No.")
         {
-            field("HISOPP Advice Shipping Type"; "OPP Advice Shipping Type")
+            field("HISOPP Advice Shipping Type"; Rec."OPP Advice Shipping Type")
             {
             }
-            field("HISOPP Advice Shipping Address"; "OPP Advice Shipping Address")
+            field("HISOPP Advice Shipping Address"; Rec."OPP Advice Shipping Address")
             {
             }
         }
-        addafter(QME)
-        {
-            part(QueryPart; HitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-                Visible = true;
-            }
-        }
+        // ToDo : ECM File Plan Integration
+        // addafter(Control1905767507)
+        // {
+        //     part(QueryPart; HISHitlistByPart)
+        //     {
+        //         Caption = 'DMS-Documents';
+        //         Description = 'ECM';
+        //         Visible = false;
+        //     }
+        // }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //         Visible = true;
+        //     }
+        // }
     }
     actions
     {
@@ -108,11 +111,11 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
 
                 trigger OnAction()
                 var
-                    AuditMgt: Codeunit "New Audit Management";
+                    AuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS140.DAKO++
                     //AuditMgt.CreateAudit(1 {Vendor},"No.",0 {},'','',0D);
-                    AuditMgt.CreateAudit(1, "No.", 0, '', '', WorkDate, '');
+                    AuditMgt.CreateAudit(1, Rec."No.", 0, '', '', WorkDate, '');
                     // HIS140.DAKO--
                 end;
             }
@@ -122,159 +125,158 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
 
                 trigger OnAction()
                 var
-                    AuditMgt: Codeunit "New Audit Management";
+                    AuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS.DAKO++
-                    AuditMgt.CreateSequence(1, "No.");
+                    AuditMgt.CreateSequence(1, Rec."No.");
                     // HIS.DAKO--
                 end;
             }
         }
-        addafter("Incoming Documents")
-        {
-            group(HISDMS)
-            {
-                Caption = 'DMS';
-                action(HISECMCreateBarcode)
-                {
-                    Caption = '&Barcode flag';
-                    Image = BarCode;
-                    Promoted = true;
-                    PromotedCategory = Process;
+        // ToDo : ECMBridge CreateBarcode
+        // addafter("Incoming Documents")
+        // {
+        //     group(HISDMS)
+        //     {
+        //         Caption = 'DMS';
+        //         action(HISECMCreateBarcode)
+        //         {
+        //             Caption = '&Barcode flag';
+        //             Image = BarCode;
+        //             Promoted = true;
+        //             PromotedCategory = Process;
 
-                    trigger OnAction()
-                    var
-                        _ECM_: Boolean;
-                        ECMSetup: Record "ECMBridge Setup";
-                        ECMManagementLoc: Codeunit "ECM Management";
-                    begin
-                        // START ECM001.stw
-                        ECMSetup.Get;
-                        ECMManagementLoc.CreateBarcodeFlagIncDoc('', TableName, GetPosition(false), ECMSetup.FieldMapVendorBarFlag);
-                        // STOP ECM001.stw
-                    end;
-                }
-            }
-        }
+        //             trigger OnAction()
+        //             var
+        //                 _ECM_: Boolean;
+        //                 ECMSetup: Record "ECMBridge Setup";
+        //                 ECMManagementLoc: Codeunit "HISECM Management";
+        //             begin
+        //                 // START ECM001.stw
+        //                 ECMSetup.Get;
+        //                 ECMManagementLoc.CreateBarcodeFlagIncDoc('', Rec.TableName, Rec.GetPosition(false), ECMSetup.FieldMapVendorBarFlag);
+        //                 // STOP ECM001.stw
+        //             end;
+        //         }
+        //     }
+        // }
     }
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         _ECM_: Boolean;
-        [InDataSet]
         FilePlanActive: Boolean;
-        [InDataSet]
         QueryActive: Boolean;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        ActivateFields;
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    ActivateFields;
 
-        // start KFW027.wme
-        CurrPage.Editable := Maintenance <> Maintenance::"Maintenance Completed";
-        // stop KFW027.wme
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..5
+    // start KFW027.wme
+    CurrPage.Editable := Maintenance <> Maintenance::"Maintenance Completed";
+    // stop KFW027.wme
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..5
 
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnModifyRecord".
-
-        //trigger OnModifyRecord(): Boolean
-        //begin
-        /*
-        // START ECM001.stw
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction;
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnNextRecord".
+    //Unsupported feature: Code Insertion on "OnModifyRecord".
 
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger OnModifyRecord(): Boolean
+    //begin
+    /*
+    // START ECM001.stw
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction;
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction();
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        ActivateFields;
-        IsOfficeAddin := OfficeMgt.IsAvailable;
-        SetNoFieldVisible;
-        #4..8
-        // start zpe-002.mkl
-        CallsVisible := ModuleMgtZPE.CallsVisible;
-        // stop zpe-002.mkl
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..11
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Vendor,2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::Vendor,1);
-        // STOP ECM001.stw
 
-        // HIS.DAKO++
-        SetVendorFilter;
-        // HIS.DAKO--
-        */
-        //end;
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    ActivateFields;
+    IsOfficeAddin := OfficeMgt.IsAvailable;
+    SetNoFieldVisible;
+    #4..8
+    // start zpe-002.mkl
+    CallsVisible := ModuleMgtZPE.CallsVisible;
+    // stop zpe-002.mkl
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..11
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Vendor,2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::Vendor,1);
+    // STOP ECM001.stw
+
+    // HIS.DAKO++
+    SetVendorFilter;
+    // HIS.DAKO--
+    */
+    //end;
 
     local procedure _HISFct_()
     begin
@@ -287,27 +289,29 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
     begin
         // HIS.DAKO++
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
         // HIS.DAKO--
     end;
 
     local procedure CalcNoOfAgreements(): Integer
     var
-        rOutlAgree: Record "Outline Agreement";
+        rOutlAgree: Record "HISOutline Agreement";
     begin
         // HIS.DAKO++
         rOutlAgree.SetRange("Agreement Partner Type", rOutlAgree."Agreement Partner Type"::Vendor);
-        rOutlAgree.SetRange("Customer No.", "No.");
+        rOutlAgree.SetRange("Customer No.", Rec."No.");
         rOutlAgree.SetFilter("Ending Date", '>%1|%2', WorkDate, 0D);
         exit(rOutlAgree.Count);
         // HIS.DAKO--
     end;
 }
+
+#pragma implicitwith restore
 

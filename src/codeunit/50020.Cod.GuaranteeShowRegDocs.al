@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 codeunit 50020 "HISGuarantee - Show Reg. Docs."
 {
     // ---------------------------------------------------------------
@@ -11,11 +12,13 @@ codeunit 50020 "HISGuarantee - Show Reg. Docs."
 
     trigger OnRun()
     var
-        GuaranteeStatement: Record "Guarantee Statement";
+        GuaranteeStatement: Record "HISGuarantee Statement";
     begin
-        TestField(Status, Status::Registered);
-        if GuaranteeStatement.Get("Created Doc. No.") then
-            PAGE.Run(PAGE::"Guarantee Statement Card", GuaranteeStatement)
+        Rec.TestField(Status, Rec.Status::Registered);
+        if GuaranteeStatement.Get(Rec."Created Doc. No.") then
+            PAGE.Run(PAGE::"HISGuarantee Statement Card", GuaranteeStatement)
     end;
 }
+
+#pragma implicitwith restore
 

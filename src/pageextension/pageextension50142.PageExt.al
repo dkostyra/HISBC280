@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50142 HISpageextension50142 extends "Posted Phys. Invt. Order"
 {
     // ---------------------------------------------------------------
@@ -16,12 +17,12 @@ pageextension 50142 HISpageextension50142 extends "Posted Phys. Invt. Order"
         }
         addafter("Shortcut Dimension 2 Code")
         {
-            field("HISResponsible Resource No."; "Responsible Resource No.")
+            field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISResponsible Resource Name"; "Responsible Resource Name")
+            field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
@@ -29,4 +30,6 @@ pageextension 50142 HISpageextension50142 extends "Posted Phys. Invt. Order"
         }
     }
 }
+
+#pragma implicitwith restore
 

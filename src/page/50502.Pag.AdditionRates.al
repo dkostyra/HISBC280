@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50502 "HISAddition Rates"
 {
     // ---------------------------------------------------------------
@@ -11,7 +12,7 @@ page 50502 "HISAddition Rates"
 
     Caption = 'Addition Rates';
     PageType = List;
-    SourceTable = "Addition Rate";
+    SourceTable = "HISAddition Rate";
     SourceTableView = WHERE("Job No." = FILTER(''));
 
     layout
@@ -21,12 +22,12 @@ page 50502 "HISAddition Rates"
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("Responsibility Center"; "Responsibility Center") { }
-                field("Addition Code"; "Addition Code") { }
-                field("Gen. Product Posting Group"; "Gen. Product Posting Group") { }
-                field("Starting Date"; "Starting Date") { }
-                field("Ending Date"; "Ending Date") { }
-                field("Addition %"; "Addition %") { }
+                field("Responsibility Center"; Rec."Responsibility Center") { }
+                field("Addition Code"; Rec."Addition Code") { }
+                field("Gen. Product Posting Group"; Rec."Gen. Product Posting Group") { }
+                field("Starting Date"; Rec."Starting Date") { }
+                field("Ending Date"; Rec."Ending Date") { }
+                field("Addition %"; Rec."Addition %") { }
             }
         }
         area(factboxes)
@@ -50,9 +51,11 @@ page 50502 "HISAddition Rates"
                 Image = ExecuteBatch;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Report "Update Addition";
+                RunObject = Report "HISUpdate Addition";
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

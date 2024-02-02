@@ -14,8 +14,8 @@ codeunit 50064 "Ext. Retrieve Time Ledger Entr"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Report, 5025854, 'OnBeforeInsertJobJnlLineForJobTimeEntry', '', false, false)]
-    local procedure TransferOriginalDimensionsBeforeInsertJobJnlLineForJobTimeEntry(var JobJournalLineVar: Record "Job Journal Line"; JobTimeLedgerEntryPar: Record "Job-Time Ledger Entry")
+    [EventSubscriber(ObjectType::Report, 5025854, 'KVSPSAOnBeforeInsertJobJnlLineForJobTimeEntry', '', false, false)]
+    local procedure TransferOriginalDimensionsBeforeInsertJobJnlLineForJobTimeEntry(var JobJournalLineVar: Record "Job Journal Line"; JobTimeLedgerEntryPar: Record KVSPSAJobTimeLedgerEntry)
     begin
         JobJournalLineVar."Dimension Set ID" := JobTimeLedgerEntryPar."Dimension Set ID";
         JobJournalLineVar."Shortcut Dimension 1 Code" := JobTimeLedgerEntryPar."Shortcut Dimension 1 Code";
@@ -26,7 +26,7 @@ codeunit 50064 "Ext. Retrieve Time Ledger Entr"
     local procedure TransferWorkPackageFromTimeSheetToTimeSheetDetail(var TimeSheetDetail: Record "Time Sheet Detail"; TimeSheetLine: Record "Time Sheet Line")
     begin
         // HIS.DAKO++
-        TimeSheetDetail."Work Package Code" := TimeSheetLine."Work Package Code";
+        TimeSheetDetail."HISWork Package Code" := TimeSheetLine."KVSPSAWork Package Code";
         // HIS.DAKO--
     end;
 }

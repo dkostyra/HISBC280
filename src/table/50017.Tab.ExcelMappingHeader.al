@@ -24,7 +24,8 @@ table 50017 "HISExcel Mapping Header"
         field(3; "Main Table No."; Integer)
         {
             Caption = 'Main Table No.';
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            //TableRelation = Object.ID WHERE(Type = CONST(Table));
+            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Table));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -36,7 +37,7 @@ table 50017 "HISExcel Mapping Header"
         }
         field(4; "Main Table Description"; Text[100])
         {
-            CalcFormula = Lookup(Object.Name WHERE(ID = FIELD("Main Table No.")));
+            CalcFormula = Lookup(AllObjWithCaption."Object Name" WHERE("Object ID" = FIELD("Main Table No.")));
             Caption = 'Main Table Description';
             Editable = false;
             FieldClass = FlowField;
@@ -214,7 +215,7 @@ table 50017 "HISExcel Mapping Header"
         field(43; "Detail Table No."; Integer)
         {
             Caption = 'Detail Table No.';
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Table));
         }
         field(45; Company; Text[50])
         {
@@ -247,12 +248,12 @@ table 50017 "HISExcel Mapping Header"
         field(70; "Pre-Processing Codeunit"; Integer)
         {
             Caption = 'Pre-Processing Codeunit';
-            TableRelation = Object.ID WHERE(Type = CONST(Codeunit));
+            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Codeunit));
         }
         field(71; "Post-Processing Codeunit"; Integer)
         {
             Caption = 'Post-Processing Codeunit';
-            TableRelation = Object.ID;
+            TableRelation = AllObjWithCaption."Object ID";
         }
         field(80; "First Data Row"; Integer)
         {
@@ -272,7 +273,7 @@ table 50017 "HISExcel Mapping Header"
         field(100; "Page ID"; Integer)
         {
             Caption = 'Call from Page ID';
-            TableRelation = Object.ID WHERE(Type = CONST(Page));
+            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Page));
         }
     }
 

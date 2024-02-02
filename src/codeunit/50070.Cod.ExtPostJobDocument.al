@@ -14,14 +14,14 @@ codeunit 50070 "HISExt. Post Job Document"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 5025921, 'OnAfterInsertedPostedLines', '', false, false)]
-    local procedure TransferJobShipmentPalletLinesAfterInsertedPostedLines(var JobDocumentHeaderVar: Record "Job Document Header"; var PostedJobDocumentHeaderVar: Record "Posted Job Document Header"; PerformAllPar: Boolean)
+    local procedure TransferJobShipmentPalletLinesAfterInsertedPostedLines(var JobDocumentHeaderVar: Record "KVSPSAJob Document Header"; var PostedJobDocumentHeaderVar: KVSPSAPostedJobDocumentHeader; PerformAllPar: Boolean)
     begin
         TransferJobShipmentPalletLines(JobDocumentHeaderVar, PostedJobDocumentHeaderVar, PerformAllPar);
     end;
 
-    local procedure TransferJobShipmentPalletLines(var JobDocumentHeaderVar: Record "Job Document Header"; var PostedJobDocumentHeaderVar: Record "Posted Job Document Header"; PerformAllPar: Boolean)
+    local procedure TransferJobShipmentPalletLines(var JobDocumentHeaderVar: Record "KVSPSAJob Document Header"; var PostedJobDocumentHeaderVar: KVSPSAPostedJobDocumentHeader; PerformAllPar: Boolean)
     var
-        JobShipmentPalletLine: Record "Job Shipment Pallet Line";
+        JobShipmentPalletLine: Record "HISJob Shipment Pallet Line";
         PostJobShipmentPalletLine: Record "Post. Job Shipment Pallet Line";
     begin
         // Transfer Job Shipment Pallet Line

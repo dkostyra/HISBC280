@@ -35,10 +35,10 @@ report 50102 "HISBuild up Job Commission"
             dataitem("User Setup"; "User Setup")
             {
                 DataItemLink = "Salespers./Purch. Code" = FIELD(Code);
-                DataItemTableView = SORTING("Salespers./Purch. Code") WHERE("Resource No." = FILTER(<> ''));
+                DataItemTableView = SORTING("Salespers./Purch. Code") WHERE("KVSPSAResource No." = FILTER(<> ''));
                 dataitem(Resource; Resource)
                 {
-                    DataItemLink = "No." = FIELD("Resource No.");
+                    DataItemLink = "No." = FIELD("KVSPSAResource No.");
                     DataItemTableView = SORTING("No.");
                     dataitem(CalculationForSPLoop; "Integer")
                     {
@@ -50,8 +50,8 @@ report 50102 "HISBuild up Job Commission"
 
                             trigger OnAfterGetRecord()
                             var
-                                comJnlLineLoc: Record "Commission Journal Line";
-                                comRateTempLoc: Record "Commission Rate" temporary;
+                                comJnlLineLoc: Record KVSKBACommissionJournalLine;
+                                comRateTempLoc: Record "KVSKBACommissionRate" temporary;
                             begin
                                 Window.Update(1, "No.");
 
@@ -98,14 +98,14 @@ report 50102 "HISBuild up Job Commission"
                                 if ComLib.FindJobCommissionRate(
                                   comJnlLineLoc."Calculation For", comJnlLineLoc."Salesperson Code",
                                   comJnlLineLoc."Customer No.", comJnlLineLoc."Customer Commission Group",
-                                  Job."Product Comm. Grp. Code", comJnlLineLoc.Type, comJnlLineLoc."No.",
+                                  Job."HISProduct Comm. Grp. Code", comJnlLineLoc.Type, comJnlLineLoc."No.",
                                   comJnlLineLoc."Document Date",
                                   comRateTempLoc) > 0
                                 then begin
                                     comRateTempLoc.Reset;
                                     comRateTempLoc.SetCurrentKey("Level of Detail", "Starting Date");
                                     comRateTempLoc.FindLast;
-                                    comJnlLineLoc."Product Commission Group" := Job."Product Comm. Grp. Code";
+                                    comJnlLineLoc."Product Commission Group" := Job."HISProduct Comm. Grp. Code";
                                     comJnlLineLoc.Validate("Commission Base", comRateTempLoc."Commission Base");
                                     comJnlLineLoc.Validate("Commission %", comRateTempLoc."Commission %");
                                     comJnlLineLoc."Count of valid Comm.-Rates" := comRateTempLoc.Count;
@@ -126,12 +126,12 @@ report 50102 "HISBuild up Job Commission"
                                         begin
                                             //SETCURRENTKEY("Salesperson Code", "Document Date");
                                             SetRange("Person Responsible", Resource."No.");
-                                            SetRange("Person Responsible Substitute");
+                                            SetRange(KVSPSAPersonResponsibleSubstit);
                                         end;
                                     2:
                                         begin
                                             //SETCURRENTKEY("Salesperson Code 2", "Document Date");
-                                            SetRange("Person Responsible Substitute", Resource."No.");
+                                            SetRange(KVSPSAPersonResponsibleSubstit, Resource."No.");
                                             SetRange("Person Responsible");
                                         end;
                                 end;
@@ -180,7 +180,7 @@ report 50102 "HISBuild up Job Commission"
                 UserSetup.SETRANGE("Salespers./Purch. Code","Salesperson/Purchaser".Code);
                 IF NOT UserSetup.FINDFIRST THEN
                   CurrReport.SKIP;
-                IF NOT Resource.GET(UserSetup."Resource No.") THEN
+                IF NOT Resource.GET(UserSetup."KVSPSAResource No.") THEN
                   CurrReport.SKIP;
                 */
 
@@ -275,7 +275,7 @@ report 50102 "HISBuild up Job Commission"
 
     trigger OnPreReport()
     var
-        comJnlLineLoc: Record "Commission Journal Line";
+        comJnlLineLoc: Record KVSKBACommissionJournalLine;
     begin
         if ComJnlBatch.Name = '' then
             Error(Text000);
@@ -299,7 +299,7 @@ report 50102 "HISBuild up Job Commission"
     end;
 
     var
-        ComJnlBatch: Record "Commission Journal Batch";
+        ComJnlBatch: Record KVSKBACommissionJournalBatch;
         CustLedgEntry: Record "Cust. Ledger Entry";
         ComLib: Codeunit "Com. Lib";
         Window: Dialog;
@@ -323,7 +323,7 @@ report 50102 "HISBuild up Job Commission"
         UserSetup: Record "User Setup";
         Salesperson: Record "Salesperson/Purchaser";
 
-    internal procedure SetCurrentJnlBatch(comJnlBatchPar: Record "Commission Journal Batch")
+    internal procedure SetCurrentJnlBatch(comJnlBatchPar: Record KVSKBACommissionJournalBatch)
     begin
         ComJnlBatch := comJnlBatchPar;
     end;

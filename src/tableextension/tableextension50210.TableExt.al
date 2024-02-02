@@ -1,4 +1,4 @@
-tableextension 50210 HIStableextension50210 extends "PSP Line Task Link"
+tableextension 50210 HIStableextension50210 extends "KVSPSAPSP Line Task Link"
 {
     // #1..31
     // 
@@ -12,7 +12,7 @@ tableextension 50210 HIStableextension50210 extends "PSP Line Task Link"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("PSP Line Task Link"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("KVSPSAPSP Line Task Link"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

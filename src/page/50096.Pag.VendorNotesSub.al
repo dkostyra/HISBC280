@@ -71,16 +71,21 @@ page 50096 "HISVendor Notes Sub"
     var
         recordLinkLoc: Record "Record Link";
         inStreamLoc: InStream;
-        encodingLoc: DotNet Encoding;
-        binaryReaderLoc: DotNet BinaryReader;
+        //encodingLoc: codeunit Encoding;  //DotNet Encoding;
+        binaryReaderLoc: codeunit DotNet_BinaryReader;//BinaryReader;
+        DotInS: Codeunit DotNet_Stream;
+        DotEncode: Codeunit DotNet_Encoding;
     begin
         // returns the message of a given "Record Link" (notification in RoleCenter)
 
         if recordLinkPar.Note.HasValue then begin
             recordLinkPar.CalcFields(Note);
             recordLinkPar.Note.CreateInStream(inStreamLoc);
-            encodingLoc := encodingLoc.UTF8;
-            binaryReaderLoc := binaryReaderLoc.BinaryReader(inStreamLoc, encodingLoc);
+            //encodingLoc.Run(Convert();//encodingLoc.UTF8;
+            DotIns.FromInStream(inStreamLoc);
+            DotEncode.UTF8();
+            binaryReaderLoc.BinaryReaderWithEncoding(DotIns, DotEncode);
+            //binaryReaderLoc := binaryReaderLoc.BinaryReader(inStreamLoc, encodingLoc);
             exit(CopyStr(binaryReaderLoc.ReadString, 1, 250));
         end;
     end;

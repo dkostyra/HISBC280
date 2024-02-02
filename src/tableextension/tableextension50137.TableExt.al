@@ -34,7 +34,7 @@ tableextension 50137 HIStableextension50137 extends "KVSPSAJob Team Setup"
         }
         field(50001; "HISResource Group Name"; Text[50])
         {
-            CalcFormula = Lookup("Resource Group".Name WHERE("No." = FIELD("Resource Group Code")));
+            CalcFormula = Lookup("Resource Group".Name WHERE("No." = FIELD("HISResource Group Code")));
             Caption = 'Resource Group Name';
             Editable = false;
             FieldClass = FlowField;

@@ -1,3 +1,5 @@
+/*
+// ToDo : Advance
 codeunit 50111 "HISExt. Advance Planning Entry"
 {
 
@@ -6,7 +8,7 @@ codeunit 50111 "HISExt. Advance Planning Entry"
     end;
 
     [EventSubscriber(ObjectType::Table, 67420, 'OnAfterValidateEvent', 'Milestone Passed', false, false)]
-    local procedure FillMileStoneInfoFieldsAfterValidateMilestonePassed(var Rec: Record "Advance Planning Entry"; var xRec: Record "Advance Planning Entry"; CurrFieldNo: Integer)
+    local procedure FillMileStoneInfoFieldsAfterValidateMilestonePassed(var Rec: "KVSADVAdvance Planning Entry"; var xRec: Record "KVSADVAdvance Planning Entry"; CurrFieldNo: Integer)
     begin
         // HIS126.DAKO++
         Rec."Milestone Date" := Today;
@@ -14,4 +16,4 @@ codeunit 50111 "HISExt. Advance Planning Entry"
         // HIS126.DAKO--
     end;
 }
-
+*/

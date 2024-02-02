@@ -26,7 +26,7 @@ page 50098 "HISJob Time Activities HBP"
 
     Caption = 'Aktivitäten';
     PageType = CardPart;
-    SourceTable = "Resource Cue";
+    SourceTable = "KVSPSAResource Cue";
 
     layout
     {
@@ -43,21 +43,21 @@ page 50098 "HISJob Time Activities HBP"
                         Caption = 'ZDE Card';
                         Description = 'PSA004.stw New';
                         Image = TileYellow;
-                        RunObject = Page "ZDE-Card";
+                        RunObject = Page "KVSPSAZDE-Card";
                     }
                     action("ZDE Time Recording")
                     {
                         Caption = 'ZDE Time Recording';
                         Description = 'PSA004.stw Changed';
                         Image = TilePeople;
-                        RunObject = Page "ZDE Time Recording";
+                        RunObject = Page "KVSPSAZDE Time Recording";
                     }
                     action(TimeSheet)
                     {
                         Caption = 'Time Sheet';
                         Description = 'PSA004.stw Changed';
                         Image = TileGreen;
-                        RunObject = Page "Time Sheet List PSA";
+                        RunObject = Page "KVSPSATime Sheet List PSA";
                     }
                 }
             }
@@ -76,13 +76,13 @@ page 50098 "HISJob Time Activities HBP"
                         var
                             userSetupLoc: Record "User Setup";
                             resourceLoc: Record Resource;
-                            jobTimeControllLoc: Report "Job-Time Controll";
+                            jobTimeControllLoc: Report "KVSPSAJob-Time Controll";
                             startDateLoc: Date;
                             endDateLoc: Date;
                         begin
                             if userSetupLoc.Get(UserId) then begin
                                 if selectMonth(startDateLoc, endDateLoc) then begin
-                                    resourceLoc.SetFilter("No.", userSetupLoc."Resource No.");
+                                    resourceLoc.SetFilter("No.", userSetupLoc."KVSPSAResource No.");
                                     resourceLoc.SetRange("Date Filter", startDateLoc, endDateLoc);
                                     // start psa006.mr
                                     //jobTimeControllLoc.USEREQUESTPAGE(FALSE);
@@ -102,8 +102,8 @@ page 50098 "HISJob Time Activities HBP"
                         var
                             jobLoc: Record Job;
                             userSetupLoc: Record "User Setup";
-                            activityConfirmationLoc: Report "Activity Confirmation";
-                            jobTimeProjectsLoc: Page "Job Time Job-Selection";
+                            activityConfirmationLoc: Report "KVSPSAActivity Confirmation";
+                            jobTimeProjectsLoc: Page "KVSPSAJob Time Job-Selection";
                             startDateLoc: Date;
                             endDateLoc: Date;
                         begin
@@ -114,7 +114,7 @@ page 50098 "HISJob Time Activities HBP"
                                     jobLoc.SetFilter("No.", jobLoc."No.");
                                     if selectMonth(startDateLoc, endDateLoc) then begin
                                         jobLoc.SetRange("Posting Date Filter", startDateLoc, endDateLoc);
-                                        jobLoc.SetFilter("Resource Filter", userSetupLoc."Resource No.");
+                                        jobLoc.SetFilter("Resource Filter", userSetupLoc."KVSPSAResource No.");
                                         activityConfirmationLoc.SetTableView(jobLoc);
                                         // start psa006.mr
                                         //activityConfirmationLoc.USEREQUESTPAGE(FALSE);
@@ -194,7 +194,7 @@ page 50098 "HISJob Time Activities HBP"
     trigger OnOpenPage()
     var
         ResCapacityEntryLoc: Record "Res. Capacity Entry";
-        JobTimeLedgerEntryLoc: Record "Job-Time Ledger Entry";
+        JobTimeLedgerEntryLoc: Record KVSPSAJobTimeLedgerEntry;
     begin
         Reset;
         if not Get then begin
@@ -205,7 +205,7 @@ page 50098 "HISJob Time Activities HBP"
         SetFilter("Date Filter this Week", '%1..%2', CalcDate('<-WD1>'), Today);
         SetFilter("Date Filter last Week", '%1..%2', CalcDate('<-WD1-1W>'), CalcDate('<-WD7>'));
         if UserSetup.Get(UserId) then;
-        SetFilter("Resource Filter", '%1', UserSetup."Resource No.");
+        SetFilter("Resource Filter", '%1', UserSetup."KVSPSAResource No.");
 
         PercThisWeek := 0;
         PercLastWeek := 0;
@@ -220,7 +220,6 @@ page 50098 "HISJob Time Activities HBP"
         PercThisWeek: Decimal;
         PercLastWeek: Decimal;
         C_PSA001: Label 'Please choose a month.';
-        [InDataSet]
         UserHasReadPermission: Boolean;
 
     local procedure selectMonth(var startDateVar: Date; var endDateVar: Date): Boolean

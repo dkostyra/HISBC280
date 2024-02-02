@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50061 HISpageextension50061 extends "Posted Purchase Receipts"
 {
     // #1..14
@@ -14,14 +15,14 @@ pageextension 50061 HISpageextension50061 extends "Posted Purchase Receipts"
     {
         addafter("Posting Date")
         {
-            field("HISPosting Description"; "Posting Description")
+            field("HISPosting Description"; Rec."Posting Description")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Shipment Method Code")
         {
-            field("HISVendor Shipment No."; "Vendor Shipment No.")
+            field("HISVendor Shipment No."; Rec."Vendor Shipment No.")
             {
                 Description = 'HIS New';
             }
@@ -62,14 +63,16 @@ pageextension 50061 HISpageextension50061 extends "Posted Purchase Receipts"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

@@ -49,7 +49,7 @@ tableextension 50079 HIStableextension50079 extends Contact
         }
         field(50013; "HISNo. of Arch. Purch. Quotes"; Integer)
         {
-            CalcFormula = Count("Purchase Header Archive" WHERE("Company Contact No." = FIELD("No."),
+            CalcFormula = Count("Purchase Header Archive" WHERE("HISCompany Contact No." = FIELD("No."),
                                                                  "Version No." = CONST(1),
                                                                  "Document Type" = CONST(Quote)));
             Caption = 'No. of Arch. Purch. Quotes';
@@ -59,7 +59,7 @@ tableextension 50079 HIStableextension50079 extends Contact
         }
         field(50014; "HISNo. of Awards"; Integer)
         {
-            CalcFormula = Count("Purchase Header Archive" WHERE("Company Contact No." = FIELD("No."),
+            CalcFormula = Count("Purchase Header Archive" WHERE("HISCompany Contact No." = FIELD("No."),
                                                                  "Version No." = CONST(1),
                                                                  "Document Type" = CONST(Order)));
             Caption = 'No. of Awards';
@@ -77,7 +77,7 @@ tableextension 50079 HIStableextension50079 extends Contact
         }
         field(50016; "HISLast Job Name Sales"; Text[100])
         {
-            CalcFormula = Lookup(Job.Description WHERE("No." = FIELD("Last Job No. Sales")));
+            CalcFormula = Lookup(Job.Description WHERE("No." = FIELD("HISLast Job No. Sales")));
             Caption = 'Last Job Name Sales';
             Description = 'HIS468';
             Editable = false;
@@ -87,7 +87,7 @@ tableextension 50079 HIStableextension50079 extends Contact
         {
             CalcFormula = Count("Sales Header Archive" WHERE("Document Type" = CONST(Quote),
                                                               "Version No." = CONST(1),
-                                                              "Company Contact No." = FIELD("No.")));
+                                                              "HISCompany Contact No." = FIELD("No.")));
             Caption = 'No. of Arch. Sales Quotes';
             Description = 'HIS468';
             Editable = false;
@@ -147,7 +147,7 @@ tableextension 50079 HIStableextension50079 extends Contact
         }
         field(50023; "HISLast opt. Audit Result"; Decimal)
         {
-            CalcFormula = Lookup("HISAudit Header".Rating WHERE("No." = FIELD("Last opt. Audit No.")));
+            CalcFormula = Lookup("HISAudit Header".Rating WHERE("No." = FIELD("HISLast opt. Audit No.")));
             Caption = 'Last opt. Audit Result';
             Editable = false;
             FieldClass = FlowField;

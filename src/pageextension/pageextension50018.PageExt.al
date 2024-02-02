@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50018 HISpageextension50018 extends "Assembly BOM"
 {
     // ---------------------------------------------------------------
@@ -29,8 +30,8 @@ pageextension 50018 HISpageextension50018 extends "Assembly BOM"
     local procedure GetItem()
     begin
         // START KVS001.stw
-        if Type = Type::Item then begin
-            if not Item.Get("No.") then begin
+        if Rec.Type = Rec.Type::Item then begin
+            if not Item.Get(Rec."No.") then begin
                 Item.Init;
             end;
         end else begin
@@ -39,4 +40,6 @@ pageextension 50018 HISpageextension50018 extends "Assembly BOM"
         // STOP KVS001.stw
     end;
 }
+
+#pragma implicitwith restore
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50108 HISpageextension50108 extends "Data Exch Field Mapping Part"
 {
     // ---------------------------------------------------------------
@@ -10,15 +11,17 @@ pageextension 50108 HISpageextension50108 extends "Data Exch Field Mapping Part"
     {
         addafter(Priority)
         {
-            field("HISUse Default Value"; "Use Default Value")
+            field("HISUse Default Value"; Rec."Use Default Value")
             {
                 Description = 'HIS New';
             }
-            field("HISDefault Value"; "Default Value")
+            field("HISDefault Value"; Rec."Default Value")
             {
                 Description = 'HIS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

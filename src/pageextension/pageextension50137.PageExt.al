@@ -1,22 +1,23 @@
+#pragma implicitwith disable
 pageextension 50137 HISpageextension50137 extends "Inventory Posting Setup Card"
 {
     layout
     {
         addafter("Subcontracted Variance Account")
         {
-            field("HISConsumption Account No."; "Consumption Account No.")
+            field("HISConsumption Account No."; Rec."HISConsumption Account No.")
             {
                 Visible = PostInvAdjmtAccountsVisible;
             }
-            field("HISAccNo Change f. Semifin. Goods"; "AccNo Change f. Semifin. Goods")
+            field("HISAccNo Change f. Semifin. Goods"; Rec."HISAccNo Change f. Semifin. Goods")
             {
                 Visible = PostInvAdjmtAccountsVisible;
             }
-            field("HISAccNo Change f. Finished Goods"; "AccNo Change f. Finished Goods")
+            field("HISAccNo Change f. Finished Goods"; Rec."HISAccNo Change f. Finished Goods")
             {
                 Visible = PostInvAdjmtAccountsVisible;
             }
-            field("HISMfg. Overhead Account No."; "Mfg. Overhead Account No.")
+            field("HISMfg. Overhead Account No."; Rec."HISMfg. Overhead Account No.")
             {
                 Visible = PostInvAdjmtAccountsVisible;
             }
@@ -25,35 +26,37 @@ pageextension 50137 HISpageextension50137 extends "Inventory Posting Setup Card"
 
     var
         _KVS_: Boolean;
-        [InDataSet]
+
         PostInvAdjmtAccountsVisible: Boolean;
 
 
-        //Unsupported feature: Code Insertion on "OnInit".
+    //Unsupported feature: Code Insertion on "OnInit".
 
-        //trigger OnInit()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START KVS001.stw
-        PostInvAdjmtAccountsVisible := true;
-        // STOP KVS001.stw
-        */
-        //end;
+    //trigger OnInit()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START KVS001.stw
+    PostInvAdjmtAccountsVisible := true;
+    // STOP KVS001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //var
-        //InventorySetupLoc: Record "Inventory Setup";
-        //begin
-        /*
-        // START KVS001.stw
-        InventorySetupLoc.Get;
-        PostInvAdjmtAccountsVisible := InventorySetupLoc."Post Inv. Adjmt. with Changes";
-        // STOP KVS001.stw
-        */
-        //end;
+    //trigger OnOpenPage()
+    //var
+    //InventorySetupLoc: Record "Inventory Setup";
+    //begin
+    /*
+    // START KVS001.stw
+    InventorySetupLoc.Get;
+    PostInvAdjmtAccountsVisible := InventorySetupLoc."Post Inv. Adjmt. with Changes";
+    // STOP KVS001.stw
+    */
+    //end;
 }
+
+#pragma implicitwith restore
 

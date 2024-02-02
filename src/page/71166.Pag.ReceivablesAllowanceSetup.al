@@ -49,7 +49,7 @@ page 71166 "HISReceivables Allowance Setup"
                     Image = ListPage;
                     Promoted = true;
                     PromotedCategory = Process;
-                    RunObject = Page "Query Codes";
+                    RunObject = Page "HISQuery Codes";
                     ShortCutKey = 'Shift+Ctrl+D';
                 }
                 action("Report Periods")
@@ -76,7 +76,7 @@ page 71166 "HISReceivables Allowance Setup"
 
                     trigger OnAction()
                     var
-                        MatrixForm: Page "General Allowance Matrix";
+                        MatrixForm: Page "HISGeneral Allowance Matrix";
                     begin
                         if ReportID <> 71166 then
                             Error(C_GL001);
@@ -97,9 +97,9 @@ page 71166 "HISReceivables Allowance Setup"
     end;
 
     var
-        MatrixRecords: array[12] of Record "Report Period";
-        ReportPeriod: Record "Report Period";
-        ReportPeriods: Page "Report Periods";
+        MatrixRecords: array[12] of Record "HISReport Period";
+        ReportPeriod: Record "HISReport Period";
+        ReportPeriods: Page "HISReport Periods";
         MatrixColumnCaptions: array[12] of Text[1024];
         ReportSelection: Option "General Allowance","Aging Report";
         ReportID: Integer;

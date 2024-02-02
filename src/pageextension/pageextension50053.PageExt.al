@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50053 HISpageextension50053 extends "Posted Purchase Receipt"
 {
     // #1..47
@@ -24,7 +25,7 @@ pageextension 50053 HISpageextension50053 extends "Posted Purchase Receipt"
                     HisMgt: Codeunit "HIS Management";
                 begin
                     // HIS140.DAKO++
-                    HisMgt.CreateAudit(1 /*Vendor*/, "Buy-from Vendor No.", 1 /*Postedn Purchase Receipt*/, "No.", '');
+                    HisMgt.CreateAudit(1 /*Vendor*/, Rec."Buy-from Vendor No.", 1 /*Postedn Purchase Receipt*/, Rec."No.", '');
                     // HIS140.DAKO--
 
                 end;
@@ -65,14 +66,16 @@ pageextension 50053 HISpageextension50053 extends "Posted Purchase Receipt"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

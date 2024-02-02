@@ -1,4 +1,4 @@
-tableextension 50214 HIStableextension50214 extends "Job Contact"
+tableextension 50214 HIStableextension50214 extends "kvspsaJob Contact"
 {
     // #1..25
     // 
@@ -12,7 +12,7 @@ tableextension 50214 HIStableextension50214 extends "Job Contact"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Job Contact"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("kvspsaJob Contact"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

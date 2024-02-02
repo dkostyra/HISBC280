@@ -136,7 +136,7 @@ page 50109 "HISFilePlan Line"
         TableNames: Text[250];
         RecPosition: Text[1024];
         ReturnValue: Text;
-        ECMBridge: Codeunit ECMBridge;
+        ECMBridge: Codeunit HISECMBridge;
         Text50001: Label 'No Default - Mapping for this table available! Please define a Default - Mapping.';
         FieldMapNoQuery: Integer;
         FieldMapNoArc: Integer;
@@ -150,7 +150,7 @@ page 50109 "HISFilePlan Line"
         RecPositionOld: Text;
         Text50002: Label 'To create a new document, please drop a file onto recordtree';
         TableIDGlo: Integer;
-        ECMManagement: Codeunit "ECM Management";
+        ECMManagement: Codeunit "HISECM Management";
         FilePlanActive: Boolean;
 
     internal procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoQueryPar: Integer; FieldMapNoArcPar: Integer; ForceInit: Boolean; ContextIdPar: Text)

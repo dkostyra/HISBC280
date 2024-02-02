@@ -25,7 +25,7 @@ pageextension 50647 HISpageextension50647 extends "CDC Purchase Credit Memos"
         }
         addafter("Vendor Cr. Memo No.")
         {
-            field("HISaWF Status Name"; "aWF Status Name")
+            field("HISaWF Status Name"; "HISaWF Status Name")
             {
                 Description = 'HIS New';
             }

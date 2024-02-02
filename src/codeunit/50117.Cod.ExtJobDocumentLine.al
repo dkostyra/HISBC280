@@ -1,14 +1,5 @@
 codeunit 50117 "HISExt. Job Document Line"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-12  stw     1049         Calculate TotalGrossWeight
-    //                         54           Calc. Unit Cost by Direct Unit Cost
-
-
     trigger OnRun()
     begin
     end;
@@ -30,7 +21,7 @@ codeunit 50117 "HISExt. Job Document Line"
     var
         JobDocumentHeaderLoc: Record "KVSPSAJob Document Header";
         ItemLoc: Record Item;
-        AdditionMgtLoc: Codeunit "Addition Mgt.";
+        AdditionMgtLoc: Codeunit "HISAddition Mgt.";
     begin
         Rec.TestField("Document No.");
         JobDocumentHeaderLoc.Get(Rec."Document Type", Rec."Document No.");
@@ -46,7 +37,7 @@ codeunit 50117 "HISExt. Job Document Line"
 
     local procedure CalcTotalGrossWeight(var JobDocumentLineVar: Record "KVSPSAJob Document Line")
     begin
-        JobDocumentLineVar."Total Gross Weight" := JobDocumentLineVar.Quantity * JobDocumentLineVar."Gross Weight";
+        JobDocumentLineVar."HISTotal Gross Weight" := JobDocumentLineVar.Quantity * JobDocumentLineVar."Gross Weight";
     end;
 }
 

@@ -1,4 +1,4 @@
-pageextension 50237 HISpageextension50237 extends "HR Cockpit Setup"
+pageextension 50237 HISpageextension50237 extends "KVSPSAHR Cockpit Setup"
 {
     // #1..14
     // 
@@ -11,20 +11,20 @@ pageextension 50237 HISpageextension50237 extends "HR Cockpit Setup"
     //                         208          Add "Use No. from Employee" for Res/For Vendor
     layout
     {
-        addafter("No. Series Vendor")
+        addafter("No. Series Resource")
         {
-            field("HISUse No. from Employee/Vendor"; "Use No. from Employee/Vendor")
+            field("HISUse No. from Employee/Vendor"; Rec."hisUse No. from Employee/Vendor")
             {
                 Description = 'KVS New';
             }
-            field("HISUse No. from Employee/Res."; "Use No. from Employee/Res.")
+            field("HISUse No. from Employee/Res."; Rec."HISUse No. from Employee/Res.")
             {
                 Description = 'KVS New';
             }
         }
-        addafter("Res. Prices Mandatory")
+        addafter(ResPricesMandatory)
         {
-            field("HISDefault Effort Type Code"; "Default Effort Type Code")
+            field("HISDefault Effort Type Code"; Rec."HISDefault Effort Type Code")
             {
                 Description = 'KVS New';
             }

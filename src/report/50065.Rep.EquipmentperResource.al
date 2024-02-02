@@ -19,7 +19,7 @@ report 50065 "HISEquipment per Resource"
             column(Res_CostCenter; "Global Dimension 1 Code")
             {
             }
-            dataitem(Equipment; Equipment)
+            dataitem(Equipment; HISEquipment)
             {
                 DataItemLink = Responsible = FIELD("No.");
                 column(Eq_ID; ID) { }

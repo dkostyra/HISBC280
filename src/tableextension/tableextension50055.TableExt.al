@@ -44,19 +44,19 @@ tableextension 50055 HIStableextension50055 extends "Jobs Setup"
             Description = 'KVS001.stw';
             TableRelation = Item;
         }
-        field(50001; "HISConf. Release Close Job Card"; Boolean)
+        field(50001; "HISConfRelease Close Job Card"; Boolean)
         {
             Caption = 'Confirm Release On Close Job Card';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
-        field(50002; "HISAllow Neg. Values in Forecast"; Boolean)
+        field(50002; "HISAllowNegValues in Forecast"; Boolean)
         {
             Caption = 'Allow Negative Values in Forecast';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
-        field(50003; "HISAbsence repl. from last abs."; Boolean)
+        field(50003; "HISAbsenceReplfrom last abs."; Boolean)
         {
             Caption = 'Absence replacement from last absence';
             DataClassification = CustomerContent;
@@ -68,7 +68,7 @@ tableextension 50055 HIStableextension50055 extends "Jobs Setup"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
-        field(50020; "HISUpd. Unit Cost for Job Shipmt."; Boolean)
+        field(50020; "HISUpdUnitCost for Job Shipmt."; Boolean)
         {
             Caption = 'Upd. Unit Cost for Job Shipmt.';
             DataClassification = CustomerContent;
@@ -106,7 +106,7 @@ tableextension 50055 HIStableextension50055 extends "Jobs Setup"
             DataClassification = CustomerContent;
             Description = 'HIS336';
         }
-        field(50110; "HISNo. Ser. Job Shipment from SO"; Code[20])
+        field(50110; "HISNoSerJob Shipment from SO"; Code[20])
         {
             Caption = 'No. Series for Job Shmpt. from Order';
             DataClassification = CustomerContent;
@@ -125,7 +125,7 @@ tableextension 50055 HIStableextension50055 extends "Jobs Setup"
             DataClassification = CustomerContent;
             Description = 'HIS391';
         }
-        field(50500; "HISIgnore No. Series Job Template"; Boolean)
+        field(50500; "HISIgnoreNoSeries Job Template"; Boolean)
         {
             Caption = 'Ignore No. Series Job Template';
             DataClassification = CustomerContent;
@@ -137,7 +137,7 @@ tableextension 50055 HIStableextension50055 extends "Jobs Setup"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
-        field(50600; "HISDef. Job Value Forecast Filter"; Decimal)
+        field(50600; "HISDefJobValue Forecast Filter"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;

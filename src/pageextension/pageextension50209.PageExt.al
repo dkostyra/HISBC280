@@ -1,4 +1,4 @@
-pageextension 50209 HISpageextension50209 extends "Job Evaluation Template"
+pageextension 50209 HISpageextension50209 extends "KVSPSAJob Evaluation Template"
 {
     // #1..17
     // 
@@ -10,9 +10,9 @@ pageextension 50209 HISpageextension50209 extends "Job Evaluation Template"
     // 001 HIS104  2020-08-25  DAKO    100057732    New Field "Responsibility Center"
     layout
     {
-        addafter("Mark as Posted")
+        addafter(MarkasPosted)
         {
-            field("HISResponsibility Center"; "Responsibility Center")
+            field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
                 Description = 'HIS New';
             }

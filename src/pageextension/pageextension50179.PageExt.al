@@ -1,4 +1,5 @@
-pageextension 50179 HISpageextension50179 extends "Job-Time Journal"
+#pragma implicitwith disable
+pageextension 50179 HISpageextension50179 extends "KVSPSAJob-Time Journal"
 {
     // #1..117
     // 
@@ -11,13 +12,13 @@ pageextension 50179 HISpageextension50179 extends "Job-Time Journal"
     //                                              Add Shortcut Dimension 1/2 Code
     layout
     {
-        addafter(InternalTextData)
+        addafter(EndTime)
         {
-            field("HISShortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
+            field("HISShortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
             {
                 Description = 'HIS New';
             }
-            field("HISShortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
+            field("HISShortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
             {
                 Description = 'HIS New';
             }
@@ -25,7 +26,7 @@ pageextension 50179 HISpageextension50179 extends "Job-Time Journal"
     }
     actions
     {
-        addafter("Get &Work Package")
+        addafter(BudgetToDoopen)
         {
             action("HIS&KWP Import")
             {
@@ -35,13 +36,15 @@ pageextension 50179 HISpageextension50179 extends "Job-Time Journal"
 
                 trigger OnAction()
                 var
-                    xmlKWPImport: XMLport "Datev Job Time Import";
+                    xmlKWPImport: XMLport "HISDatev Job Time Import";
                 begin
-                    xmlKWPImport.SetJournal("Journal Template Name", "Journal Batch Name");
+                    xmlKWPImport.SetJournal(Rec."Journal Template Name", Rec."Journal Batch Name");
                     xmlKWPImport.Run;
                 end;
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

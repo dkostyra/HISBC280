@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50069 HISpageextension50069 extends "Job Journal"
 {
     // ---------------------------------------------------------------
@@ -47,7 +48,7 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
         //end;
         addafter("No.")
         {
-            field(HISGetObjectName; GetObjectName)
+            field(HISGetObjectName; Rec.GetObjectName)
             {
                 Caption = 'Name/Description';
                 Description = 'KVS New';
@@ -55,7 +56,7 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
         }
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
                 Description = 'KVS NEw';
             }
@@ -71,7 +72,7 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
                 Image = ExplodeBOM;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Codeunit "BOM-Explode Job Journal";
+                RunObject = Codeunit "HISBOM-Explode Job Journal";
             }
         }
         addafter(SuggestLinesFromTimeSheets)
@@ -88,7 +89,7 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
                     OPPCSVPortLoc: Record "OPP CSV Port";
                 begin
                     // START KVS001.stw
-                    OPPCSVPortLoc.SetRange("Table Caption", TableCaption);
+                    OPPCSVPortLoc.SetRange("Table Caption", Rec.TableCaption);
                     PAGE.Run(PAGE::"OPP CSV Port List", OPPCSVPortLoc);
                     // STOP KVS001.stw
                 end;
@@ -99,4 +100,6 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
     var
         C_HIS_NoInventoryMsg: Label 'Location %1 has no inventory.';
 }
+
+#pragma implicitwith restore
 

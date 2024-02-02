@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50500 "HISAddition Setup"
 {
     // ---------------------------------------------------------------
@@ -10,7 +11,7 @@ page 50500 "HISAddition Setup"
     Caption = 'Addition Setup';
     DeleteAllowed = false;
     InsertAllowed = false;
-    SourceTable = "Addition Setup";
+    SourceTable = "HISAddition Setup";
 
     layout
     {
@@ -19,11 +20,11 @@ page 50500 "HISAddition Setup"
             group(General)
             {
                 Caption = 'General';
-                field("Sales Overhead Addition"; "Sales Overhead Addition") { }
-                field("Administr. Overhead Addition"; "Administr. Overhead Addition") { }
-                field("Risk Overhead Addition"; "Risk Overhead Addition") { }
-                field("Interest Overhead Addition"; "Interest Overhead Addition") { }
-                field("Ovrhd Level 1 Not in Unit Cost"; "Ovrhd Level 1 Not in Unit Cost") { }
+                field("HISSales Overhead Addition"; Rec."HISSales Overhead Addition") { }
+                field("Administr. Overhead Addition"; Rec."Administr. Overhead Addition") { }
+                field("Risk Overhead Addition"; Rec."Risk Overhead Addition") { }
+                field("Interest Overhead Addition"; Rec."Interest Overhead Addition") { }
+                field("Ovrhd Level 1 Not in Unit Cost"; Rec."Ovrhd Level 1 Not in Unit Cost") { }
             }
         }
         area(factboxes)
@@ -47,7 +48,7 @@ page 50500 "HISAddition Setup"
                 Image = ExecuteBatch;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Report "Update Addition";
+                RunObject = Report "HISUpdate Addition";
             }
             action(Action50011)
             {
@@ -57,11 +58,13 @@ page 50500 "HISAddition Setup"
 
     trigger OnOpenPage()
     begin
-        Reset;
-        if not Get then begin
-            Init;
-            Insert;
+        Rec.Reset;
+        if not Rec.Get then begin
+            Rec.Init;
+            Rec.Insert;
         end;
     end;
 }
+
+#pragma implicitwith restore
 

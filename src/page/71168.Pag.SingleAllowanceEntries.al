@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 71168 "HISSingle Allowance Entries"
 {
     // ---------------------------------------------
@@ -12,7 +13,7 @@ page 71168 "HISSingle Allowance Entries"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = List;
-    SourceTable = "Single Allowance Entry";
+    SourceTable = "HISSingle Allowance Entry";
 
     layout
     {
@@ -20,15 +21,15 @@ page 71168 "HISSingle Allowance Entries"
         {
             repeater(Group)
             {
-                field("Posting Date"; "Posting Date") { }
-                field(Amount; Amount) { }
-                field("Remaining Amount"; "Remaining Amount") { }
-                field("Query Code"; "Query Code") { }
-                field("Customer Ledger Entry No."; "Customer Ledger Entry No.") { }
-                field("Allowance %"; "Allowance %") { }
-                field("G/L Entry No."; "G/L Entry No.") { }
-                field(Cancellation; Cancellation) { }
-                field(Cancelled; Cancelled) { }
+                field("Posting Date"; Rec."Posting Date") { }
+                field(Amount; Rec.Amount) { }
+                field("Remaining Amount"; Rec."Remaining Amount") { }
+                field("Query Code"; Rec."Query Code") { }
+                field("Customer Ledger Entry No."; Rec."Customer Ledger Entry No.") { }
+                field("Allowance %"; Rec."Allowance %") { }
+                field("G/L Entry No."; Rec."G/L Entry No.") { }
+                field(Cancellation; Rec.Cancellation) { }
+                field(Cancelled; Rec.Cancelled) { }
             }
         }
     }
@@ -37,4 +38,6 @@ page 71168 "HISSingle Allowance Entries"
     {
     }
 }
+
+#pragma implicitwith restore
 

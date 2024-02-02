@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50008 HISpageextension50008 extends "Customer Card"
 {
     // #1..145
@@ -19,9 +20,9 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
     // HIS338          2021-10-07  DAKO  New Page Action "New Audit"
     layout
     {
-        addafter("Status Checking Mand. Fields")
+        addafter(Blocked)
         {
-            field("HISSanction Check Status"; "Sanction Check Status")
+            field("HISSanction Check Status"; Rec."HISSanction Check Status")
             {
             }
         }
@@ -30,37 +31,38 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
             group(HISAudit)
             {
                 Caption = 'Audit';
-                field("HISAudit Result"; "Audit Result") { }
-                field("HISOptional Audit Result"; "Optional Audit Result")
+                field("HISAudit Result"; Rec."HISAudit Result") { }
+                field("HISOptional Audit Result"; Rec."HISOptional Audit Result")
                 {
                     Editable = false;
                 }
             }
         }
-        addafter("Invoice Copies")
+        addafter(HISAudit)
         {
-            field("HISCredit Booking"; "Credit Booking")
+            field("HISCredit Booking"; Rec."HISCredit Booking")
             {
                 Description = 'HIS New';
             }
         }
-        addafter(PriceAndLineDisc)
-        {
-            part(QueryPart; HitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // ToDo : ECM File Plan Integration
+        // addafter(HISAudit)
+        // {
+        //     part(QueryPart; HISHitlistByPart)
+        //     {
+        //         Caption = 'DMS-Documents';
+        //         Description = 'ECM';
+        //         Visible = false;
+        //     }
+        // }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
         moveafter("Address 2"; "Post Code")
         moveafter("Post Code"; City)
     }
@@ -75,49 +77,48 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
 
                 trigger OnAction()
                 var
-                    AuditMgt: Codeunit "New Audit Management";
+                    AuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS140.DAKO++
                     //AuditMgt.CreateAudit(2 {Customer},"No.",0 {},'','',0D);
-                    AuditMgt.CreateAudit(2, "No.", 0, '', '', WorkDate, '');
+                    AuditMgt.CreateAudit(2, Rec."No.", 0, '', '', WorkDate, '');
                     // HIS140.DAKO--
                 end;
             }
         }
         addafter("Sales Journal")
         {
-            group(HISDMS)
-            {
-                Caption = 'DMS';
-                action("HIS&Barcode flag")
-                {
-                    Caption = '&Barcode flag';
-                    Image = BarCode;
-                    Promoted = true;
-                    PromotedCategory = Process;
+            // ToDo : ECMBridge BarcodeFlag
+            // group(HISDMS)
+            // {
+            //     Caption = 'DMS';
+            //     action("HIS&Barcode flag")
+            //     {
+            //         Caption = '&Barcode flag';
+            //         Image = BarCode;
+            //         Promoted = true;
+            //         PromotedCategory = Process;
 
-                    trigger OnAction()
-                    var
-                        _KFWLoc_: Boolean;
-                        ECMSetup: Record "ECMBridge Setup";
-                        ECMManagementLoc: Codeunit "ECM Management";
-                    begin
-                        // START ECM001.stw
-                        ECMSetup.Get;
-                        ECMManagementLoc.CreateBarcodeFlagIncDoc('', TableName, GetPosition(false), ECMSetup.FieldMapCustBarFlag);
-                        // STOP ECM001.stw
-                    end;
-                }
-            }
+            //         trigger OnAction()
+            //         var
+            //             _KFWLoc_: Boolean;
+            //             ECMSetup: Record "ECMBridge Setup";
+            //             ECMManagementLoc: Codeunit "HISECM Management";
+            //         begin
+            //             // START ECM001.stw
+            //             ECMSetup.Get;
+            //             ECMManagementLoc.CreateBarcodeFlagIncDoc('', Rec.TableName, Rec.GetPosition(false), ECMSetup.FieldMapCustBarFlag);
+            //             // STOP ECM001.stw
+            //         end;
+            //     }
+            // }
         }
     }
 
     var
         _ECM_: Integer;
-        ECMManagement: Codeunit "ECM Management";
-        [InDataSet]
+        ECMManagement: Codeunit "HISECM Management";
         FilePlanActive: Boolean;
-        [InDataSet]
         QueryActive: Boolean;
 
 
@@ -214,4 +215,6 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
     */
     //end;
 }
+
+#pragma implicitwith restore
 

@@ -18,7 +18,7 @@ report 50063 "HISWrite Budget Change Log"
 
             trigger OnPreDataItem()
             begin
-                SetRange("Table No.", DATABASE::"PSA Job PSP Line");
+                SetRange("Table No.", DATABASE::"KVSPSAJobPSPLine");
                 SetRange("Field No.", PSPLine.FieldNo("Total Price (LCY)"));
                 BudgetEntry.SetFilter("Change Log Entry No.", '<>%1', 0);
 

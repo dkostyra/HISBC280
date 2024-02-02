@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50139 HISpageextension50139 extends "Physical Inventory Orders"
 {
     // ---------------------------------------------------------------
@@ -17,14 +18,14 @@ pageextension 50139 HISpageextension50139 extends "Physical Inventory Orders"
         }
         addafter("Posting Date")
         {
-            field("HISLocation Code"; "Location Code")
+            field("HISLocation Code"; Rec."Location Code")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Person Responsible")
         {
-            field("HISResponsible Resource Name"; "Responsible Resource Name")
+            field("HISResponsible Resource Name"; Rec."hisResponsible Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
@@ -32,4 +33,6 @@ pageextension 50139 HISpageextension50139 extends "Physical Inventory Orders"
         }
     }
 }
+
+#pragma implicitwith restore
 

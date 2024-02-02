@@ -1,4 +1,5 @@
-pageextension 50229 HISpageextension50229 extends "PSA Job PSP Line Template Sub"
+#pragma implicitwith disable
+pageextension 50229 HISpageextension50229 extends KVSPSAJobPSPLineTemplateSub
 {
     // #1..64
     // 
@@ -19,30 +20,32 @@ pageextension 50229 HISpageextension50229 extends "PSA Job PSP Line Template Sub
     // 003 HIS     2023-09-06  DAKO                 New Field "Sub-Project Leader"
     layout
     {
-        addafter("Description 2")
+        addafter(Description2)
         {
-            field("HISOutline Agreement Performance"; "Outline Agreement Performance")
+            field("HISOutline Agreement Performance"; Rec."HISOutline Agreement Performance")
             {
                 Description = 'KVS New';
             }
         }
-        addafter("Use as bundle")
+        addafter(Useasbundle)
         {
-            field("HISPrint Order No. Addition"; "Print Order No. Addition")
+            field("HISPrint Order No. Addition"; Rec."HISPrint Order No. Addition")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Work Status")
+        addafter(WorkStatus)
         {
-            field("HISSub-Project Manager"; "Sub-Project Manager")
+            field("HISSub-Project Manager"; Rec."HISSub-Project Manager")
             {
             }
-            field("HISDiffer. Budget Calculation"; "Differ. Budget Calculation")
+            field("HISDiffer. Budget Calculation"; Rec."HISDiffer. Budget Calculation")
             {
                 Description = 'HIS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

@@ -104,7 +104,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
             trigger OnValidate()
             begin
                 // Start KVS001.psc
-                ModifyAllTemplates(Format("Arch. Order on Register", 0, 9), FieldNo("Arch. Order on Register"));
+                ModifyAllTemplates(Format("HISArch. Order on Register", 0, 9), FieldNo("HISArch. Order on Register"));
                 // Stop KVS001.psc
             end;
         }
@@ -119,7 +119,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
             trigger OnValidate()
             begin
                 // Start KVS001.psc
-                ModifyAllTemplatesOptions("Hint for unmatched order lines", FieldNo("Hint for unmatched order lines"));
+                ModifyAllTemplatesOptions("HISHint for unmatched order lines", FieldNo("HISHint for unmatched order lines"));
                 // Stop KVS001.psc
             end;
         }
@@ -132,7 +132,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
             trigger OnValidate()
             begin
                 // Start KVS001.psc
-                ModifyAllTemplates(Format("Update Order Lines on Reg.", 0, 9), FieldNo("Update Order Lines on Reg."));
+                ModifyAllTemplates(Format("HISUpdate Order Lines on Reg.", 0, 9), FieldNo("HISUpdate Order Lines on Reg."));
                 // Stop KVS001.psc
             end;
         }
@@ -146,7 +146,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
             trigger OnValidate()
             begin
                 // Start KVS001.psc
-                ModifyAllTemplates(Format("Transfer Prices to Order Lines", 0, 9), FieldNo("Transfer Prices to Order Lines"));
+                ModifyAllTemplates(Format("HISTransfer Prices to Order Lines", 0, 9), FieldNo("HISTransfer Prices to Order Lines"));
                 // Stop KVS001.psc
             end;
         }
@@ -164,7 +164,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
             trigger OnValidate()
             begin
                 // START KVS004.stw
-                ModifyAllTemplates(Format("Update Adv. Plan on Register"), FieldNo("Update Adv. Plan on Register"));
+                ModifyAllTemplates(Format("HISUpdate Adv. Plan on Register"), FieldNo("HISUpdate Adv. Plan on Register"));
                 // STOP KVS004.stw
             end;
         }
@@ -177,7 +177,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
             trigger OnValidate()
             begin
                 // START KVS004.stw
-                ModifyAllTemplates(Format("Allow Create Adv. Entry"), FieldNo("Allow Create Adv. Entry"));
+                ModifyAllTemplates(Format("HISAllow Create Adv. Entry"), FieldNo("HISAllow Create Adv. Entry"));
                 // STOP KVS004.stw
             end;
         }

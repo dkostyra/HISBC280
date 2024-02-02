@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50020 "HISExcel Mapping Card"
 {
     // ---------------------------------------------------------------
@@ -8,7 +9,7 @@ page 50020 "HISExcel Mapping Card"
     // 001 HIS105  2020-07-01  DAKO                 New Object.
 
     PageType = Card;
-    SourceTable = "Excel Mapping Header";
+    SourceTable = "HISExcel Mapping Header";
 
     layout
     {
@@ -17,14 +18,14 @@ page 50020 "HISExcel Mapping Card"
             group("Main Table")
             {
                 Caption = 'Haupttabelle';
-                field("Nr."; "Nr.") { }
-                field(Description; Description) { }
-                field("Main Table No."; "Main Table No.")
+                field("Nr."; Rec."Nr.") { }
+                field(Description; Rec.Description) { }
+                field("Main Table No."; Rec."Main Table No.")
                 {
 
                     trigger OnValidate()
                     var
-                        rObject: Record "Object";
+                        rObject: Record AllObjWithCaption;
                         rField: Record "Field";
                         RecRef: RecordRef;
                         FieldRef: FieldRef;
@@ -35,10 +36,10 @@ page 50020 "HISExcel Mapping Card"
                         ExHeader: Record "HISExcel Mapping Header";
                         ViewFormula: Text[250];
                     begin
-                        if "Main Table No." = 0 then
+                        if Rec."Main Table No." = 0 then
                             exit;
 
-                        RecRef.Open("Main Table No.");
+                        RecRef.Open(Rec."Main Table No.");
                         Clear(KeyRef);
 
                         KeyIndex := 1;
@@ -46,42 +47,42 @@ page 50020 "HISExcel Mapping Card"
                         RecRef.CurrentKeyIndex(KeyIndex);
                         KeyRef := RecRef.KeyIndex(KeyIndex);
                         if RecRef.FindLast then;
-                        "Main Field No." := 0;
-                        "Main Field 2 No." := 0;
-                        "Main Field 3 No." := 0;
-                        "Main Field 4 No." := 0;
-                        "Main Field 5 No." := 0;
-                        "Main Field 6 No." := 0;
-                        "Main Field 7 No." := 0;
+                        Rec."Main Field No." := 0;
+                        Rec."Main Field 2 No." := 0;
+                        Rec."Main Field 3 No." := 0;
+                        Rec."Main Field 4 No." := 0;
+                        Rec."Main Field 5 No." := 0;
+                        Rec."Main Field 6 No." := 0;
+                        Rec."Main Field 7 No." := 0;
                         for j := 1 to KeyRef.FieldCount do begin
                             Clear(FieldRef);
                             FieldRef := KeyRef.FieldIndex(j);
                             if j = 1 then begin
-                                "Main Field No." := FieldRef.Number;
+                                Rec."Main Field No." := FieldRef.Number;
                                 ViewFormula := StrSubstNo('WHERE(%1=CONST(', FieldRef.Name) + '%1)';
                             end;
                             if j = 2 then begin
-                                "Main Field 2 No." := FieldRef.Number;
+                                Rec."Main Field 2 No." := FieldRef.Number;
                                 ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%2)';
                             end;
                             if j = 3 then begin
-                                "Main Field 3 No." := FieldRef.Number;
+                                Rec."Main Field 3 No." := FieldRef.Number;
                                 ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%3)';
                             end;
                             if j = 4 then begin
-                                "Main Field 4 No." := FieldRef.Number;
+                                Rec."Main Field 4 No." := FieldRef.Number;
                                 ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%4)';
                             end;
                             if j = 5 then begin
-                                "Main Field 5 No." := FieldRef.Number;
+                                Rec."Main Field 5 No." := FieldRef.Number;
                                 ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%5)';
                             end;
                             if j = 6 then begin
-                                "Main Field 6 No." := FieldRef.Number;
+                                Rec."Main Field 6 No." := FieldRef.Number;
                                 ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%6)';
                             end;
                             if j = 7 then begin
-                                "Main Field 7 No." := FieldRef.Number;
+                                Rec."Main Field 7 No." := FieldRef.Number;
                                 ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%7)';
                             end;
                         end;
@@ -96,61 +97,61 @@ page 50020 "HISExcel Mapping Card"
                             ExMap."View Formula" := ViewFormula;
                             ExMap.Validate("Source Field No.", FieldRef.Number);
                             ExMap.Insert(true);
-                            /*
+
                             IF j = 1 THEN BEGIN
-                              ExMap.INIT;
-                              ExMap."Report No." := Rec."Nr.";
-                              ExMap.Position := j;
-                              ExMap.VALIDATE("Source Table No.",Rec."Main Table No.");
-                              ExMap."View Formula" := ViewFormula;
-                              ExMap.VALIDATE("Source Field No.",FieldRef.NUMBER);
-                              ExMap.INSERT(TRUE);
+                                ExMap.INIT;
+                                ExMap."Report No." := Rec."Nr.";
+                                ExMap.Position := j;
+                                ExMap.VALIDATE("Source Table No.", Rec."Main Table No.");
+                                ExMap."View Formula" := ViewFormula;
+                                ExMap.VALIDATE("Source Field No.", FieldRef.NUMBER);
+                                ExMap.INSERT(TRUE);
                             END;
                             IF j = 2 THEN BEGIN
-                              ExMap.INIT;
-                              ExMap."Report No." := Rec."Nr.";
-                              ExMap.Position := j;
-                              ExMap.VALIDATE("Source Table No.",Rec."Main Table No.");
-                              ExMap."View Formula" := ViewFormula;
-                              ExMap.VALIDATE("Source Field No.",FieldRef.NUMBER);
-                              ExMap.INSERT(TRUE);
+                                ExMap.INIT;
+                                ExMap."Report No." := Rec."Nr.";
+                                ExMap.Position := j;
+                                ExMap.VALIDATE("Source Table No.", Rec."Main Table No.");
+                                ExMap."View Formula" := ViewFormula;
+                                ExMap.VALIDATE("Source Field No.", FieldRef.NUMBER);
+                                ExMap.INSERT(TRUE);
                             END;
                             IF j = 3 THEN BEGIN
-                              ExMap.INIT;
-                              ExMap."Report No." := Rec."Nr.";
-                              ExMap.Position := j;
-                              ExMap.VALIDATE("Source Table No.",Rec."Main Table No.");
-                              ExMap."View Formula" := ViewFormula;
-                              ExMap.VALIDATE("Source Field No.",FieldRef.NUMBER);
-                              ExMap.INSERT(TRUE);
+                                ExMap.INIT;
+                                ExMap."Report No." := Rec."Nr.";
+                                ExMap.Position := j;
+                                ExMap.VALIDATE("Source Table No.", Rec."Main Table No.");
+                                ExMap."View Formula" := ViewFormula;
+                                ExMap.VALIDATE("Source Field No.", FieldRef.NUMBER);
+                                ExMap.INSERT(TRUE);
                             END;
                             IF j = 4 THEN BEGIN
-                              ExMap.INIT;
-                              ExMap."Report No." := Rec."Nr.";
-                              ExMap.Position := j;
-                              ExMap.VALIDATE("Source Table No.",Rec."Main Table No.");
-                              ExMap."View Formula" := ViewFormula;
-                              ExMap.VALIDATE("Source Field No.",FieldRef.NUMBER);
-                              ExMap.INSERT(TRUE);
+                                ExMap.INIT;
+                                ExMap."Report No." := Rec."Nr.";
+                                ExMap.Position := j;
+                                ExMap.VALIDATE("Source Table No.", Rec."Main Table No.");
+                                ExMap."View Formula" := ViewFormula;
+                                ExMap.VALIDATE("Source Field No.", FieldRef.NUMBER);
+                                ExMap.INSERT(TRUE);
                             END;
-                            */
+
                         end;
                         CurrPage.Update;
 
                     end;
                 }
-                field("Main Table Description"; "Main Table Description") { }
-                field("Key Index"; "Key Index") { }
-                field("Key"; Key) { }
-                field("View Formula"; "View Formula") { }
-                field("Detail Table No."; "Detail Table No.") { }
-                field("New Tab per Record"; "New Tab per Record") { }
-                field("New Tab Main Field Ref."; "New Tab Main Field Ref.") { }
-                field(Status; Status) { }
+                field("Main Table Description"; Rec."Main Table Description") { }
+                field("Key Index"; Rec."Key Index") { }
+                field("Key"; Rec."Key") { }
+                field("View Formula"; Rec."View Formula") { }
+                field("Detail Table No."; Rec."Detail Table No.") { }
+                field("New Tab per Record"; Rec."New Tab per Record") { }
+                field("New Tab Main Field Ref."; Rec."New Tab Main Field Ref.") { }
+                field(Status; Rec.Status) { }
             }
             group("Filter and Integration")
             {
-                field("Parameter Field No."; "Parameter Field No.")
+                field("Parameter Field No."; Rec."Parameter Field No.")
                 {
                     DrillDownPageID = "Fields Lookup";
                     Lookup = true;
@@ -162,8 +163,8 @@ page 50020 "HISExcel Mapping Card"
                         CurrPage.Update;
                     end;
                 }
-                field("Parameter Field Name"; "Parameter Field Name") { }
-                field("Parameter Field Value"; "Parameter Field Value")
+                field("Parameter Field Name"; Rec."Parameter Field Name") { }
+                field("Parameter Field Value"; Rec."Parameter Field Value")
                 {
                     ToolTip = '%1 for Header View Filter';
 
@@ -173,14 +174,14 @@ page 50020 "HISExcel Mapping Card"
                         VarRecRef: Variant;
                         FldRef: FieldRef;
                     begin
-                        RecRef.Open("Main Table No.");
+                        RecRef.Open(Rec."Main Table No.");
                         VarRecRef := RecRef;
 
                         if PAGE.RunModal(0, VarRecRef) = ACTION::LookupOK then begin
                             GlobalLanguage(1033);
                             RecRef := VarRecRef;
-                            FldRef := RecRef.Field("Parameter Field No.");
-                            "Parameter Field Value" := FldRef.Value;
+                            FldRef := RecRef.Field(Rec."Parameter Field No.");
+                            Rec."Parameter Field Value" := FldRef.Value;
                             GlobalLanguage(1031);
                         end;
                     end;
@@ -190,33 +191,33 @@ page 50020 "HISExcel Mapping Card"
                         ValidateViewFormula;
                     end;
                 }
-                field("Date Filter"; "Date Filter")
+                field("Date Filter"; Rec."Date Filter")
                 {
                     ToolTip = '%6 for Header View Filter, %6 for Line View Filter ';
                 }
-                field("Period Filter"; "Period Filter")
+                field("Period Filter"; Rec."Period Filter")
                 {
                     ToolTip = '%7 for Header View Filter, %7 for Line View Filter';
                 }
-                field("Pre-Processing Codeunit"; "Pre-Processing Codeunit") { }
-                field("Post-Processing Codeunit"; "Post-Processing Codeunit") { }
-                field("Page ID"; "Page ID") { }
-                field(Company; Company) { }
+                field("Pre-Processing Codeunit"; Rec."Pre-Processing Codeunit") { }
+                field("Post-Processing Codeunit"; Rec."Post-Processing Codeunit") { }
+                field("Page ID"; Rec."Page ID") { }
+                field(Company; Rec.Company) { }
             }
-            group(Import)
+            group(HISImport)
             {
-                field("Import Only"; "Import Only") { }
-                field("Run Insert Trigger"; "Run Insert Trigger") { }
-                field("Delayed Insert"; "Delayed Insert") { }
-                field("First Data Row"; "First Data Row") { }
-                field("No Header Info"; "No Header Info") { }
-                field("Import Reference Column No."; "Import Reference Column No.") { }
-                field("Import Sheet Name"; "Import Sheet Name") { }
+                field("Import Only"; Rec."Import Only") { }
+                field("Run Insert Trigger"; Rec."Run Insert Trigger") { }
+                field("Delayed Insert"; Rec."Delayed Insert") { }
+                field("First Data Row"; Rec."First Data Row") { }
+                field("No Header Info"; Rec."No Header Info") { }
+                field("Import Reference Column No."; Rec."Import Reference Column No.") { }
+                field("Import Sheet Name"; Rec."Import Sheet Name") { }
             }
             group("Main Fields")
             {
                 Caption = 'Haupttabelle Bezugsfelder';
-                field("Main Field No."; "Main Field No.")
+                field("Main Field No."; Rec."Main Field No.")
                 {
                     DrillDownPageID = "Fields Lookup";
                     Lookup = true;
@@ -228,7 +229,7 @@ page 50020 "HISExcel Mapping Card"
                         CurrPage.Update;
                     end;
                 }
-                field("Main Field 2 No."; "Main Field 2 No.")
+                field("Main Field 2 No."; Rec."Main Field 2 No.")
                 {
                     DrillDownPageID = "Fields Lookup";
                     Lookup = true;
@@ -240,7 +241,7 @@ page 50020 "HISExcel Mapping Card"
                         CurrPage.Update;
                     end;
                 }
-                field("Main Field 3 No."; "Main Field 3 No.")
+                field("Main Field 3 No."; Rec."Main Field 3 No.")
                 {
                     DrillDownPageID = "Fields Lookup";
                     Lookup = true;
@@ -252,16 +253,16 @@ page 50020 "HISExcel Mapping Card"
                         CurrPage.Update;
                     end;
                 }
-                field("Main Field 4 No."; "Main Field 4 No.")
+                field("Main Field 4 No."; Rec."Main Field 4 No.")
                 {
                     DrillDownPageID = "Fields Lookup";
                     LookupPageID = "Fields Lookup";
                     ToolTip = '%4 for Line View Filter';
                 }
-                field("Main Field 5 No."; "Main Field 5 No.") { }
-                field("Main Field 6 No."; "Main Field 6 No.") { }
-                field("Main Field 7 No."; "Main Field 7 No.") { }
-                field("Date Filter Field No."; "Date Filter Field No.")
+                field("Main Field 5 No."; Rec."Main Field 5 No.") { }
+                field("Main Field 6 No."; Rec."Main Field 6 No.") { }
+                field("Main Field 7 No."; Rec."Main Field 7 No.") { }
+                field("Date Filter Field No."; Rec."Date Filter Field No.")
                 {
                     DrillDownPageID = "Fields Lookup";
                     Lookup = true;
@@ -273,19 +274,19 @@ page 50020 "HISExcel Mapping Card"
                         CurrPage.Update;
                     end;
                 }
-                field("Main Field Name"; "Main Field Name") { }
-                field("Main Field 2 Name"; "Main Field 2 Name") { }
-                field("Main Field 3 Name"; "Main Field 3 Name") { }
-                field("Main Field 4 Name"; "Main Field 4 Name")
+                field("Main Field Name"; Rec."Main Field Name") { }
+                field("Main Field 2 Name"; Rec."Main Field 2 Name") { }
+                field("Main Field 3 Name"; Rec."Main Field 3 Name") { }
+                field("Main Field 4 Name"; Rec."Main Field 4 Name")
                 {
                     Editable = false;
                 }
-                field("Main Field 5 Name"; "Main Field 5 Name") { }
-                field("Main Field 6 Name"; "Main Field 6 Name") { }
-                field("Main Field 7 Name"; "Main Field 7 Name") { }
-                field("Date Filter Field Name"; "Date Filter Field Name") { }
+                field("Main Field 5 Name"; Rec."Main Field 5 Name") { }
+                field("Main Field 6 Name"; Rec."Main Field 6 Name") { }
+                field("Main Field 7 Name"; Rec."Main Field 7 Name") { }
+                field("Date Filter Field Name"; Rec."Date Filter Field Name") { }
             }
-            part("Field Mapping"; "Excel Mapping Subpage")
+            part("Field Mapping"; "HISExcel Mapping Subpage")
             {
                 Caption = 'Felder';
                 SubPageLink = "Report No." = FIELD("Nr.");
@@ -307,10 +308,10 @@ page 50020 "HISExcel Mapping Card"
 
                 trigger OnAction()
                 var
-                    rp50053: Report "X 2 Excel";
+                    rp50053: Report "X2Excel";
                 begin
-                    CalcFields("Parameter Field Name");
-                    rp50053.SetMainTable("Main Table No.", "Main Field No.", Rec."Nr.", false, Rec."Parameter Field Value", Rec."Parameter Field Name");
+                    Rec.CalcFields("Parameter Field Name");
+                    rp50053.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", false, Rec."Parameter Field Value", Rec."Parameter Field Name");
                     rp50053.RunModal;
                 end;
             }
@@ -324,8 +325,8 @@ page 50020 "HISExcel Mapping Card"
 
                 trigger OnAction()
                 begin
-                    Status := Status::Released;
-                    Modify;
+                    Rec.Status := Rec.Status::Released;
+                    Rec.Modify;
                 end;
             }
             action(Reopen)
@@ -337,8 +338,8 @@ page 50020 "HISExcel Mapping Card"
 
                 trigger OnAction()
                 begin
-                    Status := Status::Open;
-                    Modify;
+                    Rec.Status := Rec.Status::Open;
+                    Rec.Modify;
                 end;
             }
             action(Import)
@@ -351,10 +352,10 @@ page 50020 "HISExcel Mapping Card"
 
                 trigger OnAction()
                 var
-                    rp50053: Report "X 2 Excel";
+                    rp50053: Report "X2Excel";
                 begin
-                    CalcFields("Parameter Field Name");
-                    rp50053.SetMainTable("Main Table No.", "Main Field No.", Rec."Nr.", true, Rec."Parameter Field Value", Rec."Parameter Field Name");
+                    Rec.CalcFields("Parameter Field Name");
+                    rp50053.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", true, Rec."Parameter Field Value", Rec."Parameter Field Name");
                     rp50053.RunModal;
                 end;
             }
@@ -369,37 +370,38 @@ page 50020 "HISExcel Mapping Card"
 
                     trigger OnAction()
                     var
-                        irObject: Record "Object";
+                        irObject: Record AllObjWithCaption;
+                        //irTable: Record "Table Information";
                         irFields: Record "Field";
                         ExMap: Record "HISExcel Mapping";
                         ExMap2: Record "HISExcel Mapping";
                         pos: Integer;
                     begin
-                        if "Main Table No." <> 0 then begin
+                        if Rec."Main Table No." <> 0 then begin
                             ExMap.SetRange("Report No.", Rec."Nr.");
                             if ExMap.FindLast then
                                 pos := ExMap.Position
                             else
                                 pos := 0;
-                            irObject.SetRange(Type, irObject.Type::Table);
-                            irObject.SetRange(ID, "Main Table No.");
+                            irObject.SetRange("Object Type", irObject."Object Type"::Table);
+                            irObject.SetRange("Object ID", Rec."Main Table No.");
                             if irObject.FindFirst then begin
-                                irFields.SetRange(TableNo, irObject.ID);
+                                irFields.SetRange(TableNo, irObject."Object ID");
                                 irFields.SetRange(Class, irFields.Class::Normal);
                                 if irFields.FindSet then
                                     repeat
                                         ExMap2.Reset;
                                         ExMap2.SetRange("Report No.", Rec."Nr.");
-                                        ExMap2.SetRange("Source Table No.", irObject.ID);
+                                        ExMap2.SetRange("Source Table No.", irObject."Object ID");
                                         ExMap2.SetRange("Source Field No.", irFields."No.");
                                         if not ExMap2.FindFirst then begin
                                             pos += 1;
                                             ExMap.Init;
-                                            ExMap."Report No." := "Nr.";
+                                            ExMap."Report No." := Rec."Nr.";
                                             ExMap.Position := pos;
-                                            if "Import Only" then
+                                            if Rec."Import Only" then
                                                 ExMap."Field Type" := ExMap."Field Type"::Input;
-                                            ExMap.Validate("Source Table No.", irObject.ID);
+                                            ExMap.Validate("Source Table No.", irObject."Object ID");
                                             ExMap.Validate("Source Field No.", irFields."No.");
                                             ExMap.Insert;
                                         end;
@@ -418,7 +420,7 @@ page 50020 "HISExcel Mapping Card"
                         xmlMapImEx: XMLport "Excel Mapping Definition ImEx";
                         irExMapHeader: Record "HISExcel Mapping Header";
                     begin
-                        irExMapHeader.SetRange("Nr.", "Nr.");
+                        irExMapHeader.SetRange("Nr.", Rec."Nr.");
                         xmlMapImEx.SetTableView(irExMapHeader);
                         xmlMapImEx.Run;
                     end;
@@ -450,7 +452,7 @@ page 50020 "HISExcel Mapping Card"
 
     trigger OnModifyRecord(): Boolean
     begin
-        if (Status = Status::Released) and (xRec.Status = xRec.Status::Released) then
+        if (Rec.Status = Rec.Status::Released) and (xRec.Status = xRec.Status::Released) then
             Error(Errtext001);
     end;
 
@@ -460,26 +462,26 @@ page 50020 "HISExcel Mapping Card"
     local procedure ValidateViewFormula()
     begin
 
-        if "Main Table No." <> 0 then begin
-            if "View Formula" <> '' then begin
+        if Rec."Main Table No." <> 0 then begin
+            if Rec."View Formula" <> '' then begin
                 if not Confirm('Update View Formula ?', true) then
                     exit;
             end;
-            "View Formula" := '';
+            Rec."View Formula" := '';
 
-            if "Parameter Field No." <> 0 then begin
-                CalcFields("Parameter Field Name");
-                "View Formula" := StrSubstNo('WHERE(%1=CONST(', "Parameter Field Name") + '%1)';
+            if Rec."Parameter Field No." <> 0 then begin
+                Rec.CalcFields("Parameter Field Name");
+                Rec."View Formula" := StrSubstNo('WHERE(%1=CONST(', Rec."Parameter Field Name") + '%1)';
             end;
-            if "Date Filter Field No." <> 0 then begin
-                CalcFields("Date Filter Field Name");
-                if "View Formula" = '' then
-                    "View Formula" := StrSubstNo('WHERE(%1=FILTER(', "Date Filter Field Name") + '%6)'
+            if Rec."Date Filter Field No." <> 0 then begin
+                Rec.CalcFields("Date Filter Field Name");
+                if Rec."View Formula" = '' then
+                    Rec."View Formula" := StrSubstNo('WHERE(%1=FILTER(', Rec."Date Filter Field Name") + '%6)'
                 else
-                    "View Formula" := "View Formula" + StrSubstNo(',%1=FILTER(', "Date Filter Field Name") + '%6)';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=FILTER(', Rec."Date Filter Field Name") + '%6)';
             end;
-            if "View Formula" <> '' then
-                "View Formula" := "View Formula" + ')';
+            if Rec."View Formula" <> '' then
+                Rec."View Formula" := Rec."View Formula" + ')';
         end;
     end;
 
@@ -491,8 +493,8 @@ page 50020 "HISExcel Mapping Card"
         DestinationLine: Record "HISExcel Mapping";
         fMappingList: Page "HISExcel Mapping List";
     begin
-        TestField("Nr.");
-        TestField(Description, '');
+        Rec.TestField("Nr.");
+        Rec.TestField(Description, '');
         fMappingList.LookupMode(true);
         if fMappingList.RunModal = ACTION::LookupOK then begin
             fMappingList.GetRecord(SourceHeader);
@@ -514,4 +516,6 @@ page 50020 "HISExcel Mapping Card"
         end;
     end;
 }
+
+#pragma implicitwith restore
 

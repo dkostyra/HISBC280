@@ -1,4 +1,5 @@
-pageextension 50228 HISpageextension50228 extends "Job Template Card"
+#pragma implicitwith disable
+pageextension 50228 HISpageextension50228 extends "KVSPSAJob Template Card"
 {
     // #1..51
     // 
@@ -16,28 +17,28 @@ pageextension 50228 HISpageextension50228 extends "Job Template Card"
     {
         addafter(Status)
         {
-            field("HISResponsibility Center"; "Responsibility Center")
+            field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Posting Level for Job Journal")
+        addafter(PostingLevelforGenJournal)
         {
-            field("HISAdministration Job"; "Administration Job")
+            field("HISAdministration Job"; Rec."HISAdministration Job")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Planning Direction")
+        addafter(PlanningDirection)
         {
-            field("HISAdv./Paym. Planning Level"; "Adv./Paym. Planning Level")
+            field("HISAdv./Paym. Planning Level"; Rec."HISAdv./Paym. Planning Level")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Default Use EVA")
+        addafter(DefaultUseEVA)
         {
-            field("HISIndividual Field Caption 1"; "Individual Field Caption 1")
+            field("HISIndividual Field Caption 1"; Rec."HISIndividual Field Caption 1")
             {
                 Description = 'KVS';
 
@@ -48,26 +49,11 @@ pageextension 50228 HISpageextension50228 extends "Job Template Card"
                     // STOP KVS001.stw
                 end;
             }
-            field("HISIndividual Field Value 1"; "Individual Field Value 1")
+            field("HISIndividual Field Value 1"; Rec."HISIndividual Field Value 1")
             {
                 Description = 'KVS';
             }
-            field("HISIndividual Field Caption 2"; "Individual Field Caption 2")
-            {
-                Description = 'KVS';
-
-                trigger OnValidate()
-                begin
-                    // START KVS001.stw
-                    CurrPage.Update(true);
-                    // STOP KVS001.stw
-                end;
-            }
-            field("HISIndividual Field Value 2"; "Individual Field Value 2")
-            {
-                Description = 'KVS';
-            }
-            field("HISIndividual Field Caption 3"; "Individual Field Caption 3")
+            field("HISIndividual Field Caption 2"; Rec."HISIndividual Field Caption 2")
             {
                 Description = 'KVS';
 
@@ -78,26 +64,11 @@ pageextension 50228 HISpageextension50228 extends "Job Template Card"
                     // STOP KVS001.stw
                 end;
             }
-            field("HISIndividual Field Value 3"; "Individual Field Value 3")
+            field("HISIndividual Field Value 2"; Rec."HISIndividual Field Value 2")
             {
                 Description = 'KVS';
             }
-            field("HISIndividual Field Caption 4"; "Individual Field Caption 4")
-            {
-                Description = 'KVS';
-
-                trigger OnValidate()
-                begin
-                    // START KVS001.stw
-                    CurrPage.Update(true);
-                    // STOP KVS001.stw
-                end;
-            }
-            field("HISIndividual Field Value 4"; "Individual Field Value 4")
-            {
-                Description = 'KVS';
-            }
-            field("HISIndividual Field Caption 5"; "Individual Field Caption 5")
+            field("HISIndividual Field Caption 3"; Rec."HISIndividual Field Caption 3")
             {
                 Description = 'KVS';
 
@@ -108,11 +79,11 @@ pageextension 50228 HISpageextension50228 extends "Job Template Card"
                     // STOP KVS001.stw
                 end;
             }
-            field("HISIndividual Field Value 5"; "Individual Field Value 5")
+            field("HISIndividual Field Value 3"; Rec."HISIndividual Field Value 3")
             {
                 Description = 'KVS';
             }
-            field("HISIndividual Field Caption 6"; "Individual Field Caption 6")
+            field("HISIndividual Field Caption 4"; Rec."HISIndividual Field Caption 4")
             {
                 Description = 'KVS';
 
@@ -123,15 +94,47 @@ pageextension 50228 HISpageextension50228 extends "Job Template Card"
                     // STOP KVS001.stw
                 end;
             }
-            field("HISIndividual Field Value 6"; "Individual Field Value 6")
+            field("HISIndividual Field Value 4"; Rec."HISIndividual Field Value 4")
             {
                 Description = 'KVS';
             }
-            field("HISOutline Agreement No."; "Outline Agreement No.")
+            field("HISIndividual Field Caption 5"; Rec."HISIndividual Field Caption 5")
+            {
+                Description = 'KVS';
+
+                trigger OnValidate()
+                begin
+                    // START KVS001.stw
+                    CurrPage.Update(true);
+                    // STOP KVS001.stw
+                end;
+            }
+            field("HISIndividual Field Value 5"; Rec."HISIndividual Field Value 5")
+            {
+                Description = 'KVS';
+            }
+            field("HISIndividual Field Caption 6"; Rec."HISIndividual Field Caption 6")
+            {
+                Description = 'KVS';
+
+                trigger OnValidate()
+                begin
+                    // START KVS001.stw
+                    CurrPage.Update(true);
+                    // STOP KVS001.stw
+                end;
+            }
+            field("HISIndividual Field Value 6"; Rec."HISIndividual Field Value 6")
+            {
+                Description = 'KVS';
+            }
+            field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

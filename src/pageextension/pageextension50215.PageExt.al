@@ -1,4 +1,5 @@
-pageextension 50215 HISpageextension50215 extends "Job Shipment"
+#pragma implicitwith disable
+pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
 {
     // #1..30
     // 
@@ -24,24 +25,24 @@ pageextension 50215 HISpageextension50215 extends "Job Shipment"
     // 004 HIS257  2021-05-17  DAKO    200043574    New Page Action "Print Packing List", "Update Job PSP Lines"
     layout
     {
-        addafter("Job No.")
+        addafter(JobNo)
         {
-            field("HISJob Description"; "Job Description")
+            field("HISJob Description"; Rec."Job Description")
             {
                 Description = 'KVS New';
                 DrillDown = false;
             }
         }
-        addafter("Document Date")
+        addafter(DocumentDate)
         {
-            field("HISShipment Date"; "Shipment Date")
+            field("HISShipment Date"; Rec."Shipment Date")
             {
                 Description = 'HIS New';
             }
         }
         addafter(Status)
         {
-            field("HISLanguage Code"; "Language Code")
+            field("HISLanguage Code"; Rec."Language Code")
             {
                 Description = 'KVS NEw';
 
@@ -55,7 +56,7 @@ pageextension 50215 HISpageextension50215 extends "Job Shipment"
         }
         addfirst(Shipment)
         {
-            field("HISShip-to Contact No."; "Ship-to Contact No.")
+            field("HISShip-to Contact No."; Rec."HISShip-to Contact No.")
             {
                 Description = 'HIS New';
             }
@@ -66,47 +67,44 @@ pageextension 50215 HISpageextension50215 extends "Job Shipment"
             {
                 Caption = 'Shippinginformation';
                 Description = 'KVS New';
-                field("HISPurchaser Code"; "Purchaser Code")
+                field("HISPurchaser Code"; Rec."HISPurchaser Code")
                 {
                     Description = 'KVS New';
                 }
-                field("HISShipping Agent Code"; "Shipping Agent Code")
+                field("HISShipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     Description = 'KVS New';
                 }
-                field("HISShipping Contact"; "Shipping Contact")
+                field("HISShipping Contact"; Rec."HISShipping Contact")
                 {
                     Description = 'KVS New';
                 }
-                field("HISYour order"; "Your order")
+                field("HISYour order"; Rec."HISYour order")
                 {
                     Description = 'KVS New';
                 }
-                field("HISOrder No."; "Order No.")
+                field("HISOrder No."; Rec."HISOrder No.")
                 {
                     Description = 'KVS New';
                 }
-                field("HISTotal Gross Weight"; "Total Gross Weight")
+                field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight")
                 {
                     Description = 'KVS New';
                 }
             }
-            part("Pallet allocation"; "Job Shipment Pallet Line")
+            part("Pallet allocation"; "HISJob Shipment Pallet Line")
             {
                 Caption = 'Pallet allocation';
                 Description = 'KVS New';
-                SubPageLink = "Document Type" = FIELD ("Document Type"),
-                              "Document No." = FIELD ("No.");
+                SubPageLink = "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("No.");
             }
         }
     }
     actions
     {
-        modify("&Print")
-        {
-            Description = 'KVS Moved (to report Container)';
-        }
-        addafter("Carry Out Po&sition Numbering")
+
+        addafter(CarryOutPositionNumbering)
         {
             action("HISUpdate Unit Cost and Weight")
             {
@@ -115,7 +113,7 @@ pageextension 50215 HISpageextension50215 extends "Job Shipment"
 
                 trigger OnAction()
                 var
-                    ExtJobDocumentHeaderLoc: Codeunit "Ext. Job Document Header";
+                    ExtJobDocumentHeaderLoc: Codeunit "hisExt. Job Document Header";
                 begin
                     // HIS069.DAKO++
                     ExtJobDocumentHeaderLoc.UpdateUnitCostAndWeight(Rec);
@@ -140,7 +138,7 @@ pageextension 50215 HISpageextension50215 extends "Job Shipment"
         addfirst(reporting)
         {
         }
-        addafter("&Print")
+        addafter("Print")
         {
             action(HISPrintPackingList)
             {
@@ -154,11 +152,11 @@ pageextension 50215 HISpageextension50215 extends "Job Shipment"
                 trigger OnAction()
                 var
                     UnpostedJobShipment: Report "HWS - Job Shipment Pack List";
-                    ExtJobDocumentHeaderLoc: Codeunit "Ext. Job Document Header";
+                    ExtJobDocumentHeaderLoc: Codeunit "hisExt. Job Document Header";
                 begin
                     // HIS257.DAKO++
                     ExtJobDocumentHeaderLoc.UpdateUnitCostAndWeight(Rec);
-                    Rec.SetRange("No.", "No.");
+                    Rec.SetRange("No.", Rec."No.");
                     UnpostedJobShipment.SetTableView(Rec);
                     UnpostedJobShipment.RunModal;
                     // HIS257.DAKO--
@@ -228,14 +226,14 @@ pageextension 50215 HISpageextension50215 extends "Job Shipment"
 
     local procedure PrintUnpostedJobShipment(TypeOfPrintPar: Option Shipment,"Finishing Message","Order Confirmation")
     var
-        JobDocumentHeaderLoc: Record "Job Document Header";
+        JobDocumentHeaderLoc: Record "KVSPSAJob Document Header";
         UnpostedJobShipmentLoc: Report "HIS Unposted Job - Shipment";
-        ExtJobDocumentHeaderLoc: Codeunit "Ext. Job Document Header";
+        ExtJobDocumentHeaderLoc: Codeunit "hisExt. Job Document Header";
     begin
         // START KVS001.stw
         // Report changed to 50084!
         ExtJobDocumentHeaderLoc.UpdateUnitCostAndWeight(Rec);
-        JobDocumentHeaderLoc.SetRange("No.", "No.");
+        JobDocumentHeaderLoc.SetRange("No.", Rec."No.");
         UnpostedJobShipmentLoc.SetTableView(JobDocumentHeaderLoc);
         UnpostedJobShipmentLoc.SetTypeOfPrint(TypeOfPrintPar);
         UnpostedJobShipmentLoc.RunModal;
@@ -243,4 +241,6 @@ pageextension 50215 HISpageextension50215 extends "Job Shipment"
         // STOP KVS001stw
     end;
 }
+
+#pragma implicitwith restore
 

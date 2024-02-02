@@ -30,7 +30,7 @@ tableextension 50023 HIStableextension50023 extends "Sales Shipment Header"
             Caption = 'Company Location Code';
             DataClassification = ToBeClassified;
             Description = 'HIS.DAKO';
-            TableRelation = "Company Location".Code;
+            TableRelation = "HISCompany Location".Code;
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
@@ -48,11 +48,11 @@ tableextension 50023 HIStableextension50023 extends "Sales Shipment Header"
             Editable = false;
         }
     }
-    keys
-    {
-        key(Key1; "Document Archived")
-        {
-        }
-    }
+    // keys
+    // {
+    //     key(Key1; "Document Archived")
+    //     {
+    //     }
+    // }
 }
 

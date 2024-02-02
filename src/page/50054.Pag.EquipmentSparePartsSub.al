@@ -1,15 +1,9 @@
+#pragma implicitwith disable
 page 50054 "HISEquipment Spare Parts Sub"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     Caption = 'Spare Parts';
     PageType = ListPart;
-    SourceTable = "Equipment Spare Part";
+    SourceTable = "HISEquipment Spare Part";
 
     layout
     {
@@ -17,10 +11,10 @@ page 50054 "HISEquipment Spare Parts Sub"
         {
             repeater(Group)
             {
-                field("Code"; Code) { }
-                field(Description; Description) { }
-                field(Quantity; Quantity) { }
-                field(Hidden; Hidden) { }
+                field("Code"; Rec.Code) { }
+                field(Description; Rec.Description) { }
+                field(Quantity; Rec.Quantity) { }
+                field(Hidden; Rec.Hidden) { }
             }
         }
     }
@@ -31,20 +25,22 @@ page 50054 "HISEquipment Spare Parts Sub"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        Quantity := 1;
+        Rec.Quantity := 1;
     end;
 
     internal procedure HideHiddenSpareParts(Hide: Boolean)
     begin
         if Hide then begin
-            FilterGroup(2);
-            SetRange(Hidden, false);
-            FilterGroup(0);
+            Rec.FilterGroup(2);
+            Rec.SetRange(Hidden, false);
+            Rec.FilterGroup(0);
         end else begin
-            FilterGroup(2);
-            SetRange(Hidden);
-            FilterGroup(0);
+            Rec.FilterGroup(2);
+            Rec.SetRange(Hidden);
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

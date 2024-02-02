@@ -1,8 +1,9 @@
+#pragma implicitwith disable
 page 50086 "HISUser Responsibilities"
 {
     Caption = 'User Responsibilities';
     PageType = List;
-    SourceTable = "User Responsibility";
+    SourceTable = "HISUser Responsibility";
 
     layout
     {
@@ -10,12 +11,12 @@ page 50086 "HISUser Responsibilities"
         {
             repeater(Group)
             {
-                field("User ID"; "User ID")
+                field("User ID"; Rec."User ID")
                 {
                     Visible = false;
                 }
-                field("Responsibility Center"; "Responsibility Center") { }
-                field("Responsibility Center Name"; "Responsibility Center Name") { }
+                field("Responsibility Center"; Rec."Responsibility Center") { }
+                field("Responsibility Center Name"; Rec."Responsibility Center Name") { }
             }
         }
     }
@@ -33,4 +34,6 @@ page 50086 "HISUser Responsibilities"
         CurrPage.Editable(gEditable);
     end;
 }
+
+#pragma implicitwith restore
 

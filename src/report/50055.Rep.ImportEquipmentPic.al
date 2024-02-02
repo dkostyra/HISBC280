@@ -1,3 +1,5 @@
+/*
+// ToDo : Equipment Picture Import
 report 50055 "HISImport EquipmentPic"
 {
     // HIS
@@ -80,4 +82,4 @@ report 50055 "HISImport EquipmentPic"
         UpdateProgressPictureTxt: Label 'Pictures are updating ######1# #########2#';
         SuccessMsg: Label '%1 Pictures have been imported.';
 }
-
+*/

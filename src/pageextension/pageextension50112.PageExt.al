@@ -10,7 +10,7 @@ pageextension 50112 HISpageextension50112 extends "Contact Industry Groups"
     {
         addafter("Industry Group Description")
         {
-            field(HISDescription; Description)
+            field(HISDescription; Rec.HISDescription)
             {
                 Description = 'HIS';
             }

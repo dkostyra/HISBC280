@@ -1,7 +1,8 @@
+#pragma implicitwith disable
 page 50070 "Insurance Scopes of Coverage"
 {
     PageType = List;
-    SourceTable = "Insurance Scope of Coverage";
+    SourceTable = "HISInsurance Scope of Coverage";
 
     layout
     {
@@ -9,9 +10,9 @@ page 50070 "Insurance Scopes of Coverage"
         {
             repeater(Group)
             {
-                field("Code"; Code) { }
-                field(Description; Description) { }
-                field(Sum; Sum) { }
+                field("Code"; Rec.Code) { }
+                field(Description; Rec.Description) { }
+                field(Sum; Rec.Sum) { }
             }
         }
     }
@@ -20,4 +21,6 @@ page 50070 "Insurance Scopes of Coverage"
     {
     }
 }
+
+#pragma implicitwith restore
 

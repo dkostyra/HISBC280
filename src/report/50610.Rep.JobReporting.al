@@ -82,22 +82,22 @@ report 50610 "HISJob Reporting"
             column(ShiptoContact_Job; "Ship-to Contact")
             {
             }
-            column(IndivField1Caption_Job; "Individual Field Caption 1")
+            column(IndivField1Caption_Job; "HISIndividual Field Caption 1")
             {
             }
-            column(IndivField2Caption_Job; "Individual Field Caption 2")
+            column(IndivField2Caption_Job; "HISIndividual Field Caption 2")
             {
             }
-            column(IndivField3Caption_Job; "Individual Field Caption 3")
+            column(IndivField3Caption_Job; "HISIndividual Field Caption 3")
             {
             }
-            column(IndivField4Caption_Job; "Individual Field Caption 4")
+            column(IndivField4Caption_Job; "HISIndividual Field Caption 4")
             {
             }
-            column(IndivField5Caption_Job; "Individual Field Caption 5")
+            column(IndivField5Caption_Job; "HISIndividual Field Caption 5")
             {
             }
-            column(IndivField6Caption_Job; "Individual Field Caption 6")
+            column(IndivField6Caption_Job; "HISIndividual Field Caption 6")
             {
             }
             column(IndivField1Value_Job; "Individual Field Value 1")
@@ -635,7 +635,7 @@ report 50610 "HISJob Reporting"
 
             trigger OnAfterGetRecord()
             var
-                PSAJobPSPHeaderLoc: Record "PSA Job PSP-Header";
+                PSAJobPSPHeaderLoc: Record KVSPSAJobPSPHeader;
             begin
                 EntryNo := 1;
 
@@ -939,7 +939,7 @@ report 50610 "HISJob Reporting"
 
     var
         JobReportingSetup: Record "Job Reporting Setup";
-        JobForecastHeader: Record "Job Forecast Header";
+        JobForecastHeader: Record "KVSPSAJob Forecast Header";
         AnalysisView: Record "Analysis View";
         GLSetup: Record "General Ledger Setup";
         OutlineAgreementSetup: Record "Outline Agreement Setup";
@@ -1381,7 +1381,7 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcForeCastByEffortType(EffortTypePar: Record "Effort Type"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
     var
-        JobForecastDetailLineLoc: Record "Job Forecast Detail Line";
+        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
     begin
         QtyVar := 0;
         UnitCostVar := 0;
@@ -1531,7 +1531,7 @@ report 50610 "HISJob Reporting"
         JobLedgerEntryLoc.SetFilter("Job Account No.", JobAccNoFilterPar);
         JobLedgerEntryLoc.SetFilter("Posting Date", DateFilter);
         JobLedgerEntryLoc.CalcSums("Total Cost with Overhead (LCY)");
-        exit(-JobLedgerEntryLoc."Total Cost with Overhead (LCY)");
+        exit(-JobLedgerEntryLoc."HISTotalCostwithOverhead (LCY)");
     end;
 
     local procedure CalcInternalAccountingPlan(JobNoPar: Code[20]; JobAccNoPar: Code[20]): Decimal
@@ -1566,7 +1566,7 @@ report 50610 "HISJob Reporting"
         JobAccountEntryLoc.SetFilter("Job Account No.", JobAccNoFilterPar);
         JobAccountEntryLoc.SetFilter(Date, DateFilterWoStartingDate);
         JobAccountEntryLoc.CalcSums("Total Cost with Overhead (LCY)");
-        exit(-JobAccountEntryLoc."Total Cost with Overhead (LCY)");
+        exit(-JobAccountEntryLoc."HISTotalCostwithOverhead (LCY)");
     end;
 
     local procedure CalcInternalAccountingForecast(JobNoPar: Code[20]; JobAccNoPar: Code[20]): Decimal
@@ -1605,7 +1605,7 @@ report 50610 "HISJob Reporting"
         JobForecastEntryLoc.SetFilter("Job Account No.", JobAccNoFilterPar);
         JobForecastEntryLoc.SetFilter(Date, DateFilterWoStartingDate);
         JobForecastEntryLoc.CalcSums("Total Cost with Overhead (LCY)");
-        exit(-JobForecastEntryLoc."Total Cost with Overhead (LCY)");
+        exit(-JobForecastEntryLoc."HISTotalCostwithOverhead (LCY)");
     end;
 
     local procedure ShowLine(BoldPar: Boolean; ItalicPar: Boolean): Boolean

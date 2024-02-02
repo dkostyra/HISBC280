@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50021 "HISExcel Mapping Subpage"
 {
     // ---------------------------------------------------------------
@@ -10,7 +11,7 @@ page 50021 "HISExcel Mapping Subpage"
     Caption = 'Excel Mapping Subpage';
     DelayedInsert = true;
     PageType = ListPart;
-    SourceTable = "Excel Mapping";
+    SourceTable = "HISExcel Mapping";
 
     layout
     {
@@ -18,7 +19,7 @@ page 50021 "HISExcel Mapping Subpage"
         {
             repeater(Group)
             {
-                field("Report No."; "Report No.")
+                field("Report No."; Rec."Report No.")
                 {
                     Visible = false;
                 }
@@ -26,18 +27,18 @@ page 50021 "HISExcel Mapping Subpage"
                 {
                     Editable = false;
                 }
-                field(Control60003; Position) { }
-                field(Headline; Headline) { }
-                field("Field Type"; "Field Type")
+                field(Control60003; Rec.Position) { }
+                field(Headline; Rec.Headline) { }
+                field("Field Type"; Rec."Field Type")
                 {
                     Style = Attention;
                     StyleExpr = bInputStype;
                 }
-                field(Formula; Formula)
+                field(Formula; Rec.Formula)
                 {
                     Caption = 'Formula (%1=Curr. Line, %2=Main Line';
                 }
-                field("Source Table No."; "Source Table No.")
+                field("Source Table No."; Rec."Source Table No.")
                 {
                     Style = StandardAccent;
                     StyleExpr = bStyle;
@@ -47,12 +48,12 @@ page 50021 "HISExcel Mapping Subpage"
                         CurrPage.Update;
                     end;
                 }
-                field("Source Table Name"; "Source Table Name")
+                field("Source Table Name"; Rec."Source Table Name")
                 {
                     Style = StandardAccent;
                     StyleExpr = bStyle;
                 }
-                field("Source Field No."; "Source Field No.")
+                field("Source Field No."; Rec."Source Field No.")
                 {
                     DrillDownPageID = "Fields Lookup";
                     Lookup = true;
@@ -65,27 +66,27 @@ page 50021 "HISExcel Mapping Subpage"
                         CurrPage.Update;
                     end;
                 }
-                field("Source Field Name"; "Source Field Name")
+                field("Source Field Name"; Rec."Source Field Name")
                 {
                     Style = StandardAccent;
                     StyleExpr = bStyle;
                 }
-                field("View Formula"; "View Formula")
+                field("View Formula"; Rec."View Formula")
                 {
                     Style = Favorable;
                     StyleExpr = bRelatedStyle;
                 }
-                field("Related to Position"; "Related to Position")
+                field("Related to Position"; Rec."Related to Position")
                 {
                     Style = Favorable;
                     StyleExpr = bRelatedStyle;
 
                     trigger OnValidate()
                     begin
-                        "View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula;
                     end;
                 }
-                field("Related to Field No."; "Related to Field No.")
+                field("Related to Field No."; Rec."Related to Field No.")
                 {
                     Style = Favorable;
                     StyleExpr = bRelatedStyle;
@@ -93,14 +94,14 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        "View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula;
                     end;
                 }
-                field("Related Field Name"; "Related Field Name")
+                field("Related Field Name"; Rec."Related Field Name")
                 {
                     Visible = false;
                 }
-                field("Related to Field No. 2"; "Related to Field No. 2")
+                field("Related to Field No. 2"; Rec."Related to Field No. 2")
                 {
                     Style = Favorable;
                     StyleExpr = bRelatedStyle;
@@ -108,14 +109,14 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        "View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula;
                     end;
                 }
-                field("Related Field 2 Name"; "Related Field 2 Name")
+                field("Related Field 2 Name"; Rec."Related Field 2 Name")
                 {
                     Visible = false;
                 }
-                field("Related to Field No. 3"; "Related to Field No. 3")
+                field("Related to Field No. 3"; Rec."Related to Field No. 3")
                 {
                     Style = Favorable;
                     StyleExpr = bRelatedStyle;
@@ -123,14 +124,14 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        "View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula;
                     end;
                 }
-                field("Related Field 3 Name"; "Related Field 3 Name")
+                field("Related Field 3 Name"; Rec."Related Field 3 Name")
                 {
                     Visible = false;
                 }
-                field("Related to Field No. 4"; "Related to Field No. 4")
+                field("Related to Field No. 4"; Rec."Related to Field No. 4")
                 {
                     Style = Favorable;
                     StyleExpr = bRelatedStyle;
@@ -138,14 +139,14 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        "View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula;
                     end;
                 }
-                field("Related Field 4 Name"; "Related Field 4 Name")
+                field("Related Field 4 Name"; Rec."Related Field 4 Name")
                 {
                     Visible = false;
                 }
-                field("Related to Field No. 5"; "Related to Field No. 5")
+                field("Related to Field No. 5"; Rec."Related to Field No. 5")
                 {
                     Style = Favorable;
                     StyleExpr = bRelatedStyle;
@@ -153,63 +154,63 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        "View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula;
                     end;
                 }
-                field("Related Field 5 Name"; "Related Field 5 Name")
+                field("Related Field 5 Name"; Rec."Related Field 5 Name")
                 {
                     Visible = false;
                 }
-                field("Related to Field No. 6"; "Related to Field No. 6")
+                field("Related to Field No. 6"; Rec."Related to Field No. 6")
                 {
                     ToolTip = '%6';
 
                     trigger OnValidate()
                     begin
-                        "View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula;
                     end;
                 }
-                field("Related Field 6 Name"; "Related Field 6 Name")
+                field("Related Field 6 Name"; Rec."Related Field 6 Name")
                 {
                     Visible = false;
                 }
-                field("Related to Field No. 7"; "Related to Field No. 7")
+                field("Related to Field No. 7"; Rec."Related to Field No. 7")
                 {
                     ToolTip = '%7';
 
                     trigger OnValidate()
                     begin
-                        "View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula;
                     end;
                 }
-                field("Related Field 7 Name"; "Related Field 7 Name")
+                field("Related Field 7 Name"; Rec."Related Field 7 Name")
                 {
                     Visible = false;
                 }
-                field("Detail Total"; "Detail Total") { }
-                field("Find first Record"; "Find first Record") { }
-                field("Find last Record"; "Find last Record") { }
-                field("Skip Record when empty"; "Skip Record when empty") { }
-                field("Count"; Count) { }
-                field(Bold; Bold)
+                field("Detail Total"; Rec."Detail Total") { }
+                field("Find first Record"; Rec."Find first Record") { }
+                field("Find last Record"; Rec."Find last Record") { }
+                field("Skip Record when empty"; Rec."Skip Record when empty") { }
+                field("Count"; Rec.Count) { }
+                field(Bold; Rec.Bold)
                 {
                     Visible = false;
                 }
-                field(Itallic; Itallic)
+                field(Itallic; Rec.Itallic)
                 {
                     Visible = false;
                 }
-                field(Underline; Underline)
+                field(Underline; Rec.Underline)
                 {
                     Visible = false;
                 }
-                field("Add Totals"; "Add Totals") { }
-                field("Change Sign"; "Change Sign") { }
-                field(Validation; Validation) { }
-                field("Hide Column"; "Hide Column") { }
-                field("Import Order"; "Import Order") { }
-                field("Import No. Series Code"; "Import No. Series Code") { }
-                field("Destination Table No."; "Destination Table No.")
+                field("Add Totals"; Rec."Add Totals") { }
+                field("Change Sign"; Rec."Change Sign") { }
+                field(Validation; Rec.Validation) { }
+                field("Hide Column"; Rec."Hide Column") { }
+                field("Import Order"; Rec."Import Order") { }
+                field("Import No. Series Code"; Rec."Import No. Series Code") { }
+                field("Destination Table No."; Rec."Destination Table No.")
                 {
 
                     trigger OnValidate()
@@ -217,7 +218,7 @@ page 50021 "HISExcel Mapping Subpage"
                         CurrPage.Update;
                     end;
                 }
-                field("Destination Table Name"; "Destination Table Name")
+                field("Destination Table Name"; Rec."Destination Table Name")
                 {
 
                     trigger OnValidate()
@@ -225,14 +226,14 @@ page 50021 "HISExcel Mapping Subpage"
                         CurrPage.Update;
                     end;
                 }
-                field("Destination Field No."; "Destination Field No.")
+                field("Destination Field No."; Rec."Destination Field No.")
                 {
                     DrillDownPageID = "Fields Lookup";
                     Lookup = true;
                     LookupPageID = "Fields Lookup";
                 }
-                field("Destination Field Name"; "Destination Field Name") { }
-                field("Import Deletion"; "Import Deletion") { }
+                field("Destination Field Name"; Rec."Destination Field Name") { }
+                field("Import Deletion"; Rec."Import Deletion") { }
             }
         }
     }
@@ -269,16 +270,16 @@ page 50021 "HISExcel Mapping Subpage"
 
     trigger OnAfterGetRecord()
     begin
-        ColID := GetxColID(Position);
+        ColID := GetxColID(Rec.Position);
         bStyle := false;
         bInputStype := false;
         bRelatedStyle := false;
-        if ExHeader.Get("Report No.") then
+        if ExHeader.Get(Rec."Report No.") then
             if ExHeader."Detail Table No." <> 0 then
-                bStyle := "Source Table No." = ExHeader."Detail Table No.";
-        if "Field Type" = "Field Type"::Input then
+                bStyle := Rec."Source Table No." = ExHeader."Detail Table No.";
+        if Rec."Field Type" = Rec."Field Type"::Input then
             bInputStype := true;
-        if "Related to Position" <> 0 then
+        if Rec."Related to Position" <> 0 then
             bRelatedStyle := true;
     end;
 
@@ -287,38 +288,38 @@ page 50021 "HISExcel Mapping Subpage"
         ExHeader: Record "HISExcel Mapping Header";
         ExLine: Record "HISExcel Mapping";
     begin
-        ExHeader.Get("Report No.");
-        if "Source Table No." = ExHeader."Main Table No." then begin
-            if "View Formula" = '' then begin
+        ExHeader.Get(Rec."Report No.");
+        if Rec."Source Table No." = ExHeader."Main Table No." then begin
+            if Rec."View Formula" = '' then begin
                 if ExHeader."Main Field No." <> 0 then begin
                     ExHeader.CalcFields("Main Field Name", "Main Field 2 Name", "Main Field 3 Name", "Main Field 4 Name", "Main Field 5 Name", "Main Field 6 Name", "Main Field 7 Name");
-                    "View Formula" := StrSubstNo('WHERE(%1=CONST(', ExHeader."Main Field Name") + '%1)';
+                    Rec."View Formula" := StrSubstNo('WHERE(%1=CONST(', ExHeader."Main Field Name") + '%1)';
                 end;
                 if ExHeader."Main Field 2 No." <> 0 then
-                    "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 2 Name") + '%2)';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 2 Name") + '%2)';
                 if ExHeader."Main Field 3 No." <> 0 then
-                    "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 3 Name") + '%3)';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 3 Name") + '%3)';
                 if ExHeader."Main Field 4 No." <> 0 then
-                    "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 4 Name") + '%4)';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 4 Name") + '%4)';
                 if ExHeader."Main Field 5 No." <> 0 then
-                    "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 5 Name") + '%5)';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 5 Name") + '%5)';
                 if ExHeader."Main Field 6 No." <> 0 then
-                    "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 6 Name") + '%6)';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 6 Name") + '%6)';
                 if ExHeader."Main Field 7 No." <> 0 then
-                    "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 7 Name") + '%7)';
-                "View Formula" := "View Formula" + ')';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 7 Name") + '%7)';
+                Rec."View Formula" := Rec."View Formula" + ')';
             end;
         end else begin
             if BelowxRec then
-                if "Source Table No." = xRec."Source Table No." then
-                    if "View Formula" = '' then
-                        "View Formula" := xRec."View Formula";
+                if Rec."Source Table No." = xRec."Source Table No." then
+                    if Rec."View Formula" = '' then
+                        Rec."View Formula" := xRec."View Formula";
         end;
     end;
 
     trigger OnModifyRecord(): Boolean
     begin
-        ExHeader.Get("Report No.");
+        ExHeader.Get(Rec."Report No.");
         if ExHeader.Status = ExHeader.Status::Released then
             Error(Errtext002);
     end;
@@ -326,11 +327,11 @@ page 50021 "HISExcel Mapping Subpage"
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
         if BelowxRec then
-            Position := xRec.Position + 1
+            Rec.Position := xRec.Position + 1
         else
-            Position := 1;
+            Rec.Position := 1;
         if xRec."Source Table No." <> 0 then
-            Validate("Source Table No.", xRec."Source Table No.");
+            Rec.Validate("Source Table No.", xRec."Source Table No.");
     end;
 
     var
@@ -380,10 +381,10 @@ page 50021 "HISExcel Mapping Subpage"
         lNewPos: Integer;
         OldPos: Integer;
     begin
-        lReportNo := "Report No.";
+        lReportNo := Rec."Report No.";
         lExMap.SetCurrentKey("Report No.", Position);
-        lExMap.SetRange("Report No.", "Report No.");
-        lExMap.SetFilter(Position, '%1..', Position);
+        lExMap.SetRange("Report No.", Rec."Report No.");
+        lExMap.SetFilter(Position, '%1..', Rec.Position);
         if lExMap.FINDSET(TRUE) then begin
             lExMap.FindLast;
             repeat
@@ -402,10 +403,10 @@ page 50021 "HISExcel Mapping Subpage"
         lNewPos: Integer;
         OldPos: Integer;
     begin
-        lReportNo := "Report No.";
+        lReportNo := Rec."Report No.";
         lExMap.SetCurrentKey("Report No.", Position);
-        lExMap.SetRange("Report No.", "Report No.");
-        lExMap.SetFilter(Position, '%1..', Position);
+        lExMap.SetRange("Report No.", Rec."Report No.");
+        lExMap.SetFilter(Position, '%1..', Rec.Position);
         if lExMap.FINDSET(TRUE) then begin
             lExMap.FindFirst;
             if lExMap.Position = 1 then
@@ -423,7 +424,7 @@ page 50021 "HISExcel Mapping Subpage"
     var
         lExMap: Record "HISExcel Mapping";
     begin
-        lExMap.SetRange("Report No.", "Report No.");
+        lExMap.SetRange("Report No.", Rec."Report No.");
         lExMap.SetRange("Related to Position", pOldPos);
         if lExMap.FINDSET(TRUE) then
             repeat
@@ -438,52 +439,54 @@ page 50021 "HISExcel Mapping Subpage"
         RecRef: RecordRef;
         ViewFormula: Text[250];
     begin
-        if "Related to Table No." = 0 then
+        if Rec."Related to Table No." = 0 then
             exit('');
 
-        RecRef.Open("Source Table No.");
+        RecRef.Open(Rec."Source Table No.");
         if RecRef.FindLast then;
         Clear(FieldRef);
 
-        if "Related to Field No." <> 0 then begin
+        if Rec."Related to Field No." <> 0 then begin
             Clear(FieldRef);
-            FieldRef := RecRef.Field("Related to Field No.");
+            FieldRef := RecRef.Field(Rec."Related to Field No.");
             ViewFormula := StrSubstNo('WHERE(%1=CONST(', FieldRef.Name) + '%1)';
         end;
 
-        if "Related to Field No. 2" <> 0 then begin
+        if Rec."Related to Field No. 2" <> 0 then begin
             Clear(FieldRef);
-            FieldRef := RecRef.Field("Related to Field No. 2");
+            FieldRef := RecRef.Field(Rec."Related to Field No. 2");
             ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%2)';
         end;
 
-        if "Related to Field No. 3" <> 0 then begin
+        if Rec."Related to Field No. 3" <> 0 then begin
             Clear(FieldRef);
-            FieldRef := RecRef.Field("Related to Field No. 3");
+            FieldRef := RecRef.Field(Rec."Related to Field No. 3");
             ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%3)';
         end;
-        if "Related to Field No. 4" <> 0 then begin
+        if Rec."Related to Field No. 4" <> 0 then begin
             Clear(FieldRef);
-            FieldRef := RecRef.Field("Related to Field No. 4");
+            FieldRef := RecRef.Field(Rec."Related to Field No. 4");
             ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%4)';
         end;
-        if "Related to Field No. 5" <> 0 then begin
+        if Rec."Related to Field No. 5" <> 0 then begin
             Clear(FieldRef);
-            FieldRef := RecRef.Field("Related to Field No. 5");
+            FieldRef := RecRef.Field(Rec."Related to Field No. 5");
             ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%5)';
         end;
-        if "Related to Field No. 6" <> 0 then begin
+        if Rec."Related to Field No. 6" <> 0 then begin
             Clear(FieldRef);
-            FieldRef := RecRef.Field("Related to Field No. 6");
+            FieldRef := RecRef.Field(Rec."Related to Field No. 6");
             ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%6)';
         end;
-        if "Related to Field No. 7" <> 0 then begin
+        if Rec."Related to Field No. 7" <> 0 then begin
             Clear(FieldRef);
-            FieldRef := RecRef.Field("Related to Field No. 7");
+            FieldRef := RecRef.Field(Rec."Related to Field No. 7");
             ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%7)';
         end;
         ViewFormula := ViewFormula + ')';
         exit(ViewFormula);
     end;
 }
+
+#pragma implicitwith restore
 

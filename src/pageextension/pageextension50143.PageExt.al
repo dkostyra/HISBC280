@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50143 HISpageextension50143 extends "Posted Phys. Invt. Order List"
 {
     // ---------------------------------------------------------------
@@ -15,7 +16,7 @@ pageextension 50143 HISpageextension50143 extends "Posted Phys. Invt. Order List
         }
         addafter("No. Finished Recordings")
         {
-            field("HISResponsible Resource Name"; "Responsible Resource Name")
+            field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
@@ -23,4 +24,6 @@ pageextension 50143 HISpageextension50143 extends "Posted Phys. Invt. Order List
         }
     }
 }
+
+#pragma implicitwith restore
 

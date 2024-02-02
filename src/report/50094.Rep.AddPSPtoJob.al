@@ -7,7 +7,7 @@ report 50094 HISAddPSPtoJob
     {
         dataitem(Job; Job)
         {
-            RequestFilterFields = "No.", "Order Date";
+            RequestFilterFields = "No.", "HISOrder Date";
 
             trigger OnAfterGetRecord()
             begin
@@ -34,6 +34,6 @@ report 50094 HISAddPSPtoJob
     }
 
     var
-        CopyPSPTemplateMgt: Codeunit "Copy PSP Template Management";
+        CopyPSPTemplateMgt: Codeunit KVSPSACopyPSPTemplateMgmt;
 }
 

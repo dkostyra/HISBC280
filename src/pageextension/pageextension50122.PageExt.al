@@ -10,7 +10,7 @@ pageextension 50122 HISpageextension50122 extends "Human Resources Setup"
     {
         addafter("Automatically Create Resource")
         {
-            field("HISUse Agiles Workflow"; "Use Agiles Workflow")
+            field("HISUse Agiles Workflow"; Rec."HISUse Agiles Workflow")
             {
                 Description = 'KVS New';
             }

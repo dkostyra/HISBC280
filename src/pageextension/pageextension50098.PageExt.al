@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50098 HISpageextension50098 extends "Chart of Accounts Overview"
 {
     // ---------------------------------------------------------------
@@ -10,7 +11,7 @@ pageextension 50098 HISpageextension50098 extends "Chart of Accounts Overview"
     {
         addafter("Budgeted Amount")
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS New';
                 Visible = false;
@@ -18,4 +19,6 @@ pageextension 50098 HISpageextension50098 extends "Chart of Accounts Overview"
         }
     }
 }
+
+#pragma implicitwith restore
 

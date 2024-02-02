@@ -1,4 +1,5 @@
-pageextension 50254 HISpageextension50254 extends "PSA PSP-Line (Activity)"
+#pragma implicitwith disable
+pageextension 50254 HISpageextension50254 extends "kvsPSA PSP-Line (Activity)"
 {
     // #1..32
     // 
@@ -18,179 +19,181 @@ pageextension 50254 HISpageextension50254 extends "PSA PSP-Line (Activity)"
     // ---------------------------------------------------------------
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 HIS146  2020-10-30  DAKO    HIS146       New Field "Customer Reference"
+    // 001 HIS146  2020-10-30  DAKO    HIS146       New Field "HISCustomer Reference"
     layout
     {
-        addfirst(Control5025855)
+        addbefore(Description)
         {
-            field("HISJob No."; "Job No.")
+            field("HISJob No."; Rec."Job No.")
             {
                 Description = 'KVS New';
             }
         }
         addafter(Description)
         {
-            field("HISOutline Agreement Performance"; "Outline Agreement Performance")
+            field("HISOutline Agreement Performance"; rec.HISOutlineAgreementPerformance)
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISOutline Agreement No."; "Outline Agreement No.")
+            field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
         }
-        addafter("Invoicing Type")
+        addafter(InvoicingType)
         {
-            field("HISCustomer Reference"; "Customer Reference")
+            field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Total Cost (LCY)")
+        addafter(TotalCostLCY)
         {
-            field("HISPSP Overhead Level 1 (LCY)"; "PSP Overhead Level 1 (LCY)")
+            field("HISPSP Overhead Level 1 (LCY)"; Rec."HISPSP Overhead Level 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Overhead Level 2 (LCY)"; "PSP Overhead Level 2 (LCY)")
+            field("HISPSP Overhead Level 2 (LCY)"; Rec."HISPSP Overhead Level 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Administration Oh. (LCY)"; "PSP Administration Oh. (LCY)")
+            field("HISPSP Administration Oh. (LCY)"; Rec."HISPSPAdministration Oh. (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Sales Overhead (LCY)"; "PSP Sales Overhead (LCY)")
+            field("HISPSP Sales Overhead (LCY)"; Rec."HISPSP Sales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Risk Overhead (LCY)"; "PSP Risk Overhead (LCY)")
+            field("HISPSP Risk Overhead (LCY)"; Rec."HISPSP Risk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Interest Overhead (LCY)"; "PSP Interest Overhead (LCY)")
+            field("HISPSP Interest Overhead (LCY)"; Rec."HISPSP Interest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Total Cost with Oh. (LCY)"; "PSP Total Cost with Oh. (LCY)")
+            field("HISPSP Total Cost with Oh. (LCY)"; Rec."HISPSPTotalCost with Oh (LCY)")
             {
                 Description = 'KVS New';
             }
         }
-        addafter("No Transfer To TempVision")
+        addafter(NoConsiderationinPlanning)
         {
-            field(HISAddendum; Addendum)
+            field(HISAddendum; rec.hisAddendum)
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISEffort Range Code"; "Effort Range Code")
+            field("HISEffort Range Code"; Rec."HISEffort Range Code")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISQuantity FC"; "Quantity FC")
+            field("HISQuantity FC"; Rec."HISQuantity FC")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISTotal Cost (LCY) FC"; "Total Cost (LCY) FC")
+            field("HISTotal Cost (LCY) FC"; Rec."HISTotal Cost (LCY) FC")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISTotal Price (LCY) FC"; "Total Price (LCY) FC")
+            field("HISTotal Price (LCY) FC"; Rec."HISTotal Price (LCY) FC")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISFC Overhead Level 1 (LCY)"; "FC Overhead Level 1 (LCY)")
+            field("HISFC Overhead Level 1 (LCY)"; Rec."HISFC Overhead Level 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISFC Overhead Level 2 (LCY)"; "FC Overhead Level 2 (LCY)")
+            field("HISFC Overhead Level 2 (LCY)"; Rec."HISFC Overhead Level 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISFC Administration Oh. (LCY)"; "FC Administration Oh. (LCY)")
+            field("HISFC Administration Oh. (LCY)"; Rec."HISFC Administration Oh. (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISFC Sales Overhead (LCY)"; "FC Sales Overhead (LCY)")
+            field("HISFC Sales Overhead (LCY)"; Rec."HISFC Sales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISFC Risk Overhead (LCY)"; "FC Risk Overhead (LCY)")
+            field("HISFC Risk Overhead (LCY)"; Rec."HISFC Risk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISFC Interest Overhead (LCY)"; "FC Interest Overhead (LCY)")
+            field("HISFC Interest Overhead (LCY)"; Rec."HISFC Interest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISFC Total Cost with Oh. (LCY)"; "FC Total Cost with Oh. (LCY)")
+            field("HISFC Total Cost with Oh. (LCY)"; Rec."HISFCTotal Cost with Oh. (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Overhead Level 1 (LCY)"; "Budget Overhead Level 1 (LCY)")
+            field("HISBudget Overhead Level 1 (LCY)"; Rec."HISBudgetOverheadLevel 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Overhead Level 2 (LCY)"; "Budget Overhead Level 2 (LCY)")
+            field("HISBudget Overhead Level 2 (LCY)"; Rec."HISBudgetOverheadLevel 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Administr. Oh. (LCY)"; "Budget Administr. Oh. (LCY)")
+            field("HISBudget Administr. Oh. (LCY)"; Rec."HISBudget Administr. Oh. (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Sales Overhead (LCY)"; "Budget Sales Overhead (LCY)")
+            field("HISBudget Sales Overhead (LCY)"; Rec."HISBudget Sales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Risk Overhead (LCY)"; "Budget Risk Overhead (LCY)")
+            field("HISBudget Risk Overhead (LCY)"; Rec."HISBudget Risk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Interest Overhead (LCY)"; "Budget Interest Overhead (LCY)")
+            field("HISBudget Interest Overhead (LCY)"; Rec."HISBudgetInterestOverhead(LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Total Cost w. Oh. (LCY)"; "Budget Total Cost w. Oh. (LCY)")
+            field("HISBudget Total Cost w. Oh. (LCY)"; Rec."HISBudgetTotalCost w Oh (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Overhead Level 1 (LCY)"; "Usg. Overhead Level 1 (LCY)")
+            field("HISUsg. Overhead Level 1 (LCY)"; Rec."HISUsg. Overhead Level 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Overhead Level 2 (LCY)"; "Usg. Overhead Level 2 (LCY)")
+            field("HISUsg. Overhead Level 2 (LCY)"; Rec."HISUsg. Overhead Level 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Administration Oh. (LCY)"; "Usg. Administration Oh. (LCY)")
+            field("HISUsg. Administration Oh. (LCY)"; Rec."HISUsgAdministration Oh (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Sales Overhead (LCY)"; "Usg. Sales Overhead (LCY)")
+            field("HISUsg. Sales Overhead (LCY)"; Rec."HISUsg. Sales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Risk Overhead (LCY)"; "Usg. Risk Overhead (LCY)")
+            field("HISUsg. Risk Overhead (LCY)"; Rec."HISUsg. Risk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Interest Overhead (LCY)"; "Usg. Interest Overhead (LCY)")
+            field("HISUsg. Interest Overhead (LCY)"; Rec."HISUsgInterest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Total Cost with Oh. (LCY)"; "Usg. Total Cost with Oh. (LCY)")
+            field("HISUsg. Total Cost with Oh. (LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

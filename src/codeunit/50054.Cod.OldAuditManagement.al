@@ -1,3 +1,6 @@
+// Use NewAuditManagement
+// Old Object
+/*
 codeunit 50054 "HISOld Audit Management"
 {
 
@@ -10,7 +13,7 @@ codeunit 50054 "HISOld Audit Management"
         txtNoStdAuditType: Label 'No Standard Audit Type found for Type %1.';
         txtAuditDescription: Label 'Audit %1 for %2 %3 %4';
 
-    internal procedure CreateToDo(AuditTypeCode: Code[20]; var prToDo: Record "Audit To-Do" temporary)
+    internal procedure CreateToDo(AuditTypeCode: Code[20]; var prToDo: Record "HISAudit To-Do" temporary)
     var
         rAuditType: Record "HISAudit Type";
         rAuditSeq: Record "HISAudit Sequence Setup";
@@ -123,8 +126,8 @@ codeunit 50054 "HISOld Audit Management"
     var
         AuditHeader: Record "HISAudit Header";
         AuditType: Record "HISAudit Type";
-        AuditCard: Page "Audit Card";
-        AuditTypes: Page "Audit Types";
+        AuditCard: Page "HISAudit Card";
+        AuditTypes: Page "HISAudit Types";
         AuditSeq: Record "HISAudit Sequence Setup";
         rJob: Record Job;
         JobNo: Code[20];
@@ -218,13 +221,13 @@ codeunit 50054 "HISOld Audit Management"
         // HIS140.DAKO--
     end;
 
-    internal procedure CreatAuditFromToDo(pAuditToDo: Record "Audit To-Do" temporary)
+    internal procedure CreatAuditFromToDo(pAuditToDo: Record "HISAudit To-Do" temporary)
     var
         AuditHeader: Record "HISAudit Header";
         AuditSeq: Record "HISAudit Sequence Setup";
         AuditType: Record "HISAudit Type";
         dDateBegin: Date;
-        AuditCard: Page "Audit Card";
+        AuditCard: Page "HISAudit Card";
     begin
         AuditType.Get(pAuditToDo."Audit Type Code");
         if GetAuditSequence(AuditType, pAuditToDo."Audit Reference", AuditSeq) then
@@ -283,7 +286,7 @@ codeunit 50054 "HISOld Audit Management"
         AuditHeader: Record "HISAudit Header";
         ErrAuditMandatory: Label 'Please create an Audit for this Document first.';
     begin
-        if pPurchHeader."Audit mandatory" = false then
+        if pPurchHeader."HISAudit mandatory" = false then
             exit;
         if pPurchHeader."Document Type" = pPurchHeader."Document Type"::Invoice then begin
             AuditHeader.SetRange("Document Type", AuditHeader."Document Type"::"Purchase Invoice");
@@ -302,7 +305,7 @@ codeunit 50054 "HISOld Audit Management"
         end;
     end;
 
-    local procedure CreateJobAuditToDo(pAuditType: Record "HISAudit Type"; var prToDo: Record "Audit To-Do" temporary)
+    local procedure CreateJobAuditToDo(pAuditType: Record "HISAudit Type"; var prToDo: Record "HISAudit To-Do" temporary)
     var
         rJob: Record Job;
         rAudit: Record "HISAudit Header";
@@ -310,7 +313,7 @@ codeunit 50054 "HISOld Audit Management"
         rTempAudit: Record "HISAudit Header" temporary;
         rPurchInv: Record "Purch. Inv. Header";
         rSalesInv: Record "Sales Invoice Header";
-        rJobContact: Record "Job Contact";
+        rJobContact: Record "KVSPSAJob Contact";
         rContact: Record Contact;
         rProfileQuest: Record "Profile Questionnaire Line";
         rProfileAnswer: Record "Contact Profile Answer";
@@ -614,14 +617,14 @@ codeunit 50054 "HISOld Audit Management"
         InsertAuditToDo(rTempAudit, prToDo);
     end;
 
-    local procedure CreateCommonAuditToDo(pAuditType: Record "HISAudit Type"; pAuditSeq: Record "HISAudit Sequence Setup"; var prToDo: Record "Audit To-Do" temporary)
+    local procedure CreateCommonAuditToDo(pAuditType: Record "HISAudit Type"; pAuditSeq: Record "HISAudit Sequence Setup"; var prToDo: Record "HISAudit To-Do" temporary)
     var
         rJob: Record Job;
         rAudit: Record "HISAudit Header";
         rTempAudit: Record "HISAudit Header" temporary;
         rPurchInv: Record "Purch. Inv. Header";
         rSalesInv: Record "Sales Invoice Header";
-        rJobContact: Record "Job Contact";
+        rJobContact: Record "KVSPSAJob Contact";
         rContact: Record Contact;
         rProfileQuest: Record "Profile Questionnaire Line";
         rProfileAnswer: Record "Contact Profile Answer";
@@ -651,21 +654,21 @@ codeunit 50054 "HISOld Audit Management"
                                     rPurchInv.CalcFields(Amount);
                                     if rPurchInv."Job No." = '' then
                                         rPurchInv."Job No." := rPurchInv."HISaWF - Project No.";
-                                    if rPurchInv."Company Contact No." = '' then
+                                    if rPurchInv."HISCompany Contact No." = '' then
                                         if rContact.Get(rPurchInv."Buy-from Contact No.") then
                                             if rContact.Type = rContact.Type::Person then
-                                                rPurchInv."Company Contact No." := rContact."Company No."
+                                                rPurchInv."HISCompany Contact No." := rContact."Company No."
                                             else
-                                                rPurchInv."Company Contact No." := rContact."No.";
+                                                rPurchInv."HISCompany Contact No." := rContact."No.";
                                     if rPurchInv.Amount >= pAuditSeq."Min. Net Amount" then begin
                                         if pAuditType."Profile Questionnaire Code" <> '' then
-                                            bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code", rPurchInv."Company Contact No.")
+                                            bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code", rPurchInv."HISCompany Contact No.")
                                         else
                                             bCreateAudit := true;
                                         if bCreateAudit then
                                             // Fall ##02
                                             CheckAndInsertToDo(pAuditType,
-                                        rPurchInv."Company Contact No.",
+                                        rPurchInv."HISCompany Contact No.",
                                         rPurchInv."Job No.",
                                         5, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                         rPurchInv."No.",
@@ -837,14 +840,14 @@ codeunit 50054 "HISOld Audit Management"
         InsertAuditToDo(rTempAudit, prToDo);
     end;
 
-    local procedure CreateOptionalAuditToDo(pAuditType: Record "HISAudit Type"; pAuditSeq: Record "HISAudit Sequence Setup"; var prToDo: Record "Audit To-Do" temporary)
+    local procedure CreateOptionalAuditToDo(pAuditType: Record "HISAudit Type"; pAuditSeq: Record "HISAudit Sequence Setup"; var prToDo: Record "HISAudit To-Do" temporary)
     var
         rJob: Record Job;
         rAudit: Record "HISAudit Header";
         rTempAudit: Record "HISAudit Header" temporary;
         rPurchInv: Record "Purch. Inv. Header";
         rSalesInv: Record "Sales Invoice Header";
-        rJobContact: Record "Job Contact";
+        rJobContact: Record "KVSPSAJob Contact";
         rContact: Record Contact;
         rProfileQuest: Record "Profile Questionnaire Line";
         rProfileAnswer: Record "Contact Profile Answer";
@@ -873,21 +876,21 @@ codeunit 50054 "HISOld Audit Management"
                                     rPurchInv.CalcFields(Amount);
                                     if rPurchInv."Job No." = '' then
                                         rPurchInv."Job No." := rPurchInv."HISaWF - Project No.";
-                                    if rPurchInv."Company Contact No." = '' then
+                                    if rPurchInv."HISCompany Contact No." = '' then
                                         if rContact.Get(rPurchInv."Buy-from Contact No.") then
                                             if rContact.Type = rContact.Type::Person then
-                                                rPurchInv."Company Contact No." := rContact."Company No."
+                                                rPurchInv."HISCompany Contact No." := rContact."Company No."
                                             else
-                                                rPurchInv."Company Contact No." := rContact."No.";
+                                                rPurchInv."HISCompany Contact No." := rContact."No.";
                                     if rPurchInv.Amount >= pAuditSeq."Min. Net Amount" then begin
                                         if pAuditType."Profile Questionnaire Code" <> '' then
-                                            bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code", rPurchInv."Company Contact No.")
+                                            bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code", rPurchInv."HISCompany Contact No.")
                                         else
                                             bCreateAudit := true;
                                         if bCreateAudit then
                                             // Fall ##03
                                             CheckAndInsertToDo(pAuditType,
-                                      rPurchInv."Company Contact No.",
+                                      rPurchInv."HISCompany Contact No.",
                                       rPurchInv."Job No.",
                                       0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                       '',
@@ -1128,7 +1131,7 @@ codeunit 50054 "HISOld Audit Management"
         if prTempAudit.Insert then;
     end;
 
-    local procedure InsertAuditToDo(var prTempAudit: Record "HISAudit Header"; var rToDo: Record "Audit To-Do" temporary)
+    local procedure InsertAuditToDo(var prTempAudit: Record "HISAudit Header"; var rToDo: Record "HISAudit To-Do" temporary)
     var
         EntryNo: Integer;
         txtAuditDescription: Label 'Audit %1 for %2 %3 %4';
@@ -1195,7 +1198,7 @@ codeunit 50054 "HISOld Audit Management"
         prTempAudit.DeleteAll;
     end;
 
-    local procedure CalculateBeginDate(prAuditSeq: Record "Audit Sequence Setup"): Date
+    local procedure CalculateBeginDate(prAuditSeq: Record "HISAudit Sequence Setup"): Date
     var
         dDateBegin: Date;
         rCalendar: Record Date;
@@ -1355,7 +1358,7 @@ codeunit 50054 "HISOld Audit Management"
         exit(bCreateAudit);
     end;
 
-    local procedure GetAuditSequence(prAuditType: Record "HISAudit Type"; pcReference: Code[20]; var prAuditSequence: Record "Audit Sequence Setup"): Boolean
+    local procedure GetAuditSequence(prAuditType: Record "HISAudit Type"; pcReference: Code[20]; var prAuditSequence: Record "HISAudit Sequence Setup"): Boolean
     var
         rSeq: Record "HISAudit Sequence Setup";
     begin
@@ -1404,7 +1407,7 @@ codeunit 50054 "HISOld Audit Management"
 
     local procedure CreateMandatoryAuditToDo(prTempAuditHeader: Record "HISAudit Header" temporary)
     var
-        AuditToDo: Record "Audit To-Do";
+        AuditToDo: Record "HISAudit To-Do";
         EntryNo: Integer;
     begin
         with AuditToDo do begin
@@ -1420,3 +1423,4 @@ codeunit 50054 "HISOld Audit Management"
     end;
 }
 
+*/

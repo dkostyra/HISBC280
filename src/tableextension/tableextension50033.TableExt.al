@@ -125,11 +125,11 @@ tableextension 50033 HIStableextension50033 extends "Purch. Cr. Memo Hdr."
             Caption = 'Bar Code';
         }
     }
-    keys
-    {
-        key(Key1; "Document Archived")
-        {
-        }
-    }
+    // keys
+    // {
+    //     key(Key1; "Document Archived")
+    //     {
+    //     }
+    // }
 }
 

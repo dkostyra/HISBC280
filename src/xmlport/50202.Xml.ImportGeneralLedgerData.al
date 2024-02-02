@@ -24,7 +24,7 @@ xmlport 50202 "HISImport General Ledger Data"
     {
         textelement(Root)
         {
-            tableelement(sapgldatabuffer; "SAP G/L Data Buffer")
+            tableelement(sapgldatabuffer; "HISSAP G/L Data Buffer")
             {
                 XmlName = 'SAPGLDataBuffer';
                 fieldelement(COMP_CODE; SAPGLDataBuffer."Accounting Unit")

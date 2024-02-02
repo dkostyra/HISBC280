@@ -1,4 +1,5 @@
-tableextension 50213 HIStableextension50213 extends "Posted Invoice Ledger Entry"
+tableextension 50213 HIStableextension50213 extends KVSPSAPostedInvoiceLedgerEntry
+
 {
     // #1..75
     // 
@@ -12,7 +13,7 @@ tableextension 50213 HIStableextension50213 extends "Posted Invoice Ledger Entry
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Posted Invoice Ledger Entry"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup(KVSPSAPostedInvoiceLedgerEntry."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

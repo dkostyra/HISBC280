@@ -16,9 +16,9 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
     end;
 
     var
-        OutlineAgreementSetup: Record "Outline Agreement Setup";
+        OutlineAgreementSetup: Record "HISOutline Agreement Setup";
         Job: Record Job;
-        OutlineAgreement: Record "Outline Agreement";
+        OutlineAgreement: Record "HISOutline Agreement";
         JobJournalTemplate: Record "Job Journal Template";
         JobJournalBatch: Record "Job Journal Batch";
         PSAJobPSPLine: Record KVSPSAJobPSPLine;
@@ -42,11 +42,11 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         GetAndCheckOutlineAgreementSetup;
 
         Job.Get(JobNoPar);
-        if Job."Outline Agreement No." = '' then begin
+        if Job."HISOutline Agreement No." = '' then begin
             exit(false);
         end;
 
-        OutlineAgreement.Get(Job."Outline Agreement No.");
+        OutlineAgreement.Get(Job."HISOutline Agreement No.");
 
         ExistingAccrualsLoc := CalcExistingAccruals;
         InvoicedAmountLoc := CalcExistingSalesAmt;
@@ -100,9 +100,9 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         JobLedgerEntryLoc: Record "Job Ledger Entry";
     begin
         JobLedgerEntryLoc.Reset;
-        JobLedgerEntryLoc.SetCurrentKey("Job No.", "Work Package Code");
+        JobLedgerEntryLoc.SetCurrentKey("Job No.", "KVSPSAWork Package Code");
         JobLedgerEntryLoc.SetRange("Job No.", Job."No.");
-        JobLedgerEntryLoc.SetRange("Work Package Code", OutlineAgreementSetup."Work Package Accruals");
+        JobLedgerEntryLoc.SetRange("KVSPSAWork Package Code", OutlineAgreementSetup."Work Package Accruals");
         JobLedgerEntryLoc.SetRange("Entry Type", JobLedgerEntryLoc."Entry Type"::Usage);
 
         JobLedgerEntryLoc.CalcSums("Total Cost (LCY)");
@@ -142,11 +142,11 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
             Validate("Posting Date", WorkDate);
             Validate("Document Date", WorkDate);
             Validate("Job No.", Job."No.");
-            "Work Package Code" := PSAJobPSPLine."No.";
-            "Phase Code" := PSAJobPSPLine."Phase Code";
-            "Task Code" := PSAJobPSPLine."Task Code";
-            "Step Code" := PSAJobPSPLine."Step Code";
-            Validate("Work Package Code");
+            "KVSPSAWork Package Code" := PSAJobPSPLine."No.";
+            "KVSPSAPhase Code" := PSAJobPSPLine."Phase Code";
+            "KVSPSATask Code" := PSAJobPSPLine."Task Code";
+            "KVSPSAStep Code" := PSAJobPSPLine."Step Code";
+            Validate("KVSPSAWork Package Code");
             Validate(Type, Type::"G/L Account");
             Validate("No.", OutlineAgreementSetup."Bonus Accrual G/L Account No.");
             Validate(Quantity, 1);
@@ -187,7 +187,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
             if not FindFirst then begin
                 Error(C_KVS_NoAccrualWorkPackageFoundErr, Job."No.", GetFilters);
             end;
-            TestField("Outline Agreement Performance", true);
+            TestField(HISOutlineAgreementPerformance, true);
         end;
     end;
 
@@ -199,7 +199,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         JobJournalLineLoc.SetRange("Journal Template Name", OutlineAgreementSetup."Job Journal Template Name");
         JobJournalLineLoc.SetRange("Journal Batch Name", OutlineAgreementSetup."Job Journal Batch Name");
         JobJournalLineLoc.SetRange("Job No.", Job."No.");
-        JobJournalLineLoc.SetRange("Work Package Code", OutlineAgreementSetup."Work Package Accruals");
+        JobJournalLineLoc.SetRange("KVSPSAWork Package Code", OutlineAgreementSetup."Work Package Accruals");
         exit(not JobJournalLineLoc.IsEmpty);
     end;
 
@@ -242,7 +242,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
             exit;
         end;
 
-        if OutlineAgreementSetup."Work Package Accruals" <> JobJournalLineVar."Work Package Code" then begin
+        if OutlineAgreementSetup."Work Package Accruals" <> JobJournalLineVar."KVSPSAWork Package Code" then begin
             exit;
         end;
 
@@ -276,7 +276,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
 
     local procedure UpdateOutlineAgreementBonus(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
     var
-        OutlineAgreementLoc: Record "Outline Agreement";
+        OutlineAgreementLoc: Record "HISOutline Agreement";
         JobLoc: Record Job;
         BonusPSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
         SalesAmtForOutlineAgreementLoc: Decimal;
@@ -292,11 +292,11 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
 
         PSAJobPSPLineVar.TestField("Job No.");
         JobLoc.Get(PSAJobPSPLineVar."Job No.");
-        if JobLoc."Outline Agreement No." = '' then begin
+        if JobLoc."HISOutline Agreement No." = '' then begin
             exit;
         end;
 
-        OutlineAgreementLoc.Get(JobLoc."Outline Agreement No.");
+        OutlineAgreementLoc.Get(JobLoc."HISOutline Agreement No.");
         if OutlineAgreementLoc."Max. Bonus %" = 0 then begin
             exit;
         end;
@@ -332,7 +332,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
             SetRange("Job No.", PSAJobPSPLineVar."Job No.");
             SetRange("Version No.", PSAJobPSPLineVar."Version No.");
             SetRange("Job Budget Name", PSAJobPSPLineVar."Job Budget Name");
-            SetRange("Outline Agreement Performance", true);
+            SetRange(HISOutlineAgreementPerformance, true);
             SetRange(Type, Type::"Work Package");
             SetFilter("No.", '<>%1', OutlineAgreementSetup."Work Package Accruals");
             CalcSums("Total Price (ICY)");

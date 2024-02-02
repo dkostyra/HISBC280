@@ -70,7 +70,7 @@ page 50033 "HISAudit Card"
                 }
                 field("Average Rating"; Rec."Average Rating") { }
             }
-            part(AuditSubpage; "Audit Subpage")
+            part(AuditSubpage; "HISAudit Subpage")
             {
                 SubPageLink = "Audit No." = FIELD("No.");
             }
@@ -112,17 +112,18 @@ page 50033 "HISAudit Card"
                 }
             }
         }
-        area(factboxes)
-        {
-            systempart(Control50020; Notes)
-            {
-            }
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // ToDo : ECM File Plan for Audit
+        // area(factboxes)
+        // {
+        //     systempart(Control50020; Notes)
+        //     {
+        //     }
+        //     // part(FilePlan; HISFilePlan)
+        //     // {
+        //     //     Caption = 'File Plan';
+        //     //     Description = 'ECM';
+        //     // }
+        // }
     }
 
     actions
@@ -144,7 +145,7 @@ page 50033 "HISAudit Card"
                 begin
                     // HIS114.DAKO++
                     Rec.FilterGroup(0);
-                    irExcelMapHeader.SetRange("Page ID", PAGE::"Audit Card");
+                    irExcelMapHeader.SetRange("Page ID", PAGE::"HISAudit Card");
                     irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
                     Rec.FilterGroup(2);
                     if not irExcelMapHeader.FindFirst then
@@ -187,7 +188,7 @@ page 50033 "HISAudit Card"
                 Promoted = true;
                 PromotedCategory = "Report";
                 PromotedIsBig = true;
-                RunObject = Page "Audit List";
+                RunObject = Page "HISAudit List";
                 RunPageOnRec = true;
                 RunPageView = SORTING("Audit Type Code", "Audit Type", "Audit Reference");
             }
@@ -206,15 +207,15 @@ page 50033 "HISAudit Card"
         }
     }
 
-    trigger OnAfterGetRecord()
-    begin
-        // START ECM001.stw
-        if FilePlanActive then
-            CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, false, CurrPage.ObjectId);
-        // STOP ECM001.stw
-        IsBool := IsOnlyBoolean;
-        CurrPage.AuditSubpage.PAGE.SetPagelayout(IsBool);
-    end;
+    // trigger OnAfterGetRecord()
+    // begin
+    //     // START ECM001.stw
+    //     if FilePlanActive then
+    //         CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, false, CurrPage.ObjectId);
+    //     // STOP ECM001.stw
+    //     IsBool := IsOnlyBoolean;
+    //     CurrPage.AuditSubpage.PAGE.SetPagelayout(IsBool);
+    // end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
@@ -222,28 +223,28 @@ page 50033 "HISAudit Card"
         Rec.Date := WorkDate;
     end;
 
-    trigger OnNextRecord(Steps: Integer): Integer
-    begin
-        // START ECM001.stw
-        Rec.Next(Steps);
-        if FilePlanActive then begin
-            CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, true, CurrPage.ObjectId);
-            CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-    end;
-
-    trigger OnOpenPage()
-    var
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
-    begin
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"HISAudit Header", 2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::"HISAudit Header", 1);
-        // STOP ECM001.stw
-    end;
+    // trigger OnNextRecord(Steps: Integer): Integer
+    // begin
+    //     // START ECM001.stw
+    //     Rec.Next(Steps);
+    //     if FilePlanActive then begin
+    //         CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, true, CurrPage.ObjectId);
+    //         CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    //     end;
+    //     exit(Steps);
+    //     // STOP ECM001.stw
+    // end;
+    // ToDo : ECM Integration
+    // trigger OnOpenPage()
+    // var
+    //     _ECMLoc_: Boolean;
+    //     ECMManagementLoc: Codeunit "HISECM Management";
+    // begin
+    //     // START ECM001.stw
+    //     FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"HISAudit Header", 2);
+    //     QueryActive := ECMManagementLoc.ECMActive(DATABASE::"HISAudit Header", 1);
+    //     // STOP ECM001.stw
+    // end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     var

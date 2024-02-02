@@ -104,7 +104,7 @@ table 50002 "HISCustomer Reference"
     var
         SalesHeader: Record "Sales Header";
         PSPLine: Record "KVSPSAJobPSPLine";
-        AdvLine: Record "Advance Planning Entry";
+        AdvLine: Record "KVSADVAdvance Planning Entry";
         BudgetLine: Record "KVSPSA Job Budget Line";
         ErrText001: Label 'Customer Reference is already used in %1 %2.';
     begin

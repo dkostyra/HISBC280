@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50114 "HISEquipment Missing Resources"
 {
     Caption = 'Equipment missing Occ. Safety';
@@ -15,13 +16,13 @@ page 50114 "HISEquipment Missing Resources"
         {
             repeater(Group)
             {
-                field("No."; "No.") { }
-                field(Type; Type) { }
-                field(Name; Name) { }
-                field("Job Title"; "Job Title") { }
-                field("Employment Date"; "Employment Date") { }
-                field("Vendor No."; "Vendor No.") { }
-                field(Blocked; Blocked) { }
+                field("No."; Rec."No.") { }
+                field(Type; Rec.Type) { }
+                field(Name; Rec.Name) { }
+                field("Job Title"; Rec."Job Title") { }
+                field("Employment Date"; Rec."Employment Date") { }
+                field("Vendor No."; Rec."Vendor No.") { }
+                field(Blocked; Rec.Blocked) { }
             }
         }
     }
@@ -54,8 +55,8 @@ page 50114 "HISEquipment Missing Resources"
                             rEq."Equipment No." := '';
                             rEq.Insert(true);
                             i += 1;
-                            Get(rRes."No.");
-                            Delete;
+                            Rec.Get(rRes."No.");
+                            Rec.Delete;
                         until rRes.Next = 0;
                     Message(Text001, i);
                 end;
@@ -76,7 +77,7 @@ page 50114 "HISEquipment Missing Resources"
         rEq: Record HISEquipment;
         rRes: Record Resource;
     begin
-        DeleteAll;
+        Rec.DeleteAll;
         rRes.SetRange(Blocked, false);
         rRes.SetFilter("Resource Group No.", '<>%1', '');
         if rRes.FindSet then
@@ -84,11 +85,13 @@ page 50114 "HISEquipment Missing Resources"
                 rEq.SetRange(Type, rEq.Type::"Occupational safety");
                 rEq.SetRange("No.", rRes."No.");
                 if not rEq.FindFirst then begin
-                    Init;
-                    TransferFields(rRes);
-                    Insert;
+                    Rec.Init;
+                    Rec.TransferFields(rRes);
+                    Rec.Insert;
                 end;
             until rRes.Next = 0;
     end;
 }
+
+#pragma implicitwith restore
 

@@ -8,9 +8,9 @@ page 50034 "HISAudit Types"
     // 000 ?       ?           DAKO    ?            ?
 
     Caption = 'Audit Types';
-    CardPageID = "Audit Type Card";
+    CardPageID = "HISAudit Type Card";
     PageType = List;
-    SourceTable = "Audit Type";
+    SourceTable = "HISAudit Type";
 
     layout
     {
@@ -70,7 +70,7 @@ page 50034 "HISAudit Types"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "Audit List";
+                RunObject = Page "HISAudit List";
                 RunPageLink = "Audit Type" = FIELD(Type);
                 RunPageOnRec = false;
                 RunPageView = SORTING("Audit Type Code", "Audit Type", "Audit Reference");
@@ -82,7 +82,7 @@ page 50034 "HISAudit Types"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "Audit Codes";
+                RunObject = Page "HISAudit Codes";
                 RunPageLink = "Audit Type" = FIELD(Code);
                 RunPageView = SORTING(Code, "Audit Type")
                               ORDER(Ascending);
@@ -94,7 +94,7 @@ page 50034 "HISAudit Types"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "Audit Sequence";
+                RunObject = Page "HISAudit Sequence";
                 RunPageLink = "Audit Type" = FIELD(Type),
                               "Audit Type Code" = FIELD(Code);
                 RunPageView = SORTING("Audit Type", "Audit Type Code", "Audit Reference");
@@ -103,7 +103,7 @@ page 50034 "HISAudit Types"
             {
                 Caption = 'Work Package Filter Setup';
                 Image = FilterLines;
-                RunObject = Page "Audit Work Package Filters";
+                RunObject = Page "HISAudit Work Package Filters";
                 RunPageLink = "Audit Code" = FIELD(Code);
                 RunPageView = SORTING("Audit Code", "Work Package Code");
             }
@@ -116,7 +116,7 @@ page 50034 "HISAudit Types"
 
                 trigger OnAction()
                 var
-                    pAuditToDo: Page "Audit To-Dos";
+                    pAuditToDo: Page "HISAudit To-Dos";
                 begin
                     pAuditToDo.SetAuditType(Code);
                     pAuditToDo.RunModal;

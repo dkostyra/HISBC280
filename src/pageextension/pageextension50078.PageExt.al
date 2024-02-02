@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50078 HISpageextension50078 extends "General Posting Setup"
 {
     // #1..7
@@ -12,20 +13,20 @@ pageextension 50078 HISpageextension50078 extends "General Posting Setup"
     {
         addafter("Inventory Adjmt. Account")
         {
-            field("HISRevaluation Inv. Adjmt. Acc."; "Revaluation Inv. Adjmt. Acc.")
+            field("HISRevaluation Inv. Adjmt. Acc."; Rec."HISRevaluation Inv. Adjmt. Acc.")
             {
             }
-            field("HISPhys. Inventory Adjmt. Account"; "Phys. Inventory Adjmt. Account")
+            field("HISPhys. Inventory Adjmt. Account"; Rec."HISPhys. Inventory Adjmt. Account")
             {
             }
         }
         addafter("Overhead Applied Account")
         {
-            field("HISDirect Cost Capacity Account"; "Direct Cost Capacity Account")
+            field("HISDirect Cost Capacity Account"; Rec."HISDirect Cost Capacity Account")
             {
                 Visible = PostInvAdjmtAccountsVisible;
             }
-            field("HISOverhead Capacity Account"; "Overhead Capacity Account")
+            field("HISOverhead Capacity Account"; Rec."HISOverhead Capacity Account")
             {
                 Visible = PostInvAdjmtAccountsVisible;
             }
@@ -38,54 +39,56 @@ pageextension 50078 HISpageextension50078 extends "General Posting Setup"
 
     var
         _KVS_: Integer;
-        [InDataSet]
+
         PostInvAdjmtAccountsVisible: Boolean;
 
 
-        //Unsupported feature: Code Insertion on "OnInit".
+    //Unsupported feature: Code Insertion on "OnInit".
 
-        //trigger OnInit()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START KVS001.stw
-        PostInvAdjmtAccountsVisible := true;
-        // STOP KVS001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
-
-        //trigger (Variable: _KVSLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnInit()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START KVS001.stw
+    PostInvAdjmtAccountsVisible := true;
+    // STOP KVS001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetAccountsVisibility(
-          PmtToleranceVisible,PmtDiscountVisible,SalesInvDiscVisible,SalesLineDiscVisible,PurchInvDiscVisible,PurchLineDiscVisible);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        SetAccountsVisibility(
-          PmtToleranceVisible,PmtDiscountVisible,SalesInvDiscVisible,SalesLineDiscVisible,PurchInvDiscVisible,PurchLineDiscVisible);
+    //trigger (Variable: _KVSLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // START KVS001.stw
-        InventorySetupLoc.Get;
-        PostInvAdjmtAccountsVisible := InventorySetupLoc."Post Inv. Adjmt. with Changes";
-        // STOP KVS001.stw
-        */
-        //end;
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetAccountsVisibility(
+      PmtToleranceVisible,PmtDiscountVisible,SalesInvDiscVisible,SalesLineDiscVisible,PurchInvDiscVisible,PurchLineDiscVisible);
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    SetAccountsVisibility(
+      PmtToleranceVisible,PmtDiscountVisible,SalesInvDiscVisible,SalesLineDiscVisible,PurchInvDiscVisible,PurchLineDiscVisible);
+
+    // START KVS001.stw
+    InventorySetupLoc.Get;
+    PostInvAdjmtAccountsVisible := InventorySetupLoc."Post Inv. Adjmt. with Changes";
+    // STOP KVS001.stw
+    */
+    //end;
 }
+
+#pragma implicitwith restore
 

@@ -22,7 +22,7 @@ tableextension 50092 HIStableextension50092 extends Insurance
         {
             Caption = 'Scope of Coverage Code';
             DataClassification = CustomerContent;
-            TableRelation = "Insurance Scope of Coverage".Code;
+            TableRelation = "HISInsurance Scope of Coverage".Code;
         }
         field(50001; "HISPeriod of Notice"; DateFormula)
         {
@@ -42,7 +42,7 @@ tableextension 50092 HIStableextension50092 extends Insurance
         }
         field(50004; "HISInsurance Broker Name"; Text[100])
         {
-            CalcFormula = Lookup (Contact.Name WHERE ("No." = FIELD ("Insurance Broker Contact No.")));
+            CalcFormula = Lookup(Contact.Name WHERE("No." = FIELD("HISInsurance Broker Contact No.")));
             Caption = 'Insurance Broker Name';
             Editable = false;
             FieldClass = FlowField;
@@ -65,14 +65,14 @@ tableextension 50092 HIStableextension50092 extends Insurance
         }
         field(50008; "HISInsurance Vendor Name"; Text[100])
         {
-            CalcFormula = Lookup (Vendor.Name WHERE ("No." = FIELD ("Insurance Vendor No.")));
+            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Insurance Vendor No.")));
             Caption = 'Insurance Vendor Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50009; "HISResponsible Resource Name"; Text[100])
         {
-            CalcFormula = Lookup (Resource.Name WHERE ("No." = FIELD ("Responsible Resource No.")));
+            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISResponsible Resource No.")));
             Caption = 'Responsible Resource Name';
             Editable = false;
             FieldClass = FlowField;
@@ -97,7 +97,7 @@ tableextension 50092 HIStableextension50092 extends Insurance
         }
         field(50013; "HISPolicyholder Name"; Text[100])
         {
-            CalcFormula = Lookup (Contact.Name WHERE ("No." = FIELD (Policyholder)));
+            CalcFormula = Lookup(Contact.Name WHERE("No." = FIELD(HISPolicyholder)));
             Caption = 'Policyholder Name';
             Editable = false;
             FieldClass = FlowField;

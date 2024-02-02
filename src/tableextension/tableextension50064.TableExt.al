@@ -24,8 +24,8 @@ tableextension 50064 HIStableextension50064 extends "Time Sheet Detail"
         }
         field(50001; HISExpenses; Boolean)
         {
-            CalcFormula = Exist("KVSPSAWork Package" WHERE(Code = FIELD("Work Package Code"),
-                                                      "Gen. Prod. Posting Group" = FILTER(<> '')));
+            CalcFormula = Exist("KVSPSAWork Package" WHERE(Code = FIELD("HISWork Package Code"),
+                                                      "HISGen. Prod. Posting Group" = FILTER(<> '')));
             Caption = 'Expenses';
             FieldClass = FlowField;
         }

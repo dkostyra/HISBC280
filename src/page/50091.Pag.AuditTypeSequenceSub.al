@@ -1,8 +1,9 @@
+#pragma implicitwith disable
 page 50091 "HISAudit Type Sequence  Sub"
 {
     Caption = 'Audit Sequences';
     PageType = ListPart;
-    SourceTable = "Audit Sequence Setup";
+    SourceTable = "HISAudit Sequence Setup";
 
     layout
     {
@@ -10,12 +11,12 @@ page 50091 "HISAudit Type Sequence  Sub"
         {
             repeater(Group)
             {
-                field("Starting Date"; "Starting Date") { }
-                field("Ending Date"; "Ending Date") { }
-                field("Audit Period"; "Audit Period") { }
-                field("Audit Reference"; "Audit Reference") { }
-                field("Reference Name"; "Reference Name") { }
-                field("Min. Net Amount"; "Min. Net Amount") { }
+                field("Starting Date"; Rec."Starting Date") { }
+                field("Ending Date"; Rec."Ending Date") { }
+                field("Audit Period"; Rec."Audit Period") { }
+                field("Audit Reference"; Rec."Audit Reference") { }
+                field("Reference Name"; Rec."Reference Name") { }
+                field("Min. Net Amount"; Rec."Min. Net Amount") { }
             }
         }
     }
@@ -24,4 +25,6 @@ page 50091 "HISAudit Type Sequence  Sub"
     {
     }
 }
+
+#pragma implicitwith restore
 

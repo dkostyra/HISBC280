@@ -57,7 +57,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
     begin
         DocumentCaptureSetupLoc.Get;
 
-        exit(DocumentCaptureSetupLoc."Multi-Line Recognition Mode" > DocumentCaptureSetupLoc."Multi-Line Recognition Mode"::" ");
+        exit(DocumentCaptureSetupLoc."HISMulti-Line Recognition Mode" > DocumentCaptureSetupLoc."HISMulti-Line Recognition Mode"::" ");
     end;
 
     internal procedure UpdateFieldsForMultiLineField(var Rec: Record "CDC Template Field")
@@ -66,7 +66,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
     begin
         if Rec.IsTemporary then
             exit;
-        if not Rec."Multiline Field" then
+        if not Rec."HISMultiline Field" then
             exit;
         if not MultilineRecognitionIsActive then
             exit;
@@ -75,7 +75,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         Rec.Validate("Search for Value", true);
 
         // Update Own offset
-        if Rec."Multiline Reference Field" <> '' then begin
+        if Rec."HISMultiline Reference Field" <> '' then begin
             MultilineRecognitionMgtLoc.CheckIfReferenceFieldIsValidAndUpdateIt(Rec, '');
             MultilineRecognitionMgtLoc.UpdateOffsetByReferenceField(Rec, '');
         end;
@@ -101,8 +101,8 @@ codeunit 50012 "KDC Multiline Recognition Lib"
 
         TemplateFieldLoc.SetRange("Template No.", Rec."Template No.");
         TemplateFieldLoc.SetRange(Type, Rec.Type::Line);
-        TemplateFieldLoc.SetRange("Multiline Field", true);
-        TemplateFieldLoc.SetRange("Multiline Reference Field", Rec.Code);
+        TemplateFieldLoc.SetRange("HISMultiline Field", true);
+        TemplateFieldLoc.SetRange("HISMultiline Reference Field", Rec.Code);
         if TemplateFieldLoc.FINDSET(TRUE) then begin
             repeat
                 MultilineRecognitionMgtLoc.AutoAssignReferenceFieldWithUnkownDocValue(TemplateFieldLoc, '');
@@ -117,7 +117,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
     begin
         if TemplateFieldVar.IsTemporary then
             exit;
-        if (not TemplateFieldVar."Multiline Field") or (TemplateFieldVar."Multiline Reference Field" = '') then
+        if (not TemplateFieldVar."HISMultiline Field") or (TemplateFieldVar."HISMultiline Reference Field" = '') then
             exit;
 
         MultilineRecognitionMgtLoc.UpdateOffsetByReferenceField(TemplateFieldVar, '');
@@ -132,10 +132,10 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         if Rec.IsTemporary then
             exit;
 
-        if CurrFieldNo <> Rec.FieldNo("Multiline Field") then
+        if CurrFieldNo <> Rec.FieldNo("HISMultiline Field") then
             exit;
 
-        if not Rec."Multiline Field" then
+        if not Rec."HISMultiline Field" then
             exit;
 
         DocValueLoc.SetCurrentKey("Template No.", "Is Value", Type, Code);
@@ -165,7 +165,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
             exit;
         if DocumentValueLoc.Type <> DocumentValueLoc.Type::Line then
             exit;
-        if (not DocumentValueLoc."Is Value") and (not TemplateFieldVar."Multiline has separate Caption") then
+        if (not DocumentValueLoc."Is Value") and (not TemplateFieldVar."HISMultiline has separate Caption") then
             exit;
 
         DocumentValueLoc.Find('=');
@@ -180,7 +180,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         end;
 
         //Is the field a multiline field? Then update it's reference field & offset
-        if (TemplateFieldVar."Multiline Field") and (TemplateFieldVar."Multiline Reference Field" <> '') then begin
+        if (TemplateFieldVar."HISMultiline Field") and (TemplateFieldVar."HISMultiline Reference Field" <> '') then begin
             MultilineRecognitionMgtLoc.CheckIfReferenceFieldIsValidAndUpdateIt(TemplateFieldVar, DocumentValueLoc."Document No.");
             MultilineRecognitionMgtLoc.UpdateOffsetByReferenceField(TemplateFieldVar, DocumentValueLoc."Document No.");
         end;
@@ -189,8 +189,8 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         if DocumentValueLoc."Is Value" then begin
             TemplateFieldLoc.SetRange("Template No.", TemplateFieldVar."Template No.");
             TemplateFieldLoc.SetRange(Type, TemplateFieldVar.Type::Line);
-            TemplateFieldLoc.SetRange("Multiline Field", true);
-            TemplateFieldLoc.SetRange("Multiline Reference Field", DocumentValueLoc.Code);
+            TemplateFieldLoc.SetRange("HISMultiline Field", true);
+            TemplateFieldLoc.SetRange("HISMultiline Reference Field", DocumentValueLoc.Code);
             if TemplateFieldLoc.FINDSET(TRUE) then begin
                 repeat
                     MultilineRecognitionMgtLoc.UpdateOffsetByReferenceField(TemplateFieldLoc, DocumentValueLoc."Document No.");
@@ -198,94 +198,94 @@ codeunit 50012 "KDC Multiline Recognition Lib"
             end;
         end;
     end;
+    // ToDo : Import Wizard For DCSetup
+    // internal procedure ImportWizardExamplesForDCSetup(var DCSetupVar: Record "CDC Document Capture Setup")
+    // begin
+    //     DCSetupVar.Get;
 
-    internal procedure ImportWizardExamplesForDCSetup(var DCSetupVar: Record "CDC Document Capture Setup")
-    begin
-        DCSetupVar.Get;
+    //     ImportFileToBlob(DCSetupVar, 1);
+    //     ImportFileToBlob(DCSetupVar, 2);
+    //     ImportFileToBlob(DCSetupVar, 3);
+    //     ImportFileToBlob(DCSetupVar, 4);
 
-        ImportFileToBlob(DCSetupVar, 1);
-        ImportFileToBlob(DCSetupVar, 2);
-        ImportFileToBlob(DCSetupVar, 3);
-        ImportFileToBlob(DCSetupVar, 4);
+    //     DCSetupVar.Modify(true);
+    // end;
 
-        DCSetupVar.Modify(true);
-    end;
+    // local procedure ImportFileToBlob(var DCSetupVar: Record "CDC Document Capture Setup"; StepPar: Integer)
+    // var
+    //     TempBlobLoc: Record TempBlob;
+    //     FileNameLoc: Text;
+    //     InStreamLoc: InStream;
+    //     OutStreamLoc: OutStream;
+    //     C_SelectFileLblLoc: Label 'Select the example file for step %1.';
+    //     C_ImportCanceledErrLoc: Label 'The import has been canceled.';
+    //     C_PDFFilesLblLoc: Label 'PDF Files (*.pdf)|*.pdf';
+    //     C_FileNameLblLoc: Label 'Example %1.pdf';
+    // begin
+    //     FileNameLoc := StrSubstNo(C_FileNameLblLoc, StepPar);
+    //     UploadIntoStream(StrSubstNo(C_SelectFileLblLoc, StepPar), '', C_PDFFilesLblLoc, FileNameLoc, InStreamLoc);
+    //     if FileNameLoc = '' then
+    //         Error(C_ImportCanceledErrLoc);
 
-    local procedure ImportFileToBlob(var DCSetupVar: Record "CDC Document Capture Setup"; StepPar: Integer)
-    var
-        TempBlobLoc: Record TempBlob;
-        FileNameLoc: Text;
-        InStreamLoc: InStream;
-        OutStreamLoc: OutStream;
-        C_SelectFileLblLoc: Label 'Select the example file for step %1.';
-        C_ImportCanceledErrLoc: Label 'The import has been canceled.';
-        C_PDFFilesLblLoc: Label 'PDF Files (*.pdf)|*.pdf';
-        C_FileNameLblLoc: Label 'Example %1.pdf';
-    begin
-        FileNameLoc := StrSubstNo(C_FileNameLblLoc, StepPar);
-        UploadIntoStream(StrSubstNo(C_SelectFileLblLoc, StepPar), '', C_PDFFilesLblLoc, FileNameLoc, InStreamLoc);
-        if FileNameLoc = '' then
-            Error(C_ImportCanceledErrLoc);
+    //     TempBlobLoc.Blob.CreateOutStream(OutStreamLoc);
+    //     CopyStream(OutStreamLoc, InStreamLoc);
 
-        TempBlobLoc.Blob.CreateOutStream(OutStreamLoc);
-        CopyStream(OutStreamLoc, InStreamLoc);
+    //     case StepPar of
+    //         1:
+    //             DCSetupVar."HISMulti-Line Wizard Example 1" := TempBlobLoc.Blob;
+    //         2:
+    //             DCSetupVar."HISMulti-Line Wizard Example 2" := TempBlobLoc.Blob;
+    //         3:
+    //             DCSetupVar."HISMulti-Line Wizard Example 3" := TempBlobLoc.Blob;
+    //         4:
+    //             DCSetupVar."HISMulti-Line Wizard Example 4" := TempBlobLoc.Blob;
+    //     end;
+    // end;
 
-        case StepPar of
-            1:
-                DCSetupVar."Multi-Line Wizard Example 1" := TempBlobLoc.Blob;
-            2:
-                DCSetupVar."Multi-Line Wizard Example 2" := TempBlobLoc.Blob;
-            3:
-                DCSetupVar."Multi-Line Wizard Example 3" := TempBlobLoc.Blob;
-            4:
-                DCSetupVar."Multi-Line Wizard Example 4" := TempBlobLoc.Blob;
-        end;
-    end;
+    // internal procedure ShowWizardExamples(StepPar: Integer)
+    // var
+    //     DCSetupLoc: Record "CDC Document Capture Setup";
+    //     TempBlobLoc: Record TempBlob;
+    //     TempFileNameLoc: Text[1024];
+    //     InStreamLoc: InStream;
+    //     C_ExamplesNoImportedErrLoc: Label 'The example files have not been imported to the %1.';
+    //     C_MulitlineExampleLblLoc: Label 'Example Document for multiline Recognition';
+    //     C_PDFFilesLblLoc: Label 'PDF Files (*.pdf)|*.pdf';
+    //     C_FileNameLblLoc: Label 'Example %1.pdf';
+    // begin
+    //     DCSetupLoc.Get;
 
-    internal procedure ShowWizardExamples(StepPar: Integer)
-    var
-        DCSetupLoc: Record "CDC Document Capture Setup";
-        TempBlobLoc: Record TempBlob;
-        TempFileNameLoc: Text[1024];
-        InStreamLoc: InStream;
-        C_ExamplesNoImportedErrLoc: Label 'The example files have not been imported to the %1.';
-        C_MulitlineExampleLblLoc: Label 'Example Document for multiline Recognition';
-        C_PDFFilesLblLoc: Label 'PDF Files (*.pdf)|*.pdf';
-        C_FileNameLblLoc: Label 'Example %1.pdf';
-    begin
-        DCSetupLoc.Get;
+    //     case StepPar of
+    //         1:
+    //             begin
+    //                 DCSetupLoc.CalcFields("HISMulti-Line Wizard Example 1");
+    //                 TempBlobLoc.Blob := DCSetupLoc."HISMulti-Line Wizard Example 1";
+    //             end;
+    //         2:
+    //             begin
+    //                 DCSetupLoc.CalcFields("HISMulti-Line Wizard Example 2");
+    //                 TempBlobLoc.Blob := DCSetupLoc."HISMulti-Line Wizard Example 2";
+    //             end;
+    //         3:
+    //             begin
+    //                 DCSetupLoc.CalcFields("HISMulti-Line Wizard Example 3");
+    //                 TempBlobLoc.Blob := DCSetupLoc."HISMulti-Line Wizard Example 3";
+    //             end;
+    //         4:
+    //             begin
+    //                 DCSetupLoc.CalcFields("HISMulti-Line Wizard Example 4");
+    //                 TempBlobLoc.Blob := DCSetupLoc."HISMulti-Line Wizard Example 4";
+    //             end;
+    //         else
+    //             exit;
+    //     end;
 
-        case StepPar of
-            1:
-                begin
-                    DCSetupLoc.CalcFields("Multi-Line Wizard Example 1");
-                    TempBlobLoc.Blob := DCSetupLoc."Multi-Line Wizard Example 1";
-                end;
-            2:
-                begin
-                    DCSetupLoc.CalcFields("Multi-Line Wizard Example 2");
-                    TempBlobLoc.Blob := DCSetupLoc."Multi-Line Wizard Example 2";
-                end;
-            3:
-                begin
-                    DCSetupLoc.CalcFields("Multi-Line Wizard Example 3");
-                    TempBlobLoc.Blob := DCSetupLoc."Multi-Line Wizard Example 3";
-                end;
-            4:
-                begin
-                    DCSetupLoc.CalcFields("Multi-Line Wizard Example 4");
-                    TempBlobLoc.Blob := DCSetupLoc."Multi-Line Wizard Example 4";
-                end;
-            else
-                exit;
-        end;
+    //     if not TempBlobLoc.Blob.HasValue then
+    //         Error(C_ExamplesNoImportedErrLoc, DCSetupLoc.TableCaption);
 
-        if not TempBlobLoc.Blob.HasValue then
-            Error(C_ExamplesNoImportedErrLoc, DCSetupLoc.TableCaption);
-
-        TempBlobLoc.Blob.CreateInStream(InStreamLoc);
-        TempFileNameLoc := StrSubstNo(C_FileNameLblLoc, StepPar);
-        DownloadFromStream(InStreamLoc, C_MulitlineExampleLblLoc, '', C_PDFFilesLblLoc, TempFileNameLoc);
-    end;
+    //     TempBlobLoc.Blob.CreateInStream(InStreamLoc);
+    //     TempFileNameLoc := StrSubstNo(C_FileNameLblLoc, StepPar);
+    //     DownloadFromStream(InStreamLoc, C_MulitlineExampleLblLoc, '', C_PDFFilesLblLoc, TempFileNameLoc);
+    // end;
 }
 

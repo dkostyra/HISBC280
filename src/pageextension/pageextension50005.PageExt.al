@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50005 HISpageextension50005 extends "G/L Account Card"
 {
     // #1..49
@@ -23,46 +24,47 @@ pageextension 50005 HISpageextension50005 extends "G/L Account Card"
     {
         addafter("Omit Default Descr. in Jnl.")
         {
-            field("HISDebit Amount"; "Debit Amount")
+            field("HISDebit Amount"; Rec."Debit Amount")
             {
                 Description = 'KVS New';
             }
-            field("HISCredit Amount"; "Credit Amount")
+            field("HISCredit Amount"; Rec."Credit Amount")
             {
                 Description = 'KVS New';
             }
         }
         addafter("Default Deferral Template Code")
         {
-            field("HISOPP Account Group 1"; "OPP Account Group 1")
+            field("HISOPP Account Group 1"; Rec."OPP Account Group 1")
             {
             }
-            field("HISOPP Account Group 2"; "OPP Account Group 2")
+            field("HISOPP Account Group 2"; Rec."OPP Account Group 2")
             {
             }
         }
-        addafter("Product Comm. Grp. Code")
-        {
-            field("HISDatev Account Type"; "Datev Account Type")
-            {
-                Visible = false;
-            }
-            field("HISDatev Account No."; "Datev Account No.")
-            {
-                Visible = false;
-            }
-            field("HISDatev Account Name"; "Datev Account Name")
-            {
-                Visible = false;
-            }
-        }
+        // ToDo : Datev Fields
+        // addafter("Gen. Prod. Posting Group")
+        // {
+        //     field("HISDatev Account Type"; Rec."Datev Account Type")
+        //     {
+        //         Visible = false;
+        //     }
+        //     field("HISDatev Account No."; Rec."Datev Account No.")
+        //     {
+        //         Visible = false;
+        //     }
+        //     field("HISDatev Account Name"; Rec."Datev Account Name")
+        //     {
+        //         Visible = false;
+        //     }
+        // }
         addafter("Cost Accounting")
         {
             group("HISJob Reporting")
             {
                 Caption = 'Job Reporting';
                 Description = 'KVS New';
-                field("HISEffort Type Code"; "Effort Type Code")
+                field("HISEffort Type Code"; Rec."HISEffort Type Code")
                 {
                     Description = 'KVS New';
                 }
@@ -70,4 +72,6 @@ pageextension 50005 HISpageextension50005 extends "G/L Account Card"
         }
     }
 }
+
+#pragma implicitwith restore
 

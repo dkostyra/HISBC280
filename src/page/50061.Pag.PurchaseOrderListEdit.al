@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50061 "HISPurchase Order List Edit"
 {
     // ---------------------------------------------------------------
@@ -31,149 +32,149 @@ page 50061 "HISPurchase Order List Edit"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.") { }
-                field("Buy-from Vendor No."; "Buy-from Vendor No.") { }
-                field("Order Address Code"; "Order Address Code")
+                field("No."; Rec."No.") { }
+                field("Buy-from Vendor No."; Rec."Buy-from Vendor No.") { }
+                field("Order Address Code"; Rec."Order Address Code")
                 {
                     Visible = false;
                 }
-                field("Buy-from Vendor Name"; "Buy-from Vendor Name") { }
-                field("Job No."; "Job No.") { }
-                field("Job Description"; "Job Description")
+                field("Buy-from Vendor Name"; Rec."Buy-from Vendor Name") { }
+                field("Job No."; Rec."KVSPSAJob No.") { }
+                field("Job Description"; Rec."KVSPSAJob Description")
                 {
                     DrillDown = false;
                     Visible = false;
                 }
-                field("Posting Description"; "Posting Description") { }
-                field("Vendor Posting Group"; "Vendor Posting Group") { }
-                field("Vendor Authorization No."; "Vendor Authorization No.") { }
-                field("Customer Reference"; "Customer Reference") { }
-                field("Buy-from Post Code"; "Buy-from Post Code")
+                field("Posting Description"; Rec."Posting Description") { }
+                field("Vendor Posting Group"; Rec."Vendor Posting Group") { }
+                field("Vendor Authorization No."; Rec."Vendor Authorization No.") { }
+                field("HISCustomer Reference"; Rec."HISCustomer Reference") { }
+                field("Buy-from Post Code"; Rec."Buy-from Post Code")
                 {
                     Visible = false;
                 }
-                field("Buy-from Country/Region Code"; "Buy-from Country/Region Code")
+                field("Buy-from Country/Region Code"; Rec."Buy-from Country/Region Code")
                 {
                     Visible = false;
                 }
-                field("Buy-from Contact"; "Buy-from Contact")
+                field("Buy-from Contact"; Rec."Buy-from Contact")
                 {
                     Visible = false;
                 }
-                field("Pay-to Vendor No."; "Pay-to Vendor No.")
+                field("Pay-to Vendor No."; Rec."Pay-to Vendor No.")
                 {
                     Visible = false;
                 }
-                field("Pay-to Name"; "Pay-to Name")
+                field("Pay-to Name"; Rec."Pay-to Name")
                 {
                     Visible = false;
                 }
-                field("Pay-to Post Code"; "Pay-to Post Code")
+                field("Pay-to Post Code"; Rec."Pay-to Post Code")
                 {
                     Visible = false;
                 }
-                field("Pay-to Country/Region Code"; "Pay-to Country/Region Code")
+                field("Pay-to Country/Region Code"; Rec."Pay-to Country/Region Code")
                 {
                     Visible = false;
                 }
-                field("Pay-to Contact"; "Pay-to Contact")
+                field("Pay-to Contact"; Rec."Pay-to Contact")
                 {
                     Visible = false;
                 }
-                field("Ship-to Code"; "Ship-to Code")
+                field("Ship-to Code"; Rec."Ship-to Code")
                 {
                     Visible = false;
                 }
-                field("Ship-to Name"; "Ship-to Name")
+                field("Ship-to Name"; Rec."Ship-to Name")
                 {
                     Visible = false;
                 }
-                field("Ship-to Post Code"; "Ship-to Post Code")
+                field("Ship-to Post Code"; Rec."Ship-to Post Code")
                 {
                     Visible = false;
                 }
-                field("Ship-to Country/Region Code"; "Ship-to Country/Region Code")
+                field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
                 {
                     Visible = false;
                 }
-                field("Ship-to Contact"; "Ship-to Contact")
+                field("Ship-to Contact"; Rec."Ship-to Contact")
                 {
                     Visible = false;
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     Visible = false;
                 }
-                field("Promised Receipt Date"; "Promised Receipt Date") { }
-                field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
+                field("Promised Receipt Date"; Rec."Promised Receipt Date") { }
+                field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
                     Visible = false;
                 }
-                field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
+                field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
                     Visible = false;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     Visible = true;
                 }
-                field("Purchaser Code"; "Purchaser Code")
+                field("Purchaser Code"; Rec."Purchaser Code")
                 {
                     Visible = false;
                 }
-                field("Purchase Order Type"; "Purchase Order Type") { }
-                field("Assigned User ID"; "Assigned User ID")
+                field("Purchase Order Type"; Rec.KVSKBAPurchaseOrderType) { }
+                field("Assigned User ID"; Rec."Assigned User ID")
                 {
                     Description = 'Use field 5048888 "Assigned UserID" instead field 9000 "Assigned User ID"';
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     Visible = false;
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     Visible = false;
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     Visible = false;
                 }
-                field("aWF Status Name"; "aWF Status Name") { }
-                field("Payment Terms Code"; "Payment Terms Code")
+                field("aWF Status Name"; Rec."HISaWF Status Name") { }
+                field("Payment Terms Code"; Rec."Payment Terms Code")
                 {
                     Visible = false;
                 }
-                field("Due Date"; "Due Date")
+                field("Due Date"; Rec."Due Date")
                 {
                     Visible = false;
                 }
-                field("Payment Discount %"; "Payment Discount %")
+                field("Payment Discount %"; Rec."Payment Discount %")
                 {
                     Visible = false;
                 }
-                field("Payment Method Code"; "Payment Method Code")
+                field("Payment Method Code"; Rec."Payment Method Code")
                 {
                     Visible = false;
                 }
-                field("Shipment Method Code"; "Shipment Method Code")
+                field("Shipment Method Code"; Rec."Shipment Method Code")
                 {
                     Visible = false;
                 }
-                field("Requested Receipt Date"; "Requested Receipt Date")
+                field("Requested Receipt Date"; Rec."Requested Receipt Date")
                 {
                     Visible = false;
                 }
-                field("Job Queue Status"; "Job Queue Status")
+                field("Job Queue Status"; Rec."Job Queue Status")
                 {
                     Visible = JobQueueActive;
                 }
-                field(Amount; Amount) { }
-                field("Amount Including VAT"; "Amount Including VAT") { }
-                field("Outst. Amt. w. OH Lvl 1 (LCY)"; "Outst. Amt. w. OH Lvl 1 (LCY)") { }
-                field("Outst. Amt. w. OH Lvl 2 (LCY)"; "Outst. Amt. w. OH Lvl 2 (LCY)") { }
-                field("Outst. Amt. (LCY)"; "Outst. Amt. (LCY)") { }
-                field(HISFinishEntry; HISFinishEntry) { }
-                field("Created By"; "Created By") { }
+                field(Amount; Rec.Amount) { }
+                field("Amount Including VAT"; Rec."Amount Including VAT") { }
+                field("Outst. Amt. w. OH Lvl 1 (LCY)"; Rec."HISOutstAmt w. OH Lvl 1 (LCY)") { }
+                field("Outst. Amt. w. OH Lvl 2 (LCY)"; Rec."HISOutstAmt w. OH Lvl 2 (LCY)") { }
+                field("Outst. Amt. (LCY)"; Rec."HISOutst. Amt. (LCY)") { }
+                field(HISFinishEntry; Rec.HISFinishEntry) { }
+                //field("Created By"; "Created By") { }
             }
         }
         area(factboxes)
@@ -197,11 +198,12 @@ page 50061 "HISPurchase Order List Edit"
             {
                 Visible = true;
             }
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
+            // ToDo :ECM File Plan Integration
+            // part(FilePlan; HISFilePlan)
+            // {
+            //     Caption = 'File Plan';
+            //     Description = 'ECM';
+            // }
         }
     }
 
@@ -225,7 +227,7 @@ page 50061 "HISPurchase Order List Edit"
 
                     trigger OnAction()
                     begin
-                        ShowDocDim;
+                        Rec.ShowDocDim;
                     end;
                 }
                 action(Statistics)
@@ -239,7 +241,7 @@ page 50061 "HISPurchase Order List Edit"
 
                     trigger OnAction()
                     begin
-                        OpenPurchaseOrderStatistics;
+                        Rec.OpenPurchaseOrderStatistics;
                     end;
                 }
                 action(Approvals)
@@ -254,7 +256,7 @@ page 50061 "HISPurchase Order List Edit"
                     var
                         ApprovalEntries: Page "Approval Entries";
                     begin
-                        ApprovalEntries.Setfilters(DATABASE::"Purchase Header", "Document Type", "No.");
+                        ApprovalEntries.SetRecordfilters(DATABASE::"Purchase Header", Rec."Document Type", Rec."No.");
                         ApprovalEntries.Run;
                     end;
                 }
@@ -461,8 +463,8 @@ page 50061 "HISPurchase Order List Edit"
                     begin
                         GetSourceDocInbound.CreateFromPurchOrder(Rec);
 
-                        if not Find('=><') then
-                            Init;
+                        if not Rec.Find('=><') then
+                            Rec.Init;
                     end;
                 }
                 action("Create Inventor&y Put-away/Pick")
@@ -474,10 +476,10 @@ page 50061 "HISPurchase Order List Edit"
 
                     trigger OnAction()
                     begin
-                        CreateInvtPutAwayPick;
+                        Rec.CreateInvtPutAwayPick;
 
-                        if not Find('=><') then
-                            Init;
+                        if not Rec.Find('=><') then
+                            Rec.Init;
                     end;
                 }
                 separator(Action1102601017) { }
@@ -509,7 +511,7 @@ page 50061 "HISPurchase Order List Edit"
 
                     trigger OnAction()
                     begin
-                        SendToPosting(CODEUNIT::"Purch.-Post (Yes/No)");
+                        Rec.SendToPosting(CODEUNIT::"Purch.-Post (Yes/No)");
                     end;
                 }
                 action("Preview")
@@ -536,7 +538,7 @@ page 50061 "HISPurchase Order List Edit"
 
                     trigger OnAction()
                     begin
-                        SendToPosting(CODEUNIT::"Purch.-Post + Print");
+                        Rec.SendToPosting(CODEUNIT::"Purch.-Post + Print");
                     end;
                 }
                 action(PostBatch)
@@ -561,7 +563,7 @@ page 50061 "HISPurchase Order List Edit"
 
                     trigger OnAction()
                     begin
-                        CancelBackgroundPosting;
+                        Rec.CancelBackgroundPosting;
                     end;
                 }
             }
@@ -572,34 +574,33 @@ page 50061 "HISPurchase Order List Edit"
     begin
         SetControlAppearance;
         CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
-
-        // START ECM001.stw
-        if FilePlanActive then begin
-            CurrPage.FilePlan.PAGE.InitECMBridge(TableName, GetPosition(false), 0, 0, true, CurrPage.ObjectId);
-            CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        // STOP ECM001.stw
+        // ToDo : ECM File Plan Integration
+        // // START ECM001.stw
+        // if FilePlanActive then begin
+        //     CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, true, CurrPage.ObjectId);
+        //     CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+        // end;
+        // // STOP ECM001.stw
     end;
-
+    // ToDo : ECM Integration
     trigger OnOpenPage()
     var
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+    // _ECMLoc_: Boolean;
+    // ECMManagementLoc: Codeunit "HISECM Management";
     begin
-        SetSecurityFilterOnRespCenter;
+        Rec.SetSecurityFilterOnRespCenter;
 
         JobQueueActive := PurchasesPayablesSetup.JobQueueActive;
 
         // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header", 2);
+        //FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header", 2);
         // STOP ECM001.stw
     end;
 
     var
         ReportPrint: Codeunit "Test Report-Print";
         DocPrint: Codeunit "Document-Print";
-        [InDataSet]
         JobQueueActive: Boolean;
         OpenApprovalEntriesExist: Boolean;
         C_KFW_ReleaseSanctionCheckFailedErr: Label 'Due to sanction check results, the document cannot be released.';
@@ -610,7 +611,9 @@ page 50061 "HISPurchase Order List Edit"
     var
         ApprovalsMgmt: Codeunit "Approvals Mgmt.";
     begin
-        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(RecordId);
+        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
     end;
 }
+
+#pragma implicitwith restore
 

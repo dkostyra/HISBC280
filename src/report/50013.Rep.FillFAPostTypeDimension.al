@@ -60,10 +60,10 @@ report 50013 "Fill FA Post. Type Dimension"
             begin
                 if FillingType = FillingType::"per Account" then begin
                     NewCode := FADimValue;
-                    OldCode := "FA Posting Type Dim. Value";
+                    OldCode := "HISFA Posting Type Dim. Value";
                     // change G/L Entry + Dim.
                     GLEntry2Loc.Get("Entry No.");
-                    GLEntry2Loc."FA Posting Type Dim. Value" := NewCode;
+                    GLEntry2Loc."HISFA Posting Type Dim. Value" := NewCode;
                     GLEntry2Loc.Modify;
                     DimMgt.GetDimensionSet(TempDimSetEntry, GLEntry2Loc."Dimension Set ID");
                     TempDimSetEntry.Reset;
@@ -105,11 +105,11 @@ report 50013 "Fill FA Post. Type Dimension"
                             Error(FAPostingDimSetupo2Err, FALedgerEntry."FA Posting Type");
                         NewCode := FAPostingDim."Dimension Value Code";
 
-                        OldCode := "FA Posting Type Dim. Value";
+                        OldCode := "HISFA Posting Type Dim. Value";
 
                         // change G/L Entry + Dim.
                         GLEntry2Loc.Get("Entry No.");
-                        GLEntry2Loc."FA Posting Type Dim. Value" := NewCode;
+                        GLEntry2Loc."HISFA Posting Type Dim. Value" := NewCode;
                         GLEntry2Loc.Modify;
                         DimMgt.GetDimensionSet(TempDimSetEntry, GLEntry2Loc."Dimension Set ID");
                         TempDimSetEntry.Reset;
@@ -202,7 +202,7 @@ report 50013 "Fill FA Post. Type Dimension"
     }
 
     var
-        FAPostingDim: Record "FA Posting Type Dimensions";
+        FAPostingDim: Record "HISFA Posting Type Dimensions";
         FALedgerEntry: Record "FA Ledger Entry";
         DimMgt: Codeunit DimensionManagement;
         FooterPrinted: Boolean;

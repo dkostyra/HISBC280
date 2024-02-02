@@ -57,75 +57,71 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         // Store/prepare parameters in global variables for easy access in subfunctions
         CurrDCDoc := DocumentVar;
         CurrDCPage.SetRange("Document No.", CurrDCDoc."No.");
-
         // Search for Multiline values per DC Line
-        with TemplateFieldLoc do begin
-            // Filter for relevant fields
-            SetRange("Template No.", CurrDCDoc."Template No.");
-            SetRange(Type, Type::Line);
-            SetRange("Multiline Field", true);
-            SetRange("Search for Value", true);
+        // Filter for relevant fields
+        TemplateFieldLoc.SetRange(TemplateFieldLoc."Template No.", CurrDCDoc."Template No.");
+        TemplateFieldLoc.SetRange(TemplateFieldLoc.Type, TemplateFieldLoc.Type::Line);
+        TemplateFieldLoc.SetRange("HISMultiline Field", true);
+        TemplateFieldLoc.SetRange(TemplateFieldLoc."Search for Value", true);
 
-            if not FINDSET(FALSE) then
-                exit;
+        if not TemplateFieldLoc.FINDSET(FALSE) then
+            exit;
+        // Create / Buffer Document Lines and Setup Data
+        CurrDCDoc.BuildTempLinesTable(TempDocLineLoc);
+        BufferCaptions(CurrDCDoc."Template No.");
 
-            // Create / Buffer Document Lines and Setup Data
-            CurrDCDoc.BuildTempLinesTable(TempDocLineLoc);
-            BufferCaptions(CurrDCDoc."Template No.");
+        if not TempDocLineLoc.FINDSET(FALSE) then
+            exit;
 
-            if not TempDocLineLoc.FINDSET(FALSE) then
-                exit;
+        CalcLineHeight;
 
-            CalcLineHeight;
+        if GuiAllowed then begin
+            NoOfLinesLoc := TempDocLineLoc.Count;
+            WindowLoc.Open(C_ProgressBarLblLoc);
+            WindowLoc.Update(2, NoOfLinesLoc);
+        end;
 
+        repeat
             if GuiAllowed then begin
-                NoOfLinesLoc := TempDocLineLoc.Count;
-                WindowLoc.Open(C_ProgressBarLblLoc);
-                WindowLoc.Update(2, NoOfLinesLoc);
+                CounterLoc += 1;
+                WindowLoc.Update(1, CounterLoc);
             end;
+            // Initialize Variables
+            GetDCPage(TempDocLineLoc."Page No.");
+            CurrentLineMissingRequiredAcrossPositionFieldLoc := false;
 
             repeat
-                if GuiAllowed then begin
-                    CounterLoc += 1;
-                    WindowLoc.Update(1, CounterLoc);
-                end;
-                // Initialize Variables
-                GetDCPage(TempDocLineLoc."Page No.");
-                CurrentLineMissingRequiredAcrossPositionFieldLoc := false;
-
-                repeat // Search per Document Line
-                    TestField("Multiline Reference Field");
-                    if "Multiline Variable Height" > "Multiline Variable Height"::" " then begin
-                        // Process variable Height field
-                        FieldFoundLoc := ProcessVariableHeightField(TemplateFieldLoc, TempDocLineLoc);
-                        if (not FieldFoundLoc) and ("Multiline across Positions") then begin
-                            CurrentLineMissingRequiredAcrossPositionFieldLoc := Required;
-                            StoreMissingAcrossPositionFieldValue(TempDocLineLoc."Line No.", Code, TemplateFieldLoc."Multiline Variable Height" = TemplateFieldLoc."Multiline Variable Height"::"Above Main Line", MissingAcrossPositionFieldValueBufferLoc);
-                        end;
-                    end else begin
-                        // Process fixed Height field
-                        ProcessFixedHeightField(TemplateFieldLoc, TempDocLineLoc);
+                // Search per Document Line
+                TemplateFieldLoc.TestField("HISMultiline Reference Field");
+                if TemplateFieldLoc."HISMultiline Variable Height" > TemplateFieldLoc."HISMultiline Variable Height"::" " then begin
+                    // Process variable Height field
+                    FieldFoundLoc := ProcessVariableHeightField(TemplateFieldLoc, TempDocLineLoc);
+                    if (not FieldFoundLoc) and (TemplateFieldLoc."HISMultiline across Positions") then begin
+                        CurrentLineMissingRequiredAcrossPositionFieldLoc := TemplateFieldLoc.Required;
+                        StoreMissingAcrossPositionFieldValue(TempDocLineLoc."Line No.", TemplateFieldLoc.Code, TemplateFieldLoc."HISMultiline Variable Height" = TemplateFieldLoc."HISMultiline Variable Height"::"Above Main Line", MissingAcrossPositionFieldValueBufferLoc);
                     end;
-                until Next = 0;
-                Next(-2000000000); //Step back to the first template field to iterate again with the next document line
-
-                // Check if all required fields exist, otherwise remove line. Lines with a missing AcrossPosition-Field are taken care of later so skip them at this point.
-                if not CurrentLineMissingRequiredAcrossPositionFieldLoc then begin
-                    RemoveLineIfInvalid(TempDocLineLoc."Line No.", RenumberingLinesIsNecessaryLoc);
+                end else begin
+                    // Process fixed Height field
+                    ProcessFixedHeightField(TemplateFieldLoc, TempDocLineLoc);
                 end;
-            until TempDocLineLoc.Next = 0;
-
-            // Assign currently missing AcrossPosition-Fields by using the values of the other lines.
-            // Also check if afterwards the modified lines contain all required fields
-            AssignAllAcrossPositionFieldValueByOtherPositions(TempDocLineLoc, MissingAcrossPositionFieldValueBufferLoc, RenumberingLinesIsNecessaryLoc);
-
-            if RenumberingLinesIsNecessaryLoc then begin
-                RenumberLines;
+            until TemplateFieldLoc.Next = 0;
+            TemplateFieldLoc.Next(-2000000000);
+            //Step back to the first template field to iterate again with the next document line
+            // Check if all required fields exist, otherwise remove line. Lines with a missing AcrossPosition-Field are taken care of later so skip them at this point.
+            if not CurrentLineMissingRequiredAcrossPositionFieldLoc then begin
+                RemoveLineIfInvalid(TempDocLineLoc."Line No.", RenumberingLinesIsNecessaryLoc);
             end;
+        until TempDocLineLoc.Next = 0;
+        // Assign currently missing AcrossPosition-Fields by using the values of the other lines.
+        // Also check if afterwards the modified lines contain all required fields
+        AssignAllAcrossPositionFieldValueByOtherPositions(TempDocLineLoc, MissingAcrossPositionFieldValueBufferLoc, RenumberingLinesIsNecessaryLoc);
 
-            if GuiAllowed then begin
-                WindowLoc.Close;
-            end;
+        if RenumberingLinesIsNecessaryLoc then begin
+            RenumberLines;
+        end;
+
+        if GuiAllowed then begin
+            WindowLoc.Close;
         end;
     end;
 
@@ -141,15 +137,15 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         EndSearchLoc: Boolean;
     begin
         //Get Position of reference value of this line
-        if not ReferenceDocValueLoc.Get(CurrDCDoc."No.", true, TemplateFieldPar."Multiline Reference Field", TempDocLineVar."Line No.") then
+        if not ReferenceDocValueLoc.Get(CurrDCDoc."No.", true, TemplateFieldPar."HISMultiline Reference Field", TempDocLineVar."Line No.") then
             exit(false);
 
         //Calculate horizontal borders of search area
-        SearchHorizontalPosFromLoc := ReferenceDocValueLoc.Left + TemplateFieldPar."Multiline Offset Left";
-        SearchHorizontalPosToLoc := ReferenceDocValueLoc.Left + TemplateFieldPar."Multiline Offset Right";
+        SearchHorizontalPosFromLoc := ReferenceDocValueLoc.Left + TemplateFieldPar."HISMultiline Offset Left";
+        SearchHorizontalPosToLoc := ReferenceDocValueLoc.Left + TemplateFieldPar."HISMultiline Offset Right";
 
         //Calculate vertical position of line
-        DirectionForwardLoc := TemplateFieldPar."Multiline Variable Height" = TemplateFieldPar."Multiline Variable Height"::"Below Main Line";
+        DirectionForwardLoc := TemplateFieldPar."HISMultiline Variable Height" = TemplateFieldPar."HISMultiline Variable Height"::"Below Main Line";
 
         GetDCPage(TempDocLineVar."Page No.");
         GetDocLineVerticalPosition(CurrDCDoc."Template No.", CurrDCDoc."No.", TempDocLineVar."Line No.", CurrDCPage."Page No.", LineVerticalPosLoc, LineHeightLoc, DirectionForwardLoc);
@@ -199,7 +195,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
         TemplateFieldLoc.SetRange("Template No.", TemplateNoPar);
         TemplateFieldLoc.SetRange(Type, TemplateFieldLoc.Type::Line);
-        TemplateFieldLoc.SetRange("Multiline Field", false);
+        TemplateFieldLoc.SetRange("HISMultiline Field", false);
         TemplateFieldLoc.SetRange("Search for Value", true);
         TemplateFieldLoc.SetRange(Required, true);
 
@@ -317,24 +313,24 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         ReferenceFieldLoc: Record "CDC Template Field";
         DocValueLoc: Record "CDC Document Value";
     begin
-        ReferenceFieldLoc.Get(CurrDCDoc."Template No.", ReferenceFieldLoc.Type::Line, TemplateFieldPar."Multiline Reference Field");
+        ReferenceFieldLoc.Get(CurrDCDoc."Template No.", ReferenceFieldLoc.Type::Line, TemplateFieldPar."HISMultiline Reference Field");
         GetDCPage(TempDocLineVar."Page No.");
         CaptureManagement.GetFieldValue(CurrDCDoc, ReferenceFieldLoc, TempDocLineVar."Line No.", DocValueLoc);
 
-        if (TemplateFieldPar."Multiline Variable Height" <> TemplateFieldPar."Multiline Variable Height"::" ") and
-          TemplateFieldPar."Multiline has separate Caption"
+        if (TemplateFieldPar."HISMultiline Variable Height" <> TemplateFieldPar."HISMultiline Variable Height"::" ") and
+          TemplateFieldPar."HISMultiline has separate Caption"
         then begin
-            DocValueLoc.Top += TemplateFieldPar."Multiline Caption Offset Top";
-            DocValueLoc.Bottom += TemplateFieldPar."Multiline Caption Offset Botm.";
-            DocValueLoc.Left += TemplateFieldPar."Multiline Caption Offset Left";
-            DocValueLoc.Right += TemplateFieldPar."Multiline Caption Offset Right";
+            DocValueLoc.Top += TemplateFieldPar."HISMultiline Caption Offset Top";
+            DocValueLoc.Bottom += TemplateFieldPar."HISMultiline Caption Offset Botm.";
+            DocValueLoc.Left += TemplateFieldPar."HISMultiline Caption Offset Left";
+            DocValueLoc.Right += TemplateFieldPar."HISMultiline Caption Offset Right";
         end;
 
         exit(CaptureValue(TemplateFieldPar, TempDocLineVar."Line No.",
-          DocValueLoc.Top + TemplateFieldPar."Multiline Offset Top",
-          DocValueLoc.Left + TemplateFieldPar."Multiline Offset Left",
-          DocValueLoc.Top + TemplateFieldPar."Multiline Offset Bottom",
-          DocValueLoc.Left + TemplateFieldPar."Multiline Offset Right"));
+          DocValueLoc.Top + TemplateFieldPar."HISMultiline Offset Top",
+          DocValueLoc.Left + TemplateFieldPar."HISMultiline Offset Left",
+          DocValueLoc.Top + TemplateFieldPar."HISMultiline Offset Bottom",
+          DocValueLoc.Left + TemplateFieldPar."HISMultiline Offset Right"));
     end;
 
     local procedure CaptureValue(MultiLineFieldPar: Record "CDC Template Field"; LineNoPar: Integer; TopPar: Integer; LeftPar: Integer; BottomPar: Integer; RightPar: Integer): Boolean
@@ -343,16 +339,16 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         FoundCaptionStringLoc: Text;
     begin
         //If we use separate captions, then find caption first and take caption-offset from there
-        if MultiLineFieldPar."Multiline has separate Caption" then begin
+        if MultiLineFieldPar."HISMultiline has separate Caption" then begin
             FoundCaptionStringLoc := CaptureManagement.CaptureFromPos2(CurrDCPage, MultiLineFieldPar, false, true, true, false,
               TopPar, LeftPar, BottomPar, RightPar);
             if not IsValidCaption(MultiLineFieldPar.Code, FoundCaptionStringLoc) then
                 exit(false);
 
-            TopPar := BottomPar + MultiLineFieldPar."Multiline Caption Offset Top"; // Offset is calced by the bottom-right corner of the caption
-            BottomPar := BottomPar + MultiLineFieldPar."Multiline Caption Offset Botm.";
-            LeftPar := RightPar + MultiLineFieldPar."Multiline Caption Offset Left";
-            RightPar := RightPar + MultiLineFieldPar."Multiline Caption Offset Right";
+            TopPar := BottomPar + MultiLineFieldPar."HISMultiline Caption Offset Top"; // Offset is calced by the bottom-right corner of the caption
+            BottomPar := BottomPar + MultiLineFieldPar."HISMultiline Caption Offset Botm.";
+            LeftPar := RightPar + MultiLineFieldPar."HISMultiline Caption Offset Left";
+            RightPar := RightPar + MultiLineFieldPar."HISMultiline Caption Offset Right";
         end;
 
         //Try to capture value and check if it is valid
@@ -510,7 +506,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         // Yes, that's not the most beautiful way to achive this, but it's the way with the least code customizations within DC objects ;-)
         TemplateFieldLoc.SetRange("Template No.", TemplateNoPar);
         TemplateFieldLoc.SetRange(Type, TemplateFieldLoc.Type::Line);
-        TemplateFieldLoc.SetRange("Multiline Field", true);
+        TemplateFieldLoc.SetRange("HISMultiline Field", true);
         if not TemplateFieldLoc.FINDSET(FALSE) then
             exit;
 

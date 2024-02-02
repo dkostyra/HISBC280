@@ -1,12 +1,7 @@
 codeunit 50027 "HISGuarantee Register Step1"
 {
-    // ---------------------------------------------------------------
-    // KUMAvision AG
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000         2022-02-21  TEN     1622         Object created
 
+    // TODO : DotNet IndexArchiving
     TableNo = "CDC Document";
 
     trigger OnRun()
@@ -23,27 +18,27 @@ codeunit 50027 "HISGuarantee Register Step1"
     var
         ecmBridgeLoc: Codeunit ECMBridge;
         returnParamLoc: Text;
-        [RunOnClient]
+        // [RunOnClient]
         archiveLoc: DotNet IndexArchiving;
         fieldmappingHeaderLoc: Record "Fieldmapping Header";
         C_NoPurchDocFoundErrLoc: Label 'Neither a posted nor an unposted Purchase Document with the No. %2 could be found for the DC-Document %1.';
         EMailFileNameLoc: Text;
         DCSetup: Record "CDC Document Capture Setup";
-        GuaranteeStatement: Record "Guarantee Statement";
+        GuaranteeStatement: Record "HISGuarantee Statement";
         FieldMappingID: Integer;
         Template: Record "CDC Template";
     begin
-        if Document."Created Doc. Table No." <> DATABASE::"Guarantee Statement" then
+        if Document."Created Doc. Table No." <> DATABASE::"HISGuarantee Statement" then
             exit;
 
         DCSetup.Get;
         Template.Get(Document."Template No.");
         if Template."Source Record Table ID" = DATABASE::Vendor then begin
-            DCSetup.TestField("Fieldmapping Guar. Vend.");
-            FieldMappingID := DCSetup."Fieldmapping Guar. Vend.";
+            DCSetup.TestField("HISFieldmapping Guar. Vend.");
+            FieldMappingID := DCSetup."HISFieldmapping Guar. Vend.";
         end else begin
-            DCSetup.TestField("Fieldmapping Guar. Cust.");
-            FieldMappingID := DCSetup."Fieldmapping Guar. Cust.";
+            DCSetup.TestField("HISFieldmapping Guar. Cust.");
+            FieldMappingID := DCSetup."HISFieldmapping Guar. Cust.";
         end;
         GuaranteeStatement.Get(Document."Created Doc. No.");
         //Archive Document

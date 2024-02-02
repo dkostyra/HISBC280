@@ -116,7 +116,7 @@ table 50600 "HISJob Forecast Detail Line"
             ELSE
             IF (Type = CONST(Item)) Item
             ELSE
-            IF (Type = CONST("Account (G/L)")) "G/L Account" WHERE("Direct in Purchase" = CONST(true))
+            IF (Type = CONST("Account (G/L)")) "G/L Account" WHERE(KVSKBADirectinPurchase = CONST(true))
             ELSE
             IF (Type = CONST("Group (Resource)")) "Resource Group";
         }
@@ -400,7 +400,7 @@ table 50600 "HISJob Forecast Detail Line"
         }
         field(100; Comment; Boolean)
         {
-            CalcFormula = Exist("PSP Job Comment/Line Text" WHERE("Table Name" = CONST("Job Forecast"),
+            CalcFormula = Exist(KVSPSAPSPJobCommentLineText WHERE("Table Name" = CONST("Job Forecast"),
                                                                    "Table Line" = FIELD("Job Forecast Line No."),
                                                                    "No." = FIELD("Job Forecast No."),
                                                                    "Budget Line No." = FIELD("Detail Line No.")));
@@ -519,9 +519,9 @@ table 50600 "HISJob Forecast Detail Line"
         }
         field(50010; "Usg.Total Cost wo. Oh. (LCY)"; Decimal)
         {
-            CalcFormula = Sum("FC Hist. Data"."Amount (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
+            CalcFormula = Sum("KVSPSAFC Hist. Data"."Amount (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
                                                                     "Job Forecast Line No." = FIELD("Job Forecast Line No."),
-                                                                    "Job Forecast Detail Line No." = FIELD("Detail Line No."),
+                                                                    "HISJob Forecast Detail Line No." = FIELD("Detail Line No."),
                                                                     "Table No." = CONST(169)));
             Caption = 'UsageTotal Cost wo. Oh. (LCY)';
             Editable = false;
@@ -535,7 +535,7 @@ table 50600 "HISJob Forecast Detail Line"
             Caption = 'Forecast Overhead Level 1 (LCY)';
             Editable = false;
         }
-        field(50501; "FC Overhead Level 2 (LCY)"; Decimal)
+        field(50501; "HISFC Overhead Level 2 (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -588,9 +588,9 @@ table 50600 "HISJob Forecast Detail Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("FC Hist. Data"."Overhead Level 1 (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
+            CalcFormula = Sum("KVSPSAFC Hist. Data"."HISOverhead Level 1 (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
                                                                               "Job Forecast Line No." = FIELD("Job Forecast Line No."),
-                                                                              "Job Forecast Detail Line No." = FIELD("Detail Line No."),
+                                                                              "HISJob Forecast Detail Line No." = FIELD("Detail Line No."),
                                                                               "Table No." = CONST(169)));
             Caption = 'Usage Overhead Level 1 (LCY)';
             Editable = false;
@@ -601,9 +601,9 @@ table 50600 "HISJob Forecast Detail Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("FC Hist. Data"."Overhead Level 2 (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
+            CalcFormula = Sum("KVSPSAFC Hist. Data"."HISOverhead Level 2 (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
                                                                               "Job Forecast Line No." = FIELD("Job Forecast Line No."),
-                                                                              "Job Forecast Detail Line No." = FIELD("Detail Line No."),
+                                                                              "HISJob Forecast Detail Line No." = FIELD("Detail Line No."),
                                                                               "Table No." = CONST(169)));
             Caption = 'Usage Overhead Level 2 (LCY)';
             Editable = false;
@@ -614,9 +614,9 @@ table 50600 "HISJob Forecast Detail Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("FC Hist. Data"."Administration Overhead (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
+            CalcFormula = Sum("KVSPSAFC Hist. Data"."HISAdministrationOverhead(LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
                                                                                      "Job Forecast Line No." = FIELD("Job Forecast Line No."),
-                                                                                     "Job Forecast Detail Line No." = FIELD("Detail Line No."),
+                                                                                     "HISJob Forecast Detail Line No." = FIELD("Detail Line No."),
                                                                                      "Table No." = CONST(169)));
             Caption = 'Usage Administration Overhead (LCY)';
             Editable = false;
@@ -627,9 +627,9 @@ table 50600 "HISJob Forecast Detail Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("FC Hist. Data"."Sales Overhead (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
+            CalcFormula = Sum("KVSPSAFC Hist. Data"."HISSales Overhead (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
                                                                             "Job Forecast Line No." = FIELD("Job Forecast Line No."),
-                                                                            "Job Forecast Detail Line No." = FIELD("Detail Line No."),
+                                                                            "HISJob Forecast Detail Line No." = FIELD("Detail Line No."),
                                                                             "Table No." = CONST(169)));
             Caption = 'Usage Sales Overhead (LCY)';
             Editable = false;
@@ -640,9 +640,9 @@ table 50600 "HISJob Forecast Detail Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("FC Hist. Data"."Risk Overhead (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
+            CalcFormula = Sum("KVSPSAFC Hist. Data"."HISRisk Overhead (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
                                                                            "Job Forecast Line No." = FIELD("Job Forecast Line No."),
-                                                                           "Job Forecast Detail Line No." = FIELD("Detail Line No."),
+                                                                           "HISJob Forecast Detail Line No." = FIELD("Detail Line No."),
                                                                            "Table No." = CONST(169)));
             Caption = 'Usage Risk Overhead (LCY)';
             Editable = false;
@@ -653,9 +653,9 @@ table 50600 "HISJob Forecast Detail Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("FC Hist. Data"."Interest Overhead (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
+            CalcFormula = Sum("KVSPSAFC Hist. Data"."HISInterest Overhead (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
                                                                                "Job Forecast Line No." = FIELD("Job Forecast Line No."),
-                                                                               "Job Forecast Detail Line No." = FIELD("Detail Line No."),
+                                                                               "HISJob Forecast Detail Line No." = FIELD("Detail Line No."),
                                                                                "Table No." = CONST(169)));
             Caption = 'Usage Interest Overhead (LCY)';
             Editable = false;
@@ -666,9 +666,9 @@ table 50600 "HISJob Forecast Detail Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("FC Hist. Data"."Total Cost with Overhead (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
+            CalcFormula = Sum("KVSPSAFC Hist. Data"."HISTotalCostwithOverhead (LCY)" WHERE("Job Forecast No." = FIELD("Job Forecast No."),
                                                                                       "Job Forecast Line No." = FIELD("Job Forecast Line No."),
-                                                                                      "Job Forecast Detail Line No." = FIELD("Detail Line No."),
+                                                                                      "HISJob Forecast Detail Line No." = FIELD("Detail Line No."),
                                                                                       "Table No." = CONST(169)));
             Caption = 'Usage Total Cost including Overhead (LCY)';
             Editable = false;
@@ -678,17 +678,17 @@ table 50600 "HISJob Forecast Detail Line"
         {
             Caption = 'Job Account No.';
             Editable = false;
-            TableRelation = "Job Account";
+            TableRelation = "KVSPSAJob Account";
         }
         field(50602; "Sales Job Account No."; Code[20])
         {
             Caption = 'Sales Job Account No.';
             Editable = false;
-            TableRelation = "Job Account";
+            TableRelation = "KVSPSAJob Account";
         }
         field(90000; "Job No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Job Forecast Detail Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = Lookup("HISJob Forecast Detail Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Editable = false;
             FieldClass = FlowField;
@@ -713,8 +713,8 @@ table 50600 "HISJob Forecast Detail Line"
 
     trigger OnDelete()
     var
-        PSPJobCommentLineTextLoc: Record "PSP Job Comment/Line Text";
-        FCHistDataLoc: Record "FC Hist. Data";
+        PSPJobCommentLineTextLoc: Record KVSPSAPSPJobCommentLineText;
+        FCHistDataLoc: Record "KVSPSAFC Hist. Data";
     begin
         PSPJobCommentLineTextLoc.Reset;
         PSPJobCommentLineTextLoc.SetRange("Table Name", PSPJobCommentLineTextLoc."Table Name"::"Job Forecast");
@@ -727,7 +727,7 @@ table 50600 "HISJob Forecast Detail Line"
         FCHistDataLoc.SetCurrentKey("Job Forecast No.", "Job Forecast Line No.");
         FCHistDataLoc.SetRange("Job Forecast No.", "Job Forecast No.");
         FCHistDataLoc.SetRange("Job Forecast Line No.", "Job Forecast Line No.");
-        FCHistDataLoc.SetRange("Job Forecast Detail Line No.", "Detail Line No.");
+        FCHistDataLoc.SetRange("HISJob Forecast Detail Line No.", "Detail Line No.");
         FCHistDataLoc.DeleteAll;
     end;
 
@@ -742,7 +742,7 @@ table 50600 "HISJob Forecast Detail Line"
     end;
 
     var
-        JobForecastHeader: Record "Job Forecast Header";
+        JobForecastHeader: Record "KVSPSAJob Forecast Header";
         JobForecastFunc: Codeunit "Job Forecast Functions Detail";
 
     local procedure TestStatus()
@@ -800,7 +800,7 @@ table 50600 "HISJob Forecast Detail Line"
     local procedure UpdateForecastLine(SourcePar: Option All,"H Forecast","MC Forecast","Sales Profit Forecast")
     var
         JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
-        JobForecastDetailLineLoc: Record "Job Forecast Detail Line";
+        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
     begin
         // Sourcepar: 1: H Forecast, 2: MC Forecast, 3 Sales Profit Forecast
         TestField("Job Forecast No.");
@@ -884,7 +884,7 @@ table 50600 "HISJob Forecast Detail Line"
     local procedure FillJobAccountSetup()
     var
         JobLoc: Record Job;
-        JobAccountSetupLoc: Record "Job Account Setup";
+        JobAccountSetupLoc: Record KVSPSAJobAccountSetupNew;
         SalesAccountLoc: Code[20];
         UsageAccountLoc: Code[20];
         ProductPostGrpLoc: Code[10];
@@ -894,11 +894,11 @@ table 50600 "HISJob Forecast Detail Line"
         JobLoc.Get("Job No.");
         ProductPostGrpLoc := GetGenProdPostingGrp;
         "Gen. Prod. Posting Group" := ProductPostGrpLoc;
-        "Responsibility Center" := JobLoc."Responsibility Center";
-        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."Job Type", "Work Package Code", SalesAccountLoc, UsageAccountLoc);
+        "Responsibility Center" := JobLoc."KVSPSAResponsibility Center";
+        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."KVSPSAJob Type", "Work Package Code", SalesAccountLoc, UsageAccountLoc);
         "Sales Job Account No." := SalesAccountLoc;
 
-        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."Job Type", "Work Package Code", SalesAccountLoc, UsageAccountLoc);
+        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."KVSPSAJob Type", "Work Package Code", SalesAccountLoc, UsageAccountLoc);
         "Job Account No." := UsageAccountLoc;
     end;
 
@@ -908,15 +908,15 @@ table 50600 "HISJob Forecast Detail Line"
 
     procedure CalcUsgTotalCostwoOH(): Decimal
     var
-        rFCHistData: Record "FC Hist. Data";
+        rFCHistData: Record "KVSPSAFC Hist. Data";
     begin
         // HIS039.dako++
         rFCHistData.SetRange("Job Forecast No.", "Job Forecast No.");
         rFCHistData.SetRange("Job Forecast Line No.", "Job Forecast Line No.");
-        rFCHistData.SetRange("Job Forecast Detail Line No.", "Detail Line No.");
+        rFCHistData.SetRange("HISJob Forecast Detail Line No.", "Detail Line No.");
         rFCHistData.SetRange("Table No.", DATABASE::"Job Ledger Entry");
-        rFCHistData.CalcSums("Amount (LCY)", "Overhead Level 1 (LCY)");
-        exit(rFCHistData."Amount (LCY)" - rFCHistData."Overhead Level 1 (LCY)");
+        rFCHistData.CalcSums("Amount (LCY)", "HISOverhead Level 1 (LCY)");
+        exit(rFCHistData."Amount (LCY)" - rFCHistData."HISOverhead Level 1 (LCY)");
         // HIS039.dako--
     end;
 }

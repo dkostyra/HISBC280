@@ -10,14 +10,15 @@ pageextension 50206 HISpageextension50206 extends "Project Manager Role Center"
     // 001 2021-11-26  stw     153          New Action for Jobs with Status Lost
     actions
     {
-        addafter(Completed)
+        addafter(Jobs)
         {
             action(HISLost)
             {
                 Caption = 'Lost';
                 Description = 'KVS New';
                 RunObject = Page "Job List";
-                RunPageView = WHERE (Status = FILTER (Lost));
+                // ToDo : Job Status
+                //RunPageView = WHERE(Status = FILTER(Lost));
             }
         }
     }

@@ -1,4 +1,5 @@
-pageextension 50217 HISpageextension50217 extends "Posted Job Shipment"
+#pragma implicitwith disable
+pageextension 50217 HISpageextension50217 extends "KVSPSAPosted Job Shipment"
 {
     // #1..24
     // 
@@ -24,28 +25,28 @@ pageextension 50217 HISpageextension50217 extends "Posted Job Shipment"
             {
                 Caption = 'Shippinginformation';
                 Description = 'KVS New';
-                field("HISPurchaser Code"; "Purchaser Code")
+                field("HISPurchaser Code"; Rec."HISPurchaser Code")
                 {
                     Description = 'KVS New';
                 }
-                field("HISShipping Agent Code"; "Shipping Agent Code")
+                field("HISShipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     Description = 'KVS New';
                 }
-                field("HISShipping Contact"; "Shipping Contact")
+                field("HISShipping Contact"; Rec."HISShipping Contact")
                 {
                     Description = 'KVS New';
                 }
-                field("HISShipment Date"; "Shipment Date") { }
-                field("HISYour order"; "Your order")
+                field("HISShipment Date"; Rec."Shipment Date") { }
+                field("HISYour order"; Rec."HISYour order")
                 {
                     Description = 'KVS New';
                 }
-                field("HISOrder No."; "Order No.")
+                field("HISOrder No."; Rec."HISOrder No.")
                 {
                     Description = 'KVS New';
                 }
-                field("HISTotal Gross Weight"; "Total Gross Weight")
+                field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight")
                 {
                     Description = 'KVS New';
                 }
@@ -61,14 +62,8 @@ pageextension 50217 HISpageextension50217 extends "Posted Job Shipment"
     }
     actions
     {
-        modify("&Print")
-        {
-            Description = 'KVS Moved';
-        }
-        addfirst(reporting)
-        {
-        }
-        addafter("&Print")
+
+        addafter("Print")
         {
             action(HISPrintShipment)
             {
@@ -107,20 +102,19 @@ pageextension 50217 HISpageextension50217 extends "Posted Job Shipment"
                 end;
             }
         }
-        moveafter(ActionContainer5025880; "&Navigate")
-    }
 
+    }
     local procedure _KVSF_()
     begin
     end;
 
     local procedure PrintReportType(ReportTypePar: Option Shipment,"Finishing Message")
     var
-        PostedJobDocumentHeaderLoc: Record "Posted Job Document Header";
+        PostedJobDocumentHeaderLoc: record KVSPSAPostedJobDocumentHeader;
         PostedJobShipmentLoc: Report "HIS Posted Job - Shipment";
     begin
         // START KVS001.stw
-        PostedJobDocumentHeaderLoc.SetRange("No.", "No.");
+        PostedJobDocumentHeaderLoc.SetRange("No.", Rec."No.");
         PostedJobShipmentLoc.SetTableView(PostedJobDocumentHeaderLoc);
         PostedJobShipmentLoc.SetTypeOfPrint(ReportTypePar);
         PostedJobShipmentLoc.RunModal;
@@ -128,4 +122,6 @@ pageextension 50217 HISpageextension50217 extends "Posted Job Shipment"
         // STOP KVS001.stw
     end;
 }
+
+#pragma implicitwith restore
 

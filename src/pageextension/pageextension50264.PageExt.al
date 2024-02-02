@@ -1,4 +1,4 @@
-pageextension 50264 HISpageextension50264 extends "ZDE-Cards List"
+pageextension 50264 HISpageextension50264 extends "KVSPSAZDE-Cards List"
 {
     // #1..23
     // 
@@ -22,7 +22,7 @@ pageextension 50264 HISpageextension50264 extends "ZDE-Cards List"
 
                 trigger OnAction()
                 var
-                    ExtZDEHeaderLoc: Codeunit "Ext. ZDE-Header";
+                    ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
                 begin
                     // START KVS001.stw
                     ExtZDEHeaderLoc.PrintTVCard(Rec);
@@ -39,7 +39,7 @@ pageextension 50264 HISpageextension50264 extends "ZDE-Cards List"
 
                 trigger OnAction()
                 var
-                    ExtZDEHeaderLoc: Codeunit "Ext. ZDE-Header";
+                    ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
                 begin
                     // START KVS001.stw
                     ExtZDEHeaderLoc.PrintJobEntryPerEmployee(Rec);
@@ -56,7 +56,7 @@ pageextension 50264 HISpageextension50264 extends "ZDE-Cards List"
 
                 trigger OnAction()
                 var
-                    ExtZDEHeaderLoc: Codeunit "Ext. ZDE-Header";
+                    ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
                 begin
                     // START KVS001.stw
                     ExtZDEHeaderLoc.PrintJobTimeEntryPerEmployee(Rec);

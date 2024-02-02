@@ -23,9 +23,9 @@ pageextension 50129 HISpageextension50129 extends "Responsibility Center Card"
                     Image = LineDiscount;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
-                    RunObject = Page "Addition Rates";
-                    RunPageLink = "Responsibility Center" = FIELD (Code);
-                    RunPageView = SORTING ("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
+                    RunObject = Page "HISAddition Rates";
+                    RunPageLink = "Responsibility Center" = FIELD(Code);
+                    RunPageView = SORTING("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
                 }
             }
         }

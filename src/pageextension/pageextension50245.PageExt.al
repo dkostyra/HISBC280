@@ -1,4 +1,4 @@
-pageextension 50245 HISpageextension50245 extends "Time Statistics"
+pageextension 50245 HISpageextension50245 extends "KVSPSATime Statistics"
 {
     // #1..15
     // 
@@ -18,7 +18,7 @@ pageextension 50245 HISpageextension50245 extends "Time Statistics"
     // 001 HIS054  2020-01-30  DAKO    100049955    New Field "Month Balance"
     layout
     {
-        addafter(DayBalance)
+        addafter(DayBalanceCtrl)
         {
             field(HISMonthBalance; MonthBalance)
             {
@@ -27,7 +27,7 @@ pageextension 50245 HISpageextension50245 extends "Time Statistics"
                 Description = 'HIS NEw';
             }
         }
-        addafter(PostedMonth)
+        addafter(PostedMonthCtrl)
         {
             field(HISPlanMonth; PlanMonth)
             {
@@ -52,34 +52,34 @@ pageextension 50245 HISpageextension50245 extends "Time Statistics"
         MonthBalance: Decimal;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        DayBalance := PSATVTimeCalculations.GetDayBalance(ResNo,"Period Start");
-        FlexiTimeBalance := PSATVTimeCalculations.GetFlexiTimeBalance(ResNo,"Period Start");
-        PostedDay := PSATVTimeCalculations.GetPostedDayQty(ResNo,"Period Start");
-        // START PSA002.stw
-        PostedWeek := PSATVTimeCalculations.GetPostedWeekQty(ResNo,"Period Start");
-        // STOP PSA002.stw
-        PostedMonth := PSATVTimeCalculations.GetPostedMonthQty(ResNo,"Period Start");
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..7
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    DayBalance := PSATVTimeCalculations.GetDayBalance(ResNo,"Period Start");
+    FlexiTimeBalance := PSATVTimeCalculations.GetFlexiTimeBalance(ResNo,"Period Start");
+    PostedDay := PSATVTimeCalculations.GetPostedDayQty(ResNo,"Period Start");
+    // START PSA002.stw
+    PostedWeek := PSATVTimeCalculations.GetPostedWeekQty(ResNo,"Period Start");
+    // STOP PSA002.stw
+    PostedMonth := PSATVTimeCalculations.GetPostedMonthQty(ResNo,"Period Start");
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..7
 
-        // START KVS001.stw
-        PlanMonth := PSATVTimeCalculations.GetPlanMonthFromCapEntry(ResNo,"Period Start");
-        HolidayBalance := PSATVTimeCalculations.GetHolidayBalance(ResNo,"Period Start");
-        // STOP KVS001.stw
-        //dako++
-        MonthBalance := PSATVTimeCalculations.GetMonthBalance(ResNo,"Period Start");
-        //dako--
-        */
-        //end;
+    // START KVS001.stw
+    PlanMonth := PSATVTimeCalculations.GetPlanMonthFromCapEntry(ResNo,"Period Start");
+    HolidayBalance := PSATVTimeCalculations.GetHolidayBalance(ResNo,"Period Start");
+    // STOP KVS001.stw
+    //dako++
+    MonthBalance := PSATVTimeCalculations.GetMonthBalance(ResNo,"Period Start");
+    //dako--
+    */
+    //end;
 }
 

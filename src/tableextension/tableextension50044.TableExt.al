@@ -72,7 +72,7 @@ tableextension 50044 HIStableextension50044 extends "Job Journal Line"
         //end;
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Job Journal Line"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("Job Journal Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -367,6 +367,6 @@ tableextension 50044 HIStableextension50044 extends "Job Journal Line"
 
     var
         _KVSV_: Boolean;
-        SingleInstanceMgt: Codeunit "Single Instance Mgt";
+        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
 }
 

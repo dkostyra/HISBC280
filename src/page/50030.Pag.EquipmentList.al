@@ -1,15 +1,16 @@
+#pragma implicitwith disable
 page 50030 "HISEquipment List"
 {
     // HIS377 - New Field "Manufacturer"
 
     Caption = 'Equipment List';
-    CardPageID = "Equipment Card";
+    CardPageID = "HISEquipment Card";
     DeleteAllowed = false;
     Editable = true;
     InsertAllowed = false;
     ModifyAllowed = true;
     PageType = List;
-    SourceTable = Equipment;
+    SourceTable = HISEquipment;
     SourceTableView = SORTING("Equipment No.");
 
     layout
@@ -18,75 +19,75 @@ page 50030 "HISEquipment List"
         {
             repeater(Group)
             {
-                field("Equipment No."; "Equipment No.") { }
-                field(Type; Type) { }
-                field("No."; "No.") { }
-                field("Resource Name"; "Resource Name")
+                field("Equipment No."; Rec."Equipment No.") { }
+                field(Type; Rec.Type) { }
+                field("No."; Rec."No.") { }
+                field("Resource Name"; Rec."Resource Name")
                 {
                     Visible = false;
                 }
-                field("Dimension Code"; "Dimension Code") { }
-                field(Description; Description) { }
-                field("Serial No."; "Serial No.") { }
-                field(Manufacturer; Manufacturer) { }
-                field("Serial No. Manufacturer"; "Serial No. Manufacturer") { }
-                field("Tool Type"; "Tool Type") { }
-                field(Model; Model) { }
-                field("Category Code"; "Category Code")
+                field("Dimension Code"; Rec."Dimension Code") { }
+                field(Description; Rec.Description) { }
+                field("Serial No."; Rec."Serial No.") { }
+                field(Manufacturer; Rec.Manufacturer) { }
+                field("Serial No. Manufacturer"; Rec."Serial No. Manufacturer") { }
+                field("Tool Type"; Rec."Tool Type") { }
+                field(Model; Rec.Model) { }
+                field("Category Code"; Rec."Category Code")
                 {
                     Editable = false;
                 }
-                field("Category Description"; "Category Description")
+                field("Category Description"; Rec."Category Description")
                 {
                     Editable = false;
                     Visible = false;
                 }
-                field("Location Code"; "Location Code") { }
-                field("Belongs to Equipment No."; "Belongs to Equipment No.") { }
-                field(Responsible; Responsible) { }
-                field("Responsible Name"; "Responsible Name") { }
-                field("Responsible from"; "Responsible from") { }
-                field("Responsible to"; "Responsible to") { }
-                field("Agiles Substitute No."; "Agiles Substitute No.") { }
-                field("Agiles Substitute Name"; "Agiles Substitute Name") { }
-                field("Cost Center Code"; "Cost Center Code") { }
-                field("Test Mandatory"; "Test Mandatory") { }
-                field("Test Overdue"; "Test Overdue") { }
-                field("Latest Test Date"; "Latest Test Date") { }
-                field("Latest Test Result"; "Latest Test Result") { }
-                field("Next Test Date"; "Next Test Date") { }
-                field(GetNextTestType; GetNextTestType)
+                field("Location Code"; Rec."Location Code") { }
+                field("Belongs to Equipment No."; Rec."Belongs to Equipment No.") { }
+                field(Responsible; Rec.Responsible) { }
+                field("Responsible Name"; Rec."Responsible Name") { }
+                field("Responsible from"; Rec."Responsible from") { }
+                field("Responsible to"; Rec."Responsible to") { }
+                field("Agiles Substitute No."; Rec."Agiles Substitute No.") { }
+                //field("Agiles Substitute Name"; Rec."Agiles Substitute Name") { }
+                field("Cost Center Code"; Rec."Cost Center Code") { }
+                field("Test Mandatory"; Rec."Test Mandatory") { }
+                field("Test Overdue"; Rec."Test Overdue") { }
+                field("Latest Test Date"; Rec."Latest Test Date") { }
+                field("Latest Test Result"; Rec."Latest Test Result") { }
+                field("Next Test Date"; Rec."Next Test Date") { }
+                field(HISGetNextTestType; GetNextTestType)
                 {
                     Caption = 'Next Test Type';
                 }
-                field(Status_old; Status_old)
+                field(Status_old; Rec.Status_old)
                 {
                     Visible = false;
                 }
-                field(Status; Status) { }
-                field("Block Reason"; "Block Reason") { }
-                field("Item Category Code"; "Item Category Code") { }
-                field("Item Category Description"; "Item Category Description") { }
-                field("Product Group Code"; "Product Group Code") { }
-                field("Product Group Description"; "Product Group Description") { }
-                field("Assigned to Vehicle"; "Assigned to Vehicle") { }
-                field("Last Modified"; "Last Modified") { }
-                field("Last Modified UserID"; "Last Modified UserID") { }
-                field("Insert Date"; "Insert Date") { }
-                field("Insert UserID"; "Insert UserID") { }
-                field("Contract No."; "Contract No.") { }
-                field("Contract monthly rate"; "Contract monthly rate") { }
-                field("Contract Begin Date"; "Contract Begin Date") { }
-                field("Contract Ending Date"; "Contract Ending Date") { }
-                field("Contractual Performance"; "Contractual Performance") { }
-                field("Contractual Performance UoM"; "Contractual Performance UoM") { }
-                field("Contract total running Time"; "Contract total running Time") { }
-                field("Contract running Time"; "Contract running Time") { }
-                field("Contract Latest Termination"; "Contract Latest Termination") { }
-                field("Contract Gross List Price"; "Contract Gross List Price") { }
-                field("Contract Comment"; "Contract Comment") { }
-                field("Contract First Registr. Date"; "Contract First Registr. Date") { }
-                field("Contract Successor necessary"; "Contract Successor necessary") { }
+                field(Status; Rec.Status) { }
+                field("Block Reason"; Rec."Block Reason") { }
+                field("Item Category Code"; Rec."Item Category Code") { }
+                field("Item Category Description"; Rec."Item Category Description") { }
+                field("Product Group Code"; Rec."Product Group Code") { }
+                field("Product Group Description"; Rec."Product Group Description") { }
+                field("Assigned to Vehicle"; Rec."Assigned to Vehicle") { }
+                field("Last Modified"; Rec."Last Modified") { }
+                field("Last Modified UserID"; Rec."Last Modified UserID") { }
+                field("Insert Date"; Rec."Insert Date") { }
+                field("Insert UserID"; Rec."Insert UserID") { }
+                field("Contract No."; Rec."Contract No.") { }
+                field("Contract monthly rate"; Rec."Contract monthly rate") { }
+                field("Contract Begin Date"; Rec."Contract Begin Date") { }
+                field("Contract Ending Date"; Rec."Contract Ending Date") { }
+                field("Contractual Performance"; Rec."Contractual Performance") { }
+                field("Contractual Performance UoM"; Rec."Contractual Performance UoM") { }
+                field("Contract total running Time"; Rec."Contract total running Time") { }
+                field("Contract running Time"; Rec."Contract running Time") { }
+                field("Contract Latest Termination"; Rec."Contract Latest Termination") { }
+                field("Contract Gross List Price"; Rec."Contract Gross List Price") { }
+                field("Contract Comment"; Rec."Contract Comment") { }
+                field("Contract First Registr. Date"; Rec."Contract First Registr. Date") { }
+                field("Contract Successor necessary"; Rec."Contract Successor necessary") { }
             }
         }
     }
@@ -119,7 +120,7 @@ page 50030 "HISEquipment List"
                             fFixAsset.LookupMode(true);
                             if fFixAsset.RunModal = ACTION::LookupOK then begin
                                 fFixAsset.GetRecord(rFixAsset);
-                                InsertFromFixedAsset(rFixAsset);
+                                Rec.InsertFromFixedAsset(rFixAsset);
                             end;
                         end;
                     }
@@ -139,7 +140,7 @@ page 50030 "HISEquipment List"
                             fResource.LookupMode(true);
                             if fResource.RunModal = ACTION::LookupOK then begin
                                 fResource.GetRecord(rResource);
-                                InsertFromResource(rResource);
+                                Rec.InsertFromResource(rResource);
                             end;
                         end;
                     }
@@ -160,7 +161,7 @@ page 50030 "HISEquipment List"
                             fDimVal.LookupMode(true);
                             if fDimVal.RunModal = ACTION::LookupOK then begin
                                 fDimVal.GetRecord(rDimVal);
-                                InsertFromDimension(rDimVal);
+                                Rec.InsertFromDimension(rDimVal);
                             end;
                         end;
                     }
@@ -180,7 +181,7 @@ page 50030 "HISEquipment List"
                             fPurchInvLines.LookupMode(true);
                             if fPurchInvLines.RunModal = ACTION::LookupOK then begin
                                 fPurchInvLines.GetRecord(irPurchInvLine);
-                                InsertFromPurchInv(irPurchInvLine);
+                                Rec.InsertFromPurchInv(irPurchInvLine);
                             end;
                         end;
                     }
@@ -200,7 +201,7 @@ page 50030 "HISEquipment List"
                             fPurchOrderLines.LookupMode(true);
                             if fPurchOrderLines.RunModal = ACTION::LookupOK then begin
                                 fPurchOrderLines.GetRecord(irPurchOrderLine);
-                                InsertFromPurchOrder(irPurchOrderLine);
+                                Rec.InsertFromPurchOrder(irPurchOrderLine);
                             end;
                         end;
                     }
@@ -213,14 +214,14 @@ page 50030 "HISEquipment List"
                         trigger OnAction()
                         var
                             irArchPurchOrderLine: Record "Purchase Line Archive";
-                            fArchPurchOrderLines: Page "Arch. Purch. Order Lines";
+                            fArchPurchOrderLines: Page "HISArch. Purch. Order Lines";
                         begin
                             irArchPurchOrderLine.SetRange("Document Type", irArchPurchOrderLine."Document Type"::Order);
                             fArchPurchOrderLines.SetTableView(irArchPurchOrderLine);
                             fArchPurchOrderLines.LookupMode(true);
                             if fArchPurchOrderLines.RunModal = ACTION::LookupOK then begin
                                 fArchPurchOrderLines.GetRecord(irArchPurchOrderLine);
-                                InsertFromArchPurchOrder(irArchPurchOrderLine);
+                                Rec.InsertFromArchPurchOrder(irArchPurchOrderLine);
                             end;
                         end;
                     }
@@ -232,12 +233,12 @@ page 50030 "HISEquipment List"
                 action("Insert new Test")
                 {
                     Caption = 'Insert new test';
-                    Enabled = Type <> Type::Document;
+                    Enabled = Rec.Type <> Rec.Type::Document;
                     Image = NewToDo;
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    Visible = Type <> Type::Document;
+                    Visible = Rec.Type <> Rec.Type::Document;
 
                     trigger OnAction()
                     var
@@ -248,7 +249,7 @@ page 50030 "HISEquipment List"
                     begin
                         CurrPage.SetSelectionFilter(rEq);
                         if rEq.FindSet then begin
-                            rTestType.SetFilter(Type, '%1|%2', Type, rTestType.Type::" ");
+                            rTestType.SetFilter(Type, '%1|%2', Rec.Type, rTestType.Type::Empty);
                             pTestTypes.SetTableView(rTestType);
                             pTestTypes.LookupMode(true);
                             if pTestTypes.RunModal = ACTION::LookupOK then begin
@@ -284,12 +285,12 @@ page 50030 "HISEquipment List"
                 action("Handing Over")
                 {
                     Caption = 'Handing Over';
-                    Enabled = Type <> Type::Document;
+                    Enabled = Rec.Type <> Rec.Type::Document;
                     Image = PersonInCharge;
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    Visible = Type <> Type::Document;
+                    Visible = Rec.Type <> Rec.Type::Document;
 
                     trigger OnAction()
                     var
@@ -334,12 +335,12 @@ page 50030 "HISEquipment List"
                 action(Repair)
                 {
                     Caption = 'Repair';
-                    Enabled = Type <> Type::Document;
+                    Enabled = Rec.Type <> Rec.Type::Document;
                     Image = ServiceSetup;
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    Visible = Type <> Type::Document;
+                    Visible = Rec.Type <> Rec.Type::Document;
 
                     trigger OnAction()
                     var
@@ -367,12 +368,12 @@ page 50030 "HISEquipment List"
                 action(Disposal)
                 {
                     Caption = 'Disposal';
-                    Enabled = Type <> Type::Document;
+                    Enabled = Rec.Type <> Rec.Type::Document;
                     Image = DeleteExpiredComponents;
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    Visible = Type <> Type::Document;
+                    Visible = Rec.Type <> Rec.Type::Document;
 
                     trigger OnAction()
                     var
@@ -384,7 +385,7 @@ page 50030 "HISEquipment List"
                             exit;
                         if rEq.FindSet then
                             repeat
-                                if Type = Type::Resource then
+                                if Rec.Type = Rec.Type::Resource then
                                     Error(ErrTypeResource, rEqEntry."Entry Type"::scrapped);
                                 rEqEntry.Init;
                                 rEqEntry."Equipment No." := rEq."Equipment No.";
@@ -412,18 +413,18 @@ page 50030 "HISEquipment List"
             group(Return)
             {
                 Caption = 'Return';
-                Enabled = Type <> Type::Document;
+                Enabled = Rec.Type <> Rec.Type::Document;
                 Image = Return;
-                Visible = Type <> Type::Document;
+                Visible = Rec.Type <> Rec.Type::Document;
                 action("Return to Location")
                 {
                     Caption = 'Return to Location';
-                    Enabled = Type <> Type::Document;
+                    Enabled = Rec.Type <> Rec.Type::Document;
                     Image = ReturnShipment;
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    Visible = Type <> Type::Document;
+                    Visible = Rec.Type <> Rec.Type::Document;
 
                     trigger OnAction()
                     var
@@ -438,7 +439,7 @@ page 50030 "HISEquipment List"
                             fLoc.LookupMode(true);
                             if fLoc.RunModal = ACTION::LookupOK then begin
                                 fLoc.GetRecord(rLoc);
-                                rLoc.CalcFields("Responsible Name", "Whse. Clerk Name");
+                                rLoc.CalcFields("HISResponsible Name", "HISWhse. Clerk Name");
                                 repeat
                                     if rEq.Type = rEq.Type::Resource then
                                         Error(ErrTypeResource, rEqEntry."Entry Type"::return);
@@ -449,16 +450,16 @@ page 50030 "HISEquipment List"
                                     rEqEntry."Entry Date" := Today;
                                     rEqEntry.Date := Today;
                                     rEqEntry."User ID" := UserId;
-                                    rEqEntry."Handover to Resource No." := rLoc."Whse. Clerk No.";
-                                    rEqEntry."Handover to Resouce Name" := rLoc."Whse. Clerk Name";
+                                    rEqEntry."Handover to Resource No." := rLoc."HISWhse. Clerk No.";
+                                    rEqEntry."Handover to Resouce Name" := rLoc."HISWhse. Clerk Name";
                                     rEqEntry."Location Code" := rLoc.Code;
                                     rEqEntry.Insert;
                                     rEq.Status_old := 0;
                                     rEq.Status := rEq.Status::ready;
-                                    rEq."Block Reason" := rEq."Block Reason"::" ";
+                                    rEq."Block Reason" := rEq."Block Reason"::Empty;
                                     rEq."Location Code" := rLoc.Code;
-                                    rEq.Responsible := rLoc."Whse. Clerk No.";
-                                    if rResource.Get(Responsible) then
+                                    rEq.Responsible := rLoc."HISWhse. Clerk No.";
+                                    if rResource.Get(Rec.Responsible) then
                                         rEq."Responsible Name" := rResource.Name
                                     else
                                         rEq."Responsible Name" := '';
@@ -473,12 +474,12 @@ page 50030 "HISEquipment List"
                 action("Return to Owner")
                 {
                     Caption = 'Return to Owner';
-                    Enabled = Type <> Type::Document;
+                    Enabled = Rec.Type <> Rec.Type::Document;
                     Image = ReturnCustomerBill;
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    Visible = Type <> Type::Document;
+                    Visible = Rec.Type <> Rec.Type::Document;
 
                     trigger OnAction()
                     var
@@ -536,10 +537,10 @@ page 50030 "HISEquipment List"
                         TextErrExcelMap: Label 'No active Excel mapping found.';
                     begin
                         // HIS105.DAKO++
-                        FilterGroup(0);
-                        irExcelMapHeader.SetRange("Page ID", PAGE::"Equipment Card");
+                        Rec.FilterGroup(0);
+                        irExcelMapHeader.SetRange("Page ID", PAGE::"HISEquipment Card");
                         irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
-                        FilterGroup(2);
+                        Rec.FilterGroup(2);
                         if not irExcelMapHeader.FindFirst then
                             Error(TextErrExcelMap);
                         iExcelMapList.SetTableView(irExcelMapHeader);
@@ -558,7 +559,7 @@ page 50030 "HISEquipment List"
                     trigger OnAction()
                     var
                         EqCheckEntry: Record "HISEquipment Check Entry";
-                        EqEntryList: Page "Equipment Entry List";
+                        EqEntryList: Page "HISEquipment Entry List";
                     begin
                         EqCheckEntry.SetCurrentKey(Date);
                         EqCheckEntry.SetRange(Open, true);
@@ -570,7 +571,7 @@ page 50030 "HISEquipment List"
                 {
                     Caption = 'Equipment Entries';
                     Image = EntriesList;
-                    RunObject = Page "Equipment Entry List";
+                    RunObject = Page "HISEquipment Entry List";
                     RunPageLink = "Equipment No." = FIELD("Equipment No.");
                     RunPageView = SORTING("Equipment No.", "Entry No.")
                                   ORDER(Descending);
@@ -628,7 +629,7 @@ page 50030 "HISEquipment List"
                 {
                     Caption = 'Categories';
                     Image = Hierarchy;
-                    RunObject = Page "Equipment Category List";
+                    RunObject = Page "HISEquipment Category List";
                     RunPageView = SORTING(Code)
                                   ORDER(Ascending);
                 }
@@ -638,7 +639,7 @@ page 50030 "HISEquipment List"
                     Image = ExtendedDataEntry;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = "Report";
-                    RunObject = Page "Equipment Spare Parts";
+                    RunObject = Page "HISEquipment Spare Parts";
                     RunPageView = SORTING("No.", Code)
                                   WHERE("Equipment No." = CONST(0));
                 }
@@ -651,8 +652,8 @@ page 50030 "HISEquipment List"
                     var
                         ConfCopyEq: Label 'Do you want to Copy %1 %2 to a new ID?';
                     begin
-                        if Confirm(ConfCopyEq, true, "Equipment No.", Description) then
-                            CopyEquipment(Rec);
+                        if Confirm(ConfCopyEq, true, Rec."Equipment No.", Rec.Description) then
+                            Rec.CopyEquipment(Rec);
                     end;
                 }
             }
@@ -720,10 +721,10 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rpHandOver: Report "Equipment Handover Protocol";
+                        rpHandOver: Report "HISEquipment Handover Protocol";
                         irEq: Record HISEquipment;
                     begin
-                        irEq.SetRange("Equipment No.", "Equipment No.");
+                        irEq.SetRange("Equipment No.", Rec."Equipment No.");
                         rpHandOver.SetTableView(irEq);
                         rpHandOver.RunModal;
                     end;
@@ -735,10 +736,10 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rpEqRes: Report "Equipment per Resource";
+                        rpEqRes: Report "HISEquipment per Resource";
                         irRes: Record Resource;
                     begin
-                        irRes.SetRange("No.", Responsible);
+                        irRes.SetRange("No.", Rec.Responsible);
                         rpEqRes.SetTableView(irRes);
                         rpEqRes.RunModal;
                     end;
@@ -763,16 +764,16 @@ page 50030 "HISEquipment List"
     trigger OnInit()
     begin
         UserSetup.Get(UserId);
-        if (not UserSetup."Equipment Admin") then begin
-            FilterGroup(2);
-            if (not UserSetup."Allow Equipment License") and (not UserSetup."Allow Equipment OccSafety") then
-                SetFilter(Type, '<>%1&<>%2', Type::License, Type::"Occupational safety")
+        if (not UserSetup."HISEquipment Admin") then begin
+            Rec.FilterGroup(2);
+            if (not UserSetup."HISAllow Equipment License") and (not UserSetup."HISAllow Equipment OccSafety") then
+                Rec.SetFilter(Type, '<>%1&<>%2', Rec.Type::License, Rec.Type::"Occupational safety")
             else
-                if (not UserSetup."Allow Equipment License") then
-                    SetFilter(Type, '<>%1', Type::License);
-            if (not UserSetup."Allow Equipment OccSafety") then
-                SetFilter(Type, '<>%1', Type::"Occupational safety");
-            FilterGroup(0);
+                if (not UserSetup."HISAllow Equipment License") then
+                    Rec.SetFilter(Type, '<>%1', Rec.Type::License);
+            if (not UserSetup."HISAllow Equipment OccSafety") then
+                Rec.SetFilter(Type, '<>%1', Rec.Type::"Occupational safety");
+            Rec.FilterGroup(0);
         end;
     end;
 
@@ -796,7 +797,7 @@ page 50030 "HISEquipment List"
         rEqEntry: Record "HISEquipment Check Entry";
     begin
         rEqEntry.SetCurrentKey(Date);
-        rEqEntry.SetRange("Equipment No.", "Equipment No.");
+        rEqEntry.SetRange("Equipment No.", Rec."Equipment No.");
         rEqEntry.SetRange("Entry Type", rEqEntry."Entry Type"::test);
         rEqEntry.SetRange(Open, true);
         if rEqEntry.FindFirst then
@@ -822,4 +823,6 @@ page 50030 "HISEquipment List"
             until rEq.Next = 0;
     end;
 }
+
+#pragma implicitwith restore
 

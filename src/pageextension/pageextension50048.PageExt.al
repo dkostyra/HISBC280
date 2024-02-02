@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50048 HISpageextension50048 extends "Posted Sales Shpt. Subform"
 {
     // #1..57
@@ -12,15 +13,17 @@ pageextension 50048 HISpageextension50048 extends "Posted Sales Shpt. Subform"
     {
         addafter("ShortcutDimCode[8]")
         {
-            field("HISVAT Bus. Posting Group"; "VAT Bus. Posting Group")
+            field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 Description = 'HIS New';
             }
-            field("HISVAT Prod. Posting Group"; "VAT Prod. Posting Group")
+            field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
                 Description = 'HIS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

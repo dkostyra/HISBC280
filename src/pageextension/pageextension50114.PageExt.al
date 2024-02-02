@@ -4,7 +4,7 @@ pageextension 50114 HISpageextension50114 extends "Contact Profile Answers"
     {
         addafter(Set)
         {
-            field("HISAudit mandatory"; "Audit mandatory")
+            field("HISAudit mandatory"; Rec."HISAudit mandatory")
             {
                 Editable = false;
                 Visible = false;

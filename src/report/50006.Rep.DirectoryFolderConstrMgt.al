@@ -26,10 +26,10 @@ report 50006 "Directory Folder Constr. Mgt."
             column(Description2_Job; "Description 2")
             {
             }
-            column(InividualFieldVal; "Individual Field Value 6")
+            column(InividualFieldVal; "HISIndividual Field Value 6")
             {
             }
-            column(ResponsibleName_Job; "Responsible Name")
+            column(ResponsibleName_Job; "KVSPSAResponsible Name")
             {
             }
             column(SellToContact_Job; "Sell-to Contact")

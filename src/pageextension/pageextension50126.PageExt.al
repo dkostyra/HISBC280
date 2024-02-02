@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50126 HISpageextension50126 extends "Insurance List"
 {
     // #1..13
@@ -7,90 +8,92 @@ pageextension 50126 HISpageextension50126 extends "Insurance List"
     {
         addafter("No.")
         {
-            field("HISPolicy No."; "Policy No.")
+            field("HISPolicy No."; Rec."Policy No.")
             {
                 Description = 'HIS';
             }
         }
         addafter("Insurance Vendor No.")
         {
-            field("HISInsurance Vendor Name"; "Insurance Vendor Name")
+            field("HISInsurance Vendor Name"; Rec."HISInsurance Vendor Name")
             {
                 Description = 'HIS';
             }
         }
         addafter("Search Description")
         {
-            field("HISScope of Coverage Code"; "Scope of Coverage Code")
+            field("HISScope of Coverage Code"; Rec."HISScope of Coverage Code")
             {
                 Description = 'HIS';
             }
-            field("HISPeriod of Notice"; "Period of Notice")
+            field("HISPeriod of Notice"; Rec."HISPeriod of Notice")
             {
                 Description = 'HIS';
             }
-            field("HISScope of Coverage Description"; "Scope of Coverage Description")
+            field("HISScope of Coverage Description"; Rec."HISScope of Coverage Description")
             {
                 Description = 'HIS';
             }
-            field("HISInsurance Broker Contact No."; "Insurance Broker Contact No.")
+            field("HISInsurance Broker Contact No."; Rec."HISInsurance Broker Contact No.")
             {
                 Description = 'HIS';
             }
-            field("HISInsurance Broker Name"; "Insurance Broker Name")
+            field("HISInsurance Broker Name"; Rec."HISInsurance Broker Name")
             {
                 Description = 'HIS';
                 Visible = false;
             }
-            field("HISTransaction No. Broker"; "Transaction No. Broker")
+            field("HISTransaction No. Broker"; Rec."HISTransaction No. Broker")
             {
                 Description = 'HIS';
             }
-            field("HISResponsible Resource No."; "Responsible Resource No.")
+            field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
                 Description = 'HIS';
             }
-            field("HISResponsible Resource Name"; "Responsible Resource Name")
+            field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 Description = 'HIS';
             }
-            field("HISTime of Message"; "Time of Message")
+            field("HISTime of Message"; Rec."HISTime of Message")
             {
                 Description = 'HIS';
             }
-            field(HISStatus; Status)
+            field(HISStatus; Rec.HISStatus)
             {
                 Description = 'HIS';
             }
-            field(HISPolicyholder; Policyholder)
+            field(HISPolicyholder; Rec.HISPolicyholder)
             {
                 Description = 'HIS';
             }
-            field("HISPolicyholder Name"; "Policyholder Name")
+            field("HISPolicyholder Name"; Rec."HISPolicyholder Name")
             {
                 Description = 'HIS';
             }
-            field("HISTotal Value Insured"; "Total Value Insured")
+            field("HISTotal Value Insured"; Rec."Total Value Insured")
             {
                 Description = 'HIS';
             }
-            field(HISBlocked; Blocked)
+            field(HISBlocked; Rec.Blocked)
             {
                 Description = 'HIS';
             }
-            field("HISAnnual Premium"; "Annual Premium")
+            field("HISAnnual Premium"; Rec."Annual Premium")
             {
                 Description = 'HIS';
             }
-            field("HISExpiration Date"; "Expiration Date")
+            field("HISExpiration Date"; Rec."Expiration Date")
             {
                 Description = 'HIS';
             }
-            field("HISEffective Date"; "Effective Date")
+            field("HISEffective Date"; Rec."Effective Date")
             {
                 Description = 'HIS';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

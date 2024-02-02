@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
 {
     // ---------------------------------------------------------------
@@ -19,40 +20,40 @@ pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
     {
         addafter("Vendor No.")
         {
-            field("HISVendor Name"; "Vendor Name")
+            field("HISVendor Name"; Rec."HISVendor Name")
             {
                 Description = 'HIS New';
             }
         }
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."HISDescription 2")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Last Date Modified")
         {
-            field("HISCreation DateTime"; "Creation DateTime")
+            field("HISCreation DateTime"; Rec."HISCreation DateTime")
             {
                 Description = 'HIS New';
             }
-            field(HISObsolete; Obsolete)
+            field(HISObsolete; Rec.HISObsolete)
             {
                 Description = 'HIS New';
             }
-            field(HISTreated; Treated)
+            field(HISTreated; Rec.HISTreated)
             {
                 Description = 'HIS New';
             }
-            field(HISGTIN; GTIN)
+            field(HISGTIN; Rec.HISGTIN)
             {
                 Description = 'HIS New';
             }
         }
         addafter("Unit Price")
         {
-            field("HISQty. per Unit of Measure"; "Qty. per Unit of Measure")
+            field("HISQty. per Unit of Measure"; Rec."HISQty. per Unit of Measure")
             {
                 Description = 'HIS New';
             }
@@ -110,10 +111,10 @@ pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
                     TextErrExcelMap: Label 'No Excel Import/Export Definition found';
                 begin
                     // HIS200.DAKO++
-                    FilterGroup(0);
+                    Rec.FilterGroup(0);
                     irExcelMapHeader.SetRange("Page ID", PAGE::"Catalog Item Card");
                     irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
-                    FilterGroup(2);
+                    Rec.FilterGroup(2);
                     if not irExcelMapHeader.FindFirst then
                         Error(TextErrExcelMap);
                     iExcelMapList.SetTableView(irExcelMapHeader);
@@ -124,4 +125,6 @@ pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
         }
     }
 }
+
+#pragma implicitwith restore
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50205 "Incoming HR Cockpit Data List"
 {
     // ---------------------------------------------------------------
@@ -23,11 +24,11 @@ page 50205 "Incoming HR Cockpit Data List"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.") { }
-                field(Description; Description) { }
-                field(Status; Status) { }
-                field("Qty. Errors"; "Qty. Errors") { }
-                field("Created on/at"; "Created on/at") { }
+                field("Entry No."; Rec."Entry No.") { }
+                field(Description; Rec.Description) { }
+                field(Status; Rec.Status) { }
+                field("Qty. Errors"; Rec."Qty. Errors") { }
+                field("Created on/at"; Rec."Created on/at") { }
             }
         }
     }
@@ -43,7 +44,7 @@ page 50205 "Incoming HR Cockpit Data List"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "Incoming HR Data Error List";
+                RunObject = Page "HISIncoming HR Data Error List";
                 RunPageLink = "Inc. HR Data Header Entry No." = FIELD("Entry No.");
             }
         }
@@ -62,7 +63,7 @@ page 50205 "Incoming HR Cockpit Data List"
                 var
                     IncomingHRCockpitDataLoc: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
-                    IncomingHRCockpitDataLoc.TransferData("Entry No.");
+                    IncomingHRCockpitDataLoc.TransferData(Rec."Entry No.");
                     CurrPage.Update(false);
                 end;
             }
@@ -86,4 +87,6 @@ page 50205 "Incoming HR Cockpit Data List"
         }
     }
 }
+
+#pragma implicitwith restore
 

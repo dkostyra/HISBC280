@@ -81,14 +81,14 @@ page 50073 "HISSelect Doc. Capt. Line"
         SelectLineLbl: Label 'Select the Document Line of the Order Confirmation to which the order line relates.';
         PurchaseLine: Record "Purchase Line";
         Document: Record "CDC Document";
+    // ToDo : Sub Page Communication
+    // internal procedure SetVariables(NewPurchaseLine: Record "Purchase Line"; NewDocument: Record "CDC Document")
+    // begin
+    //     PurchaseLine := NewPurchaseLine;
+    //     Document := NewDocument;
 
-    internal procedure SetVariables(NewPurchaseLine: Record "Purchase Line"; NewDocument: Record "CDC Document")
-    begin
-        PurchaseLine := NewPurchaseLine;
-        Document := NewDocument;
-
-        CurrPage.DocLines.PAGE.SetDocument(Document);
-    end;
+    //     CurrPage.DocLines.PAGE.SetDocument(Document);
+    // end;
 
     internal procedure GetSelectedLineNo(): Integer
     var

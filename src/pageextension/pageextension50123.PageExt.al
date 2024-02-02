@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
 {
     // #1..26
@@ -21,18 +22,18 @@ pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
     {
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
                 Description = 'KVS New';
             }
         }
         addafter("Last Date Modified")
         {
-            field("HISGlobal Dimension 1 Code"; "Global Dimension 1 Code")
+            field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
             {
                 Description = 'KVS New';
             }
-            field("HISGlobal Dimension 2 Code"; "Global Dimension 2 Code")
+            field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 Description = 'KVS New';
                 Visible = false;
@@ -60,9 +61,9 @@ pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
                 begin
                     // HIS215.DAKO++
                     rEq.SetRange(Type, rEq.Type::Equipment);
-                    rEq.SetRange("No.", "No.");
+                    rEq.SetRange("No.", Rec."No.");
                     if not rEq.FindFirst then begin
-                        if Confirm(txtConfEqNew, true, rEq.Type::Equipment, "No.") then
+                        if Confirm(txtConfEqNew, true, rEq.Type::Equipment, Rec."No.") then
                             rEq.InsertFromFixedAsset(Rec);
                     end else begin
                         fEq.SetTableView(rEq);
@@ -74,4 +75,6 @@ pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
         }
     }
 }
+
+#pragma implicitwith restore
 

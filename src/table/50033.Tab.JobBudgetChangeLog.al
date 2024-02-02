@@ -51,7 +51,7 @@ table 50033 "HISJob Budget Change Log"
         {
             Caption = 'Work Status';
         }
-        field(12; "Customer Reference"; Text[50])
+        field(12; "HISCustomer Reference"; Text[50])
         {
             Caption = 'Customer Reference';
         }
@@ -120,7 +120,7 @@ table 50033 "HISJob Budget Change Log"
                     //"Total Price (LCY)" := JobPSPLine."Total Price (LCY)";
                     Active := JobPSPLine.Active;
                     "Work Status" := JobPSPLine."Work Status";
-                    "Customer Reference" := JobPSPLine."HISCustomer Reference";
+                    "HISCustomer Reference" := JobPSPLine."HISCustomer Reference";
                     if ChangeLogEntry.GetLocalOldValue <> '' then begin
                         Evaluate(DecOldValue, ChangeLogEntry.GetLocalOldValue);
                         "Old Value" := Format(DecOldValue, 0); //,'<Sign><Integer><Decimals>');

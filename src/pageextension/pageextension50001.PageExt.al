@@ -11,9 +11,9 @@ pageextension 50001 HISpageextension50001 extends "Company Information"
     //                         906          New Action: CompanyLocations
     layout
     {
-        addafter("Line Indent (pt)")
+        addafter("Home Page")
         {
-            field("HISCertificate Picture"; "Certificate Picture")
+            field("HISCertificate Picture"; rec."HISCertificate Picture")
             {
                 Description = 'KVS NEw';
             }
@@ -29,7 +29,7 @@ pageextension 50001 HISpageextension50001 extends "Company Information"
                 Image = Home;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Page "Company Location List";
+                RunObject = Page "HISCompany Location List";
             }
         }
     }

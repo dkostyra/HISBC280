@@ -73,7 +73,7 @@ tableextension 50039 HIStableextension50039 extends "Job Ledger Entry"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50502; "HISAdministration Overhead (LCY)"; Decimal)
+        field(50502; "HISAdministrationOverhead(LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -113,7 +113,7 @@ tableextension 50039 HIStableextension50039 extends "Job Ledger Entry"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50509; "HISTotal Cost with Overhead (LCY)"; Decimal)
+        field(50509; "HISTotalCostwithOverhead (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -129,7 +129,7 @@ tableextension 50039 HIStableextension50039 extends "Job Ledger Entry"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
-            TableRelation = "Outline Agreement";
+            TableRelation = "HISOutline Agreement";
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
@@ -152,7 +152,7 @@ tableextension 50039 HIStableextension50039 extends "Job Ledger Entry"
     //     }
     //     key(Key3; "Job No.", "Entry Type", "Posting Date", "Work Package Code", "KVSPSAPhase Code", "Task Code", "Step Code", Advance, "Prepayment Received/Payed", "Prepayment Closing", "Clear unreal. Advance")
     //     {
-    //         SumIndexFields = "Overhead Level 1 (LCY)", "Overhead Level 2 (LCY)", "Administration Overhead (LCY)", "Sales Overhead (LCY)", "Risk Overhead (LCY)", "Interest Overhead (LCY)", "Total Cost with Overhead (LCY)";
+    //         SumIndexFields = "Overhead Level 1 (LCY)", "Overhead Level 2 (LCY)", "Administration Overhead (LCY)", "HISSales Overhead (LCY)", "Risk Overhead (LCY)", "Interest Overhead (LCY)", "Total Cost with Overhead (LCY)";
     //     }
     // }
 }

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
 {
     // #1..96
@@ -63,15 +64,15 @@ pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
         //end;
         addafter(Status)
         {
-            field("HISFinish Entry"; HISFinishEntry)
+            field("HISFinish Entry"; Rec.HISFinishEntry)
             {
                 Description = 'KVS New';
             }
-            field(HISBarcode; Barcode)
+            field(HISBarcode; Rec.HISBarcode)
             {
                 Description = 'ECM';
             }
-            field("HISArchived ECM"; "Archived ECM")
+            field("HISArchived ECM"; Rec."HISArchived ECM")
             {
                 Description = 'ECM';
             }
@@ -81,31 +82,31 @@ pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
             group(HISWorkflow)
             {
                 Description = 'HIS New';
-                field("HISaWF - Project No."; "aWF - Project No.")
+                field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF - Responsibility Center"; "aWF - Responsibility Center")
+                field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Amount"; "aWF Amount")
+                field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Status Code"; "aWF Status Code")
+                field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Status Name"; "aWF Status Name")
+                field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Work Package Code"; "aWF Work Package Code")
+                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Part Project Leader"; "aWF Part Project Leader")
+                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
                     Description = 'HIS New';
                 }
@@ -121,7 +122,7 @@ pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
                 SubPageView = WHERE("Show Record" = CONST(true));
                 Visible = ToDoGrpEnabled;
             }
-            part(QueryPart; HitlistByPart)
+            part(QueryPart; HISHitlistByPart)
             {
                 Caption = 'DMS-Documents';
                 Description = 'ECM';
@@ -137,7 +138,7 @@ pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
         }
         addafter(Control1905767507)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -162,7 +163,7 @@ pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
 
                     trigger OnAction()
                     var
-                        ExtPurchaseHeaderLoc: Codeunit "Ext. Purchase Header";
+                        ExtPurchaseHeaderLoc: Codeunit "HISExt. Purchase Header";
                     begin
                         // START ECM001.stw
                         ExtPurchaseHeaderLoc.BarCodeArchive(Rec);
@@ -178,7 +179,7 @@ pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
 
                     trigger OnAction()
                     var
-                        ExtPurchaseHeaderLoc: Codeunit "Ext. Purchase Header";
+                        ExtPurchaseHeaderLoc: Codeunit "HISExt. Purchase Header";
                     begin
                         // START ECM001.stw
                         ExtPurchaseHeaderLoc.RemoveBarcode(Rec);
@@ -191,18 +192,18 @@ pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
         _KVS_: Boolean;
         PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
 
     var
         _ECM_: Boolean;
-        [InDataSet]
+
         FilePlanActive: Boolean;
-        [InDataSet]
+
         QueryActive: Boolean;
         _KVSV_: Boolean;
-        [InDataSet]
+
         ToDoGrpEnabled: Boolean;
         LastEntryNoBuffer: Integer;
 
@@ -393,14 +394,16 @@ pageextension 50029 HISpageextension50029 extends "Purchase Credit Memo"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

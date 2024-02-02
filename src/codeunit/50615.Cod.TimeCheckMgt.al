@@ -32,10 +32,10 @@ codeunit 50615 "HISTime Check Mgt."
         C_KVS_FinishOldZDEFirstErr: Label 'On %1 a ZDE Card has been found, but without lines. Please finish the old ZDE-Card first, so that it can be used as a base.';
 
     [EventSubscriber(ObjectType::Codeunit, 5026225, 'OnBeforeReleaseZDEHeader', '', false, false)]
-    local procedure CheckTimesZDEHeaderOnRelease(var ZDEHeaderVar: Record "ZDE-Header")
+    local procedure CheckTimesZDEHeaderOnRelease(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
     var
-        TimeCheckSetupLoc: Record "Time Check Setup";
-        TimeCheckStageLoc: Record "Time Check Stage";
+        TimeCheckSetupLoc: Record "HISTime Check Setup";
+        TimeCheckStageLoc: Record "HISTime Check Stage";
     begin
         //IF ZDEHeaderVar.Status <> ZDEHeaderVar.Status::released THEN BEGIN  // HIS.DAKO--
         if ZDEHeaderVar.Status = ZDEHeaderVar.Status::released then begin     // HIS.DAKO++
@@ -68,7 +68,7 @@ codeunit 50615 "HISTime Check Mgt."
     end;
 
     [EventSubscriber(ObjectType::Table, 5026244, 'OnBeforeInsertEvent', '', false, false)]
-    local procedure SetDefaultValuesInZDEHeaderInsert(var Rec: Record "ZDE-Header"; RunTrigger: Boolean)
+    local procedure SetDefaultValuesInZDEHeaderInsert(var Rec: Record "KVSPSAZDE-Header"; RunTrigger: Boolean)
     var
         StartTimeLoc: Time;
         EndTimeLoc: Time;
@@ -95,9 +95,9 @@ codeunit 50615 "HISTime Check Mgt."
 
     internal procedure GetDefaultValues(ResNoPar: Code[20]; var StartTimeVar: Time; var EndTimeVar: Time; var BreakVar: Decimal)
     var
-        TimeCheckSetupLoc: Record "Time Check Setup";
+        TimeCheckSetupLoc: Record "HISTime Check Setup";
         ResourceLoc: Record Resource;
-        PSAWorkHourTemplateLoc: Record "PSA Work-Hour Template";
+        PSAWorkHourTemplateLoc: Record "Work-Hour Template";
     begin
         if not TimeCheckSetupLoc.Get then begin
             exit;
@@ -117,11 +117,11 @@ codeunit 50615 "HISTime Check Mgt."
             TimeCheckSetupLoc."Default Time Source"::"Work Template":
                 begin
                     if ResourceLoc.Get(ResNoPar) then begin
-                        if ResourceLoc."Working Hour Template" <> '' then begin
-                            PSAWorkHourTemplateLoc.Get(ResourceLoc."Working Hour Template");
+                        if ResourceLoc."KVSPSAWorking Hour Template" <> '' then begin
+                            PSAWorkHourTemplateLoc.Get(ResourceLoc."KVSPSAWorking Hour Template");
                             StartTimeVar := PSAWorkHourTemplateLoc."Default Start Time ZDE";
                             EndTimeVar := PSAWorkHourTemplateLoc."Default End Time ZDE";
-                            BreakVar := PSAWorkHourTemplateLoc."Default Break Time";
+                            BreakVar := PSAWorkHourTemplateLoc.KVSPSADefaultBreakTime;
                         end;
                     end;
                 end;
@@ -134,9 +134,9 @@ codeunit 50615 "HISTime Check Mgt."
 
     internal procedure CopyLastZDEtoZDE(NoPar: Code[20]; DatePar: Date)
     var
-        ZDEHeaderLoc: Record "ZDE-Header";
-        ZDELineLoc: Record "ZDE-Line";
-        TEMPZDELineLoc: Record "ZDE-Line" temporary;
+        ZDEHeaderLoc: Record "KVSPSAZDE-Header";
+        ZDELineLoc: Record "KVSPSAZDE-Line";
+        TEMPZDELineLoc: Record "KVSPSAZDE-Line" temporary;
         NextLineNoLoc: Integer;
     begin
         if NoPar = '' then begin
@@ -189,12 +189,12 @@ codeunit 50615 "HISTime Check Mgt."
         until TEMPZDELineLoc.Next = 0;
     end;
 
-    local procedure GetOldZDELines(var ZDELineBufferVar: Record "ZDE-Line"; NoPar: Code[20]; DatePar: Date)
+    local procedure GetOldZDELines(var ZDELineBufferVar: Record "KVSPSAZDE-Line"; NoPar: Code[20]; DatePar: Date)
     var
-        LastPostedZDEHeaderLoc: Record "Post. ZDE-Header";
-        LastZDEHeaderLoc: Record "ZDE-Header";
-        SourceZDELineLoc: Record "ZDE-Line";
-        SourcePostedZDELineLoc: Record "Post. ZDE-Line";
+        LastPostedZDEHeaderLoc: Record "KVSPSAPost. ZDE-Header";
+        LastZDEHeaderLoc: Record "KVSPSAZDE-Header";
+        SourceZDELineLoc: Record "KVSPSAZDE-Line";
+        SourcePostedZDELineLoc: Record "KVSPSAPost. ZDE-Line";
         SourcePostedLoc: Boolean;
     begin
         LastZDEHeaderLoc.Reset;
@@ -253,14 +253,14 @@ codeunit 50615 "HISTime Check Mgt."
         if not Job.Get(JobNoPar) then
             exit(false);
         if (Job.Status = Job.Status::Completed) or
-           (Job."Closing Invoice created")
+           (Job."KVSPSAClosing Invoice created")
         then
             exit(false);
 
         if (Job.Blocked <> Job.Blocked::" ") then
             exit(false);
-        if (Job."Job Posting in Quote" and not (Job.Status in [Job.Status::Quote, Job.Status::Open])) or
-           (not Job."Job Posting in Quote" and not (Job.Status in [Job.Status::Open]))
+        if (Job."HISJob Posting in Quote" and not (Job.Status in [Job.Status::Quote, Job.Status::Open])) or
+           (not Job."HISJob Posting in Quote" and not (Job.Status in [Job.Status::Open]))
         then begin
             exit(false);
         end;

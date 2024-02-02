@@ -413,20 +413,20 @@ page 50045 "HISKDC Multiline Wizard"
         end;
 
         TemplateField.Find('=');
-        TemplateField.Validate("Multiline Field", true);
-        TemplateField.Validate("Multiline has separate Caption", (not FixedHeight) and ContainsCaption and (NewCaption <> ''));
+        TemplateField.Validate("hisMultiline Field", true);
+        TemplateField.Validate("hisMultiline has separate Caption", (not FixedHeight) and ContainsCaption and (NewCaption <> ''));
         MultilineRecognitionMgtLoc.AutoAssignReferenceFieldByDocValue(TemplateField, DocValue, true, true);
 
         if not FixedHeight then begin
             if IsBelowMainLine then begin
-                TemplateField.Validate("Multiline Variable Height", TemplateField."Multiline Variable Height"::"Below Main Line");
+                TemplateField.Validate("HISMultiline Variable Height", TemplateField."HISMultiline Variable Height"::"Below Main Line");
             end else begin
-                TemplateField.Validate("Multiline Variable Height", TemplateField."Multiline Variable Height"::"Above Main Line");
+                TemplateField.Validate("HISMultiline Variable Height", TemplateField."HISMultiline Variable Height"::"Above Main Line");
             end;
-            TemplateField.Validate("Multiline across Positions", AcrossPositions);
+            TemplateField.Validate("HISMultiline across Positions", AcrossPositions);
         end else begin
-            TemplateField.Validate("Multiline Variable Height", TemplateField."Multiline Variable Height"::" ");
-            TemplateField.Validate("Multiline across Positions", false);
+            TemplateField.Validate("HISMultiline Variable Height", TemplateField."HISMultiline Variable Height"::" ");
+            TemplateField.Validate("HISMultiline across Positions", false);
         end;
 
         TemplateField.Modify(true);
@@ -438,25 +438,23 @@ page 50045 "HISKDC Multiline Wizard"
         NewEntryNoLoc: Integer;
         C_CreatedByMLLoc: Label 'Created by Mulitline Recognition';
     begin
-        with FieldRuleLoc do begin
-            SetRange("Template No.", TemplateField."Template No.");
-            SetRange(Type, Type::Line);
-            SetRange(Code, TemplateField.Code);
-            if FindLast then begin
-                NewEntryNoLoc := "Entry No.";
-            end;
-            NewEntryNoLoc += 1;
-
-            Init;
-            "Template No." := TemplateField."Template No.";
-            Type := Type::Line;
-            Code := TemplateField.Code;
-            "Entry No." := NewEntryNoLoc;
-            Validate(Rule, RuleTextPar);
-            Validate(Description, C_CreatedByMLLoc);
-            Validate("Created from Master Template", false);
-            Insert(true);
+        FieldRuleLoc.SetRange(FieldRuleLoc."Template No.", TemplateField."Template No.");
+        FieldRuleLoc.SetRange(FieldRuleLoc.Type, FieldRuleLoc.Type::Line);
+        FieldRuleLoc.SetRange(FieldRuleLoc.Code, TemplateField.Code);
+        if FieldRuleLoc.FindLast then begin
+            NewEntryNoLoc := FieldRuleLoc."Entry No.";
         end;
+        NewEntryNoLoc += 1;
+
+        FieldRuleLoc.Init;
+        FieldRuleLoc."Template No." := TemplateField."Template No.";
+        FieldRuleLoc.Type := FieldRuleLoc.Type::Line;
+        FieldRuleLoc.Code := TemplateField.Code;
+        FieldRuleLoc."Entry No." := NewEntryNoLoc;
+        FieldRuleLoc.Validate(FieldRuleLoc.Rule, RuleTextPar);
+        FieldRuleLoc.Validate(FieldRuleLoc.Description, C_CreatedByMLLoc);
+        FieldRuleLoc.Validate(FieldRuleLoc."Created from Master Template", false);
+        FieldRuleLoc.Insert(true);
     end;
 
     local procedure CreateCaptionTranslation(CaptionPar: Text[250])
@@ -464,24 +462,22 @@ page 50045 "HISKDC Multiline Wizard"
         TranslationLoc: Record "CDC Template Field Transl.";
         NewEntryNoLoc: Integer;
     begin
-        with TranslationLoc do begin
-            SetRange("Template No.", TemplateField."Template No.");
-            SetRange(Type, Type::Line);
-            SetRange(Code, TemplateField.Code);
-            if FindLast then begin
-                NewEntryNoLoc := "Entry No.";
-            end;
-            NewEntryNoLoc += 1;
-
-            Init;
-            "Template No." := TemplateField."Template No.";
-            Type := Type::Line;
-            Code := TemplateField.Code;
-            "Entry No." := NewEntryNoLoc;
-            Validate("Translate From", CaptionPar);
-            Validate("Case-sensitive", false);
-            Insert(true);
+        TranslationLoc.SetRange(TranslationLoc."Template No.", TemplateField."Template No.");
+        TranslationLoc.SetRange(TranslationLoc.Type, TranslationLoc.Type::Line);
+        TranslationLoc.SetRange(TranslationLoc.Code, TemplateField.Code);
+        if TranslationLoc.FindLast then begin
+            NewEntryNoLoc := TranslationLoc."Entry No.";
         end;
+        NewEntryNoLoc += 1;
+
+        TranslationLoc.Init;
+        TranslationLoc."Template No." := TemplateField."Template No.";
+        TranslationLoc.Type := TranslationLoc.Type::Line;
+        TranslationLoc.Code := TemplateField.Code;
+        TranslationLoc."Entry No." := NewEntryNoLoc;
+        TranslationLoc.Validate(TranslationLoc."Translate From", CaptionPar);
+        TranslationLoc.Validate(TranslationLoc."Case-sensitive", false);
+        TranslationLoc.Insert(true);
     end;
 
     local procedure CreateCaption(CaptionPar: Text[250])

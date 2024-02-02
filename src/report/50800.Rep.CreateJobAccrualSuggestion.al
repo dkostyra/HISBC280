@@ -14,7 +14,7 @@ report 50800 "Create Job Accrual Suggestion"
     {
         dataitem(Job; Job)
         {
-            RequestFilterFields = "No.", Status, "Outline Agreement No.", "Sell-to Customer No.", "Bill-to Customer No.";
+            RequestFilterFields = "No.", Status, "HISOutline Agreement No.", "Sell-to Customer No.", "Bill-to Customer No.";
 
             trigger OnAfterGetRecord()
             begin

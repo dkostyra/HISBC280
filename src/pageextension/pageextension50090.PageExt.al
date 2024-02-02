@@ -12,14 +12,12 @@ pageextension 50090 HISpageextension50090 extends "Requisition Lines"
     {
         addafter("Location Code")
         {
-            field("HISDirect Unit Cost"; "Direct Unit Cost")
+            field("HISDirect Unit Cost"; Rec."Direct Unit Cost")
             {
                 Description = 'HIS New';
             }
-        }
-        addafter("Ref. Line No.")
-        {
-            field("HISCauser of Demand Name"; "Causer of Demand Name")
+
+            field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
                 Visible = false;
             }

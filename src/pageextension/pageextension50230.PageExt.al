@@ -1,4 +1,4 @@
-pageextension 50230 HISpageextension50230 extends "Job Team Setup"
+pageextension 50230 HISpageextension50230 extends "KVSPSAJob Team Setup"
 {
     // #1..15
     // 
@@ -7,13 +7,13 @@ pageextension 50230 HISpageextension50230 extends "Job Team Setup"
     // 001  2022-02-23  DAKO  200066745   New Fields "Resource Group Code", "Resource Group Name"
     layout
     {
-        addafter("Job Title")
+        addafter(JobTitle)
         {
-            field("HISResource Group Code"; "Resource Group Code")
+            field("HISResource Group Code"; "HISResource Group Code")
             {
                 Description = 'HIS';
             }
-            field("HISResource Group Name"; "Resource Group Name")
+            field("HISResource Group Name"; "HISResource Group Name")
             {
                 Description = 'HIS';
             }

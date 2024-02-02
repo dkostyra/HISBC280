@@ -71,10 +71,10 @@ table 50018 "HISExcel Mapping"
         field(100; "Source Table No."; Integer)
         {
             Caption = 'Source Table No.';
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            // TableRelation = Object.ID WHERE(Type = CONST(Table));
             //This property is currently not supported
             //TestTableRelation = false;
-            ValidateTableRelation = false;
+            // ValidateTableRelation = false;
 
             trigger OnValidate()
             var
@@ -115,11 +115,12 @@ table 50018 "HISExcel Mapping"
         }
         field(101; "Source Table Name"; Text[30])
         {
-            CalcFormula = Lookup(Object.Name WHERE(Type = CONST(Table),
-                                                    ID = FIELD("Source Table No.")));
+            CalcFormula = Lookup(AllObjWithCaption."Object Name" WHERE("Object Type" = CONST(Table),
+                                                      "Object ID" = FIELD("Source Table No.")));
             Caption = 'Source Table Name';
             Editable = false;
             FieldClass = FlowField;
+
         }
         field(102; "Source Field No."; Integer)
         {
@@ -150,15 +151,14 @@ table 50018 "HISExcel Mapping"
         field(104; "Destination Table No."; Integer)
         {
             Caption = 'Destination Table No.';
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Table));
             //This property is currently not supported
             //TestTableRelation = false;
-            ValidateTableRelation = false;
+            // ValidateTableRelation = false;
         }
         field(105; "Destination Table Name"; Text[30])
         {
-            CalcFormula = Lookup(Object.Name WHERE(Type = CONST(Table),
-                                                    ID = FIELD("Destination Table No.")));
+            CalcFormula = Lookup(AllObjWithCaption."Object Name" WHERE("Object Type" = CONST(Table), "Object ID" = FIELD("Destination Table No.")));
             Caption = 'Destination Table Name';
             Editable = false;
             FieldClass = FlowField;

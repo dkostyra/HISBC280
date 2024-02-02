@@ -10,7 +10,7 @@ pageextension 50165 HISpageextension50165 extends "Planned Production Orders"
     {
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
                 Description = 'HIS New';
                 Visible = false;

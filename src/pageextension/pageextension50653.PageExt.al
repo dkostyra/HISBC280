@@ -12,11 +12,11 @@ pageextension 50653 HISpageextension50653 extends "CDC Purchase List Archive"
     {
         addafter("Currency Code")
         {
-            field("HISaWF - Project No."; "aWF - Project No.")
+            field("HISaWF - Project No."; "HISaWF - Project No.")
             {
                 Description = 'HIS';
             }
-            field("HISaWF - Responsibility Center"; "aWF - Responsibility Center")
+            field("HISaWF - Responsibility Center"; "HISaWF - Responsibility Center")
             {
                 Description = 'HIS';
             }

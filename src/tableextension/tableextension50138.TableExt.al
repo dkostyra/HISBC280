@@ -70,7 +70,7 @@ tableextension 50138 HIStableextension50138 extends "KVSPSA Job BudgetLine Templ
             begin
                 // START KVS001.stw
                 if ExtPSAJobBudgetLineTemplLoc.LookupVendor(Rec, VendLoc) then begin
-                    Validate("Purchase By Vendor", VendLoc."No.");
+                    Validate("HISPurchase By Vendor", VendLoc."No.");
                 end;
                 // STOP KVS001.stw
             end;

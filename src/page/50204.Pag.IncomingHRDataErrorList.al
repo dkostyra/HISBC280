@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50204 "HISIncoming HR Data Error List"
 {
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50204 "HISIncoming HR Data Error List"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = List;
-    SourceTable = "Incoming HR Data Error Log";
+    SourceTable = "HISIncoming HR Data Error Log";
 
     layout
     {
@@ -22,21 +23,21 @@ page 50204 "HISIncoming HR Data Error List"
         {
             repeater(Group)
             {
-                field(GetErrorMessage; GetErrorMessage)
+                field(GetErrorMessage; Rec.GetErrorMessage)
                 {
                     Caption = 'Error Message';
 
                     trigger OnAssistEdit()
                     begin
-                        ShowErrorMessage;
+                        Rec.ShowErrorMessage;
                     end;
                 }
-                field("Inc. HR Data Header Entry No."; "Inc. HR Data Header Entry No.")
+                field("Inc. HR Data Header Entry No."; Rec."Inc. HR Data Header Entry No.")
                 {
                     Visible = false;
                 }
-                field("Inc. HR Data Accounting Unit"; "Inc. HR Data Accounting Unit") { }
-                field("Inc. HR Data Line No."; "Inc. HR Data Line No.") { }
+                field("Inc. HR Data Accounting Unit"; Rec."Inc. HR Data Accounting Unit") { }
+                field("Inc. HR Data Line No."; Rec."Inc. HR Data Line No.") { }
             }
         }
     }
@@ -45,4 +46,6 @@ page 50204 "HISIncoming HR Data Error List"
     {
     }
 }
+
+#pragma implicitwith restore
 
