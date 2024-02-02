@@ -50,7 +50,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         end;
 
         UserSetupLoc.Get(UserId);
-        UserSetupLoc.TestField("SAP Interface Administrator", true);
+        UserSetupLoc.TestField("HISSAP Interface Administrator", true);
 
         SAPGLDataBufferLoc.SetRange("Transaction No.", IncGLDataNoPar);
         if SAPGLDataBufferLoc.IsEmpty then begin
@@ -76,7 +76,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
     internal procedure CheckGLData(IncGLDataNoPar: Code[10]): Boolean
     var
         SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
-        SAPIncGLDataErrorLogLoc: Record "SAP Inc. G/L Data Error Log";
+        SAPIncGLDataErrorLogLoc: Record "HISSAP Inc. G/L Data Error Log";
     begin
         if IncGLDataNoPar <> '' then begin
             SAPGLDataBufferLoc.SetRange("Transaction No.", IncGLDataNoPar);
@@ -95,7 +95,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         exit(SAPGLDataBufferLoc.Status = SAPGLDataBufferLoc.Status::Imported);
     end;
 
-    local procedure CheckGLDataTableRel(IncGLDataNoPar: Code[10]; var SAPGLDataBufferVar: Record "SAP G/L Data Buffer")
+    local procedure CheckGLDataTableRel(IncGLDataNoPar: Code[10]; var SAPGLDataBufferVar: Record "HISSAP G/L Data Buffer")
     var
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         GLAccountLoc: Record "G/L Account";
@@ -135,7 +135,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
 
     local procedure SetErrorMessage(var SAPGLDataBufferVar: Record "HISSAP G/L Data Buffer"; ErrorTypePar: Option "0","1","2","3"; TableNamePar: Text)
     var
-        SAPIncGLDataErrorLogLoc: Record "SAP Inc. G/L Data Error Log";
+        SAPIncGLDataErrorLogLoc: Record "HISSAP Inc. G/L Data Error Log";
         LineNoLoc: Integer;
     begin
         SAPIncGLDataErrorLogLoc.SetRange("G/L Data Transaction No.", SAPGLDataBufferVar."Transaction No.");
@@ -234,14 +234,14 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
 
     local procedure PostGenJnlLine(var GenJournalLineVar: Record "Gen. Journal Line"): Boolean
     var
-        TempSAPGLDataBufferLoc: Record "SAP G/L Data Buffer" temporary;
+        TempSAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer" temporary;
     begin
         exit(CODEUNIT.Run(CODEUNIT::"Gen. Jnl.-Post Batch", GenJournalLineVar))
     end;
 
-    internal procedure IgnoreErrorLog(var SAPGLDataBufferVar: Record "SAP G/L Data Buffer")
+    internal procedure IgnoreErrorLog(var SAPGLDataBufferVar: Record "HISSAP G/L Data Buffer")
     var
-        GLDataErrorLogLoc: Record "SAP Inc. G/L Data Error Log";
+        GLDataErrorLogLoc: Record "HISSAP Inc. G/L Data Error Log";
         SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
     begin
         if SAPGLDataBufferVar.Status = SAPGLDataBufferVar.Status::Error then begin

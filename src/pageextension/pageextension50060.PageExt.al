@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
 {
     // #1..42
@@ -14,12 +15,12 @@ pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
     {
         addafter("Posting Date")
         {
-            field("HISPosting Description"; "Posting Description")
+            field("HISPosting Description"; Rec."Posting Description")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISYour Reference"; "Your Reference")
+            field("HISYour Reference"; Rec."Your Reference")
             {
                 Description = 'HIS New';
             }
@@ -27,7 +28,7 @@ pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
     }
     actions
     {
-        addafter("C&ommission Entries")
+        addafter(CancelInvoice)
         {
             action("HISNew Audit")
             {
@@ -40,7 +41,7 @@ pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
                     HisMgt: Codeunit "HIS Management";
                 begin
                     // HIS140.DAKO++
-                    HisMgt.CreateAudit(2 /*Customer*/, "Sell-to Customer No.", 6 /*Posted Sales Invoice*/, "No.", '');
+                    HisMgt.CreateAudit(2 /*Customer*/, Rec."Sell-to Customer No.", 6 /*Posted Sales Invoice*/, Rec."No.", '');
                     // HIS140.DAKO--
 
                 end;
@@ -48,4 +49,6 @@ pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
         }
     }
 }
+
+#pragma implicitwith restore
 

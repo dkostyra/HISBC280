@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50041 HISpageextension50041 extends "Sales Quote Subform"
 {
     // #1..98
@@ -7,23 +8,23 @@ pageextension 50041 HISpageextension50041 extends "Sales Quote Subform"
     // ---------------------------------------------------------------
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 HIS126  2020-10-13  DAKO    KT1296       New Field "Customer Reference"
+    // 001 HIS126  2020-10-13  DAKO    KT1296       New Field "HISCustomer Reference"
     // 002 HIS     2022-11-18  DAKO                 New Field "Description 2"
     layout
     {
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
             }
-        }
-        addafter("Product Comm. Grp. Code")
-        {
-            field("HISCustomer Reference"; "Customer Reference")
+
+            field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 Description = 'HIS NEw';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

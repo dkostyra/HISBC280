@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50637 HISpageextension50637 extends "CDC Document Category Card"
 {
     // ---------------------------------------------------------------
@@ -10,15 +11,17 @@ pageextension 50637 HISpageextension50637 extends "CDC Document Category Card"
     {
         addafter(Description)
         {
-            field("HISDocument Type"; "Document Type")
+            field("HISDocument Type"; Rec."HISDocument Type")
             {
                 Description = 'KVS';
             }
-            field("HISFieldmapping for ECM"; "Fieldmapping for ECM")
+            field("HISFieldmapping for ECM"; Rec."HISFieldmapping for ECM")
             {
                 Description = 'KVS';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

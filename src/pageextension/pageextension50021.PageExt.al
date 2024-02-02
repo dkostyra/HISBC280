@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50021 HISpageextension50021 extends "Sales Order"
 {
     // #1..141
@@ -24,15 +25,15 @@ pageextension 50021 HISpageextension50021 extends "Sales Order"
     {
         addafter("VAT Bus. Posting Group")
         {
-            field("HISPost ClosingInvoice"; "Post ClosingInvoice")
+            field("HISPost ClosingInvoice"; Rec."KVSADVPost ClosingInvoice")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
         }
-        addafter(Commission)
+        addafter(ApprovalFactBox)
         {
-            part(QueryPart; HitlistByPart)
+            part(QueryPart; HISHitlistByPart)
             {
                 Caption = 'DMS-Documents';
                 Description = 'ECM';
@@ -41,7 +42,7 @@ pageextension 50021 HISpageextension50021 extends "Sales Order"
         }
         addafter(Control1905767507)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -70,117 +71,119 @@ pageextension 50021 HISpageextension50021 extends "Sales Order"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         _ECM_: Integer;
-        GeneralLib: Codeunit "General Lib";
-        [InDataSet]
+        GeneralLib: Codeunit KVSKBAGeneralLib;
+
         FilePlanActive: Boolean;
-        [InDataSet]
+
         QueryActive: Boolean;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        ShowQuoteNo := "Quote No." <> '';
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    ShowQuoteNo := "Quote No." <> '';
 
-        SetControlVisibility;
-        UpdateShipToBillToGroupVisibility;
-        WorkDescription := GetWorkDescription;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..5
+    SetControlVisibility;
+    UpdateShipToBillToGroupVisibility;
+    WorkDescription := GetWorkDescription;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..5
 
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnModifyRecord".
-
-        //trigger OnModifyRecord(): Boolean
-        //begin
-        /*
-        // START ECM001.stw
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction;
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion on "OnNextRecord".
+    //Unsupported feature: Code Insertion on "OnModifyRecord".
 
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    //trigger OnModifyRecord(): Boolean
+    //begin
+    /*
+    // START ECM001.stw
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction;
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction();
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        if UserMgt.GetSalesFilter <> '' then begin
-          FilterGroup(2);
-          SetRange("Responsibility Center",UserMgt.GetSalesFilter);
-        #4..27
-        // start zpe-002.mkl
-        IsComplianceActive := ModuleMgtZPE.IsComplianceActive;
-        // stop zpe-002.mkl
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..30
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Header",2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Header",1);
-        // STOP ECM001.stw
-        */
-        //end;
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    if UserMgt.GetSalesFilter <> '' then begin
+      FilterGroup(2);
+      SetRange("Responsibility Center",UserMgt.GetSalesFilter);
+    #4..27
+    // start zpe-002.mkl
+    IsComplianceActive := ModuleMgtZPE.IsComplianceActive;
+    // stop zpe-002.mkl
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..30
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Header",2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Header",1);
+    // STOP ECM001.stw
+    */
+    //end;
 }
+
+#pragma implicitwith restore
 

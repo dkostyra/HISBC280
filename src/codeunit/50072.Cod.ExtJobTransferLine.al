@@ -22,13 +22,13 @@ codeunit 50072 "HISExt. Job Transfer Line"
         // This Search will be made regardless of other info;
         // But so a lot of filling in job journal line does not have to be made, with many more changes
 
-        JobLedgerEntryVar."Outline Agreement No." := PSAJobPSPLineVar."Outline Agreement No.";
+        JobLedgerEntryVar."HISOutline Agreement No." := PSAJobPSPLineVar."HISOutline Agreement No.";
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 1004, 'OnAfterCopyFieldsFromZDELineToJobJnlLine', '', false, false)]
-    local procedure TransferGenProdPostGrpFromWorkPackageToJournalLine(ZDELinePar: Record "ZDE-Line"; ZDEHeaderPar: Record "ZDE-Header"; var JobJournalLineVar: Record "Job Journal Line")
+    local procedure TransferGenProdPostGrpFromWorkPackageToJournalLine(ZDELinePar: Record "KVSPSAZDE-Line"; ZDEHeaderPar: Record "KVSPSAZDE-Header"; var JobJournalLineVar: Record "Job Journal Line")
     var
-        WorkPackage: Record "Work Package";
+        WorkPackage: Record "KVSPSAWork Package";
     begin
         // HIS.DAKO++
 

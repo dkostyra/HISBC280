@@ -1,4 +1,5 @@
-pageextension 50258 HISpageextension50258 extends "Work Package"
+#pragma implicitwith disable
+pageextension 50258 HISpageextension50258 extends "KVSPSAWork Package"
 {
     // #1..17
     // 
@@ -18,42 +19,42 @@ pageextension 50258 HISpageextension50258 extends "Work Package"
     // HIS.DAKO  2023-10-31  New Fields Hierarchy 1/2
     layout
     {
-        addafter("No Transfer To TempVision")
+        addafter(General)
         {
-            field("HISGen. Prod. Posting Group"; "Gen. Prod. Posting Group")
+            field("HISGen. Prod. Posting Group"; Rec."HISGen. Prod. Posting Group")
             {
             }
-        }
-        addafter(HOAI)
-        {
+
             group("Hörmann")
             {
                 Caption = 'Hörmann';
-                field("HISAdd. Order No. Text"; "Add. Order No. Text")
+                field("HISAdd. Order No. Text"; Rec."HISAdd. Order No. Text")
                 {
                     Description = 'KVS New';
                 }
-                field("HISDiffer. Budget Calculation"; "Differ. Budget Calculation")
+                field("HISDiffer. Budget Calculation"; Rec."HISDiffer. Budget Calculation")
                 {
                     Description = 'KVS New';
                 }
-                field("HISCheck Usage On Closing Invoice"; "Check Usage On Closing Invoice")
+                field("HISCheck Usage On Closing Invoice"; Rec."HISCheck Usage On Closing Invoice")
                 {
                     Description = 'KVS New';
                 }
-                field("HISEffort Range Code"; "Effort Range Code")
+                field("HISEffort Range Code"; Rec."HISEffort Range Code")
                 {
                     Description = 'KVS New';
                 }
-                field(HISAddendum; Addendum)
+                field(HISAddendum; Rec.HISAddendum)
                 {
                     Description = 'KVS New';
                 }
-                field("HISWork Status"; "Work Status") { }
-                field("HISHierarchy 1"; "Hierarchy 1") { }
-                field("HISHierarchy 2"; "Hierarchy 2") { }
+                field("HISWork Status"; Rec."HISWork Status") { }
+                field("HISHierarchy 1"; Rec."HISHierarchy 1") { }
+                field("HISHierarchy 2"; Rec."HISHierarchy 2") { }
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

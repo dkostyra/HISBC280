@@ -287,7 +287,7 @@ page 50103 "HISHR Job Activities"
         SetFilter("Date Filter3", '<%1', LastMonthStart);
 
         UserSetup.Get(UserId);
-        SetFilter("Resource Filter", UserSetup."Resource No.");
+        SetFilter("Resource Filter", UserSetup."KVSPSAResource No.");
     end;
 
     var

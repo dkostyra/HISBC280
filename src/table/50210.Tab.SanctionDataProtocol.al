@@ -8,8 +8,8 @@ table 50210 "HISSanction Data Protocol"
     // 000 2021-11-11  stw     209          Created
 
     Caption = 'Sanction Data Protocol';
-    DrillDownPageID = "Sanction Data Protocol";
-    LookupPageID = "Sanction Data Protocol";
+    DrillDownPageID = "HISSanction Data Protocol";
+    LookupPageID = "HISSanction Data Protocol";
 
     fields
     {
@@ -82,7 +82,7 @@ table 50210 "HISSanction Data Protocol"
         field(21; "Release Reason"; Text[100])
         {
             Caption = 'Release Reason';
-            TableRelation = "Release Reason".Description;
+            TableRelation = "HISRelease Reason".Description;
             ValidateTableRelation = false;
 
             trigger OnValidate()
@@ -195,7 +195,7 @@ table 50210 "HISSanction Data Protocol"
                 end;
                 if Confirm(C_ReleaseCurrRecConf, false) then begin
                     UserSetupLoc.Get(UserId);
-                    UserSetupLoc.TestField("Compliance Officer", true);
+                    UserSetupLoc.TestField("HISCompliance Officer", true);
                     ZerberusSanctionCheckMgtLoc.ReleaseRecordFromLog(Rec);
                     "Release given by" := UserId;
                     "Release given on/at" := CurrentDateTime;
@@ -329,7 +329,7 @@ table 50210 "HISSanction Data Protocol"
     local procedure DownloadResponse()
     var
         FileMgtLoc: Codeunit "File Management";
-        SanctionDataProtocolLoc: Record "Sanction Data Protocol";
+        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         TempBlobLoc: Record TempBlob temporary;
         FileNameLoc: Text;
     begin

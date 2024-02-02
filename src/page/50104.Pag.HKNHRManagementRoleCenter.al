@@ -1,3 +1,5 @@
+/*
+// ToDo : Role Center HR Management KN
 page 50104 "HKN HR Management Role Center"
 {
     // ---------------------------------------------------------------
@@ -50,3 +52,4 @@ page 50104 "HKN HR Management Role Center"
     }
 }
 
+*/

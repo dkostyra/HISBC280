@@ -39,7 +39,7 @@ codeunit 50109 "HISExt. Prod. Order Component"
 
     local procedure CalcTotalWeight(var Rec: Record "Prod. Order Component")
     begin
-        Rec."Total Net Weight" := Rec.Weight * Rec."Quantity per";
+        Rec."HISTotal Net Weight" := Rec.Weight * Rec."Quantity per";
     end;
 }
 

@@ -2,7 +2,7 @@ page 50029 "HISEquipment Test Types"
 {
     Caption = 'Equipment Test Types';
     PageType = List;
-    SourceTable = "Equipment Test Type";
+    SourceTable = "HISEquipment Test Type";
 
     layout
     {

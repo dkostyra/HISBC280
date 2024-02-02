@@ -96,10 +96,10 @@ pageextension 50195 HISpageextension50195 extends "Time Sheet PSA"
             part("FilePlan Line"; "FilePlan Line")
             {
                 Caption = 'DMS FilePlan';
-                SubPageLink = Template = CONST ('TextField1,IntField1'),
-                              "Table Id" = CONST (951),
-                              TextField1 = FIELD ("Time Sheet No."),
-                              IntField1 = FIELD ("Line No.");
+                SubPageLink = Template = CONST('TextField1,IntField1'),
+                              "Table Id" = CONST(951),
+                              TextField1 = FIELD("Time Sheet No."),
+                              IntField1 = FIELD("Line No.");
                 Visible = FilePlanActive;
             }
         }
@@ -152,85 +152,85 @@ pageextension 50195 HISpageextension50195 extends "Time Sheet PSA"
 
     var
         _ECMGlobal_: Integer;
-        GeneralLib: Codeunit "ECM Management";
-        ECMBridge: Codeunit ECMBridge;
+        GeneralLib: Codeunit "HISECM Management";
+        ECMBridge: Codeunit HISECMBridge;
         FilePlanActive: Boolean;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        OnAfterGetCurrRecord;
-        // Start psa01.dde
-        CalcFields("Resource No.");
-        // Stop psa01.dde
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..4
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    OnAfterGetCurrRecord;
+    // Start psa01.dde
+    CalcFields("Resource No.");
+    // Stop psa01.dde
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..4
 
-        // Start KVS004
-        if FilePlanActive then begin
-          CurrPage."FilePlan Line".PAGE.InitECMBridge('Time Sheet Line','',0,0,true,CurrPage.ObjectId);
-        end;
-        // Stop KVS004
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnDeleteRecord".
-
-        //trigger OnDeleteRecord(): Boolean
-        //begin
-        /*
-        // Start KVS005
-        // Start KVS008.mfe
-        if CurrentClientType = CLIENTTYPE::Windows then
-          EcmRemoveJobNoFromDocs("Job No.","Time Sheet No.");
-        // EcmRemoveJobNoFromDocs("Job No.","Time Sheet No.");
-        // Stop KVS008.mfe
-        exit(true);
-        // Stop KVS005
-        */
-        //end;
+    // Start KVS004
+    if FilePlanActive then begin
+      CurrPage."FilePlan Line".PAGE.InitECMBridge('Time Sheet Line','',0,0,true,CurrPage.ObjectId);
+    end;
+    // Stop KVS004
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnDeleteRecord".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        if "Time Sheet No." <> '' then
-          CurrTimeSheetNo := "Time Sheet No."
-        else
-        #4..14
-        // start psa020.dm
-        InitProgressFields;
-        // stop psa020.dm
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..17
+    //trigger OnDeleteRecord(): Boolean
+    //begin
+    /*
+    // Start KVS005
+    // Start KVS008.mfe
+    if CurrentClientType = CLIENTTYPE::Windows then
+      EcmRemoveJobNoFromDocs("Job No.","Time Sheet No.");
+    // EcmRemoveJobNoFromDocs("Job No.","Time Sheet No.");
+    // Stop KVS008.mfe
+    exit(true);
+    // Stop KVS005
+    */
+    //end;
 
-        // START KVS001.stw
-        TimeSheetHeader.CalcFields("Resource Name");
-        // STOP KVS001.stw
 
-        // Start KVS004 + KVS008.mfe
-        if CurrentClientType = CLIENTTYPE::Windows then
-          FilePlanActive := GeneralLib.ECMActive(DATABASE::"Time Sheet Line",2);
-        // FilePlanActive := GeneralLib.ECMActive(DATABASE::"Time Sheet Line",2);
-        // Stop KVS004 + KVS008.mfe
-        */
-        //end;
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    if "Time Sheet No." <> '' then
+      CurrTimeSheetNo := "Time Sheet No."
+    else
+    #4..14
+    // start psa020.dm
+    InitProgressFields;
+    // stop psa020.dm
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..17
+
+    // START KVS001.stw
+    TimeSheetHeader.CalcFields("Resource Name");
+    // STOP KVS001.stw
+
+    // Start KVS004 + KVS008.mfe
+    if CurrentClientType = CLIENTTYPE::Windows then
+      FilePlanActive := GeneralLib.ECMActive(DATABASE::"Time Sheet Line",2);
+    // FilePlanActive := GeneralLib.ECMActive(DATABASE::"Time Sheet Line",2);
+    // Stop KVS004 + KVS008.mfe
+    */
+    //end;
 
     local procedure _ECM_()
     begin
@@ -238,7 +238,7 @@ pageextension 50195 HISpageextension50195 extends "Time Sheet PSA"
 
     local procedure EcmAddJobNoToDocs(JobNoPar: Code[20]; TimeSheetNrPar: Code[20]): Boolean
     var
-        ECMBridgeLoc: Codeunit ECMBridge;
+        ECMBridgeLoc: Codeunit HISECMBridge;
         [RunOnClient]
         QueryLoc: DotNet Query;
         ParameterBuilderLoc: DotNet ParameterBuilder;
@@ -341,7 +341,7 @@ pageextension 50195 HISpageextension50195 extends "Time Sheet PSA"
         ERROR002: Label 'Error while updating the document.';
         ERROR003: Label 'No connection to ECMBridge';
         ERROR004: Label 'Missing parameter while calling function EcmAddGuaranteeNoToDocs';
-        ECMBridgeLoc: Codeunit ECMBridge;
+        ECMBridgeLoc: Codeunit HISECMBridge;
         [RunOnClient]
         QueryLoc: DotNet Query;
         ParameterBuilderLoc: DotNet ParameterBuilder;

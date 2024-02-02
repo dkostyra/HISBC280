@@ -9,7 +9,7 @@ codeunit 50082 "HISRun Update Job Item Cost"
         Job: Record Job;
     begin
         Job.SetRange(Blocked, Job.Blocked::" ");
-        Job.SetRange("Closing Invoice created", false);
+        Job.SetRange("KVSPSAClosing Invoice created", false);
         Job.SetRange(Status, Job.Status::Open);
         rp_UpdJobItemCost.UseRequestPage(false);
         rp_UpdJobItemCost.SetProperties(true);

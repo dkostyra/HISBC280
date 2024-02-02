@@ -14,7 +14,7 @@ codeunit 50107 "HISExt. Job Journal Line"
     end;
 
     var
-        AdditionMgt: Codeunit "Addition Mgt.";
+        AdditionMgt: Codeunit "HISAddition Mgt.";
 
     [EventSubscriber(ObjectType::Table, 210, 'OnAfterValidateEvent', 'Job No.', false, false)]
     local procedure UpdateUnitCostWithAdditionalRatesAfterValidateJobNo(var Rec: Record "Job Journal Line"; var xRec: Record "Job Journal Line"; CurrFieldNo: Integer)

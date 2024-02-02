@@ -21,7 +21,7 @@ table 50204 "Incoming HR Cockpit Data Line"
         {
             Caption = 'Incoming Accounting Unit';
             Editable = false;
-            TableRelation = "SAP Interface Setup"."Accounting Unit";
+            TableRelation = "HISSAP Interface Setup"."Accounting Unit";
             ValidateTableRelation = false;
         }
         field(3; "Line No."; Integer)
@@ -59,7 +59,7 @@ table 50204 "Incoming HR Cockpit Data Line"
         {
             Caption = 'County';
             Editable = false;
-            TableRelation = "Calendar Code Setup"."SAP Region Code";
+            TableRelation = "KVSPSACalendar Code Setup"."HISSAP Region Code";
             ValidateTableRelation = false;
         }
         field(14; Sex; Option)
@@ -210,7 +210,7 @@ table 50204 "Incoming HR Cockpit Data Line"
     end;
 
     var
-        HRCockpit: Record "HR Cockpit";
+        HRCockpit: Record "KVSPSAHR Cockpit";
         ShortcutDimCode: array[1] of Code[10];
 }
 

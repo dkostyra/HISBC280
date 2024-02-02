@@ -1,3 +1,5 @@
+/*
+// ToDo : Job Control 2 Excel
 report 50019 "HISJob Control 2 Excel"
 {
     // ---------------------------------------------------------------
@@ -44,8 +46,8 @@ report 50019 "HISJob Control 2 Excel"
                 EffortTypeTravelCostBuffer.DeleteAll(false);
 
                 // Auftragseingang
-                OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 0 /*Base*/, DateFilter);
-                AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 1/*Addendum*/, DateFilter);
+                OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 0 /Base/, DateFilter);
+                AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 1/Addendum/, DateFilter);
 
                 // Kenngrößen
                 // - Plan
@@ -395,7 +397,7 @@ report 50019 "HISJob Control 2 Excel"
         Row: Integer;
         RecNo: Integer;
         TotalRecNo: Integer;
-        JobForecastHeader: Record "Job Forecast Header";
+        JobForecastHeader: Record "KVSPSAJob Forecast Header";
         OutlineAgreementSetup: Record "Outline Agreement Setup";
         AccSchedManagement: Codeunit JobAccSchedManagement;
         JobStatisticMgt: Codeunit "Job Statistic Mgt.";
@@ -773,7 +775,7 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure CalcForeCastByEffortType(EffortTypePar: Record "Effort Type"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
     var
-        JobForecastDetailLineLoc: Record "Job Forecast Detail Line";
+        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
     begin
         QtyVar := 0;
         UnitCostVar := 0;
@@ -1260,7 +1262,7 @@ report 50019 "HISJob Control 2 Excel"
         rPurchLine.SetFilter("Outstanding Qty. (Base)", '<>%1', 0);
         rPurchLine.SetFilter(Type, '<>%1', 0);
         rPurchLine.CalcSums("Outst. Amt. w. OH Lvl 2 (LCY)");
-        exit(rPurchLine."Outst. Amt. w. OH Lvl 2 (LCY)");
+        exit(rPurchLine."HISOutst. Amt. w. OH Lvl 2 (LCY)");
     end;
 
     local procedure EnterCell2(RowNo: Integer; ColumnNo: Integer; CellValue: Text[250]; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
@@ -1308,3 +1310,4 @@ report 50019 "HISJob Control 2 Excel"
     end;
 }
 
+*/

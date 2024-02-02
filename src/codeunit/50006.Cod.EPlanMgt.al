@@ -11,8 +11,8 @@ codeunit 50006 "HISEPlan Mgt"
     end;
 
     var
-        XMLInStream: InStream;
-        TempBlob: Record TempBlob temporary;
+        //XMLInStream: InStream;
+        //TempBlob: Record TempBlob temporary;
         CurrAttrib: Integer;
         rEPlan: Record "HISEPlan Item Im-/Export";
         rEPlanBOM: Record "HISEPlan BOM Import";
@@ -26,8 +26,8 @@ codeunit 50006 "HISEPlan Mgt"
         CurrFileName: Text[250];
         ConfTemplMgt: Codeunit "Config. Template Management";
         ConfTemplHeader: Record "Config. Template Header";
-        txtItemModified: Label 'Item %1 modified.';
-        txtBOMModified: Label 'BOM %1 modified.';
+        //txtItemModified: Label 'Item %1 modified.';
+        //txtBOMModified: Label 'BOM %1 modified.';
         CurrMainName: Text[250];
         CurrGroupName: Text[250];
         CurrGroupAmount: Decimal;
@@ -46,8 +46,8 @@ codeunit 50006 "HISEPlan Mgt"
     var
         rItem: Record Item;
         FileName: Text[250];
-        xmlWriter: DotNet XmlTextWriter;
-        EncodingText: DotNet Encoding;
+        //xmlWriter: DotNet XmlTextWriter;
+        //EncodingText: DotNet Encoding;
         rEplanImEx: Record "HISEPlan Item Im-/Export";
         rVendor: Record Vendor;
         rItemTrans: Record "Item Translation";
@@ -95,8 +95,8 @@ codeunit 50006 "HISEPlan Mgt"
     var
         rItem: Record Item;
         FileName: Text[250];
-        xmlWriter: DotNet XmlTextWriter;
-        EncodingText: DotNet Encoding;
+        //xmlWriter: DotNet XmlTextWriter;
+        //EncodingText: DotNet Encoding;
         rEplanImEx: Record "HISEPlan Item Im-/Export";
         rVendor: Record Vendor;
         rLog: Record "HISEPlan Log";
@@ -154,36 +154,70 @@ codeunit 50006 "HISEPlan Mgt"
     procedure WriteEplanXmlFile(pFilename: Text[150])
     var
         FileName: Text[250];
-        xmlWriter: DotNet XmlTextWriter;
-        EncodingText: DotNet Encoding;
+        // xmlWriter: DotNet XmlTextWriter;
+        // EncodingText: DotNet Encoding;
         rEplanImEx: Record "HISEPlan Item Im-/Export";
         rVendor: Record Vendor;
+        XMLDoc: XMLDocument;
+        XMLDec: XMLDeclaration;
+        XMLAttrib: XmlAttribute;
+        XMLTxt: XMLText;
+        RootNode: XMLElement;
+        ParentNode: XMLElement;
+        ChildNode: XMLElement;
+        InS: Instream;
+        OutS: OutStream;
+        TmpBlob: Codeunit "Temp Blob";
+        ReadTxt: Text;
+        WriteTxt: Text;
     begin
         rEplanImEx.Reset;
         rEplanImEx.SetRange(Direction, rEplanImEx.Direction::Export);
         rEplanImEx.SetRange(Treated, false);
         if rEplanImEx.FindSet then begin
-            if pFilename = '' then
-                pFilename := 'C:\Users\HIADKADM\Desktop\EPlan\Request2.xml';
+            // if pFilename = '' then
+            //     pFilename := 'C:\Users\HIADKADM\Desktop\EPlan\Request2.xml';
+
             CurrFileName := pFilename;
-            if IsNull(xmlWriter) then
-                xmlWriter := xmlWriter.XmlTextWriter(pFilename, EncodingText.Unicode);
-            xmlWriter.Formatting(1);
-            xmlWriter.WriteStartDocument();
-            xmlWriter.WriteStartElement('Parts', '');
+            // if IsNull(xmlWriter) then
+            //     xmlWriter := xmlWriter.XmlTextWriter(pFilename, EncodingText.Unicode);
+            XMLDoc := xmlDocument.Create();
+            XMLDec := XmlDeclaration.Create('1.0', 'UTF-16', '');
+            XMLDoc.SetDeclaration(XMLDec);
+            RootNode := XMLElement.Create('Parts');
+            XMLDoc.Add(RootNode);
+            // xmlWriter.Formatting(1);
+            // xmlWriter.WriteStartDocument();
+            // xmlWriter.WriteStartElement('Parts', '');
+
             repeat
-                xmlWriter.WriteStartElement('Part', '');
-                xmlWriter.WriteStartElement('Properties', '');
+                ChildNode := XmlElement.Create('Part');
+                RootNode.Add(ChildNode);
+                ParentNode := ChildNode;
+                ChildNode := XMLElement.Create('Properties');
+                ParentNode.Add(ChildNode);
+                ParentNode := ChildNode;
 
-                xmlWriter.WriteStartElement('PartProperty', '');
-                xmlWriter.WriteAttributeString('PropertyIndex', '1');
-                xmlWriter.WriteString(MapExportValue(rEplanImEx."EPlan No.", rEplanImEx.FieldNo("EPlan No.")));
-                xmlWriter.WriteEndElement;
+                ChildNode := XmlElement.Create('PartProperty');
+                ChildNode.SetAttribute('PropertyIndex', '1');
+                XMLTxt := XMLText.Create(MapExportValue(rEplanImEx."EPlan No.", rEplanImEx.FieldNo("EPlan No.")));
+                ChildNode.Add(XMLTxt);
+                ParentNode.Add(ChildNode);
 
-                xmlWriter.WriteStartElement('PartProperty', '');
-                xmlWriter.WriteAttributeString('PropertyIndex', '2');
-                xmlWriter.WriteString(MapExportValue(rEplanImEx."Item No.", rEplanImEx.FieldNo("Item No.")));
-                xmlWriter.WriteEndElement;
+                ChildNode := XmlElement.Create('PartProperty');
+                ChildNode.SetAttribute('PropertyIndex', '2');
+                XMLTxt := XMLText.Create(MapExportValue(rEplanImEx."Item No.", rEplanImEx.FieldNo("Item No.")));
+                ChildNode.Add(XMLTxt);
+                ParentNode.Add(ChildNode);
+                // xmlWriter.WriteStartElement('PartProperty', '');
+                // xmlWriter.WriteAttributeString('PropertyIndex', '1');
+                // xmlWriter.WriteString(MapExportValue(rEplanImEx."EPlan No.", rEplanImEx.FieldNo("EPlan No.")));
+                // xmlWriter.WriteEndElement;
+
+                // xmlWriter.WriteStartElement('PartProperty', '');
+                // xmlWriter.WriteAttributeString('PropertyIndex', '2');
+                // xmlWriter.WriteString(MapExportValue(rEplanImEx."Item No.", rEplanImEx.FieldNo("Item No.")));
+                // xmlWriter.WriteEndElement;
 
                 //xmlWriter.WriteStartElement('PartProperty','');
                 //xmlWriter.WriteAttributeString('PropertyIndex','3');
@@ -194,51 +228,74 @@ codeunit 50006 "HISEPlan Mgt"
                 //xmlWriter.WriteAttributeString('PropertyIndex','4');
                 //xmlWriter.WriteString(MapExportValue(rEplanImEx."Description 2",rEplanImEx.FIELDNO("Description 2")));
                 //xmlWriter.WriteEndElement;
-
-                xmlWriter.WriteStartElement('PartProperty', '');
-                xmlWriter.WriteAttributeString('PropertyIndex', '13');
+                ChildNode := XmlElement.Create('PartProperty');
+                ChildNode.SetAttribute('PropertyIndex', '13');
                 if rEplanImEx.Blocked then
-                    xmlWriter.WriteString('1')
+                    XMLTxt := XMLText.Create('1')
                 else
-                    xmlWriter.WriteString('0');
-                xmlWriter.WriteEndElement;
+                    XMLTxt := XMLText.Create('0');
+                ChildNode.Add(XMLTxt);
+                ParentNode.Add(ChildNode);
 
-                xmlWriter.WriteEndElement;
-                xmlWriter.WriteEndElement;
+                // xmlWriter.WriteStartElement('PartProperty', '');
+                // xmlWriter.WriteAttributeString('PropertyIndex', '13');
+                // if rEplanImEx.Blocked then
+                //     xmlWriter.WriteString('1')
+                // else
+                //     xmlWriter.WriteString('0');
+                // xmlWriter.WriteEndElement;
+
+                // xmlWriter.WriteEndElement;
+                // xmlWriter.WriteEndElement;
                 InsertLog(2, rEplanImEx."Item No.", CopyStr(CurrFileName, 1, 250), 0, rEplanImEx."EPlan No.", '', false);
                 rEplanImEx.Treated := true;
                 rEplanImEx.Modify;
             until rEplanImEx.Next = 0;
-            xmlWriter.WriteEndElement;
-            xmlWriter.WriteEndDocument;
-            xmlWriter.Close;
+            // xmlWriter.WriteEndElement;
+            // xmlWriter.WriteEndDocument;
+            // xmlWriter.Close;
+            TmpBlob.Createinstream(InS);
+            TmpBlob.CreateOutStream(OutS);
+            XMLDoc.WriteTo(OutS);
+            OutS.WriteText(WriteTxt);
+            InS.ReadText(WriteTxt);
+            DownloadFromStream(InS, '', '', '', pFilename);
+
+
         end;
     end;
 
     procedure ImportEPlanItemXMLFile(pFilename: Text[150])
     var
-        ItemXMLFile: File;
+        // ItemXMLFile: File;
+        // InStream: InStream;
+        // XMLDomDoc: Automation;
+        // //XMLDomDocDN: DotNet XmlDocument;
+        // XMLDomDocDN: XmlDocument;
+        // XMLNodeList: Automation;
+        // XMLNodeListDN: DotNet XmlNodeList;
+        // XMLNodeList2: Automation;
+        // XMLNodeList2DN: DotNet XmlNodeList;
+        // XMLNodeList3: Automation;
+        // XMLNodeList3DN: DotNet XmlNodeList;
+        // i: Integer;
+        // j: Integer;
+        // XMLDomElem: Automation;
+        // XMLDomElemDN: DotNet XmlElement;
+        // XMLDomElem2: Automation;
+        // XMLDomElem2DN: DotNet XmlElement;
+        // XMLDomElem3: Automation;
+        // XMLDomElem3DN: DotNet XmlElement;
+        // XMLNodeDN: DotNet XmlNode;
+        // txtOut1: Text[100];
+        // txtOut2: Text[100];
+        // XMLReaderDN: DotNet XmlReader;
         InStream: InStream;
-        XMLDomDoc: Automation;
-        XMLDomDocDN: DotNet XmlDocument;
-        XMLNodeList: Automation;
-        XMLNodeListDN: DotNet XmlNodeList;
-        XMLNodeList2: Automation;
-        XMLNodeList2DN: DotNet XmlNodeList;
-        XMLNodeList3: Automation;
-        XMLNodeList3DN: DotNet XmlNodeList;
-        i: Integer;
-        j: Integer;
-        XMLDomElem: Automation;
-        XMLDomElemDN: DotNet XmlElement;
-        XMLDomElem2: Automation;
-        XMLDomElem2DN: DotNet XmlElement;
-        XMLDomElem3: Automation;
-        XMLDomElem3DN: DotNet XmlElement;
-        XMLNodeDN: DotNet XmlNode;
-        txtOut1: Text[100];
-        txtOut2: Text[100];
-        XMLReaderDN: DotNet XmlReader;
+        XMLDoc: XmlDocument;
+        Root: XMLElement;
+        Records: XmlNodeList;
+        Node: XMLNode;
+        e: XMLElement;
     begin
         rEPlan.SetRange(rEPlan.Direction, rEPlan.Direction::Import);
         rEPlan.SetRange(Treated, true);
@@ -253,52 +310,66 @@ codeunit 50006 "HISEPlan Mgt"
             NextEplanNo := rEPlan."Entry No."
         else
             NextEplanNo := 0;
-        XMLDomDocDN := XMLDomDocDN.XmlDocument;
-        if pFilename = '' then
-            CurrFileName := 'C:\Users\HIADKADM\Desktop\EPlan\Artikel.xml'
-        else
-            CurrFileName := pFilename;
-        if GuiAllowed then
-            f.Open('Reading xml File ########1#');
-        XMLDomDocDN.Load(CurrFileName);
-        XMLNodeListDN := XMLDomDocDN.ChildNodes;
-        //MESSAGE(FORMAT(XMLNodeListDN.Count));
-        for i := 0 to XMLNodeListDN.Count - 1 do begin
+        //XMLDomDocDN := XMLDomDocDN.XmlDocument;
+        // if pFilename = '' then
+        //     CurrFileName := 'C:\Users\HIADKADM\Desktop\EPlan\Artikel.xml'
+        // else
+        //     CurrFileName := pFilename;
+        // if GuiAllowed then
+        //f.Open('Reading xml File ########1#');
+        IF UploadIntoStream('Upload XML Document', '', '', pFileName, InStream) then
+            if XmlDocument.ReadFrom(InStream, XMLDoc) then begin
+                XMLDoc.GetRoot(Root);
+                Records := Root.GetChildElements();
+                foreach Node in Records do begin
+                    e := node.AsXmlElement();
+                    ReadChildNode(Node);
+                end;
+                CheckItems;
+            end;
 
-            XMLNodeDN := XMLNodeListDN.Item(i);
-            if GuiAllowed then
-                f.Update(1, XMLNodeDN);
-            ReadChildNode(XMLNodeDN);
-        end;
-        if GuiAllowed then
-            f.Close;
-        CheckItems;
+        // XMLNodeListDN := XMLDomDocDN.ChildNodes;
+        // //MESSAGE(FORMAT(XMLNodeListDN.Count));
+        // for i := 0 to XMLNodeListDN.Count - 1 do begin
+
+        //     XMLNodeDN := XMLNodeListDN.Item(i);
+        //     if GuiAllowed then
+        //         f.Update(1, XMLNodeDN);
+        //     ReadChildNode(XMLNodeDN);
+        // end;
+        // if GuiAllowed then
+        //     f.Close;
+
     end;
 
     procedure ImportEPlanItemBOMFile(pFilename: Text[150])
     var
         ItemXMLFile: File;
         InStream: InStream;
-        XMLDomDoc: Automation;
-        XMLDomDocDN: DotNet XmlDocument;
-        XMLNodeList: Automation;
-        XMLNodeListDN: DotNet XmlNodeList;
-        XMLNodeList2: Automation;
-        XMLNodeList2DN: DotNet XmlNodeList;
-        XMLNodeList3: Automation;
-        XMLNodeList3DN: DotNet XmlNodeList;
-        i: Integer;
-        j: Integer;
-        XMLDomElem: Automation;
-        XMLDomElemDN: DotNet XmlElement;
-        XMLDomElem2: Automation;
-        XMLDomElem2DN: DotNet XmlElement;
-        XMLDomElem3: Automation;
-        XMLDomElem3DN: DotNet XmlElement;
-        XMLNodeDN: DotNet XmlNode;
-        txtOut1: Text[100];
-        txtOut2: Text[100];
-        XMLReaderDN: DotNet XmlReader;
+        //XMLDomDoc: Automation;
+        XMLDoc: XmlDocument;
+        //XMLNodeList: Automation;
+        //XMLNodeListDN: XmlNodeList;
+        //XMLNodeList2: Automation;
+        //XMLNodeList2DN: XmlNodeList;
+        //XMLNodeList3: Automation;
+        //XMLNodeList3DN: XmlNodeList;
+        //i: Integer;
+        //j: Integer;
+        //XMLDomElem: Automation;
+        //XMLDomElemDN:  XmlElement;
+        //XMLDomElem2: Automation;
+        //XMLDomElem2DN: XmlElement;
+        //XMLDomElem3: Automation;
+        //XMLDomElem3DN:  XmlElement;
+        //XMLNodeDN:  XmlNode;
+        //txtOut1: Text[100];
+        //txtOut2: Text[100];
+        Root: XMLElement;
+        e: XMLElement;
+        Records: XmlNodeList;
+        Node: xmlNode;
+    //XMLReaderDN: DotNet XmlReader;
     begin
         rEPlanBOM.SetRange(rEPlanBOM.Direction, rEPlanBOM.Direction::Import);
         rEPlanBOM.SetRange(Treated, true);
@@ -314,227 +385,295 @@ codeunit 50006 "HISEPlan Mgt"
             NextEplanNo := rEPlanBOM."Entry No."
         else
             NextEplanNo := 0;
-        XMLDomDocDN := XMLDomDocDN.XmlDocument;
-        if pFilename = '' then
-            //CurrFileName := 'C:\Users\HIADKADM\Desktop\EPlan\new eplan files\2.8_202764_BUK_FT01_RI.xml'
-            Error('')
-        else
-            CurrFileName := pFilename;
-        if GuiAllowed then
-            f.Open('Reading xml File ########1#');
-        XMLDomDocDN.Load(CurrFileName);
-        XMLNodeListDN := XMLDomDocDN.ChildNodes;
-        //MESSAGE(FORMAT(XMLNodeListDN.Count));
-        for i := 0 to XMLNodeListDN.Count - 1 do begin
+        //XMLDomDocDN := XMLDomDocDN.XmlDocument;
+        // if pFilename = '' then
+        //     //CurrFileName := 'C:\Users\HIADKADM\Desktop\EPlan\new eplan files\2.8_202764_BUK_FT01_RI.xml'
+        //     Error('No Filename')
+        // else
+        //     CurrFileName := pFilename;
 
-            XMLNodeDN := XMLNodeListDN.Item(i);
-            if GuiAllowed then
-                f.Update(1, XMLNodeDN);
-            ReadBOMChildNode(XMLNodeDN);
-        end;
+        IF UploadIntoStream('Upload XML Document', '', '', pFileName, InStream) then
+            if XmlDocument.ReadFrom(InStream, XMLDoc) then begin
+                XMLDoc.GetRoot(Root);
+                Records := Root.GetChildElements();
+                foreach Node in Records do begin
+                    e := node.AsXmlElement();
+                    ReadBOMChildNode(Node);
+                end;
+            end;
+
+
+        // if GuiAllowed then
+        //     f.Open('Reading xml File ########1#');
+        // XMLDomDocDN.Load(CurrFileName);
+        // XMLNodeListDN := XMLDomDocDN.ChildNodes;
+        // //MESSAGE(FORMAT(XMLNodeListDN.Count));
+        // for i := 0 to XMLNodeListDN.Count - 1 do begin
+
+        //     XMLNodeDN := XMLNodeListDN.Item(i);
+        //     if GuiAllowed then
+        //         f.Update(1, XMLNodeDN);
+        //     ReadBOMChildNode(XMLNodeDN);
+        // end;
         InsertLog(3, '', CopyStr(CurrFileName, 1, 250), 0, rEPlanBOM.ExternalMainName, 'BOM eingelesen.', true);
-        if GuiAllowed then
-            f.Close;
+        // if GuiAllowed then
+        //     f.Close;
         //CheckItems;
     end;
 
-    local procedure ReadChildNode(CurrXMLNode: DotNet XmlNode)
+    local procedure ReadChildNode(CurrXMLNode: XmlNode)
     var
-        TempXMLNodeList: DotNet XmlNodeList;
-        TempXMLAttribList: DotNet XmlAttributeCollection;
+        TempXMLNodeList: XmlNodeList;
+        //DotNet XmlNodeList;
+        TempXMLAttribList: XmlAttributeCollection;
+        //DotNet XmlAttributeCollection;
         j: Integer;
         k: Integer;
-        CurrXMLNode1: DotNet XmlNode;
+        CurrXMLNode1: XmlNode;
+        XMLNode1: XMLNode;
+        XMLAttrib: XMLAttribute;
+        //DotNet XmlNode;
         CurrElementName: Text[50];
+        e: XMLElement;
     begin
+        e := CurrXMLNode.AsXmlElement();
         CurrXMLNode1 := CurrXMLNode;
-        case Format(CurrXMLNode1.NodeType) of
-            'Element':
+        If CurrXMLNode1.IsXmlElement then
+        // case Format(CurrXMLNode1.NodeType) of
+        //     'Element':
                 begin
-                    CurrElementName := CurrXMLNode1.Name;
-                    if CurrElementName = 'Properties' then begin
-                        NextEplanNo += 1;
-                        rEPlan.Init;
-                        rEPlan."Entry No." := NextEplanNo;
-                        rEPlan.Direction := rEPlan.Direction::Import;
-                        rEPlan.Treated := false;
-                        rEPlan.Insert(true);
-                        GlobalEntryNo := rEPlan."Entry No.";
+            CurrElementName := e.Name; //CurrXMLNode1.Name;
+            if CurrElementName = 'Properties' then begin
+                NextEplanNo += 1;
+                rEPlan.Init;
+                rEPlan."Entry No." := NextEplanNo;
+                rEPlan.Direction := rEPlan.Direction::Import;
+                rEPlan.Treated := false;
+                rEPlan.Insert(true);
+                GlobalEntryNo := rEPlan."Entry No.";
+            end;
+            // TempXMLAttribList := CurrXMLElement.Attributes();  //CurrXMLNode1.Attributes;
+            // for k := 0 to TempXMLAttribList.Count - 1 do begin
+            //     //ReadChildNode(TempXMLAttribList.Item(k));
+
+            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
+            // end;
+            // TempXMLNodeList := CurrXMLElement.GetChildNodes(); //CurrXMLNode1.ChildNodes;
+            // for j := 0 to TempXMLNodeList.Count - 1 do BEGIN
+
+            //     //ReadChildNode(TempXMLNodeList.Item(j));
+            //     TempXMLNodeList.Get(j,CurrXMLNode1);
+            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
+            // end;
+            TempXMLAttribList := e.Attributes;
+            // for k := 0 to TempXMLAttribList.Count - 1 do
+            //     // ReadChildNode(TempXMLAttribList.Item(k));
+            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
+            foreach XMLAttrib in TempXMLAttribList do begin
+                CurrXMLNode1 := XMLAttrib.AsXmlNode();
+                ReadChildNode(CurrXMLNode1);
+            end;
+            TempXMLNodeList := e.GetChildNodes;
+            foreach XMLNode1 in TempXMLNodeList do begin
+                ReadChildNode(XMLNode1);
+            end;
+        end;
+        // Attribute':
+        IF CurrXMLNode1.IsXmlAttribute then begin
+            Evaluate(CurrAttrib, CurrXMLNode1.AsXmlElement().InnerText);
+        end;
+        //'Text':
+        If CurrXMLNode1.IsXmlText then begin
+            case CurrAttrib of
+                1:
+                    begin
+                        rEPlan."EPlan No." := CurrXMLNode1.AsXmlElement().InnerText;
+                        //InsertLog(1,rEPlan."Item No.",COPYSTR(CurrFileName,1,250),0,rEPlan."EPlan No.",'Record temp. stored');
                     end;
-                    TempXMLAttribList := CurrXMLNode1.Attributes;
-                    for k := 0 to TempXMLAttribList.Count - 1 do
-                        ReadChildNode(TempXMLAttribList.Item(k));
-                    TempXMLNodeList := CurrXMLNode1.ChildNodes;
-                    for j := 0 to TempXMLNodeList.Count - 1 do
-                        ReadChildNode(TempXMLNodeList.Item(j));
-                end;
-            'Attribute':
-                begin
-                    Evaluate(CurrAttrib, CurrXMLNode1.Value);
-                end;
-            'Text':
-                begin
-                    case CurrAttrib of
-                        1:
-                            begin
-                                rEPlan."EPlan No." := CurrXMLNode1.Value;
-                                //InsertLog(1,rEPlan."Item No.",COPYSTR(CurrFileName,1,250),0,rEPlan."EPlan No.",'Record temp. stored');
-                            end;
-                        2:
-                            rEPlan."Item No." := CurrXMLNode1.Value;
-                        3:
-                            rEPlan."Vendor Item No." := CurrXMLNode1.Value;
-                        4:
-                            rEPlan."Description 2" := CurrXMLNode1.Value;
-                        5:
-                            rEPlan."Vendor Short" := CurrXMLNode1.Value;
-                        6:
-                            rEPlan.Vendor := CurrXMLNode1.Value;
-                        7:
-                            rEPlan."EPlan Description" := CurrXMLNode1.Value;
-                        8:
-                            rEPlan."EPlan Description ENU" := CurrXMLNode1.Value;
-                        9:
-                            rEPlan."Eplan Description 2" := CurrXMLNode1.Value;
-                        10:
-                            rEPlan."Eplan Description 2 ENU" := CurrXMLNode1.Value;
-                        11:
-                            rEPlan."Spare Part" := CurrXMLNode1.Value;
-                        12:
-                            rEPlan."Unit of Measure" := CurrXMLNode1.Value;
-                        13:
-                            begin
-                                if CurrXMLNode1.Value = '0' then
-                                    rEPlan.Blocked := false
-                                else
-                                    rEPlan.Blocked := true;
+                2:
+                    rEPlan."Item No." := CurrXMLNode1.AsXmlElement().InnerText;
+                3:
+                    rEPlan."Vendor Item No." := CurrXMLNode1.AsXmlElement().InnerText;
+                4:
+                    rEPlan."Description 2" := CurrXMLNode1.AsXmlElement().InnerText;
+                5:
+                    rEPlan."Vendor Short" := CurrXMLNode1.AsXmlElement().InnerText;
+                6:
+                    rEPlan.Vendor := CurrXMLNode1.AsXmlElement().InnerText;
+                7:
+                    rEPlan."EPlan Description" := CurrXMLNode1.AsXmlElement().InnerText;
+                8:
+                    rEPlan."EPlan Description ENU" := CurrXMLNode1.AsXmlElement().InnerText;
+                9:
+                    rEPlan."Eplan Description 2" := CurrXMLNode1.AsXmlElement().InnerText;
+                10:
+                    rEPlan."Eplan Description 2 ENU" := CurrXMLNode1.AsXmlElement().InnerText;
+                11:
+                    rEPlan."Spare Part" := CurrXMLNode1.AsXmlElement().InnerText;
+                12:
+                    rEPlan."Unit of Measure" := CurrXMLNode1.AsXmlElement().InnerText;
+                13:
+                    begin
+                        if CurrXMLNode1.AsXmlElement().InnerText = '0' then
+                            rEPlan.Blocked := false
+                        else
+                            rEPlan.Blocked := true;
 
 
-                            end;
-                    end; //CASE
-                    rEPlan.Modify;
-                end;
-        end;  //CASE
+                    end;
+            end; //CASE
+            rEPlan.Modify;
+        end;
+        //end;  //CASE
         Commit;
     end;
 
-    local procedure ReadBOMChildNode(CurrXMLNode: DotNet XmlNode)
+    local procedure ReadBOMChildNode(CurrXMLNode: xmlnode)
     var
-        TempXMLNodeList: DotNet XmlNodeList;
-        TempXMLAttribList: DotNet XmlAttributeCollection;
+        TempXMLNodeList: XMLNodelist;
+        //DotNet XmlNodeList;
+        TempXMLAttribList: XMLAttributeCollection;
+        //DotNet XmlAttributeCollection;
         j: Integer;
         k: Integer;
-        CurrXMLNode1: DotNet XmlNode;
-        CurrElementName: Text[50];
-        CurrBOMAttrib: Text[250];
-        CurrAttribName: Text[50];
+        CurrXMLNode1: XmlNode;
+        CurrElementName: Text;
+        CurrBOMAttrib: XmlAttribute;
+        CurrAttribName: XMLText;
+        e: XMLElement;
+        XMLAttrib: XmlAttribute;
+        XMLNode1: XMLNode;
     begin
         CurrXMLNode1 := CurrXMLNode;
-        case Format(CurrXMLNode1.NodeType) of
-            'Element':
+        //case Format(CurrXMLNode1.NodeType) of
+        e := CurrXMLNode1.AsXmlElement();
+        If CurrXMLNode1.IsXmlElement then
+
+                //'Element':
                 begin
-                    CurrBOMElementName := CurrXMLNode1.Name;
-                    if CurrBOMElementName = 'Part' then begin
-                        NextEplanNo += 1;
-                        rEPlanBOM.Init;
-                        rEPlanBOM."Entry No." := NextEplanNo;
-                        rEPlanBOM.Direction := rEPlan.Direction::Import;
-                        rEPlanBOM.Treated := false;
-                        rEPlanBOM.ExternalMainName := CurrMainName;
-                        rEPlanBOM.ExternalGroupName := CurrGroupName;
-                        rEPlanBOM."Group Amount" := CurrGroupAmount;
-                        rEPlanBOM."Starting Date" := WorkDate;
-                        rEPlanBOM."Ship-to Job Address" := true;
-                        rEPlanBOM.Insert(true);
-                        GlobalEntryNo := rEPlanBOM."Entry No.";
+            CurrBOMElementName := e.Name; //CurrXMLNode1.Name;
+            if CurrBOMElementName = 'Part' then begin
+                NextEplanNo += 1;
+                rEPlanBOM.Init;
+                rEPlanBOM."Entry No." := NextEplanNo;
+                rEPlanBOM.Direction := rEPlan.Direction::Import;
+                rEPlanBOM.Treated := false;
+                rEPlanBOM.ExternalMainName := CurrMainName;
+                rEPlanBOM.ExternalGroupName := CurrGroupName;
+                rEPlanBOM."Group Amount" := CurrGroupAmount;
+                rEPlanBOM."Starting Date" := WorkDate;
+                rEPlanBOM."Ship-to Job Address" := true;
+                rEPlanBOM.Insert(true);
+                GlobalEntryNo := rEPlanBOM."Entry No.";
+            end;
+
+            // for k := 0 to TempXMLAttribList.Count - 1 do
+            //     ReadBOMChildNode(TempXMLAttribList.Item(k));
+            // TempXMLNodeList := CurrXMLNode1.ChildNodes;
+            // for j := 0 to TempXMLNodeList.Count - 1 do
+            //     ReadBOMChildNode(TempXMLNodeList.Item(j));
+            // TempXMLAttribList := e.Attributes();  //CurrXMLNode1.Attributes;
+            // for k := 0 to TempXMLAttribList.Count - 1 do begin
+            //     //ReadTempXMLAttribList.Get(k,a)
+            //     TempXMLAttribList.Get(k, a);
+            //     CurrXMLNode := a.AsXmlNode();
+            //     ReadBOMChildNode(CurrXMLNode);
+            // end;
+            // TempXMLNodeList := e.GetChildNodes(); //CurrXMLNode1.ChildNodes;
+            // for j := 0 to TempXMLNodeList.Count - 1 do BEGIN
+
+            //     //ReadChildNode(TempXMLNodeList.Item(j));
+            //     TempXMLNodeList.GET(j, n);
+            //     ReadBOMChildNode(n);
+            // end;
+            TempXMLAttribList := e.Attributes;
+            foreach XMLAttrib in TempXMLAttribList do begin
+                XMLNode1 := XMLAttrib.AsXmlNode();
+                ReadBOMChildNode(XMLNode1);
+            end;
+            TempXMLNodeList := e.GetChildNodes;
+            foreach XMLNode1 in TempXMLNodeList do begin
+                ReadBOMChildNode(XMLNode1);
+            end;
+        end;
+        If CurrXMLNode1.IsXmlAttribute then begin
+            CurrBOMAttrib := CurrXMLNode1.AsXmlAttribute();
+            CurrAttribName := CurrXMLNode1.AsXmlText(); //Name;
+            case FORMAT(CurrAttribName) of
+                'PartNumber':
+                    begin
+                        rEPlanBOM.PartNumber := CurrXMLNode1.AsXmlElement().InnerText; //Value;
+                        rEPlanBOM.Modify;
                     end;
-                    TempXMLAttribList := CurrXMLNode1.Attributes;
-                    for k := 0 to TempXMLAttribList.Count - 1 do
-                        ReadBOMChildNode(TempXMLAttribList.Item(k));
-                    TempXMLNodeList := CurrXMLNode1.ChildNodes;
-                    for j := 0 to TempXMLNodeList.Count - 1 do
-                        ReadBOMChildNode(TempXMLNodeList.Item(j));
-                end;
-            'Attribute':
-                begin
-                    CurrBOMAttrib := CurrXMLNode1.Value;
-                    CurrAttribName := CurrXMLNode1.Name;
-                    case CurrAttribName of
-                        'PartNumber':
-                            begin
-                                rEPlanBOM.PartNumber := CurrXMLNode1.Value;
-                                rEPlanBOM.Modify;
-                            end;
-                        'ErpNumber':
-                            begin
-                                rEPlanBOM.ErpNumber := CurrXMLNode1.Value;
-                                rEPlanBOM.Modify;
-                            end;
-                        'Amount':
-                            begin
-                                Evaluate(rEPlanBOM.Amount, CurrXMLNode1.Value);
-                                rEPlanBOM.Modify;
-                            end;
-                        'Length':
-                            begin
-                                Evaluate(rEPlanBOM.Length, CurrXMLNode1.Value);
-                                rEPlanBOM.Modify;
-                            end;
-                        'DeviceName':
-                            begin
-                                rEPlanBOM.DeviceName := CurrXMLNode1.Value;
-                                rEPlanBOM.Modify;
-                            end;
-                        'EplanPropertyDescriptor':
-                            begin
-                                rEPlanBOM.EplanPropDescr := CurrXMLNode1.Value;
-                                rEPlanBOM.Modify;
-                            end;
-                        'UserPropertyName':
-                            begin
-                                rEPlanBOM.UserPropName := CurrXMLNode1.Value;
-                                rEPlanBOM.Modify;
-                            end;
-                        'PropertyType':
-                            begin
-                                rEPlanBOM.PropertyType := CurrXMLNode1.Value;
-                                rEPlanBOM.Modify;
-                            end;
-                        'EplanPropertyValue':
-                            begin
-                                if rEPlanBOM.EplanPropDescr = '22026' then begin
-                                    rEPlanBOM."Function Group" := CurrXMLNode1.Value;
-                                    rEPlanBOM."Work Package Code" := StrSubstNo('%1-%2', rEPlanBOM.ExternalGroupName, rEPlanBOM."Function Group");
-                                end else
-                                    Evaluate(rEPlanBOM.Discontinued, CurrXMLNode1.Value);
-                                rEPlanBOM.Modify;
-                            end;
-                        'value':
-                            begin
-                                if CurrBOMElementName = 'ExternalMainName' then
-                                    CurrMainName := CurrXMLNode1.Value;
-                                if CurrBOMElementName = 'ExternalGroupName' then
-                                    CurrGroupName := CurrXMLNode1.Value;
-                            end;
-                        'amount':
-                            begin
-                                Evaluate(CurrGroupAmount, CurrXMLNode1.Value);
-                                rEPlanBOM.SetRange(ExternalMainName, CurrMainName);
-                                rEPlanBOM.SetRange(ExternalGroupName, CurrGroupName);
-                                if rEPlanBOM.FindSet(true) then
-                                    rEPlanBOM.ModifyAll("Group Amount", CurrGroupAmount);
-                                rEPlanBOM.Reset;
-                            end;
-                    end; //CASE
-                end;
-            'Text':
-                begin
-                    case CurrBOMAttrib of
+                'ErpNumber':
+                    begin
+                        rEPlanBOM.ErpNumber := CurrXMLNode1.AsXmlElement().InnerText; //Value;
+                        rEPlanBOM.Modify;
+                    end;
+                'Amount':
+                    begin
+                        Evaluate(rEPlanBOM.Amount, CurrXMLNode1.AsXmlElement().InnerText); //Value);
+                        rEPlanBOM.Modify;
+                    end;
+                'Length':
+                    begin
+                        Evaluate(rEPlanBOM.Length, CurrXMLNode1.AsXmlElement().InnerText);
+                        rEPlanBOM.Modify;
+                    end;
+                'DeviceName':
+                    begin
+                        rEPlanBOM.DeviceName := CurrXMLNode1.AsXmlElement().InnerText;
+                        rEPlanBOM.Modify;
+                    end;
+                'EplanPropertyDescriptor':
+                    begin
+                        rEPlanBOM.EplanPropDescr := CurrXMLNode1.AsXmlElement().InnerText;
+                        rEPlanBOM.Modify;
+                    end;
+                'UserPropertyName':
+                    begin
+                        rEPlanBOM.UserPropName := CurrXMLNode1.AsXmlElement().InnerText;
+                        rEPlanBOM.Modify;
+                    end;
+                'PropertyType':
+                    begin
+                        rEPlanBOM.PropertyType := CurrXMLNode1.AsXmlElement().InnerText;
+                        rEPlanBOM.Modify;
+                    end;
+                'EplanPropertyValue':
+                    begin
+                        if rEPlanBOM.EplanPropDescr = '22026' then begin
+                            rEPlanBOM."Function Group" := CurrXMLNode1.AsXmlElement().InnerText;
+                            rEPlanBOM."Work Package Code" := StrSubstNo('%1-%2', rEPlanBOM.ExternalGroupName, rEPlanBOM."Function Group");
+                        end else
+                            Evaluate(rEPlanBOM.Discontinued, CurrXMLNode1.AsXmlElement().InnerText);
+                        rEPlanBOM.Modify;
+                    end;
+                'value':
+                    begin
+                        if CurrBOMElementName = 'ExternalMainName' then
+                            CurrMainName := CurrXMLNode1.AsXmlElement().InnerText;
+                        if CurrBOMElementName = 'ExternalGroupName' then
+                            CurrGroupName := CurrXMLNode1.AsXmlElement().InnerText;
+                    end;
+                'amount':
+                    begin
+                        Evaluate(CurrGroupAmount, CurrXMLNode1.AsXmlElement().InnerText);
+                        rEPlanBOM.SetRange(ExternalMainName, CurrMainName);
+                        rEPlanBOM.SetRange(ExternalGroupName, CurrGroupName);
+                        if rEPlanBOM.FindSet(true) then
+                            rEPlanBOM.ModifyAll("Group Amount", CurrGroupAmount);
+                        rEPlanBOM.Reset;
+                    end;
+            end; //CASE
+        end;
+        If CurrXMLNode1.IsXmlText then begin
+            case CurrBOMAttrib of
 
-                    end; //CASE
+            end; //CASE
 
-                end;
-        end;  //CASE
+        end;
+
         Commit;
     end;
 
@@ -1095,7 +1234,8 @@ codeunit 50006 "HISEPlan Mgt"
                                 JobBudgetEntryLoc."Version No." := rBudgetLine."Version No.";
                                 JobBudgetEntryLoc."PSP Line No." := rBudgetLine."PSP Line No.";
                                 JobBudgetEntryLoc."Line No." := rBudgetLine."Line No.";
-                                JobBudgetEntryLoc."PSP Status" := rBudgetLine."PSP Line Status";
+                                // ToDo : Job Status
+                                //JobBudgetEntryLoc."PSP Status" := rBudgetLine."PSP Line Status";
                                 JobBudgetEntryLoc.Type := JobBudgetEntryLoc.Type::Item;
                                 JobBudgetEntryLoc."No." := rEPlanBOM.ErpNumber;
                                 JobBudgetEntryLoc."Variant Code" := rEPlanBOM."Variant Code";
@@ -1158,7 +1298,8 @@ codeunit 50006 "HISEPlan Mgt"
                             JobBudgetEntryLoc."Version No." := rBudgetLine."Version No.";
                             JobBudgetEntryLoc."PSP Line No." := rBudgetLine."PSP Line No.";
                             JobBudgetEntryLoc."Line No." := rBudgetLine."Line No.";
-                            JobBudgetEntryLoc."PSP Status" := rBudgetLine."PSP Line Status";
+                            // ToDo : Job Status
+                            //JobBudgetEntryLoc."PSP Status" := rBudgetLine."PSP Line Status";
                             JobBudgetEntryLoc.Date := WorkDate;
                             JobBudgetEntryLoc.Type := JobBudgetEntryLoc.Type::Item;
                             JobBudgetEntryLoc."No." := rEPlanBOM.ErpNumber;
@@ -1221,86 +1362,87 @@ codeunit 50006 "HISEPlan Mgt"
         */
 
     end;
+    /*
+        local procedure BuildEPlanItemXMLFile_old(var TempBlobVar: Record TempBlob; var pItem: Record Item)
+        var
+            XMLMgtLoc: Codeunit "XML DOM Management";
+            XMLOutStreamLoc: OutStream;
+            XMLDocLoc: DotNet XmlDocument;
+                           CurrNodeLoc: DotNet XmlNode;
+                           CurrNodeLoc1: DotNet XmlNode;
+                           CurrNodeLoc2: DotNet XmlNode;
+                           NewChildLoc: DotNet XmlNode;
+                           rVendor: Record Vendor;
+                           rItemTrans: Record "Item Translation";
+                           rItemSubst: Record "Item Substitution";
+        begin
+            /*
+            XMLDocLoc := XMLDocLoc.XmlDocument;
 
-    local procedure BuildEPlanItemXMLFile_old(var TempBlobVar: Record TempBlob; var pItem: Record Item)
-    var
-        XMLMgtLoc: Codeunit "XML DOM Management";
-        XMLOutStreamLoc: OutStream;
-        XMLDocLoc: DotNet XmlDocument;
-        CurrNodeLoc: DotNet XmlNode;
-        CurrNodeLoc1: DotNet XmlNode;
-        CurrNodeLoc2: DotNet XmlNode;
-        NewChildLoc: DotNet XmlNode;
-        rVendor: Record Vendor;
-        rItemTrans: Record "Item Translation";
-        rItemSubst: Record "Item Substitution";
-    begin
-        /*
-        XMLDocLoc := XMLDocLoc.XmlDocument;
-        
-        XMLMgtLoc.AddRootElementWithPrefix(XMLDocLoc,'Parts','','',CurrNodeLoc);
-        XMLMgtLoc.AddDeclaration(XMLDocLoc,'1.0','utf-16','');
-        IF pItem.FINDSET(FALSE) THEN BEGIN
-          REPEAT
-            IF NOT rVendor.GET(pItem."Vendor No.") THEN
-              rVendor.INIT;
-            IF NOT rItemTrans.GET(pItem."No.",'','ENU') THEN
-              rItemTrans.INIT;
-            rItemSubst.SETRANGE(Type,rItemSubst.Type::Item);
-            rItemSubst.SETRANGE("Variant Code",'');
-            rItemSubst.SETRANGE("No.",pItem."No.");
-            rItemSubst.SETRANGE("Substitute Type",rItemSubst."Substitute Type"::Item);
-            rItemSubst.SETRANGE("Substitute Variant Code",'');
-            IF NOT rItemSubst.FINDFIRST THEN
-              rItemSubst.INIT;
-        
-            XMLMgtLoc.AddElement(CurrNodeLoc,'Part','','',NewChildLoc);
-            CurrNodeLoc1 := CurrNodeLoc;
-            CurrNodeLoc := NewChildLoc;
-            XMLMgtLoc.AddElement(CurrNodeLoc,'Properties','','',NewChildLoc);
-            CurrNodeLoc2 := NewChildLoc;
-            // Fields -->
-            XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."EPlan No.",'',NewChildLoc);
-            XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','1');
-            XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."No.",'',NewChildLoc);
-            XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','2');
-            XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."Vendor Item No.",'',NewChildLoc);
-            XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','3');
-            XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."Description 2",'',NewChildLoc);
-            XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','4');
-            XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."Vendor No.",'',NewChildLoc);
-            XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','5');
-            XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',rVendor.Name,'',NewChildLoc);
-            XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','6');
-            XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem.Description,'',NewChildLoc);
-            XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','7');
-            XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',rItemTrans.Description,'',NewChildLoc);
-            XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','8');
-            XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."Description 2",'',NewChildLoc);
-            XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','9');
-            XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',rItemTrans."Description 2",'',NewChildLoc);
-            XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','10');
-            XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',rItemSubst."Substitute No.",'',NewChildLoc);
-            XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','11');
-            XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."Base Unit of Measure",'',NewChildLoc);
-            XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','12');
-            IF pItem.Blocked THEN BEGIN
-              XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty','1','',NewChildLoc);
-              XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','13');
-            END ELSE BEGIN
-              XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty','0','',NewChildLoc);
-              XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','13');
+            XMLMgtLoc.AddRootElementWithPrefix(XMLDocLoc,'Parts','','',CurrNodeLoc);
+            XMLMgtLoc.AddDeclaration(XMLDocLoc,'1.0','utf-16','');
+            IF pItem.FINDSET(FALSE) THEN BEGIN
+              REPEAT
+                IF NOT rVendor.GET(pItem."Vendor No.") THEN
+                  rVendor.INIT;
+                IF NOT rItemTrans.GET(pItem."No.",'','ENU') THEN
+                  rItemTrans.INIT;
+                rItemSubst.SETRANGE(Type,rItemSubst.Type::Item);
+                rItemSubst.SETRANGE("Variant Code",'');
+                rItemSubst.SETRANGE("No.",pItem."No.");
+                rItemSubst.SETRANGE("Substitute Type",rItemSubst."Substitute Type"::Item);
+                rItemSubst.SETRANGE("Substitute Variant Code",'');
+                IF NOT rItemSubst.FINDFIRST THEN
+                  rItemSubst.INIT;
+
+                XMLMgtLoc.AddElement(CurrNodeLoc,'Part','','',NewChildLoc);
+                CurrNodeLoc1 := CurrNodeLoc;
+                CurrNodeLoc := NewChildLoc;
+                XMLMgtLoc.AddElement(CurrNodeLoc,'Properties','','',NewChildLoc);
+                CurrNodeLoc2 := NewChildLoc;
+                // Fields -->
+                XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."EPlan No.",'',NewChildLoc);
+                XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','1');
+                XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."No.",'',NewChildLoc);
+                XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','2');
+                XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."Vendor Item No.",'',NewChildLoc);
+                XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','3');
+                XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."Description 2",'',NewChildLoc);
+                XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','4');
+                XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."Vendor No.",'',NewChildLoc);
+                XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','5');
+                XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',rVendor.Name,'',NewChildLoc);
+                XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','6');
+                XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem.Description,'',NewChildLoc);
+                XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','7');
+                XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',rItemTrans.Description,'',NewChildLoc);
+                XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','8');
+                XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."Description 2",'',NewChildLoc);
+                XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','9');
+                XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',rItemTrans."Description 2",'',NewChildLoc);
+                XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','10');
+                XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',rItemSubst."Substitute No.",'',NewChildLoc);
+                XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','11');
+                XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty',pItem."Base Unit of Measure",'',NewChildLoc);
+                XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','12');
+                IF pItem.Blocked THEN BEGIN
+                  XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty','1','',NewChildLoc);
+                  XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','13');
+                END ELSE BEGIN
+                  XMLMgtLoc.AddElement(CurrNodeLoc2,'PartProperty','0','',NewChildLoc);
+                  XMLMgtLoc.AddAttribute(NewChildLoc,'PropertyIndex','13');
+                END;
+
+                // Fields <--
+                CurrNodeLoc := CurrNodeLoc1;
+              UNTIL pItem.NEXT = 0;
+              TempBlobVar.Blob.CREATEOUTSTREAM(XMLOutStreamLoc);
+              XMLDocLoc.Save(XMLOutStreamLoc);
             END;
-        
-            // Fields <--
-            CurrNodeLoc := CurrNodeLoc1;
-          UNTIL pItem.NEXT = 0;
-          TempBlobVar.Blob.CREATEOUTSTREAM(XMLOutStreamLoc);
-          XMLDocLoc.Save(XMLOutStreamLoc);
-        END;
-        */
 
-    end;
+
+        end;
+                */
 
     local procedure MapImportValue(SourceValue: Text[250]; Index: Integer) DestinationValue: Text[250]
     var

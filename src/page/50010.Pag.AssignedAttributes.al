@@ -11,7 +11,7 @@ page 50010 "HISAssigned Attributes"
 
     Caption = 'Assigned Attributes';
     PageType = List;
-    SourceTable = "Assigned Attribute";
+    SourceTable = "HISAssigned Attribute";
 
     layout
     {

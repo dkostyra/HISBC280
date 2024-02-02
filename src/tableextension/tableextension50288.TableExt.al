@@ -391,57 +391,51 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
     begin
     end;
 
-    var
-        lDimTable: array[12] of Integer;
-        lDimCode: array[12] of Code[20];
-
-    var
-        lDimTable: array[12] of Integer;
-        lDimCode: array[12] of Code[20];
 
 
-        //Unsupported feature: Property Modification (Dimensions) on ""Travel-Purpose"(Field 50).OnValidate.lDimTable(Variable 1113400002)".
 
-        //var
-        //>>>> ORIGINAL VALUE:
-        //"Travel-Purpose" : 2;
-        //Variable type has not been exported.
-        //>>>> MODIFIED VALUE:
-        //"Travel-Purpose" : 12;
-        //Variable type has not been exported.
+    //Unsupported feature: Property Modification (Dimensions) on ""Travel-Purpose"(Field 50).OnValidate.lDimTable(Variable 1113400002)".
 
-
-        //Unsupported feature: Property Modification (Dimensions) on ""Travel-Purpose"(Field 50).OnValidate.lDimCode(Variable 1113400001)".
-
-        //var
-        //>>>> ORIGINAL VALUE:
-        //"Travel-Purpose" : 2;
-        //Variable type has not been exported.
-        //>>>> MODIFIED VALUE:
-        //"Travel-Purpose" : 12;
-        //Variable type has not been exported.
+    //var
+    //>>>> ORIGINAL VALUE:
+    //"Travel-Purpose" : 2;
+    //Variable type has not been exported.
+    //>>>> MODIFIED VALUE:
+    //"Travel-Purpose" : 12;
+    //Variable type has not been exported.
 
 
-        //Unsupported feature: Property Modification (Dimensions) on ""Purpose Code"(Field 66).OnValidate.lDimTable(Variable 1113400004)".
+    //Unsupported feature: Property Modification (Dimensions) on ""Travel-Purpose"(Field 50).OnValidate.lDimCode(Variable 1113400001)".
 
-        //var
-        //>>>> ORIGINAL VALUE:
-        //"Purpose Code" : 2;
-        //Variable type has not been exported.
-        //>>>> MODIFIED VALUE:
-        //"Purpose Code" : 12;
-        //Variable type has not been exported.
+    //var
+    //>>>> ORIGINAL VALUE:
+    //"Travel-Purpose" : 2;
+    //Variable type has not been exported.
+    //>>>> MODIFIED VALUE:
+    //"Travel-Purpose" : 12;
+    //Variable type has not been exported.
 
 
-        //Unsupported feature: Property Modification (Dimensions) on ""Purpose Code"(Field 66).OnValidate.lDimCode(Variable 1113400003)".
+    //Unsupported feature: Property Modification (Dimensions) on ""Purpose Code"(Field 66).OnValidate.lDimTable(Variable 1113400004)".
 
-        //var
-        //>>>> ORIGINAL VALUE:
-        //"Purpose Code" : 2;
-        //Variable type has not been exported.
-        //>>>> MODIFIED VALUE:
-        //"Purpose Code" : 12;
-        //Variable type has not been exported.
+    //var
+    //>>>> ORIGINAL VALUE:
+    //"Purpose Code" : 2;
+    //Variable type has not been exported.
+    //>>>> MODIFIED VALUE:
+    //"Purpose Code" : 12;
+    //Variable type has not been exported.
+
+
+    //Unsupported feature: Property Modification (Dimensions) on ""Purpose Code"(Field 66).OnValidate.lDimCode(Variable 1113400003)".
+
+    //var
+    //>>>> ORIGINAL VALUE:
+    //"Purpose Code" : 2;
+    //Variable type has not been exported.
+    //>>>> MODIFIED VALUE:
+    //"Purpose Code" : 12;
+    //Variable type has not been exported.
 
     var
         lDimTable: array[12] of Integer;

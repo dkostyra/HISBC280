@@ -22,7 +22,7 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
     // 001 HIS012  2019-10-04  DAKO                 New Field 50001 "Order Line Relationship" (FlowField - Integer)
     //                                              New Field 50002 "Invoice Line Relationship (FlowField - Integer)
     // 002 HIS026  2019-11-14  DAKO    946          Field Job Purchase w. Inventory editable TRUE - Deactivated
-    // 003 HIS146  2020-10-29  DAKO    HIS146       New Field "Customer Reference"
+    // 003 HIS146  2020-10-29  DAKO    HIS146       New Field "HISCustomer Reference"
     // 004 HIS180  2021-01-18  DAKO    200042731    BudgetLine Starting date as Expected rcpt. Date
     // 005 HIS216  2021-02-26  DAKO    200046442    Fieldlength of "Vendor Item No." and "IC Reference No." = 30
     // 006 HIS226  2021-03-09  DAKO    HIS226       New FlowField "Purch. Account"
@@ -43,12 +43,13 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
             //Unsupported feature: Property Insertion (Editable) on ""Unit Price (LCY)"(Field 31)".
 
         }
-        modify("Job No.")
-        {
-            TableRelation = Job."No." WHERE(Blocked = FILTER(" " | Times),
-                                             Status = FILTER(<> Completed & <> Lost));
-            Description = 'KVS Extend Table Relation';
-        }
+        // ToDo : Job Status enum
+        // modify("Job No.")
+        // {
+        //     TableRelation = Job."No." WHERE(Blocked = FILTER(" " | Times),
+        //                                      Status = FILTER(<> Completed & <> Lost));
+        //     Description = 'KVS Extend Table Relation';
+        // }
         modify("Indirect Cost %")
         {
             Description = 'KVS Editable No';
@@ -214,10 +215,12 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
             Description = 'KVS001.stw';
 
             trigger OnValidate()
+            var
+                Text039: label 'cannot be more than %1.';
             begin
                 // START KVS001.stw
-                if "Actual Quantity" > xRec."Actual Quantity" then begin
-                    Error('%1 ' + StrSubstNo(Text039, xRec."Actual Quantity"), FieldCaption("Actual Quantity"));
+                if "HISActual Quantity" > xRec."HISActual Quantity" then begin
+                    Error('%1 ' + StrSubstNo(Text039, xRec."HISActual Quantity"), FieldCaption("HISActual Quantity"));
                 end;
                 // STOP KVS001.stw
             end;
@@ -271,8 +274,8 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
             var
                 rItem: Record Item;
             begin
-                if "No. 2" <> '' then begin
-                    rItem.SetRange("No. 2", "No. 2");
+                if "HISNo. 2" <> '' then begin
+                    rItem.SetRange("No. 2", "HISNo. 2");
                     if rItem.FindFirst then
                         Validate("No.", rItem."No.");
                 end;
@@ -283,14 +286,14 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
             Caption = 'Guarantee Statement No.';
             DataClassification = ToBeClassified;
             Description = 'HIS317.DAKO';
-            TableRelation = "Guarantee Statement"."No." WHERE(Type = CONST(Vendor),
+            TableRelation = "HISGuarantee Statement"."No." WHERE(Type = CONST(Vendor),
                                                                "Cust. Vend. No." = FIELD("Buy-from Vendor No."),
                                                                "Job No." = FIELD("Job No."),
                                                                "Order No." = FIELD("Document No."));
         }
         field(50021; "HISGuarantee Statement Status"; Option)
         {
-            CalcFormula = Lookup("Guarantee Statement".Status WHERE("No." = FIELD("Guarantee Statement No.")));
+            CalcFormula = Lookup("HISGuarantee Statement".Status WHERE("No." = FIELD("HISGuarantee Statement No.")));
             Caption = 'Guarantee Statement Status';
             Description = 'HIS317.DAKO';
             Editable = false;
@@ -310,7 +313,7 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
         }
         field(50031; "HISCauser of Demand Name"; Text[80])
         {
-            CalcFormula = Lookup(User."Full Name" WHERE("User Name" = FIELD("Causer of Demand")));
+            CalcFormula = Lookup(User."Full Name" WHERE("User Name" = FIELD("HISCauser of Demand")));
             Caption = 'Causer of Demand Name';
             Description = 'HIS259.DAKO';
             Editable = false;
@@ -339,7 +342,7 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
                 fCustRef.SetTableView(rCustRef);
                 if fCustRef.RunModal = ACTION::LookupOK then begin
                     fCustRef.GetRecord(rCustRef);
-                    "Customer Reference" := rCustRef."Customer Reference No.";
+                    "HISCustomer Reference" := rCustRef."Customer Reference No.";
                 end;
                 // HIS126.DAKO--
             end;
@@ -350,7 +353,7 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
             DataClassification = CustomerContent;
             Description = 'HIS399';
         }
-        field(50600; "HISOutst. Amt. w. OH Lvl 1 (LCY)"; Decimal)
+        field(50600; "HISOutstAmt w. OH Lvl 1 (LCY)"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Outstanding Amount (LCY) excl. VAT With Overhead Level 1';
@@ -358,7 +361,7 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50601; "HISOutst. Amt. w. OH Lvl 2 (LCY)"; Decimal)
+        field(50601; "HISOutstAmt w. OH Lvl 2 (LCY)"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Outstanding Amount (LCY) excl. VAT With Overhead Level 2';

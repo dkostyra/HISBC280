@@ -10,7 +10,7 @@ pageextension 50077 HISpageextension50077 extends "Gen. Product Posting Groups"
     {
         addafter("Auto Insert Default")
         {
-            field("HISUse Indirect Cost %"; "Use Indirect Cost %")
+            field("HISUse Indirect Cost %"; Rec."HISUse Indirect Cost %")
             {
                 Description = 'KVS New';
             }

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50091 HISpageextension50091 extends "Purchase Lines"
 {
     layout
@@ -18,10 +19,12 @@ pageextension 50091 HISpageextension50091 extends "Purchase Lines"
     var
         irVend: Record Vendor;
     begin
-        if irVend.Get("Buy-from Vendor No.") then
+        if irVend.Get(Rec."Buy-from Vendor No.") then
             exit(irVend.Name)
         else
             exit('');
     end;
 }
+
+#pragma implicitwith restore
 

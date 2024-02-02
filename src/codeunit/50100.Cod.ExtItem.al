@@ -31,7 +31,7 @@ codeunit 50100 "HISExt. Item"
         rItemIdentifier: Record "Item Identifier";
     begin
         InventorySetup.Get;
-        if not InventorySetup."Auto-create Item Barcode" then
+        if not InventorySetup."hisAuto-create Item Barcode" then
             exit;
         rItemIdentifier.SetRange(Code, Item."No.");
         rItemIdentifier.SetRange("Item No.", Item."No.");
@@ -52,7 +52,8 @@ codeunit 50100 "HISExt. Item"
     local procedure UpdateVendorItemNoInItemVendor(Item: Record Item; xRecItem: Record Item)
     var
         ItemVendorLoc: Record "Item Vendor";
-        ItemRef: Record "Item Cross Reference";
+        //ItemRef: Record "Item Cross Reference";
+        ItemRef: Record "Item Reference";
     begin
         if (Item."Vendor No." <> '') and
            (xRecItem."Vendor Item No." <> Item."Vendor Item No.")
@@ -64,18 +65,19 @@ codeunit 50100 "HISExt. Item"
             ItemRef.SetRange("Item No.", Item."No.");
             ItemRef.SetRange("Variant Code", '');
             ItemRef.SetRange("Unit of Measure", Item."Purch. Unit of Measure");
-            ItemRef.SetRange("Cross-Reference Type", ItemRef."Cross-Reference Type"::Vendor);
-            ItemRef.SetRange("Cross-Reference Type No.", Item."Vendor No.");
+            //ItemRef.SetRange("Cross-Reference Type", ItemRef."Cross-Reference Type"::Vendor);
+            ItemRef.SetRange("Reference Type", ItemRef."Reference Type"::Vendor);
+            ItemRef.SetRange("Reference Type No.", Item."Vendor No.");
             if ItemRef.FindFirst then
-                ItemRef.Rename(Item."No.", '', Item."Purch. Unit of Measure", ItemRef."Cross-Reference Type"::Vendor, Item."Vendor No.", Item."Vendor Item No.")
+                ItemRef.Rename(Item."No.", '', Item."Purch. Unit of Measure", ItemRef."Reference Type"::Vendor, Item."Vendor No.", Item."Vendor Item No.")
             else begin
                 ItemRef.Init;
                 ItemRef."Item No." := Item."No.";
                 ItemRef."Variant Code" := '';
                 ItemRef."Unit of Measure" := Item."Base Unit of Measure";
-                ItemRef."Cross-Reference Type" := ItemRef."Cross-Reference Type"::Vendor;
-                ItemRef."Cross-Reference Type No." := Item."Vendor No.";
-                ItemRef."Cross-Reference No." := Item."Vendor Item No.";
+                ItemRef."Reference Type" := ItemRef."Reference Type"::Vendor;
+                ItemRef."Reference Type No." := Item."Vendor No.";
+                ItemRef."Reference No." := Item."Vendor Item No.";
                 ItemRef.Description := Item.Description;
                 ItemRef."Description 2" := Item."Description 2";
                 ItemRef.Insert;

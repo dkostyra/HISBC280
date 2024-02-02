@@ -1,4 +1,5 @@
-pageextension 50201 HISpageextension50201 extends "PSP-Line FactBox 2"
+#pragma implicitwith disable
+pageextension 50201 HISpageextension50201 extends "KVSPSAPSP-Line FactBox 2"
 {
     // #1..8
     // 
@@ -10,65 +11,67 @@ pageextension 50201 HISpageextension50201 extends "PSP-Line FactBox 2"
     // 001 2021-11-26  stw     54           Add New Fields for Additions
     layout
     {
-        addafter("Total Cost (LCY)")
+        addafter(TotalCost)
         {
-            field("HISPSP Overhead Level 1 (LCY)"; "PSP Overhead Level 1 (LCY)")
+            field("HISPSP Overhead Level 1 (LCY)"; Rec."HISPSP Overhead Level 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Overhead Level 2 (LCY)"; "PSP Overhead Level 2 (LCY)")
+            field("HISPSP Overhead Level 2 (LCY)"; Rec."HISPSP Overhead Level 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Administration Oh. (LCY)"; "PSP Administration Oh. (LCY)")
+            field("HISPSP Administration Oh. (LCY)"; Rec."HISPSPAdministration Oh. (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Sales Overhead (LCY)"; "PSP Sales Overhead (LCY)")
+            field("HISPSP Sales Overhead (LCY)"; Rec."HISPSP Sales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Risk Overhead (LCY)"; "PSP Risk Overhead (LCY)")
+            field("HISPSP Risk Overhead (LCY)"; Rec."HISPSP Risk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Interest Overhead (LCY)"; "PSP Interest Overhead (LCY)")
+            field("HISPSP Interest Overhead (LCY)"; Rec."HISPSP Interest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISPSP Total Cost with Oh. (LCY)"; "PSP Total Cost with Oh. (LCY)")
+            field("HISPSP Total Cost with Oh. (LCY)"; Rec."HISPSPTotalCost with Oh (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Overhead Level 1 (LCY)"; "Budget Overhead Level 1 (LCY)")
+            field("HISBudget Overhead Level 1 (LCY)"; Rec."HISBudgetOverheadLevel 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Overhead Level 2 (LCY)"; "Budget Overhead Level 2 (LCY)")
+            field("HISBudget Overhead Level 2 (LCY)"; Rec."HISBudgetOverheadLevel 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Administr. Oh. (LCY)"; "Budget Administr. Oh. (LCY)")
+            field("HISBudget Administr. Oh. (LCY)"; Rec."HISBudget Administr. Oh. (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Sales Overhead (LCY)"; "Budget Sales Overhead (LCY)")
+            field("HISBudget Sales Overhead (LCY)"; Rec."HISBudget Sales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Risk Overhead (LCY)"; "Budget Risk Overhead (LCY)")
+            field("HISBudget Risk Overhead (LCY)"; Rec."HISBudget Risk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Interest Overhead (LCY)"; "Budget Interest Overhead (LCY)")
+            field("HISBudget Interest Overhead (LCY)"; Rec."HISBudgetInterestOverhead(LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Total Cost w. Oh. (LCY)"; "Budget Total Cost w. Oh. (LCY)")
+            field("HISBudget Total Cost w. Oh. (LCY)"; Rec."HISBudgetTotalCost w Oh (LCY)")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

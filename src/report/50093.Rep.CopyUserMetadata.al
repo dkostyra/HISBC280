@@ -1,3 +1,4 @@
+/*
 report 50093 "HIS Copy User Metadata"
 {
     // HIS
@@ -188,3 +189,4 @@ report 50093 "HIS Copy User Metadata"
     end;
 }
 
+*/

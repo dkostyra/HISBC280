@@ -1,17 +1,10 @@
 page 50008 "HISCompany Location List"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-30  stw     906          Created
-
     Caption = 'Company Location List';
-    CardPageID = "Company Location Card";
+    CardPageID = "HISCompany Location Card";
     Editable = false;
     PageType = List;
-    SourceTable = "Company Location";
+    SourceTable = "HISCompany Location";
 
     layout
     {
@@ -20,17 +13,17 @@ page 50008 "HISCompany Location List"
             repeater(Control50005)
             {
                 ShowCaption = false;
-                field("Code"; Code) { }
-                field(Name; Name) { }
-                field(Address; Address)
+                field("Code"; Rec.Code) { }
+                field(Name; Rec.Name) { }
+                field(Address; Rec.Address)
                 {
                     Visible = false;
                 }
-                field(City; City)
+                field(City; Rec.City)
                 {
                     Visible = false;
                 }
-                field("Post Code"; "Post Code")
+                field("Post Code"; Rec."Post Code")
                 {
                     Visible = false;
                 }

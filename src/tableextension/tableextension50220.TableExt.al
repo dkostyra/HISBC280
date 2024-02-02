@@ -1,4 +1,4 @@
-tableextension 50220 HIStableextension50220 extends "Order Flow Entry"
+tableextension 50220 HIStableextension50220 extends KVSKBAOrderFlowEntry
 {
     // #1..49
     // 
@@ -12,7 +12,7 @@ tableextension 50220 HIStableextension50220 extends "Order Flow Entry"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Order Flow Entry"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup(KVSKBAOrderFlowEntry."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

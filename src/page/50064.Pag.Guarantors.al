@@ -1,30 +1,14 @@
+#pragma implicitwith disable
 page 50064 HISGuarantors
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION AG  KVS
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001         2022-02-09  HHX24   1596     FilePlan added
-    // 000         2022-07-15  HHX24              Merged from NAV2016
-    // 
-    // 
-    // 
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     Caption = 'Guarantors';
-    CardPageID = "Guarantor Card";
+    CardPageID = "HISGuarantor Card";
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = List;
-    SourceTable = Guarantor;
+    SourceTable = HISGuarantor;
 
     layout
     {
@@ -32,58 +16,61 @@ page 50064 HISGuarantors
         {
             repeater(Group)
             {
-                field("No."; "No.") { }
-                field(Name; Name) { }
-                field("Insurance No."; "Insurance No.") { }
-                field("Credit Line"; "Credit Line") { }
-                field("Possible Types of Guarantee"; "Possible Types of Guarantee") { }
-                field(Conditions; Conditions) { }
-                field("Request by"; "Request by") { }
-                field("E-Mail"; "E-Mail") { }
-                field("Online Url"; "Online Url") { }
+                field("No."; Rec."No.") { }
+                field(Name; Rec.Name) { }
+                field("Insurance No."; Rec."Insurance No.") { }
+                field("Credit Line"; Rec."Credit Line") { }
+                field("Possible Types of Guarantee"; Rec."Possible Types of Guarantee") { }
+                field(Conditions; Rec.Conditions) { }
+                field("Request by"; Rec."Request by") { }
+                field("E-Mail"; Rec."E-Mail") { }
+                field("Online Url"; Rec."Online Url") { }
             }
         }
-        area(factboxes)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'KVS Visible TRUE';
-                Visible = FilePlanActive;
-            }
-            systempart(Control50012; Notes)
-            {
-            }
-        }
+        // ToDo : ECM File Plan Integration
+        // area(factboxes)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'KVS Visible TRUE';
+        //         Visible = FilePlanActive;
+        //     }
+        //     systempart(Control50012; Notes)
+        //     {
+        //     }
+        // }
     }
 
     actions
     {
     }
 
-    trigger OnAfterGetCurrRecord()
-    begin
-        // Start KVS001
-        if FilePlanActive then begin
-            CurrPage.FilePlan.PAGE.InitECMBridge(TableName, GetPosition(false), 0, 0, true, CurrPage.ObjectId);
-            CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        // Stop KVS001
-    end;
+    // trigger OnAfterGetCurrRecord()
+    // begin
+    //     // Start KVS001
+    //     if FilePlanActive then begin
+    //         CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, true, CurrPage.ObjectId);
+    //         CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    //     end;
+    //     // Stop KVS001
+    // end;
 
     trigger OnOpenPage()
     begin
         // Start KVS001
-        FilePlanActive := GeneralLib.ECMActive(ECMBridge.GetTableID(TableName), 2);
+        //FilePlanActive := GeneralLib.ECMActive(ECMBridge.GetTableID(Rec.TableName), 2);
         // QueryActive := GeneralLib.ECMActive(ECMBridge.GetTableID(TABLENAME,1);
         // Stopp KVS001
     end;
 
     var
         _ECM_: Integer;
-        GeneralLib: Codeunit "ECM Management";
+        //GeneralLib: Codeunit "ECM Management";
         FilePlanActive: Boolean;
         QueryActive: Boolean;
-        ECMBridge: Codeunit ECMBridge;
+    //ECMBridge: Codeunit HISECMBridge;
 }
+
+#pragma implicitwith restore
 

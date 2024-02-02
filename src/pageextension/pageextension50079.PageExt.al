@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50079 HISpageextension50079 extends "Item Reclass. Journal"
 {
     // #1..21
@@ -28,8 +29,8 @@ pageextension 50079 HISpageextension50079 extends "Item Reclass. Journal"
                     // HIS136.DAKO++
                     if not Confirm(HIS_UpdateBinCodeQst, true) then
                         exit;
-                    rItemJnlLine.SetRange("Journal Template Name", "Journal Template Name");
-                    rItemJnlLine.SetRange("Journal Batch Name", "Journal Batch Name");
+                    rItemJnlLine.SetRange("Journal Template Name", Rec."Journal Template Name");
+                    rItemJnlLine.SetRange("Journal Batch Name", Rec."Journal Batch Name");
                     if rItemJnlLine.FINDSET(TRUE) then
                         repeat
                             if rItem.Get(rItemJnlLine."Item No.") then begin
@@ -46,4 +47,6 @@ pageextension 50079 HISpageextension50079 extends "Item Reclass. Journal"
     var
         HIS_UpdateBinCodeQst: Label 'Do you really want to update New Bin Code from Item Card?';
 }
+
+#pragma implicitwith restore
 

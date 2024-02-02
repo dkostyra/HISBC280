@@ -38,7 +38,7 @@ tableextension 50027 HIStableextension50027 extends "Sales Cr.Memo Header"
             Caption = 'Company Location Code';
             DataClassification = ToBeClassified;
             Description = 'HIS.DAKO';
-            TableRelation = "Company Location".Code;
+            TableRelation = "HISCompany Location".Code;
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
@@ -55,11 +55,11 @@ tableextension 50027 HIStableextension50027 extends "Sales Cr.Memo Header"
             Description = 'ECM';
         }
     }
-    keys
-    {
-        key(Key1; "Document Archived")
-        {
-        }
-    }
+    // keys
+    // {
+    //     key(Key1; "Document Archived")
+    //     {
+    //     }
+    // }
 }
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50611 "HISEffort Types"
 {
     // ---------------------------------------------------------------
@@ -11,7 +12,7 @@ page 50611 "HISEffort Types"
 
     Caption = 'Effort Types';
     PageType = List;
-    SourceTable = "Effort Type";
+    SourceTable = "HISEffort Type";
 
     layout
     {
@@ -20,15 +21,15 @@ page 50611 "HISEffort Types"
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("Code"; Code) { }
-                field(Description; Description) { }
-                field("Effort Source"; "Effort Source") { }
-                field(Sequence; Sequence) { }
-                field("Print Amount Only"; "Print Amount Only")
+                field("Code"; Rec.Code) { }
+                field(Description; Rec.Description) { }
+                field("Effort Source"; Rec."Effort Source") { }
+                field(Sequence; Rec.Sequence) { }
+                field("Print Amount Only"; Rec."Print Amount Only")
                 {
                     ToolTip = 'Is used mainly for the purpose of hiding the travel costs quantities/prices.';
                 }
-                field("Use Diff. in Rem Budget"; "Use Diff. in Rem Budget") { }
+                field("Use Diff. in Rem Budget"; Rec."Use Diff. in Rem Budget") { }
             }
         }
         area(factboxes)
@@ -46,4 +47,6 @@ page 50611 "HISEffort Types"
     {
     }
 }
+
+#pragma implicitwith restore
 

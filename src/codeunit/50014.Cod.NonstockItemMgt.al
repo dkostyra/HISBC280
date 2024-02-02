@@ -32,7 +32,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
     begin
         //NSItem.SETCURRENTKEY("Creation DateTime",Treated);
         f.Open('Artikel werden aktualisiert: ####################1# ###################2#');
-        NSItem.SetRange(Treated, false);
+        NSItem.SetRange(HISTreated, false);
         if NSItem.FindSet(true) then
             repeat
                 f.Update(1, NSItem."Vendor No.");
@@ -42,16 +42,16 @@ codeunit 50014 "HIS Nonstock Item Mgt."
                 NSItem2.SetCurrentKey("Vendor No.", "Vendor Item No.");
                 NSItem2.SetRange("Vendor No.", NSItem."Vendor No.");
                 NSItem2.SetRange("Vendor Item No.", NSItem."Vendor Item No.");
-                NSItem2.SetRange(Obsolete, false);
-                NSItem2.SetRange(Treated, true);
-                NSItem2.SetRange("Qty. per Unit of Measure", NSItem."Qty. per Unit of Measure");
+                NSItem2.SetRange(HISObsolete, false);
+                NSItem2.SetRange(HISTreated, true);
+                NSItem2.SetRange("HISQty. per Unit of Measure", NSItem."HISQty. per Unit of Measure");
                 //NSItem2.SETFILTER("Creation DateTime",'<%1',NSItem."Creation DateTime");
                 NSItem2.SetFilter("Entry No.", '<>%1', NSItem."Entry No.");
                 if NSItem2.FindSet(true) then
                     repeat
                         if NSItem2."Item No." <> '' then
                             ItemNo := NSItem2."Item No.";
-                        NSItem2.Obsolete := true;
+                        NSItem2.HISObsolete := true;
                         NSItem2."Item No." := '';
                         NSItem2.Modify;
                     until NSItem2.Next = 0;
@@ -61,7 +61,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
                 end;
                 UpdateItemFromNonstock(NSItem);
             until NSItem.Next = 0;
-        NSItem.ModifyAll(Treated, true);
+        NSItem.ModifyAll(HISTreated, true);
         f.Close;
     end;
 
@@ -72,7 +72,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
         ItemUnitOfMeasure: Record "Item Unit of Measure";
         ConfigTemplateHeader: Record "Config. Template Header";
         ConfigTemplateLineLoc: Record "Config. Template Line";
-        ItemTemplate: Record "Item Template";
+        ItemTemplate: Record "Item Templ.";
     begin
         if not NewItem.Get(Nonstock2."Item No.") then
             exit;
@@ -90,7 +90,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
             ItemUnitOfMeasure.Insert;
         end;
         // START KVS001.stw
-        if ItemTemplate.Get(Nonstock2."Item Template Code") then begin
+        if ItemTemplate.Get(Nonstock2."Item Templ. Code") then begin
             if NewItem."Inventory Posting Group" = '' then
                 NewItem."Inventory Posting Group" := ItemTemplate."Inventory Posting Group";
             if NewItem."Gen. Prod. Posting Group" = '' then
@@ -117,19 +117,19 @@ codeunit 50014 "HIS Nonstock Item Mgt."
             NewItem."Gross Weight" := Nonstock2."Gross Weight";
         if Nonstock2."Manufacturer Code" <> '' then
             NewItem."Manufacturer Code" := Nonstock2."Manufacturer Code";
-        if Nonstock2."Item Template Code" <> '' then
-            NewItem."Item Category Code" := Nonstock2."Item Template Code";
-        if Nonstock2."Product Group Code" <> '' then
-            NewItem."Product Group Code" := Nonstock2."Product Group Code";
+        if Nonstock2."Item Templ. Code" <> '' then
+            NewItem."Item Category Code" := Nonstock2."Item Templ. Code";
+        // if Nonstock2."Product Group Code" <> '' then
+        //     NewItem."Product Group Code" := Nonstock2."Product Group Code";
         NewItem."Created From Nonstock Item" := true;
-        if Nonstock2.GTIN <> '' then
-            NewItem.GTIN := CopyStr(Nonstock2.GTIN, 1, 14);
+        if Nonstock2.HISGTIN <> '' then
+            NewItem.GTIN := CopyStr(Nonstock2.HISGTIN, 1, 14);
 
         NewItem.Modify(true);
 
         if CheckLicensePermission(DATABASE::"Item Vendor") then
             NonstockItemVend(Nonstock2);
-        if CheckLicensePermission(DATABASE::"Item Cross Reference") then
+        if CheckLicensePermission(DATABASE::"Item Reference") then
             NonstockItemCrossRef(Nonstock2);
         UpdatePurchPrice(Nonstock2);
     end;
@@ -141,66 +141,67 @@ codeunit 50014 "HIS Nonstock Item Mgt."
         PriceMgt: Codeunit "Purch. Price Calc. Mgt.";
         DirectCost: Decimal;
     begin
-        if not Item.Get(pNSItem."Item No.") then
-            exit;
-        if (pNSItem."Vendor No." = '') or (pNSItem."Vendor Item No." = '') then
-            exit;
-        if pNSItem."Negotiated Cost" <> 0 then
-            DirectCost := pNSItem."Negotiated Cost"
-        else
-            DirectCost := pNSItem."Published Cost";
-        if DirectCost = 0 then
-            exit;
-        PurchPrice.SetRange(Type, PurchPrice.Type::Item);
-        PurchPrice.SetRange(Code, pNSItem."Item No.");
-        PurchPrice.SetRange("Item No.", pNSItem."Item No.");
-        PurchPrice.SetRange("Vendor No.", pNSItem."Vendor No.");
-        PurchPrice.SetRange("Variant Code", '');
-        PurchPrice.SetRange("Currency Code", '');
-        PurchPrice.SetRange("Unit of Measure Code", pNSItem."Unit of Measure");
-        PurchPrice.SetRange("Price Unit", pNSItem."Qty. per Unit of Measure");
-        PurchPrice.SetRange(Type, PurchPrice.Type::Item);
-        PurchPrice.SetRange("Ending Date", 0D);
-        if PurchPrice.FindLast then begin
-            if PurchPrice."Direct Unit Cost" <> pNSItem."Unit Price" then begin
-                if (PurchPrice."Ending Date" = 0D) and ((PurchPrice."Starting Date" < WorkDate) or (PurchPrice."Starting Date" = 0D)) then begin
-                    PurchPrice.Validate("Direct Unit Cost", pNSItem."Unit Price");
-                    PurchPrice.Modify;
-                end else begin
-                    PurchPrice.Reset;
-                    PurchPrice.Init;
-                    PurchPrice.Validate(Type, PurchPrice.Type::Item);
-                    PurchPrice.Validate(Code, pNSItem."Item No.");
-                    PurchPrice.Validate("Item No.", pNSItem."Item No.");
-                    PurchPrice.Validate("Vendor No.", pNSItem."Vendor No.");
-                    PurchPrice.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
-                    PurchPrice.Validate("Price Unit", pNSItem."Qty. per Unit of Measure");
-                    PurchPrice.Validate("Direct Unit Cost", DirectCost);
-                    PurchPrice.Validate("Starting Date", WorkDate);
-                    PurchPrice.Insert(true);
-                end;
-            end;
-        end else begin
-            PurchPrice.Reset;
-            PurchPrice.Init;
-            PurchPrice.Validate(Type, PurchPrice.Type::Item);
-            PurchPrice.Validate(Code, pNSItem."Item No.");
-            PurchPrice.Validate("Item No.", pNSItem."Item No.");
-            PurchPrice.Validate("Vendor No.", pNSItem."Vendor No.");
-            PurchPrice.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
-            PurchPrice.Validate("Price Unit", pNSItem."Qty. per Unit of Measure");
-            PurchPrice.Validate("Direct Unit Cost (Price Unit)", DirectCost);
+        // ToDo : Update Purchase Prices from Nonstock Items
+        // if not Item.Get(pNSItem."Item No.") then
+        //     exit;
+        // if (pNSItem."Vendor No." = '') or (pNSItem."Vendor Item No." = '') then
+        //     exit;
+        // if pNSItem."Negotiated Cost" <> 0 then
+        //     DirectCost := pNSItem."Negotiated Cost"
+        // else
+        //     DirectCost := pNSItem."Published Cost";
+        // if DirectCost = 0 then
+        //     exit;
+        // PurchPrice.SetRange(Type, PurchPrice.Type::Item);
+        // PurchPrice.SetRange(Code, pNSItem."Item No.");
+        // PurchPrice.SetRange("Item No.", pNSItem."Item No.");
+        // PurchPrice.SetRange("Vendor No.", pNSItem."Vendor No.");
+        // PurchPrice.SetRange("Variant Code", '');
+        // PurchPrice.SetRange("Currency Code", '');
+        // PurchPrice.SetRange("Unit of Measure Code", pNSItem."Unit of Measure");
+        // PurchPrice.SetRange("Price Unit", pNSItem."Qty. per Unit of Measure");
+        // PurchPrice.SetRange(Type, PurchPrice.Type::Item);
+        // PurchPrice.SetRange("Ending Date", 0D);
+        // if PurchPrice.FindLast then begin
+        //     if PurchPrice."Direct Unit Cost" <> pNSItem."Unit Price" then begin
+        //         if (PurchPrice."Ending Date" = 0D) and ((PurchPrice."Starting Date" < WorkDate) or (PurchPrice."Starting Date" = 0D)) then begin
+        //             PurchPrice.Validate("Direct Unit Cost", pNSItem."Unit Price");
+        //             PurchPrice.Modify;
+        //         end else begin
+        //             PurchPrice.Reset;
+        //             PurchPrice.Init;
+        //             PurchPrice.Validate(Type, PurchPrice.Type::Item);
+        //             PurchPrice.Validate(Code, pNSItem."Item No.");
+        //             PurchPrice.Validate("Item No.", pNSItem."Item No.");
+        //             PurchPrice.Validate("Vendor No.", pNSItem."Vendor No.");
+        //             PurchPrice.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
+        //             PurchPrice.Validate("Price Unit", pNSItem."Qty. per Unit of Measure");
+        //             PurchPrice.Validate("Direct Unit Cost", DirectCost);
+        //             PurchPrice.Validate("Starting Date", WorkDate);
+        //             PurchPrice.Insert(true);
+        //         end;
+        //     end;
+        // end else begin
+        //     PurchPrice.Reset;
+        //     PurchPrice.Init;
+        //     PurchPrice.Validate(Type, PurchPrice.Type::Item);
+        //     PurchPrice.Validate(Code, pNSItem."Item No.");
+        //     PurchPrice.Validate("Item No.", pNSItem."Item No.");
+        //     PurchPrice.Validate("Vendor No.", pNSItem."Vendor No.");
+        //     PurchPrice.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
+        //     PurchPrice.Validate("Price Unit", pNSItem."Qty. per Unit of Measure");
+        //     PurchPrice.Validate("Direct Unit Cost (Price Unit)", DirectCost);
 
-            PurchPrice.Validate("Starting Date", WorkDate);
-            PurchPrice.Insert(true);
-        end;
+        //     PurchPrice.Validate("Starting Date", WorkDate);
+        //     PurchPrice.Insert(true);
+        // end;
     end;
 
     internal procedure DeleteObsoleteNSItems()
     var
         NSItem: Record "Nonstock Item";
     begin
-        NSItem.SetRange(Obsolete, true);
+        NSItem.SetRange(HISObsolete, true);
         NSItem.DeleteAll;
     end;
 
@@ -221,34 +222,34 @@ codeunit 50014 "HIS Nonstock Item Mgt."
 
     local procedure NonstockItemCrossRef(var NonStock2: Record "Nonstock Item")
     var
-        ItemCrossReference: Record "Item Cross Reference";
+        ItemCrossReference: Record "Item Reference";
     begin
         ItemCrossReference.SetRange("Item No.", NonStock2."Item No.");
         ItemCrossReference.SetRange("Unit of Measure", NonStock2."Unit of Measure");
-        ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::Vendor);
-        ItemCrossReference.SetRange("Cross-Reference Type No.", NonStock2."Vendor No.");
-        ItemCrossReference.SetRange("Cross-Reference No.", NonStock2."Vendor Item No.");
+        ItemCrossReference.SetRange("Reference Type", ItemCrossReference."Reference Type"::Vendor);
+        ItemCrossReference.SetRange("Reference Type No.", NonStock2."Vendor No.");
+        ItemCrossReference.SetRange("Reference No.", NonStock2."Vendor Item No.");
         if not ItemCrossReference.FindFirst then begin
             ItemCrossReference.Init;
             ItemCrossReference.Validate("Item No.", NonStock2."Item No.");
             ItemCrossReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
-            ItemCrossReference.Validate("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::Vendor);
-            ItemCrossReference.Validate("Cross-Reference Type No.", NonStock2."Vendor No.");
-            ItemCrossReference.Validate("Cross-Reference No.", NonStock2."Vendor Item No.");
+            ItemCrossReference.Validate("Reference Type", ItemCrossReference."Reference Type"::Vendor);
+            ItemCrossReference.Validate("Reference Type No.", NonStock2."Vendor No.");
+            ItemCrossReference.Validate("Reference No.", NonStock2."Vendor Item No.");
             ItemCrossReference.Insert;
         end;
         if NonStock2."Bar Code" <> '' then begin
             ItemCrossReference.Reset;
             ItemCrossReference.SetRange("Item No.", NonStock2."Item No.");
             ItemCrossReference.SetRange("Unit of Measure", NonStock2."Unit of Measure");
-            ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
-            ItemCrossReference.SetRange("Cross-Reference No.", NonStock2."Bar Code");
+            ItemCrossReference.SetRange("Reference Type", ItemCrossReference."Reference Type"::"Bar Code");
+            ItemCrossReference.SetRange("Reference No.", NonStock2."Bar Code");
             if not ItemCrossReference.FindFirst then begin
                 ItemCrossReference.Init;
                 ItemCrossReference.Validate("Item No.", NonStock2."Item No.");
                 ItemCrossReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
-                ItemCrossReference.Validate("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
-                ItemCrossReference.Validate("Cross-Reference No.", NonStock2."Bar Code");
+                ItemCrossReference.Validate("Reference Type", ItemCrossReference."Reference Type"::"Bar Code");
+                ItemCrossReference.Validate("Reference No.", NonStock2."Bar Code");
                 ItemCrossReference.Insert;
             end;
         end;

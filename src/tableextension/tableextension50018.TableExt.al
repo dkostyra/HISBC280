@@ -25,13 +25,13 @@ tableextension 50018 HIStableextension50018 extends "Gen. Journal Line"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
-            TableRelation = "Dimension Value".Code WHERE ("Global Dimension No." = CONST (3),
-                                                          Blocked = CONST (false));
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(3),
+                                                          Blocked = CONST(false));
 
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                ValidateShortcutDimCode(3, "Shortcut Dimension 3 Code");
+                ValidateShortcutDimCode(3, "HISShortcut Dimension 3 Code");
                 // STOP KVS001.stw
             end;
         }
@@ -42,13 +42,13 @@ tableextension 50018 HIStableextension50018 extends "Gen. Journal Line"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
-            TableRelation = "Dimension Value".Code WHERE ("Global Dimension No." = CONST (4),
-                                                          Blocked = CONST (false));
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(4),
+                                                          Blocked = CONST(false));
 
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                ValidateShortcutDimCode(4, "Shortcut Dimension 4 Code");
+                ValidateShortcutDimCode(4, "HISShortcut Dimension 4 Code");
                 // STOP KVS001.stw
             end;
         }
@@ -59,13 +59,13 @@ tableextension 50018 HIStableextension50018 extends "Gen. Journal Line"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
-            TableRelation = "Dimension Value".Code WHERE ("Global Dimension No." = CONST (5),
-                                                          Blocked = CONST (false));
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(5),
+                                                          Blocked = CONST(false));
 
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                ValidateShortcutDimCode(5, "Shortcut Dimension 5 Code");
+                ValidateShortcutDimCode(5, "HISShortcut Dimension 5 Code");
                 // STOP KVS001.stw
             end;
         }
@@ -76,13 +76,13 @@ tableextension 50018 HIStableextension50018 extends "Gen. Journal Line"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
-            TableRelation = "Dimension Value".Code WHERE ("Global Dimension No." = CONST (6),
-                                                          Blocked = CONST (false));
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(6),
+                                                          Blocked = CONST(false));
 
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                ValidateShortcutDimCode(6, "Shortcut Dimension 6 Code");
+                ValidateShortcutDimCode(6, "HISShortcut Dimension 6 Code");
                 // STOP KVS001.stw
             end;
         }
@@ -93,13 +93,13 @@ tableextension 50018 HIStableextension50018 extends "Gen. Journal Line"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
-            TableRelation = "Dimension Value".Code WHERE ("Global Dimension No." = CONST (7),
-                                                          Blocked = CONST (false));
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(7),
+                                                          Blocked = CONST(false));
 
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                ValidateShortcutDimCode(7, "Shortcut Dimension 7 Code");
+                ValidateShortcutDimCode(7, "HISShortcut Dimension 7 Code");
                 // STOP KVS001.stw
             end;
         }
@@ -110,13 +110,13 @@ tableextension 50018 HIStableextension50018 extends "Gen. Journal Line"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
-            TableRelation = "Dimension Value".Code WHERE ("Global Dimension No." = CONST (8),
-                                                          Blocked = CONST (false));
+            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(8),
+                                                          Blocked = CONST(false));
 
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                ValidateShortcutDimCode(8, "Shortcut Dimension 8 Code");
+                ValidateShortcutDimCode(8, "HISShortcut Dimension 8 Code");
                 // STOP KVS001.stw
             end;
         }
@@ -130,7 +130,7 @@ tableextension 50018 HIStableextension50018 extends "Gen. Journal Line"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Gen. Journal Line"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("Gen. Journal Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

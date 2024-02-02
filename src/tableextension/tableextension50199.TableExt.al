@@ -24,40 +24,40 @@ tableextension 50199 HIStableextension50199 extends "KVSPSAZDE-Header"
 
         //Unsupported feature: Property Insertion (Editable) on ""Break Time"(Field 152)".
 
-        modify("Creation UserID")
-        {
+        // modify("Creation UserID")
+        // {
 
-            //Unsupported feature: Property Modification (Data type) on ""Creation UserID"(Field 251)".
+        //     //Unsupported feature: Property Modification (Data type) on ""Creation UserID"(Field 251)".
 
-            TableRelation = User."User Name";
+        //     TableRelation = User."User Name";
 
-            //Unsupported feature: Property Insertion (ValidateTableRelation) on ""Creation UserID"(Field 251)".
-
-
-            //Unsupported feature: Property Insertion (TestTableRelation) on ""Creation UserID"(Field 251)".
+        //     //Unsupported feature: Property Insertion (ValidateTableRelation) on ""Creation UserID"(Field 251)".
 
 
-            //Unsupported feature: Property Insertion (DataClassification) on ""Creation UserID"(Field 251)".
-
-            Description = 'KVS: Fix length, TableRelations, Dataclassification';
-        }
-        modify("Last UserID Modified")
-        {
-
-            //Unsupported feature: Property Modification (Data type) on ""Last UserID Modified"(Field 252)".
-
-            TableRelation = User."User Name";
-
-            //Unsupported feature: Property Insertion (ValidateTableRelation) on ""Last UserID Modified"(Field 252)".
+        //     //Unsupported feature: Property Insertion (TestTableRelation) on ""Creation UserID"(Field 251)".
 
 
-            //Unsupported feature: Property Insertion (TestTableRelation) on ""Last UserID Modified"(Field 252)".
+        //     //Unsupported feature: Property Insertion (DataClassification) on ""Creation UserID"(Field 251)".
+
+        //     Description = 'KVS: Fix length, TableRelations, Dataclassification';
+        // }
+        // modify("Last UserID Modified")
+        // {
+
+        //     //Unsupported feature: Property Modification (Data type) on ""Last UserID Modified"(Field 252)".
+
+        //     TableRelation = User."User Name";
+
+        //     //Unsupported feature: Property Insertion (ValidateTableRelation) on ""Last UserID Modified"(Field 252)".
 
 
-            //Unsupported feature: Property Insertion (DataClassification) on ""Last UserID Modified"(Field 252)".
+        //     //Unsupported feature: Property Insertion (TestTableRelation) on ""Last UserID Modified"(Field 252)".
 
-            Description = 'KVS: Fix length, TableRelations, Dataclassification';
-        }
+
+        //     //Unsupported feature: Property Insertion (DataClassification) on ""Last UserID Modified"(Field 252)".
+
+        //     Description = 'KVS: Fix length, TableRelations, Dataclassification';
+        // }
 
 
         //Unsupported feature: Code Modification on ""Job No."(Field 4).OnValidate".

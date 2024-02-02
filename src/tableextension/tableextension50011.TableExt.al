@@ -36,8 +36,9 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
     {
         modify("KVSPSAJob No.")
         {
-            TableRelation = Job."No." WHERE(Blocked = FILTER(" " | Times),
-                                             Status = FILTER(<> Completed & <> Lost));
+            // ToDo : Job Status Filter
+            TableRelation = Job."No."; // WHERE(Blocked = FILTER(" " | Times),
+                                       //      Status = FILTER(<> Completed & <> Lost));
             Description = 'KVS: Do Not Allow Status Lost';
         }
         modify("KVSPSAEfficiency Period")
@@ -60,7 +61,7 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
             Caption = 'Company Location Code';
             DataClassification = ToBeClassified;
             Description = 'HIS.DAKO';
-            TableRelation = "Company Location".Code;
+            TableRelation = "HISCompany Location".Code;
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
@@ -69,18 +70,18 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(95000; "HISUnp. Document to archive ECM"; Boolean)
+        field(95000; "HISUnpDocument to archive ECM"; Boolean)
         {
             Caption = 'Unp. Document to archive in ECM';
             Description = 'KVS For ECM - only for Printed Quote/Orders';
         }
     }
-    keys
-    {
-        key(Key1; "Unp. Document to archive ECM")
-        {
-        }
-    }
+    // keys
+    // {
+    //     key(Key1; "Unp. Document to archive ECM")
+    //     {
+    //     }
+    // }
 
     //Unsupported feature: Variable Insertion (Variable: _KVSLoc_) (VariableCollection) on "RecreateSalesLines(PROCEDURE 4)".
 

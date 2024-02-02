@@ -11,7 +11,7 @@ pageextension 50068 HISpageextension50068 extends "Incoming Doc. Attach. FactBox
 
                 trigger OnAction()
                 var
-                    KWPImp: Codeunit "KWP Mgt";
+                    KWPImp: Codeunit "HISKWP Mgt";
                 begin
                     KWPImp.Run;
                 end;

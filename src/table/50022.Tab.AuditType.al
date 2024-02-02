@@ -75,20 +75,21 @@ table 50022 "HISAudit Type"
             Caption = 'Optional';
             DataClassification = ToBeClassified;
         }
-        field(41; "Job Status"; Option)
+        //field(41; "Job Status"; Option)
+        field(41; "Job Status"; enum HISAuditJobStatus)
         {
             Caption = 'Job Status';
             DataClassification = ToBeClassified;
             Description = 'KVS Extend Status with Lost';
-            InitValue = Open;
-            OptionCaption = 'Planning,Quote,Open,Completed,,,,,Lost,not available';
-            OptionMembers = Planning,Quote,Open,Completed,,,,,Lost,"not available";
+            // OptionCaption = 'Planning,Quote,Open,Completed,,,,,Lost,not available';
+            // OptionMembers = Planning,Quote,Open,Completed,,,,,Lost,"not available";
 
             trigger OnValidate()
             var
                 JobPlanningLine: Record "Job Planning Line";
                 JobPlanningLineReserve: Codeunit "Job Planning Line-Reserve";
             begin
+
             end;
         }
         field(42; "Area"; Option)

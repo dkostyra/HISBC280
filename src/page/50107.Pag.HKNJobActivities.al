@@ -309,7 +309,7 @@ page 50107 "HISHKN Job Activities"
         SetFilter("Date Filter3", '<%1', LastMonthStart);
 
         if UserSetup.Get(UserId) then
-            SetFilter("Resource Filter", UserSetup."Resource No.");
+            SetFilter("Resource Filter", UserSetup."KVSPSAResource No.");
     end;
 
     var

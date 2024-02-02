@@ -1,3 +1,5 @@
+/*
+// ToDo : DC Sales Order with Image
 page 50095 "HISSales Order with Image"
 {
     // ---------------------------------------------------------------
@@ -1156,7 +1158,7 @@ page 50095 "HISSales Order with Image"
                     Importance = Promoted;
                 }
             }
-            part(QueryPart; HitlistByPart)
+            part(QueryPart; HISHitlistByPart)
             {
                 Caption = 'DMS-Documents';
                 Description = 'ECM';
@@ -1307,7 +1309,7 @@ page 50095 "HISSales Order with Image"
             {
                 ApplicationArea = Notes;
             }
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -2760,7 +2762,7 @@ page 50095 "HISSales Order with Image"
         _KFWLoc_: Boolean;
         SalesSetupLoc: Record "Sales & Receivables Setup";
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
     begin
         if UserMgt.GetSalesFilter <> '' then begin
             FilterGroup(2);
@@ -2866,7 +2868,7 @@ page 50095 "HISSales Order with Image"
         ModuleMgtZPE: Codeunit "Module Mgt ZPE";
         IsComplianceActive: Boolean;
         _ECM_: Integer;
-        GeneralLib: Codeunit "General Lib";
+        GeneralLib: ."HISUse Agiles WorkfloCodeunit KVSKBAGeneralLibw";
         [InDataSet]
         FilePlanActive: Boolean;
         [InDataSet]
@@ -3094,4 +3096,4 @@ page 50095 "HISSales Order with Image"
         // STOP KFW037.stw
     end;
 }
-
+*/

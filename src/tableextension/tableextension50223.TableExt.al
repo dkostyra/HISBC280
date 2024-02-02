@@ -1,4 +1,4 @@
-tableextension 50223 HIStableextension50223 extends "Document Text Translation"
+tableextension 50223 HIStableextension50223 extends KVSKBADocumentTextTranslation
 {
     // #1..31
     // 

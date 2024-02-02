@@ -14,7 +14,7 @@ report 50801 "Create Job DeAccr. Suggestion"
     {
         dataitem(Job; Job)
         {
-            RequestFilterFields = "No.", Status, "Outline Agreement No.", "Sell-to Customer No.", "Bill-to Customer No.";
+            RequestFilterFields = "No.", Status, "HISOutline Agreement No.", "Sell-to Customer No.", "Bill-to Customer No.";
 
             trigger OnAfterGetRecord()
             begin

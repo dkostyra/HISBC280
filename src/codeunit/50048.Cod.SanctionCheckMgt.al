@@ -13,17 +13,17 @@ codeunit 50048 "HISSanction Check Mgt."
     var
         SanctionCheckIsRequiredLoc: Boolean;
     begin
-        // Initialize fields "Sanction Check Status", "Blocked", and "Blocked By"
+        // Initialize fields "Sanction Check Status", "Blocked", and "KVSKBABlockedBy"
 
         with CustVar do begin
-            if Maintenance = Maintenance::"Maintenance Completed" then
-                FieldError(Maintenance);
+            if KVSKBAMaintenance = KVSKBAMaintenance::"Maintenance Completed" then
+                FieldError(KVSKBAMaintenance);
 
             SalesReceivablesSetup.Get;
             SanctionCheckIsRequiredLoc := IsCustSanctionCheckRequiredOnFinishMaintenance(CustVar);
 
             InitCustSanctionCheckStatus2(CustVar, SanctionCheckIsRequiredLoc);
-            SetCustBlockedWhenMaintenanceInProgress(CustVar, SalesReceivablesSetup."Check Mandatory Fields Cust.", SanctionCheckIsRequiredLoc);
+            SetCustBlockedWhenMaintenanceInProgress(CustVar, SalesReceivablesSetup.KVSKBACheckMandatoryFieldsCust, SanctionCheckIsRequiredLoc);
         end; // WITH CustVar DO
     end;
 
@@ -31,17 +31,17 @@ codeunit 50048 "HISSanction Check Mgt."
     var
         SanctionCheckIsRequiredLoc: Boolean;
     begin
-        // Initialize fields "Sanction Check Status", "Blocked", and "Blocked By"
+        // Initialize fields "Sanction Check Status", "Blocked", and "KVSKBABlockedBy"
 
         with VendVar do begin
-            if Maintenance = Maintenance::"Maintenance Completed" then
-                FieldError(Maintenance);
+            if KVSKBAMaintenance = KVSKBAMaintenance::"Maintenance Completed" then
+                FieldError(KVSKBAMaintenance);
 
             PurchasesPayablesSetup.Get;
             SanctionCheckIsRequiredLoc := IsVendSanctionCheckRequiredOnFinishMaintenance(VendVar);
 
             InitVendSanctionCheckStatus2(VendVar, SanctionCheckIsRequiredLoc);
-            SetVendBlockedWhenMaintenanceInProgress(VendVar, PurchasesPayablesSetup."Check Mandatory Fields Vendor", SanctionCheckIsRequiredLoc);
+            SetVendBlockedWhenMaintenanceInProgress(VendVar, PurchasesPayablesSetup.KVSKBACheckMandFieldsVendor, SanctionCheckIsRequiredLoc);
         end; // WITH VendVar DO
     end;
 
@@ -65,11 +65,11 @@ codeunit 50048 "HISSanction Check Mgt."
 
         with CustVar do begin
             if SanctionCheckIsRequiredPar then begin
-                if "Blocked By" <> "Blocked By"::"Sanction Check (Document)" then begin
-                    "Sanction Check Status" := "Sanction Check Status"::Pending;
+                if "KVSKBABlockedBy" <> "KVSKBABlockedBy"::"Sanction Check (Document)" then begin
+                    "HISSanction Check Status" := "HISSanction Check Status"::Pending;
                 end;
             end else begin
-                "Sanction Check Status" := "Sanction Check Status"::"Not Required";
+                "HISSanction Check Status" := "HISSanction Check Status"::"Not Required";
             end;
         end; // WITH CustVar DO
     end;
@@ -80,49 +80,49 @@ codeunit 50048 "HISSanction Check Mgt."
 
         with VendVar do begin
             if SanctionCheckIsRequiredPar then begin
-                if "Blocked By" <> "Blocked By"::"Sanction Check (Document)" then begin
-                    "Sanction Check Status" := "Sanction Check Status"::Pending;
+                if "KVSKBABlockedBy" <> "KVSKBABlockedBy"::"Sanction Check (Document)" then begin
+                    "HISSanction Check Status" := "HISSanction Check Status"::Pending;
                 end;
             end else begin
-                "Sanction Check Status" := "Sanction Check Status"::"Not Required";
+                "HISSanction Check Status" := "HISSanction Check Status"::"Not Required";
             end;
         end; // WITH VendVar DO
     end;
 
     local procedure SetCustBlockedWhenMaintenanceInProgress(var CustVar: Record Customer; MandatoryFieldsCheckIsRequiredPar: Boolean; SanctionCheckIsRequiredPar: Boolean)
     begin
-        // Set Blocked and "Blocked By" when customer maintenance is in progress
+        // Set Blocked and "KVSKBABlockedBy" when customer maintenance is in progress
 
         // NOTE:
         // Field "Maintenance" must be updated before calling this function
 
         // Start KFW001.wme + kfw002.wme
         with CustVar do begin
-            if Maintenance = Maintenance::"Maintenance Completed" then
-                FieldError(Maintenance);
+            if KVSKBAMaintenance = KVSKBAMaintenance::"Maintenance Completed" then
+                FieldError(KVSKBAMaintenance);
 
             if MandatoryFieldsCheckIsRequiredPar or SanctionCheckIsRequiredPar then begin
                 Validate(Blocked, Blocked::All);
 
                 if SanctionCheckIsRequiredPar then begin
-                    if "Blocked By" <> "Blocked By"::"Sanction Check (Document)" then begin
+                    if "KVSKBABlockedBy" <> "KVSKBABlockedBy"::"Sanction Check (Document)" then begin
                         if MandatoryFieldsCheckIsRequiredPar then begin
-                            "Blocked By" := "Blocked By"::"Mandat. Fields & Sanction Check";
+                            "KVSKBABlockedBy" := "KVSKBABlockedBy"::"Mandat. Fields & Sanction Check";
                         end else begin
-                            "Blocked By" := "Blocked By"::"Sanction Check";
+                            "KVSKBABlockedBy" := "KVSKBABlockedBy"::"Sanction Check";
                         end;
                     end; // Not blocked by document sanction check
                 end else begin
-                    "Blocked By" := "Blocked By"::"Checking Mandatory Fields";
+                    "KVSKBABlockedBy" := "KVSKBABlockedBy"::"Checking Mandatory Fields";
                 end; // No sanction check required
             end else begin
                 // No check required
                 Validate(Blocked, "Blocked (User)");
 
                 if Blocked = Blocked::" " then begin
-                    "Blocked By" := "Blocked By"::" ";
+                    "KVSKBABlockedBy" := "KVSKBABlockedBy"::" ";
                 end else begin
-                    "Blocked By" := "Blocked By"::User;
+                    "KVSKBABlockedBy" := "KVSKBABlockedBy"::User;
                 end;
             end;
         end; // WITH CustVar DO
@@ -131,38 +131,38 @@ codeunit 50048 "HISSanction Check Mgt."
 
     local procedure SetVendBlockedWhenMaintenanceInProgress(var VendVar: Record Vendor; MandatoryFieldsCheckIsRequiredPar: Boolean; SanctionCheckIsRequiredPar: Boolean)
     begin
-        // Set Blocked and "Blocked By" when vendor maintenance is in progress
+        // Set Blocked and "KVSKBABlockedBy" when vendor maintenance is in progress
 
         // NOTE:
         // Field "Maintenance" must be updated before calling this function
 
         // Start KFW001.wme + kfw002.wme
         with VendVar do begin
-            if Maintenance = Maintenance::"Maintenance Completed" then
-                FieldError(Maintenance);
+            if KVSKBAMaintenance = KVSKBAMaintenance::"Maintenance Completed" then
+                FieldError(KVSKBAMaintenance);
 
             if MandatoryFieldsCheckIsRequiredPar or SanctionCheckIsRequiredPar then begin
                 Validate(Blocked, Blocked::All);
 
                 if SanctionCheckIsRequiredPar then begin
-                    if "Blocked By" <> "Blocked By"::"Sanction Check (Document)" then begin
+                    if "KVSKBABlockedBy" <> "KVSKBABlockedBy"::"Sanction Check (Document)" then begin
                         if MandatoryFieldsCheckIsRequiredPar then begin
-                            "Blocked By" := "Blocked By"::"Mandat. Fields & Sanction Check";
+                            "KVSKBABlockedBy" := "KVSKBABlockedBy"::"Mandat. Fields & Sanction Check";
                         end else begin
-                            "Blocked By" := "Blocked By"::"Sanction Check";
+                            "KVSKBABlockedBy" := "KVSKBABlockedBy"::"Sanction Check";
                         end;
                     end; // Not blocked by document sanction check
                 end else begin
-                    "Blocked By" := "Blocked By"::"Checking Mandatory Fields";
+                    "KVSKBABlockedBy" := "KVSKBABlockedBy"::"Checking Mandatory Fields";
                 end; // No sanction check required
             end else begin
                 // No check required
                 Validate(Blocked, "Blocked (User)");
 
                 if Blocked = Blocked::" " then begin
-                    "Blocked By" := "Blocked By"::" ";
+                    "KVSKBABlockedBy" := "KVSKBABlockedBy"::" ";
                 end else begin
-                    "Blocked By" := "Blocked By"::User;
+                    "KVSKBABlockedBy" := "KVSKBABlockedBy"::User;
                 end;
             end;
         end; // WITH VendVar DO

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50058 HISpageextension50058 extends "Posted Purch. Cr. Memo Subform"
 {
     // #1..56
@@ -13,15 +14,17 @@ pageextension 50058 HISpageextension50058 extends "Posted Purch. Cr. Memo Subfor
     {
         addafter("ShortcutDimCode[8]")
         {
-            field("HISVAT Bus. Posting Group"; "VAT Bus. Posting Group")
+            field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 Description = 'HIS New';
             }
-            field("HISVAT Prod. Posting Group"; "VAT Prod. Posting Group")
+            field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
                 Description = 'HIS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

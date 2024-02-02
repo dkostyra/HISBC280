@@ -5,30 +5,13 @@ pageextension 50304 HISpageextension50304 extends "CRK Factual Proof"
     {
         addafter("Total Amount (LCY)")
         {
-            field("HISTotal Payed (LCY)"; "Total Payed (LCY)")
+            field("HISTotal Payed (LCY)"; Rec."Total Payed (LCY)")
             {
+                ApplicationArea = All;
+                ToolTip = 'This field shows the amount of all tempered amounts is (amount paid) for the specified in the Date Filter period displayed. You can use the field tempered amount so that it is calculated only on the basis of a certain date or certain travel costs document types, cost centers or cost units filter.';
             }
         }
     }
-    actions
-    {
 
-
-        //Unsupported feature: Code Insertion on ""Email Text"(Action 1113400036)".
-
-        //trigger OnAction()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        Rec.ShowEmailText();
-        */
-        //end;
-
-        //Unsupported feature: Property Deletion (RunObject) on ""Email Text"(Action 1113400036)".
-
-
-        //Unsupported feature: Property Deletion (RunPageLink) on ""Email Text"(Action 1113400036)".
-
-    }
 }
 

@@ -1,3 +1,4 @@
+/* OBSOLETE
 page 50003 "HISSession Log"
 {
     // ---------------------------------------------------------------
@@ -10,7 +11,7 @@ page 50003 "HISSession Log"
     Caption = 'Session Log';
     Editable = false;
     PageType = List;
-    SourceTable = "Active Session Log";
+    SourceTable = "HISActive Session Log";
     SourceTableView = SORTING(Company, Date)
                       ORDER(Ascending);
 
@@ -95,4 +96,4 @@ page 50003 "HISSession Log"
             pLimUser := Round(iSessionLog."No. Limited User" / iSessionLog.Count, 1);
     end;
 }
-
+*/

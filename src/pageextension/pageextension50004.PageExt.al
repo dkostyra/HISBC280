@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50004 HISpageextension50004 extends "Chart of Accounts"
 {
     // #1..37
@@ -11,18 +12,22 @@ pageextension 50004 HISpageextension50004 extends "Chart of Accounts"
     //                                      New Field "Search Name"
     layout
     {
-        addafter("Datev Account No.")
+        addafter("Default IC Partner G/L Acc. No")
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS New';
                 Visible = false;
+                Caption = 'Effort Type Code';
             }
-            field("HISSearch Name"; "Search Name")
+            field("HISSearch Name"; Rec."Search Name")
             {
                 Description = 'KVS New';
+                Caption = 'Search Name';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

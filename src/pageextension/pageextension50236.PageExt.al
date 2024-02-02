@@ -1,4 +1,5 @@
-pageextension 50236 HISpageextension50236 extends "FC Hist. Data"
+#pragma implicitwith disable
+pageextension 50236 HISpageextension50236 extends "kvspsaFC Hist. Data"
 {
     // #1..18
     // 
@@ -11,47 +12,47 @@ pageextension 50236 HISpageextension50236 extends "FC Hist. Data"
     //                         54           Add Addition Fields
     layout
     {
-        addafter("PSP Version No.")
+        addafter(PSPVersionNo)
         {
-            field("HISBudget Line No."; "Budget Line No.")
+            field("HISBudget Line No."; Rec."HISBudget Line No.")
             {
                 Description = 'KVS New';
             }
         }
-        addafter("Amount (LCY)")
+        addafter(AmountLCY)
         {
-            field("HISOverhead Level 1 (LCY)"; "Overhead Level 1 (LCY)")
+            field("HISOverhead Level 1 (LCY)"; Rec."HISOverhead Level 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISOverhead Level 2 (LCY)"; "Overhead Level 2 (LCY)")
+            field("HISOverhead Level 2 (LCY)"; Rec."HISOverhead Level 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISAdministration Overhead (LCY)"; "Administration Overhead (LCY)")
+            field("HISAdministrationOverhead(LCY)"; Rec."HISAdministrationOverhead(LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISSales Overhead (LCY)"; "Sales Overhead (LCY)")
+            field("HISSales Overhead (LCY)"; Rec."HISSales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISRisk Overhead (LCY)"; "Risk Overhead (LCY)")
+            field("HISRisk Overhead (LCY)"; Rec."HISRisk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISInterest Overhead (LCY)"; "Interest Overhead (LCY)")
+            field("HISInterest Overhead (LCY)"; Rec."HISInterest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISTotal Cost with Overhead (LCY)"; "Total Cost with Overhead (LCY)")
+            field("HISTotalCostwithOverhead (LCY)"; Rec."HISTotalCostwithOverhead (LCY)")
             {
                 Description = 'KVS New';
             }
         }
-        addafter("Description 2")
+        addafter(Description2)
         {
-            field("HISJob Forecast Line No."; "Job Forecast Line No.")
+            field("HISJob Forecast Line No."; Rec."Job Forecast Line No.")
             {
                 Description = 'KVS New';
                 Visible = false;
@@ -59,4 +60,6 @@ pageextension 50236 HISpageextension50236 extends "FC Hist. Data"
         }
     }
 }
+
+#pragma implicitwith restore
 

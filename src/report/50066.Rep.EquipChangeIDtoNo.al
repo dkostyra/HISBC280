@@ -4,13 +4,13 @@ report 50066 "HISEquip_Change_IDtoNo"
 
     dataset
     {
-        dataitem(Equipment; Equipment)
+        dataitem(Equipment; HISEquipment)
         {
-            DataItemTableView = SORTING (ID);
+            DataItemTableView = SORTING(ID);
             RequestFilterFields = ID;
-            dataitem("Equipment Check Entry"; "Equipment Check Entry")
+            dataitem("Equipment Check Entry"; "HISEquipment Check Entry")
             {
-                DataItemLink = ID = FIELD (ID);
+                DataItemLink = ID = FIELD(ID);
 
                 trigger OnAfterGetRecord()
                 begin
@@ -18,9 +18,9 @@ report 50066 "HISEquip_Change_IDtoNo"
                     "Equipment Check Entry".Modify;
                 end;
             }
-            dataitem("Equipment Spare Part"; "Equipment Spare Part")
+            dataitem("Equipment Spare Part"; "HISEquipment Spare Part")
             {
-                DataItemLink = "Equipment No." = FIELD (ID);
+                DataItemLink = "Equipment No." = FIELD(ID);
 
                 trigger OnAfterGetRecord()
                 begin

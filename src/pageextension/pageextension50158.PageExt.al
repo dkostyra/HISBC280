@@ -1,5 +1,7 @@
-pageextension 50158 HISpageextension50158 extends "Delete User Personalization"
+
+/*pageextension 50158 HISpageextension50158 extends "Delete User Personalization"
 {
+    
     actions
     {
         addfirst(processing)
@@ -18,3 +20,4 @@ pageextension 50158 HISpageextension50158 extends "Delete User Personalization"
     }
 }
 
+*/

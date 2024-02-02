@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 71163 "HISInvoice Receipt List"
 {
     // ---------------------------------------------
@@ -11,7 +12,7 @@ page 71163 "HISInvoice Receipt List"
     Caption = 'Invoice Receipt List';
     Editable = false;
     PageType = List;
-    SourceTable = "Invoice Receipt";
+    SourceTable = "HISInvoice Receipt";
 
     layout
     {
@@ -20,14 +21,14 @@ page 71163 "HISInvoice Receipt List"
             repeater(Control1000000000)
             {
                 ShowCaption = false;
-                field(Status; Status) { }
-                field("No."; "No.") { }
-                field("Receipt Date"; "Receipt Date") { }
-                field("Vendor No."; "Vendor No.") { }
-                field("Invoice Date"; "Invoice Date") { }
-                field("Ext. Document No."; "Ext. Document No.") { }
-                field(Description; Description) { }
-                field("Invoice Amount Gross"; "Invoice Amount Gross") { }
+                field(Status; Rec.Status) { }
+                field("No."; Rec."No.") { }
+                field("Receipt Date"; Rec."Receipt Date") { }
+                field("Vendor No."; Rec."Vendor No.") { }
+                field("Invoice Date"; Rec."Invoice Date") { }
+                field("Ext. Document No."; Rec."Ext. Document No.") { }
+                field(Description; Rec.Description) { }
+                field("Invoice Amount Gross"; Rec."Invoice Amount Gross") { }
             }
         }
     }
@@ -36,4 +37,6 @@ page 71163 "HISInvoice Receipt List"
     {
     }
 }
+
+#pragma implicitwith restore
 

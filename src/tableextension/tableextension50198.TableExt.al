@@ -167,19 +167,17 @@ tableextension 50198 HIStableextension50198 extends "KVSPSAZDE-Line"
             FieldClass = FlowField;
         }
     }
-    keys
-    {
+    // keys
+    // {
 
-        //Unsupported feature: Deletion (KeyCollection) on ""Job No.","ZDE No.",Date(Key)".
+    //     //Unsupported feature: Deletion (KeyCollection) on ""Job No.","ZDE No.",Date(Key)".
 
-        key(Key1; "Job No.", "ZDE No.", Date, "Start Time", "End Time")
-        {
-            SumIndexFields = Quantity;
-        }
-    }
+    //     key(Key1; "Job No.", "ZDE No.", Date, "Start Time", "End Time")
+    //     {
+    //         SumIndexFields = Quantity;
+    //     }
+    // }
 
-    var
-        ZDELineLoc: Record "KVSPSAZDE-Line";
 
     var
         ZDELineLoc: Record "KVSPSAZDE-Line";

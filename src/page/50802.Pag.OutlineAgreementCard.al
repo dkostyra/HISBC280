@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50802 "HISOutline Agreement Card"
 {
     // ---------------------------------------------------------------
@@ -8,7 +9,7 @@ page 50802 "HISOutline Agreement Card"
     // 000 2021-11-29  stw     39           created
 
     Caption = 'Outline Agreement Card';
-    SourceTable = "Outline Agreement";
+    SourceTable = "HISOutline Agreement";
 
     layout
     {
@@ -17,19 +18,19 @@ page 50802 "HISOutline Agreement Card"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit(xRec) then begin
+                        if Rec.AssistEdit(xRec) then begin
                             CurrPage.Update;
                         end;
                     end;
                 }
-                field("Agreement Partner Type"; "Agreement Partner Type") { }
-                field("Customer No."; "Customer No.") { }
-                field("Customer Name"; "Customer Name")
+                field("Agreement Partner Type"; Rec."Agreement Partner Type") { }
+                field("Customer No."; Rec."Customer No.") { }
+                field("Customer Name"; Rec."Customer Name")
                 {
                     Caption = 'Partner Name';
                     Importance = Additional;
@@ -38,37 +39,37 @@ page 50802 "HISOutline Agreement Card"
             group("External Document Nos.")
             {
                 Caption = 'External Document Nos.';
-                field("AZ No."; "AZ No.") { }
-                field("BM No."; "BM No.") { }
+                field("AZ No."; Rec."AZ No.") { }
+                field("BM No."; Rec."BM No.") { }
             }
             group("Contract Details")
             {
                 Caption = 'Contract Details';
-                field("Budget Volume"; "Budget Volume") { }
-                field("Currency Code"; "Currency Code")
+                field("Budget Volume"; Rec."Budget Volume") { }
+                field("Currency Code"; Rec."Currency Code")
                 {
                     Importance = Additional;
                 }
-                field("Max. Bonus %"; "Max. Bonus %") { }
-                field("Ending Date"; "Ending Date") { }
+                field("Max. Bonus %"; Rec."Max. Bonus %") { }
+                field("Ending Date"; Rec."Ending Date") { }
             }
             group(Usage)
             {
                 Caption = 'Usage';
-                field("Total Stock (LCY)"; "Total Stock (LCY)")
+                field("Total Stock (LCY)"; Rec."Total Stock (LCY)")
                 {
                     ToolTip = 'Actually in Jobs (Level PSPLine) planned outline agreement performance';
                 }
-                field("""Total Stock (LCY)"" - ""Invoiced (LCY)"""; "Total Stock (LCY)" - "Invoiced (LCY)")
+                field("""Total Stock (LCY)"" - ""Invoiced (LCY)"""; Rec."Total Stock (LCY)" - Rec."Invoiced (LCY)")
                 {
                     Caption = 'Open Stock (LCY)';
                     ToolTip = 'Total Stock Minus Invoiced Value';
                 }
-                field("Accruals (LCY)"; "Accruals (LCY)")
+                field("Accruals (LCY)"; Rec."Accruals (LCY)")
                 {
                     ToolTip = 'Bereits auf Projekte getätigte Rückstellungsbuchungen für Bonuszahlungen, die bzgl. dieses Rahmenvertrags zu erwarten sind';
                 }
-                field("Invoiced (LCY)"; "Invoiced (LCY)")
+                field("Invoiced (LCY)"; Rec."Invoiced (LCY)")
                 {
                     ToolTip = 'Bereits fakturierte Rahmenvertragsrelevante Projektleistungen';
                 }
@@ -92,7 +93,9 @@ page 50802 "HISOutline Agreement Card"
 
     trigger OnOpenPage()
     begin
-        SetWorkPackageFilter;
+        Rec.SetWorkPackageFilter;
     end;
 }
+
+#pragma implicitwith restore
 

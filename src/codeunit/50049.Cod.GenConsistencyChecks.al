@@ -1,5 +1,6 @@
 codeunit 50049 "HISGen. Consistency Checks"
 {
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -220,5 +221,6 @@ codeunit 50049 "HISGen. Consistency Checks"
             end;
         end;
     end;
+    */
 }
 

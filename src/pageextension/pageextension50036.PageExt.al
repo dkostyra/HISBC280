@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50036 HISpageextension50036 extends "Resource List"
 {
     // #1..6
@@ -21,77 +22,77 @@ pageextension 50036 HISpageextension50036 extends "Resource List"
     {
         addafter("Default Deferral Template Code")
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS New';
             }
-            field("HISGlobal Dimension 1 Code"; "Global Dimension 1 Code")
+            field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
             {
                 Description = 'KVS New';
             }
-            field("HISGlobal Dimension 2 Code"; "Global Dimension 2 Code")
+            field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field(HISBlocked; Blocked)
+            field(HISBlocked; Rec.Blocked)
             {
                 Description = 'HIS New';
             }
-            field("HISBlocked Since"; "Blocked Since")
+            field("HISBlocked Since"; Rec."HISBlocked Since")
             {
                 Description = 'HIS New';
             }
-            field("HISResponsibility Center"; "Responsibility Center")
+            field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
             }
-            field("HISResp. Center Name"; "Resp. Center Name")
+            field("HISResp. Center Name"; Rec."HISResp. Center Name")
             {
             }
-            field("HISJob No."; "Job No.")
+            field("HISJob No."; Rec."HISJob No.")
             {
             }
-            field("HISSalesperson/Purchaser Code"; "Salesperson/Purchaser Code")
+            field("HISSalesperson/Purchaser Code"; Rec."HISSalesperson/Purchaser Code")
             {
             }
-            field("HISE-Mail Salesperson/Purchaser"; "E-Mail Salesperson/Purchaser")
+            field("HISE-Mail Salesperson/Purchaser"; Rec."HISE-MailSalesperson/Purchaser")
             {
             }
-            field("HISUser ID"; "User ID")
+            field("HISUser ID"; Rec."HISUser ID")
             {
             }
-            field("HISUser E-Mail"; "User E-Mail")
+            field("HISUser E-Mail"; Rec."HISUser E-Mail")
             {
             }
-            field("HISEmployee No."; "Employee No.")
+            field("HISEmployee No."; Rec."KVSPSAEmployee No.")
             {
             }
-            field("HISEmployee Job Title"; "Employee Job Title")
+            field("HISEmployee Job Title"; Rec."HISEmployee Job Title")
             {
             }
-            field("HISAgiles Substitute No."; "Agiles Substitute No.")
+            field("HISAgiles Substitute No."; Rec."HISAgiles Substitute No.")
             {
             }
-            field("HISAgiles Substitute Name"; "Agiles Substitute Name")
+            field("HISAgiles Substitute Name"; Rec."HISAgiles Substitute Name")
             {
             }
-            field("HISSupervisor No."; "Supervisor No.")
+            field("HISSupervisor No."; Rec."HISSupervisor No.")
             {
             }
-            field("HISSupervisor Name"; "Supervisor Name")
+            field("HISSupervisor Name"; Rec."HISSupervisor Name")
             {
             }
-            field("HISOrganizationally respons. Code"; "Organizationally respons. Code")
+            field("HISOrganizationally respons. Code"; Rec.HISOrganizationallyResponsCode)
             {
             }
-            field("HISOrganizationally respons. Name"; "Organizationally respons. Name")
+            field("HISOrganizationally respons. Name"; Rec.HISOrganizationallyResponsName)
             {
             }
         }
     }
     actions
     {
-        addafter(Translations)
+        addafter("&Resource")
         {
             action("HISEquipment Card")
             {
@@ -109,9 +110,9 @@ pageextension 50036 HISpageextension50036 extends "Resource List"
                 begin
                     // HIS215.DAKO++
                     rEq.SetRange(Type, rEq.Type::Resource);
-                    rEq.SetRange("No.", "No.");
+                    rEq.SetRange("No.", Rec."No.");
                     if not rEq.FindFirst then begin
-                        if Confirm(txtConfEqNew, true, rEq.Type::Resource, "No.") then
+                        if Confirm(txtConfEqNew, true, rEq.Type::Resource, Rec."No.") then
                             rEq.InsertFromResource(Rec);
                     end else begin
                         fEq.SetTableView(rEq);
@@ -130,7 +131,7 @@ pageextension 50036 HISpageextension50036 extends "Resource List"
                     fEquipmentList: Page "HISEquipment List";
                     rEquipment: Record HISEquipment;
                 begin
-                    rEquipment.SetRange(Responsible, "No.");
+                    rEquipment.SetRange(Responsible, Rec."No.");
                     rEquipment.SetFilter(Status_old, '<>%1', rEquipment.Status_old::scrapped);
                     fEquipmentList.SetTableView(rEquipment);
                     fEquipmentList.RunModal;
@@ -148,10 +149,12 @@ pageextension 50036 HISpageextension50036 extends "Resource List"
                 var
                     NoOfRecordsMsg: Label 'No. of Records in Filter %1: %2';
                 begin
-                    Message(NoOfRecordsMsg, GetFilters, Count);
+                    Message(NoOfRecordsMsg, Rec.GetFilters, Rec.Count);
                 end;
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

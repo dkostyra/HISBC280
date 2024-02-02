@@ -44,47 +44,47 @@ table 50610 "HISJob Reporting Setup"
         field(20; "Job Column Layout Name"; Code[10])
         {
             Caption = 'Job Column Layout Name';
-            TableRelation = "Job Column Layout Name";
+            TableRelation = "KVSPSAJob Column Layout Name";
         }
         field(21; "Job Acc. Schedule Name"; Code[10])
         {
             Caption = 'Job Acc. Schedule Name';
-            TableRelation = "Job Acc. Schedule Name";
+            TableRelation = "KVSPSAJob Acc. Schedule Name";
         }
         field(33; "Job Result Acc. Sch. Line No."; Integer)
         {
             Caption = 'Job Result Full Cost Account Schedule Line No.';
-            TableRelation = "Job Acc. Schedule Line"."Line No." WHERE ("Schedule Name" = FIELD ("Job Acc. Schedule Name"));
+            TableRelation = "KVSPSAJob Acc. Schedule Line"."Line No." WHERE("Schedule Name" = FIELD("Job Acc. Schedule Name"));
         }
         field(34; "Job Result Col. Lay. Line No."; Integer)
         {
             Caption = 'Job Result Full Cost Column Layout Line No.';
-            TableRelation = "Job Column Layout"."Line No." WHERE ("Column Layout Name" = FIELD ("Job Column Layout Name"));
+            TableRelation = "KVSPSAJob Column Layout"."Line No." WHERE("Column Layout Name" = FIELD("Job Column Layout Name"));
         }
         field(40; "Alt. Job Column Layout Name"; Code[10])
         {
             Caption = 'Job Column Layout Name (Alternative)';
-            TableRelation = "Job Column Layout Name";
+            TableRelation = "KVSPSAJob Column Layout Name";
         }
         field(41; "Alt. Job Acc. Schedule Name"; Code[10])
         {
             Caption = 'Job Acc. Schedule Name (Alternative)';
-            TableRelation = "Job Acc. Schedule Name";
+            TableRelation = "KVSPSAJob Acc. Schedule Name";
         }
         field(42; "Alt. Job Res. Acc.Sch.LineNo."; Integer)
         {
             Caption = 'Job Result Full Cost Account Schedule Line No. (Alternative)';
-            TableRelation = "Job Acc. Schedule Line"."Line No." WHERE ("Schedule Name" = FIELD ("Alt. Job Acc. Schedule Name"));
+            TableRelation = "KVSPSAJob Acc. Schedule Line"."Line No." WHERE("Schedule Name" = FIELD("Alt. Job Acc. Schedule Name"));
         }
         field(43; "Alt. Job Res. Col.Lay. LineNo."; Integer)
         {
             Caption = 'Job Result Full Cost Column Layout Line No. (Alternative)';
-            TableRelation = "Job Column Layout"."Line No." WHERE ("Column Layout Name" = FIELD ("Alt. Job Column Layout Name"));
+            TableRelation = "KVSPSAJob Column Layout"."Line No." WHERE("Column Layout Name" = FIELD("Alt. Job Column Layout Name"));
         }
         field(50; "Internal Accounting Debit"; Code[20])
         {
             Caption = 'Internal Accounting Debit';
-            TableRelation = "Job Account";
+            TableRelation = "KVSPSAJob Account";
 
             trigger OnValidate()
             begin
@@ -94,7 +94,7 @@ table 50610 "HISJob Reporting Setup"
         field(51; "Internal Accounting Credit"; Code[20])
         {
             Caption = 'Internal Accounting Credit';
-            TableRelation = "Job Account";
+            TableRelation = "KVSPSAJob Account";
 
             trigger OnValidate()
             begin
@@ -147,7 +147,7 @@ table 50610 "HISJob Reporting Setup"
 
     local procedure TestJobAccount(JobAccNoPar: Code[20])
     var
-        JobAccountLoc: Record "Job Account";
+        JobAccountLoc: Record "KVSPSAJob Account";
     begin
         if JobAccNoPar = '' then begin
             exit;

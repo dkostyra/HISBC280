@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50616 "HISTime Check Stages Subform"
 {
     // ---------------------------------------------------------------
@@ -10,7 +11,7 @@ page 50616 "HISTime Check Stages Subform"
     Caption = 'Lines';
     PageType = ListPart;
     ShowFilter = false;
-    SourceTable = "Time Check Stage";
+    SourceTable = "HISTime Check Stage";
 
     layout
     {
@@ -19,9 +20,9 @@ page 50616 "HISTime Check Stages Subform"
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("From Minimum Working Time (H.)"; "From Minimum Working Time (H.)") { }
-                field("Minimum Break (H.)"; "Minimum Break (H.)") { }
-                field(Allowed; Allowed) { }
+                field("From Minimum Working Time (H.)"; Rec."From Minimum Working Time (H.)") { }
+                field("Minimum Break (H.)"; Rec."Minimum Break (H.)") { }
+                field(Allowed; Rec.Allowed) { }
             }
         }
     }
@@ -30,4 +31,6 @@ page 50616 "HISTime Check Stages Subform"
     {
     }
 }
+
+#pragma implicitwith restore
 

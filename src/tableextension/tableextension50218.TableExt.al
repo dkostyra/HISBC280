@@ -1,4 +1,4 @@
-tableextension 50218 HIStableextension50218 extends "Resource-Job Planning"
+tableextension 50218 HIStableextension50218 extends "kvspsaResource-Job Planning"
 {
     // #1..31
     // 
@@ -12,7 +12,7 @@ tableextension 50218 HIStableextension50218 extends "Resource-Job Planning"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Resource-Job Planning"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("kvspsaResource-Job Planning"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

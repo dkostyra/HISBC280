@@ -10,12 +10,12 @@ report 50077 "Aut. Create P.Ord. Conf. Rem."
     {
         dataitem("Purchase Header"; "Purchase Header")
         {
-            DataItemTableView = SORTING ("Document Type", "Buy-from Vendor No.", "No.") WHERE ("Document Type" = CONST (Order), "Purchase Order Type" = FILTER (<> 'WERKVERTRA'));
+            DataItemTableView = SORTING("Document Type", "Buy-from Vendor No.", "No.") WHERE("Document Type" = CONST(Order), "KVSKBAPurchaseOrderType" = FILTER(<> 'WERKVERTRA'));
             RequestFilterFields = "Buy-from Vendor No.", "No.";
             dataitem("Purchase Line"; "Purchase Line")
             {
-                DataItemLink = "Document Type" = FIELD ("Document Type"), "Document No." = FIELD ("No.");
-                DataItemTableView = SORTING ("Document Type", "Document No.", "Line No.") WHERE ("Outstanding Quantity" = FILTER (<> 0));
+                DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
+                DataItemTableView = SORTING("Document Type", "Document No.", "Line No.") WHERE("Outstanding Quantity" = FILTER(<> 0));
                 RequestFilterFields = Type, "No.";
 
                 trigger OnAfterGetRecord()
@@ -47,10 +47,10 @@ report 50077 "Aut. Create P.Ord. Conf. Rem."
             begin
                 if not Vendor.Get("Buy-from Vendor No.") then
                     CurrReport.Skip;
-                if Vendor."P.Ord. Conf. Rem. Terms Code" = '' then
+                if Vendor.KVSKBAPOrdConfRemTermsCode = '' then
                     CurrReport.Skip;
 
-                PurchOrdConfRemTerm.Get(Vendor."P.Ord. Conf. Rem. Terms Code");
+                PurchOrdConfRemTerm.Get(Vendor.KVSKBAPOrdConfRemTermsCode);
             end;
         }
     }
@@ -73,7 +73,7 @@ report 50077 "Aut. Create P.Ord. Conf. Rem."
 
     trigger OnPostReport()
     var
-        NewPurchOrdConfRemHeader: Record "P.Ord. Conf. Rem. Header";
+        NewPurchOrdConfRemHeader: Record KVSKBAPOrdConfRemHeader;
         RegRem: Report "Issue P.Ord. Conf. Rem.";
     begin
         if PurchOrdConfRemHeader."Vendor No." <> '' then begin
@@ -102,11 +102,11 @@ report 50077 "Aut. Create P.Ord. Conf. Rem."
         Text1140000: Label 'Changing P.Ord. Order   #1#########\';
         Text1140001: Label 'Changing Line          #2######';
         Text1140002: Label '%1 P.Ord. Conf. Rem.s had been created.';
-        PurchOrdConfRemHeader: Record "P.Ord. Conf. Rem. Header";
-        PurchOrdConfRemTerm: Record "P.Ord. Conf. Rem. Term";
-        PurchOrdConfRemLevel: Record "P.Ord. Conf. Rem. Level";
+        PurchOrdConfRemHeader: Record KVSKBAPOrdConfRemHeader;
+        PurchOrdConfRemTerm: Record "KVSKBAPOrdConfRemTerm";
+        PurchOrdConfRemLevel: Record "KVSKBAPOrdConfRemLevel";
         Vendor: Record Vendor;
-        CreatePurchOrdConfRem: Codeunit "Create P.Ord. Conf. Rem.";
+        CreatePurchOrdConfRem: Codeunit "KVSKBACreatePOrdConfRem";
         Window: Dialog;
         ReminderCounter: Integer;
         LastVendorNo: Code[20];

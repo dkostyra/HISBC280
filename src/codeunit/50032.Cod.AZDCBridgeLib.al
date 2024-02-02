@@ -9,21 +9,21 @@ codeunit 50032 HISAZDCBridgeLib
     // 001 2023-10-19  stw  HOER99-1763  open DC Pages with PDF instead of Advance Pages
     //                                   Fill Job No.
 
-    Permissions = TableData "Advance Planning Entry" = rm;
+    Permissions = TableData "KVSADVAdvance Planning Entry" = rm;
     SingleInstance = true;
     TableNo = "CDC Document Value";
 
     trigger OnRun()
     begin
-        case Code of
+        case Rec.Code of
             GetApplyToInvoiceNoFieldCode:
                 LookupAppliesToInvoiceNo(Rec);
         end;
     end;
 
     var
-        MarkedAdvancePlanningEntries: Record "Advance Planning Entry";
-        TempAdvancePlanningEntries: Record "Advance Planning Entry" temporary;
+        MarkedAdvancePlanningEntries: Record "KVSADVAdvance Planning Entry";
+        TempAdvancePlanningEntries: Record "KVSADVAdvance Planning Entry" temporary;
         AmountsDifferTxt: Label 'The planned advance amount of all advance planning entries differs from the captued invoice amount:\Planned: %1\Captured: %2\\';
         ContinueQst: Label 'If you continue the Advance Planning Lines will be automatically updated. Do you wish to continue?';
         ContinueWithoutUpdateQst: Label 'If you continue the Advance Invoice will be created anyway. Do you wish to continue?';
@@ -94,7 +94,7 @@ codeunit 50032 HISAZDCBridgeLib
             VendorLedgerEntry.SetRange("Adv. Source No.", OrderNo);
         end;
 
-        VendorLedgerEntry.SetRange("Advance Document Type", VendorLedgerEntry."Advance Document Type"::AdvInvoice);
+        VendorLedgerEntry.SetRange("KVSADVAdvance Document Type", VendorLedgerEntry."KVSADVAdvance Document Type"::AdvInvoice);
         VendorLedgerEntry.FilterGroup(0);
 
         VendorLedgerEntriesList.SetTableView(VendorLedgerEntry);
@@ -163,7 +163,7 @@ codeunit 50032 HISAZDCBridgeLib
 
     local procedure SelectAdvPlanningEntriesForAdvanceDocument(var Document: Record "CDC Document")
     var
-        AdvancePlanningEntry: Record "Advance Planning Entry";
+        AdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
         Currency: Record Currency;
         DCTemplate: Record "CDC Template";
         DCDataTranslation: Record "CDC Data Translation";
@@ -247,8 +247,8 @@ codeunit 50032 HISAZDCBridgeLib
             WarningText := StrSubstNo(DatesDifferTxt, MarkedAdvancePlanningEntries."Date of Invoice", DCInvoiceDate);
         MarkedAdvancePlanningEntries.SetRange("Date of Invoice");
 
-        MarkedAdvancePlanningEntries.CalcSums("Adv. Amount");
-        OriginalAdvAmount := MarkedAdvancePlanningEntries."Adv. Amount";
+        MarkedAdvancePlanningEntries.CalcSums("Adv.Amount");
+        OriginalAdvAmount := MarkedAdvancePlanningEntries."Adv.Amount";
         TotalDifferenceAmount := DCAmount - OriginalAdvAmount;
         if TotalDifferenceAmount <> 0 then
             WarningText += StrSubstNo(AmountsDifferTxt, OriginalAdvAmount, DCAmount);
@@ -258,7 +258,7 @@ codeunit 50032 HISAZDCBridgeLib
 
         // Show Warning
         DCTemplate.Get(Document."Template No.");
-        if DCTemplate."Update Adv. Plan on Register" then
+        if DCTemplate."HISUpdate Adv. Plan on Register" then
             WarningText := DifferencesFoundTxt + WarningText + ContinueQst
         else
             WarningText := DifferencesFoundTxt + WarningText + ContinueWithoutUpdateQst;
@@ -283,7 +283,7 @@ codeunit 50032 HISAZDCBridgeLib
         if DCDataTranslation.FindFirst then;
 
         repeat
-            if not DCTemplate."Update Adv. Plan on Register" then begin
+            if not DCTemplate."HISUpdate Adv. Plan on Register" then begin
                 TempAdvancePlanningEntries := MarkedAdvancePlanningEntries; // Store original advance planning entry to restore it after the inovice has been created
                 if not TempAdvancePlanningEntries.Insert(false) then
                     TempAdvancePlanningEntries.Modify(false);
@@ -292,18 +292,18 @@ codeunit 50032 HISAZDCBridgeLib
             if MarkedAdvancePlanningEntries."Date of Invoice" <> DCInvoiceDate then
                 MarkedAdvancePlanningEntries.Validate("Date of Invoice", DCInvoiceDate);
 
-            if MarkedAdvancePlanningEntries."Adv. Amount" <> 0 then
+            if MarkedAdvancePlanningEntries."Adv.Amount" <> 0 then
                 if OriginalAdvAmount <> DCAmount then begin
                     // Split difference proportionally
                     if MarkedAdvancePlanningEntries."Entry No." = LastEntryNo then
                         CurrentDifferenceAmount := TotalDifferenceAmount - CumulatedDifferenceAmount
                     else begin
-                        CurrentDifferenceAmount := Round(TotalDifferenceAmount * MarkedAdvancePlanningEntries."Adv. Amount" / OriginalAdvAmount, Currency."Amount Rounding Precision");
+                        CurrentDifferenceAmount := Round(TotalDifferenceAmount * MarkedAdvancePlanningEntries."Adv.Amount" / OriginalAdvAmount, Currency."Amount Rounding Precision");
                         CumulatedDifferenceAmount += CurrentDifferenceAmount;
                     end;
 
-                    MarkedAdvancePlanningEntries.Validate("Adv. Amount",
-                      MarkedAdvancePlanningEntries."Adv. Amount" + CurrentDifferenceAmount);
+                    MarkedAdvancePlanningEntries.Validate("Adv.Amount",
+                      MarkedAdvancePlanningEntries."Adv.Amount" + CurrentDifferenceAmount);
                 end;
 
             MarkedAdvancePlanningEntries.Modify(false);
@@ -333,9 +333,9 @@ codeunit 50032 HISAZDCBridgeLib
 
     local procedure CreatePurchaseLinesFromAdvPlanningEntries(var PurchaseHeader: Record "Purchase Header"; TemplateCode: Code[20])
     var
-        AdvancePlanningEntry: Record "Advance Planning Entry";
+        AdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
         DCTEmplate: Record "CDC Template";
-        ManagementAdvance: Codeunit "Management Advance";
+        ManagementAdvance: Codeunit "Prepayment Mgt.";
         NextLineNoLoc: Integer;
     begin
         MarkedAdvancePlanningEntries.MarkedOnly(true);
@@ -347,7 +347,7 @@ codeunit 50032 HISAZDCBridgeLib
         PurchaseHeader.Validate("Adv. Source No.", MarkedAdvancePlanningEntries."Source No.");
         // START KVS001.stw
         if MarkedAdvancePlanningEntries."Job No." <> '' then begin
-            PurchaseHeader.Validate("Job No.", MarkedAdvancePlanningEntries."Job No.");
+            PurchaseHeader.Validate("KVSPSAJob No.", MarkedAdvancePlanningEntries."Job No.");
         end;
         // STOP KVS001.stw
         PurchaseHeader.Modify(false);
@@ -358,7 +358,7 @@ codeunit 50032 HISAZDCBridgeLib
         until MarkedAdvancePlanningEntries.Next = 0;
 
         DCTEmplate.Get(TemplateCode);
-        if DCTEmplate."Update Adv. Plan on Register" then // Advance Plan has been updated regardless of this setting to create the invoice correctly. If Advance Plan should not have been updated, we need to revert it at this point.
+        if DCTEmplate."HISUpdate Adv. Plan on Register" then // Advance Plan has been updated regardless of this setting to create the invoice correctly. If Advance Plan should not have been updated, we need to revert it at this point.
             exit;
         if not TempAdvancePlanningEntries.FindSet then
             exit;
@@ -367,8 +367,8 @@ codeunit 50032 HISAZDCBridgeLib
             AdvancePlanningEntry.Get(TempAdvancePlanningEntries."Entry No.");
             if AdvancePlanningEntry."Date of Invoice" <> TempAdvancePlanningEntries."Date of Invoice" then
                 AdvancePlanningEntry.Validate("Date of Invoice", TempAdvancePlanningEntries."Date of Invoice");
-            if AdvancePlanningEntry."Adv. Amount" <> TempAdvancePlanningEntries."Adv. Amount" then
-                AdvancePlanningEntry.Validate("Adv. Amount", TempAdvancePlanningEntries."Adv. Amount");
+            if AdvancePlanningEntry."Adv.Amount" <> TempAdvancePlanningEntries."Adv.Amount" then
+                AdvancePlanningEntry.Validate("Adv.Amount", TempAdvancePlanningEntries."Adv.Amount");
             AdvancePlanningEntry.Modify(false);
         until TempAdvancePlanningEntries.Next = 0;
     end;
@@ -446,18 +446,18 @@ codeunit 50032 HISAZDCBridgeLib
         until PurchaseLine.Next = 0;
     end;
 
-    internal procedure CreateNewAdvancePlanningEntry(Document: Record "CDC Document"; VendorNo: Code[20]; OrderNo: Code[20]; ShowNewEntryRequiredMessage: Boolean; var AdvancePlanningEntry: Record "Advance Planning Entry"): Boolean
+    internal procedure CreateNewAdvancePlanningEntry(Document: Record "CDC Document"; VendorNo: Code[20]; OrderNo: Code[20]; ShowNewEntryRequiredMessage: Boolean; var AdvancePlanningEntry: Record "KVSADVAdvance Planning Entry"): Boolean
     var
         PurchaseHeader: Record "Purchase Header";
-        LastAdvancePlanningEntry: Record "Advance Planning Entry";
+        LastAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
         CDCTemplate: Record "CDC Template";
-        TempAdvancePlanningEntry: Record "Advance Planning Entry" temporary;
+        TempAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry" temporary;
         PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
-        CreateNewAdvPlanEntry: Page CreateNewAdvPlanEntry;
+        CreateNewAdvPlanEntry: Page HISCreateNewAdvPlanEntry;
         DCAmount: Decimal;
     begin
         CDCTemplate.Get(Document."Template No.");
-        if not CDCTemplate."Allow Create Adv. Entry" then
+        if not CDCTemplate."HISAllow Create Adv. Entry" then
             exit(false);
 
         DCAmount := PurchDocMgt.GetAmountExclVAT(Document);
@@ -488,7 +488,7 @@ codeunit 50032 HISAZDCBridgeLib
         AdvancePlanningEntry.Validate("Planing Type", AdvancePlanningEntry."Planing Type"::Advance);
         AdvancePlanningEntry.Validate("Date of Invoice", TempAdvancePlanningEntry."Date of Invoice");
 
-        AdvancePlanningEntry.Validate("Adv. Amount", TempAdvancePlanningEntry."Adv. Amount");
+        AdvancePlanningEntry.Validate("Adv.Amount", TempAdvancePlanningEntry."Adv.Amount");
 
         AdvancePlanningEntry.Description := TempAdvancePlanningEntry.Description;
         AdvancePlanningEntry."Description 2" := TempAdvancePlanningEntry."Description 2";

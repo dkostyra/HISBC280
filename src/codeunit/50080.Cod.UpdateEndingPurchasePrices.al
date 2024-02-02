@@ -63,8 +63,8 @@ codeunit 50080 "Update Ending Purchase Prices"
                             if not SalesPrice.Insert then
                                 SalesPrice.Modify;
 
-                            Item."Latest Direct Unit Cost" := PurchPrice."Direct Unit Cost";
-                            Item."Latest Unit Price" := SalesPrice."Unit Price";
+                            Item."HISLatest Direct Unit Cost" := PurchPrice."Direct Unit Cost";
+                            Item."HISLatest Unit Price" := SalesPrice."Unit Price";
                             Item.Modify;
                         end;
                     end;

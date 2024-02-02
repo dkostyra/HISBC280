@@ -1,4 +1,5 @@
-pageextension 50213 HISpageextension50213 extends "Posted Job Eval. Template List"
+#pragma implicitwith disable
+pageextension 50213 HISpageextension50213 extends KVSPSAPostedJobEvalTemplatList
 {
     // #1..18
     // 
@@ -17,100 +18,102 @@ pageextension 50213 HISpageextension50213 extends "Posted Job Eval. Template Lis
     // 001 HIS104  2020-08-25  DAKO    100057732    New Field "Responsibility Center"
     layout
     {
-        addafter("Job No.")
+        addafter(JobNo)
         {
-            field("HISJob Description"; "Job Description")
+            field("HISJob Description"; Rec."HISJob Description")
             {
                 DrillDown = false;
             }
-            field("HISResponsibility Center"; "Responsibility Center")
+            field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Posting Period")
+        addafter(PostingPeriod)
         {
-            field("HISValue Type 1"; "Value Type 1")
+            field("HISValue Type 1"; Rec."HISValue Type 1")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 1"; "Value 1")
+            field("HISValue 1"; Rec."HISValue 1")
             {
                 Description = 'KVS New';
             }
-            field("HISValue Type 2"; "Value Type 2")
+            field("HISValue Type 2"; Rec."HISValue Type 2")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 2"; "Value 2")
+            field("HISValue 2"; Rec."HISValue 2")
             {
                 Description = 'KVS New';
             }
-            field("HISValue Type 3"; "Value Type 3")
+            field("HISValue Type 3"; Rec."HISValue Type 3")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 3"; "Value 3")
+            field("HISValue 3"; Rec."HISValue 3")
             {
                 Description = 'KVS New';
             }
-            field("HISValue Type 4"; "Value Type 4")
+            field("HISValue Type 4"; Rec."HISValue Type 4")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 4"; "Value 4")
+            field("HISValue 4"; Rec."HISValue 4")
             {
                 Description = 'KVS New';
             }
-            field("HISValue Type 5"; "Value Type 5")
+            field("HISValue Type 5"; Rec."HISValue Type 5")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 5"; "Value 5")
+            field("HISValue 5"; Rec."HISValue 5")
             {
                 Description = 'KVS New';
             }
-            field("HISValue Type 6"; "Value Type 6")
+            field("HISValue Type 6"; Rec."HISValue Type 6")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 6"; "Value 6")
+            field("HISValue 6"; Rec."HISValue 6")
             {
                 Description = 'KVS New';
             }
-            field("HISValue Type 7"; "Value Type 7")
+            field("HISValue Type 7"; Rec."HISValue Type 7")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 7"; "Value 7")
+            field("HISValue 7"; Rec."HISValue 7")
             {
                 Description = 'KVS New';
             }
-            field("HISValue Type 8"; "Value Type 8")
+            field("HISValue Type 8"; Rec."HISValue Type 8")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 8"; "Value 8")
+            field("HISValue 8"; Rec."HISValue 8")
             {
                 Description = 'KVS New';
             }
-            field("HISValue Type 9"; "Value Type 9")
+            field("HISValue Type 9"; Rec."HISValue Type 9")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 9"; "Value 9")
+            field("HISValue 9"; Rec."HISValue 9")
             {
                 Description = 'KVS New';
             }
-            field("HISValue Type 10"; "Value Type 10")
+            field("HISValue Type 10"; Rec."HISValue Type 10")
             {
                 Description = 'KVS New';
             }
-            field("HISValue 10"; "Value 10")
+            field("HISValue 10"; Rec."HISValue 10")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

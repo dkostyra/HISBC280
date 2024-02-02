@@ -4,7 +4,7 @@ page 50079 "HISEquipment Assign"
     DeleteAllowed = true;
     InsertAllowed = false;
     PageType = List;
-    SourceTable = Equipment;
+    SourceTable = HISEquipment;
     SourceTableTemporary = true;
 
     layout
@@ -58,8 +58,8 @@ page 50079 "HISEquipment Assign"
                 field("Product Group Code"; "Product Group Code") { }
                 field("Belongs to Equipment No."; "Belongs to Equipment No.")
                 {
-                    DrillDownPageID = "Equipment List";
-                    LookupPageID = "Equipment List";
+                    DrillDownPageID = "HISEquipment List";
+                    LookupPageID = "HISEquipment List";
 
                     trigger OnValidate()
                     begin

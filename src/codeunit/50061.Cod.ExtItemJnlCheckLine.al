@@ -32,10 +32,10 @@ codeunit 50061 "HISExt. Item Jnl.-Check Line"
 
         if ProductionOrderLoc.Get(ProductionOrderLoc.Status::Released, ItemJnlLine."Order No.") then begin
             if ItemLoc."No." = ProductionOrderLoc."Source No." then begin
-                ProductionOrderLoc.CalcFields("Net Weight");
-                if ItemLoc."Net Weight" <> ProductionOrderLoc."Net Weight" then begin
-                    if Confirm(ChangeItemNetWeightQst, false, ItemLoc."No.", ItemLoc."Net Weight", ProductionOrderLoc."Net Weight") then begin
-                        ItemLoc."Net Weight" := ProductionOrderLoc."Net Weight";
+                ProductionOrderLoc.CalcFields("HISNet Weight");
+                if ItemLoc."Net Weight" <> ProductionOrderLoc."HISNet Weight" then begin
+                    if Confirm(ChangeItemNetWeightQst, false, ItemLoc."No.", ItemLoc."Net Weight", ProductionOrderLoc."HISNet Weight") then begin
+                        ItemLoc."Net Weight" := ProductionOrderLoc."HISNet Weight";
                         ItemLoc.Modify;
                     end;
                 end;

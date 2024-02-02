@@ -203,7 +203,7 @@ report 50090 "HISItem Label"
         recTmpBlob: Record TempBlob temporary;
         BinContent: Record "Bin Content";
         TempItem: Record Item temporary;
-        BarcodeMgt: Codeunit "Bar Code Mgt.";
+        BarcodeMgt: Codeunit KVSKBABarcodeManagament;
         NoBarcode: Text[30];
         NoOfLabels: Integer;
         NoOfLoops: Integer;

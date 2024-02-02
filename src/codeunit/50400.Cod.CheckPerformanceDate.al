@@ -20,7 +20,7 @@ codeunit 50400 "HISCheck Performance Date"
     local procedure CheckPerformanceDateOnRelease(var Sender: Record "Sales Header")
     begin
         SalesSetup.Get;
-        if SalesSetup."Performance Date Necessary" <> SalesSetup."Performance Date Necessary"::Release then begin
+        if SalesSetup."HISPerformance Date Necessary" <> SalesSetup."HISPerformance Date Necessary"::Release then begin
             exit;
         end;
 
@@ -37,7 +37,7 @@ codeunit 50400 "HISCheck Performance Date"
     local procedure CheckPerformanceDateOnPost(var Sender: Record "Sales Header")
     begin
         SalesSetup.Get;
-        if SalesSetup."Performance Date Necessary" = SalesSetup."Performance Date Necessary"::No then begin
+        if SalesSetup."HISPerformance Date Necessary" = SalesSetup."HISPerformance Date Necessary"::No then begin
             exit;
         end;
 
@@ -50,16 +50,14 @@ codeunit 50400 "HISCheck Performance Date"
 
     local procedure AskUser(SalesHeaderPar: Record "Sales Header")
     begin
-        with SalesHeaderPar do begin
-            if "KVSPSAEfficiency Period" <> '' then begin
-                exit;
-            end;
-
-            if Confirm(C_ProceedWithoutEfficiencyPeriodQst, false, "Document Type", "No.", FieldCaption("KVSPSAEfficiency Period")) then begin
-                exit;
-            end;
-            TestField("KVSPSAEfficiency Period");
+        if SalesHeaderPar."KVSPSAEfficiency Period" <> '' then begin
+            exit;
         end;
+
+        if Confirm(C_ProceedWithoutEfficiencyPeriodQst, false, SalesHeaderPar."Document Type", SalesHeaderPar."No.", SalesHeaderPar.FieldCaption(SalesHeaderPar."KVSPSAEfficiency Period")) then begin
+            exit;
+        end;
+        SalesHeaderPar.TestField(SalesHeaderPar."KVSPSAEfficiency Period");
     end;
 }
 

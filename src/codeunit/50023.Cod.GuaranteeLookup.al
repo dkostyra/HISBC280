@@ -1,11 +1,5 @@
 codeunit 50023 "HISGuarantee - Lookup"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // ---------------------------------------------------------------
-    // No. Date        Dev  ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2022-02-01  TEN   1622        Guarantee Statements: Object created
 
     TableNo = "CDC Document Value";
 
@@ -13,16 +7,16 @@ codeunit 50023 "HISGuarantee - Lookup"
     var
         PurchHeader: Record "Purchase Header";
         Document: Record "CDC Document";
-        GuaranteeMgnt: Codeunit "Guarantee Mgt.";
+        GuaranteeMgnt: Codeunit "HISGuarantee Mgt.";
         Template: Record "CDC Template";
         IsVendor: Boolean;
         GuaranteeOrderNo: Code[20];
-        GuaranteeStatement: Record "Guarantee Statement";
+        GuaranteeStatement: Record "HISGuarantee Statement";
         SourceNo: Code[20];
         GuaranteeType: Code[20];
-        GuaranteeMgt: Codeunit "Guarantee Mgt.";
+        GuaranteeMgt: Codeunit "HISGuarantee Mgt.";
     begin
-        Document.Get("Document No.");
+        Document.Get(Rec."Document No.");
         Template.Get(Document."Template No.");
 
         SourceNo := Document.GetSourceID;
@@ -46,7 +40,7 @@ codeunit 50023 "HISGuarantee - Lookup"
         end;
 
         if PAGE.RunModal(0, GuaranteeStatement) = ACTION::LookupOK then
-            "Value (Text)" := GuaranteeStatement."No.";
+            Rec."Value (Text)" := GuaranteeStatement."No.";
         GuaranteeMgt.UpdateFieldsFromGuarantee(Document);
     end;
 }

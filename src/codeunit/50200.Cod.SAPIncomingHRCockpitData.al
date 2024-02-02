@@ -65,7 +65,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         end;
 
         UserSetupLoc.Get(UserId);
-        UserSetupLoc.TestField("SAP Interface Administrator", true);
+        UserSetupLoc.TestField("HISSAP Interface Administrator", true);
 
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
         if IncomingHRDataLineLoc.IsEmpty then begin
@@ -91,11 +91,11 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         IncomingHRDataHeaderLoc: Record "Incoming HR Cockpit Data Hdr.";
         IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
         CalendarCodeSetupLoc: Record "Calendar Code Setup";
-        HRCockpitLoc: Record "HR Cockpit";
+        HRCockpitLoc: Record "KVSPSAHR Cockpit";
         DefDimLoc: Record "Default Dimension";
         GLSetupLoc: Record "General Ledger Setup";
         UserLoc: Record User;
-        SAPSingleInstaceMgtLoc: Codeunit "SAP Single Instance Mgt";
+        SAPSingleInstaceMgtLoc: Codeunit "HISSAP Single Instance Mgt";
         C_InsertError: Label 'Cannot insert Employee %1 in HR Cockpit.';
         RecIDLoc: RecordID;
     begin
@@ -502,9 +502,9 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
 
     local procedure TransferHRDataToDatabase(IncomingHRDataHeaderEntryNoPar: Integer)
     var
-        HRCockpitLoc: Record "HR Cockpit";
+        HRCockpitLoc: Record "KVSPSAHR Cockpit";
         IncomingHRCockpitDataLineLoc: Record "Incoming HR Cockpit Data Line";
-        SAPSingleInstaceMgtLoc: Codeunit "SAP Single Instance Mgt";
+        SAPSingleInstaceMgtLoc: Codeunit "HISSAP Single Instance Mgt";
     begin
         IncomingHRCockpitDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
         IncomingHRCockpitDataLineLoc.SetRange("New Employee", false);
@@ -539,7 +539,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
 
     local procedure DeleteErrorMessages(RecordIDPar: RecordID; IncomingHRDataHeaderEntryNoPar: Integer)
     var
-        IncomingHRDataErrorLoc: Record "Incoming HR Data Error Log";
+        IncomingHRDataErrorLoc: Record "HISIncoming HR Data Error Log";
         IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
     begin
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
@@ -558,7 +558,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
 
     local procedure SetErrorMessages(RecordIDPar: RecordID; IncomingHRDataLinePar: Record "Incoming HR Cockpit Data Line"; LineNoPar: Integer; ErrorTextPar: Text)
     var
-        IncomingHRDataErrorLoc: Record "Incoming HR Data Error Log";
+        IncomingHRDataErrorLoc: Record "HISIncoming HR Data Error Log";
     begin
         IncomingHRDataErrorLoc.Init;
         IncomingHRDataErrorLoc."Record ID" := RecordIDPar;
@@ -588,7 +588,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
 
     internal procedure IgnoreErrorLog(var HRCockpitDataHdrVar: Record "Incoming HR Cockpit Data Hdr.")
     var
-        HRDataErrorLogLoc: Record "Incoming HR Data Error Log";
+        HRDataErrorLogLoc: Record "HISIncoming HR Data Error Log";
     begin
         if HRCockpitDataHdrVar.Status = HRCockpitDataHdrVar.Status::Error then begin
             HRDataErrorLogLoc.SetRange("Inc. HR Data Header Entry No.", HRCockpitDataHdrVar."Entry No.");
@@ -602,9 +602,9 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         end;
     end;
 
-    local procedure ValidateCostCenter(var HRCockpitDataLineVar: Record "Incoming HR Cockpit Data Line"; var HRCockpitVar: Record "HR Cockpit")
+    local procedure ValidateCostCenter(var HRCockpitDataLineVar: Record "Incoming HR Cockpit Data Line"; var HRCockpitVar: Record "KVSPSAHR Cockpit")
     var
-        HRCockpitLoc: Record "HR Cockpit";
+        HRCockpitLoc: Record "KVSPSAHR Cockpit";
         DefDimLoc: Record "Default Dimension";
         GLSetupLoc: Record "General Ledger Setup";
         DimMgtLoc: Codeunit DimensionManagement;

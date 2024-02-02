@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50630 HISpageextension50630 extends "OPP General Ledger Entries"
 {
     // #1..8
@@ -12,7 +13,7 @@ pageextension 50630 HISpageextension50630 extends "OPP General Ledger Entries"
     {
         addafter("Default IC Partner G/L Acc. No")
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS ';
                 Visible = false;
@@ -20,4 +21,6 @@ pageextension 50630 HISpageextension50630 extends "OPP General Ledger Entries"
         }
     }
 }
+
+#pragma implicitwith restore
 

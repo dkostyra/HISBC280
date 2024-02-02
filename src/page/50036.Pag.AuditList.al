@@ -8,7 +8,7 @@ page 50036 "HISAudit List"
     // 000 ?       ?           DAKO    ?            ?
 
     Caption = 'Audit List';
-    CardPageID = "Audit Card";
+    CardPageID = "HISAudit Card";
     Editable = false;
     PageType = List;
     SourceTable = "HISAudit Header";

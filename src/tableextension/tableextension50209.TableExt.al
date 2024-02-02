@@ -1,4 +1,4 @@
-tableextension 50209 HIStableextension50209 extends "Compare Budget Line"
+tableextension 50209 HIStableextension50209 extends "KVSPSACompare Budget Line"
 {
     // #1..29
     // 
@@ -12,7 +12,7 @@ tableextension 50209 HIStableextension50209 extends "Compare Budget Line"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Compare Budget Line"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("KVSPSACompare Budget Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

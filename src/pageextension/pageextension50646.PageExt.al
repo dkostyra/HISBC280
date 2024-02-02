@@ -44,7 +44,7 @@ pageextension 50646 HISpageextension50646 extends "CDC Purchase Invoices"
         }
         addafter(Status)
         {
-            field("HISaWF Status Name"; "aWF Status Name")
+            field("HISaWF Status Name"; "HISaWF Status Name")
             {
                 Description = 'HIS NEw';
             }

@@ -47,9 +47,9 @@ tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
         }
         field(50003; "HISTotal Gross Weight"; Decimal)
         {
-            CalcFormula = Sum("KVSPSAJob Document Line"."Total Gross Weight" WHERE("Document Type" = FIELD ("Document Type"),
+            CalcFormula = Sum("KVSPSAJob Document Line"."HISTotal Gross Weight" WHERE("Document Type" = FIELD("Document Type"),
                                                                               "Document No." = FIELD("No."),
-                                                                              Type = CONST (Item)));
+                                                                              Type = CONST(Item)));
             Caption = 'Total Gross Weight';
             Description = 'KVS001.stw';
             Editable = false;
@@ -73,10 +73,10 @@ tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
                 rContact: Record Contact;
             begin
                 // HIS068.DAKO++
-                if rContact.Get("Ship-to Contact No.") then begin
+                if rContact.Get("HISShip-to Contact No.") then begin
                     "Ship-to Name" := rContact.Name;
                     "Ship-to Name 2" := rContact."Name 2";
-                    "Ship-to Name 3" := rContact."Name 3";
+                    //"Ship-to Name 3" := rContact."Name 3";
                     "Ship-to Address" := rContact.Address;
                     "Ship-to Address 2" := rContact."Address 2";
                     "Ship-to City" := rContact.City;
@@ -90,7 +90,7 @@ tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Job Document Header"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("KVSPSAJob Document Header"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -149,7 +149,7 @@ tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePrint(var JobDocumentHeaderVar: Record "Job Document Header")
+    local procedure OnBeforePrint(var JobDocumentHeaderVar: Record "KVSPSAJob Document Header")
     begin
     end;
 }

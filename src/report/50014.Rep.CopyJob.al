@@ -14,7 +14,7 @@ report 50014 "HISCopy Job"
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING ("No.");
+            DataItemTableView = SORTING("No.");
 
             trigger OnAfterGetRecord()
             begin
@@ -25,23 +25,23 @@ report 50014 "HISCopy Job"
                 Validate("Sell-to Customer No.", SourceJob."Sell-to Customer No.");
                 Validate(Status, SourceJob.Status);
                 Validate("Person Responsible", SourceJob."Person Responsible");
-                Validate("Person Responsible Substitute", SourceJob."Person Responsible Substitute");
-                Validate("Salesperson Code", SourceJob."Salesperson Code");
-                Validate("Responsibility Center", SourceJob."Responsibility Center");
+                Validate(KVSPSAPersonResponsibleSubstit, SourceJob.KVSPSAPersonResponsibleSubstit);
+                Validate("KVSPSASalesperson Code", SourceJob."KVSPSASalesperson Code");
+                Validate("KVSPSAResponsibility Center", SourceJob."KVSPSAResponsibility Center");
                 Validate(Description, SourceJob.Description);
                 "Description 2" := SourceJob."Description 2";
-                "Individual Field Caption 1" := SourceJob."Individual Field Caption 1";
-                "Individual Field Caption 2" := SourceJob."Individual Field Caption 2";
-                "Individual Field Caption 3" := SourceJob."Individual Field Caption 3";
-                "Individual Field Caption 4" := SourceJob."Individual Field Caption 4";
-                "Individual Field Caption 5" := SourceJob."Individual Field Caption 5";
-                "Individual Field Caption 6" := SourceJob."Individual Field Caption 6";
-                "Individual Field Value 1" := SourceJob."Individual Field Value 1";
-                "Individual Field Value 2" := SourceJob."Individual Field Value 2";
-                "Individual Field Value 3" := SourceJob."Individual Field Value 3";
-                "Individual Field Value 4" := SourceJob."Individual Field Value 4";
-                "Individual Field Value 5" := SourceJob."Individual Field Value 5";
-                "Individual Field Value 6" := SourceJob."Individual Field Value 6";
+                "HISIndividual Field Caption 1" := SourceJob."HISIndividual Field Caption 1";
+                "HISIndividual Field Caption 2" := SourceJob."HISIndividual Field Caption 2";
+                "HISIndividual Field Caption 3" := SourceJob."HISIndividual Field Caption 3";
+                "HISIndividual Field Caption 4" := SourceJob."HISIndividual Field Caption 4";
+                "HISIndividual Field Caption 5" := SourceJob."HISIndividual Field Caption 5";
+                "HISIndividual Field Caption 6" := SourceJob."HISIndividual Field Caption 6";
+                "HISIndividual Field Value 1" := SourceJob."HISIndividual Field Value 1";
+                "HISIndividual Field Value 2" := SourceJob."HISIndividual Field Value 2";
+                "HISIndividual Field Value 3" := SourceJob."HISIndividual Field Value 3";
+                "HISIndividual Field Value 4" := SourceJob."HISIndividual Field Value 4";
+                "HISIndividual Field Value 5" := SourceJob."HISIndividual Field Value 5";
+                "HISIndividual Field Value 6" := SourceJob."HISIndividual Field Value 6";
                 Modify(true);
             end;
         }

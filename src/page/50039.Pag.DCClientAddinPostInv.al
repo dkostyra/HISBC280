@@ -1,3 +1,5 @@
+/*
+// ToDo : DC Client AddIn Post Inv.
 page 50039 "DC Client Addin - Post.-Inv."
 {
     // ---------------------------------------------------------------
@@ -327,3 +329,4 @@ page 50039 "DC Client Addin - Post.-Inv."
     end;
 }
 
+*/

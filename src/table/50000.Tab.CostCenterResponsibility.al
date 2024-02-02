@@ -35,8 +35,8 @@ table 50000 "HISCost Center Responsibility"
             Caption = 'Person Responsible';
             DataClassification = CustomerContent;
             TableRelation = Resource WHERE(Blocked = CONST(false),
-                                            Type = FILTER(Person | Extern),
-                                            "Billing Resource" = CONST(false));
+                                            Type = FILTER(Person | External),
+                                            "KVSPSABilling Resource" = CONST(false));
 
             trigger OnValidate()
             begin
@@ -55,8 +55,8 @@ table 50000 "HISCost Center Responsibility"
             Caption = 'Person Responsible Substitute';
             DataClassification = CustomerContent;
             TableRelation = Resource WHERE(Blocked = CONST(false),
-                                            Type = FILTER(Person | Extern),
-                                            "Billing Resource" = CONST(false));
+                                            Type = FILTER(Person | External),
+                                            "KVSPSABilling Resource" = CONST(false));
 
             trigger OnValidate()
             begin
@@ -74,7 +74,7 @@ table 50000 "HISCost Center Responsibility"
         {
             Caption = 'Purchase Order Type';
             DataClassification = CustomerContent;
-            TableRelation = "Purchase Order Type";
+            TableRelation = KVSKBAPurchaseOrderType;
         }
         field(10; "Dimension Code"; Code[20])
         {

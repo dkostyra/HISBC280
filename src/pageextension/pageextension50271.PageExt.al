@@ -1,4 +1,6 @@
-pageextension 50271 HISpageextension50271 extends "Document Text Translation"
+/*
+#pragma implicitwith disable
+pageextension 50271 HISpageextension50271 extends KVSKBADocumentTextTranslation
 {
     // #1..11
     // 
@@ -26,46 +28,46 @@ pageextension 50271 HISpageextension50271 extends "Document Text Translation"
 
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Left 4"(Control 5048764)".
 
-        modify("Footer Text Center-Left 1")
-        {
-            Description = 'KVS Visible FALSE';
-            Visible = false;
-        }
-        modify("Footer Text Center-Left 2")
-        {
-            Description = 'KVS Visible FALSE';
-            Visible = false;
-        }
-        modify("Footer Text Center-Left 3")
-        {
-            Description = 'KVS Visible FALSE';
-            Visible = false;
-        }
-        modify("Footer Text Center-Left 4")
-        {
-            Description = 'KVS Visible FALSE';
-            Visible = false;
-        }
-        modify("Footer Text Center-Right 1")
-        {
-            Description = 'KVS Visible FALSE';
-            Visible = false;
-        }
-        modify("Footer Text Center-Right 2")
-        {
-            Description = 'KVS Visible FALSE';
-            Visible = false;
-        }
-        modify("Footer Text Center-Right 3")
-        {
-            Description = 'KVS Visible FALSE';
-            Visible = false;
-        }
-        modify("Footer Text Center-Right 4")
-        {
-            Description = 'KVS Visible FALSE';
-            Visible = false;
-        }
+        // modify("Footer Text Center-Left 1")
+        // {
+        //     Description = 'KVS Visible FALSE';
+        //     Visible = false;
+        // }
+        // modify("Footer Text Center-Left 2")
+        // {
+        //     Description = 'KVS Visible FALSE';
+        //     Visible = false;
+        // }
+        // modify("Footer Text Center-Left 3")
+        // {
+        //     Description = 'KVS Visible FALSE';
+        //     Visible = false;
+        // }
+        // modify("Footer Text Center-Left 4")
+        // {
+        //     Description = 'KVS Visible FALSE';
+        //     Visible = false;
+        // }
+        // modify("Footer Text Center-Right 1")
+        // {
+        //     Description = 'KVS Visible FALSE';
+        //     Visible = false;
+        // }
+        // modify("Footer Text Center-Right 2")
+        // {
+        //     Description = 'KVS Visible FALSE';
+        //     Visible = false;
+        // }
+        // modify("Footer Text Center-Right 3")
+        // {
+        //     Description = 'KVS Visible FALSE';
+        //     Visible = false;
+        // }
+        // modify("Footer Text Center-Right 4")
+        // {
+        //     Description = 'KVS Visible FALSE';
+        //     Visible = false;
+        // }
 
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Right 1"(Control 5048773)".
 
@@ -80,61 +82,61 @@ pageextension 50271 HISpageextension50271 extends "Document Text Translation"
 
         addafter("Footer Text Left 4")
         {
-            field("HISFooter Text Left 5"; "Footer Text Left 5")
+            field("HISFooter Text Left 5"; Rec."HISFooter Text Left 5")
             {
                 Description = 'KVS New';
             }
-            field("HISFooter Text Left 6"; "Footer Text Left 6")
+            field("HISFooter Text Left 6"; Rec."HISFooter Text Left 6")
             {
                 Description = 'KVS New';
             }
-            field("HISFooter Text Left 7"; "Footer Text Left 7")
+            field("HISFooter Text Left 7"; Rec."HISFooter Text Left 7")
             {
                 Description = 'KVS New';
             }
         }
         addafter("Footer Text Center-Left 4")
         {
-            field("HISFooter Text Center 1"; "Footer Text Center 1")
+            // field("HISFooter Text Center 1"; "HISFooter Text Center 1")
+            // {
+            //     Description = 'HIS New';
+            // }
+            // field("HISFooter Text Center 2"; "HISFooter Text Center 2")
+            // {
+            //     Description = 'HIS New';
+            // }
+            // field("HISFooter Text Center 3"; "HISFooter Text Center 3")
+            // {
+            //     Description = 'HIS New';
+            // }
+            // field("HISFooter Text Center 4"; "HISFooter Text Center 4")
+            // {
+            //     Description = 'HIS New';
+            // }
+            field("HISFooter Text Center 5"; Rec."HISFooter Text Center 5")
             {
                 Description = 'HIS New';
             }
-            field("HISFooter Text Center 2"; "Footer Text Center 2")
+            field("HISFooter Text Center 6"; Rec."HISFooter Text Center 6")
             {
                 Description = 'HIS New';
             }
-            field("HISFooter Text Center 3"; "Footer Text Center 3")
-            {
-                Description = 'HIS New';
-            }
-            field("HISFooter Text Center 4"; "Footer Text Center 4")
-            {
-                Description = 'HIS New';
-            }
-            field("HISFooter Text Center 5"; "Footer Text Center 5")
-            {
-                Description = 'HIS New';
-            }
-            field("HISFooter Text Center 6"; "Footer Text Center 6")
-            {
-                Description = 'HIS New';
-            }
-            field("HISFooter Text Center 7"; "Footer Text Center 7")
+            field("HISFooter Text Center 7"; Rec."HISFooter Text Center 7")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Footer Text Right 4")
         {
-            field("HISFooter Text Right 5"; "Footer Text Right 5")
+            field("HISFooter Text Right 5"; Rec."HISFooter Text Right 5")
             {
                 Description = 'HIS New';
             }
-            field("HISFooter Text Right 6"; "Footer Text Right 6")
+            field("HISFooter Text Right 6"; Rec."HISFooter Text Right 6")
             {
                 Description = 'HIS New';
             }
-            field("HISFooter Text Right 7"; "Footer Text Right 7")
+            field("HISFooter Text Right 7"; Rec."HISFooter Text Right 7")
             {
                 Description = 'HIS New';
             }
@@ -142,3 +144,5 @@ pageextension 50271 HISpageextension50271 extends "Document Text Translation"
     }
 }
 
+#pragma implicitwith restore
+*/

@@ -1,4 +1,4 @@
-pageextension 50181 HISpageextension50181 extends "Job Column Layout"
+pageextension 50181 HISpageextension50181 extends "KVSPSAJob Column Layout"
 {
     // #1..16
     // 
@@ -10,9 +10,9 @@ pageextension 50181 HISpageextension50181 extends "Job Column Layout"
     // 001 HIS033  2020-01-02  DAKO                 New Field "Include in Project Control"
     layout
     {
-        addafter("Show Indented Lines")
+        addafter(Dimension4Totaling)
         {
-            field("HISInclude in Project Control"; "Include in Project Control")
+            field("HISInclude in Project Control"; Rec."HISInclude in Project Control")
             {
                 Description = 'HIS New';
             }

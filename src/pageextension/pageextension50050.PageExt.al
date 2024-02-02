@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50050 HISpageextension50050 extends "Posted Sales Invoice Subform"
 {
     // #1..66
@@ -14,20 +15,18 @@ pageextension 50050 HISpageextension50050 extends "Posted Sales Invoice Subform"
     {
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
             }
-        }
-        addafter("After Text")
-        {
-            field("HISOrder No."; "Order No.")
+
+            field("HISOrder No."; Rec."Order No.")
             {
                 Description = 'HIS NEw';
                 Editable = false;
-                TableRelation = "Purchase Header"."No." WHERE ("Document Type" = CONST (Order));
+                TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
                 Visible = false;
             }
-            field("HISOrder Line No."; "Order Line No.")
+            field("HISOrder Line No."; Rec."Order Line No.")
             {
                 Description = 'HIS NEw';
                 Editable = false;
@@ -36,11 +35,11 @@ pageextension 50050 HISpageextension50050 extends "Posted Sales Invoice Subform"
         }
         addafter("ShortcutDimCode[8]")
         {
-            field("HISVAT Bus. Posting Group"; "VAT Bus. Posting Group")
+            field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 Description = 'HIS New';
             }
-            field("HISVAT Prod. Posting Group"; "VAT Prod. Posting Group")
+            field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
                 Description = 'HIS New';
             }
@@ -62,12 +61,12 @@ pageextension 50050 HISpageextension50050 extends "Posted Sales Invoice Subform"
                     PurchaseHeaderArchiveLoc: Record "Purchase Header Archive";
                 begin
                     //dako++
-                    if PurchaseHeaderLoc.Get(PurchaseHeaderLoc."Document Type"::Order, "Order No.") then
+                    if PurchaseHeaderLoc.Get(PurchaseHeaderLoc."Document Type"::Order, Rec."Order No.") then
                         PAGE.RunModal(PAGE::"Purchase Order", PurchaseHeaderLoc)
                     else begin
                         PurchaseHeaderArchiveLoc.Reset;
                         PurchaseHeaderArchiveLoc.SetRange("Document Type", PurchaseHeaderArchiveLoc."Document Type"::Order);
-                        PurchaseHeaderArchiveLoc.SetRange("No.", "Order No.");
+                        PurchaseHeaderArchiveLoc.SetRange("No.", Rec."Order No.");
                         // Multiple Version No. / Occurrences can exist!
                         if PurchaseHeaderArchiveLoc.FindLast then begin
                             PAGE.RunModal(PAGE::"Purchase Order Archive", PurchaseHeaderArchiveLoc);
@@ -79,4 +78,6 @@ pageextension 50050 HISpageextension50050 extends "Posted Sales Invoice Subform"
         }
     }
 }
+
+#pragma implicitwith restore
 

@@ -1,3 +1,5 @@
+/*
+// ToDo : Role Center Time Posting HBP
 page 50097 "HISJob Time Posting RC HBP"
 {
     // ---------------------------------------------------------------
@@ -51,4 +53,4 @@ page 50097 "HISJob Time Posting RC HBP"
     {
     }
 }
-
+*/

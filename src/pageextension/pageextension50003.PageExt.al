@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50003 HISpageextension50003 extends "Salespersons/Purchasers"
 {
     // #1..27
@@ -11,13 +12,14 @@ pageextension 50003 HISpageextension50003 extends "Salespersons/Purchasers"
     // 002 HIS064  2020-03-12  DAKO    #100045064   Filter on Field "Blocked"
     layout
     {
-        addafter("Signature Text Code")
+        //addafter("Signature Text Code")
+        addafter("Phone No.")
         {
-            field("HISE-Mail"; "E-Mail")
+            field("HISE-Mail"; Rec."E-Mail")
             {
                 Description = 'HIS New';
             }
-            field(HISBlocked; Blocked)
+            field(HISBlocked; Rec.Blocked)
             {
                 Description = 'HIS New';
             }
@@ -44,4 +46,6 @@ pageextension 50003 HISpageextension50003 extends "Salespersons/Purchasers"
     */
     //end;
 }
+
+#pragma implicitwith restore
 

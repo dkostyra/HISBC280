@@ -1,4 +1,4 @@
-pageextension 50220 HISpageextension50220 extends "Posted Job Shipment List"
+pageextension 50220 HISpageextension50220 extends "KVSPSAPosted Job Shipment List"
 {
     // #1..19
     // 
@@ -14,7 +14,7 @@ pageextension 50220 HISpageextension50220 extends "Posted Job Shipment List"
     {
         addafter("Job No.")
         {
-            field("HISJob Description"; "Job Description")
+            field("HISJob Description"; Rec."HISJob Description")
             {
                 Description = 'KVS New';
                 DrillDown = false;
@@ -23,14 +23,8 @@ pageextension 50220 HISpageextension50220 extends "Posted Job Shipment List"
     }
     actions
     {
-        modify("&Print")
-        {
-            Description = 'KVS Moved';
-        }
-        addfirst(reporting)
-        {
-        }
-        addafter("&Print")
+
+        addafter("Print")
         {
             action(HISPrintShipment)
             {
@@ -68,7 +62,7 @@ pageextension 50220 HISpageextension50220 extends "Posted Job Shipment List"
                 end;
             }
         }
-        moveafter(ActionContainer5025868; "&Navigate")
+
     }
 
     local procedure _KVSF_()
@@ -77,11 +71,11 @@ pageextension 50220 HISpageextension50220 extends "Posted Job Shipment List"
 
     local procedure PrintReportType(ReportTypePar: Option Shipment,"Finishing Message")
     var
-        PostedJobDocumentHeaderLoc: Record "Posted Job Document Header";
+        PostedJobDocumentHeaderLoc: Record KVSPSAPostedJobDocumentHeader;
         PostedJobShipmentLoc: Report "HIS Posted Job - Shipment";
     begin
         // START KVS001.stw
-        PostedJobDocumentHeaderLoc.SetRange("No.", "No.");
+        PostedJobDocumentHeaderLoc.SetRange("No.", Rec."No.");
         PostedJobShipmentLoc.SetTableView(PostedJobDocumentHeaderLoc);
         PostedJobShipmentLoc.SetTypeOfPrint(ReportTypePar);
         PostedJobShipmentLoc.RunModal;

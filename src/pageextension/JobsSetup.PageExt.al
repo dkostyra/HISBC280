@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50088 HISJobsSetup extends "Jobs Setup"
 {
     // ---------------------------------------------------------------
@@ -33,74 +34,83 @@ pageextension 50088 HISJobsSetup extends "Jobs Setup"
     {
         addafter("Job WIP Nos.")
         {
-            field("HISNo. Ser. Job Shipment from SO"; "No. Ser. Job Shipment from SO")
-            {
-                Description = 'HIS';
-            }
-            field("HISJob Shipment Nos."; "Job Shipment Nos.")
-            {
-            }
-            field("HISPost. Job Shipment Nos."; "Post. Job Shipment Nos.")
-            {
-            }
             group("Hörmann")
+
             {
                 Caption = 'Hörmann';
-                field("HISIgnore No. Series Job Template"; "Ignore No. Series Job Template")
-                {
-                    Description = 'KVS New';
-                }
-                field("HISBudget Block in Order"; "Budget Block in Order")
-                {
-                    Description = 'KVS New';
-                }
-                field("HISDef. Job Value Forecast Filter"; "Def. Job Value Forecast Filter")
-                {
-                    Description = 'KVS New';
-                }
-                field("HISItem No. for Job Shipment"; "Item No. for Job Shipment")
-                {
-                    Description = 'KVS New';
-                }
-                field("HISConf. Release Close Job Card"; "Conf. Release Close Job Card")
-                {
-                    Description = 'KVS New';
-                }
-                field("HISAllow Neg. Values in Forecast"; "Allow Neg. Values in Forecast")
-                {
-                    Description = 'KVS New';
-                }
-                field("HISOverhead Surcharge %"; "Overhead Surcharge %")
-                {
-                    Description = 'KVS New';
-                }
-                field("HISUpd. Unit Cost for Job Shipmt."; "Upd. Unit Cost for Job Shipmt.")
+                field("HISNo. Ser. Job Shipment from SO"; Rec."HISNoSerJob Shipment from SO")
                 {
                     Description = 'HIS';
                 }
-                field("HISDefault Vendor Job Budget"; "Default Vendor Job Budget")
+                field("HISJob Shipment Nos."; Rec."KVSPSAJob Shipment Nos.")
+                {
+                }
+                field("HISPost. Job Shipment Nos."; Rec."KVSPSAPost. Job Shipment Nos.")
+                {
+                }
+
+
+                field("HISIgnore No. Series Job Template"; Rec."HISIgnoreNoSeries Job Template")
+                {
+                    Description = 'KVS New';
+                }
+                field("HISBudget Block in Order"; Rec."HISBudget Block in Order")
+                {
+                    Description = 'KVS New';
+                }
+                field("HISDef. Job Value Forecast Filter"; Rec."HISDefJobValue Forecast Filter")
+                {
+                    Description = 'KVS New';
+                }
+                field("HISItem No. for Job Shipment"; Rec."HISItem No. for Job Shipment")
+                {
+                    Description = 'KVS New';
+                }
+                field("HISConf. Release Close Job Card"; Rec."HISConfRelease Close Job Card")
+                {
+                    Description = 'KVS New';
+                }
+                field("HISAllow Neg. Values in Forecast"; Rec."HISAllowNegValues in Forecast")
+                {
+                    Description = 'KVS New';
+                }
+                field("HISOverhead Surcharge %"; Rec."HISOverhead Surcharge %")
+                {
+                    Description = 'KVS New';
+                }
+                field("HISUpd. Unit Cost for Job Shipmt."; Rec."HISUpdUnitCost for Job Shipmt.")
                 {
                     Description = 'HIS';
                 }
-                field("HISDefault Ship-to Job Address"; "Default Ship-to Job Address")
+                field("HISDefault Vendor Job Budget"; Rec."HISDefault Vendor Job Budget")
                 {
                     Description = 'HIS';
                 }
-                field("HISFixed Budget on new PSP"; "Fixed Budget on new PSP")
+                field("HISDefault Ship-to Job Address"; Rec."HISDefault Ship-to Job Address")
                 {
                     Description = 'HIS';
                 }
-                field("HISAdv. Payment Term from Job"; "Adv. Payment Term from Job") { }
-                field("HISUse HLG Job Fields"; "Use HLG Job Fields")
+                field("HISFixed Budget on new PSP"; Rec."HISFixed Budget on new PSP")
                 {
                     Description = 'HIS';
                 }
-                field("HISNo Quote Check Job finish"; "No Quote Check Job finish") { }
-                field("HISAbsence repl. from last abs."; "Absence repl. from last abs.")
+                field("HISAdv. Payment Term from Job"; Rec."HISAdv. Payment Term from Job")
+                {
+
+                }
+                field("HISUse HLG Job Fields"; Rec."HISUse HLG Job Fields")
                 {
                     Description = 'HIS';
                 }
-                field("HISGoldEd Job Template Code"; "GoldEd Job Template Code") { }
+                field("HISNo Quote Check Job finish"; Rec."HISNo Quote Check Job finish")
+                {
+
+                }
+                field("HISAbsence repl. from last abs."; Rec."HISAbsenceReplfrom last abs.")
+                {
+                    Description = 'HIS';
+                }
+
             }
         }
     }
@@ -127,4 +137,6 @@ pageextension 50088 HISJobsSetup extends "Jobs Setup"
         }
     }
 }
+
+#pragma implicitwith restore
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50144 HISpageextension50144 extends "Posted Phys. Invt. Recording"
 {
     // ---------------------------------------------------------------
@@ -10,20 +11,20 @@ pageextension 50144 HISpageextension50144 extends "Posted Phys. Invt. Recording"
     {
         addafter("Allow Recording Without Order")
         {
-            field("HISResponsible Resource No."; "Responsible Resource No.")
+            field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
                 Description = 'HIS New';
             }
-            field("HISResponsible Resource Name"; "Responsible Resource Name")
+            field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
             }
-            field("HISRecording Resource No."; "Recording Resource No.")
+            field("HISRecording Resource No."; Rec."HISRecording Resource No.")
             {
                 Description = 'HIS New';
             }
-            field("HISRecording Resource Name"; "Recording Resource Name")
+            field("HISRecording Resource Name"; Rec."HISRecording Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
@@ -31,4 +32,6 @@ pageextension 50144 HISpageextension50144 extends "Posted Phys. Invt. Recording"
         }
     }
 }
+
+#pragma implicitwith restore
 

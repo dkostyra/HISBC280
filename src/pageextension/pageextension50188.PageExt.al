@@ -1,4 +1,5 @@
-pageextension 50188 HISpageextension50188 extends "Job Entry:Change Budgetline"
+#pragma implicitwith disable
+pageextension 50188 HISpageextension50188 extends KVSPSAJobEntryChangeBudgetline
 {
     // #1..26
     // 
@@ -17,37 +18,39 @@ pageextension 50188 HISpageextension50188 extends "Job Entry:Change Budgetline"
     //                                       - 50510 Total Cost with Overhead (LCY) (Decimal)
     layout
     {
-        addafter("Total Cost (LCY)")
+        addafter(TotalPriceLCY)
         {
-            field("HISOverhead Level 1 (LCY)"; "Overhead Level 1 (LCY)")
+            field("HISOverhead Level 1 (LCY)"; Rec."HISOverhead Level 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISOverhead Level 2 (LCY)"; "Overhead Level 2 (LCY)")
+            field("HISOverhead Level 2 (LCY)"; Rec."HISOverhead Level 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISAdministration Overhead (LCY)"; "Administration Overhead (LCY)")
+            field("HISAdministrationOverhead(LCY)"; Rec."HISAdministrationOverhead(LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISSales Overhead (LCY)"; "Sales Overhead (LCY)")
+            field("HISSales Overhead (LCY)"; Rec."HISSales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISRisk Overhead (LCY)"; "Risk Overhead (LCY)")
+            field("HISRisk Overhead (LCY)"; Rec."HISRisk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISInterest Overhead (LCY)"; "Interest Overhead (LCY)")
+            field("HISInterest Overhead (LCY)"; Rec."HISInterest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISTotal Cost with Overhead (LCY)"; "Total Cost with Overhead (LCY)")
+            field("HISTotalCostwithOverhead (LCY)"; Rec."HISTotalCostwithOverhead (LCY)")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

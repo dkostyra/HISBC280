@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50636 HISpageextension50636 extends "CDC Document Capture Setup"
 {
     // ---------------------------------------------------------------
@@ -19,15 +20,15 @@ pageextension 50636 HISpageextension50636 extends "CDC Document Capture Setup"
             {
                 Caption = 'KUMA-DC';
                 Description = 'KVS New';
-                field("HISMulti-Line Recognition Mode"; "Multi-Line Recognition Mode")
+                field("HISMulti-Line Recognition Mode"; Rec."HISMulti-Line Recognition Mode")
                 {
                     Description = 'KVS New';
                 }
-                field("HISFieldmapping Guar. Cust."; "Fieldmapping Guar. Cust.")
+                field("HISFieldmapping Guar. Cust."; Rec."HISFieldmapping Guar. Cust.")
                 {
                     Description = 'KVS';
                 }
-                field("HISFieldmapping Guar. Vend."; "Fieldmapping Guar. Vend.")
+                field("HISFieldmapping Guar. Vend."; Rec."HISFieldmapping Guar. Vend.")
                 {
                     Description = 'KVS';
                 }
@@ -56,4 +57,6 @@ pageextension 50636 HISpageextension50636 extends "CDC Document Capture Setup"
         }
     }
 }
+
+#pragma implicitwith restore
 

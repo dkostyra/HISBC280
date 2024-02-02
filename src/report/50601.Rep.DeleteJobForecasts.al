@@ -12,10 +12,10 @@ report 50601 "HISDelete Job Forecasts"
 
     dataset
     {
-        dataitem("Job Forecast Header"; "Job Forecast Header")
+        dataitem("Job Forecast Header"; "KVSPSAJob Forecast Header")
         {
             DataItemTableView = WHERE("Forecast Status" = CONST(Open));
-            RequestFilterFields = "No.", "Job No.", "Job Person Responsible", "Job Responsibility Center", "Created By", "Creating Date";
+            RequestFilterFields = "No.", "Job No.", "HISJob Person Responsible", "HISJob Responsibility Center", "Created By", "Creating Date";
             column(Companyname; CompanyName)
             {
             }

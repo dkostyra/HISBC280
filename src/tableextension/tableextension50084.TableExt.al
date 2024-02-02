@@ -14,7 +14,7 @@ tableextension 50084 HIStableextension50084 extends "Sales Line Archive"
     // ---------------------------------------------------------------
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
-    // 001 HIS126  2020-10-01  DAKO    HIS126_2     New Field "Customer Reference"
+    // 001 HIS126  2020-10-01  DAKO    HIS126_2     New Field "HISCustomer Reference"
     fields
     {
         field(50000; "HISCustomer Reference"; Code[30])

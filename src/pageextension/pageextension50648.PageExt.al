@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50648 HISpageextension50648 extends "CDC Purchase Invoice Archive"
 {
     // ---------------------------------------------------------------
@@ -13,30 +14,30 @@ pageextension 50648 HISpageextension50648 extends "CDC Purchase Invoice Archive"
     {
         addafter(Status)
         {
-            field("HISaWF - Project No."; "aWF - Project No.")
+            field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
                 Description = 'HIS New';
             }
-            field("HISaWF - Responsibility Center"; "aWF - Responsibility Center")
+            field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Interaction Exist")
         {
-            field("HISCreated by"; "Created by")
+            field("HISCreated by"; Rec."HISCreated by")
             {
                 Description = 'HIS New';
             }
-            field("HISCreated on"; "Created on")
+            field("HISCreated on"; Rec."HISCreated on")
             {
                 Description = 'HIS New';
             }
-            field("HISChanged by"; "Changed by")
+            field("HISChanged by"; Rec."HISChanged by")
             {
                 Description = 'HIS New';
             }
-            field("HISChanged on"; "Changed on")
+            field("HISChanged on"; Rec."HISChanged on")
             {
                 Description = 'HIS New';
             }
@@ -45,10 +46,10 @@ pageextension 50648 HISpageextension50648 extends "CDC Purchase Invoice Archive"
         {
             part(DocumentFilesFactbox; "CDC Document Files Factbox")
             {
-                SubPageLink = "Find Documents Using" = CONST ("Document Reference"),
-                              "Source Table No. Filter" = CONST (38),
-                              "Source Subtype Filter" = FIELD ("Document Type"),
-                              "Source No. Filter" = FIELD ("No.");
+                SubPageLink = "Find Documents Using" = CONST("Document Reference"),
+                              "Source Table No. Filter" = CONST(38),
+                              "Source Subtype Filter" = FIELD("Document Type"),
+                              "Source No. Filter" = FIELD("No.");
                 Visible = true;
             }
         }
@@ -57,8 +58,8 @@ pageextension 50648 HISpageextension50648 extends "CDC Purchase Invoice Archive"
             part(CaptureUI; "DC Client Addin - Post.-Inv.")
             {
                 Caption = 'Document';
-                SubPageLink = "Pre-Assigned No." = FIELD ("No.");
-                SubPageView = SORTING ("No.");
+                SubPageLink = "Pre-Assigned No." = FIELD("No.");
+                SubPageView = SORTING("No.");
                 Visible = false;
             }
         }
@@ -69,4 +70,6 @@ pageextension 50648 HISpageextension50648 extends "CDC Purchase Invoice Archive"
         CDCPurchInvHeaderInfo: Record "CDC Purch. Inv. Header Info.";
         CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
 }
+
+#pragma implicitwith restore
 

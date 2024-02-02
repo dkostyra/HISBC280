@@ -1,3 +1,4 @@
+/*
 page 50085 "HISEquipment  Picture FactBox"
 {
     Caption = 'Picture';
@@ -5,7 +6,7 @@ page 50085 "HISEquipment  Picture FactBox"
     InsertAllowed = false;
     LinksAllowed = false;
     PageType = CardPart;
-    SourceTable = Equipment;
+    SourceTable = HISEquipment;
 
     layout
     {
@@ -55,3 +56,4 @@ page 50085 "HISEquipment  Picture FactBox"
     end;
 }
 
+*/

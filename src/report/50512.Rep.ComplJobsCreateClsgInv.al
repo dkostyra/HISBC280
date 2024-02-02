@@ -16,7 +16,7 @@ report 50512 "Compl. Jobs/Create Clsg Inv."
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING ("No.") WHERE ("Blocked (User)" = CONST (All));
+            DataItemTableView = SORTING("No.") WHERE("KVSPSABlocked (User)" = CONST(All));
             RequestFilterFields = "No.";
 
             trigger OnAfterGetRecord()
@@ -25,9 +25,9 @@ report 50512 "Compl. Jobs/Create Clsg Inv."
                 Window.Update(2, "No.");
                 Window.Update(3, (Counter * Factor) div 1);
 
-                if "Postings Allowed Until" < Today then begin
+                if "HISPostings Allowed Until" < Today then begin
                     if not Job.OpenEvalEntriesExisting then begin
-                        "Closing Invoice created" := true;
+                        "KVSPSAClosing Invoice created" := true;
                         Modify(false);
                     end;
                 end;
@@ -40,7 +40,7 @@ report 50512 "Compl. Jobs/Create Clsg Inv."
 
             trigger OnPreDataItem()
             begin
-                SetFilter("Postings Allowed Until", '<>%1', 0D);
+                SetFilter("HISPostings Allowed Until", '<>%1', 0D);
                 if Count > 0 then begin
                     Factor := Round(9999 / Count, 1);
                 end;

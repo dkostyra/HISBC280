@@ -33,11 +33,11 @@ tableextension 50103 HIStableextension50103 extends "Return Shipment Header"
             Description = 'ECM';
         }
     }
-    keys
-    {
-        key(Key1; "Document Archived")
-        {
-        }
-    }
+    // keys
+    // {
+    //     key(Key1; "Document Archived")
+    //     {
+    //     }
+    // }
 }
 

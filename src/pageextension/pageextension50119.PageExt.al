@@ -10,7 +10,7 @@ pageextension 50119 HISpageextension50119 extends "Purchase Order Archive Subfor
     // 000 ?       ?           DAKO    ?            New Action "Create Equiment Card"
     actions
     {
-        addafter("Order C&onfirmations")
+        addafter("Co&mments")
         {
             action("HISEquipment Card")
             {

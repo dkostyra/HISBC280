@@ -1,13 +1,5 @@
 codeunit 50033 "HISAZ DC Install"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // ---------------------------------------------------------------
-    // No. Date        Dev  ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2023-10-06  stw  HOER99-1763  Created
-
-
     trigger OnRun()
     begin
         InitializeDCTEmplates;
@@ -67,7 +59,7 @@ codeunit 50033 "HISAZ DC Install"
     var
         DCTemplateField: Record "CDC Template Field";
         DCTemplateFieldRule: Record "CDC Template Field Rule";
-        BridgeLib: Codeunit AZDCBridgeLib;
+        BridgeLib: Codeunit HISAZDCBridgeLib;
     begin
         // Field Advance Document Type
         DCTemplateField.Init;
@@ -83,7 +75,7 @@ codeunit 50033 "HISAZ DC Install"
         DCTemplateField.Validate("Search for Value", true);
         DCTemplateField.Validate("Insert on new Templates", true);
         DCTemplateField.Validate("Data Type", DCTemplateField."Data Type"::Text);
-        DCTemplateField.Validate("Codeunit ID: Validate", CODEUNIT::AZDCBridgeLib);
+        DCTemplateField.Validate("Codeunit ID: Validate", CODEUNIT::HISAZDCBridgeLib);
         DCTemplateField.Modify(true);
 
         DCTemplateFieldRule.Init;
@@ -131,7 +123,7 @@ codeunit 50033 "HISAZ DC Install"
         DCTemplateField.Validate("Insert on new Templates", true);
         DCTemplateField.Validate("Data Type", DCTemplateField."Data Type"::Text);
         // START KVS001.stw
-        DCTemplateField.Validate("Codeunit ID: Lookup", CODEUNIT::AZDCBridgeLib);
+        DCTemplateField.Validate("Codeunit ID: Lookup", CODEUNIT::HISAZDCBridgeLib);
         // STOP KVS001.stw
         DCTemplateField.Modify(true);
     end;

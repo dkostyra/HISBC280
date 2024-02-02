@@ -1,4 +1,5 @@
-pageextension 50218 HISpageextension50218 extends "Posted Job Shipment Subform"
+#pragma implicitwith disable
+pageextension 50218 HISpageextension50218 extends KVSPSAPostedJobShipmentSubform
 {
     // #1..31
     // 
@@ -13,31 +14,33 @@ pageextension 50218 HISpageextension50218 extends "Posted Job Shipment Subform"
     {
         addafter("To-Do No.")
         {
-            field("HISNet Weight"; "Net Weight")
+            field("HISNet Weight"; Rec."Net Weight")
             {
                 Description = 'KVS New';
             }
-            field("HISGross Weight"; "Gross Weight")
+            field("HISGross Weight"; Rec."Gross Weight")
             {
                 Description = 'KVS New';
             }
-            field("HISTotal Gross Weight"; "Total Gross Weight")
+            field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight")
             {
                 Description = 'KVS New';
             }
-            field("HISUnit Cost (LCY)"; "Unit Cost (LCY)")
+            field("HISUnit Cost (LCY)"; Rec."Unit Cost (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISTotal Cost (LCY)"; "Total Cost (LCY)")
+            field("HISTotal Cost (LCY)"; Rec."Total Cost (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISDirect Unit Cost (LCY)"; "Direct Unit Cost (LCY)")
+            field("HISDirect Unit Cost (LCY)"; Rec."Direct Unit Cost (LCY)")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

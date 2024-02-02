@@ -1,15 +1,9 @@
+#pragma implicitwith disable
 page 50049 "HISJob Budget Change Log List"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     Editable = false;
     PageType = List;
-    SourceTable = "Job Budget Change Log";
+    SourceTable = "HISJob Budget Change Log";
 
     layout
     {
@@ -17,22 +11,22 @@ page 50049 "HISJob Budget Change Log List"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.") { }
-                field("Date"; Date) { }
-                field("Job No."; "Job No.") { }
-                field("Version No."; "Version No.") { }
-                field("Work Package Code"; "Work Package Code") { }
-                field("Line No."; "Line No.") { }
-                field("Starting Date"; "Starting Date") { }
-                field(Description; Description) { }
-                field("Total Price (LCY)"; "Total Price (LCY)") { }
-                field(Active; Active) { }
-                field("Work Status"; "Work Status") { }
-                field("Customer Reference"; "Customer Reference") { }
-                field("Old Value"; "Old Value") { }
-                field("New Value"; "New Value") { }
-                field(Difference; Difference) { }
-                field("Change Log Entry No."; "Change Log Entry No.") { }
+                field("Entry No."; Rec."Entry No.") { }
+                field("Date"; Rec.Date) { }
+                field("Job No."; Rec."Job No.") { }
+                field("Version No."; Rec."Version No.") { }
+                field("Work Package Code"; Rec."Work Package Code") { }
+                field("Line No."; Rec."Line No.") { }
+                field("Starting Date"; Rec."Starting Date") { }
+                field(Description; Rec.Description) { }
+                field("Total Price (LCY)"; Rec."Total Price (LCY)") { }
+                field(Active; Rec.Active) { }
+                field("Work Status"; Rec."Work Status") { }
+                field("HISCustomer Reference"; Rec."HISCustomer Reference") { }
+                field("Old Value"; Rec."Old Value") { }
+                field("New Value"; Rec."New Value") { }
+                field(Difference; Rec.Difference) { }
+                field("Change Log Entry No."; Rec."Change Log Entry No.") { }
             }
         }
     }
@@ -41,4 +35,6 @@ page 50049 "HISJob Budget Change Log List"
     {
     }
 }
+
+#pragma implicitwith restore
 

@@ -30,11 +30,11 @@ tableextension 50086 HIStableextension50086 extends "Purchase Line Archive"
             Caption = 'Guarantee Statement No.';
             DataClassification = CustomerContent;
             Description = 'HIS317.DAKO';
-            TableRelation = "Guarantee Statement"."No.";
+            TableRelation = "HISGuarantee Statement"."No.";
         }
         field(50021; "HISGuarantee Statement Status"; Option)
         {
-            CalcFormula = Lookup ("Guarantee Statement".Status WHERE ("No." = FIELD ("Guarantee Statement No.")));
+            CalcFormula = Lookup("HISGuarantee Statement".Status WHERE("No." = FIELD("HISGuarantee Statement No.")));
             Caption = 'Guarantee Statement Status';
             Description = 'HIS317.DAKO';
             FieldClass = FlowField;
@@ -43,7 +43,7 @@ tableextension 50086 HIStableextension50086 extends "Purchase Line Archive"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Purchase Line Archive"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("Purchase Line Archive"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

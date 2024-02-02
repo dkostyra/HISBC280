@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50069 "HISHLG PSP Lines with Budget"
 {
     // ---------------------------------------------------------------
@@ -6,7 +7,7 @@ page 50069 "HISHLG PSP Lines with Budget"
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 HIS126  2020-09-18  DAKO    HIS126       New Page Actions "Payment Plan", "Pre Payment Plan"
-    // 002 HIS127  2020-10-21  DAKO    HIS127       New Field "Customer Reference"
+    // 002 HIS127  2020-10-21  DAKO    HIS127       New Field "HISCustomer Reference"
     // 003 HIS148  2020-11-12  DAKO    200040539    New Function "GetCaption" for DataCaptionExpr Property
     // 004 HIS310  2021-08-02  DAKO    200053731    New Field "Print Order No. Addition"
     // 004 HIS301  2021-09-01  DAKO    200053730    New Field "Differ. Budget Calculation"
@@ -14,12 +15,12 @@ page 50069 "HISHLG PSP Lines with Budget"
     AutoSplitKey = true;
     Caption = 'PSP Lines with budget lines';
     DataCaptionExpression = GetCaption;
-    DataCaptionFields = "Job No.", "Version No.", "Job Decription";
+    DataCaptionFields = "Job No.", "Version No.", "HISJob Decription";
     DelayedInsert = true;
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = ListPlus;
-    SourceTable = "PSA Job PSP Line";
+    SourceTable = "KVSPSAJobPSPLine";
 
     layout
     {
@@ -34,29 +35,29 @@ page 50069 "HISHLG PSP Lines with Budget"
                     IndentationColumn = DescriptionIndent;
                     IndentationControls = Description;
                     ShowAsTree = true;
-                    field("Position No."; "Position No.")
+                    field("Position No."; Rec."Position No.")
                     {
                         StyleExpr = MyLineStyle;
                     }
-                    field(Milestone; Milestone)
+                    field(Milestone; Rec.Milestone)
                     {
                         StyleExpr = MySumStyle;
 
                         trigger OnValidate()
                         begin
-                            MyLineStyle := GetLineTypeStyle(false);
+                            MyLineStyle := Rec.GetLineTypeStyle(false);
                         end;
                     }
-                    field(Type; Type)
+                    field(Type; Rec.Type)
                     {
                         StyleExpr = MyLineStyle;
 
                         trigger OnValidate()
                         begin
-                            TypeChosen := Type = Type::"Work Package";
+                            TypeChosen := Rec.Type = Rec.Type::"Work Package";
                         end;
                     }
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ShowMandatory = TypeChosen;
                         StyleExpr = MyLineStyle;
@@ -66,53 +67,53 @@ page 50069 "HISHLG PSP Lines with Budget"
                             CurrPage.Update(true);
                         end;
                     }
-                    field("Phase Code"; "Phase Code")
+                    field("Phase Code"; Rec."Phase Code")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Task Code"; "Task Code")
+                    field("Task Code"; Rec."Task Code")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Step Code"; "Step Code")
+                    field("Step Code"; Rec."Step Code")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Work Type Code"; "Work Type Code")
+                    field("Work Type Code"; Rec."Work Type Code")
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("IC Partner Code"; "IC Partner Code")
+                    field("IC Partner Code"; Rec."IC Partner Code")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Starting Date"; "Starting Date")
+                    field("Starting Date"; Rec."Starting Date")
                     {
                         StyleExpr = MyLineStyle;
                     }
-                    field("Ending Date"; "Ending Date")
+                    field("Ending Date"; Rec."Ending Date")
                     {
                         StyleExpr = MyLineStyle;
                         Visible = false;
                     }
-                    field("Duration in Days"; "Duration in Days")
+                    field("Duration in Days"; Rec."Duration in Days")
                     {
                     }
-                    field("Planning Type"; "Planning Type")
-                    {
-                        ToolTip = 'For MS-project Interface';
-                        Visible = false;
-                    }
-                    field("Transaction Type"; "Transaction Type")
-                    {
-                        ToolTip = 'For MS-project Interface';
-                        Visible = false;
-                    }
-                    field(Description; Description)
+                    // field("Planning Type"; Rec."Planning Type")
+                    // {
+                    //     ToolTip = 'For MS-project Interface';
+                    //     Visible = false;
+                    // }
+                    // field("Transaction Type"; "Transaction Type")
+                    // {
+                    //     ToolTip = 'For MS-project Interface';
+                    //     Visible = false;
+                    // }
+                    field(Description; Rec.Description)
                     {
                         StyleExpr = MyLineStyle;
 
@@ -121,26 +122,26 @@ page 50069 "HISHLG PSP Lines with Budget"
                             CurrPage.Update;
                         end;
                     }
-                    field("Description 2"; "Description 2")
+                    field("Description 2"; Rec."Description 2")
                     {
                         StyleExpr = MyLineStyle;
                         Visible = false;
                     }
-                    field("Differing Sales Description"; "Differing Sales Description")
+                    field("Differing Sales Description"; Rec."Differing Sales Description")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Differing Sales Description 2"; "Differing Sales Description 2")
+                    field("Differing Sales Description 2"; Rec."Differing Sales Description 2")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Transfer in Sales Doc"; "Transfer in Sales Doc")
+                    field("Transfer in Sales Doc"; Rec."Transfer in Sales Doc")
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Use as bundle"; "Use as bundle")
+                    field("Use as bundle"; Rec."Use as bundle")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
@@ -156,11 +157,11 @@ page 50069 "HISHLG PSP Lines with Budget"
                     field("Outline Agreement No."; "Outline Agreement No.")
                     {
                     }
-                    field(Status; Status)
+                    field(Status; Rec.Status)
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Work Status"; "Work Status")
+                    field("Work Status"; Rec."Work Status")
                     {
                         StyleExpr = MySumStyle;
 
@@ -169,12 +170,12 @@ page 50069 "HISHLG PSP Lines with Budget"
                             CurrPage.Update;
                         end;
                     }
-                    field(Requisition; Requisition)
+                    field(Requisition; Rec.Requisition)
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Budget calculation"; "Budget calculation")
+                    field("Budget calculation"; Rec."Budget calculation")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
@@ -183,22 +184,22 @@ page 50069 "HISHLG PSP Lines with Budget"
                     {
                         Visible = false;
                     }
-                    field("Sales Budget Blocked"; "Sales Budget Blocked")
+                    field("Sales Budget Blocked"; Rec."Sales Budget Blocked")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Time Posting w. Progress"; "Time Posting w. Progress")
+                    field("Time Posting w. Progress"; Rec."Time Posting w. Progress")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Job Progress %"; "Job Progress %")
+                    field("Job Progress %"; Rec."Job Progress %")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Posting Progress %"; "Posting Progress %")
+                    field("Posting Progress %"; Rec."Posting Progress %")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
@@ -208,20 +209,20 @@ page 50069 "HISHLG PSP Lines with Budget"
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Location Code"; "Location Code")
+                    field("Location Code"; Rec."Location Code")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field(Quantity; Quantity)
+                    field(Quantity; Rec.Quantity)
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Unit of Measure Code"; "Unit of Measure Code")
+                    field("Unit of Measure Code"; Rec."Unit of Measure Code")
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Unit Cost (LCY)"; "Unit Cost (LCY)")
+                    field("Unit Cost (LCY)"; Rec."Unit Cost (LCY)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
@@ -231,33 +232,33 @@ page 50069 "HISHLG PSP Lines with Budget"
                             CurrPage.SaveRecord;
                         end;
                     }
-                    field("Total Cost (LCY)"; "Total Cost (LCY)")
+                    field("Total Cost (LCY)"; Rec."Total Cost (LCY)")
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("PSP Overhead Level 1 (LCY)"; "PSP Overhead Level 1 (LCY)")
+                    field("PSP Overhead Level 1 (LCY)"; Rec."HISPSP Overhead Level 1 (LCY)")
                     {
                     }
-                    field("PSP Overhead Level 2 (LCY)"; "PSP Overhead Level 2 (LCY)")
+                    field("PSP Overhead Level 2 (LCY)"; Rec."HISPSP Overhead Level 2 (LCY)")
                     {
                     }
-                    field("PSP Administration Oh. (LCY)"; "PSP Administration Oh. (LCY)")
+                    field("PSP Administration Oh. (LCY)"; Rec."HISPSPAdministration Oh. (LCY)")
                     {
                     }
-                    field("PSP Sales Overhead (LCY)"; "PSP Sales Overhead (LCY)")
+                    field("PSP Sales Overhead (LCY)"; Rec."HISPSP Sales Overhead (LCY)")
                     {
                     }
-                    field("PSP Risk Overhead (LCY)"; "PSP Risk Overhead (LCY)")
+                    field("PSP Risk Overhead (LCY)"; Rec."HISPSP Risk Overhead (LCY)")
                     {
                     }
-                    field("PSP Interest Overhead (LCY)"; "PSP Interest Overhead (LCY)")
+                    field("PSP Interest Overhead (LCY)"; Rec."HISPSP Interest Overhead (LCY)")
                     {
                     }
-                    field("PSP Total Cost with Oh. (LCY)"; "PSP Total Cost with Oh. (LCY)")
+                    field("PSP Total Cost with Oh. (LCY)"; Rec."HISPSPTotalCost with Oh (LCY)")
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Invoicing Integration"; "Invoicing Integration")
+                    field("Invoicing Integration"; Rec."Invoicing Integration")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
@@ -271,14 +272,14 @@ page 50069 "HISHLG PSP Lines with Budget"
                             CurrPage.Update;
                         end;
                     }
-                    field("Customer Reference"; "Customer Reference")
+                    field("HISCustomer Reference"; Rec."HISCustomer Reference")
                     {
                     }
-                    field("Suspend from Invoice"; "Suspend from Invoice")
+                    field("Suspend from Invoice"; Rec."Suspend from Invoice")
                     {
                         Visible = false;
                     }
-                    field("Invoicing Quantity"; "Invoicing Quantity")
+                    field("Invoicing Quantity"; Rec."Invoicing Quantity")
                     {
                         StyleExpr = MySumStyle;
                     }
@@ -286,54 +287,54 @@ page 50069 "HISHLG PSP Lines with Budget"
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Manual Invoicing Quantity"; "Manual Invoicing Quantity")
+                    field("Manual Invoicing Quantity"; Rec."Manual Invoicing Quantity")
                     {
                     }
-                    field("Invoicing Delimination"; "Invoicing Delimination")
-                    {
-                        StyleExpr = MySumStyle;
-                    }
-                    field("Invoicing Delimination %"; "Invoicing Delimination %")
+                    field("Invoicing Delimination"; Rec."Invoicing Delimination")
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Job Invoice Currency Code"; "Job Invoice Currency Code")
+                    field("Invoicing Delimination %"; Rec."Invoicing Delimination %")
                     {
                         StyleExpr = MySumStyle;
-                        Visible = false;
                     }
-                    field("Invoice Currency Factor"; "Invoice Currency Factor")
+                    field("Job Invoice Currency Code"; Rec."Job Invoice Currency Code")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Invoice Currency Date"; "Invoice Currency Date")
+                    field("Invoice Currency Factor"; Rec."Invoice Currency Factor")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Unit Price (ICY)"; "Unit Price (ICY)")
-                    {
-                        StyleExpr = MySumStyle;
-                    }
-                    field("Manual Unit Price"; "Manual Unit Price")
-                    {
-                    }
-                    field("Total Price (ICY)"; "Total Price (ICY)")
-                    {
-                        StyleExpr = MySumStyle;
-                    }
-                    field("Line Discount %"; "Line Discount %")
+                    field("Invoice Currency Date"; Rec."Invoice Currency Date")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Line Discount Amount (ICY)"; "Line Discount Amount (ICY)")
+                    field("Unit Price (ICY)"; Rec."Unit Price (ICY)")
+                    {
+                        StyleExpr = MySumStyle;
+                    }
+                    field("Manual Unit Price"; Rec."Manual Unit Price")
+                    {
+                    }
+                    field("Total Price (ICY)"; Rec."Total Price (ICY)")
+                    {
+                        StyleExpr = MySumStyle;
+                    }
+                    field("Line Discount %"; Rec."Line Discount %")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Unit Price (LCY)"; "Unit Price (LCY)")
+                    field("Line Discount Amount (ICY)"; Rec."Line Discount Amount (ICY)")
+                    {
+                        StyleExpr = MySumStyle;
+                        Visible = false;
+                    }
+                    field("Unit Price (LCY)"; Rec."Unit Price (LCY)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
@@ -343,53 +344,53 @@ page 50069 "HISHLG PSP Lines with Budget"
                             CurrPage.SaveRecord;
                         end;
                     }
-                    field("Total Price (LCY)"; "Total Price (LCY)")
+                    field("Total Price (LCY)"; Rec."Total Price (LCY)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Line Discount Amount (LCY)"; "Line Discount Amount (LCY)")
+                    field("Line Discount Amount (LCY)"; Rec."Line Discount Amount (LCY)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field(Profit; Profit)
+                    field(Profit; Rec.Profit)
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Profit %"; "Profit %")
+                    field("Profit %"; Rec."Profit %")
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Sales Quote Amount"; "Sales Quote Amount")
+                    field("Sales Quote Amount"; Rec."Sales Quote Amount")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
 
                         trigger OnDrillDown()
                         begin
-                            DrillDownSalesAmountField(0); //0 = Quote
+                            Rec.DrillDownSalesAmountField(0); //0 = Quote
                         end;
                     }
-                    field("Sales Order Amount"; "Sales Order Amount")
+                    field("Sales Order Amount"; Rec."Sales Order Amount")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
 
                         trigger OnDrillDown()
                         begin
-                            DrillDownSalesAmountField(1);//1 = Order
+                            Rec.DrillDownSalesAmountField(1);//1 = Order
                         end;
                     }
-                    field("Sales Invoice Amount"; "Sales Invoice Amount")
+                    field("Sales Invoice Amount"; Rec."Sales Invoice Amount")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
 
                         trigger OnDrillDown()
                         begin
-                            DrillDownSalesAmountField(2);// 2=Invoice
+                            Rec.DrillDownSalesAmountField(2);// 2=Invoice
                         end;
                     }
                     field("Sales Advance Pay. (LCY)"; "Sales Advance Pay. (LCY)")
@@ -422,14 +423,14 @@ page 50069 "HISHLG PSP Lines with Budget"
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Print Order No. Addition"; "Print Order No. Addition")
+                    field("Print Order No. Addition"; Rec."HISPrint Order No. Addition")
                     {
                     }
-                    field("Usage Quantity (Base)"; "Usage Quantity (Base)")
+                    field("Usage Quantity (Base)"; Rec."Usage Quantity (Base)")
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Usage Total Cost (LCY)"; "Usage Total Cost (LCY)")
+                    field("Usage Total Cost (LCY)"; Rec."Usage Total Cost (LCY)")
                     {
                         StyleExpr = MySumStyle;
                     }
@@ -455,20 +456,20 @@ page 50069 "HISHLG PSP Lines with Budget"
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Usage Invoicing Qty."; "Usage Invoicing Qty.")
+                    field("Usage Invoicing Qty."; Rec."Usage Invoicing Qty.")
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Usage Total Price (LCY)"; "Usage Total Price (LCY)")
+                    field("Usage Total Price (LCY)"; Rec."Usage Total Price (LCY)")
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
+                    field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
+                    field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
@@ -486,7 +487,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                         trigger OnValidate()
                         begin
-                            ValidateShortcutDimCode(3, ShortcutDimCode[3]);
+                            Rec.ValidateShortcutDimCode(3, ShortcutDimCode[3]);
                         end;
                     }
                     field("ShortcutDimCode[4]"; ShortcutDimCode[4])
@@ -502,7 +503,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                         trigger OnValidate()
                         begin
-                            ValidateShortcutDimCode(4, ShortcutDimCode[4]);
+                            Rec.ValidateShortcutDimCode(4, ShortcutDimCode[4]);
                         end;
                     }
                     field("ShortcutDimCode[5]"; ShortcutDimCode[5])
@@ -518,7 +519,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                         trigger OnValidate()
                         begin
-                            ValidateShortcutDimCode(5, ShortcutDimCode[5]);
+                            Rec.ValidateShortcutDimCode(5, ShortcutDimCode[5]);
                         end;
                     }
                     field("ShortcutDimCode[6]"; ShortcutDimCode[6])
@@ -534,7 +535,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                         trigger OnValidate()
                         begin
-                            ValidateShortcutDimCode(6, ShortcutDimCode[6]);
+                            Rec.ValidateShortcutDimCode(6, ShortcutDimCode[6]);
                         end;
                     }
                     field("ShortcutDimCode[7]"; ShortcutDimCode[7])
@@ -550,7 +551,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                         trigger OnValidate()
                         begin
-                            ValidateShortcutDimCode(7, ShortcutDimCode[7]);
+                            Rec.ValidateShortcutDimCode(7, ShortcutDimCode[7]);
                         end;
                     }
                     field("ShortcutDimCode[8]"; ShortcutDimCode[8])
@@ -566,7 +567,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                         trigger OnValidate()
                         begin
-                            ValidateShortcutDimCode(8, ShortcutDimCode[8]);
+                            Rec.ValidateShortcutDimCode(8, ShortcutDimCode[8]);
                         end;
                     }
                     field("Beginning Text"; "Beginning Text")
@@ -574,31 +575,31 @@ page 50069 "HISHLG PSP Lines with Budget"
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field(Blocked; Blocked)
+                    field(Blocked; Rec.Blocked)
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("No Transfer To TempVision"; "No Transfer To TempVision")
+                    field("No Transfer To TempVision"; Rec."No Transfer To TempVision")
                     {
                         Visible = false;
                     }
-                    field("Calc. Outst. Sales Price Type"; "Calc. Outst. Sales Price Type")
-                    {
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-                    }
-                    field(Comment; Comment)
+                    field("Calc. Outst. Sales Price Type"; Rec."Calc. Outst. Sales Price Type")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Cost Factor"; "Cost Factor")
+                    field(Comment; Rec.Comment)
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Direct Unit Cost (LCY)"; "Direct Unit Cost (LCY)")
+                    field("Cost Factor"; Rec."Cost Factor")
+                    {
+                        StyleExpr = MySumStyle;
+                        Visible = false;
+                    }
+                    field("Direct Unit Cost (LCY)"; Rec."Direct Unit Cost (LCY)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
@@ -608,93 +609,93 @@ page 50069 "HISHLG PSP Lines with Budget"
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Ignore Paym.-Plan in Inv-Sugg."; "Ignore Paym.-Plan in Inv-Sugg.")
+                    field("Ignore Paym.-Plan in Inv-Sugg."; Rec."Ignore Paym.-Plan in Inv-Sugg.")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("No. of Precursors"; "No. of Precursors")
+                    field("No. of Precursors"; Rec."No. of Precursors")
                     {
                         DrillDownPageID = "PSP Line Task Links ForLine";
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("No. of Successors"; "No. of Successors")
+                    field("No. of Successors"; Rec."No. of Successors")
                     {
                         DrillDownPageID = "PSP Line Task Links ToLine";
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field(Precursors; Precursors)
+                    field(Precursors; Rec.Precursors)
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field(Successors; Successors)
+                    field(Successors; Rec.Successors)
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("No Consideration in Planning"; "No Consideration in Planning")
+                    field("No Consideration in Planning"; Rec."No Consideration in Planning")
                     {
                         Description = 'PSA079.stw';
                         Visible = false;
                     }
-                    field("Fixed Starting Date"; "Fixed Starting Date")
+                    field("Fixed Starting Date"; Rec."Fixed Starting Date")
                     {
                         Description = 'PSA079.stw';
                         Visible = false;
                     }
-                    field("Fixed Ending Date"; "Fixed Ending Date")
+                    field("Fixed Ending Date"; Rec."Fixed Ending Date")
                     {
                         Description = 'PSA079.stw';
                         Visible = false;
                     }
-                    field("Outstanding Sales Total Price"; "Outstanding Sales Total Price")
+                    field("Outstanding Sales Total Price"; Rec."Outstanding Sales Total Price")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Qty. (Job Budget)"; "Qty. (Job Budget)")
+                    field("Qty. (Job Budget)"; Rec."Qty. (Job Budget)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Qty. IC Obligo (Base)"; "Qty. IC Obligo (Base)")
+                    field("Qty. IC Obligo (Base)"; Rec."Qty. IC Obligo (Base)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Sale - Total Cost (LCY)"; "Sale - Total Cost (LCY)")
+                    field("Sale - Total Cost (LCY)"; Rec."Sale - Total Cost (LCY)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Sale - Total Price (LCY)"; "Sale - Total Price (LCY)")
+                    field("Sale - Total Price (LCY)"; Rec."Sale - Total Price (LCY)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Sale - Discount Amount (LCY)"; "Sale - Discount Amount (LCY)")
+                    field("Sale - Discount Amount (LCY)"; Rec."Sale - Discount Amount (LCY)")
                     {
                         Visible = false;
                     }
-                    field("Sale - Line Amount (LCY)"; "Sale - Line Amount (LCY)")
+                    field("Sale - Line Amount (LCY)"; Rec."Sale - Line Amount (LCY)")
                     {
                         Visible = false;
                     }
-                    field("Sale Quantity (Base)"; "Sale Quantity (Base)")
+                    field("Sale Quantity (Base)"; Rec."Sale Quantity (Base)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Qty. post. Inv. Ledger"; "Qty. post. Inv. Ledger")
+                    field("Qty. post. Inv. Ledger"; Rec."Qty. post. Inv. Ledger")
                     {
                     }
-                    field("Inv. Qty. post. Inv. Ledger"; "Inv. Qty. post. Inv. Ledger")
+                    field("Inv. Qty. post. Inv. Ledger"; Rec."Inv. Qty. post. Inv. Ledger")
                     {
                     }
-                    field("Total Cost (Budget LCY)"; "Total Cost (Budget LCY)")
+                    field("Total Cost (Budget LCY)"; Rec."Total Cost (Budget LCY)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
@@ -721,17 +722,17 @@ page 50069 "HISHLG PSP Lines with Budget"
                     {
                         StyleExpr = MySumStyle;
                     }
-                    field("Total Price (Budget LCY)"; "Total Price (Budget LCY)")
+                    field("Total Price (Budget LCY)"; Rec."Total Price (Budget LCY)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Total Price IC Obligo (LCY)"; "Total Price IC Obligo (LCY)")
+                    field("Total Price IC Obligo (LCY)"; Rec."Total Price IC Obligo (LCY)")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Commitment (LCY)"; "Commitment (LCY)")
+                    field("Commitment (LCY)"; Rec."Commitment (LCY)")
                     {
                         Description = 'PSA080.stw';
                         StyleExpr = MySumStyle;
@@ -740,7 +741,7 @@ page 50069 "HISHLG PSP Lines with Budget"
                         trigger OnDrillDown()
                         begin
                             // START PSA080.stw
-                            DrillDownCommitment;
+                            Rec.DrillDownCommitment;
                             // STOP PSA080.stw
                         end;
                     }
@@ -750,7 +751,7 @@ page 50069 "HISHLG PSP Lines with Budget"
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("Time Commitment"; "Time Commitment")
+                    field("Time Commitment"; Rec."Time Commitment")
                     {
                         Description = 'PSA080.stw';
                         StyleExpr = MySumStyle;
@@ -758,11 +759,11 @@ page 50069 "HISHLG PSP Lines with Budget"
                         trigger OnDrillDown()
                         begin
                             // START PSA080.stw
-                            DrillDownTimeCommitment(0); // Qty.
+                            Rec.DrillDownTimeCommitment(0); // Qty.
                             // STOP PSA080.stw
                         end;
                     }
-                    field("Time Cost Commitment (LCY)"; "Time Cost Commitment (LCY)")
+                    field("Time Cost Commitment (LCY)"; Rec."Time Cost Commitment (LCY)")
                     {
                         Description = 'PSA080.stw';
                         StyleExpr = MySumStyle;
@@ -771,14 +772,14 @@ page 50069 "HISHLG PSP Lines with Budget"
                         trigger OnDrillDown()
                         begin
                             // START PSA080.stw
-                            DrillDownTimeCommitment(1); // Amount
+                            Rec.DrillDownTimeCommitment(1); // Amount
                             // STOP PSA080.stw
                         end;
                     }
-                    field("Subproject Manager"; "Subproject Manager")
+                    field("Subproject Manager"; Rec."Subproject Manager")
                     {
                     }
-                    field("Subproject Manager Name"; "Subproject Manager Name")
+                    field("Subproject Manager Name"; Rec."Subproject Manager Name")
                     {
                     }
                     field(Addendum; Addendum)
@@ -809,7 +810,7 @@ page 50069 "HISHLG PSP Lines with Budget"
                     field("FC Overhead Level 1 (LCY)"; "FC Overhead Level 1 (LCY)")
                     {
                     }
-                    field("FC Overhead Level 2 (LCY)"; "FC Overhead Level 2 (LCY)")
+                    field("HISFC Overhead Level 2 (LCY)"; Rec."HISFC Overhead Level 2 (LCY)")
                     {
                     }
                     field("FC Administration Oh. (LCY)"; "FC Administration Oh. (LCY)")
@@ -830,7 +831,7 @@ page 50069 "HISHLG PSP Lines with Budget"
                     }
                 }
             }
-            part(SubFormBudgLines; "HLG Sales Budget view List")
+            part(SubFormBudgLines; "HISHLG Sales Budget view List")
             {
                 SubPageLink = "Job No." = FIELD("Job No."),
                               "Job Budget Name" = FIELD("Job Budget Name"),
@@ -910,7 +911,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                 trigger OnAction()
                 begin
-                    ShowInteractionLogEntries;
+                    Rec.ShowInteractionLogEntries;
                 end;
             }
             action("Sales Doc - Job Budget-Changing Log")
@@ -957,7 +958,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                 trigger OnAction()
                 begin
-                    ShowDimensions;
+                    Rec.ShowDimensions;
                 end;
             }
             action("Co&mments")
@@ -999,7 +1000,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                 trigger OnAction()
                 begin
-                    ShowTaskLinksToLine;
+                    Rec.ShowTaskLinksToLine;
                     CurrPage.Update(false);
                 end;
             }
@@ -1012,7 +1013,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                 trigger OnAction()
                 begin
-                    ShowTaskLinksFromLine;
+                    Rec.ShowTaskLinksFromLine;
                     CurrPage.Update(false);
                 end;
             }
@@ -1025,7 +1026,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                 trigger OnAction()
                 begin
-                    ShowMilestoneLinksToLine;
+                    Rec.ShowMilestoneLinksToLine;
                     CurrPage.Update(false);
                 end;
             }
@@ -1041,9 +1042,9 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                 trigger OnAction()
                 var
-                    PSPHeaderLoc: Record "PSA Job PSP-Header";
+                    PSPHeaderLoc: Record KVSPSAJobPSPHeader;
                 begin
-                    PSPHeaderLoc.Get("Job No.", "Job Budget Name", "Version No.");
+                    PSPHeaderLoc.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
                     PSPHeaderLoc.StartPSPPlanning;
                 end;
             }
@@ -1083,9 +1084,9 @@ page 50069 "HISHLG PSP Lines with Budget"
                     BudLineMgtLoc: Page "PSP Budget Lines";
                 begin
                     BudgetLinesLoc.FilterGroup(2);
-                    BudgetLinesLoc.SetRange("Job No.", "Job No.");
-                    BudgetLinesLoc.SetRange("Job Budget Name", "Job Budget Name");
-                    BudgetLinesLoc.SetRange("Version No.", "Version No.");
+                    BudgetLinesLoc.SetRange("Job No.", Rec."Job No.");
+                    BudgetLinesLoc.SetRange("Job Budget Name", Rec."Job Budget Name");
+                    BudgetLinesLoc.SetRange("Version No.", Rec."Version No.");
                     BudgetLinesLoc.FilterGroup(0);
                     BudLineMgtLoc.SetTableView(BudgetLinesLoc);
                     BudLineMgtLoc.RunModal;
@@ -1115,12 +1116,12 @@ page 50069 "HISHLG PSP Lines with Budget"
                     BudgetOverviewLoc: Record "Budget Overview";
                     BudgetOverviewPageLoc: Page "Budget Overview";
                 begin
-                    TestField("Job No.");
+                    Rec.TestField("Job No.");
 
                     BudgetOverviewLoc.Reset;
-                    BudgetOverviewLoc.SetRange("Job No.", "Job No.");
-                    BudgetOverviewLoc.SetRange("Job Budget Name", "Job Budget Name");
-                    BudgetOverviewLoc.SetRange("Version No.", "Version No.");
+                    BudgetOverviewLoc.SetRange(Rec."Job No.", Rec."Job No.");
+                    BudgetOverviewLoc.SetRange(Rec."Job Budget Name", Rec."Job Budget Name");
+                    BudgetOverviewLoc.SetRange(Rec."Version No.", Rec."Version No.");
                     BudgetOverviewPageLoc.SetTableView(BudgetOverviewLoc);
                     BudgetOverviewPageLoc.RunModal;
                 end;
@@ -1214,8 +1215,8 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     begin
-                        TestField("Job No.");
-                        PSAPSPHeader.Get("Job No.", "Job Budget Name", "Version No.");
+                        Rec.TestField("Job No.");
+                        PSAPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
                         PSAPSPHeader.AddNewPSPPartsFromTemplate;
                     end;
                 }
@@ -1228,7 +1229,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     begin
-                        if PSAPSPHeader.Get("Job No.", "Job Budget Name", "Version No.") then begin
+                        if PSAPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.") then begin
                             Subtotals.EvaluatePSPLine(PSAPSPHeader, true);
                             PSAPSPHeader.CalculatePrecursor;
                         end;
@@ -1241,7 +1242,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     begin
-                        ChangeDate;
+                        Rec.ChangeDate;
                     end;
                 }
                 action("Renumber Lines")
@@ -1251,7 +1252,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     begin
-                        if PSAPSPHeader.Get("Job No.", "Job Budget Name", "Version No.") then begin
+                        if PSAPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.") then begin
                             PSAPSPHeader.RenumberPSPLines;
                             Subtotals.EvaluatePSPLine(PSAPSPHeader, false);
                         end;
@@ -1264,7 +1265,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     begin
-                        MovePSPLine;
+                        Rec.MovePSPLine;
                         CurrPage.Update;
                     end;
                 }
@@ -1275,7 +1276,7 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     begin
-                        BudgetIntoPSPLineWithQuestion;
+                        Rec.BudgetIntoPSPLineWithQuestion;
                         CurrPage.Update;
                     end;
                 }
@@ -1291,8 +1292,8 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     begin
-                        TestField("Job No.");
-                        PSAPSPHeader.Get("Job No.", "Job Budget Name", "Version No.");
+                        Rec.TestField("Job No.");
+                        PSAPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
                         PSAPSPHeader.CreateSalesDoc;
                     end;
                 }
@@ -1304,9 +1305,9 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     begin
-                        TestField("Job No.");
-                        PSAPSPHeader.Get("Job No.", "Job Budget Name", "Version No.");
-                        PSAPSPHeader.CreatePurchaseDoc;
+                        Rec.TestField("Job No.");
+                        PSAPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
+                        PSAPSPHeader.CreatePurchaseDocument();
                     end;
                 }
                 action("Create Job Shipment")
@@ -1316,8 +1317,8 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     begin
-                        TestField("Job No.");
-                        PSAPSPHeader.Get("Job No.", "Job Budget Name", "Version No.");
+                        Rec.TestField("Job No.");
+                        PSAPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
                         PSAPSPHeader.CreateJobShipment;
                     end;
                 }
@@ -1328,8 +1329,8 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     begin
-                        TestField("Job No.");
-                        PSAPSPHeader.Get("Job No.", "Job Budget Name", "Version No.");
+                        Rec.TestField("Job No.");
+                        PSAPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
                         PSAPSPHeader.CreateJobVendorShipment;
                     end;
                 }
@@ -1346,9 +1347,9 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     begin
-                        TestField("Job No.");
-                        PSAPSPHeader.Get("Job No.", "Job Budget Name", "Version No.");
-                        PSAPSPHeader.SetFilter("Date Filter", GetFilter("Date Filter"));
+                        Rec.TestField("Job No.");
+                        PSAPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
+                        PSAPSPHeader.SetFilter("Date Filter", Rec.GetFilter("Date Filter"));
                         Subtotals.UpdateSumLines(PSAPSPHeader);
                     end;
                 }
@@ -1359,8 +1360,8 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                     trigger OnAction()
                     begin
-                        TestField("Job No.");
-                        PSAPSPHeader.Get("Job No.", "Job Budget Name", "Version No.");
+                        Rec.TestField("Job No.");
+                        PSAPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
                         PSAPSPHeader.UpdateJobAccountEntry;
                     end;
                 }
@@ -1373,7 +1374,7 @@ page 50069 "HISHLG PSP Lines with Budget"
                     var
                         rJob: Record Job;
                     begin
-                        if rJob.Get("Job No.") then begin
+                        if rJob.Get(Rec."Job No.") then begin
                             rJob.ShowAdvPaymentPlan;
                         end;
                     end;
@@ -1387,7 +1388,7 @@ page 50069 "HISHLG PSP Lines with Budget"
                     var
                         rJob: Record Job;
                     begin
-                        if rJob.Get("Job No.") then begin
+                        if rJob.Get(Rec."Job No.") then begin
                             rJob.ShowJobPaymentPlan;
                         end;
                     end;
@@ -1396,57 +1397,57 @@ page 50069 "HISHLG PSP Lines with Budget"
             group(Interfaces)
             {
                 Caption = 'Interfaces';
-                action("MS Project E&xport")
-                {
-                    Caption = 'MS Project E&xport';
-                    Image = Export;
+                // action("MS Project E&xport")
+                // {
+                //     Caption = 'MS Project E&xport';
+                //     Image = Export;
 
-                    trigger OnAction()
-                    begin
-                        TestField("Job No.");
-                        PSAPSPHeader.Get("Job No.", "Job Budget Name", "Version No.");
-                        PSAPSPHeader.ExportToMSProject;
-                    end;
-                }
-                action("MS Project &Import")
-                {
-                    Caption = 'MS Project &Import';
-                    Image = Import;
+                //     trigger OnAction()
+                //     begin
+                //         Rec.TestField("Job No.");
+                //         PSAPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
+                //         PSAPSPHeader.ExportToMSProject;
+                //     end;
+                // }
+                // action("MS Project &Import")
+                // {
+                //     Caption = 'MS Project &Import';
+                //     Image = Import;
 
-                    trigger OnAction()
-                    begin
-                        TestField("Job No.");
-                        PSAPSPHeader.Get("Job No.", "Job Budget Name", "Version No.");
-                        PSAPSPHeader.ImportFromMSProject;
-                    end;
-                }
-                action("Graphical Job Planning")
-                {
-                    Caption = 'Graphical Job Planning';
-                    Image = PlanningWorksheet;
+                //     trigger OnAction()
+                //     begin
+                //         Rec.TestField("Job No.");
+                //         PSAPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
+                //         PSAPSPHeader.ImportFromMSProject;
+                //     end;
+                // }
+                // action("Graphical Job Planning")
+                // {
+                //     Caption = 'Graphical Job Planning';
+                //     Image = PlanningWorksheet;
 
-                    trigger OnAction()
-                    var
-                        JobLoc: Record Job;
-                        PSAJobPSPHeaderLoc: Record "PSA Job PSP-Header";
-                        NETRONICVJSLoc: Page "NETRONIC VJS";
-                    begin
-                        Clear(NETRONICVJSLoc);
-                        TestField("Job No.");
-                        PSAJobPSPHeaderLoc.Get("Job No.", "Job Budget Name", "Version No.");
-                        PSAJobPSPHeaderLoc.TestField(Active);
-                        JobLoc.Reset;
-                        JobLoc.Get("Job No.");
-                        JobLoc.SetRange("No.", "Job No.");
-                        NETRONICVJSLoc.SetJobFilter(JobLoc);
-                        NETRONICVJSLoc.Run;
-                    end;
-                }
+                //     trigger OnAction()
+                //     var
+                //         JobLoc: Record Job;
+                //         PSAJobPSPHeaderLoc: Record KVSPSAJobPSPHeader;
+                //         NETRONICVJSLoc: Page "NETRONIC VJS";
+                //     begin
+                //         Clear(NETRONICVJSLoc);
+                //         Rec.TestField("Job No.");
+                //         PSAJobPSPHeaderLoc.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
+                //         PSAJobPSPHeaderLoc.TestField(Active);
+                //         JobLoc.Reset;
+                //         JobLoc.Get(Rec."Job No.");
+                //         JobLoc.SetRange("No.", Rec."Job No.");
+                //         NETRONICVJSLoc.SetJobFilter(JobLoc);
+                //         NETRONICVJSLoc.Run;
+                //     end;
+                // }
                 action("EPlan BOM Import")
                 {
                     Caption = 'EPlan Stückliste Import';
                     Image = BOMRegisters;
-                    RunObject = Page "EPlan BOM Import";
+                    RunObject = Page "HISEPlan BOM Import";
                 }
             }
         }
@@ -1461,9 +1462,9 @@ page 50069 "HISHLG PSP Lines with Budget"
 
                 trigger OnAction()
                 var
-                    PSPHeaderLoc: Record "PSA Job PSP-Header";
+                    PSPHeaderLoc: Record KVSPSAJobPSPHeader;
                 begin
-                    PSPHeaderLoc.Get("Job No.", "Job Budget Name", "Version No.");
+                    PSPHeaderLoc.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
                     PSPHeaderLoc.PrintPSP;
                 end;
             }
@@ -1484,32 +1485,32 @@ page 50069 "HISHLG PSP Lines with Budget"
 
     trigger OnAfterGetCurrRecord()
     begin
-        TypeChosen := Type = Type::"Work Package";
+        TypeChosen := Rec.Type = Rec.Type::"Work Package";
     end;
 
     trigger OnAfterGetRecord()
     var
         IsSumLineLoc: Boolean;
     begin
-        BudgetInfoText := "Job No." + '/' + "Job Budget Name" + '/' + "Version No." + '/';
-        if Active then
+        BudgetInfoText := Rec."Job No." + '/' + Rec."Job Budget Name" + '/' + Rec."Version No." + '/';
+        if Rec.Active then
             BudgetInfoText := BudgetInfoText + Text011
         else
             BudgetInfoText := BudgetInfoText + Text012;
-        if PSAPSPHeader.Get("Job No.", "Job Budget Name", "Version No.") then
+        if PSAPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.") then
             BudgetInfoText := BudgetInfoText + '/' + PSAPSPHeader.Description;
 
-        IsSumLineLoc := ((Type = Type::"End-Total") or (Type = Type::"Heading-Sum")) and (Totaling <> '');
+        IsSumLineLoc := ((Rec.Type = Rec.Type::"End-Total") or (Rec.Type = Rec.Type::"Heading-Sum")) and (Rec.Totaling <> '');
         DescriptionIndent := 0;
-        DescriptionIndent := Indentation;
-        CalcFields("Usage Total Cost (LCY)");
+        DescriptionIndent := Rec.Indentation;
+        Rec.CalcFields("Usage Total Cost (LCY)");
 
         if IsSumLineLoc then begin
-            FillSumLinesForPage;
+            Rec.FillSumLinesForPage;
         end;
 
-        MySumStyle := GetLineTypeStyle(true);
-        MyLineStyle := GetLineTypeStyle(false);
+        MySumStyle := Rec.GetLineTypeStyle(true);
+        MyLineStyle := Rec.GetLineTypeStyle(false);
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -1524,7 +1525,7 @@ page 50069 "HISHLG PSP Lines with Budget"
     end;
 
     var
-        PSAPSPHeader: Record "PSA Job PSP-Header";
+        PSAPSPHeader: Record KVSPSAJobPSPHeader;
         Subtotals: Codeunit "General Functions PSA";
         ShortcutDimCode: array[8] of Code[20];
         BudgetInfoText: Text[200];
@@ -1541,8 +1542,10 @@ page 50069 "HISHLG PSP Lines with Budget"
 
     local procedure GetCaption(): Text
     begin
-        CalcFields("Job Decription");
-        exit(StrSubstNo('%1 - %2 - %3', "Job No.", "Job Decription", "Version No."));
+        Rec.CalcFields("Job Decription");
+        exit(StrSubstNo('%1 - %2 - %3', Rec."Job No.", "Job Decription", Rec."Version No."));
     end;
 }
+
+#pragma implicitwith restore
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50801 "HISOutline Agreements"
 {
     // ---------------------------------------------------------------
@@ -8,10 +9,10 @@ page 50801 "HISOutline Agreements"
     // 000 2021-11-29  stw     39           created
 
     Caption = 'Outline Agreements';
-    CardPageID = "Outline Agreement Card";
+    CardPageID = "HISOutline Agreement Card";
     Editable = false;
     PageType = List;
-    SourceTable = "Outline Agreement";
+    SourceTable = "HISOutline Agreement";
 
     layout
     {
@@ -20,21 +21,21 @@ page 50801 "HISOutline Agreements"
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("No."; "No.") { }
-                field("AZ No."; "AZ No.") { }
-                field("BM No."; "BM No.") { }
-                field("Agreement Partner Type"; "Agreement Partner Type") { }
-                field("Customer No."; "Customer No.") { }
-                field("Customer Name"; "Customer Name")
+                field("No."; Rec."No.") { }
+                field("AZ No."; Rec."AZ No.") { }
+                field("BM No."; Rec."BM No.") { }
+                field("Agreement Partner Type"; Rec."Agreement Partner Type") { }
+                field("Customer No."; Rec."Customer No.") { }
+                field("Customer Name"; Rec."Customer Name")
                 {
                     Visible = false;
                 }
-                field("Budget Volume"; "Budget Volume") { }
-                field("Max. Bonus %"; "Max. Bonus %") { }
-                field("Total Stock (LCY)"; "Total Stock (LCY)") { }
-                field("Accruals (LCY)"; "Accruals (LCY)") { }
-                field("Invoiced (LCY)"; "Invoiced (LCY)") { }
-                field("Ending Date"; "Ending Date") { }
+                field("Budget Volume"; Rec."Budget Volume") { }
+                field("Max. Bonus %"; Rec."Max. Bonus %") { }
+                field("Total Stock (LCY)"; Rec."Total Stock (LCY)") { }
+                field("Accruals (LCY)"; Rec."Accruals (LCY)") { }
+                field("Invoiced (LCY)"; Rec."Invoiced (LCY)") { }
+                field("Ending Date"; Rec."Ending Date") { }
             }
         }
         area(factboxes)
@@ -55,7 +56,9 @@ page 50801 "HISOutline Agreements"
 
     trigger OnOpenPage()
     begin
-        SetWorkPackageFilter;
+        Rec.SetWorkPackageFilter;
     end;
 }
+
+#pragma implicitwith restore
 

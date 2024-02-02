@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50019 HISpageextension50019 extends "General Journal"
 {
     // #1..42
@@ -34,7 +35,7 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
                     OPPCSVPortLoc: Record "OPP CSV Port";
                 begin
                     // START KVS001.stw
-                    OPPCSVPortLoc.SetRange("Table Caption", TableCaption);
+                    OPPCSVPortLoc.SetRange("Table Caption", Rec.TableCaption);
                     PAGE.Run(PAGE::"OPP CSV Port List", OPPCSVPortLoc);
                     // STOP KVS001.stw
                 end;
@@ -75,10 +76,10 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
 
                 trigger OnAction()
                 var
-                    ImportTEAccountingLoc: XMLport "Import TE Accounting";
+                    ImportTEAccountingLoc: XMLport "HISImport TE Accounting";
                 begin
                     // START KVS001.stw
-                    ImportTEAccountingLoc.SetGenJnlLineInfo("Journal Template Name", "Journal Batch Name");
+                    ImportTEAccountingLoc.SetGenJnlLineInfo(Rec."Journal Template Name", Rec."Journal Batch Name");
                     ImportTEAccountingLoc.Run;
                     // STOP KVS001.stw
                 end;
@@ -90,10 +91,10 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
 
                 trigger OnAction()
                 var
-                    ImportTEAccountingHLGLoc: XMLport "Import TE Accounting HLG";
+                    ImportTEAccountingHLGLoc: XMLport "HISImport TE Accounting HLG";
                 begin
                     // HIS153.DAKO++
-                    ImportTEAccountingHLGLoc.SetGenJnlLineInfo("Journal Template Name", "Journal Batch Name");
+                    ImportTEAccountingHLGLoc.SetGenJnlLineInfo(Rec."Journal Template Name", Rec."Journal Batch Name");
                     ImportTEAccountingHLGLoc.Run;
                     // HIS153.DAKO--
                 end;
@@ -117,9 +118,9 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
 
                     trigger OnAction()
                     var
-                        rpCashPool: Report "Calculate CashPool";
+                        rpCashPool: Report "HISCalculate CashPool";
                     begin
-                        rpCashPool.SetJnlTemplateBatch("Journal Template Name", "Journal Batch Name");
+                        rpCashPool.SetJnlTemplateBatch(Rec."Journal Template Name", Rec."Journal Batch Name");
                         rpCashPool.RunModal;
                     end;
                 }
@@ -127,4 +128,6 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
         }
     }
 }
+
+#pragma implicitwith restore
 

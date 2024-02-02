@@ -11,7 +11,7 @@ codeunit 50110 "HISExt. Nonstock Item"
         if not RunTrigger then begin
             exit;
         end;
-        Rec."Creation DateTime" := CurrentDateTime;
+        Rec."HISCreation DateTime" := CurrentDateTime;
     end;
 }
 

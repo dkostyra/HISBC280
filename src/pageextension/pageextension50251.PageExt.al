@@ -1,4 +1,4 @@
-pageextension 50251 HISpageextension50251 extends "Job Evaluation Journal"
+pageextension 50251 HISpageextension50251 extends "KVSPSAJob Evaluation Journal"
 {
     // #1..23
     // 
@@ -10,9 +10,9 @@ pageextension 50251 HISpageextension50251 extends "Job Evaluation Journal"
     // 001 2021-11-25  stw     922          Show field "G/L Integration"
     layout
     {
-        addafter("No.")
+        addafter(No)
         {
-            field("HISG/L Integration"; "G/L Integration")
+            field("HISG/L Integration"; Rec."G/L Integration")
             {
                 Description = 'KVS New';
             }

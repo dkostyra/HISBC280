@@ -1,19 +1,20 @@
-pageextension 50278 HISpageextension50278 extends "Commission Journal"
+#pragma implicitwith disable
+pageextension 50278 HISpageextension50278 extends KVSKBACommissionJournal
 {
     layout
     {
         addafter("Commission Amount (LCY)")
         {
-            field("HISJob Commission"; "Job Commission")
+            field("HISJob Commission"; Rec."HISJob Commission")
             {
             }
-            field("HISJob No."; "Job No.")
+            field("HISJob No."; Rec."HISJob No.")
             {
             }
-            field("HISJob Ledger Entry No."; "Job Ledger Entry No.")
+            field("HISJob Ledger Entry No."; Rec."HISJob Ledger Entry No.")
             {
             }
-            field("HISJob Postings Allowed Until"; "Job Postings Allowed Until")
+            field("HISJob Postings Allowed Until"; Rec."HISJob Postings Allowed Until")
             {
             }
         }
@@ -33,11 +34,11 @@ pageextension 50278 HISpageextension50278 extends "Commission Journal"
 
                 trigger OnAction()
                 var
-                    comJnlBatchLoc: Record "Commission Journal Batch";
+                    comJnlBatchLoc: Record KVSKBACommissionJournalBatch;
                     salesPersonLoc: Record "Salesperson/Purchaser";
-                    buildUpCommissionLoc: Report "Build up Job Commission";
+                    buildUpCommissionLoc: Report "HISBuild up Job Commission";
                 begin
-                    comJnlBatchLoc.Get("Journal Template Name", "Journal Batch Name");
+                    comJnlBatchLoc.Get(Rec."Journal Template Name", Rec."Journal Batch Name");
 
                     if salesPersonLoc.Get(comJnlBatchLoc."Salesperson Code") then begin
                         salesPersonLoc.SetRecFilter;
@@ -60,11 +61,11 @@ pageextension 50278 HISpageextension50278 extends "Commission Journal"
 
                 trigger OnAction()
                 var
-                    comJnlBatchLoc: Record "Commission Journal Batch";
+                    comJnlBatchLoc: Record "KVSKBACommissionJournalBatch";
                     salesPersonLoc: Record "Salesperson/Purchaser";
                     buildUpCommissionLoc: Report "Build up Individual Commission";
                 begin
-                    comJnlBatchLoc.Get("Journal Template Name", "Journal Batch Name");
+                    comJnlBatchLoc.Get(Rec."Journal Template Name", Rec."Journal Batch Name");
 
                     if salesPersonLoc.Get(comJnlBatchLoc."Salesperson Code") then begin
                         salesPersonLoc.SetRecFilter;
@@ -79,4 +80,6 @@ pageextension 50278 HISpageextension50278 extends "Commission Journal"
         }
     }
 }
+
+#pragma implicitwith restore
 

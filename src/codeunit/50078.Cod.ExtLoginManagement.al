@@ -6,14 +6,14 @@ codeunit 50078 "HISExt. LoginManagement"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 40, 'OnBeforeLogInStart', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 40, 'OnLogInEndOnAfterGetUserSetupRegisterTime', '', false, false)]
     local procedure LoginSelectRespCenter()
     var
-        ClientTypeManagement: Codeunit ClientTypeManagement;
+        
         HISMgt: Codeunit "HIS Management";
     begin
         // HIS446.DAKO++
-        if GuiAllowed and (ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Background) then
+        if (GuiAllowed) and (CurrentClientType <> ClientType::Background) then
             HISMgt.SetResponsibilityCenter;
         // HIS446.DAKO--
     end;

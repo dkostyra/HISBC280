@@ -25,14 +25,14 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
     // 002 HIS013  2019-10-07  DAKO                 Set Purchase Order Type and Purchaser Code from Setup
     // 003 HIS038  2019-12-16  DAKO                 GetPurchaserFromUserID only when Purchaser is empty
     // 004 HIS058  2020-02-04  DAKO   100050264     New Fields "Origin E-Mail Date", "Origin E-Mail Subject" --> !!Only 50 long instead 200!!
-    // 005 HIS060  2020-02-06  DAKO   100050268     New Field "aWF Amount"
+    // 005 HIS060  2020-02-06  DAKO   100050268     New Field "HISaWF Amount"
     // 006 HIS073  2020-04-29  DAKO   x
     // 007 HIS087  2020-05-27  DAKO   100054960     New Field "Remaining Pmt. Disc. possible"
     // 008 HIS135  2020-10-13  DAKO   KT1298        New Field "Ship-to Job Code"
-    // 009 HIS145  2020-10-27  DAKO   100054357     New Fields "aWF Status Code", "aWF Status Name", "aWF Work Package Code", "aWF Part Project Leader"
-    // 010 HIS146  2020-10-29  DAKO   HIS146        New Field "Customer Reference"
+    // 009 HIS145  2020-10-27  DAKO   100054357     New Fields "HISaWF Status Code", "HISaWF Status Name", "HISaWF Work Package Code", "HISaWF Part Project Leader"
+    // 010 HIS146  2020-10-29  DAKO   HIS146        New Field "HISCustomer Reference"
     // 011 HIS166  2020-12-17  DAKO   HIS166        New Field "Audit mandatory", Finish Entry - OnValidate Call Mandatory Audit Check
-    // 012 HIS196  2021-02-02  DAKO   200043958     New Field "aWF Archive"
+    // 012 HIS196  2021-02-02  DAKO   200043958     New Field "HISaWF Archive"
     // 013 HIS210  2021-02-24  DAKO   HIS210        Recreate Purch.Lines: Keep Order Info
     // 014 HIS218  2021-03-02  DAKO   200046582     New Function "CheckPostingGroupsForInvoice"
     // 015 HIS220  2021-03-04  DAKO   200044362     Finish Entry - On Validate: Check Min. Order Value
@@ -179,7 +179,7 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             var
                 PurchaseProcLoc: Codeunit KVSKBAPurchaseSubscribers;
                 ReleasePurchaseDocumentLoc: Codeunit "Release Purchase Document";
-                MandFieldsLibLoc: Codeunit "KVSPSA Mandatory Fields Lib";
+                MandFieldsLibLoc: Codeunit KVSKBAMandatoryFieldsLib;
             begin
                 // START KVS001.stw
                 if HISFinishEntry then begin
@@ -192,14 +192,15 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
                         EvaluateJobNoPurch(Rec);
                         ReleasePurchaseDocumentLoc.PerformManualCheckAndRelease(Rec);
                     end else begin
-                        if not MandFieldsLibLoc.CheckMandatoryFieldsPurchDoc(Rec, true) then begin
-                            //HISFinishEntry := FALSE;              // HIS375.DAKO-
-                            HISFinishEntry := xRec.HISFinishEntry;  // HIS375.DAKO+
-                                                                    //EXIT;    // Warum Exit?
-                        end;
+                        // ToDo : Check Mandatory Fields
+                        // if not MandFieldsLibLoc.CheckMandatoryFieldsPurchDoc(Rec, true) then begin
+                        //     //HISFinishEntry := FALSE;              // HIS375.DAKO-
+                        //     HISFinishEntry := xRec.HISFinishEntry;  // HIS375.DAKO+
+                        //                                             //EXIT;    // Warum Exit?
+                        // end;
                         EvaluateJobNoPurch(Rec);
                         PurchSetup.Get();
-                        if PurchSetup."Check Min. Order Value" = PurchSetup."Check Min. Order Value"::Finish then
+                        if PurchSetup."HISCheck Min. Order Value" = PurchSetup."HISCheck Min. Order Value"::Finish then
                             HISMgt.CheckMinOrderValue(Rec);
                     end;
                     HISMgt.CheckMandatoryAuditPurchase(Rec);
@@ -255,13 +256,13 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
                 WorkflowStatusLevel: Record "aWF - Status Level";
             begin
                 // HIS145.dako++
-                if "aWF Status Code" = 0 then
-                    "aWF Status Name" := ''
+                if "HISaWF Status Code" = 0 then
+                    "HISaWF Status Name" := ''
                 else
-                    if aWFStatus.Get("aWF Status Code") then
-                        "aWF Status Name" := aWFTextTranslationMgt.GetTextFieldTranslationDescription(DATABASE::"aWF - Status Level", WorkflowStatusLevel.FieldNo(Name), 0, '', "aWF Status Code", false, false)
+                    if aWFStatus.Get("HISaWF Status Code") then
+                        "HISaWF Status Name" := aWFTextTranslationMgt.GetTextFieldTranslationDescription(DATABASE::"aWF - Status Level", WorkflowStatusLevel.FieldNo(Name), 0, '', "HISaWF Status Code", false, false)
                     else
-                        "aWF Status Name" := '';
+                        "HISaWF Status Name" := '';
 
                 // HIS145.dako--
             end;
@@ -284,13 +285,13 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             var
                 PSPLine: Record "KVSPSAJobPSPLine";
             begin
-                if ("KVSPSAJob No." <> '') and ("aWF Work Package Code" <> '') then begin
+                if ("KVSPSAJob No." <> '') and ("HISaWF Work Package Code" <> '') then begin
                     PSPLine.SetRange("Job No.", "KVSPSAJob No.");
                     PSPLine.SetRange(Type, PSPLine.Type::"Work Package");
-                    PSPLine.SetRange("No.", "aWF Work Package Code");
+                    PSPLine.SetRange("No.", "HISaWF Work Package Code");
                     PSPLine.SetRange(Active, true);
                     if PSPLine.FindFirst then
-                        "aWF Part Project Leader" := PSPLine."Subproject Manager";
+                        "HISaWF Part Project Leader" := PSPLine."Subproject Manager";
                 end;
             end;
         }
@@ -312,10 +313,10 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
                 ArchiveManagement: Codeunit ArchiveManagement;
             begin
                 // HIS196.DAKO++
-                if "aWF Archive" then begin
+                if "HISaWF Archive" then begin
                     //ArchiveManagement.SetDisableChecksOnStorePurchDoc;
                     ArchiveManagement.AutoArchivePurchDocument(Rec);
-                    "aWF Archive" := false;
+                    "HISaWF Archive" := false;
                 end;
                 // HIS196.DAKO--
             end;
@@ -331,10 +332,10 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             var
                 rCustomer: Record Customer;
             begin
-                if rCustomer.Get("Ship-to Customer No.") then begin
+                if rCustomer.Get("HISShip-to Customer No.") then begin
                     "Ship-to Name" := rCustomer.Name;
                     "Ship-to Name 2" := rCustomer."Name 2";
-                    "Ship-to Name 3" := rCustomer."Name 3";
+                    //"Ship-to Name 3" := rCustomer."Name 3";
                     "Ship-to Address" := rCustomer.Address;
                     "Ship-to Address 2" := rCustomer."Address 2";
                     "Ship-to City" := rCustomer.City;
@@ -343,27 +344,27 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
                     "Ship-to County" := rCustomer.County;
                     "Ship-to Country/Region Code" := rCustomer."Country/Region Code";
 
-                    "Ship-to Vendor No." := '';
-                    "Ship-to Vendor Address Code" := '';
-                    "Ship-to Customer Address Code" := '';
+                    "HISShip-to Vendor No." := '';
+                    "HISShip-to Vendor Address Code" := '';
+                    "HISShip-toCustomerAddress Code" := '';
                 end;
             end;
         }
-        field(50061; "HISShip-to Customer Address Code"; Code[10])
+        field(50061; "HISShip-toCustomerAddress Code"; Code[10])
         {
             Caption = 'Ship-to Customer Address Code';
             DataClassification = CustomerContent;
             Description = 'HIS135';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Ship-to Customer No."));
+            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("HISShip-to Customer No."));
 
             trigger OnValidate()
             var
                 rShipToAddress: Record "Ship-to Address";
             begin
-                if rShipToAddress.Get("Ship-to Customer No.", "Ship-to Customer Address Code") then begin
+                if rShipToAddress.Get("HISShip-to Customer No.", "HISShip-toCustomerAddress Code") then begin
                     "Ship-to Name" := rShipToAddress.Name;
                     "Ship-to Name 2" := rShipToAddress."Name 2";
-                    "Ship-to Name 3" := rShipToAddress."Name 3";
+                    //"Ship-to Name 3" := rShipToAddress."Name 3";
                     "Ship-to Address" := rShipToAddress.Address;
                     "Ship-to Address 2" := rShipToAddress."Address 2";
                     "Ship-to City" := rShipToAddress.City;
@@ -372,8 +373,8 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
                     "Ship-to County" := rShipToAddress.County;
                     "Ship-to Country/Region Code" := rShipToAddress."Country/Region Code";
 
-                    "Ship-to Vendor No." := '';
-                    "Ship-to Vendor Address Code" := '';
+                    "HISShip-to Vendor No." := '';
+                    "HISShip-to Vendor Address Code" := '';
                 end;
             end;
         }
@@ -388,10 +389,10 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             var
                 rVendor: Record Vendor;
             begin
-                if rVendor.Get("Ship-to Vendor No.") then begin
+                if rVendor.Get("HISShip-to Vendor No.") then begin
                     "Ship-to Name" := rVendor.Name;
                     "Ship-to Name 2" := rVendor."Name 2";
-                    "Ship-to Name 3" := rVendor."Name 3";
+                    //"Ship-to Name 3" := rVendor."Name 3";
                     "Ship-to Address" := rVendor.Address;
                     "Ship-to Address 2" := rVendor."Address 2";
                     "Ship-to City" := rVendor.City;
@@ -400,9 +401,9 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
                     "Ship-to County" := rVendor.County;
                     "Ship-to Country/Region Code" := rVendor."Country/Region Code";
 
-                    "Ship-to Customer No." := '';
-                    "Ship-to Customer Address Code" := '';
-                    "Ship-to Vendor Address Code" := '';
+                    "HISShip-to Customer No." := '';
+                    "HISShip-toCustomerAddress Code" := '';
+                    "HISShip-to Vendor Address Code" := '';
                 end;
             end;
         }
@@ -411,7 +412,7 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             Caption = 'Ship-to Vendor Address Code';
             DataClassification = CustomerContent;
             Description = 'HIS135';
-            TableRelation = "Order Address".Code WHERE("Vendor No." = FIELD("Ship-to Vendor No."));
+            TableRelation = "Order Address".Code WHERE("Vendor No." = FIELD("HISShip-to Vendor No."));
 
             trigger OnValidate()
             var
@@ -429,7 +430,7 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
                     Rec."Ship-to Country/Region Code" := rVendorOrderAddress."Country/Region Code";
 
                     Rec."HISShip-to Customer No." := '';
-                    Rec."HISShip-to Customer Address Code" := '';
+                    Rec."HISShip-toCustomerAddress Code" := '';
                 end;
             end;
         }
@@ -447,16 +448,16 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
                 fCustRef: Page "HISCustomer References";
             begin
                 // HIS126.DAKO++
-                rJob.Get("Job No.");
+                rJob.Get("KVSPSAJob No.");
                 rCustRef.FilterGroup(2);
-                rCustRef.SetRange("Job No.", "Job No.");
+                rCustRef.SetRange("Job No.", "KVSPSAJob No.");
                 rCustRef.FilterGroup(0);
                 rCustRef.SetRange(Treated, false);
                 fCustRef.LookupMode(true);
                 fCustRef.SetTableView(rCustRef);
                 if fCustRef.RunModal = ACTION::LookupOK then begin
                     fCustRef.GetRecord(rCustRef);
-                    "Customer Reference" := rCustRef."Customer Reference No.";
+                    "HISCustomer Reference" := rCustRef."Customer Reference No.";
                 end;
                 // HIS126.DAKO--
             end;
@@ -470,8 +471,8 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             trigger OnValidate()
             begin
                 // HIS399.DAKO++
-                if "Receipt not later than" <> xRec."Receipt not later than" then
-                    UpdatePurchLinesByFieldNo(FieldNo("Receipt not later than"), CurrFieldNo <> 0);
+                if "HISReceipt not later than" <> xRec."HISReceipt not later than" then
+                    UpdatePurchLinesByFieldNo(FieldNo("HISReceipt not later than"), CurrFieldNo <> 0);
                 // HIS399.DAKO--
             end;
         }
@@ -511,7 +512,7 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             DataClassification = ToBeClassified;
             Description = 'HIS058';
         }
-        field(50105; "HISRemaining Pmt. Disc. Possible"; Decimal)
+        field(50105; "HISRemainingPmtDiscPossible"; Decimal)
         {
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
@@ -519,20 +520,19 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             DataClassification = ToBeClassified;
             Description = 'HIS087';
         }
-        field(50600; "HISOutst. Amt. w. OH Lvl 1 (LCY)"; Decimal)
+        field(50600; "HISOutstAmt w. OH Lvl 1 (LCY)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum("Purchase Line"."Outst. Amt. w. OH Lvl 1 (LCY)" WHERE("Document Type" = FIELD("Document Type"),
-                                                                                     "Document No." = FIELD("No.")));
+            CalcFormula = Sum("Purchase Line"."HISOutstAmt w. OH Lvl 1 (LCY)" WHERE("Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.")));
             Caption = 'Outstanding Amount (LCY) excl. VAT With Overhead Level 1';
             Description = 'KVS: With GK';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50601; "HISOutst. Amt. w. OH Lvl 2 (LCY)"; Decimal)
+        field(50601; "HISOutstAmt w. OH Lvl 2 (LCY)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum("Purchase Line"."Outst. Amt. w. OH Lvl 2 (LCY)" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Sum("Purchase Line"."HISOutstAmt w. OH Lvl 2 (LCY)" WHERE("Document Type" = FIELD("Document Type"),
                                                                                      "Document No." = FIELD("No.")));
             Caption = 'Outstanding Amount (LCY) excl. VAT With Overhead Level 2';
             Description = 'KVS with GK 1 + 2';
@@ -556,7 +556,7 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(95000; "HISUnp. Document to archive ECM"; Boolean)
+        field(95000; "HISUnpDocument to archive ECM"; Boolean)
         {
             Caption = 'Unp. Document to archive in ECM';
             DataClassification = CustomerContent;
@@ -574,12 +574,12 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             Editable = false;
         }
     }
-    keys
-    {
-        key(Key1; "Unp. Document to archive ECM")
-        {
-        }
-    }
+    // keys
+    // {
+    //     // key(Key1; "Unp. Document to archive ECM")
+    //     // {
+    //     // }
+    // }
 
 
     //Unsupported feature: Code Modification on "OnDelete".

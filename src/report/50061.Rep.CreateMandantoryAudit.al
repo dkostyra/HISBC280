@@ -4,13 +4,13 @@ report 50061 "HISCreate Mandantory Audit"
 
     dataset
     {
-        dataitem("Audit Type"; "Audit Type")
+        dataitem("Audit Type"; "HISAudit Type")
         {
-            DataItemTableView = SORTING (Code) WHERE (Mandatory = CONST (true), "Job Queue Processing" = CONST (true));
+            DataItemTableView = SORTING(Code) WHERE(Mandatory = CONST(true), "Job Queue Processing" = CONST(true));
 
             trigger OnAfterGetRecord()
             var
-                AuditMgt: Codeunit "New Audit Management";
+                AuditMgt: Codeunit "HISNew Audit Management";
             begin
                 AuditMgt.CreateMandatoryAuditToDo("Audit Type".Code);
             end;

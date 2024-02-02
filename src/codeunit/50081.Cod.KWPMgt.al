@@ -4,7 +4,7 @@ codeunit 50081 "HISKWP Mgt"
     trigger OnRun()
     begin
 
-        CurrFileName := FileMgt.OpenFileDialog('Import Document xml File', '', 'XML Files (*.xml)|*.xml');
+        //CurrFileName := FileMgt.OpenFileDialog('Import Document xml File', '', 'XML Files (*.xml)|*.xml');
         ImportKWPDocXMLFile(CurrFileName);
         //MESSAGE('Anz: %1',DocCount);
         rData.SetFilter("Node ID", 'guid|#text|name');
@@ -18,7 +18,7 @@ codeunit 50081 "HISKWP Mgt"
 
     var
         XMLInStream: InStream;
-        TempBlob: Record TempBlob temporary;
+        TempBlob: codeunit "Temp Blob"; //temporary;
         CurrAttrib: Integer;
         rData: Record "Data Exch. Field" temporary;
         NextEplanNo: Integer;
@@ -52,33 +52,40 @@ codeunit 50081 "HISKWP Mgt"
 
     internal procedure ImportKWPDocXMLFile(pFilename: Text[150])
     var
-        ItemXMLFile: File;
+        // ItemXMLFile: File;
+        // InStream: InStream;
+        // //XMLDomDoc: Automation;
+        // XMLDomDocDN: DotNet XmlDocument;
+        // //XMLNodeList: Automation;
+        // XMLNodeListDN: DotNet XmlNodeList;
+        // //XMLNodeList2: Automation;
+        // XMLNodeList2DN: DotNet XmlNodeList;
+        // //XMLNodeList3: Automation;
+        // XMLNodeList3DN: DotNet XmlNodeList;
+        // i: Integer;
+        // j: Integer;
+        // //XMLDomElem: Automation;
+        // XMLDomElemDN: DotNet XmlElement;
+        // //XMLDomElem2: Automation;
+        // XMLDomElem2DN: DotNet XmlElement;
+        // //XMLDomElem3: Automation;
+        // XMLDomElem3DN: DotNet XmlElement;
+        // XMLNodeDN: DotNet XmlNode;
+        // txtOut1: Text[100];
+        // txtOut2: Text[100];
+        // XMLReaderDN: DotNet XmlReader;
+
         InStream: InStream;
-        XMLDomDoc: Automation;
-        XMLDomDocDN: DotNet XmlDocument;
-        XMLNodeList: Automation;
-        XMLNodeListDN: DotNet XmlNodeList;
-        XMLNodeList2: Automation;
-        XMLNodeList2DN: DotNet XmlNodeList;
-        XMLNodeList3: Automation;
-        XMLNodeList3DN: DotNet XmlNodeList;
-        i: Integer;
-        j: Integer;
-        XMLDomElem: Automation;
-        XMLDomElemDN: DotNet XmlElement;
-        XMLDomElem2: Automation;
-        XMLDomElem2DN: DotNet XmlElement;
-        XMLDomElem3: Automation;
-        XMLDomElem3DN: DotNet XmlElement;
-        XMLNodeDN: DotNet XmlNode;
-        txtOut1: Text[100];
-        txtOut2: Text[100];
-        XMLReaderDN: DotNet XmlReader;
+        XMLDoc: XmlDocument;
+        Root: XMLElement;
+        Records: XmlNodeList;
+        Node: XMLNode;
+        e: XMLElement;
     begin
         IncDocSetup.Get;
         IncDocSetup.TestField("General Journal Template Name");
         IncDocSetup.TestField("General Journal Batch Name");
-        IncDocSetup.TestField("CSV Port KWP");
+        IncDocSetup.TestField("HISCSV Port KWP");
 
         Set(IncDocSetup."General Journal Template Name", IncDocSetup."General Journal Batch Name");
 
@@ -87,26 +94,36 @@ codeunit 50081 "HISKWP Mgt"
             NextEplanNo := rData."Line No."
         else
             NextEplanNo := 0;
-        XMLDomDocDN := XMLDomDocDN.XmlDocument;
-        if pFilename = '' then
-            CurrFileName := 'C:\Users\hiadkadm\Desktop\KWP_Data\document.xml'
-        else
-            CurrFileName := pFilename;
-        CurrDirectoryName := FileMgt.GetDirectoryName(CurrFileName);
-        if GuiAllowed then
-            f.Open('Reading xml File ########1#');
-        XMLDomDocDN.Load(CurrFileName);
-        XMLNodeListDN := XMLDomDocDN.ChildNodes;
-        //MESSAGE(FORMAT(XMLNodeListDN.Count));
-        for i := 0 to XMLNodeListDN.Count - 1 do begin
+        // XMLDomDocDN := XMLDomDocDN.XmlDocument;
+        // if pFilename = '' then
+        //     CurrFileName := 'C:\Users\hiadkadm\Desktop\KWP_Data\document.xml'
+        // else
+        //     CurrFileName := pFilename;
+        // CurrDirectoryName := FileMgt.GetDirectoryName(CurrFileName);
+        // if GuiAllowed then
+        //     f.Open('Reading xml File ########1#');
+        // XMLDomDocDN.Load(CurrFileName);
+        // XMLNodeListDN := XMLDomDocDN.ChildNodes;
+        // //MESSAGE(FORMAT(XMLNodeListDN.Count));
+        // for i := 0 to XMLNodeListDN.Count - 1 do begin
 
-            XMLNodeDN := XMLNodeListDN.Item(i);
-            if GuiAllowed then
-                f.Update(1, XMLNodeDN);
-            ReadChildNode(XMLNodeDN);
-        end;
-        if GuiAllowed then
-            f.Close;
+        //     XMLNodeDN := XMLNodeListDN.Item(i);
+        //     if GuiAllowed then
+        //         f.Update(1, XMLNodeDN);
+        //     ReadChildNode(XMLNodeDN);
+        // end;
+        // if GuiAllowed then
+        //     f.Close;
+        IF UploadIntoStream('Upload XML Document', '', '', pFileName, InStream) then
+            if XmlDocument.ReadFrom(InStream, XMLDoc) then begin
+                XMLDoc.GetRoot(Root);
+                Records := Root.GetChildElements();
+                foreach Node in Records do begin
+                    //e := node.AsXmlElement();
+                    ReadChildNode(Node);
+                end;
+
+            end;
     end;
 
     local procedure FindCSVFile()
@@ -121,12 +138,12 @@ codeunit 50081 "HISKWP Mgt"
         if rData.FindSet then
             repeat
                 if CurrFileName = '' then begin
-                    OPPCSVPortProcedures.Import(IncDocSetup."CSV Port KWP", rData.Value, false);
+                    OPPCSVPortProcedures.Import(IncDocSetup."HISCSV Port KWP", rData.Value, false);
                     CurrFileName := rData.Value;
 
                 end else
                     if CurrFileName <> rData.Value then begin
-                        OPPCSVPortProcedures.Import(IncDocSetup."CSV Port KWP", CurrDirectoryName + '\' + rData.Value, false);
+                        OPPCSVPortProcedures.Import(IncDocSetup."HISCSV Port KWP", CurrDirectoryName + '\' + rData.Value, false);
                         CurrFileName := rData.Value;
                     end;
             until rData.Next = 0;
@@ -181,76 +198,90 @@ codeunit 50081 "HISKWP Mgt"
     var
         IncomingDocumentAttachment: Record "Incoming Document Attachment";
         IncomingDocument: Record "Incoming Document";
-        IncDocAttOverview: Record "Inc. Doc. Attachment Overview";
-        TempIncDocAtt: Record "Inc. Doc. Attachment Overview";
+        IncDocAttOverview: Record "Inc. Doc. Attachment Overview" temporary;
+        TempIncDocAtt: Record "Inc. Doc. Attachment Overview" temporary;
         ImpAtt: Codeunit "Import Attachment - Inc. Doc.";
         Success: Boolean;
+        TempBlob: codeunit "Temp Blob";
+
     begin
         //IncomingDocumentAttachment.INIT;
         IncomingDocumentAttachment.SetRange("Journal Template Name Filter", GenJnlTemplateName);
         IncomingDocumentAttachment.SetRange("Journal Batch Name Filter", GenJnlBatchName);
         IncomingDocumentAttachment.SetRange("Journal Line No. Filter", pLineNo);
         //IncomingDocumentAttachment.Name := pFileName;
-        Success := ImpAtt.ImportAttachment(IncomingDocumentAttachment, pFileName);
+        Success := ImpAtt.ImportAttachment(IncomingDocumentAttachment, pFileName, TempBlob);
 
-        /*
+
         IF IncomingDocumentAttachment.Import THEN
-          IF IncomingDocument.GET(IncomingDocumentAttachment."Incoming Document Entry No.") THEN
-            IncDocAttOverview.InsertFromIncomingDocument(IncomingDocument,TempIncDocAtt);
-            //LoadDataFromIncomingDocument(IncomingDocument);
-        */
+            IF IncomingDocument.GET(IncomingDocumentAttachment."Incoming Document Entry No.") THEN
+                IncDocAttOverview.InsertFromIncomingDocument(IncomingDocument, TempIncDocAtt);
+        //LoadDataFromIncomingDocument(IncomingDocument);
+
 
     end;
 
-    local procedure ReadChildNode(CurrXMLNode: DotNet XmlNode)
+    local procedure ReadChildNode(CurrXMLNode: XmlNode)
     var
-        TempXMLNodeList: DotNet XmlNodeList;
-        TempXMLAttribList: DotNet XmlAttributeCollection;
+        TempXMLNodeList: XmlNodeList;
+        TempXMLAttribList: XmlAttributeCollection;
         j: Integer;
         k: Integer;
-        CurrXMLNode1: DotNet XmlNode;
+        CurrXMLNode1: XmlNode;
         CurrElementName: Text[50];
         CurrElementValue: Text[250];
+        XMLAttrib: XMLAttribute;
+        XMLNode1: XMLNode;
+        e: XMLElement;
     begin
         CurrXMLNode1 := CurrXMLNode;
-        case Format(CurrXMLNode1.NodeType) of
-            'Element':
-                begin
-                    CurrElementName := CurrXMLNode1.Name;
-                    CurrElementValue := CurrXMLNode1.Value;
-                    CurrColNo += 1;
-                    PrevElementName := CurrElementName;
-                    if CurrElementName = 'document' then
-                        CurrLineNo += 1;
-                    InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.Value), CurrElementName);
-                    GlobalEntryNo := rData."Line No.";
-                    TempXMLAttribList := CurrXMLNode1.Attributes;
-                    for k := 0 to TempXMLAttribList.Count - 1 do
-                        ReadChildNode(TempXMLAttribList.Item(k));
-                    TempXMLNodeList := CurrXMLNode1.ChildNodes;
-                    for j := 0 to TempXMLNodeList.Count - 1 do
-                        ReadChildNode(TempXMLNodeList.Item(j));
-                end;
-            'Attribute':
-                begin
-                    CurrElementName := CurrXMLNode1.Name;
-                    CurrElementValue := CurrXMLNode1.Value;
-                    CurrColNo += 1;
-                    InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.Value), CurrElementName);
-                    GlobalEntryNo := rData."Line No.";
-                end;
-            'Text':
-                begin
-                    CurrElementName := CurrXMLNode1.Name;
-                    CurrElementValue := CurrXMLNode1.Value;
-                    //IF CurrElementName = 'document guid' THEN BEGIN
-                    CurrColNo += 1;
-                    InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.Value), CurrElementName);
-                    GlobalEntryNo := rData."Line No.";
-                    //END;
-                end;
-        end;  //CASE
-    end;
+        // case Format(CurrXMLNode1.NodeType) of
+        //     'Element':
+        If CurrXMLNode1.IsXmlElement then begin
+            CurrElementName := e.Name;
+            CurrElementValue := CurrXMLNode1.AsXmlElement().InnerText;
+            CurrColNo += 1;
+            PrevElementName := CurrElementName;
+            if CurrElementName = 'document' then
+                CurrLineNo += 1;
+            InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
+            GlobalEntryNo := rData."Line No.";
+            TempXMLAttribList := e.Attributes;
+            // for k := 0 to TempXMLAttribList.Count - 1 do
+            //     // ReadChildNode(TempXMLAttribList.Item(k));
+            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
+            foreach XMLAttrib in TempXMLAttribList do begin
+                XMLNode1 := XMLAttrib.AsXmlNode();
+                ReadChildNode(XMLNode1);
+            end;
+            TempXMLNodeList := e.GetChildNodes;
+            foreach XMLNode1 in TempXMLNodeList do begin
+                ReadChildNode(XMLNode1);
+            end;
+            // for j := 0 to TempXMLNodeList.Count - 1 do
+            //     // ReadChildNode(TempXMLNodeList.Item(j));
+            //     TempXMLNodeList.Get(j,CurrXMLNode1);
+            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
+        end;
+        // 'Attribute':
+        IF CurrXMLNode1.IsXmlAttribute then begin
+            CurrElementName := e.Name;
+            CurrElementValue := CurrXMLNode1.AsXmlElement().InnerText;
+            CurrColNo += 1;
+            InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
+            GlobalEntryNo := rData."Line No.";
+        end;
+        If CurrXMLNode1.IsXmlText then begin
+            CurrElementName := e.Name;
+            CurrElementValue := CurrXMLNode1.AsXmlElement().InnerText;
+            //IF CurrElementName = 'document guid' THEN BEGIN
+            CurrColNo += 1;
+            InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
+            GlobalEntryNo := rData."Line No.";
+            //END;
+        end;
+    end;  //CASE
+
 
     local procedure InsertDataField(ImportNo: Integer; LineNo: Integer; ColumnNo: Integer; Value: Text[250]; NodeName: Text[250])
     begin
@@ -267,7 +298,7 @@ codeunit 50081 "HISKWP Mgt"
 
     local procedure InsertLog(pType: Option " ","Item Import","Item Export","BOM Import","BOM Export","Item Created","BOM Created","Item modified","BOM modified",Error; "pNo.": Text[250]; pFilename: Text; pBOMFactor: Decimal; pEPlanNo: Text[100]; pDescription: Text[250]; IsBOM: Boolean)
     var
-        rLog: Record "EPlan Log";
+        rLog: Record "HISEPlan Log";
     begin
         rLog.Init;
         rLog.Type := pType;
@@ -341,7 +372,7 @@ codeunit 50081 "HISKWP Mgt"
 
     local procedure DeleteLog(pType: Option Item,BOM)
     var
-        rLog: Record "EPlan Log";
+        rLog: Record "HISEPlan Log";
     begin
         if pType = pType::BOM then begin
             rLog.SetFilter(Type, '%1|%2', rLog.Type::"BOM Import", rLog.Type::Error);

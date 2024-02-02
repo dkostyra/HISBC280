@@ -1,3 +1,5 @@
+/*
+// ToDo : ECM Integration
 codeunit 50051 "HISArch. Posted Doc. per NAS"
 {
     // ---------------------------------------------------------------
@@ -962,7 +964,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
 
     internal procedure ReIndexEcmDocs(var xRecVar: Record "Purchase Header"; var RecVar: Record "Purchase Header"; var countPar: Integer; var countDocsChangedPar: Integer; OldVendNoPar: Code[10]; NewVendNoPar: Code[10]): Boolean
     var
-        ECMBridgeLoc: Codeunit ECMBridge;
+        ECMBridgeLoc: Codeunit HISECMBridge;
         [RunOnClient]
         QueryLoc: DotNet Query;
         [RunOnClient]
@@ -1013,3 +1015,4 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
     end;
 }
 
+*/

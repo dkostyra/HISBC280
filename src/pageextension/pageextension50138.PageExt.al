@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50138 HISpageextension50138 extends "Physical Inventory Order"
 {
     // ---------------------------------------------------------------
@@ -16,7 +17,7 @@ pageextension 50138 HISpageextension50138 extends "Physical Inventory Order"
         }
         addafter("Shortcut Dimension 2 Code")
         {
-            field("HISResponsible Resource No."; "Responsible Resource No.")
+            field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
                 Description = 'HIS New';
 
@@ -27,7 +28,7 @@ pageextension 50138 HISpageextension50138 extends "Physical Inventory Order"
                     // HIS098.DAKO--
                 end;
             }
-            field("HISResponsible Resource Name"; "Responsible Resource Name")
+            field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
@@ -35,4 +36,6 @@ pageextension 50138 HISpageextension50138 extends "Physical Inventory Order"
         }
     }
 }
+
+#pragma implicitwith restore
 

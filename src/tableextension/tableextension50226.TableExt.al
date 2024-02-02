@@ -1,4 +1,4 @@
-tableextension 50226 HIStableextension50226 extends "Issued P.Ord. Conf. Rem. Hdr."
+tableextension 50226 HIStableextension50226 extends KVSKBAIssuedPOrdConfRemHdr
 {
 
     //Unsupported feature: Code Modification on "OnDelete".

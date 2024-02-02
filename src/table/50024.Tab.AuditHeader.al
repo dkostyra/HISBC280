@@ -137,11 +137,12 @@ table 50024 "HISAudit Header"
                 end;
             end;
         }
-        field(6; "Document Type"; Option)
+        //field(6; "Document Type"; Option)
+        field(6; "Document Type"; enum HISAuditDocumentTypes)
         {
             Caption = 'Document Type';
-            OptionCaption = ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice,Quote,Purchase Order';
-            OptionMembers = " ","Purchase Rcpt.","Purchase Invoice","Sales Shipment","Sales Invoice","Posted Purch. Invoice","Posted Sales Invoice",Quote,"Purchase Order";
+            // OptionCaption = ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice,Quote,Purchase Order';
+            // OptionMembers = " ","Purchase Rcpt.","Purchase Invoice","Sales Shipment","Sales Invoice","Posted Purch. Invoice","Posted Sales Invoice",Quote,"Purchase Order";
 
             trigger OnValidate()
             begin
@@ -159,59 +160,39 @@ table 50024 "HISAudit Header"
         field(7; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            TableRelation = IF ("Document Type" = CONST("Purchase Rcpt."),
-                                "Audit Type" = CONST(Vendor)) "Purch. Rcpt. Header"."No." WHERE("Buy-from Vendor No." = FIELD("Audit Reference"))
+            TableRelation = IF ("Document Type" = CONST("Purchase Rcpt."), "Audit Type" = CONST(Vendor)) "Purch. Rcpt. Header"."No." WHERE("Buy-from Vendor No." = FIELD("Audit Reference"))
             ELSE
-            IF ("Document Type" = CONST("Purchase Rcpt."),
-                                         "Audit Type" = CONST(Contact)) "Purch. Rcpt. Header"."No."
+            IF ("Document Type" = CONST("Purchase Rcpt."), "Audit Type" = CONST(Contact)) "Purch. Rcpt. Header"."No."
             ELSE
-            IF ("Document Type" = CONST("Posted Purch. Invoice"),
-                                                  "Audit Type" = CONST(Vendor)) "Purch. Inv. Header"."No." WHERE("Buy-from Vendor No." = FIELD("Audit Reference"))
+            IF ("Document Type" = CONST("Posted Purch. Invoice"), "Audit Type" = CONST(Vendor)) "Purch. Inv. Header"."No." WHERE("Buy-from Vendor No." = FIELD("Audit Reference"))
             ELSE
-            IF ("Document Type" = CONST("Posted Purch. Invoice"),
-                                                           "Audit Type" = CONST(Contact)) "Purch. Inv. Header"."No."
+            IF ("Document Type" = CONST("Posted Purch. Invoice"), "Audit Type" = CONST(Contact)) "Purch. Inv. Header"."No."
             ELSE
-            IF ("Document Type" = CONST("Purchase Invoice"),
-                                                                    "Audit Type" = CONST(Vendor)) "Purchase Header"."No." WHERE("Buy-from Vendor No." = FIELD("Audit Reference"))
+            IF ("Document Type" = CONST("Purchase Invoice"), "Audit Type" = CONST(Vendor)) "Purchase Header"."No." WHERE("Buy-from Vendor No." = FIELD("Audit Reference"))
             ELSE
-            IF ("Document Type" = CONST("Purchase Invoice"),
-                                                                             "Audit Type" = CONST(Contact)) "Purchase Header"."No."
+            IF ("Document Type" = CONST("Purchase Invoice"), "Audit Type" = CONST(Contact)) "Purchase Header"."No."
             ELSE
-            IF ("Document Type" = CONST("Posted Sales Invoice"),
-                                                                                      "Audit Type" = CONST(Customer)) "Sales Invoice Header"."No." WHERE("Sell-to Customer No." = FIELD("Audit Reference"))
+            IF ("Document Type" = CONST("Posted Sales Invoice"), "Audit Type" = CONST(Customer)) "Sales Invoice Header"."No." WHERE("Sell-to Customer No." = FIELD("Audit Reference"))
             ELSE
-            IF ("Document Type" = CONST("Posted Sales Invoice"),
-                                                                                               "Audit Type" = CONST(Contact)) "Sales Invoice Header"."No."
+            IF ("Document Type" = CONST("Posted Sales Invoice"), "Audit Type" = CONST(Contact)) "Sales Invoice Header"."No."
             ELSE
-            IF ("Document Type" = CONST("Sales Shipment"),
-                                                                                                        "Audit Type" = CONST(Customer)) "Sales Shipment Header"."No." WHERE("Sell-to Customer No." = FIELD("Audit Reference"))
+            IF ("Document Type" = CONST("Sales Shipment"), "Audit Type" = CONST(Customer)) "Sales Shipment Header"."No." WHERE("Sell-to Customer No." = FIELD("Audit Reference"))
             ELSE
-            IF ("Document Type" = CONST("Sales Shipment"),
-                                                                                                                 "Audit Type" = CONST(Contact)) "Sales Shipment Header"."No."
+            IF ("Document Type" = CONST("Sales Shipment"), "Audit Type" = CONST(Contact)) "Sales Shipment Header"."No."
             ELSE
-            IF ("Document Type" = CONST("Sales Invoice"),
-                                                                                                                          "Audit Type" = CONST(Customer)) "Sales Header"."No." WHERE("Sell-to Customer No." = FIELD("Audit Reference"))
+            IF ("Document Type" = CONST("Sales Invoice"), "Audit Type" = CONST(Customer)) "Sales Header"."No." WHERE("Sell-to Customer No." = FIELD("Audit Reference"))
             ELSE
-            IF ("Document Type" = CONST("Sales Invoice"),
-                                                                                                                                   "Audit Type" = CONST(Contact)) "Sales Header"."No."
+            IF ("Document Type" = CONST("Sales Invoice"), "Audit Type" = CONST(Contact)) "Sales Header"."No."
             ELSE
-            IF ("Document Type" = CONST(Quote),
-                                                                                                                                            "Audit Type" = CONST(Vendor)) "Purchase Header"."No." WHERE("Buy-from Vendor No." = FIELD("Audit Reference"),
-                                                                                                                                                                                                       "Document Type" = CONST(Quote))
+            IF ("Document Type" = CONST(Quote), "Audit Type" = CONST(Vendor)) "Purchase Header"."No." WHERE("Buy-from Vendor No." = FIELD("Audit Reference"), "Document Type" = CONST(Quote))
             ELSE
-            IF ("Document Type" = CONST(Quote),
-                                                                                                                                                                                                                "Audit Type" = CONST(Customer)) "Sales Header"."No." WHERE("Sell-to Customer No." = FIELD("Audit Reference"),
-                                                                                                                                                                                                                                                                          "Document Type" = CONST(Quote))
+            IF ("Document Type" = CONST(Quote), "Audit Type" = CONST(Customer)) "Sales Header"."No." WHERE("Sell-to Customer No." = FIELD("Audit Reference"), "Document Type" = CONST(Quote))
             ELSE
-            IF ("Document Type" = CONST(Quote),
-                                                                                                                                                                                                                                                                                   "Audit Type" = CONST(Contact)) "Purchase Header"."No." WHERE("Document Type" = CONST(Quote))
+            IF ("Document Type" = CONST(Quote), "Audit Type" = CONST(Contact)) "Purchase Header"."No." WHERE("Document Type" = CONST(Quote))
             ELSE
-            IF ("Document Type" = CONST("Purchase Order"),
-                                                                                                                                                                                                                                                                                            "Audit Type" = CONST(Contact)) "Purchase Header"."No." WHERE("Document Type" = CONST(Order))
+            IF ("Document Type" = CONST("Purchase Order"), "Audit Type" = CONST(Contact)) "Purchase Header"."No." WHERE("Document Type" = CONST(Order))
             ELSE
-            IF ("Document Type" = CONST("Purchase Order"),
-                                                                                                                                                                                                                                                                                                     "Audit Type" = CONST(Vendor)) "Purchase Header"."No." WHERE("Buy-from Vendor No." = FIELD("Audit Reference"),
-                                                                                                                                                                                                                                                                                                                                                                "Document Type" = CONST(Order));
+            IF ("Document Type" = CONST("Purchase Order"), "Audit Type" = CONST(Vendor)) "Purchase Header"."No." WHERE("Buy-from Vendor No." = FIELD("Audit Reference"), "Document Type" = CONST(Order));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -546,12 +527,13 @@ table 50024 "HISAudit Header"
             Caption = 'User ID';
             Editable = false;
         }
-        field(10; Status; Option)
+        //field(10; Status; Option)
+        field(10; Status; enum HISAuditStatus)
         {
             Caption = 'Status';
             Editable = false;
-            OptionCaption = 'Open,Released';
-            OptionMembers = Open,Released;
+            // OptionCaption = 'Open,Released';
+            // OptionMembers = Open,Released;
 
             trigger OnValidate()
             var
@@ -567,7 +549,7 @@ table 50024 "HISAudit Header"
                 if Status = Status::Released then begin
                     TestField("Audit Reference");
                     TestField(Description);
-                    if "Document Type" <> 0 then
+                    if "Document Type" <> "Document Type"::Empty then
                         TestField("Document No.");
                     AuditLine.SetRange("Audit No.", "No.");
                     if AuditLine.FindSet then begin
@@ -775,7 +757,9 @@ table 50024 "HISAudit Header"
 
     local procedure SendAlertMail()
     var
-        cMail: Codeunit "SMTP Mail";
+        //cMail: Codeunit "SMTP Mail";
+        Mail: Codeunit "EMail message";
+        eMail: Codeunit EMail;
         MessageText: Text[250];
         AuditType: Record "HISAudit Type";
         AuditLine: Record "HISAudit Line";
@@ -819,30 +803,32 @@ table 50024 "HISAudit Header"
         end;
         tSubject := StrSubstNo(txtSubject, "No.", Format("Audit Type"), "Audit Reference", tDescription);
         tBody := StrSubstNo(txtBody, "No.", Format("Audit Type"), "Audit Reference", "User ID", Round(Rating, 0.01), tDescription);
-        cMail.CreateMessage('NAV System', 'NoReply@hoermann-gruppe.com', AuditType."Mail Recipient", tSubject, tBody, true);
+        //Mail.CreateMessage('NAV System', 'NoReply@hoermann-gruppe.com', AuditType."Mail Recipient", tSubject, tBody, true);
+        Mail.Create(AuditType."Mail Recipient", tSubject, tBody);
 
-        cMail.AppendBody('<br>');
-        cMail.AppendBody('<table Border = "1">');
-        cMail.AppendBody('<tr>');
-        cMail.AppendBody('<th> Frage </th>');
-        cMail.AppendBody('<th> Bewertung </th>');
-        cMail.AppendBody('<th> Bemerkung </th>');
-        cMail.AppendBody('</tr>');
+        Mail.AppendToBody('<br>');
+        Mail.AppendToBody('<table Border = "1">');
+        Mail.AppendToBody('<tr>');
+        Mail.AppendToBody('<th> Frage </th>');
+        Mail.AppendToBody('<th> Bewertung </th>');
+        Mail.AppendToBody('<th> Bemerkung </th>');
+        Mail.AppendToBody('</tr>');
 
         AuditLine.FindSet(false);
         repeat
-            //cMail.AppendBody(STRSUBSTNO('%1 (%2)',AuditLine.Question,AuditLine.Percent));
-            cMail.AppendBody('<tr>');
-            cMail.AppendBody('<td>' + Format(AuditLine.Question) + '</td>');
-            cMail.AppendBody('<td>' + Format(AuditLine.Rating) + '</td>');
-            cMail.AppendBody('<td>' + Format(AuditLine.Comment) + '</td>');
-            cMail.AppendBody('</tr>');
+            //Mail.AppendToBody(STRSUBSTNO('%1 (%2)',AuditLine.Question,AuditLine.Percent));
+            Mail.AppendToBody('<tr>');
+            Mail.AppendToBody('<td>' + Format(AuditLine.Question) + '</td>');
+            Mail.AppendToBody('<td>' + Format(AuditLine.Rating) + '</td>');
+            Mail.AppendToBody('<td>' + Format(AuditLine.Comment) + '</td>');
+            Mail.AppendToBody('</tr>');
         until AuditLine.Next = 0;
-        cMail.AppendBody('</table>');
-        cMail.AppendBody('<br>');
-        cMail.AppendBody('<a href=' + GetUrl(CurrentClientType, CompanyName, OBJECTTYPE::Page, 50033, Rec) + '>' + 'Link zu NAV</a>');
-        cMail.AppendBody('<hr>');
-        cMail.Send;
+        Mail.AppendToBody('</table>');
+        Mail.AppendToBody('<br>');
+        Mail.AppendToBody('<a href=' + GetUrl(CurrentClientType, CompanyName, OBJECTTYPE::Page, 50033, Rec) + '>' + 'Link zu NAV</a>');
+        Mail.AppendToBody('<hr>');
+        eMail.Send(Mail);
+
         "Mail sent" := true;
         "Sending Date Time" := CurrentDateTime;
         Modify;

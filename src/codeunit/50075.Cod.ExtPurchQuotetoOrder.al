@@ -12,14 +12,14 @@ codeunit 50075 "HISExt. Purch.-Quote to Order"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 96, 'OnBeforeInsertPurchOrderHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 96, 'OnCreatePurchHeaderOnBeforePurchOrderHeaderInsert', '', false, false)]
     local procedure x(var PurchOrderHeader: Record "Purchase Header"; PurchQuoteHeader: Record "Purchase Header")
     var
-        JobPostingApprovalMgtLoc: Codeunit "Job Posting Approval Mgt.";
+        JobPostingApprovalMgtLoc: Codeunit "HISJob Posting Approval Mgt.";
     begin
         // Check postings allowed
-        if PurchOrderHeader."Job No." <> '' then begin
-            JobPostingApprovalMgtLoc.IsJobPostingAllowed(PurchOrderHeader."Job No.", PurchOrderHeader."Posting Date");
+        if PurchOrderHeader."KVSPSAJob No." <> '' then begin
+            JobPostingApprovalMgtLoc.IsJobPostingAllowed(PurchOrderHeader."KVSPSAJob No.", PurchOrderHeader."Posting Date");
         end;
     end;
 }

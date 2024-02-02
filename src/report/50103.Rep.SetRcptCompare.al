@@ -14,7 +14,7 @@ report 50103 HISSetRcptCompare
             begin
                 PurchSetup.ChangeCompany(Company.Name);
                 if PurchSetup.Get then begin
-                    PurchSetup."Get Rcpt. Lines Order Compare" := true;
+                    PurchSetup."HISGet Rcpt. Lines Order Compare" := true;
                     PurchSetup.Modify;
                 end;
             end;

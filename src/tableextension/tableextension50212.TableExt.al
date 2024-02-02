@@ -1,4 +1,4 @@
-tableextension 50212 HIStableextension50212 extends "Invoice Ledger Entry"
+tableextension 50212 HIStableextension50212 extends "KVSPSAInvoice Ledger Entry"
 {
     // #1..110
     // 
@@ -12,7 +12,7 @@ tableextension 50212 HIStableextension50212 extends "Invoice Ledger Entry"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Invoice Ledger Entry"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("KVSPSAInvoice Ledger Entry"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

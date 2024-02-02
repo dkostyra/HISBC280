@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50054 HISpageextension50054 extends "Posted Purchase Rcpt. Subform"
 {
     // #1..59
@@ -12,15 +13,17 @@ pageextension 50054 HISpageextension50054 extends "Posted Purchase Rcpt. Subform
     {
         addafter("Lead Time Calculation")
         {
-            field("HISVAT Bus. Posting Group"; "VAT Bus. Posting Group")
+            field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 Description = 'HIS New';
             }
-            field("HISVAT Prod. Posting Group"; "VAT Prod. Posting Group")
+            field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
                 Description = 'HIS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

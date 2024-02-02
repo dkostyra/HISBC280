@@ -1,4 +1,4 @@
-pageextension 50247 HISpageextension50247 extends "ZDE-Lines Subform"
+pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
 {
     // #1..32
     // 
@@ -13,22 +13,22 @@ pageextension 50247 HISpageextension50247 extends "ZDE-Lines Subform"
     //                                      "LINE NO.", "JOB NO.", "JOB DESCRIPTION", DESCRIPTION, "WORK PACKAGE CODE", "TO-DO NO."
     layout
     {
-        modify("Start Time")
+        modify(StartTime)
         {
             Description = 'KVS Visibility by ShowStartEndTime';
             Visible = ShowStartEndTime;
         }
-        modify("End Time")
+        modify(EndTime)
         {
             Description = 'KVS Visibility by ShowStartEndTime';
             Visible = ShowStartEndTime;
         }
-        modify("Break Time")
+        modify(BreakTime)
         {
             Description = 'KVS Visibility by ShowStartEndTime';
             Visible = ShowStartEndTime;
         }
-        addafter("Job Document Line No.")
+        addafter(JobDocumentLineNo)
         {
             field("HISShortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
             {
@@ -49,7 +49,7 @@ pageextension 50247 HISpageextension50247 extends "ZDE-Lines Subform"
 
                 trigger OnAction()
                 var
-                    ZDELineLoc: Record "ZDE-Line";
+                    ZDELineLoc: Record "KVSPSAZDE-Line";
                     BreakTime: Decimal;
                 begin
                     //Start kvs002.kwe
@@ -83,73 +83,73 @@ pageextension 50247 HISpageextension50247 extends "ZDE-Lines Subform"
 
     var
         _KVSV_: Boolean;
-        [InDataSet]
+
         ShowStartEndTime: Boolean;
-        ZDELine: Record "ZDE-Line" temporary;
-        ZDEHeader: Record "ZDE-Header";
+        ZDELine: Record "KVSPSAZDE-Line" temporary;
+        ZDEHeader: Record "KVSPSAZDE-Header";
         FromTime: Time;
         ToTime: Time;
         BreakTime: Integer;
 
 
-        //Unsupported feature: Code Modification on "OnNewRecord".
+    //Unsupported feature: Code Modification on "OnNewRecord".
 
-        //trigger OnNewRecord(BelowxRec: Boolean)
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // START PSA055.stw
-        NoTimeFieldsEditable := not IsTVTimeNecessary;
-        // STOP PSA055.stw
+    //trigger OnNewRecord(BelowxRec: Boolean)
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    // START PSA055.stw
+    NoTimeFieldsEditable := not IsTVTimeNecessary;
+    // STOP PSA055.stw
 
-        // START PSA063.stw
-        Clear(CustomerTextData);
-        Clear(InternalTextData);
-        // STOP PSA063.stw
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..8
+    // START PSA063.stw
+    Clear(CustomerTextData);
+    Clear(InternalTextData);
+    // STOP PSA063.stw
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..8
 
-        //Start kvsxxx.kwe
-        "Line No." += xRec."Line No." + 10000;
-        "Job No." := xRec."Job No.";
-        "Job Description" := xRec."Job Description";
-        Description := xRec.Description;
-        "Work Package Code" := xRec."Work Package Code";
-        "To-Do No." := xRec."To-Do No.";
-        //Stop kvsxxx.kwe
-        */
-        //end;
+    //Start kvsxxx.kwe
+    "Line No." += xRec."Line No." + 10000;
+    "Job No." := xRec."Job No.";
+    "Job Description" := xRec."Job Description";
+    Description := xRec.Description;
+    "Work Package Code" := xRec."Work Package Code";
+    "To-Do No." := xRec."To-Do No.";
+    //Stop kvsxxx.kwe
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Modification on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // START PSA055.stw
-        NoTimeFieldsEditable := not IsTVTimeNecessary;
-        // STOP PSA033.stw
-        #4..9
-        // Start psa065.dm
-        InitProgressFields;
-        // stop psa065.dm
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..12
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    // START PSA055.stw
+    NoTimeFieldsEditable := not IsTVTimeNecessary;
+    // STOP PSA033.stw
+    #4..9
+    // Start psa065.dm
+    InitProgressFields;
+    // stop psa065.dm
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..12
 
-        // START KVS001.stw
-        SetShowStartEndTime();
-        // STOP KVS001.stw
-        */
-        //end;
+    // START KVS001.stw
+    SetShowStartEndTime();
+    // STOP KVS001.stw
+    */
+    //end;
 
     local procedure _KVSF_()
     begin
@@ -162,7 +162,7 @@ pageextension 50247 HISpageextension50247 extends "ZDE-Lines Subform"
     begin
         // START KVS001.stw
         JobsSetupLoc.Get;
-        ShowStartEndTime := JobSetup."TempVision Integration" <> JobSetup."TempVision Integration"::Quantities;
+        ShowStartEndTime := JobsSetupLoc."TempVision Integration" <> JobsSetupLoc."TempVision Integration"::Quantities;
         // STOP KVS001.stw
     end;
 

@@ -47,7 +47,7 @@ table 50032 "HISHLG Sales Budget view"
                 ResLoc: Record Resource;
                 ResGrLoc: Record "Resource Group";
                 GLAccLoc: Record "G/L Account";
-                ChangeTypeNoLoc: Report "Change Type,No. in Budget Line";
+                ChangeTypeNoLoc: Report KVSPSAChangeTypeNoInBudgetLine;
             begin
             end;
         }
@@ -341,8 +341,7 @@ table 50032 "HISHLG Sales Budget view"
         }
         field(50703; "Ship-to Customer Addr. Code"; Code[10])
         {
-            CalcFormula = Lookup("Purchase Header"."HISShip-to Customer Address Code" WHERE("Document Type" = CONST(Quote),
-                                                                                          "No." = FIELD("Purch. Quote No.")));
+            CalcFormula = Lookup("Purchase Header"."HISShip-toCustomerAddress Code" WHERE("Document Type" = CONST(Quote), "No." = FIELD("Purch. Quote No.")));
             Caption = 'Ship-to Customer Addr. Code';
             Description = 'Lief-an Debitoradresse';
             Editable = false;
@@ -516,7 +515,7 @@ table 50032 "HISHLG Sales Budget view"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50751; "Customer Reference"; Text[50])
+        field(50751; "HISCustomer Reference"; Text[50])
         {
             CalcFormula = Lookup("KVSPSA Job Budget Line"."HISCustomer Reference" WHERE("Job No." = FIELD("Job No."),
                                                                                    "Job Budget Name" = FIELD("Job Budget Name"),

@@ -24,7 +24,7 @@ codeunit 50504 "HISJob Posting on Quote Mgt"
         end;
 
         JobsSetup.Get;
-        Rec."Job Posting in Quote" := JobsSetup."Job Posting in Quote";
+        Rec."HISJob Posting in Quote" := JobsSetup."KVSPSAJob Posting in Quote";
     end;
 }
 

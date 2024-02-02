@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50638 HISpageextension50638 extends "CDC Template Card"
 {
     // ---------------------------------------------------------------
@@ -16,12 +17,12 @@ pageextension 50638 HISpageextension50638 extends "CDC Template Card"
     {
         addafter("Purch. Validate VAT Calc.")
         {
-            field("HISUpdate Adv. Plan on Register"; "Update Adv. Plan on Register")
+            field("HISUpdate Adv. Plan on Register"; Rec."HISUpdate Adv. Plan on Register")
             {
                 Description = 'KVS New';
                 ToolTip = 'Specifies whether registering Advance Invoices leads to an update of the corresponding advance plan.';
             }
-            field("HISAllow Create Adv. Entry"; "Allow Create Adv. Entry")
+            field("HISAllow Create Adv. Entry"; Rec."HISAllow Create Adv. Entry")
             {
                 ToolTip = 'Specifies whether new Advance Planning Entries can be created while registering a document.';
             }
@@ -29,23 +30,23 @@ pageextension 50638 HISpageextension50638 extends "CDC Template Card"
             {
                 Caption = 'Order Confirmations';
                 Description = 'KVS';
-                field("HISArch. Order on Register"; "Arch. Order on Register")
+                field("HISArch. Order on Register"; Rec."HISArch. Order on Register")
                 {
                     Description = 'KVS';
                 }
-                field("HISHint for unmatched order lines"; "Hint for unmatched order lines")
+                field("HISHint for unmatched order lines"; Rec."HISHint for unmatched order lines")
                 {
                     Description = 'KVS';
                 }
-                field("HISUpdate Order Lines on Reg."; "Update Order Lines on Reg.")
+                field("HISUpdate Order Lines on Reg."; Rec."HISUpdate Order Lines on Reg.")
                 {
                     Description = 'KVS';
                 }
-                field("HISTransfer Prices to Order Lines"; "Transfer Prices to Order Lines")
+                field("HISTransfer Prices to Order Lines"; Rec."HISTransfer Prices to Order Lines")
                 {
                     Description = 'KVS';
                 }
-                field("HISTransfer Qty. from Order Conf."; "Transfer Qty. from Order Conf.") { }
+                field("HISTransfer Qty. from Order Conf."; Rec."HISTransfer Qty. from Order Conf.") { }
             }
         }
     }
@@ -113,4 +114,6 @@ pageextension 50638 HISpageextension50638 extends "CDC Template Card"
     */
     //end;
 }
+
+#pragma implicitwith restore
 

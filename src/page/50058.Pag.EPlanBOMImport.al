@@ -1,7 +1,8 @@
+#pragma implicitwith disable
 page 50058 "HISEPlan BOM Import"
 {
     PageType = List;
-    SourceTable = "EPlan BOM Import";
+    SourceTable = "HISEPlan BOM Import";
 
     layout
     {
@@ -9,11 +10,11 @@ page 50058 "HISEPlan BOM Import"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     Visible = false;
                 }
-                field(ExternalMainName; ExternalMainName)
+                field(ExternalMainName; Rec.ExternalMainName)
                 {
 
                     trigger OnValidate()
@@ -21,7 +22,7 @@ page 50058 "HISEPlan BOM Import"
                         CurrPage.Update;
                     end;
                 }
-                field(ExternalGroupName; ExternalGroupName)
+                field(ExternalGroupName; Rec.ExternalGroupName)
                 {
 
                     trigger OnValidate()
@@ -29,29 +30,20 @@ page 50058 "HISEPlan BOM Import"
                         CurrPage.Update;
                     end;
                 }
-                field("Starting Date"; "Starting Date") { }
-                field("Function Group"; "Function Group") { }
-                field("Work Package Code"; "Work Package Code")
+                field("Starting Date"; Rec."Starting Date") { }
+                field("Function Group"; Rec."Function Group") { }
+                field("Work Package Code"; Rec."Work Package Code")
                 {
-                    TableRelation = "Work Package".Code;
+                    TableRelation = "KVSPSAWork Package".Code;
 
                     trigger OnValidate()
                     begin
                         CurrPage.Update;
                     end;
                 }
-                field("Work Package Mapped"; "Work Package Mapped") { }
-                field(PartNumber; PartNumber) { }
-                field(ErpNumber; ErpNumber)
-                {
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update;
-                    end;
-                }
-                field("Item Description"; "Item Description") { }
-                field("Variant Code"; "Variant Code")
+                field("Work Package Mapped"; Rec."Work Package Mapped") { }
+                field(PartNumber; Rec.PartNumber) { }
+                field(ErpNumber; Rec.ErpNumber)
                 {
 
                     trigger OnValidate()
@@ -59,47 +51,56 @@ page 50058 "HISEPlan BOM Import"
                         CurrPage.Update;
                     end;
                 }
-                field(Amount; Amount) { }
-                field("Group Amount"; "Group Amount") { }
-                field("Total Group Quantity"; "Total Group Quantity") { }
-                field("Qty. Available"; "Qty. Available") { }
-                field("Take Over Qty."; "Take Over Qty.")
+                field("Item Description"; Rec."Item Description") { }
+                field("Variant Code"; Rec."Variant Code")
+                {
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update;
+                    end;
+                }
+                field(Amount; Rec.Amount) { }
+                field("Group Amount"; Rec."Group Amount") { }
+                field("Total Group Quantity"; Rec."Total Group Quantity") { }
+                field("Qty. Available"; Rec."Qty. Available") { }
+                field("Take Over Qty."; Rec."Take Over Qty.")
                 {
                     Editable = false;
                 }
-                field(Length; Length) { }
-                field(DeviceName; DeviceName) { }
-                field(Discontinued; Discontinued) { }
-                field(Direction; Direction) { }
-                field(Treated; Treated) { }
-                field("Creation DateTime"; "Creation DateTime")
+                field(Length; Rec.Length) { }
+                field(DeviceName; Rec.DeviceName) { }
+                field(Discontinued; Rec.Discontinued) { }
+                field(Direction; Rec.Direction) { }
+                field(Treated; Rec.Treated) { }
+                field("Creation DateTime"; Rec."Creation DateTime")
                 {
                     Visible = false;
                 }
-                field("Creation UserID"; "Creation UserID")
+                field("Creation UserID"; Rec."Creation UserID")
                 {
                     Visible = false;
                 }
-                field("PSP RecordID"; "PSP RecordID")
+                field("PSP RecordID"; Rec."PSP RecordID")
                 {
                     Visible = false;
                 }
-                field("Ship-to Vendor No."; "Ship-to Vendor No.") { }
-                field("Ship-to Vendor Address"; "Ship-to Vendor Address") { }
-                field("Ship-to Customer No."; "Ship-to Customer No.") { }
-                field("Ship-to Customer Address"; "Ship-to Customer Address") { }
-                field("Ship-to Job Address"; "Ship-to Job Address") { }
-                field("Matching Budget Line found"; "Matching Budget Line found")
+                field("Ship-to Vendor No."; Rec."Ship-to Vendor No.") { }
+                field("Ship-to Vendor Address"; Rec."Ship-to Vendor Address") { }
+                field("Ship-to Customer No."; Rec."Ship-to Customer No.") { }
+                field("Ship-to Customer Address"; Rec."Ship-to Customer Address") { }
+                field("Ship-to Job Address"; Rec."Ship-to Job Address") { }
+                field("Matching Budget Line found"; Rec."Matching Budget Line found")
                 {
                     Editable = false;
                 }
-                field("No. of Check Entries"; "No. of Check Entries") { }
-                field("No. of Errors"; "No. of Errors") { }
-                field("Ignore Error"; "Ignore Error")
+                field("No. of Check Entries"; Rec."No. of Check Entries") { }
+                field("No. of Errors"; Rec."No. of Errors") { }
+                field("Ignore Error"; Rec."Ignore Error")
                 {
                     Visible = false;
                 }
-                field("Last Error"; "Last Error") { }
+                field("Last Error"; Rec."Last Error") { }
             }
         }
     }
@@ -120,9 +121,9 @@ page 50058 "HISEPlan BOM Import"
                 var
                     tFilename: Text[250];
                 begin
-                    tFilename := FileMgt.OpenFileDialog('Select Eplan Item File', '', 'xml Files (*.xml)|*.xml');
-                    if tFilename <> '' then
-                        EplanMgt.ImportEPlanItemBOMFile(tFilename);
+                    //tFilename := FileMgt.OpenFileDialog('Select Eplan Item File', '', 'xml Files (*.xml)|*.xml');
+                    //if tFilename <> '' then
+                    EplanMgt.ImportEPlanItemBOMFile(tFilename);
                     Commit;
                     EplanMgt.CheckBOM(false);
                 end;
@@ -163,7 +164,7 @@ page 50058 "HISEPlan BOM Import"
                 Promoted = true;
                 PromotedCategory = "Report";
                 PromotedIsBig = true;
-                RunObject = Page "EPlan Log Entries";
+                RunObject = Page "HISEPlan Log Entries";
                 RunPageView = SORTING("Entry No.")
                               ORDER(Ascending);
             }
@@ -174,8 +175,8 @@ page 50058 "HISEPlan BOM Import"
 
                 trigger OnAction()
                 var
-                    rMap: Record "EPlan Mapping";
-                    pMap: Page "EPlan Mapping Entries";
+                    rMap: Record "HISEPlan Mapping";
+                    pMap: Page "HISEPlan Mapping Entries";
                 begin
                     //FILTERGROUP(2);
                     rMap.SetRange(Type, rMap.Type::BOM);
@@ -192,7 +193,7 @@ page 50058 "HISEPlan BOM Import"
 
                 trigger OnAction()
                 var
-                    lrEPlanBOM: Record "EPlan BOM Import";
+                    lrEPlanBOM: Record "HISEPlan BOM Import";
                     NextEntryNo: Integer;
                 begin
                     lrEPlanBOM.FindLast;
@@ -208,7 +209,9 @@ page 50058 "HISEPlan BOM Import"
     }
 
     var
-        EplanMgt: Codeunit "EPlan Mgt";
+        EplanMgt: Codeunit "HISEPlan Mgt";
         FileMgt: Codeunit "File Management";
 }
+
+#pragma implicitwith restore
 

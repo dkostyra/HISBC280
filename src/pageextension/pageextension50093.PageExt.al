@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50093 HISpageextension50093 extends "Dimension Values"
 {
     // ---------------------------------------------------------------
@@ -16,35 +17,35 @@ pageextension 50093 HISpageextension50093 extends "Dimension Values"
     {
         addafter("Consolidation Code")
         {
-            field(HISDescription; Description)
+            field(HISDescription; Rec.HISDescription)
             {
                 Description = 'HIS New';
             }
-            field("HISIdentification Code"; "Identification Code")
+            field("HISIdentification Code"; Rec."HISIdentification Code")
             {
                 Description = 'HIS New';
             }
-            field("HISJob No."; "Job No.")
-            {
-                Description = 'HIS New';
-                DrillDown = false;
-            }
-            field("HISJob Description"; "Job Description")
+            field("HISJob No."; Rec."HISJob No.")
             {
                 Description = 'HIS New';
                 DrillDown = false;
             }
-            field("HISJob Cost center"; "Job Cost center")
+            field("HISJob Description"; Rec."HISJob Description")
             {
                 Description = 'HIS New';
                 DrillDown = false;
             }
-            field("HISResponsible Code"; "Responsible Code")
+            field("HISJob Cost center"; Rec."HISJob Cost center")
             {
                 Description = 'HIS New';
                 DrillDown = false;
             }
-            field("HISResponsible Name"; "Responsible Name")
+            field("HISResponsible Code"; Rec."HISResponsible Code")
+            {
+                Description = 'HIS New';
+                DrillDown = false;
+            }
+            field("HISResponsible Name"; Rec."HISResponsible Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
@@ -55,11 +56,11 @@ pageextension 50093 HISpageextension50093 extends "Dimension Values"
                 Editable = false;
                 Visible = false;
             }
-            field("HISNo. of Sets Used"; "No. of Sets Used")
+            field("HISNo. of Sets Used"; Rec."HISNo. of Sets Used")
             {
                 Description = 'KVS New';
             }
-            field("HISAdmin. Project Code"; "Admin. Project Code")
+            field("HISAdmin. Project Code"; Rec."HISAdmin. Project Code")
             {
             }
         }
@@ -73,8 +74,8 @@ pageextension 50093 HISpageextension50093 extends "Dimension Values"
                 Caption = 'Dimension Mapping';
                 Description = 'KVS New';
                 Image = MapAccounts;
-                RunObject = Page "Dimension Mapping List";
-                RunPageLink = "Dimension Code" = FIELD ("Dimension Code");
+                RunObject = Page "HISDimension Mapping List";
+                RunPageLink = "Dimension Code" = FIELD("Dimension Code");
             }
         }
     }
@@ -83,11 +84,13 @@ pageextension 50093 HISpageextension50093 extends "Dimension Values"
     var
         rRes: Record Resource;
     begin
-        if "Responsible Code" = '' then
+        if Rec."HISResponsible Code" = '' then
             exit('');
-        if not rRes.Get("Responsible Code") then
+        if not rRes.Get(Rec."HISResponsible Code") then
             exit('');
         exit(rRes."Global Dimension 1 Code");
     end;
 }
+
+#pragma implicitwith restore
 

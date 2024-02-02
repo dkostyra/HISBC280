@@ -39,7 +39,7 @@ codeunit 50104 "HISExt. Gen. Journal Line"
 
     local procedure GetFAPostingTypeDim(var GenJournalLineVar: Record "Gen. Journal Line")
     var
-        FAPostingTypeDimensionsLoc: Record "FA Posting Type Dimensions";
+        FAPostingTypeDimensionsLoc: Record "HISFA Posting Type Dimensions";
     begin
         FAPostingTypeDimensionsLoc.AssignFAPostingDim(GenJournalLineVar."FA Posting Type", GenJournalLineVar."FA Reclassification Entry", GenJournalLineVar."Dimension Set ID");
         DimensionManagement.UpdateGlobalDimFromDimSetID(GenJournalLineVar."Dimension Set ID", GenJournalLineVar."Shortcut Dimension 1 Code", GenJournalLineVar."Shortcut Dimension 2 Code");

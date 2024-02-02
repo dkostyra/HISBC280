@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50096 HISpageextension50096 extends "Dimension Value List"
 {
     // ---------------------------------------------------------------
@@ -12,40 +13,42 @@ pageextension 50096 HISpageextension50096 extends "Dimension Value List"
     {
         addafter("Consolidation Code")
         {
-            field(HISDescription; Description)
+            field(HISDescription; Rec.HISDescription)
             {
                 Description = 'HIS NEw';
             }
-            field("HISJob No."; "Job No.")
+            field("HISJob No."; Rec."HISJob No.")
             {
                 Description = 'HIS New';
                 DrillDown = false;
                 Style = Strong;
-                StyleExpr = Emphasize;
+                //StyleExpr = Emphasize;
             }
-            field("HISJob Description"; "Job Description")
+            field("HISJob Description"; Rec."HISJob Description")
             {
                 Description = 'HIS New';
                 DrillDown = false;
             }
-            field("HISIdentification Code"; "Identification Code")
+            field("HISIdentification Code"; Rec."HISIdentification Code")
             {
                 Description = 'HIS New';
             }
-            field("HISResponsible Code"; "Responsible Code")
+            field("HISResponsible Code"; Rec."HISResponsible Code")
             {
                 Description = 'HIS New';
             }
-            field("HISResponsible Name"; "Responsible Name")
+            field("HISResponsible Name"; Rec."HISResponsible Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
             }
-            field("HISJob Cost center"; "Job Cost center")
+            field("HISJob Cost center"; Rec."HISJob Cost center")
             {
                 Description = 'HIS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

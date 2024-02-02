@@ -72,7 +72,7 @@ tableextension 50062 HIStableextension50062 extends "Time Sheet Header"
                                                                   Date = FIELD("Date Filter"),
                                                                   Posted = FIELD("Posted Filter"),
                                                                   Type = FIELD("Type Filter"),
-                                                                  Expenses = CONST(true)));
+                                                                  HISExpenses = CONST(true)));
             Caption = 'Expense Amount';
             Description = 'HIS.DAKO';
             FieldClass = FlowField;

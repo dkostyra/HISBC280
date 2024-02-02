@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50083 "HISPosted Assembly Packing"
 {
     Caption = 'Posted Assembly Packing';
@@ -5,7 +6,7 @@ page 50083 "HISPosted Assembly Packing"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = ListPart;
-    SourceTable = "Posted Assembly Spare Part";
+    SourceTable = "HISPosted Assembly Spare Part";
     SourceTableView = SORTING("No.", Type, "Line No.")
                       ORDER(Ascending)
                       WHERE(Type = CONST(Coverage));
@@ -16,12 +17,12 @@ page 50083 "HISPosted Assembly Packing"
         {
             repeater(Group)
             {
-                field(Position; Position) { }
-                field(Quantity; Quantity) { }
-                field("Unit of Measure"; "Unit of Measure") { }
-                field(Dimension; Dimension) { }
-                field(Weight; Weight) { }
-                field(Description; Description) { }
+                field(Position; Rec.Position) { }
+                field(Quantity; Rec.Quantity) { }
+                field("Unit of Measure"; Rec."Unit of Measure") { }
+                field(Dimension; Rec.Dimension) { }
+                field(Weight; Rec.Weight) { }
+                field(Description; Rec.Description) { }
             }
         }
     }
@@ -30,4 +31,6 @@ page 50083 "HISPosted Assembly Packing"
     {
     }
 }
+
+#pragma implicitwith restore
 

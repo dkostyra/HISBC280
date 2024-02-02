@@ -1,4 +1,5 @@
-pageextension 50593 HISpageextension50593 extends "Rounding Object List Select/T"
+#pragma implicitwith disable
+pageextension 50593 HISpageextension50593 extends RoundingObjectListSelectTVX
 {
     Caption = 'Rounding Object List';
 
@@ -80,7 +81,7 @@ pageextension 50593 HISpageextension50593 extends "Rounding Object List Select/T
         }
         addafter("Description 2")
         {
-            field(HISHide; Hide)
+            field(HISHide; Rec.Hide)
             {
                 ApplicationArea = All;
                 Caption = 'Hide';
@@ -88,55 +89,13 @@ pageextension 50593 HISpageextension50593 extends "Rounding Object List Select/T
         }
         addafter("Result Reference")
         {
-            field("HISProtected at Deactivation"; "Protected at Deactivation")
+            field("HISProtected at Deactivation"; Rec."Protected at Deactivation")
             {
                 ApplicationArea = All;
                 Caption = 'Protected at Deactivation';
             }
         }
     }
-    actions
-    {
-
-        addfirst(processing)
-        {
-            group("<Action9>")
-            {
-                Caption = 'F&unctions';
-                action("<Action1113500106>")
-                {
-                    ApplicationArea = All;
-                    Caption = 'With Hided';
-                    Enabled = GbPermissionEnabled;
-                    Image = AddContacts;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                }
-                action("<Action1113500108>")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Without Hided';
-                    Enabled = GbPermissionEnabled;
-                    Image = CancelledEntries;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                }
-                action("<Action1113500107>")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Hided reactivate';
-                    Enabled = GbPermissionEnabled;
-                    Image = DefaultFault;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                }
-            }
-        }
-    }
-
 
     //Unsupported feature: Property Modification (Subtype) on "GrUserLine(Variable 1113500000)".
 
@@ -149,66 +108,68 @@ pageextension 50593 HISpageextension50593 extends "Rounding Object List Select/T
     //Variable type has not been exported.
 
     var
-        GrRoundObj: Record "Rounding Object/T";
+        GrRoundObj: Record RoundingObjectTVX;
         GoPermissionType: Option "read/write",read,blocked;
         GbPermissionEnabled: Boolean;
         TgError999: Label 'Modifying not allowed for this user';
 
 
-        //Unsupported feature: Code Insertion on "OnDeleteRecord".
+    //Unsupported feature: Code Insertion on "OnDeleteRecord".
 
-        //trigger OnDeleteRecord(): Boolean
-        //begin
-        /*
-        if GoPermissionType = GoPermissionType::read then begin
-          Error(TgError999);
-        end;
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnModifyRecord".
-
-        //trigger OnModifyRecord(): Boolean
-        //begin
-        /*
-        if GoPermissionType = GoPermissionType::read then begin
-          Error(TgError999);
-        end;
-        */
-        //end;
+    //trigger OnDeleteRecord(): Boolean
+    //begin
+    /*
+    if GoPermissionType = GoPermissionType::read then begin
+      Error(TgError999);
+    end;
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnModifyRecord".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        GuStdServices.TvUserAccessCheck('F5056350');
+    //trigger OnModifyRecord(): Boolean
+    //begin
+    /*
+    if GoPermissionType = GoPermissionType::read then begin
+      Error(TgError999);
+    end;
+    */
+    //end;
 
-        FilterGroup(4);
-        if UpperCase(UserId) <> '' then begin
-        #5..10
-          end;
-        end;
-        FilterGroup(0);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        GuStdServices.TvUserPermissionCheckPage(CurrPage.ObjectId(false),GoPermissionType);
-        if GoPermissionType = GoPermissionType::read then begin
-          CurrPage.Editable(false);
-          GbPermissionEnabled := false;
-        end else begin
-          GbPermissionEnabled := true;
-        end;
-        #2..13
 
-        Rec.SetRange(Rec.Hide,false);
-        */
-        //end;
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    GuStdServices.TvUserAccessCheck('F5056350');
+
+    FilterGroup(4);
+    if UpperCase(UserId) <> '' then begin
+    #5..10
+      end;
+    end;
+    FilterGroup(0);
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    GuStdServices.TvUserPermissionCheckPage(CurrPage.ObjectId(false),GoPermissionType);
+    if GoPermissionType = GoPermissionType::read then begin
+      CurrPage.Editable(false);
+      GbPermissionEnabled := false;
+    end else begin
+      GbPermissionEnabled := true;
+    end;
+    #2..13
+
+    Rec.SetRange(Rec.Hide,false);
+    */
+    //end;
 }
+
+#pragma implicitwith restore
 

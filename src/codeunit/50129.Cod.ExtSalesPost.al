@@ -13,17 +13,17 @@ codeunit 50129 "HISExt. Sales-Post"
         lSalesLine: Record "Sales Line";
         lSalesInvLine: Record "Sales Invoice Line";
         lSalesCrMemoLine: Record "Sales Cr.Memo Line";
-        AdvancePlanVar: Record "Advance Planning Entry";
+        AdvancePlanVar: Record "KVSADVAdvance Planning Entry";
     begin
         // Updates References in AdvancePlan
         exit; // !!!
         lSalesLine.SetRange("Document Type", SalesHeader."Document Type");
         lSalesLine.SetRange("Document No.", SalesHeader."No.");
-        lSalesLine.SetFilter("Entry No. Planning Entry", '<>%1', 0);
+        lSalesLine.SetFilter("KVSADVEntry No. Planning Entry", '<>%1', 0);
         if not lSalesLine.FindSet then
             exit;
         repeat
-            if AdvancePlanVar.Get(lSalesLine."Entry No. Planning Entry") then begin
+            if AdvancePlanVar.Get(lSalesLine."KVSADVEntry No. Planning Entry") then begin
                 if lSalesLine."Document Type" = lSalesLine."Document Type"::Invoice then begin
                     AdvancePlanVar."Advance Invoice No." := SalesInvoiceHeader."No.";
                     AdvancePlanVar.Modify;
@@ -42,16 +42,16 @@ codeunit 50129 "HISExt. Sales-Post"
         lSalesLine: Record "Sales Line";
         lSalesInvLine: Record "Sales Invoice Line";
         lSalesCrMemoLine: Record "Sales Cr.Memo Line";
-        AdvancePlanVar: Record "Advance Planning Entry";
+        AdvancePlanVar: Record "KVSADVAdvance Planning Entry";
     begin
         if SalesInvHdrNo <> '' then begin
             lSalesInvLine.SetRange("Document No.", SalesInvHdrNo);
-            lSalesInvLine.SetFilter("Entry No. Planning Entry", '<>%1', 0);
+            lSalesInvLine.SetFilter("KVSADVEntry No. Planning Entry", '<>%1', 0);
             lSalesInvLine.SetFilter(Quantity, '<>%1', 0);
 
             if lSalesInvLine.FindSet then begin
                 repeat
-                    if AdvancePlanVar.Get(lSalesInvLine."Entry No. Planning Entry") then begin
+                    if AdvancePlanVar.Get(lSalesInvLine."KVSADVEntry No. Planning Entry") then begin
                         AdvancePlanVar."Advance Invoice No." := SalesInvHdrNo;
                         AdvancePlanVar.Modify;
                     end;
@@ -61,11 +61,11 @@ codeunit 50129 "HISExt. Sales-Post"
         end;
         if SalesCrMemoHdrNo <> '' then begin
             lSalesCrMemoLine.SetRange("Document No.", SalesCrMemoHdrNo);
-            lSalesCrMemoLine.SetFilter("Entry No. Planning Entry", '<>%1', 0);
+            lSalesCrMemoLine.SetFilter("KVSADVEntry No. Planning Entry", '<>%1', 0);
             lSalesCrMemoLine.SetFilter(Quantity, '<>%1', 0);
             if lSalesCrMemoLine.FindSet then begin
                 repeat
-                    if AdvancePlanVar.Get(lSalesCrMemoLine."Entry No. Planning Entry") then begin
+                    if AdvancePlanVar.Get(lSalesCrMemoLine."KVSADVEntry No. Planning Entry") then begin
                         AdvancePlanVar."Advance Credit Memo No." := SalesCrMemoHdrNo;
                         AdvancePlanVar.Modify;
                     end;

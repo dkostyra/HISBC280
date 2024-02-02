@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50505 "HISJob Loss Reasons"
 {
     // ---------------------------------------------------------------
@@ -9,7 +10,7 @@ page 50505 "HISJob Loss Reasons"
 
     Caption = 'Job Loss Reasons';
     PageType = List;
-    SourceTable = "Job Loss Reason";
+    SourceTable = "HISJob Loss Reason";
 
     layout
     {
@@ -17,8 +18,8 @@ page 50505 "HISJob Loss Reasons"
         {
             repeater(Group)
             {
-                field("Code"; Code) { }
-                field(Description; Description) { }
+                field("Code"; Rec.Code) { }
+                field(Description; Rec.Description) { }
             }
         }
         area(factboxes)
@@ -36,4 +37,6 @@ page 50505 "HISJob Loss Reasons"
     {
     }
 }
+
+#pragma implicitwith restore
 

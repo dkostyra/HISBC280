@@ -27,14 +27,14 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
             begin
                 // Start KVS002.psc
                 // Code based on Validation of Field "Destination Header Field No."
-                if ("Compare with Header Field No." = xRec."Compare with Header Field No.") or ("Compare with Header Field No." = 0) then
+                if ("HISCompare with Header Field No." = xRec."HISCompare with Header Field No.") or ("HISCompare with Header Field No." = 0) then
                     exit;
 
                 Template.Get("Template No.");
                 DocCat.Get(Template."Category Code");
                 DocCat.TestField("Destination Header Table No.");
 
-                Field.Get(DocCat."Destination Header Table No.", "Compare with Header Field No.");
+                Field.Get(DocCat."Destination Header Table No.", "HISCompare with Header Field No.");
                 Field.TestField(Enabled);
                 Field.TestField(Class, Field.Class::Normal);
                 // Stop KVS002.psc
@@ -57,7 +57,7 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
             begin
                 // Start KVS002.psc
                 // Code based on Validation of Field "Destination Line Field No."
-                if ("Compare with Line Field No." = xRec."Compare with Line Field No.") or ("Compare with Line Field No." = 0) then
+                if ("HISCompare with Line Field No." = xRec."HISCompare with Line Field No.") or ("HISCompare with Line Field No." = 0) then
                     exit;
 
                 TestField(Type, Type::Line);
@@ -66,7 +66,7 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
                 DocCat.Get(Template."Category Code");
                 DocCat.TestField("Destination Line Table No.");
 
-                Field.Get(DocCat."Destination Line Table No.", "Compare with Line Field No.");
+                Field.Get(DocCat."Destination Line Table No.", "HISCompare with Line Field No.");
                 Field.TestField(Enabled);
                 Field.TestField(Class, Field.Class::Normal);
                 // Stop KVS002.psc
@@ -141,7 +141,7 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
                 // Start KVS002.psc
                 // This trigger contains an unused variable "OrderConfConvCalWeekLoc". When this codeunit gets renumbered the following piece of code where NAV auto-assigns this codeunit would fail.
                 // Unfortunately the compilier wouldn't warn about it - that's where the variable comes handy as it ensures the compiler will give a warning if the codeunit doesn't exis with this ID anymore.
-                if "Calendar Week Conversion" = "Calendar Week Conversion"::" " then begin
+                if "HISCalendar Week Conversion" = "HISCalendar Week Conversion"::" " then begin
                     if "Codeunit ID: Validate" = CODEUNIT::"Order Conf. - Conv. Cal.Week" then begin
                         Validate("Codeunit ID: Validate", 0);
                     end;
@@ -183,8 +183,8 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
             Caption = 'Reference Field';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
-            TableRelation = "CDC Template Field".Code WHERE ("Template No." = FIELD ("Template No."),
-                                                             Type = CONST (Line));
+            TableRelation = "CDC Template Field".Code WHERE("Template No." = FIELD("Template No."),
+                                                             Type = CONST(Line));
 
             trigger OnValidate()
             var

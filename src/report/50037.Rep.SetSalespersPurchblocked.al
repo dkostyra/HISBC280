@@ -13,14 +13,14 @@ report 50037 "Set Salespers./Purch. blocked"
 
     dataset
     {
-        dataitem("Employee/T"; "Employee/T")
+        dataitem("Employee/T"; "EmployeeTVX")
         {
             dataitem(Employee; Employee)
             {
-                DataItemLink = "No." = FIELD ("No.");
+                DataItemLink = "No." = FIELD("No.");
                 dataitem("Salesperson/Purchaser"; "Salesperson/Purchaser")
                 {
-                    DataItemLink = Code = FIELD ("Salespers./Purch. Code");
+                    DataItemLink = Code = FIELD("Salespers./Purch. Code");
 
                     trigger OnAfterGetRecord()
                     begin

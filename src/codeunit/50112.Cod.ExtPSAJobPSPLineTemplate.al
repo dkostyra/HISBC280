@@ -6,9 +6,9 @@ codeunit 50112 "Ext. PSA Job PSP Line Template"
     end;
 
     [EventSubscriber(ObjectType::Table, 5025878, 'OnAfterValidateEvent', 'No.', false, false)]
-    local procedure TransferInfoFromWorkPackageAfterValidateNo(var Rec: Record "PSA Job PSP Line Template"; var xRec: Record "PSA Job PSP Line Template"; CurrFieldNo: Integer)
+    local procedure TransferInfoFromWorkPackageAfterValidateNo(var Rec: Record "KVSPSA Job PSP Line Template"; var xRec: Record "KVSPSA Job PSP Line Template"; CurrFieldNo: Integer)
     var
-        WorkPackageLoc: Record "Work Package";
+        WorkPackageLoc: Record "KVSPSAWork Package";
     begin
         if (Rec.Type <> Rec.Type::"Work Package") or
            (Rec."No." = '')
@@ -17,7 +17,7 @@ codeunit 50112 "Ext. PSA Job PSP Line Template"
         end;
 
         WorkPackageLoc.Get(Rec."No.");
-        Rec."Differ. Budget Calculation" := WorkPackageLoc."Differ. Budget Calculation";
+        Rec."HISDiffer. Budget Calculation" := WorkPackageLoc."HISDiffer. Budget Calculation";
     end;
 }
 

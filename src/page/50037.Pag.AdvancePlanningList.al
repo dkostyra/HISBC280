@@ -1,3 +1,4 @@
+/*
 page 50037 "HISAdvance Planning List"
 {
     // ---------------------------------------------------------------
@@ -20,7 +21,7 @@ page 50037 "HISAdvance Planning List"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = List;
-    SourceTable = "Advance Planning Entry";
+    SourceTable = "KVSADVAdvance Planning Entry";
     SourceTableView = SORTING("Entry No.")
                       ORDER(Ascending)
                       WHERE("Milestone Passed" = CONST(true),
@@ -219,7 +220,7 @@ page 50037 "HISAdvance Planning List"
         }
         area(factboxes)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -261,10 +262,10 @@ page 50037 "HISAdvance Planning List"
 
                     trigger OnAction()
                     var
-                        advPlanLineLoc: Record "Advance Planning Entry";
+                        advPlanLineLoc: Record "KVSADVAdvance Planning Entry";
                         advInvHeadLoc: Record "Sales Header";
                         advPurchInvHeadLoc: Record "Purchase Header";
-                        advMgtLoc: Codeunit "Management Advance";
+                        advMgtLoc: Codeunit "Prepayment Mgt.";
                         AdvInvoiceForm: Page "Sales Advance Invoice";
                         AdvPurchInvoiceForm: Page "Purch.Advance Invoice";
                         advInvNoLoc: Code[20];
@@ -327,10 +328,10 @@ page 50037 "HISAdvance Planning List"
 
                     trigger OnAction()
                     var
-                        advPlanLineLoc: Record "Advance Planning Entry";
+                        advPlanLineLoc: Record "KVSADVAdvance Planning Entry";
                         advInvHeadLoc: Record "Sales Header";
                         advPurchInvHeadLoc: Record "Purchase Header";
-                        advMgtLoc: Codeunit "Management Advance";
+                        advMgtLoc: Codeunit "Prepayment Mgt.";
                         InvoiceForm: Page "Sales Invoice";
                         advInvNoLoc: Code[20];
                         advInvCounterLoc: Integer;
@@ -421,7 +422,7 @@ page 50037 "HISAdvance Planning List"
     trigger OnOpenPage()
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
     begin
         // START ECM001.stw
         FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Advance Planning Entry", 2);
@@ -436,9 +437,9 @@ page 50037 "HISAdvance Planning List"
         PurchLine2: Record "Purchase Line";
         PurchLine3: Record "Purchase Line";
         Job2: Record Job;
-        AdvPlanEntry2: Record "Advance Planning Entry";
+        AdvPlanEntry2: Record "KVSADVAdvance Planning Entry";
         Customer: Record Customer;
-        AdvanceManagement: Codeunit "Management Advance";
+        AdvanceManagement: Codeunit "Prepayment Mgt.";
         SourceType2: Option Sales,Job,Purchase;
         ActPlanType: Option ,Anzahlung,Rechnung;
         FilterLineNo: Integer;
@@ -624,9 +625,9 @@ page 50037 "HISAdvance Planning List"
         PlanningTypeVisible := (ShowTotalBalance) and (ShowBalance);
     end;
 
-    internal procedure CalcBalance(var AdvPlanEntry: Record "Advance Planning Entry"; LastAdvPlanEntry: Record "Advance Planning Entry"; var Balance: Decimal; var TotalBalance: Decimal; var ShowBalance: Boolean; var ShowTotalBalance: Boolean)
+    internal procedure CalcBalance(var AdvPlanEntry: Record "KVSADVAdvance Planning Entry"; LastAdvPlanEntry: Record "KVSADVAdvance Planning Entry"; var Balance: Decimal; var TotalBalance: Decimal; var ShowBalance: Boolean; var ShowTotalBalance: Boolean)
     var
-        TempAdvPlanEntry: Record "Advance Planning Entry";
+        TempAdvPlanEntry: Record "KVSADVAdvance Planning Entry";
     begin
         TempAdvPlanEntry.SetCurrentKey("Source Type", "Source No.", "Source Line No.", "Planing Type");
         TempAdvPlanEntry.CopyFilters(AdvPlanEntry);
@@ -678,7 +679,7 @@ page 50037 "HISAdvance Planning List"
     local procedure CalcSalesAmountPSP(): Decimal
     var
         lPSPLine: Record KVSPSAJobPSPLine;
-        lPSPHeader: Record "PSA Job PSP-Header";
+        lPSPHeader: Record KVSPSAJobPSPHeader;
         lJobNoFilter: Code[20];
         lJob: Record Job;
     begin
@@ -704,7 +705,7 @@ page 50037 "HISAdvance Planning List"
         EXIT(lPSPLine."Sale - Total Price (LCY)");
         // HIS126.DAKO--
         */
-
+/*
     end;
 
     local procedure _HIS_()
@@ -758,3 +759,4 @@ page 50037 "HISAdvance Planning List"
     end;
 }
 
+*/

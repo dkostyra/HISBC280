@@ -4,7 +4,7 @@ pageextension 50113 HISpageextension50113 extends "Profile Questionnaire Setup"
     {
         addafter("No. of Contacts")
         {
-            field("HISAudit mandatory"; "Audit mandatory")
+            field("HISAudit mandatory"; Rec."HISAudit mandatory")
             {
             }
         }

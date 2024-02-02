@@ -1,23 +1,6 @@
+#pragma implicitwith disable
 pageextension 50010 HISpageextension50010 extends "Customer Ledger Entries"
 {
-    // #1..24
-    // 
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-08  stw     101          Fields added: - Document Date
-    // 
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS063  2020-03-09  DAKO    KT969        new Field "Last Issued Reminder Level"
-    // 002 HIS085  2020-05-18  DAKO                 new Field Customer Posting Group
-    // 003 HIS152  2020-11-19  DAKO    KT933        New Page Action "Export KWP"
-    // 004 HIS     2022-12-13  DAKO                 New Field "Due Date adjusted"
     layout
     {
         modify("Pmt. Discount Date")
@@ -32,18 +15,18 @@ pageextension 50010 HISpageextension50010 extends "Customer Ledger Entries"
         }
         addafter("On Hold")
         {
-            field("HISLast Issued Reminder Level"; "Last Issued Reminder Level")
+            field("HISLast Issued Reminder Level"; Rec."Last Issued Reminder Level")
             {
                 Description = 'HIS New';
             }
         }
         addafter("OPP Installment Entry")
         {
-            field("HISDocument Date"; "Document Date")
+            field("HISDocument Date"; Rec."Document Date")
             {
                 Description = 'KVS New';
             }
-            field("HISCustomer Posting Group"; "Customer Posting Group")
+            field("HISCustomer Posting Group"; Rec."Customer Posting Group")
             {
                 Description = 'HIS New';
             }
@@ -58,9 +41,11 @@ pageextension 50010 HISpageextension50010 extends "Customer Ledger Entries"
                 Caption = 'Export KWP';
                 Description = 'HIS New';
                 Image = Export;
-                RunObject = Report "Create KWP Export";
+                RunObject = Report "HISCreate KWP Export";
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

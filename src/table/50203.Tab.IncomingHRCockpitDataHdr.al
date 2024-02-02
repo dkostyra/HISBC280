@@ -33,7 +33,7 @@ table 50203 "Incoming HR Cockpit Data Hdr."
         }
         field(12; "Qty. Errors"; Integer)
         {
-            CalcFormula = Count ("Incoming HR Data Error Log" WHERE ("Inc. HR Data Header Entry No." = FIELD ("Entry No.")));
+            CalcFormula = Count("HISIncoming HR Data Error Log" WHERE("Inc. HR Data Header Entry No." = FIELD("Entry No.")));
             Caption = 'Qty. Errors';
             Editable = false;
             FieldClass = FlowField;
@@ -78,7 +78,7 @@ table 50203 "Incoming HR Cockpit Data Hdr."
         UserSetupLoc: Record "User Setup";
     begin
         UserSetupLoc.Get(UserId);
-        UserSetupLoc.TestField("SAP Interface Administrator", true);
+        UserSetupLoc.TestField("HISSAP Interface Administrator", true);
     end;
 }
 

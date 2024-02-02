@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50101 HISpageextension50101 extends "Assembly Order Subform"
 {
     // ---------------------------------------------------------------
@@ -10,15 +11,17 @@ pageextension 50101 HISpageextension50101 extends "Assembly Order Subform"
     {
         addafter("Appl.-from Item Entry")
         {
-            field("HISNet Weight"; "Net Weight")
+            field("HISNet Weight"; Rec."HISNet Weight")
             {
                 Description = 'KVS New';
             }
-            field("HISTotal Weight"; "Total Weight")
+            field("HISTotal Weight"; Rec."HISTotal Weight")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

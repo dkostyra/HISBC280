@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
 {
     // #1..41
@@ -32,62 +33,63 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
     {
         addafter("Buy-from Vendor Name")
         {
-            field("HISPosting Description"; "Posting Description")
+            field("HISPosting Description"; Rec."Posting Description")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Purchaser Code")
         {
-            field("HISPurchase Order Type"; "Purchase Order Type")
+            field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 Description = 'HIS New';
             }
-            field("HISCalc. Order No."; "Calc. Order No.")
+            field("HISCalc. Order No."; Rec."HISCalc. Order No.")
             {
             }
         }
         addafter(Status)
         {
-            field("HISaWF Status Name"; "aWF Status Name")
+            field("HISaWF Status Name"; Rec."HISaWF Status Name")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Payment Discount %")
         {
-            field("HISPmt. Discount Date"; "Pmt. Discount Date")
+            field("HISPmt. Discount Date"; Rec."Pmt. Discount Date")
             {
                 Description = 'HIS New';
             }
         }
         addafter(Amount)
         {
-            field("HISFinish Entry"; HISFinishEntry)
+            field("HISFinish Entry"; Rec.HISFinishEntry)
             {
                 Description = 'KVS New';
             }
         }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-                Visible = true;
-            }
-        }
+        // ToDo : ECM File Plan Integration
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //         Visible = true;
+        //     }
+        // }
     }
 
-    var
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+    // var
+    //     _ECMLoc_: Boolean;
+    //     ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         _ECM_: Boolean;
-        [InDataSet]
+
         FilePlanActive: Boolean;
-        GeneralLib: Codeunit "General Lib";
+        GeneralLib: Codeunit KVSKBAGeneralLib;
 
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
@@ -166,14 +168,16 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

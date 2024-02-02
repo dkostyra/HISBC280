@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50202 "Incoming HR Cockpit Data Card"
 {
     // ---------------------------------------------------------------
@@ -23,11 +24,11 @@ page 50202 "Incoming HR Cockpit Data Card"
         {
             group(Allgemein)
             {
-                field("Entry No."; "Entry No.") { }
-                field(Description; Description) { }
-                field(Status; Status) { }
-                field("Qty. Errors"; "Qty. Errors") { }
-                field("Created on/at"; "Created on/at") { }
+                field("Entry No."; Rec."Entry No.") { }
+                field(Description; Rec.Description) { }
+                field(Status; Rec.Status) { }
+                field("Qty. Errors"; Rec."Qty. Errors") { }
+                field("Created on/at"; Rec."Created on/at") { }
             }
             part(Control50006; "Incoming HR Cockpit Data Subf.")
             {
@@ -48,7 +49,7 @@ page 50202 "Incoming HR Cockpit Data Card"
                 Promoted = true;
                 PromotedCategory = Category4;
                 PromotedIsBig = true;
-                RunObject = Page "Incoming HR Data Error List";
+                RunObject = Page "HISIncoming HR Data Error List";
                 RunPageLink = "Inc. HR Data Header Entry No." = FIELD("Entry No.");
             }
         }
@@ -68,7 +69,7 @@ page 50202 "Incoming HR Cockpit Data Card"
                     IncomingHRCockpitDataLoc: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
                     if Confirm(C_TrasferDataQst, false) then begin
-                        IncomingHRCockpitDataLoc.TransferData("Entry No.");
+                        IncomingHRCockpitDataLoc.TransferData(Rec."Entry No.");
                         CurrPage.Update(false);
                     end;
                 end;
@@ -85,7 +86,7 @@ page 50202 "Incoming HR Cockpit Data Card"
                 var
                     SAPIncomingHRCockpitDataLoc: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
-                    SAPIncomingHRCockpitDataLoc.CheckHRData("Entry No.");
+                    SAPIncomingHRCockpitDataLoc.CheckHRData(Rec."Entry No.");
                     CurrPage.Update(false);
                 end;
             }
@@ -111,4 +112,6 @@ page 50202 "Incoming HR Cockpit Data Card"
     var
         C_TrasferDataQst: Label 'Do you want to transfer the HR Data?';
 }
+
+#pragma implicitwith restore
 

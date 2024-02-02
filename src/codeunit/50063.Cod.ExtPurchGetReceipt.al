@@ -1,9 +1,5 @@
 codeunit 50063 "HISExt. Purch.-Get Receipt"
 {
-    // 001 HIS282  2021-06-15  DAKO  200052119  Transfer "Purchase Order Type"
-    // 002 HIS359  2021-11-15  DAKO  200061357  Transfer "Location Code", "Purchaser Code"
-
-
     trigger OnRun()
     begin
     end;
@@ -29,19 +25,19 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
         PurchSetup.Get;
 
         // Purchase Order Type
-        if PurchaseHeader."Purchase Order Type" = '' then begin
-            PurchaseHeader."Purchase Order Type" := OrderPurchaseHeaderLoc."Purchase Order Type";
+        if PurchaseHeader.KVSKBAPurchaseOrderType = '' then begin
+            PurchaseHeader.KVSKBAPurchaseOrderType := OrderPurchaseHeaderLoc.KVSKBAPurchaseOrderType;
         end else
-            if PurchSetup."Get Rcpt. Lines Order Compare" then
-                if OrderPurchaseHeaderLoc."Purchase Order Type" <> PurchaseHeader."Purchase Order Type" then
-                    if Confirm(UpdateDifferingValueQst, true, OrderPurchaseHeaderLoc.FieldCaption("Purchase Order Type"), OrderPurchaseHeaderLoc."Purchase Order Type", PurchaseHeader."Purchase Order Type") then
-                        PurchaseHeader."Purchase Order Type" := OrderPurchaseHeaderLoc."Purchase Order Type";
+            if PurchSetup."HISGet Rcpt. Lines Order Compare" then
+                if OrderPurchaseHeaderLoc.KVSKBAPurchaseOrderType <> PurchaseHeader.KVSKBAPurchaseOrderType then
+                    if Confirm(UpdateDifferingValueQst, true, OrderPurchaseHeaderLoc.FieldCaption(KVSKBAPurchaseOrderType), OrderPurchaseHeaderLoc.KVSKBAPurchaseOrderType, PurchaseHeader.KVSKBAPurchaseOrderType) then
+                        PurchaseHeader.KVSKBAPurchaseOrderType := OrderPurchaseHeaderLoc.KVSKBAPurchaseOrderType;
 
         // Location Code
         if PurchaseHeader."Location Code" = '' then begin
             PurchaseHeader."Location Code" := OrderPurchaseHeaderLoc."Location Code";
         end else
-            if PurchSetup."Get Rcpt. Lines Order Compare" then
+            if PurchSetup."HISGet Rcpt. Lines Order Compare" then
                 if OrderPurchaseHeaderLoc."Location Code" <> PurchaseHeader."Location Code" then
                     if Confirm(UpdateDifferingValueQst, true, OrderPurchaseHeaderLoc.FieldCaption("Location Code"), OrderPurchaseHeaderLoc."Location Code", PurchaseHeader."Location Code") then
                         PurchaseHeader."Location Code" := OrderPurchaseHeaderLoc."Location Code";
@@ -50,7 +46,7 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
         if PurchaseHeader."Purchaser Code" = '' then begin
             PurchaseHeader."Purchaser Code" := OrderPurchaseHeaderLoc."Purchaser Code";
         end else
-            if PurchSetup."Get Rcpt. Lines Order Compare" then
+            if PurchSetup."HISGet Rcpt. Lines Order Compare" then
                 if OrderPurchaseHeaderLoc."Purchaser Code" <> PurchaseHeader."Purchaser Code" then
                     if Confirm(UpdateDifferingValueQst, true, OrderPurchaseHeaderLoc.FieldCaption("Purchaser Code"), OrderPurchaseHeaderLoc."Purchaser Code", PurchaseHeader."Purchaser Code") then
                         PurchaseHeader."Purchaser Code" := OrderPurchaseHeaderLoc."Purchaser Code";

@@ -13,11 +13,11 @@ codeunit 50076 "HISExt. Purch. Post"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 90, 'OnBeforePostVendorEntry', '', false, false)]
-    local procedure FillRemaingPmtDiscPossibleBeforePostVendorEntry(var GenJnlLine: Record "Gen. Journal Line"; var PurchHeader: Record "Purchase Header"; var TotalPurchLine: Record "Purchase Line"; var TotalPurchLineLCY: Record "Purchase Line"; PreviewMode: Boolean; CommitIsSupressed: Boolean)
+    [EventSubscriber(ObjectType::Codeunit, 826, OnPostLedgerEntryOnBeforeGenJnlPostLine, '', false, false)]
+    local procedure FillRemaingPmtDiscPossibleBeforePostVendorEntry(var GenJnlLine: Record "Gen. Journal Line"; var PurchHeader: Record "Purchase Header"; var TotalPurchLine: Record "Purchase Line"; var TotalPurchLineLCY: Record "Purchase Line"; PreviewMode: Boolean)
     begin
         // HIS087.dako++
-        GenJnlLine."Remaining Pmt. Disc. Possible" := PurchHeader."Remaining Pmt. Disc. Possible";
+        GenJnlLine."HISRemaining Pmt. Disc. Possible" := PurchHeader.HISRemainingPmtDiscPossible;
         // HIS087.dako--
     end;
 
@@ -35,21 +35,21 @@ codeunit 50076 "HISExt. Purch. Post"
     begin
         // HIS.DAKO++
         PurchSetup.Get;
-        if PurchSetup."Post released Documents only" then
+        if PurchSetup."HISPost released Documents only" then
             PurchaseHeader.TestField(Status, PurchaseHeader.Status::Released);
-        if PurchSetup."Check Dimension on Post" <> '' then begin
-            if PurchSetup."Check Dim. Gen. Post. G Filter" <> '' then begin
+        if PurchSetup."HISCheck Dimension on Post" <> '' then begin
+            if PurchSetup."HISCheck Dim. Gen. Post. G Filter" <> '' then begin
                 lPurchHeader.SetRange("Document Type", PurchaseHeader."Document Type");
                 lPurchHeader.SetRange("No.", PurchaseHeader."No.");
-                if PurchSetup."Check Dim. Gen. Post. G Filter" <> '' then
-                    lPurchHeader.SetFilter("Gen. Bus. Posting Group", PurchSetup."Check Dim. Gen. Post. G Filter");
+                if PurchSetup."HISCheck Dim. Gen. Post. G Filter" <> '' then
+                    lPurchHeader.SetFilter("Gen. Bus. Posting Group", PurchSetup."HISCheck Dim. Gen. Post. G Filter");
                 if not lPurchHeader.FindFirst then
                     exit;
             end;
 
             DimSetEntry.Reset;
             DimSetEntry.SetRange("Dimension Set ID", PurchaseHeader."Dimension Set ID");
-            DimSetEntry.SetRange("Dimension Code", PurchSetup."Check Dimension on Post");
+            DimSetEntry.SetRange("Dimension Code", PurchSetup."HISCheck Dimension on Post");
             if not DimSetEntry.FindFirst then begin
                 bHasIC := false;
                 DimValue := '';
@@ -66,20 +66,20 @@ codeunit 50076 "HISExt. Purch. Post"
                 repeat
                     DimSetEntry.Reset;
                     DimSetEntry.SetRange("Dimension Set ID", PurchLine."Dimension Set ID");
-                    DimSetEntry.SetRange("Dimension Code", PurchSetup."Check Dimension on Post");
+                    DimSetEntry.SetRange("Dimension Code", PurchSetup."HISCheck Dimension on Post");
                     if bHasIC then begin
                         if not DimSetEntry.FindFirst then begin
-                            Error(ErrDimNotExists, PurchSetup."Check Dimension on Post", DimValue, PurchLine."Line No.");
+                            Error(ErrDimNotExists, PurchSetup."HISCheck Dimension on Post", DimValue, PurchLine."Line No.");
                             // Zeile besitzt keine IC Dimension
                         end else begin
                             DimSetEntry.SetRange("Dimension Value Code", DimValue);
                             if not DimSetEntry.FindFirst then
-                                Error(ErrDimNotExists, PurchSetup."Check Dimension on Post", DimValue, PurchLine."Line No.");
+                                Error(ErrDimNotExists, PurchSetup."HISCheck Dimension on Post", DimValue, PurchLine."Line No.");
                             // Zeile besitzt falsche IC Dimension
                         end;
                     end else begin
                         if DimSetEntry.FindFirst then
-                            Error(ErrDimExists, PurchSetup."Check Dimension on Post", DimValue, PurchLine."Line No.");
+                            Error(ErrDimExists, PurchSetup."HISCheck Dimension on Post", DimValue, PurchLine."Line No.");
                         // Kopf besitzt keine IC Dimension, Zeile aber schon
                     end;
                 until PurchLine.Next = 0;

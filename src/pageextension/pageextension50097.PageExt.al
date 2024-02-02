@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50097 HISpageextension50097 extends "Chart of Accounts (G/L)"
 {
     // ---------------------------------------------------------------
@@ -10,7 +11,7 @@ pageextension 50097 HISpageextension50097 extends "Chart of Accounts (G/L)"
     {
         addafter("Consol. Credit Acc.")
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS New';
                 Visible = false;
@@ -18,4 +19,6 @@ pageextension 50097 HISpageextension50097 extends "Chart of Accounts (G/L)"
         }
     }
 }
+
+#pragma implicitwith restore
 

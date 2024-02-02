@@ -19,7 +19,7 @@ tableextension 50098 HIStableextension50098 extends "Inventory Posting Setup"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Consumption Account No.", false, false);
+                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("HISConsumption Account No.", false, false);
                 // STOP KVS001.stw
             end;
         }
@@ -32,7 +32,7 @@ tableextension 50098 HIStableextension50098 extends "Inventory Posting Setup"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("AccNo Change f. Semifin. Goods", false, false);
+                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("HISAccNo Change f. Semifin. Goods", false, false);
                 // STOP KVS001.stw
             end;
         }
@@ -45,7 +45,7 @@ tableextension 50098 HIStableextension50098 extends "Inventory Posting Setup"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("AccNo Change f. Finished Goods", false, false);
+                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("HISAccNo Change f. Finished Goods", false, false);
                 // STOP KVS001.stw
             end;
         }
@@ -58,7 +58,7 @@ tableextension 50098 HIStableextension50098 extends "Inventory Posting Setup"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Mfg. Overhead Account No.", false, false);
+                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("HISMfg. Overhead Account No.", false, false);
                 // STOP KVS001.stw
             end;
         }

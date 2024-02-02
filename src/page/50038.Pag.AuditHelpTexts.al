@@ -10,7 +10,7 @@ page 50038 "HISAudit Help Texts"
     Caption = 'Audit Help Text';
     Editable = false;
     PageType = List;
-    SourceTable = "Audit Code";
+    SourceTable = "HISAudit Code";
 
     layout
     {

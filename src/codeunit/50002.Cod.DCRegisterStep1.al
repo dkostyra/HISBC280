@@ -43,7 +43,7 @@ codeunit 59999 "HISDC Register Step1"
         PurchInvHeaderLoc: Record "Purch. Inv. Header";
         PurchCrMemoHeaderLoc: Record "Purch. Cr. Memo Hdr.";
         CDCDocumentCategoryLoc: Record "CDC Document Category";
-        EcmBridgeLoc: Codeunit ECMBridge;
+        EcmBridgeLoc: Codeunit HISECMBridge;
         ReturnParamLoc: Text;
         [RunOnClient]
         ArchiveLoc: DotNet IndexArchivingSilent;
@@ -127,7 +127,7 @@ codeunit 59999 "HISDC Register Step1"
         FieldRefLoc: FieldRef;
         DocNoLoc: Code[20];
         PurchaseLineLoc: Record "Purchase Line";
-        AdvancePlanningEntryLoc: Record "Advance Planning Entry";
+        AdvancePlanningEntryLoc: Record "KVSADVAdvance Planning Entry";
     begin
         ECMBridgeSetup.Get;
         if ECMBridgeSetup.FieldMapAdvPlanInvoice = 0 then
@@ -157,7 +157,7 @@ codeunit 59999 "HISDC Register Step1"
         FieldRefLoc: FieldRef;
         DocNoLoc: Code[20];
         PurchaseLineLoc: Record "Purch. Inv. Line";
-        AdvancePlanningEntryLoc: Record "Advance Planning Entry";
+        AdvancePlanningEntryLoc: Record "KVSADVAdvance Planning Entry";
         FieldMapNoLoc: Integer;
         ParametersLoc: Text;
         SessionManagementLoc: Codeunit "ECMBridge Session Management";
@@ -165,7 +165,7 @@ codeunit 59999 "HISDC Register Step1"
         IndexArchivingLoc: DotNet IndexArchiving;
         FileNameLoc: DotNet String;
         DmsIdLoc: Text;
-        ECMBridgeLoc: Codeunit ECMBridge;
+        ECMBridgeLoc: Codeunit HISECMBridge;
         SessionLoc: Text;
     begin
         //Arbeitspaketcodes ermitteln und global hinterlegen für FM Function

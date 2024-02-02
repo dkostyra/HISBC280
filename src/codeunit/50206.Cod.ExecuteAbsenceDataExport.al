@@ -61,7 +61,7 @@ codeunit 50206 "HISExecute Absence Data Export"
 
         UserSetupLoc.Get(UserId);
         if not UserSetupLoc."SAP Interface Administrator" then begin
-            UserSetupLoc.TestField("SAP Interface Administrator", true);
+            UserSetupLoc.TestField("HISSAP Interface Administrator", true);
             exit(false);
         end;
 

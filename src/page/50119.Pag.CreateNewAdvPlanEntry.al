@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50119 HISCreateNewAdvPlanEntry
 {
     // ---------------------------------------------------------------
@@ -9,7 +10,7 @@ page 50119 HISCreateNewAdvPlanEntry
 
     Caption = 'Create new Advance Planning Entry';
     PageType = StandardDialog;
-    SourceTable = "Advance Planning Entry";
+    SourceTable = "HISAdvance Planning Entry";
     SourceTableTemporary = true;
 
     layout
@@ -29,12 +30,12 @@ page 50119 HISCreateNewAdvPlanEntry
 
                     trigger OnValidate()
                     begin
-                        if "Percent of Amount" <> 0 then
-                            Validate("Percent of Amount")
+                        if Rec."Percent of Amount" <> 0 then
+                            Rec.Validate("Percent of Amount")
                         else
-                            Validate("Adv. Amount");
+                            Rec.Validate("Adv. Amount");
 
-                        Validate("Date of Invoice");
+                        Rec.Validate("Date of Invoice");
                     end;
                 }
                 field(OrderBaseAmount; OrderBaseAmount)
@@ -48,21 +49,21 @@ page 50119 HISCreateNewAdvPlanEntry
             {
                 Caption = 'Data for new Advance Planning Entry';
                 Editable = OrderNo <> '';
-                field("Date of Invoice"; "Date of Invoice")
+                field("Date of Invoice"; Rec."Date of Invoice")
                 {
                     ShowMandatory = true;
                 }
-                field("Percent of Amount"; "Percent of Amount")
+                field("Percent of Amount"; Rec."Percent of Amount")
                 {
                     ShowMandatory = true;
                 }
-                field("Adv. Amount"; "Adv. Amount")
+                field("Adv. Amount"; Rec."Adv. Amount")
                 {
                     ShowMandatory = true;
                 }
-                field(Description; Description) { }
-                field("Description 2"; "Description 2") { }
-                field("Job No."; "Job No.") { }
+                field(Description; Rec.Description) { }
+                field("Description 2"; Rec."Description 2") { }
+                field("Job No."; Rec."Job No.") { }
             }
         }
     }
@@ -90,8 +91,8 @@ page 50119 HISCreateNewAdvPlanEntry
         if CloseAction in [ACTION::LookupOK, ACTION::OK, ACTION::Yes] then begin
             if OrderNo = '' then
                 Error(OrderNoMissingErr);
-            TestField("Date of Invoice");
-            TestField("Adv. Amount");
+            Rec.TestField("Date of Invoice");
+            Rec.TestField("Adv. Amount");
         end;
 
         exit(true);
@@ -109,9 +110,9 @@ page 50119 HISCreateNewAdvPlanEntry
     var
         PurchaseHeader: Record "Purchase Header";
     begin
-        Init;
-        "Source Type" := "Source Type"::Purchase;
-        "Source Account No." := NewVendorNo;
+        Rec.Init;
+        Rec."Source Type" := Rec."Source Type"::Purchase;
+        Rec."Source Account No." := NewVendorNo;
 
         if NewOrderNo <> '' then
             if PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, NewOrderNo) then begin
@@ -119,20 +120,22 @@ page 50119 HISCreateNewAdvPlanEntry
                 OrderNoIsFixed := true;
             end;
 
-        Insert(false);
+        Rec.Insert(false);
 
         if NewInvoiceDate <> 0D then
-            Validate("Date of Invoice", NewInvoiceDate);
+            Rec.Validate("Date of Invoice", NewInvoiceDate);
 
         if NewAmount <> 0 then
-            "Adv. Amount" := NewAmount;
+            Rec."Adv. Amount" := NewAmount;
 
         if NewDescription <> '' then
-            Validate(Description, NewDescription);
+            Rec.Validate(Description, NewDescription);
 
-        Modify(false);
+        Rec.Modify(false);
 
         ShowNewEntryRequiredMessage := NewShowNewEntryRequiredMessage;
     end;
 }
+
+#pragma implicitwith restore
 

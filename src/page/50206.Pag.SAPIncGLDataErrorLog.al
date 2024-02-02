@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50206 "HISSAP Inc. G/L Data Error Log"
 {
     // ---------------------------------------------------------------
@@ -13,7 +14,7 @@ page 50206 "HISSAP Inc. G/L Data Error Log"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = List;
-    SourceTable = "SAP Inc. G/L Data Error Log";
+    SourceTable = "HISSAP Inc. G/L Data Error Log";
 
     layout
     {
@@ -21,10 +22,10 @@ page 50206 "HISSAP Inc. G/L Data Error Log"
         {
             repeater(Group)
             {
-                field("G/L Data Transaction No."; "G/L Data Transaction No.") { }
-                field("G/L Data Line No."; "G/L Data Line No.") { }
-                field("Line No."; "Line No.") { }
-                field(Description; Description) { }
+                field("G/L Data Transaction No."; Rec."G/L Data Transaction No.") { }
+                field("G/L Data Line No."; Rec."G/L Data Line No.") { }
+                field("Line No."; Rec."Line No.") { }
+                field(Description; Rec.Description) { }
             }
         }
     }
@@ -33,4 +34,6 @@ page 50206 "HISSAP Inc. G/L Data Error Log"
     {
     }
 }
+
+#pragma implicitwith restore
 

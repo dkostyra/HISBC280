@@ -17,128 +17,129 @@ pageextension 50051 HISpageextension50051 extends "Posted Sales Credit Memo"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2023-11-07  DAKO                 New Field "Company Location Code"
+
+    // ToDo : ECM File Plan integration, HitListByPart
     layout
     {
-        addafter("Do not Find Best Price")
+        addafter("Shipment Method")
         {
-            field("HISCompany Location Code"; "Company Location Code")
+            field("HISCompany Location Code"; Rec."HISCompany Location Code")
             {
             }
         }
-        addafter("Shipping and Billing")
-        {
-            part(QueryPart; HitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // addafter("Shipping and Billing")
+        // {
+        //     part(QueryPart; HISHitlistByPart)
+        //     {
+        //         Caption = 'DMS-Documents';
+        //         Description = 'ECM';
+        //         Visible = false;
+        //     }
+        // }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+    //ECMManagementLoc: Codeunit "ECM Management";
 
     var
         _ECM_: Integer;
-        [InDataSet]
         FilePlanActive: Boolean;
-        [InDataSet]
+
         QueryActive: Boolean;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-        //trigger OnAfterGetRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        DocExchStatusStyle := GetDocExchStatusStyle;
-        SalesCorrectiveCrMemoExists := CancelledDocument.FindSalesCorrectiveCrMemo("No.");
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        DocExchStatusStyle := GetDocExchStatusStyle;
-        SalesCorrectiveCrMemoExists := CancelledDocument.FindSalesCorrectiveCrMemo("No.");
+    //trigger OnAfterGetRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    DocExchStatusStyle := GetDocExchStatusStyle;
+    SalesCorrectiveCrMemoExists := CancelledDocument.FindSalesCorrectiveCrMemo("No.");
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    DocExchStatusStyle := GetDocExchStatusStyle;
+    SalesCorrectiveCrMemoExists := CancelledDocument.FindSalesCorrectiveCrMemo("No.");
 
-        // START ECM001.stw
-        if FilePlanActive then
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-        if QueryActive then
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnNextRecord".
-
-        //trigger OnNextRecord()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        // START ECM001.stw
-        Next(Steps);
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        if QueryActive then begin
-          CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-          CurrPage.QueryPart.PAGE.QueryAction();
-        end;
-        exit(Steps);
-        // STOP ECM001.stw
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+    if QueryActive then
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnNextRecord".
 
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    //trigger OnNextRecord()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    // START ECM001.stw
+    Next(Steps);
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    if QueryActive then begin
+      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+      CurrPage.QueryPart.PAGE.QueryAction();
+    end;
+    exit(Steps);
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetSecurityFilterOnRespCenter;
-        IsOfficeAddin := OfficeMgt.IsAvailable;
-        IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
-        #4..9
-        SetRange("Advance Document Type","Advance Document Type"::" ");
-        FilterGroup(0);
-        // stop az01.mz
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..12
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Cr.Memo Header",2);
-        QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Cr.Memo Header",1);
-        // STOP ECM001.stw
-        */
-        //end;
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    SetSecurityFilterOnRespCenter;
+    IsOfficeAddin := OfficeMgt.IsAvailable;
+    IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
+    #4..9
+    SetRange("Advance Document Type","Advance Document Type"::" ");
+    FilterGroup(0);
+    // stop az01.mz
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..12
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Cr.Memo Header",2);
+    QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Cr.Memo Header",1);
+    // STOP ECM001.stw
+    */
+    //end;
 }
 

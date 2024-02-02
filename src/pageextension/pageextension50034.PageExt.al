@@ -10,7 +10,7 @@ pageextension 50034 HISpageextension50034 extends "Resource Groups"
     {
         addafter(Name)
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS New';
                 Visible = false;

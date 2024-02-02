@@ -1,14 +1,7 @@
 page 50053 "HISEquipment Spare Parts"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     PageType = List;
-    SourceTable = "Equipment Spare Part";
+    SourceTable = "HISEquipment Spare Part";
     SourceTableView = SORTING("Equipment No.", Code)
                       WHERE("Equipment No." = CONST(0));
 
@@ -18,8 +11,8 @@ page 50053 "HISEquipment Spare Parts"
         {
             repeater(Group)
             {
-                field("Code"; Code) { }
-                field(Description; Description) { }
+                field(Code; Rec.Code) { }
+                field(Description; Rec.Description) { }
             }
         }
     }

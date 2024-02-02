@@ -1,4 +1,4 @@
-pageextension 50239 HISpageextension50239 extends "HR Cockpit"
+pageextension 50239 HISpageextension50239 extends "KVSPSAHR Cockpit"
 {
     // #1..13
     // 
@@ -12,7 +12,7 @@ pageextension 50239 HISpageextension50239 extends "HR Cockpit"
     {
         addafter("Employee Creation UserID")
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS New';
                 Visible = false;

@@ -317,11 +317,11 @@ tableextension 50278 HIStableextension50278 extends "CRK Account"
         #2..14
         */
         //end;
-        field(750; HISPeriodendFormula; DateFormula)
-        {
-            Caption = 'Periodend';
-            InitValue = '1M';
-        }
+        // field(750; HISPeriodendFormula; DateFormula)
+        // {
+        //     Caption = 'Periodend';
+        //     InitValue = '1M';
+        // }
         field(95000; HISBarcode; Text[30])
         {
             Caption = 'Bar Code';
@@ -456,45 +456,45 @@ tableextension 50278 HIStableextension50278 extends "CRK Account"
     #1..4
     */
     //end;
+    // ToDo : ECMBridge Barcode
+    // procedure ShowEmailText()
+    // begin
+    //     AccountHooks.ShowEmailText(Rec);
+    // end;
 
-    procedure ShowEmailText()
-    begin
-        AccountHooks.ShowEmailText(Rec);
-    end;
+    // local procedure _ECMF_()
+    // begin
+    // end;
 
-    local procedure _ECMF_()
-    begin
-    end;
+    // local procedure CreateBarCode()
+    // var
+    //     _ECM_: Integer;
+    //     CreateNoSeriesBarcodeLoc: Boolean;
+    //     ECMBridgeSetupLoc: Record "ECMBridge Setup";
+    //     LicPermissionLoc: Record "License Permission";
+    // begin
+    //     // START KVS001.stw
+    //     CreateNoSeriesBarcodeLoc := true;
+    //     LicPermissionLoc.Get(LicPermissionLoc."Object Type"::Codeunit, CODEUNIT::ECMBridge);
+    //     if LicPermissionLoc."Execute Permission" = LicPermissionLoc."Execute Permission"::Yes then begin
+    //         if not ECMBridgeSetupLoc.Get or ECMBridgeSetupLoc."Archiving Active" = false then begin
+    //             CreateNoSeriesBarcodeLoc := false;
+    //         end else begin
+    //             if ECMBridgeSetupLoc."Barcode Travel Document" = '' then begin
+    //                 Message(C_PSA001, ECMBridgeSetupLoc.TableCaption);
+    //                 CreateNoSeriesBarcodeLoc := false;
+    //             end;
+    //         end;
+    //     end else
+    //         CreateNoSeriesBarcodeLoc := false;
 
-    local procedure CreateBarCode()
-    var
-        _ECM_: Integer;
-        CreateNoSeriesBarcodeLoc: Boolean;
-        ECMBridgeSetupLoc: Record "ECMBridge Setup";
-        LicPermissionLoc: Record "License Permission";
-    begin
-        // START KVS001.stw
-        CreateNoSeriesBarcodeLoc := true;
-        LicPermissionLoc.Get(LicPermissionLoc."Object Type"::Codeunit, CODEUNIT::ECMBridge);
-        if LicPermissionLoc."Execute Permission" = LicPermissionLoc."Execute Permission"::Yes then begin
-            if not ECMBridgeSetupLoc.Get or ECMBridgeSetupLoc."Archiving Active" = false then begin
-                CreateNoSeriesBarcodeLoc := false;
-            end else begin
-                if ECMBridgeSetupLoc."Barcode Travel Document" = '' then begin
-                    Message(C_PSA001, ECMBridgeSetupLoc.TableCaption);
-                    CreateNoSeriesBarcodeLoc := false;
-                end;
-            end;
-        end else
-            CreateNoSeriesBarcodeLoc := false;
-
-        if CreateNoSeriesBarcodeLoc then begin
-            Barcode := Format(NoSerSetup.GetNextNo(ECMBridgeSetupLoc."Barcode Travel Document", Today, true));
-        end else begin
-            Barcode := '';
-        end;
-        // STOP KVS001.stw
-    end;
+    //     if CreateNoSeriesBarcodeLoc then begin
+    //         HISBarcode := Format(NoSerSetup.GetNextNo(ECMBridgeSetupLoc."Barcode Travel Document", Today, true));
+    //     end else begin
+    //         HISBarcode := '';
+    //     end;
+    //     // STOP KVS001.stw
+    // end;
 
 
     //Unsupported feature: Property Modification (Id) on "Days(Variable 1006)".

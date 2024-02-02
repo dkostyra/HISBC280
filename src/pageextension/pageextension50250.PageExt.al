@@ -1,4 +1,4 @@
-pageextension 50250 HISpageextension50250 extends "Job Evaluation Entries"
+pageextension 50250 HISpageextension50250 extends "KVSPSAJob Evaluation Entries"
 {
     // #1..22
     // 
@@ -17,16 +17,16 @@ pageextension 50250 HISpageextension50250 extends "Job Evaluation Entries"
     // 001 HIS104  2020-08-25  DAKO    100057732    New Field "Responsibility Center"
     layout
     {
-        addafter("No.")
+        addafter(No)
         {
-            field("HISG/L Integration"; "G/L Integration")
+            field("HISG/L Integration"; Rec."G/L Integration")
             {
                 Description = 'KVS New';
             }
         }
-        addafter("Job No.")
+        addafter(JobNo)
         {
-            field("HISResponsibility Center"; "Responsibility Center")
+            field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
                 Description = 'HIS New';
             }

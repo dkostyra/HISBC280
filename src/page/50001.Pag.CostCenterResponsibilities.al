@@ -14,7 +14,7 @@ page 50001 "Cost Center Responsibilities"
 
     Caption = 'Cost Center Responsibilities';
     PageType = List;
-    SourceTable = "Cost Center Responsibility";
+    SourceTable = "HISCost Center Responsibility";
 
     layout
     {

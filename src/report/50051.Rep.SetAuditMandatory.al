@@ -11,7 +11,7 @@ report 50051 "HISSet Audit Mandatory"
     {
         dataitem("Purchase Header"; "Purchase Header")
         {
-            DataItemTableView = SORTING("Document Type", "No.") ORDER(Ascending) WHERE("Document Type" = CONST(Invoice), HISFinishEntry = CONST(true), "Audit mandatory" = CONST(false), "aWF - Project No." = FILTER(<> ''));
+            DataItemTableView = SORTING("Document Type", "No.") ORDER(Ascending) WHERE("Document Type" = CONST(Invoice), HISFinishEntry = CONST(true), "HISAudit mandatory" = CONST(false), "HISaWF - Project No." = FILTER(<> ''));
 
             trigger OnAfterGetRecord()
             var
@@ -34,21 +34,21 @@ report 50051 "HISSet Audit Mandatory"
                 if AuditSeq."Audit Period" <> AuditSeq."Audit Period"::Always then begin
                     AuditHeader.SetRange("Audit Type", AuditHeader."Audit Type"::Vendor);
                     AuditHeader.SetRange("Audit Reference", "Buy-from Vendor No.");
-                    if "aWF - Project No." <> '' then
-                        if rJob.Get("aWF - Project No.") then
+                    if "HISaWF - Project No." <> '' then
+                        if rJob.Get("HISaWF - Project No.") then
                             if rJob."Person Responsible" <> '' then
                                 AuditHeader.SetRange("Responsible Resource No.", rJob."Person Responsible");
                     AuditHeader.SetFilter(Date, '%1..', dDateBegin);
                     if not AuditHeader.FindFirst then begin
                         if Amount >= AuditSeq."Min. Net Amount" then begin
-                            Validate("Audit mandatory", true);
+                            Validate("HISAudit mandatory", true);
                             Modify;
                             HISMgt.CreateAudit(1, "Buy-from Vendor No.", 2, "No.", AuditSeq."Audit Type Code");
                         end;
                     end;
                 end else begin
                     if Amount >= AuditSeq."Min. Net Amount" then begin
-                        Validate("Audit mandatory", true);
+                        Validate("HISAudit mandatory", true);
                         Modify;
                         HISMgt.CreateAudit(1, "Buy-from Vendor No.", 2, "No.", AuditSeq."Audit Type Code");
                     end;
@@ -83,7 +83,7 @@ report 50051 "HISSet Audit Mandatory"
         AuditHeader: Record "HISAudit Header";
         HISMgt: Codeunit "HIS Management";
 
-    local procedure CalculateBeginDate(prAuditSeq: Record "Audit Sequence Setup"): Date
+    local procedure CalculateBeginDate(prAuditSeq: Record "HISAudit Sequence Setup"): Date
     var
         dDateBegin: Date;
         rCalendar: Record Date;

@@ -30,25 +30,25 @@ codeunit 50610 "HISJob Reporting Subscribers"
             end;
 
             case Type of
-                Type::"Account (G/L)":
+                Type::"G/L Account":
                     begin
                         GLAccountLoc.Get("No.");
-                        "Effort Type Code" := GLAccountLoc."Effort Type Code";
+                        "HISEffort Type Code" := GLAccountLoc."HISEffort Type Code";
                     end;
                 Type::"Group (Resource)":
                     begin
                         ResourceGroupLoc.Get("No.");
-                        "Effort Type Code" := ResourceGroupLoc."Effort Type Code";
+                        "HISEffort Type Code" := ResourceGroupLoc."HISEffort Type Code";
                     end;
                 Type::Item:
                     begin
                         ItemLoc.Get("No.");
-                        "Effort Type Code" := ItemLoc."Effort Type Code";
+                        "HISEffort Type Code" := ItemLoc."HISEffort Type Code";
                     end;
                 Type::Resource:
                     begin
                         ResourceLoc.Get("No.");
-                        "Effort Type Code" := ResourceLoc."Effort Type Code";
+                        "HISEffort Type Code" := ResourceLoc."HISEffort Type Code";
                     end;
                 else
                     FieldError(Type);
@@ -57,7 +57,7 @@ codeunit 50610 "HISJob Reporting Subscribers"
     end;
 
     [EventSubscriber(ObjectType::Table, 5025886, 'OnAfterValidateEvent', 'No.', false, false)]
-    local procedure FillEffortTypeInBudgetLineTemplateAfterValidateNo(var Rec: Record "PSA Job Budget Line Template"; var xRec: Record "PSA Job Budget Line Template"; CurrFieldNo: Integer)
+    local procedure FillEffortTypeInBudgetLineTemplateAfterValidateNo(var Rec: Record "KVSPSA Job BudgetLine Template"; var xRec: Record "KVSPSA Job BudgetLine Template"; CurrFieldNo: Integer)
     var
         GLAccountLoc: Record "G/L Account";
         ResourceGroupLoc: Record "Resource Group";
@@ -70,25 +70,25 @@ codeunit 50610 "HISJob Reporting Subscribers"
             end;
 
             case Type of
-                Type::"Account (G/L)":
+                Type::"G/L Account":
                     begin
                         GLAccountLoc.Get("No.");
-                        "Effort Type Code" := GLAccountLoc."Effort Type Code";
+                        "HISEffort Type Code" := GLAccountLoc."HISEffort Type Code";
                     end;
                 Type::"Group (Resource)":
                     begin
                         ResourceGroupLoc.Get("No.");
-                        "Effort Type Code" := ResourceGroupLoc."Effort Type Code";
+                        "HISEffort Type Code" := ResourceGroupLoc."HISEffort Type Code";
                     end;
                 Type::Item:
                     begin
                         ItemLoc.Get("No.");
-                        "Effort Type Code" := ItemLoc."Effort Type Code";
+                        "HISEffort Type Code" := ItemLoc."HISEffort Type Code";
                     end;
                 Type::Resource:
                     begin
                         ResourceLoc.Get("No.");
-                        "Effort Type Code" := ResourceLoc."Effort Type Code";
+                        "HISEffort Type Code" := ResourceLoc."HISEffort Type Code";
                     end;
                 else
                     FieldError(Type);
@@ -99,7 +99,7 @@ codeunit 50610 "HISJob Reporting Subscribers"
     [EventSubscriber(ObjectType::Table, 5026264, 'OnAfterValidateEvent', 'No.', false, false)]
     local procedure FillEffortRangeInPSPLineAfterValidateNo(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     var
-        WorkPackageLoc: Record "Work Package";
+        WorkPackageLoc: Record "KVSPSAWork Package";
     begin
         with Rec do begin
             if ("No." = '') or
@@ -108,23 +108,23 @@ codeunit 50610 "HISJob Reporting Subscribers"
                 exit;
             end;
             WorkPackageLoc.Get("No.");
-            "Effort Range Code" := WorkPackageLoc."Effort Range Code";
+            "HISEffort Range Code" := WorkPackageLoc."HISEffort Range Code";
         end;
     end;
 
-    [EventSubscriber(ObjectType::Page, 88, 'OnAfterActionEvent', 'JobReporting', false, false)]
+    [EventSubscriber(ObjectType::Page, 88, 'OnAfterActionEvent', 'HISJobReporting', false, false)]
     local procedure PrintJobReportingFromPageJobCard(var Rec: Record Job)
     begin
         PrintJobReporting(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Page, 89, 'OnAfterActionEvent', 'JobReporting', false, false)]
+    [EventSubscriber(ObjectType::Page, 89, 'OnAfterActionEvent', 'HISJobReporting', false, false)]
     local procedure PrintJobReportingFromPageJobList(var Rec: Record Job)
     begin
         PrintJobReporting(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Page, 5026056, 'OnAfterActionEvent', 'JobReporting', false, false)]
+    [EventSubscriber(ObjectType::Page, 5026056, 'OnAfterActionEvent', 'HISJobReporting', false, false)]
     local procedure PrintJobReportingFromPagePSPLinesWithBudget(var Rec: Record KVSPSAJobPSPLine)
     var
         JobLoc: Record Job;
@@ -134,8 +134,8 @@ codeunit 50610 "HISJob Reporting Subscribers"
         PrintJobReporting(JobLoc);
     end;
 
-    [EventSubscriber(ObjectType::Page, 5026270, 'OnAfterActionEvent', 'JobReporting', false, false)]
-    local procedure PrintJobReportingFromPagePSAJobPSPHeader(var Rec: Record "PSA Job PSP-Header")
+    [EventSubscriber(ObjectType::Page, 5026270, 'OnAfterActionEvent', 'HISJobReporting', false, false)]
+    local procedure PrintJobReportingFromPagePSAJobPSPHeader(var Rec: Record KVSPSAJobPSPHeader)
     var
         JobLoc: Record Job;
     begin
@@ -144,8 +144,8 @@ codeunit 50610 "HISJob Reporting Subscribers"
         PrintJobReporting(JobLoc);
     end;
 
-    [EventSubscriber(ObjectType::Page, 5026100, 'OnAfterActionEvent', 'JobReporting', false, false)]
-    local procedure PrintJobReportingFromPageJobForecastCard(var Rec: Record "Job Forecast Header")
+    [EventSubscriber(ObjectType::Page, 5026100, 'OnAfterActionEvent', 'HISJobReporting', false, false)]
+    local procedure PrintJobReportingFromPageJobForecastCard(var Rec: Record "KVSPSAJob Forecast Header")
     var
         JobLoc: Record Job;
     begin
@@ -154,8 +154,8 @@ codeunit 50610 "HISJob Reporting Subscribers"
         PrintJobReporting(JobLoc);
     end;
 
-    [EventSubscriber(ObjectType::Page, 5026102, 'OnAfterActionEvent', 'JobReporting', false, false)]
-    local procedure PrintJobReportingFromPageJobForecastList(var Rec: Record "Job Forecast Header")
+    [EventSubscriber(ObjectType::Page, 5026102, 'OnAfterActionEvent', 'HISJobReporting', false, false)]
+    local procedure PrintJobReportingFromPageJobForecastList(var Rec: Record "KVSPSAJob Forecast Header")
     var
         JobLoc: Record Job;
     begin
@@ -170,16 +170,16 @@ codeunit 50610 "HISJob Reporting Subscribers"
     begin
         JobLoc := JobVar;
         JobLoc.SetRecFilter;
-        REPORT.Run(REPORT::"Job Reporting", true, true, JobLoc);
+        REPORT.Run(REPORT::"HISJob Reporting", true, true, JobLoc);
     end;
 
-    [EventSubscriber(ObjectType::Page, 88, 'OnAfterActionEvent', 'DirectoryContrMgt', false, false)]
+    [EventSubscriber(ObjectType::Page, 88, 'OnAfterActionEvent', 'HISDirectoryContrMgt', false, false)]
     local procedure PrintDirectoryConstrMgtFromPageJobCard(var Rec: Record Job)
     begin
         PrintDirectoryConstrMgt(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Page, 89, 'OnAfterActionEvent', 'DirectoryContrMgt', false, false)]
+    [EventSubscriber(ObjectType::Page, 89, 'OnAfterActionEvent', 'HISDirectoryContrMgt', false, false)]
     local procedure PrintDirectoryConstrMgtFromPageJobList(var Rec: Record Job)
     begin
         PrintDirectoryConstrMgt(Rec);
@@ -193,13 +193,13 @@ codeunit 50610 "HISJob Reporting Subscribers"
         REPORT.Run(REPORT::"Directory Folder Constr. Mgt.", true, true, JobLoc);
     end;
 
-    [EventSubscriber(ObjectType::Page, 88, 'OnAfterActionEvent', 'ProjectLabelConstr', false, false)]
+    [EventSubscriber(ObjectType::Page, 88, 'OnAfterActionEvent', 'HISProjectLabelConstr', false, false)]
     local procedure PrintProjectLblConstrFolderFromPageJobCard(var Rec: Record Job)
     begin
         PrintProjectLblConstrFolder(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Page, 89, 'OnAfterActionEvent', 'ProjectLabelConstr', false, false)]
+    [EventSubscriber(ObjectType::Page, 89, 'OnAfterActionEvent', 'HISProjectLabelConstr', false, false)]
     local procedure PrintProjectLblConstrFolderFromPageJobList(var Rec: Record Job)
     begin
         PrintProjectLblConstrFolder(Rec);

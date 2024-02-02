@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50099 HISpageextension50099 extends "Job Queue Category List"
 {
     // ---------------------------------------------------------------
@@ -10,15 +11,17 @@ pageextension 50099 HISpageextension50099 extends "Job Queue Category List"
     {
         addafter(Description)
         {
-            field(HISMonitoring; Monitoring)
+            field(HISMonitoring; Rec.HISMonitoring)
             {
                 Description = 'HIS New';
             }
-            field("HISSend Alert to E-Mail"; "Send Alert to E-Mail")
+            field("HISSend Alert to E-Mail"; Rec."HISSend Alert to E-Mail")
             {
                 Description = 'HIS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

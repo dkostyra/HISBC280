@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50650 HISpageextension50650 extends "CDC Purch. Match Subpage"
 {
     // ---------------------------------------------------------------
@@ -19,7 +20,7 @@ pageextension 50650 HISpageextension50650 extends "CDC Purch. Match Subpage"
     {
         addafter("Document No.")
         {
-            field("HISLine No."; "Line No.")
+            field("HISLine No."; Rec."Line No.")
             {
                 Description = 'HIS New';
                 Editable = false;
@@ -28,25 +29,27 @@ pageextension 50650 HISpageextension50650 extends "CDC Purch. Match Subpage"
         }
         addafter("Outstanding Quantity")
         {
-            field(HISQuantity; Quantity)
+            field(HISQuantity; Rec.Quantity)
             {
                 BlankZero = true;
                 Editable = false;
                 Style = Strong;
                 StyleExpr = IsStrong;
             }
-            field("HISVendor Item No."; "Vendor Item No.")
+            field("HISVendor Item No."; Rec."Vendor Item No.")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Job No.")
         {
-            field("HISWork Package Code"; "Work Package Code")
+            field("HISWork Package Code"; Rec."KVSPSAWork Package Code")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

@@ -19,7 +19,7 @@ tableextension 50122 HIStableextension50122 extends "Post. Phys. Invt. Order Hea
         }
         field(50003; "HISResponsible Resource Name"; Text[100])
         {
-            CalcFormula = Lookup (Resource.Name WHERE ("No." = FIELD ("Responsible Resource No.")));
+            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISResponsible Resource No.")));
             Caption = 'Responsible Name';
             Editable = false;
             FieldClass = FlowField;

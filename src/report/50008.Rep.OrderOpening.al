@@ -32,49 +32,49 @@ report 50008 "HISOrder Opening"
             column(EndingDate_Job; "Ending Date")
             {
             }
-            column(ResponsibleName_Job; "Responsible Name")
+            column(ResponsibleName_Job; "KVSPSAResponsible Name")
             {
             }
-            column(Responsible2Name_Job; "Responsible Name")
+            column(Responsible2Name_Job; "KVSPSAResponsible Name")
             {
             }
             column(PaymentTermsCode_Job; "Payment Terms Code")
             {
             }
-            column(IndividualField1Caption_Job; "Individual Field Caption 1")
+            column(IndividualField1Caption_Job; "HISIndividual Field Caption 1")
             {
             }
-            column(IndividualField1Value_Job; "Individual Field Value 1")
+            column(IndividualField1Value_Job; "HISIndividual Field Value 1")
             {
             }
-            column(IndividualField2Caption_Job; "Individual Field Caption 2")
+            column(IndividualField2Caption_Job; "HISIndividual Field Caption 2")
             {
             }
-            column(IndividualField2Value_Job; "Individual Field Value 2")
+            column(IndividualField2Value_Job; "HISIndividual Field Value 2")
             {
             }
-            column(IndividualField3Caption_Job; "Individual Field Caption 3")
+            column(IndividualField3Caption_Job; "HISIndividual Field Caption 3")
             {
             }
-            column(IndividualField3Value_Job; "Individual Field Value 3")
+            column(IndividualField3Value_Job; "HISIndividual Field Value 3")
             {
             }
-            column(IndividualField4Caption_Job; "Individual Field Caption 4")
+            column(IndividualField4Caption_Job; "HISIndividual Field Caption 4")
             {
             }
-            column(IndividualField4Value_Job; "Individual Field Value 4")
+            column(IndividualField4Value_Job; "HISIndividual Field Value 4")
             {
             }
-            column(IndividualField5Caption_Job; "Individual Field Caption 5")
+            column(IndividualField5Caption_Job; "HISIndividual Field Caption 5")
             {
             }
-            column(IndividualField5Value_Job; "Individual Field Value 5")
+            column(IndividualField5Value_Job; "HISIndividual Field Value 5")
             {
             }
-            column(IndividualField6Caption_Job; "Individual Field Caption 6")
+            column(IndividualField6Caption_Job; "HISIndividual Field Caption 6")
             {
             }
-            column(IndividualField6Value_Job; "Individual Field Value 6")
+            column(IndividualField6Value_Job; "HISIndividual Field Value 6")
             {
             }
             column(SellToContact_Job; "Sell-to Contact")
@@ -95,7 +95,7 @@ report 50008 "HISOrder Opening"
             column(PlaceOfPerformance; PlaceOfPerformance)
             {
             }
-            dataitem("PSA Job PSP Line"; "PSA Job PSP Line")
+            dataitem("PSA Job PSP Line"; "KVSPSAJobPSPLine")
             {
                 DataItemLink = "Job No." = FIELD("No.");
                 DataItemTableView = SORTING(Active, "Job No.", Type, "No.", "Phase Code", "Task Code", "Step Code", Status) WHERE(Active = CONST(true), Type = CONST("Work Package"));
@@ -105,7 +105,7 @@ report 50008 "HISOrder Opening"
                 column(No_PSPLine; "No.") { }
                 column(TotalCostLCY_PSPLine; "Total Cost (LCY)") { }
                 column(TotalPriceLCY_PSPLine; "Total Price (LCY)") { }
-                column(BudgetTotalCostWOh_PSPLine; "Budget Total Cost w. Oh. (LCY)") { }
+                column(BudgetTotalCostWOh_PSPLine; "HISBudgetTotalCost w Oh (LCY)") { }
                 column(WorkPackageDescription_PSPLine; WorkPackage.Description) { }
 
                 trigger OnAfterGetRecord()
@@ -117,13 +117,13 @@ report 50008 "HISOrder Opening"
 
             trigger OnAfterGetRecord()
             begin
-                SellToAddr[1] := "Sell-to Name";
-                if "Sell-to Name 2" <> '' then begin
-                    SellToAddr[1] := StrSubstNo('%1, %2', SellToAddr[1], "Sell-to Name 2");
+                SellToAddr[1] := Job."Sell-to Customer Name";
+                if Job."Sell-to Customer Name 2" <> '' then begin
+                    SellToAddr[1] := StrSubstNo('%1, %2', SellToAddr[1], Job."Sell-to Customer Name 2");
                 end;
-                if "Sell-to Name 3" <> '' then begin
-                    SellToAddr[1] := StrSubstNo('%1, %2', SellToAddr[1], "Sell-to Name 3");
-                end;
+                // if "Sell-to Name 3" <> '' then begin
+                //     SellToAddr[1] := StrSubstNo('%1, %2', SellToAddr[1], "Sell-to Name 3");
+                // end;
 
                 SellToAddr[2] := "Sell-to Address";
                 if "Sell-to Address 2" <> '' then begin
@@ -198,7 +198,7 @@ report 50008 "HISOrder Opening"
 
     var
         CompanyInfo: Record "Company Information";
-        WorkPackage: Record "Work Package";
+        WorkPackage: Record "KVSPSAWork Package";
         FormatAddr: Codeunit "Format Address";
         SellToAddr: array[4] of Text[250];
         PlaceOfPerformance: Text[250];

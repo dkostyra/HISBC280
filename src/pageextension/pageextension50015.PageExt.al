@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50015 HISpageextension50015 extends "Item List"
 {
     // #1..57
@@ -32,42 +33,43 @@ pageextension 50015 HISpageextension50015 extends "Item List"
     {
         addafter("No.")
         {
-            field("HISNo. 2"; "No. 2")
+            field("HISNo. 2"; Rec."No. 2")
             {
                 Description = 'HIS NEw';
             }
         }
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Vendor Item No.")
         {
-            field("HISVendor Name"; "Vendor Name")
+            field("HISVendor Name"; Rec."HISVendor Name")
             {
                 Description = 'HIS NEw';
             }
-            field(HISCalcJobBudgetOutstQty; CalcJobBudgetOutstQty)
-            {
-                Caption = 'Qty. in Job Budget';
-                DecimalPlaces = 0 : 5;
-                Description = 'HIS New';
-                Editable = false;
+            // ToDo : Calculate Qty. in Active Budget Lines
+            // field(HISCalcJobBudgetOutstQty; CalcJobBudgetOutstQty)
+            // {
+            //     Caption = 'Qty. in Job Budget';
+            //     DecimalPlaces = 0 : 5;
+            //     Description = 'HIS New';
+            //     Editable = false;
 
-                trigger OnDrillDown()
-                var
-                    PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
-                begin
-                    // START KVS001.stw
-                    SetJobBudgetFilter(PSAJobBudgetLineLoc);
-                    PAGE.RunModal(0, PSAJobBudgetLineLoc);
-                    // STOP KVS001.stw
-                end;
-            }
-            field("HISQty. to Complete PSA Budget"; "Qty. to Complete PSA Budget")
+            //     trigger OnDrillDown()
+            //     var
+            //         PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
+            //     begin
+            //         // START KVS001.stw
+            //         SetJobBudgetFilter(PSAJobBudgetLineLoc);
+            //         PAGE.RunModal(0, PSAJobBudgetLineLoc);
+            //         // STOP KVS001.stw
+            //     end;
+            // }
+            field("HISQty. to Complete PSA Budget"; Rec."HISQty. to Complete PSA Budget")
             {
                 Description = 'HIS NEw';
             }
@@ -111,18 +113,18 @@ pageextension 50015 HISpageextension50015 extends "Item List"
         }
         addafter("Default Deferral Template Code")
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISLatest Direct Unit Cost"; "Latest Direct Unit Cost")
+            field("HISLatest Direct Unit Cost"; Rec."HISLatest Direct Unit Cost")
             {
             }
-            field("HISLatest Unit Price"; "Latest Unit Price")
+            field("HISLatest Unit Price"; Rec."HISLatest Unit Price")
             {
             }
-            part(QueryPart; HitlistByPart)
+            part(QueryPart; HISHitlistByPart)
             {
                 Caption = 'DMS-Dokumente';
                 Description = 'ECM';
@@ -131,7 +133,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
         }
         addfirst(FactBoxes)
         {
-            part("Item Picture FactBox"; "Item Picture FactBox")
+            part("Item Picture FactBox"; "HISItem Picture FactBox")
             {
                 Caption = 'Item Picture FactBox';
                 Description = 'HIS New';
@@ -140,7 +142,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
         }
         addafter(Control1905767507)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -156,7 +158,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
                 Caption = 'EPlan Import Worksheet';
                 Description = 'HIS New';
                 Image = Import;
-                RunObject = Page "EPlan Item Im-/Export";
+                RunObject = Page "HISEPlan Item Im-/Export";
             }
         }
         addafter("Stockkeepin&g Units")
@@ -168,7 +170,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
                 trigger OnAction()
                 var
                     rItem: Record Item;
-                    pPrint: Page "Item Barcode Print";
+                    pPrint: Page "HISItem Barcode Print";
                 begin
                     // HIS.DAKO++
                     CurrPage.SetSelectionFilter(rItem);
@@ -182,13 +184,11 @@ pageextension 50015 HISpageextension50015 extends "Item List"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         _ECM_: Integer;
-        [InDataSet]
         FilePlanActive: Boolean;
-        [InDataSet]
         QueryActive: Boolean;
         NoOfDuplicates: Integer;
 
@@ -281,4 +281,6 @@ pageextension 50015 HISpageextension50015 extends "Item List"
     */
     //end;
 }
+
+#pragma implicitwith restore
 

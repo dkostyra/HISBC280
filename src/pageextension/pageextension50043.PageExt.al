@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50043 HISpageextension50043 extends "Purchase Quote Subform"
 {
     // #1..81
@@ -13,47 +14,49 @@ pageextension 50043 HISpageextension50043 extends "Purchase Quote Subform"
     // 004 HIS     2022-11-30  DAKO                 New Field "Description 2"
     layout
     {
-        modify("Lead Time Calculation")
-        {
-            Visible = false;
-        }
-        addafter("Cross-Reference No.")
-        {
-            field("HISVendor Item No."; "Vendor Item No.")
-            {
-                Visible = false;
-            }
-        }
+        // modify("Lead Time Calculation")
+        // {
+        //     Visible = false;
+        // }
+        // addafter("Cross-Reference No.")
+        // {
+        //     field("HISVendor Item No."; Rec."Vendor Item No.")
+        //     {
+        //         Visible = false;
+        //     }
+        // }
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
             }
         }
-        addafter("Lead Time Calculation")
+        addafter("Location Code")
         {
-            field("HISRequested Receipt Date"; "Requested Receipt Date")
+            field("HISRequested Receipt Date"; Rec."Requested Receipt Date")
             {
                 Visible = false;
             }
-            field("HISPlanned Receipt Date"; "Planned Receipt Date")
+            field("HISPlanned Receipt Date"; Rec."Planned Receipt Date")
             {
                 Visible = false;
             }
-            field("HISPromised Receipt Date"; "Promised Receipt Date")
+            field("HISPromised Receipt Date"; Rec."Promised Receipt Date")
             {
                 Visible = false;
             }
         }
         addafter(ShortcutDimCode8)
         {
-            field("HISGen. Prod. Posting Group"; "Gen. Prod. Posting Group")
+            field("HISGen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
             {
             }
-            field("HISPurch. Account"; "Purch. Account")
+            field("HISPurch. Account"; Rec."HISPurch. Account")
             {
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

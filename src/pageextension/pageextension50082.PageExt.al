@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50082 HISpageextension50082 extends "Purch. Credit Memo Statistics"
 {
     // 004 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
@@ -24,14 +25,16 @@ pageextension 50082 HISpageextension50082 extends "Purch. Credit Memo Statistics
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

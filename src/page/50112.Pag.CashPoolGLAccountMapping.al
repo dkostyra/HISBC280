@@ -1,8 +1,9 @@
+#pragma implicitwith disable
 page 50112 "CashPool G/L Account Mapping"
 {
     Caption = 'CashPool G/L Account Mapping';
     PageType = List;
-    SourceTable = "G/L Account Mapping CshPool";
+    SourceTable = "HISG/L Account Mapping CshPool";
 
     layout
     {
@@ -18,10 +19,10 @@ page 50112 "CashPool G/L Account Mapping"
             }
             repeater(Group)
             {
-                field("G/L Account Request"; "G/L Account Request") { }
-                field("G/L Account Request Name"; "G/L Account Request Name") { }
-                field("G/L Account Liability"; "G/L Account Liability") { }
-                field("G/L Account Liability Name"; "G/L Account Liability Name") { }
+                field("G/L Account Request"; Rec."G/L Account Request") { }
+                field("G/L Account Request Name"; Rec."G/L Account Request Name") { }
+                field("G/L Account Liability"; Rec."G/L Account Liability") { }
+                field("G/L Account Liability Name"; Rec."G/L Account Liability Name") { }
                 field("Request Balance"; CalcRequestBalance)
                 {
                     Caption = 'Request Balance';
@@ -49,7 +50,7 @@ page 50112 "CashPool G/L Account Mapping"
     var
         GLAcc: Record "G/L Account";
     begin
-        if GLAcc.Get("G/L Account Request") then begin
+        if GLAcc.Get(Rec."G/L Account Request") then begin
             if tDateFilter <> '' then
                 GLAcc.SetFilter("Date Filter", tDateFilter);
             GLAcc.CalcFields("Balance at Date");
@@ -62,7 +63,7 @@ page 50112 "CashPool G/L Account Mapping"
     var
         GLAcc: Record "G/L Account";
     begin
-        if GLAcc.Get("G/L Account Liability") then begin
+        if GLAcc.Get(Rec."G/L Account Liability") then begin
             if tDateFilter <> '' then
                 GLAcc.SetFilter("Date Filter", tDateFilter);
             GLAcc.CalcFields("Balance at Date");
@@ -76,4 +77,6 @@ page 50112 "CashPool G/L Account Mapping"
         exit(CalcRequestBalance + CalcLiabilityBalance);
     end;
 }
+
+#pragma implicitwith restore
 

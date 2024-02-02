@@ -597,18 +597,18 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
         PartAccountLineHooks.RecalculateAmounts(Rec,true);
         */
         //end;
-        field(1010; HISSuppressShow; Boolean)
-        {
-            Caption = 'Suppress show';
-            Description = 'wird aus der Stufe in die Belegzeile übernommen und hat im Standard keine weitere Funktionalität; kann für Filterungen in eigenen Pages verwendet werden';
-        }
-        field(1020; HISShowAtDocumentEntry; Boolean)
-        {
-            CalcFormula = Lookup ("CRK Voucher Type".ShowAtDocumentEntry WHERE ("No." = FIELD ("Voucher Type")));
-            Caption = 'Show at document entry';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+        // field(1010; HISSuppressShow; Boolean)
+        // {
+        //     Caption = 'Suppress show';
+        //     Description = 'wird aus der Stufe in die Belegzeile übernommen und hat im Standard keine weitere Funktionalität; kann für Filterungen in eigenen Pages verwendet werden';
+        // }
+        // field(1020; HISShowAtDocumentEntry; Boolean)
+        // {
+        //     CalcFormula = Lookup ("CRK Voucher Type".ShowAtDocumentEntry WHERE ("No." = FIELD ("Voucher Type")));
+        //     Caption = 'Show at document entry';
+        //     Editable = false;
+        //     FieldClass = FlowField;
+        // }
     }
 
 

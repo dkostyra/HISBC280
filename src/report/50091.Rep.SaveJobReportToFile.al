@@ -19,7 +19,7 @@ report 50091 "HISSave Job Report To File"
             trigger OnAfterGetRecord()
             var
                 JobLoc: Record Job;
-                JobReportingLoc: Report "Job Reporting";
+                JobReportingLoc: Report "HISJob Reporting";
                 ServerfileNameLoc: Text;
                 ClientFileNameLoc: Text;
                 ExtensionLoc: Text;
@@ -214,7 +214,7 @@ report 50091 "HISSave Job Report To File"
     end;
 
     var
-        JobReportingSetup: Record "Job Reporting Setup";
+        JobReportingSetup: Record "HISJob Reporting Setup";
         FileManagement: Codeunit "File Management";
         SaveToPath: Text;
         C_FolderDlg: Label 'Save Job Reports to';
@@ -230,7 +230,6 @@ report 50091 "HISSave Job Report To File"
         MinJobResultFullCostFilter: Decimal;
         MaxJobResultFullCostFilter: Decimal;
         UseAlternativeLayout: Boolean;
-        [InDataSet]
         AltLayoutVisible: Boolean;
         JobColumnLayoutName: Code[10];
         JobAccScheduleName: Code[10];

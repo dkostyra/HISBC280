@@ -17,12 +17,12 @@ tableextension 50100 HIStableextension50100 extends "Phys. Invt. Record Header"
 
             trigger OnValidate()
             begin
-                CalcFields("Responsible Resource Name");
+                CalcFields("HISResponsible Resource Name");
             end;
         }
         field(50003; "HISResponsible Resource Name"; Text[100])
         {
-            CalcFormula = Lookup (Resource.Name WHERE ("No." = FIELD ("Responsible Resource No.")));
+            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISResponsible Resource No.")));
             Caption = 'Responsible Name';
             Description = 'HIS';
             Editable = false;
@@ -37,12 +37,12 @@ tableextension 50100 HIStableextension50100 extends "Phys. Invt. Record Header"
 
             trigger OnValidate()
             begin
-                CalcFields("Recording Resource Name");
+                CalcFields("HISRecording Resource Name");
             end;
         }
         field(50005; "HISRecording Resource Name"; Text[100])
         {
-            CalcFormula = Lookup (Resource.Name WHERE ("No." = FIELD ("Recording Resource No.")));
+            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISRecording Resource No.")));
             Caption = 'Recording Resource Name';
             Description = 'HIS';
             Editable = false;

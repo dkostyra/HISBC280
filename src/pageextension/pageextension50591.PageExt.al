@@ -1,4 +1,5 @@
-pageextension 50591 HISpageextension50591 extends "Time Grid List Select/T"
+#pragma implicitwith disable
+pageextension 50591 HISpageextension50591 extends TimeGridListSelectTVX
 {
     Caption = 'Time Grid List';
 
@@ -36,116 +37,77 @@ pageextension 50591 HISpageextension50591 extends "Time Grid List Select/T"
         }
         addafter("Description 2")
         {
-            field(HISHide; Hide)
+            field(HISHide; Rec.Hide)
             {
                 ApplicationArea = All;
                 Caption = 'Hide';
             }
         }
     }
-    actions
-    {
-
-        addfirst(processing)
-        {
-            group("<Action9>")
-            {
-                Caption = 'F&unctions';
-                action("<Action1113500106>")
-                {
-                    ApplicationArea = All;
-                    Caption = 'With Hided';
-                    Enabled = GbPermissionEnabled;
-                    Image = AddContacts;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                }
-                action("<Action1113500108>")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Without Hided';
-                    Enabled = GbPermissionEnabled;
-                    Image = CancelledEntries;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                }
-                action("<Action1113500107>")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Hided reactivate';
-                    Enabled = GbPermissionEnabled;
-                    Image = DefaultFault;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                }
-            }
-        }
-    }
 
     var
-        GrTimeGrid: Record "Time Grid/T";
+        GrTimeGrid: Record TimeGridTVX;
         GoPermissionType: Option "read/write",read,blocked;
         GbPermissionEnabled: Boolean;
         TgError999: Label 'Modifying not allowed for this user';
 
 
-        //Unsupported feature: Code Insertion on "OnDeleteRecord".
+    //Unsupported feature: Code Insertion on "OnDeleteRecord".
 
-        //trigger OnDeleteRecord(): Boolean
-        //begin
-        /*
-        if GoPermissionType = GoPermissionType::read then begin
-          Error(TgError999);
-        end;
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion on "OnModifyRecord".
-
-        //trigger OnModifyRecord(): Boolean
-        //begin
-        /*
-        if GoPermissionType = GoPermissionType::read then begin
-          Error(TgError999);
-        end;
-        */
-        //end;
+    //trigger OnDeleteRecord(): Boolean
+    //begin
+    /*
+    if GoPermissionType = GoPermissionType::read then begin
+      Error(TgError999);
+    end;
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion on "OnModifyRecord".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        GuStdServices.TvUserAccessCheck('F5056344');
+    //trigger OnModifyRecord(): Boolean
+    //begin
+    /*
+    if GoPermissionType = GoPermissionType::read then begin
+      Error(TgError999);
+    end;
+    */
+    //end;
 
-        if GcGridNo <> '' then begin
-          Rec.Reset;
-          Rec.SetRange(Rec."No.",GcGridNo);
-          if Rec.Find('-') then;
-          Reset;
-        end;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        GuStdServices.TvUserPermissionCheckPage(CurrPage.ObjectId(false),GoPermissionType);
-        if GoPermissionType = GoPermissionType::read then begin
-          CurrPage.Editable(false);
-          GbPermissionEnabled := false;
-        end else begin
-          GbPermissionEnabled := true;
-        end;
-        #2..8
 
-        Rec.SetRange(Rec.Hide,false);
-        */
-        //end;
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    GuStdServices.TvUserAccessCheck('F5056344');
+
+    if GcGridNo <> '' then begin
+      Rec.Reset;
+      Rec.SetRange(Rec."No.",GcGridNo);
+      if Rec.Find('-') then;
+      Reset;
+    end;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    GuStdServices.TvUserPermissionCheckPage(CurrPage.ObjectId(false),GoPermissionType);
+    if GoPermissionType = GoPermissionType::read then begin
+      CurrPage.Editable(false);
+      GbPermissionEnabled := false;
+    end else begin
+      GbPermissionEnabled := true;
+    end;
+    #2..8
+
+    Rec.SetRange(Rec.Hide,false);
+    */
+    //end;
 }
+
+#pragma implicitwith restore
 

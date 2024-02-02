@@ -1,8 +1,9 @@
+#pragma implicitwith disable
 page 50090 "HISAudit Type Card"
 {
     Caption = 'Audit Type Card';
     PageType = Card;
-    SourceTable = "Audit Type";
+    SourceTable = "HISAudit Type";
 
     layout
     {
@@ -11,44 +12,43 @@ page 50090 "HISAudit Type Card"
             group(General)
             {
                 Caption = 'General';
-                field("Code"; Code) { }
-                field(Type; Type) { }
-                field(Description; Description) { }
-                field("Area"; Area) { }
-                field("Document Type"; "Document Type") { }
-                field("Document No. Filter"; "Document No. Filter") { }
-                field("Purchase Order Type"; "Purchase Order Type") { }
-                field("Every Document"; "Every Document") { }
-                field("Job Audit"; "Job Audit") { }
-                field("Relevant to Assessment"; "Relevant to Assessment") { }
-                field("Timespan after Job finished"; "Timespan after Job finished") { }
-                field("Profile Questionnaire Code"; "Profile Questionnaire Code") { }
-                field(Optional; Optional) { }
-                field(Mandatory; Mandatory) { }
-                field(Standard; Standard) { }
-                field("Job Queue Processing"; "Job Queue Processing") { }
+                field("Code"; Rec.Code) { }
+                field(Type; Rec.Type) { }
+                field(Description; Rec.Description) { }
+                field("Area"; Rec."Area") { }
+                field("Document Type"; Rec."Document Type") { }
+                field("Document No. Filter"; Rec."Document No. Filter") { }
+                field("Purchase Order Type"; Rec."Purchase Order Type") { }
+                field("Every Document"; Rec."Every Document") { }
+                field("Job Audit"; Rec."Job Audit") { }
+                field("Relevant to Assessment"; Rec."Relevant to Assessment") { }
+                field("Timespan after Job finished"; Rec."Timespan after Job finished") { }
+                field("Profile Questionnaire Code"; Rec."Profile Questionnaire Code") { }
+                field(Optional; Rec.Optional) { }
+                field(Mandatory; Rec.Mandatory) { }
+                field(Standard; Rec.Standard) { }
+                field("Job Queue Processing"; Rec."Job Queue Processing") { }
             }
             group(Job)
             {
                 Caption = 'Job';
-                field("Job Status"; "Job Status") { }
-                field("Job Date Reference"; "Job Date Reference") { }
-                field("Job No. Filter"; "Job No. Filter") { }
-                field("Job Contacts"; "Job Contacts") { }
+                field("Job Status"; Rec."Job Status") { }
+                field("Job Date Reference"; Rec."Job Date Reference") { }
+                field("Job No. Filter"; Rec."Job No. Filter") { }
+                field("Job Contacts"; Rec."Job Contacts") { }
             }
             group(Info)
             {
                 Caption = 'Info';
-                field("No. of Audts"; "No. of Audts") { }
-                field("No. of Audit Codes"; "No. of Audit Codes") { }
-                field("No. of Sequences"; "No. of Sequences") { }
-                field("Mail Recipient"; "Mail Recipient") { }
+                field("No. of Audts"; Rec."No. of Audts") { }
+                field("No. of Audit Codes"; Rec."No. of Audit Codes") { }
+                field("No. of Sequences"; Rec."No. of Sequences") { }
+                field("Mail Recipient"; Rec."Mail Recipient") { }
             }
-            part("Audit Type Sequences"; "Audit Type Sequence  Sub")
+            part("Audit Type Sequences"; "HISAudit Type Sequence  Sub")
             {
                 Caption = 'Audit Type Sequences';
-                SubPageLink = "Audit Type Code" = FIELD(Code),
-                              "Audit Type" = FIELD(Type);
+                SubPageLink = "Audit Type Code" = FIELD(Code), "Audit Type" = FIELD(Type);
             }
         }
     }
@@ -64,7 +64,7 @@ page 50090 "HISAudit Type Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "Audit List";
+                RunObject = Page "HISAudit List";
                 RunPageLink = "Audit Type" = FIELD(Type);
                 RunPageOnRec = false;
                 RunPageView = SORTING("Audit Type Code", "Audit Type", "Audit Reference");
@@ -76,7 +76,7 @@ page 50090 "HISAudit Type Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "Audit Codes";
+                RunObject = Page "HISAudit Codes";
                 RunPageLink = "Audit Type" = FIELD(Code);
                 RunPageView = SORTING(Code, "Audit Type")
                               ORDER(Ascending);
@@ -88,7 +88,7 @@ page 50090 "HISAudit Type Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "Audit Sequence";
+                RunObject = Page "HISAudit Sequence";
                 RunPageLink = "Audit Type" = FIELD(Type),
                               "Audit Type Code" = FIELD(Code);
                 RunPageView = SORTING("Audit Type", "Audit Type Code", "Audit Reference");
@@ -97,7 +97,7 @@ page 50090 "HISAudit Type Card"
             {
                 Caption = 'Work Package Filter Setup';
                 Image = FilterLines;
-                RunObject = Page "Audit Work Package Filters";
+                RunObject = Page "HISAudit Work Package Filters";
                 RunPageLink = "Audit Code" = FIELD(Code);
                 RunPageView = SORTING("Audit Code", "Work Package Code");
             }
@@ -110,13 +110,15 @@ page 50090 "HISAudit Type Card"
 
                 trigger OnAction()
                 var
-                    pAuditToDo: Page "Audit To-Dos";
+                    pAuditToDo: Page "HISAudit To-Dos";
                 begin
-                    pAuditToDo.SetAuditType(Code);
+                    pAuditToDo.SetAuditType(Rec.Code);
                     pAuditToDo.RunModal;
                 end;
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

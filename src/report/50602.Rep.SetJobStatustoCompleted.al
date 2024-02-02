@@ -16,14 +16,14 @@ report 50602 "HISSet Job Status to Completed"
 
     Caption = 'Set Job Status to Completed';
     Permissions = TableData Job = rm,
-                  TableData "Job Evaluation Entry" = r;
+                  TableData "KVSPSAJob Evaluation Entry" = r;
     ProcessingOnly = true;
 
     dataset
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING (Status) WHERE (Status = FILTER (Open), "Closing Invoice created" = CONST (true));
+            DataItemTableView = SORTING(Status) WHERE(Status = FILTER(Open), "KVSPSAClosing Invoice created" = CONST(true));
             RequestFilterFields = "No.";
 
             trigger OnAfterGetRecord()
@@ -63,7 +63,7 @@ report 50602 "HISSet Job Status to Completed"
 
             trigger OnPreDataItem()
             begin
-                SetFilter("Postings Allowed Until", '<=%1', EndDate);
+                SetFilter("HISPostings Allowed Until", '<=%1', EndDate);
 
                 if Count > 0 then begin
                     Factor := Round(9999 / Count, 1);
@@ -102,7 +102,7 @@ report 50602 "HISSet Job Status to Completed"
     trigger OnInitReport()
     begin
         UserSetup.Get(UserId);
-        if not UserSetup."Set Job Status to Completed" then begin
+        if not UserSetup."HISSet Job Status to Completed" then begin
             Error(C_ErrorUserSetupErr);
         end;
     end;
@@ -118,7 +118,7 @@ report 50602 "HISSet Job Status to Completed"
     end;
 
     var
-        JobEvalEntry: Record "Job Evaluation Entry";
+        JobEvalEntry: Record "KVSPSAJob Evaluation Entry";
         UserSetup: Record "User Setup";
         Factor: Integer;
         Counter: Integer;
@@ -136,7 +136,7 @@ report 50602 "HISSet Job Status to Completed"
         irCustLEntry: Record "Cust. Ledger Entry";
     begin
         irCustLEntry.SetRange("Customer No.", pCustNo);
-        irCustLEntry.SetRange("Job No.", pJobNo);
+        irCustLEntry.SetRange("KVSPSAJob No.", pJobNo);
         irCustLEntry.SetRange(Open, true);
         exit(not irCustLEntry.IsEmpty);
     end;

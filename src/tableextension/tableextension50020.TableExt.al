@@ -32,7 +32,7 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
     // 005 HIS318  2021-08-04  DAKO    KT1508       New Field "Cost Center Filter ZDE"
     // 006 HIS432  2022-04-27  DAKO    200071870    New Field "Allow Equipment License"
     // 007 HIS434  2022-04-29  DAKO    200071870+   New Field "Allow Equipment OccSafety"
-    // 008 HIS446  2022-06-13  DAKO    200073650    New Field "Responsibility Center Filter"
+    // 008 HIS446  2022-06-13  DAKO    200073650    New Field "HISResponsibility Center Filter"
     // 009 HIS     2022-10-19  DAKO                 New Field "All Vendors visible"
     fields
     {
@@ -68,7 +68,7 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
             Caption = 'Company Location Code';
             DataClassification = CustomerContent;
             Description = 'HIS';
-            TableRelation = "Company Location";
+            TableRelation = "HISCompany Location";
         }
         field(50005; "HISUser Full Name"; Text[80])
         {
@@ -112,10 +112,10 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
                 fRespCenterList.LookupMode(true);
                 if fRespCenterList.RunModal = ACTION::LookupOK then begin
                     fRespCenterList.GetRecord(rRespCenter);
-                    if "Responsibility Center Filter" = '' then
-                        "Responsibility Center Filter" := rRespCenter.Code
+                    if "HISResponsibility Center Filter" = '' then
+                        "HISResponsibility Center Filter" := rRespCenter.Code
                     else
-                        "Responsibility Center Filter" := "Responsibility Center Filter" + '|' + rRespCenter.Code;
+                        "HISResponsibility Center Filter" := "HISResponsibility Center Filter" + '|' + rRespCenter.Code;
                 end;
             end;
         }

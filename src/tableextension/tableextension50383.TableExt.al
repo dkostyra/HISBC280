@@ -18,10 +18,10 @@ tableextension 50383 HIStableextension50383 extends "aWF - Time of Absence"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                if ("Replacement by" <> xRec."Replacement by") and
-                   (CurrFieldNo = FieldNo("Replacement by"))
+                if ("HISReplacement by" <> xRec."HISReplacement by") and
+                   (CurrFieldNo = FieldNo("HISReplacement by"))
                 then begin
-                    "Manually Changed" := true;
+                    "HISManually Changed" := true;
                 end;
                 // STOP KVS001.stw
             end;

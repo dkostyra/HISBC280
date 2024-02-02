@@ -1,10 +1,11 @@
-tableextension 50379 HIStableextension50379 extends "TempVision Setup Vol.3/T"
+tableextension 50379 HIStableextension50379 extends TempVisionSetupVol3TVX
 {
     // DS01 09.01.2019 Neues Feld für die Aktivierung Agiles
     // DS02 30.10.2020 Neues Feld "Agiles Vertreter"
     // DS03 16.08.2021 Neue Felder für Datev-Schnittstelle
     fields
     {
+        /*
         field(60; "HISCC/Link Data Protection"; Text[250])
         {
             Caption = 'CC/Link Data Protection';
@@ -344,6 +345,7 @@ tableextension 50379 HIStableextension50379 extends "TempVision Setup Vol.3/T"
             Caption = 'GE/Dimension Code Sequence 20';
             TableRelation = "DimensionCode/TM"."No.";
         }
+        */
         field(50000; "HÖR/DATEVConsultantNo"; Code[20])
         {
             Caption = 'HÖR/DATEV Consultant No.';
@@ -381,6 +383,6 @@ tableextension 50379 HIStableextension50379 extends "TempVision Setup Vol.3/T"
     }
 
     var
-        GrUserLine2: Record "User Line Vol.2/T";
+        GrUserLine2: Record UserLineVol2TVX;
 }
 

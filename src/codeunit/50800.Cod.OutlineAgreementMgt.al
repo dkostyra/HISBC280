@@ -24,7 +24,7 @@ codeunit 50800 "HISOutline Agreement Mgt."
 
     local procedure InitSetupTable()
     var
-        OutlineAgreementSetupLoc: Record "Outline Agreement Setup";
+        OutlineAgreementSetupLoc: Record "HISOutline Agreement Setup";
     begin
         with OutlineAgreementSetupLoc do begin
             if not FindFirst then begin
@@ -34,72 +34,72 @@ codeunit 50800 "HISOutline Agreement Mgt."
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 167, 'OnBeforeValidateEvent', 'Outline Agreement No.', false, false)]
+    [EventSubscriber(ObjectType::Table, 167, 'OnBeforeValidateEvent', 'HISOutline Agreement No.', false, false)]
     local procedure CheckPostingsOnBeforeValidateOutlineAgreementNoInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     begin
-        if Rec."Outline Agreement No." = xRec."Outline Agreement No." then begin
+        if Rec."HISOutline Agreement No." = xRec."HISOutline Agreement No." then begin
             exit;
         end;
 
         if JobHasPostedEntries(Rec) then begin
-            Error(C_KVS_NoChangeWithPostedEntriesJob, Rec.TableCaption, Rec."No.", Rec.FieldCaption("Outline Agreement No."));
+            Error(C_KVS_NoChangeWithPostedEntriesJob, Rec.TableCaption, Rec."No.", Rec.FieldCaption("HISOutline Agreement No."));
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 167, 'OnAfterValidateEvent', 'Outline Agreement No.', false, false)]
+    [EventSubscriber(ObjectType::Table, 167, 'OnAfterValidateEvent', 'HISOutline Agreement No.', false, false)]
     local procedure UpdatePSPLinesOnAfterValidateOutlineAgreementNoInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     var
         PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
-        if Rec."Outline Agreement No." = xRec."Outline Agreement No." then begin
+        if Rec."HISOutline Agreement No." = xRec."HISOutline Agreement No." then begin
             exit;
         end;
 
         // Update PSP Lines (Even not active one)
         PSAJobPSPLineLoc.Reset;
         PSAJobPSPLineLoc.SetRange("Job No.", Rec."No.");
-        PSAJobPSPLineLoc.SetRange("Outline Agreement Performance", true);
+        PSAJobPSPLineLoc.SetRange("HISOutline Agreement Performance", true);
         if PSAJobPSPLineLoc.FINDSET(TRUE) then begin
             repeat
-                PSAJobPSPLineLoc.Validate("Outline Agreement No.", Rec."Outline Agreement No.");
+                PSAJobPSPLineLoc.Validate("HISOutline Agreement No.", Rec."HISOutline Agreement No.");
                 PSAJobPSPLineLoc.Modify(false);
             until PSAJobPSPLineLoc.Next = 0;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnAfterValidateEvent', 'Outline Agreement Performance', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026264, 'OnAfterValidateEvent', 'HISOutline Agreement Performance', false, false)]
     local procedure FillOutlineAgreementNoAfterValidateOutlineAgreementPerformanceInPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     var
         JobLoc: Record Job;
     begin
-        if Rec."Outline Agreement Performance" = xRec."Outline Agreement Performance" then begin
+        if Rec.HISOutlineAgreementPerformance = xRec."HISOutlineAgreementPerformance" then begin
             exit;
         end;
         Rec.TestField("Job No.");
-        if Rec."Outline Agreement Performance" then begin
+        if Rec."HISOutlineAgreementPerformance" then begin
             JobLoc.Get(Rec."Job No.");
-            Rec.Validate("Outline Agreement No.", JobLoc."Outline Agreement No.");
+            Rec.Validate("HISOutline Agreement No.", JobLoc."HISOutline Agreement No.");
         end else begin
-            Rec.Validate("Outline Agreement No.", '');
+            Rec.Validate("HISOutline Agreement No.", '');
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Outline Agreement No.', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISOutline Agreement No.', false, false)]
     local procedure CheckPostingsOnBeforeValidateOutlineAgreementNoInPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        if Rec."Outline Agreement No." = xRec."Outline Agreement No." then begin
+        if Rec."HISOutline Agreement No." = xRec."HISOutline Agreement No." then begin
             exit;
         end;
 
         if PSPLineHasPostedEntries(Rec) then begin
-            Error(C_KVS_NoChangeWithPostedEntriesPSP, Rec.TableCaption, Rec.GetLineNoAndUniquePos, Rec.FieldCaption("Outline Agreement No."));
+            Error(C_KVS_NoChangeWithPostedEntriesPSP, Rec.TableCaption, Rec.GetLineNoAndUniquePos, Rec.FieldCaption("HISOutline Agreement No."));
         end;
     end;
 
     local procedure JobHasPostedEntries(var JobVar: Record Job) HasEntriesRetValue: Boolean
     var
-        PSPLinespostedJLELoc: Query "PSP Lines posted (JLE)";
-        PSPLinespostedJTLELoc: Query "PSP Lines posted (JTLE)";
+        PSPLinespostedJLELoc: Query "HISPSP Lines posted (JLE)";
+        PSPLinespostedJTLELoc: Query "HISPSP Lines posted (JTLE)";
     begin
         PSPLinespostedJLELoc.SetRange(JobNoFilter, JobVar."No.");
         PSPLinespostedJLELoc.SetRange(OutlineAgreementPerfFilter, true);
@@ -119,8 +119,8 @@ codeunit 50800 "HISOutline Agreement Mgt."
 
     local procedure PSPLineHasPostedEntries(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) HasEntriesRetValue: Boolean
     var
-        PSPLinespostedJLELoc: Query "PSP Lines posted (JLE)";
-        PSPLinespostedJTLELoc: Query "PSP Lines posted (JTLE)";
+        PSPLinespostedJLELoc: Query "HISPSP Lines posted (JLE)";
+        PSPLinespostedJTLELoc: Query "HISPSP Lines posted (JTLE)";
     begin
         PSPLinespostedJLELoc.SetRange(JobNoFilter, PSAJobPSPLineVar."Job No.");
         PSPLinespostedJLELoc.SetRange(JobBudgetNameFilter, PSAJobPSPLineVar."Job Budget Name");

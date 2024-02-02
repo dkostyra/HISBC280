@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50117 "HISHLG Advance Planning Chart"
 {
     // ----------------------------------------------
@@ -108,7 +109,7 @@ page 50117 "HISHLG Advance Planning Chart"
     DataCaptionFields = "Source Type", "Source No.";
     DelayedInsert = true;
     PageType = List;
-    SourceTable = "Advance Planning Entry";
+    SourceTable = "HISAdvance Planning Entry";
 
     layout
     {
@@ -117,7 +118,7 @@ page 50117 "HISHLG Advance Planning Chart"
             group(Control5025851)
             {
                 ShowCaption = false;
-                field(LineNo; "Source Line No.")
+                field(LineNo; Rec."Source Line No.")
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = 'Line No. Filter';
@@ -132,34 +133,34 @@ page 50117 "HISHLG Advance Planning Chart"
             repeater(Control67430)
             {
                 ShowCaption = false;
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = KVSAZBase;
                     Editable = "Source No.Editable";
                     Visible = false;
                 }
-                field("Source Line No."; "Source Line No.")
+                field("Source Line No."; Rec."Source Line No.")
                 {
                     ApplicationArea = KVSAZBase;
                     Editable = "Source Line No.Editable";
                     Visible = false;
                 }
-                field("Source Subtype"; "Source Subtype")
+                field("Source Subtype"; Rec."Source Subtype")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
                 }
-                field("Source Work Package Code"; "Source Work Package Code")
+                field("Source Work Package Code"; Rec."Source Work Package Code")
                 {
                     ApplicationArea = KVSAZBase;
 
@@ -170,22 +171,22 @@ page 50117 "HISHLG Advance Planning Chart"
                         // stop psa02.ms
                     end;
                 }
-                field("Source Phase Code"; "Source Phase Code")
+                field("Source Phase Code"; Rec."Source Phase Code")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
                 }
-                field("Source Task Code"; "Source Task Code")
+                field("Source Task Code"; Rec."Source Task Code")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
                 }
-                field("Source Step Code"; "Source Step Code")
+                field("Source Step Code"; Rec."Source Step Code")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
                 }
-                field("Source Account No."; "Source Account No.")
+                field("Source Account No."; Rec."Source Account No.")
                 {
                     ApplicationArea = KVSAZBase;
                     Editable = "Source Account No.Editable";
@@ -196,36 +197,36 @@ page 50117 "HISHLG Advance Planning Chart"
                     Description = 'KVS NEw';
                     Editable = false;
                 }
-                field("HOAI Adv. Payment"; "HOAI Adv. Payment")
+                field("HOAI Adv. Payment"; Rec."HOAI Adv. Payment")
                 {
                     ApplicationArea = KVSPSAHOAI;
                     Enabled = ShowHOAI;
                     ToolTip = 'Specifies if the current adv. payment is a HOAI-adv. payment/-closure invoice. These are based on the fee contained in the HOAI service scopes of the job. In this case adv. payments are being defined by assigning them certain HOAI services.';
                     Visible = ShowHOAI;
                 }
-                field("Planing Type"; "Planing Type")
+                field("Planing Type"; Rec."Planing Type")
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Customer Reference No."; "Customer Reference No.")
+                field("Customer Reference No."; Rec."Customer Reference No.")
                 {
                     Description = 'HIS New';
                 }
-                field("Date of Invoice"; "Date of Invoice")
+                field("Date of Invoice"; Rec."Date of Invoice")
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = 'Date of Invoice';
                 }
-                field("Percent of Amount"; "Percent of Amount")
+                field("Percent of Amount"; Rec."Percent of Amount")
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Adv. Amount"; "Adv. Amount")
+                field("Adv. Amount"; Rec."Adv. Amount")
                 {
                     ApplicationArea = KVSAZBase;
                     DecimalPlaces = 2 : 5;
                 }
-                field(Canceled; Canceled)
+                field(Canceled; Rec.Canceled)
                 {
                     ApplicationArea = KVSPSAHOAI;
                     Enabled = ShowHOAI;
@@ -243,58 +244,58 @@ page 50117 "HISHLG Advance Planning Chart"
                     ToolTip = 'Specifies if a HOAI advance payment is affected by a fee change and hence needs certain steps to deal with that. The necessary steps are based on whether there was already an invoice created/posted for this advance payment. These steps can be executed with the function "Process Fee Change".';
                     Visible = ShowHOAI;
                 }
-                field("Correction for Entry No."; "Correction for Entry No.")
+                field("Correction for Entry No."; Rec."Correction for Entry No.")
                 {
                     ApplicationArea = KVSPSAHOAI;
                     Enabled = ShowHOAI;
                     ToolTip = 'Specifies for HOAI advance payments if they are corrective invoices created due to a fee change. The field refers the advance payment which has been corrected.';
                     Visible = ShowHOAI;
                 }
-                field("Prices Including VAT"; "Prices Including VAT")
+                field("Prices Including VAT"; Rec."Prices Including VAT")
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Payment Terms Code"; "Payment Terms Code")
+                field("Payment Terms Code"; Rec."Payment Terms Code")
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("G/L Account No."; "G/L Account No.")
+                field("G/L Account No."; Rec."G/L Account No.")
                 {
                     Description = 'HIS New';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     Description = 'HIS New';
                 }
-                field("Cumulative Advance"; "Cumulative Advance")
+                field("Cumulative Advance"; Rec."Cumulative Advance")
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Milestone Passed"; "Milestone Passed")
+                field("Milestone Passed"; Rec."Milestone Passed")
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Refer to Sales"; "Refer to Sales")
+                field("Refer to Sales"; Rec."Refer to Sales")
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Refer to Purchase"; "Refer to Purchase")
+                field("Refer to Purchase"; Rec."Refer to Purchase")
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Advance Invoice No."; "Advance Invoice No.")
+                field("Advance Invoice No."; Rec."Advance Invoice No.")
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     Description = 'HIS New';
                 }
@@ -307,8 +308,8 @@ page 50117 "HISHLG Advance Planning Chart"
                     var
                         CustLEntry: Record "Cust. Ledger Entry";
                     begin
-                        CustLEntry.SetRange("Document No.", "Advance Invoice No.");
-                        CustLEntry.SetRange("Posting Date", "Posting Date");
+                        CustLEntry.SetRange("Document No.", Rec."Advance Invoice No.");
+                        CustLEntry.SetRange("Posting Date", Rec."Posting Date");
                         PAGE.RunModal(PAGE::"Customer Ledger Entries", CustLEntry);
                     end;
                 }
@@ -317,14 +318,14 @@ page 50117 "HISHLG Advance Planning Chart"
                     Caption = 'Expected Receipt of Payment';
                     Description = 'HIS New';
                 }
-                field("Posted Closure Inv. No."; "Posted Closure Inv. No.")
+                field("Posted Closure Inv. No."; Rec."Posted Closure Inv. No.")
                 {
                     ApplicationArea = KVSPSAHOAI;
                     Enabled = ShowHOAI;
                     ToolTip = 'Specifies the number of the posted closure invoice.';
                     Visible = ShowHoai;
                 }
-                field("Job No."; "Job No.")
+                field("Job No."; Rec."Job No.")
                 {
                     ApplicationArea = KVSAZBase;
                     Editable = "Job No.Editable";
@@ -334,36 +335,36 @@ page 50117 "HISHLG Advance Planning Chart"
                     Caption = 'Job Description';
                     Description = 'HIS New';
                 }
-                field("Work Package Code"; "Work Package Code")
+                field("Work Package Code"; Rec."Work Package Code")
                 {
                     ApplicationArea = KVSAZBase;
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        rWorkPackage: Record "Work Package";
+                        rWorkPackage: Record "KVSPSAWork Package";
                     begin
                         GetActivity;
                         // HIS422.DAKO++
-                        if rWorkPackage.Get("Work Package Code") then
-                            if Description = '' then begin
-                                Description := CopyStr(rWorkPackage.Description, 1, MaxStrLen(Description));
-                                "Description 2" := CopyStr(rWorkPackage."Description 2", 1, MaxStrLen("Description 2"));
-                                Modify;
+                        if rWorkPackage.Get(Rec."Work Package Code") then
+                            if Rec.Description = '' then begin
+                                Rec.Description := CopyStr(rWorkPackage.Description, 1, MaxStrLen(Rec.Description));
+                                Rec."Description 2" := CopyStr(rWorkPackage."Description 2", 1, MaxStrLen(Rec."Description 2"));
+                                Rec.Modify;
                             end;
                         // HIS422.DAKO--
                     end;
                 }
-                field("Phase Code"; "Phase Code")
+                field("Phase Code"; Rec."Phase Code")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
                 }
-                field("Task Code"; "Task Code")
+                field("Task Code"; Rec."Task Code")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
                 }
-                field("Step Code"; "Step Code")
+                field("Step Code"; Rec."Step Code")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
@@ -376,17 +377,17 @@ page 50117 "HISHLG Advance Planning Chart"
                     Style = Attention;
                     StyleExpr = TRUE;
                 }
-                field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
+                field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
                 }
-                field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
+                field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
                 }
-                field("Guarantee Statement No."; "Guarantee Statement No.")
+                FIELD("HISGuarantee Statement No."; Rec."Guarantee Statement No.")
                 {
                     Description = 'HIS New';
 
@@ -394,29 +395,29 @@ page 50117 "HISHLG Advance Planning Chart"
                     begin
                         // Start KVS003.mfe
                         if (xRec."Guarantee Statement No." = '') and
-                           ("Guarantee Statement No." <> '')
+                           (Rec."Guarantee Statement No." <> '')
                         then
-                            EcmAddGuaranteeNoToDocs("Guarantee Statement No.", "Entry No.");
+                            EcmAddGuaranteeNoToDocs(Rec."Guarantee Statement No.", Rec."Entry No.");
                         if (xRec."Guarantee Statement No." <> '') and
-                           ("Guarantee Statement No." = '')
+                           (Rec."Guarantee Statement No." = '')
                         then
-                            EcmRemoveGuaranteeNoFromDocs(xRec."Guarantee Statement No.", "Entry No.");
+                            EcmRemoveGuaranteeNoFromDocs(xRec."Guarantee Statement No.", Rec."Entry No.");
                         // Stop KVS003.mfe
                     end;
                 }
-                field("Guarantee Statement Status"; "Guarantee Statement Status")
+                FIELD("HISGuarantee Statement Status"; Rec."Guarantee Statement Status")
                 {
                     Description = 'HIS New';
                 }
-                field("Milestone Date"; "Milestone Date")
+                field("Milestone Date"; Rec."Milestone Date")
                 {
                     Description = 'HIS New';
                 }
-                field("Milestone UserID"; "Milestone UserID")
+                field("Milestone UserID"; Rec."Milestone UserID")
                 {
                     Description = 'HIS New';
                 }
-                field("Advance Credit Memo No."; "Advance Credit Memo No.") { }
+                field("Advance Credit Memo No."; Rec."Advance Credit Memo No.") { }
             }
             group(Control67451)
             {
@@ -436,14 +437,14 @@ page 50117 "HISHLG Advance Planning Chart"
                     Caption = 'Filter Lineno.';
                     Editable = false;
                 }
-                field(Balance; Balance + "Adv. Amount" - xRec."Adv. Amount")
+                field(Balance; Balance + Rec."Adv. Amount" - xRec."Adv. Amount")
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = 'Balance';
                     Editable = false;
                     Visible = BalanceVisible;
                 }
-                field(TotalBalance; TotalBalance + "Adv. Amount" - xRec."Adv. Amount")
+                field(TotalBalance; TotalBalance + Rec."Adv. Amount" - xRec."Adv. Amount")
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = 'TotalBalance';
@@ -465,7 +466,7 @@ page 50117 "HISHLG Advance Planning Chart"
         }
         area(factboxes)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -491,7 +492,7 @@ page 50117 "HISHLG Advance Planning Chart"
 
                     trigger OnAction()
                     begin
-                        ShowDimensions;
+                        Rec.ShowDimensions;
                     end;
                 }
                 action("Get Source Work Package")
@@ -536,7 +537,7 @@ page 50117 "HISHLG Advance Planning Chart"
                     var
                         advInvHeadLoc: Record "Sales Header";
                         advPurchInvHeadLoc: Record "Purchase Header";
-                        advMgtLoc: Codeunit "Management Advance";
+                        advMgtLoc: Codeunit "Prepayment Mgt.";
                         AdvInvoiceForm: Page "Sales Advance Invoice";
                         AdvPurchInvoiceForm: Page "Purch.Advance Invoice";
                         advInvNoLoc: Code[20];
@@ -594,10 +595,10 @@ page 50117 "HISHLG Advance Planning Chart"
 
                     trigger OnAction()
                     var
-                        advPlanLineLoc: Record "Advance Planning Entry";
+                        advPlanLineLoc: Record "KVSADVAdvance Planning Entry";
                         advInvHeadLoc: Record "Sales Header";
                         advPurchInvHeadLoc: Record "Purchase Header";
-                        advMgtLoc: Codeunit "Management Advance";
+                        advMgtLoc: Codeunit "Prepayment Mgt.";
                         InvoiceForm: Page "Sales Invoice";
                         advInvNoLoc: Code[20];
                         advInvCounterLoc: Integer;
@@ -639,8 +640,8 @@ page 50117 "HISHLG Advance Planning Chart"
 
                     trigger OnAction()
                     var
-                        rPmtAdv: Record "Advance Planning Entry";
-                        rNewPmtAdv: Record "Advance Planning Entry";
+                        rPmtAdv: Record "KVSADVAdvance Planning Entry";
+                        rNewPmtAdv: Record "KVSADVAdvance Planning Entry";
                         fQtyEnter: Page "Quantity Enter";
                         CopyQty: Decimal;
                         i: Integer;
@@ -719,7 +720,7 @@ page 50117 "HISHLG Advance Planning Chart"
             {
                 ApplicationArea = KVSPSAHOAI;
                 Caption = 'Assign HOAI Services';
-                Enabled = ShowHOAI AND "HOAI Adv. Payment";
+                Enabled = ShowHOAI AND Rec."HOAI Adv. Payment";
                 Image = GetLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -732,12 +733,12 @@ page 50117 "HISHLG Advance Planning Chart"
                     JobHOAIFeeInvoicingMatrixLoc: Page "Job HOAI Fee Invoicing Matrix";
                 begin
                     // Start PSA015.psc
-                    TestField("HOAI Adv. Payment", true);
-                    TestField("Planing Type", "Planing Type"::Advance);
-                    if ("Correction for Entry No." <> 0) or (IsCorrectedBy <> 0) or ("Advance Invoice No." <> '') then
+                    Rec.TestField("HOAI Adv. Payment", true);
+                    Rec.TestField("Planing Type", Rec."Planing Type"::Advance);
+                    if (Rec."Correction for Entry No." <> 0) or (Rec.IsCorrectedBy <> 0) or (Rec."Advance Invoice No." <> '') then
                         JobHOAIFeeInvoicingMatrixLoc.SetReadOnlyMode(true);
                     JobHOAIFeeInvoicingMatrixLoc.SetAdvPlanningEntry(Rec);
-                    JobHOAIFeeInvoicingMatrixLoc.SetJob("Job No.");
+                    JobHOAIFeeInvoicingMatrixLoc.SetJob(Rec."Job No.");
                     JobHOAIFeeInvoicingMatrixLoc.RunModal;
                     // Stop PSA015.psc
                 end;
@@ -746,7 +747,7 @@ page 50117 "HISHLG Advance Planning Chart"
             {
                 ApplicationArea = KVSPSAHOAI;
                 Caption = 'Create Closure Invoice';
-                Enabled = ShowHOAI AND ("Planing Type" = 2);
+                Enabled = ShowHOAI AND (Rec."Planing Type" = 2);
                 Image = MakeOrder;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -766,7 +767,7 @@ page 50117 "HISHLG Advance Planning Chart"
             {
                 ApplicationArea = KVSPSAHOAI;
                 Caption = 'Process Fee Change';
-                Enabled = ShowHOAI AND "HOAI Adv. Payment";
+                Enabled = ShowHOAI AND Rec."HOAI Adv. Payment";
                 Image = CalculateCost;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -776,7 +777,7 @@ page 50117 "HISHLG Advance Planning Chart"
                 trigger OnAction()
                 var
                     HOAIInvoiceMgtLoc: Codeunit "HOAI Invoice Mgt";
-                    AdvancePlanningEntryLoc: Record "Advance Planning Entry";
+                    AdvancePlanningEntryLoc: Record "KVSADVAdvance Planning Entry";
                 begin
                     // Start PSA015.psc
                     CurrPage.SetSelectionFilter(AdvancePlanningEntryLoc);
@@ -798,7 +799,7 @@ page 50117 "HISHLG Advance Planning Chart"
                     trigger OnAction()
                     begin
                         // START PSA013.stw
-                        CheckPaymentPlanTotal(2);
+                        Rec.CheckPaymentPlanTotal(2);
                         // STOP PSA013.stw
                     end;
                 }
@@ -810,11 +811,11 @@ page 50117 "HISHLG Advance Planning Chart"
 
                     trigger OnAction()
                     var
-                        AdvancePlanningEntryLoc: Record "Advance Planning Entry";
+                        AdvancePlanningEntryLoc: Record "KVSADVAdvance Planning Entry";
                     begin
                         // START PSA013.stw
                         CurrPage.SetSelectionFilter(AdvancePlanningEntryLoc);
-                        CheckPaymentPlanTotalMultiple(AdvancePlanningEntryLoc);
+                        Rec.CheckPaymentPlanTotalMultiple(AdvancePlanningEntryLoc);
                         // STOP PSA013.stw
                     end;
                 }
@@ -834,7 +835,7 @@ page 50117 "HISHLG Advance Planning Chart"
 
         // START ECM001.stw
         if FilePlanActive then begin
-            CurrPage.FilePlan.PAGE.InitECMBridge(TableName, GetPosition(false), 0, 0, true, CurrPage.ObjectId);
+            CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, true, CurrPage.ObjectId);
             CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
         end;
         // STOP ECM001.stw
@@ -843,7 +844,7 @@ page 50117 "HISHLG Advance Planning Chart"
     trigger OnAfterGetRecord()
     begin
         // start psa03.ms
-        if not CalcWarningText(WarningText) then
+        if not Rec.CalcWarningText(WarningText) then
             WarningText := '';
         // stop psa03.ms
 
@@ -855,7 +856,7 @@ page 50117 "HISHLG Advance Planning Chart"
     trigger OnDeleteRecord(): Boolean
     begin
         // HIS422.DAKO++
-        TestField("Advance Invoice No.", '');
+        Rec.TestField("Advance Invoice No.", '');
         // HIS422.DAKO--
     end;
 
@@ -886,9 +887,9 @@ page 50117 "HISHLG Advance Planning Chart"
     trigger OnModifyRecord(): Boolean
     begin
         // HIS422.DAKO++
-        if "Advance Invoice No." <> '' then
-            if (Description = xRec.Description) and ("Description 2" = xRec."Description 2") and
-               ("Milestone Passed" = xRec."Milestone Passed") then
+        if Rec."Advance Invoice No." <> '' then
+            if (Rec.Description = xRec.Description) and (Rec."Description 2" = xRec."Description 2") and
+               (Rec."Milestone Passed" = xRec."Milestone Passed") then
                 Error(HISNoModificationAllowedErr);
         // HIS422.DAKO--
     end;
@@ -909,7 +910,7 @@ page 50117 "HISHLG Advance Planning Chart"
     var
         HOAILicenseMgtLoc: Codeunit "HOAI License Mgt";
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
     begin
         /*
         LineReference := FALSE;
@@ -941,7 +942,7 @@ page 50117 "HISHLG Advance Planning Chart"
         // Start PSA015.psc
         ShowHOAI := HOAILicenseMgtLoc.CheckHOAIIsActive(false) and (SourceType2 = SourceType2::Job);
         if ShowHOAI then
-            SetCurrentKey("Source Type", "Source No.", "Date of Invoice", "Planing Type");
+            Rec.SetCurrentKey("Source Type", "Source No.", "Date of Invoice", "Planing Type");
         // Stop PSA015.psc
 
         // START ECM001.stw
@@ -958,10 +959,10 @@ page 50117 "HISHLG Advance Planning Chart"
         PurchLine2: Record "Purchase Line";
         PurchLine3: Record "Purchase Line";
         Job2: Record Job;
-        AdvPlanEntry2: Record "Advance Planning Entry";
-        AdvPlanEntry3: Record "Advance Planning Entry";
+        AdvPlanEntry2: Record "KVSADVAdvance Planning Entry";
+        AdvPlanEntry3: Record "KVSADVAdvance Planning Entry";
         Customer: Record Customer;
-        AdvanceManagement: Codeunit "Management Advance";
+        AdvanceManagement: Codeunit "Prepayment Mgt.";
         SourceType2: Option Sales,Job,Purchase;
         ActPlanType: Option ,Anzahlung,Rechnung;
         FilterLineNo: Integer;
@@ -1049,62 +1050,62 @@ page 50117 "HISHLG Advance Planning Chart"
         InsertNew := true;
 
         if AdvPlanEntry2.Find('+') then
-            "Entry No." := AdvPlanEntry2."Entry No." + 1
+            Rec."Entry No." := AdvPlanEntry2."Entry No." + 1
         else
-            "Entry No." := 1;
+            Rec."Entry No." := 1;
 
         if NotComplete then begin
-            "Source Type" := SourceType2;
+            Rec."Source Type" := SourceType2;
             if LineReference then
-                "Source Line No." := ActLineNo;
+                Rec."Source Line No." := ActLineNo;
 
             if SourceType2 = SourceType2::Sales then begin
-                "Source No." := SalesHead2."No.";
-                Validate("Source Account No.", SalesHead2."Bill-to Customer No.");
-                "Payment Terms Code" := SalesHead2."Payment Terms Code";
-                "Currency Code" := SalesHead2."Currency Code";
-                "Planing Type" := "Planing Type"::Advance;
+                Rec."Source No." := SalesHead2."No.";
+                Rec.Validate("Source Account No.", SalesHead2."Bill-to Customer No.");
+                Rec."Payment Terms Code" := SalesHead2."Payment Terms Code";
+                Rec."Currency Code" := SalesHead2."Currency Code";
+                Rec."Planing Type" := Rec."Planing Type"::Advance;
                 if LineReference then begin
-                    SalesLine3.Get(SalesLine3."Document Type"::Order, "Source No.", "Source Line No.");
-                    "Job No." := SalesLine3."Job No.";
+                    SalesLine3.Get(SalesLine3."Document Type"::Order, Rec."Source No.", Rec."Source Line No.");
+                    Rec."Job No." := SalesLine3."Job No.";
                 end else begin
                     //start psa014.mr
-                    "Job No." := SalesHead2."Job No.";
+                    Rec."Job No." := SalesHead2."Job No.";
                     //stop psa014.mr
                 end;
             end else
                 if SourceType2 = SourceType2::Purchase then begin
-                    "Source No." := PurchHead2."No.";
-                    Validate("Source Account No.", PurchHead2."Pay-to Vendor No.");
-                    "Payment Terms Code" := PurchHead2."Payment Terms Code";
-                    "Currency Code" := PurchHead2."Currency Code";
-                    "Planing Type" := "Planing Type"::Advance;
+                    Rec."Source No." := PurchHead2."No.";
+                    Rec.Validate("Source Account No.", PurchHead2."Pay-to Vendor No.");
+                    Rec."Payment Terms Code" := PurchHead2."Payment Terms Code";
+                    Rec."Currency Code" := PurchHead2."Currency Code";
+                    Rec."Planing Type" := Rec."Planing Type"::Advance;
                     if LineReference then begin
-                        PurchLine3.Get(PurchLine3."Document Type"::Order, "Source No.", "Source Line No.");
-                        "Job No." := PurchLine3."Job No.";
+                        PurchLine3.Get(PurchLine3."Document Type"::Order, Rec."Source No.", Rec."Source Line No.");
+                        Rec."Job No." := PurchLine3."Job No.";
                     end else begin
                         //start psa014.mr
-                        "Job No." := PurchHead2."Job No.";
+                        Rec."Job No." := PurchHead2."Job No.";
                         //stop psa014.mr
                     end;
                 end else begin
                     // Projekt
-                    "Source No." := Job2."No.";
-                    Validate("Source Account No.", Job2."Bill-to Customer No.");
-                    "Payment Terms Code" := '';
-                    "Planing Type" := "Planing Type"::Advance;
-                    "Currency Code" := Job2."Invoice Currency Code";
-                    "Job No." := Job2."No.";
+                    Rec."Source No." := Job2."No.";
+                    Rec.Validate("Source Account No.", Job2."Bill-to Customer No.");
+                    Rec."Payment Terms Code" := '';
+                    Rec."Planing Type" := Rec."Planing Type"::Advance;
+                    Rec."Currency Code" := Job2."Invoice Currency Code";
+                    Rec."Job No." := Job2."No.";
                     if Customer.Get(Job2."Bill-to Customer No.") then
-                        "Payment Terms Code" := Customer."Payment Terms Code";
+                        Rec."Payment Terms Code" := Customer."Payment Terms Code";
 
                     // start psa02.ms
-                    "Source Subtype" := Job2."Adv./Paym. Planing Level";
+                    Rec."Source Subtype" := Job2."Adv./Paym. Planing Level";
                     // stop psa02.ms
                     // HIS.DAKO++
                     JobSetup.Get;
                     if JobSetup."Adv. Payment Term from Job" then
-                        "Payment Terms Code" := Job2."Payment Terms Code";
+                        Rec."Payment Terms Code" := Job2."Payment Terms Code";
                     // HIS.DAKO--
                 end;
         end;
@@ -1112,12 +1113,12 @@ page 50117 "HISHLG Advance Planning Chart"
 
     local procedure ChooseActLineNo()
     begin
-        ActLineNo := "Source Line No.";
+        ActLineNo := Rec."Source Line No.";
         if ActLineNo > 0 then begin
-            SetRange("Source Line No.", ActLineNo);
+            Rec.SetRange("Source Line No.", ActLineNo);
             LineReference := true;
         end else begin
-            SetRange("Source Line No.");
+            Rec.SetRange("Source Line No.");
             LineReference := false;
         end;
         CurrPage.Update(false);
@@ -1127,14 +1128,14 @@ page 50117 "HISHLG Advance Planning Chart"
     begin
         if SourceType2 = SourceType2::Sales then begin
             if not NotComplete then
-                SalesHead2.Get(SalesHead2."Document Type"::Order, "Source No.");
+                SalesHead2.Get(SalesHead2."Document Type"::Order, Rec."Source No.");
             AdvanceManagement.CalcSalesAmount(SalesHead2, SalesHead2.Amount, SalesHead2."Amount Including VAT");
         end else
             if SourceType2 = SourceType2::Purchase then begin
                 if not NotComplete then
-                    PurchHead2.Get(PurchHead2."Document Type"::Order, "Source No.");
+                    PurchHead2.Get(PurchHead2."Document Type"::Order, Rec."Source No.");
             end else begin
-                if not NotComplete then Job2.Get("Source No.");
+                if not NotComplete then Job2.Get(Rec."Source No.");
                 //start psa014.mr
                 Job2.CalcFields(Job2."Budgeted Price (LCY)");
                 //stop psa014.mr
@@ -1144,13 +1145,13 @@ page 50117 "HISHLG Advance Planning Chart"
     local procedure PlanSumLine()
     begin
         if SourceType2 = SourceType2::Sales then begin
-            SalesLine2.Get(SalesLine2."Document Type"::Order, "Source No.", ActLineNo);
-            if (SalesLine2.Amount < "Adv. Amount") and ("Planing Type" = "Planing Type"::Advance) then
+            SalesLine2.Get(SalesLine2."Document Type"::Order, Rec."Source No.", ActLineNo);
+            if (SalesLine2.Amount < Rec."Adv. Amount") and (Rec."Planing Type" = Rec."Planing Type"::Advance) then
                 Message(Text002);
         end else
             if SourceType2 = SourceType2::Purchase then begin
-                PurchLine2.Get(PurchLine2."Document Type"::Order, "Source No.", ActLineNo);
-                if (PurchLine2.Amount < "Adv. Amount") and ("Planing Type" = "Planing Type"::Advance) then
+                PurchLine2.Get(PurchLine2."Document Type"::Order, Rec."Source No.", ActLineNo);
+                if (PurchLine2.Amount < Rec."Adv. Amount") and (Rec."Planing Type" = Rec."Planing Type"::Advance) then
                     Message(Text002);
             end;
     end;
@@ -1166,16 +1167,16 @@ page 50117 "HISHLG Advance Planning Chart"
         PlanningTypeVisible := (ShowTotalBalance) and (ShowBalance);
     end;
 
-    internal procedure CalcBalance(var AdvPlanEntry: Record "Advance Planning Entry"; LastAdvPlanEntry: Record "Advance Planning Entry"; var Balance: Decimal; var TotalBalance: Decimal; var ShowBalance: Boolean; var ShowTotalBalance: Boolean)
+    internal procedure CalcBalance(var AdvPlanEntry: Record "KVSADVAdvance Planning Entry"; LastAdvPlanEntry: Record "KVSADVAdvance Planning Entry"; var Balance: Decimal; var TotalBalance: Decimal; var ShowBalance: Boolean; var ShowTotalBalance: Boolean)
     var
-        TempAdvPlanEntry: Record "Advance Planning Entry";
+        TempAdvPlanEntry: Record "KVSADVAdvance Planning Entry";
     begin
-        TempAdvPlanEntry.SetCurrentKey("Source Type", "Source No.", "Source Line No.", "Planing Type");
+        TempAdvPlanEntry.SetCurrentKey(Rec."Source Type", Rec."Source No.", "Source Line No.", "Planing Type");
         TempAdvPlanEntry.CopyFilters(AdvPlanEntry);
         // HIS447.DAKO++
-        TempAdvPlanEntry.SetRange("Advance Credit Memo No.", '');
+        TempAdvPlanEntry.SetRange(Rec."Advance Credit Memo No.", '');
         // HIS447.DAKO--
-        ShowTotalBalance := TempAdvPlanEntry.CalcSums("Adv. Amount");
+        ShowTotalBalance := TempAdvPlanEntry.CalcSums(Rec."Adv. Amount");
         if ShowTotalBalance then begin
             TotalBalance := TempAdvPlanEntry."Adv. Amount";
         end;
@@ -1190,7 +1191,7 @@ page 50117 "HISHLG Advance Planning Chart"
             FilterLineNoVisible := false;
         // stop az010.mz
         TempAdvPlanEntry.SetRange("Source Line No.", AdvPlanEntry."Source Line No.");
-        ShowBalance := TempAdvPlanEntry.CalcSums("Adv. Amount");
+        ShowBalance := TempAdvPlanEntry.CalcSums(Rec."Adv. Amount");
         if ShowBalance then
             Balance := TempAdvPlanEntry."Adv. Amount";
     end;
@@ -1207,7 +1208,7 @@ page 50117 "HISHLG Advance Planning Chart"
     local procedure GetActivity()
     begin
         // START PSA012.stw
-        GetActivitySingleLine;
+        Rec.GetActivitySingleLine;
         CurrPage.Update;
         // stop psa011.mr
     end;
@@ -1215,7 +1216,7 @@ page 50117 "HISHLG Advance Planning Chart"
     local procedure GetSourceActivity()
     begin
         // start psa02.ms
-        GetSourceActivitySingleLine;
+        Rec.GetSourceActivitySingleLine;
         CurrPage.Update;
         // stop psa02.ms
     end;
@@ -1240,9 +1241,9 @@ page 50117 "HISHLG Advance Planning Chart"
         JobLoc: Record Job;
     begin
         // HIS126.DAKO++
-        if "Source Type" <> "Source Type"::Job then
+        if Rec."Source Type" <> Rec."Source Type"::Job then
             exit(0);
-        if not JobLoc.Get("Source No.") then
+        if not JobLoc.Get(Rec."Source No.") then
             exit(0);
         JobLoc.CalcFields("Job Proceeds");
         exit(JobLoc."Job Proceeds");
@@ -1254,16 +1255,16 @@ page 50117 "HISHLG Advance Planning Chart"
         rPaymentTerms: Record "Payment Terms";
     begin
         // HIS126.DAKO++
-        if "Payment Terms Code" = '' then
+        if Rec."Payment Terms Code" = '' then
             exit(0D);
 
-        if not rPaymentTerms.Get("Payment Terms Code") then begin
+        if not rPaymentTerms.Get(Rec."Payment Terms Code") then begin
             exit(0D);
         end;
-        if "Posting Date" <> 0D then
-            exit(CalcDate(rPaymentTerms."Due Date Calculation", "Posting Date"));
-        if "Date of Invoice" <> 0D then
-            exit(CalcDate(rPaymentTerms."Due Date Calculation", "Date of Invoice"));
+        if Rec."Posting Date" <> 0D then
+            exit(CalcDate(rPaymentTerms."Due Date Calculation", Rec."Posting Date"));
+        if Rec."Date of Invoice" <> 0D then
+            exit(CalcDate(rPaymentTerms."Due Date Calculation", Rec."Date of Invoice"));
         exit(0D);
         // HIS126.DAKO--
     end;
@@ -1274,11 +1275,11 @@ page 50117 "HISHLG Advance Planning Chart"
         Vendor: Record Vendor;
     begin
         // HIS183.DAKO++
-        if "Source Type" in ["Source Type"::Sales, "Source Type"::Job] then
-            if Customer.Get("Source Account No.") then
+        if Rec."Source Type" in [Rec."Source Type"::Sales, Rec."Source Type"::Job] then
+            if Customer.Get(Rec."Source Account No.") then
                 exit(Customer.Name);
-        if "Source Type" = "Source Type"::Purchase then
-            if Vendor.Get("Source Account No.") then
+        if Rec."Source Type" = Rec."Source Type"::Purchase then
+            if Vendor.Get(Rec."Source Account No.") then
                 exit(Vendor.Name);
 
         exit('');
@@ -1290,7 +1291,7 @@ page 50117 "HISHLG Advance Planning Chart"
         Job: Record Job;
     begin
         //HIS183.DAKO++
-        if Job.Get("Job No.") then
+        if Job.Get(Rec."Job No.") then
             exit(Job.Description);
         exit('');
         // HIS183.DAKO--
@@ -1301,10 +1302,10 @@ page 50117 "HISHLG Advance Planning Chart"
         CustLEntry: Record "Cust. Ledger Entry";
     begin
         // HIS191.DAKO++
-        if "Advance Invoice No." = '' then
+        if Rec."Advance Invoice No." = '' then
             exit(0);
-        CustLEntry.SetRange("Document No.", "Advance Invoice No.");
-        CustLEntry.SetRange("Posting Date", "Posting Date");
+        CustLEntry.SetRange("Document No.", Rec."Advance Invoice No.");
+        CustLEntry.SetRange("Posting Date", Rec."Posting Date");
         if not CustLEntry.FindFirst then begin
             exit(0);
         end;
@@ -1322,7 +1323,7 @@ page 50117 "HISHLG Advance Planning Chart"
 
     local procedure EcmAddGuaranteeNoToDocs(GuaranteeNoPar: Code[20]; AnzahlPlanLfdNrPar: Integer): Boolean
     var
-        ECMBridgeLoc: Codeunit ECMBridge;
+        ECMBridgeLoc: Codeunit HISECMBridge;
         [RunOnClient]
         QueryLoc: DotNet Query;
         ParamaterLoc: Text;
@@ -1434,7 +1435,7 @@ page 50117 "HISHLG Advance Planning Chart"
         ERROR002: Label 'Error while updating the document.';
         ERROR003: Label 'No connection to ECMBridge';
         ERROR004: Label 'Missing parameter while calling function EcmAddGuaranteeNoToDocs';
-        ECMBridgeLoc: Codeunit ECMBridge;
+        ECMBridgeLoc: Codeunit HISECMBridge;
         [RunOnClient]
         QueryLoc: DotNet Query;
         ParamaterLoc: Text;
@@ -1555,4 +1556,6 @@ page 50117 "HISHLG Advance Planning Chart"
         // Stop KVS003.mfe
     end;
 }
+
+#pragma implicitwith restore
 

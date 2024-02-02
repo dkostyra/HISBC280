@@ -28,7 +28,7 @@ tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
     //                                              - 50011 aWF - Responsibility Center
     // 002 HIS058  2020-02-04  DAKO   100050264     New Fields "Origin E-Mail Date", "Origin E-Mail Subject"
     // 003 HIS060  2020-03-17  DAKO   100050268     New Field "aWF Amount"
-    // 004 HIS146  2020-10-29  DAKO   HIS146        New Fields "aWF Work Package Code", aWF Part Project Leader", "Customer Reference"
+    // 004 HIS146  2020-10-29  DAKO   HIS146        New Fields "aWF Work Package Code", aWF Part Project Leader", "HISCustomer Reference"
     // 005 HIS166  2020-12-17  DAKO   HIS166        New Field "Audit mandatory"
     // 006 HIS468  2022-08-02  DAKO   200077808     New Field "Company Contact No."
     // 007 HIS     2023-12-12  DAKO                 New Field "Order No. Calculated"
@@ -151,11 +151,11 @@ tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
             Caption = 'Bar Code';
         }
     }
-    keys
-    {
-        key(Key1; "Document Archived")
-        {
-        }
-    }
+    // keys
+    // {
+    //     key(Key1; "Document Archived")
+    //     {
+    //     }
+    // }
 }
 

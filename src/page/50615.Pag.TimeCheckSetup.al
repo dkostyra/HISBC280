@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50615 "HISTime Check Setup"
 {
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50615 "HISTime Check Setup"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Document;
-    SourceTable = "Time Check Setup";
+    SourceTable = "HISTime Check Setup";
 
     layout
     {
@@ -23,19 +24,19 @@ page 50615 "HISTime Check Setup"
             group(General)
             {
                 Caption = 'General';
-                field("Time Check Activated"; "Time Check Activated") { }
-                field("Warning On Days Without Cap."; "Warning On Days Without Cap.") { }
+                field("Time Check Activated"; Rec."Time Check Activated") { }
+                field("Warning On Days Without Cap."; Rec."Warning On Days Without Cap.") { }
             }
             group(ZDE)
             {
                 Caption = 'ZDE';
-                field("Default Time Source"; "Default Time Source") { }
-                field("Default Start Time ZDE"; "Default Start Time ZDE") { }
-                field("Default End Time ZDE"; "Default End Time ZDE") { }
-                field("Default Break in hrs."; "Default Break in hrs.") { }
-                field("Auto Release on Posting"; "Auto Release on Posting") { }
+                field("Default Time Source"; Rec."Default Time Source") { }
+                field("Default Start Time ZDE"; Rec."Default Start Time ZDE") { }
+                field("Default End Time ZDE"; Rec."Default End Time ZDE") { }
+                field("Default Break in hrs."; Rec."Default Break in hrs.") { }
+                field("Auto Release on Posting"; Rec."Auto Release on Posting") { }
             }
-            part(Control50003; "Time Check Stages Subform")
+            part(Control50003; "HISTime Check Stages Subform")
             {
             }
         }
@@ -70,10 +71,12 @@ page 50615 "HISTime Check Setup"
 
     trigger OnOpenPage()
     begin
-        if not Get then begin
-            Init;
-            Insert;
+        if not Rec.Get then begin
+            Rec.Init;
+            Rec.Insert;
         end;
     end;
 }
+
+#pragma implicitwith restore
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50120 HISpageextension50120 extends "Employee List"
 {
     // ---------------------------------------------------------------
@@ -13,19 +14,19 @@ pageextension 50120 HISpageextension50120 extends "Employee List"
     {
         addafter("Country/Region Code")
         {
-            field(HISAddress; Address)
+            field(HISAddress; Rec.Address)
             {
             }
-            field(HISCity; City)
+            field(HISCity; Rec.City)
             {
             }
-            field(HISGender; Gender)
+            field(HISGender; Rec.Gender)
             {
             }
         }
         addafter("E-Mail")
         {
-            field("HISCompany E-Mail"; "Company E-Mail")
+            field("HISCompany E-Mail"; Rec."Company E-Mail")
             {
                 Description = 'HIS New';
             }
@@ -44,10 +45,12 @@ pageextension 50120 HISpageextension50120 extends "Employee List"
                 var
                     NoOfRecordsMsg: Label 'No. of Records in Filter %1: %2';
                 begin
-                    Message(NoOfRecordsMsg, GetFilters, Count);
+                    Message(NoOfRecordsMsg, Rec.GetFilters, Rec.Count);
                 end;
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

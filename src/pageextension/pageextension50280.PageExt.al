@@ -1,4 +1,5 @@
-pageextension 50280 HISpageextension50280 extends "User Setup Card"
+#pragma implicitwith disable
+pageextension 50280 HISpageextension50280 extends KVSKBAUserSetupCard
 {
     // #1..27
     // 
@@ -35,71 +36,71 @@ pageextension 50280 HISpageextension50280 extends "User Setup Card"
             {
                 Caption = 'Hörmann';
                 Description = 'KVS New';
-                field("HISAllow Job Status Change"; "Allow Job Status Change")
+                field("HISAllow Job Status Change"; Rec."HISAllow Job Status Change")
                 {
                     Description = 'KVS New';
                 }
-                field("HISAllow Job Posting Quote Change"; "Allow Job Posting Quote Change")
+                field("HISAllow Job Posting Quote Change"; Rec."HISAllow Job Posting Quote Change")
                 {
                     Description = 'KVS New';
                 }
-                field("HISSAP Interface Administrator"; "SAP Interface Administrator")
+                field("HISSAP Interface Administrator"; Rec."HISSAP Interface Administrator")
                 {
                     Description = 'KVS New';
                 }
-                field("HISAllow Sales Posting wo Job No."; "Allow Sales Posting wo Job No.")
+                field("HISAllow Sales Posting wo Job No."; Rec."HISAllow Sales Posting wo Job No.")
                 {
                     Description = 'KVS New';
                 }
-                field("HISAllow Purch Posting wo Job No."; "Allow Purch Posting wo Job No.")
+                field("HISAllow Purch Posting wo Job No."; Rec."HISAllow Purch Posting wo Job No.")
                 {
                     Description = 'KVS New';
                 }
-                field("HISCompliance Officer"; "Compliance Officer")
+                field("HISCompliance Officer"; Rec."HISCompliance Officer")
                 {
                     Description = 'KVS New';
                 }
-                field("HISAllow Purch. Order Release"; "Allow Purch. Order Release")
+                field("HISAllow Purch. Order Release"; Rec."HISAllow Purch. Order Release")
                 {
                     Description = 'KVS New';
                 }
-                field("HISAllow Purch. Invoice Release"; "Allow Purch. Invoice Release")
+                field("HISAllow Purch. Invoice Release"; Rec."HISAllow Purch. Invoice Release")
                 {
                     Description = 'KVS New';
                 }
-                field("HISCompany Location Code"; "Company Location Code")
+                field("HISCompany Location Code"; Rec."HISCompany Location Code")
                 {
                     Description = 'KVS New';
                 }
-                field("HISEdit Job Closing"; "Edit Job Closing")
+                field("HISEdit Job Closing"; Rec."HISEdit Job Closing")
                 {
                     Description = 'KVS New';
                 }
-                field("HISEdit Job Sales Correction"; "Edit Job Sales Correction")
+                field("HISEdit Job Sales Correction"; Rec."HISEdit Job Sales Correction")
                 {
                     Description = 'KVS New';
                 }
-                field("HISSet Job Status to Completed"; "Set Job Status to Completed")
+                field("HISSet Job Status to Completed"; Rec."HISSet Job Status to Completed")
                 {
                     Description = 'KVS New';
                 }
-                field("HISUpdate Prices In Entries"; "Update Prices In Entries")
+                field("HISUpdate Prices In Entries"; Rec."HISUpdate Prices In Entries")
                 {
                     Description = 'KVS New';
                 }
-                field("HISAllow Equipment License"; "Allow Equipment License")
+                field("HISAllow Equipment License"; Rec."HISAllow Equipment License")
                 {
                     Description = 'HIS';
                 }
-                field("HISAllow Equipment OccSafety"; "Allow Equipment OccSafety")
+                field("HISAllow Equipment OccSafety"; Rec."HISAllow Equipment OccSafety")
                 {
                     Description = 'HIS';
                 }
-                field("HISEquipment Admin"; "Equipment Admin")
+                field("HISEquipment Admin"; Rec."HISEquipment Admin")
                 {
                     Description = 'HIS';
                 }
-                field("HISAllow aWF To-Do deletion"; "Allow aWF To-Do deletion")
+                field("HISAllow aWF To-Do deletion"; Rec."HISAllow aWF To-Do deletion")
                 {
                     Description = 'HIS';
                 }
@@ -107,4 +108,6 @@ pageextension 50280 HISpageextension50280 extends "User Setup Card"
         }
     }
 }
+
+#pragma implicitwith restore
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50007 HISpageextension50007 extends "General Ledger Entries"
 {
     // #1..9
@@ -23,28 +24,29 @@ pageextension 50007 HISpageextension50007 extends "General Ledger Entries"
     {
         addafter("Gen. Prod. Posting Group")
         {
-            field("HISVAT Bus. Posting Group"; "VAT Bus. Posting Group")
+            field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 Description = 'HIS New';
             }
-            field("HISVAT Prod. Posting Group"; "VAT Prod. Posting Group")
+            field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Datev Entry No.")
+        addafter("Gen. Prod. Posting Group")
         {
-            field("HISDocument Date"; "Document Date")
+            field("HISDocument Date"; Rec."Document Date")
+            {
+                Description = 'KVS New';
+                Editable = false;
+
+            }
+            field("HISSource Type"; Rec."Source Type")
             {
                 Description = 'KVS New';
                 Editable = false;
             }
-            field("HISSource Type"; "Source Type")
-            {
-                Description = 'KVS New';
-                Editable = false;
-            }
-            field("HISSource No."; "Source No.")
+            field("HISSource No."; Rec."Source No.")
             {
                 Description = 'KVS New';
                 Editable = false;
@@ -52,4 +54,6 @@ pageextension 50007 HISpageextension50007 extends "General Ledger Entries"
         }
     }
 }
+
+#pragma implicitwith restore
 

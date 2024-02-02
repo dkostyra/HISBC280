@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50501 HISAdditions
 {
     // ---------------------------------------------------------------
@@ -9,7 +10,7 @@ page 50501 HISAdditions
 
     Caption = 'Additions';
     PageType = List;
-    SourceTable = Addition;
+    SourceTable = HISAddition;
 
     layout
     {
@@ -18,9 +19,9 @@ page 50501 HISAdditions
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("Code"; Code) { }
-                field(Description; Description) { }
-                field(Level; Level) { }
+                field("Code"; Rec.Code) { }
+                field(Description; Rec.Description) { }
+                field(Level; Rec.Level) { }
             }
         }
         area(factboxes)
@@ -44,7 +45,7 @@ page 50501 HISAdditions
                 Image = SetupLines;
                 Promoted = true;
                 PromotedIsBig = true;
-                RunObject = Page "Addition Rates";
+                RunObject = Page "HISAddition Rates";
                 RunPageLink = "Addition Code" = FIELD(Code);
                 RunPageView = SORTING("Addition Code", "Gen. Product Posting Group", "Starting Date");
             }
@@ -57,9 +58,11 @@ page 50501 HISAdditions
                 Image = ExecuteBatch;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Report "Update Addition";
+                RunObject = Report "HISUpdate Addition";
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

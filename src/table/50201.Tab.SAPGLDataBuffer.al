@@ -94,8 +94,8 @@ table 50201 "HISSAP G/L Data Buffer"
         }
         field(23; "Qty. Errors"; Integer)
         {
-            CalcFormula = Count ("SAP Inc. G/L Data Error Log" WHERE ("G/L Data Transaction No." = FIELD ("Transaction No."),
-                                                                     "G/L Data Line No." = FIELD ("Line No.")));
+            CalcFormula = Count("HISSAP Inc. G/L Data Error Log" WHERE("G/L Data Transaction No." = FIELD("Transaction No."),
+                                                                     "G/L Data Line No." = FIELD("Line No.")));
             Caption = 'Qty. Errors';
             Editable = false;
             FieldClass = FlowField;
@@ -121,7 +121,7 @@ table 50201 "HISSAP G/L Data Buffer"
 
     trigger OnDelete()
     var
-        SAPIncGLDataErrorLogLoc: Record "SAP Inc. G/L Data Error Log";
+        SAPIncGLDataErrorLogLoc: Record "HISSAP Inc. G/L Data Error Log";
     begin
         SAPIncGLDataErrorLogLoc.SetRange("G/L Data Transaction No.", "Transaction No.");
         SAPIncGLDataErrorLogLoc.SetRange("G/L Data Line No.", "Line No.");

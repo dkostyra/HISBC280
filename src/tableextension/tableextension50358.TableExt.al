@@ -1,4 +1,4 @@
-tableextension 50358 HIStableextension50358 extends "Mail Entry Line/TM"
+tableextension 50358 HIStableextension50358 extends MailEntryLine9TVX
 {
     fields
     {

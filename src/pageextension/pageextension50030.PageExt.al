@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50030 HISpageextension50030 extends "Purchase List"
 {
     // ---------------------------------------------------------------
@@ -13,7 +14,7 @@ pageextension 50030 HISpageextension50030 extends "Purchase List"
     {
         addafter("Posting Date")
         {
-            field("HISPosting Description"; "Posting Description")
+            field("HISPosting Description"; Rec."Posting Description")
             {
                 Description = 'HIS New';
                 Visible = false;
@@ -21,38 +22,38 @@ pageextension 50030 HISpageextension50030 extends "Purchase List"
         }
         addafter("Currency Code")
         {
-            field("HISCalc. Order No."; "Calc. Order No.")
+            field("HISCalc. Order No."; Rec."HISCalc. Order No.")
             {
             }
-            field("HISaWF - Project No."; "aWF - Project No.")
-            {
-                Description = 'HIS New';
-                Visible = false;
-            }
-            field("HISaWF Status Code"; "aWF Status Code")
-            {
-                Description = 'HIS New';
-            }
-            field("HISaWF Status Name"; "aWF Status Name")
-            {
-                Description = 'HIS New';
-            }
-            field("HISaWF Work Package Code"; "aWF Work Package Code")
+            field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISaWF Part Project Leader"; "aWF Part Project Leader")
+            field("HISaWF Status Code"; Rec."HISaWF Status Code")
+            {
+                Description = 'HIS New';
+            }
+            field("HISaWF Status Name"; Rec."HISaWF Status Name")
+            {
+                Description = 'HIS New';
+            }
+            field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISaWF Amount"; "aWF Amount")
+            field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISaWF - Responsibility Center"; "aWF - Responsibility Center")
+            field("HISaWF Amount"; Rec."HISaWF Amount")
+            {
+                Description = 'HIS New';
+                Visible = false;
+            }
+            field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
                 Description = 'HIS New';
                 Visible = false;
@@ -90,14 +91,16 @@ pageextension 50030 HISpageextension50030 extends "Purchase List"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

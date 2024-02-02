@@ -12,11 +12,11 @@ pageextension 50628 HISpageextension50628 extends "OPP Apply Vend. Ledger Entrie
     {
         addafter("Entry No.")
         {
-            field("HISPurchase (LCY)"; "Purchase (LCY)")
+            field("HISPurchase (LCY)"; Rec."Purchase (LCY)")
             {
                 Description = 'KVS New';
                 Editable = false;
-                StyleExpr = ColouredLineStyleExpr;
+                //StyleExpr = ColouredLineStyleExpr;
             }
         }
     }

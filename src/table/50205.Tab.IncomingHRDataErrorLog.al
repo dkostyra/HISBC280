@@ -8,8 +8,8 @@ table 50205 "HISIncoming HR Data Error Log"
     // 001 2021-11-11  stw     0131         Created
 
     Caption = 'Incoming HR Data Error Log';
-    DrillDownPageID = "Incoming HR Data Error List";
-    LookupPageID = "Incoming HR Data Error List";
+    DrillDownPageID = "HISIncoming HR Data Error List";
+    LookupPageID = "HISIncoming HR Data Error List";
 
     fields
     {
@@ -83,7 +83,7 @@ table 50205 "HISIncoming HR Data Error Log"
 
     trigger OnInsert()
     var
-        IncomingHRDataErrorLoc: Record "Incoming HR Data Error Log";
+        IncomingHRDataErrorLoc: Record "HISIncoming HR Data Error Log";
     begin
         if "Entry No." = 0 then begin
             IncomingHRDataErrorLoc.Reset;

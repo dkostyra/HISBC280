@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50167 HISpageextension50167 extends "Released Production Orders"
 {
     // #1..6
@@ -12,7 +13,7 @@ pageextension 50167 HISpageextension50167 extends "Released Production Orders"
     {
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
                 Description = 'HIS New';
                 Visible = false;
@@ -20,4 +21,6 @@ pageextension 50167 HISpageextension50167 extends "Released Production Orders"
         }
     }
 }
+
+#pragma implicitwith restore
 

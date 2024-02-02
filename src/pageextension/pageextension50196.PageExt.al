@@ -1,4 +1,5 @@
-pageextension 50196 HISpageextension50196 extends "Time Sheet List PSA"
+#pragma implicitwith disable
+pageextension 50196 HISpageextension50196 extends "KVSPSATime Sheet List PSA"
 {
     // #1..23
     // 
@@ -12,9 +13,9 @@ pageextension 50196 HISpageextension50196 extends "Time Sheet List PSA"
     //                         215          Action to Call Employee Planning
     layout
     {
-        addafter("Resource No.")
+        addafter(ResourceNo)
         {
-            field("HISResource Name"; "Resource Name")
+            field("HISResource Name"; Rec."Resource Name")
             {
                 Description = 'KVS New';
                 DrillDown = false;
@@ -23,7 +24,7 @@ pageextension 50196 HISpageextension50196 extends "Time Sheet List PSA"
     }
     actions
     {
-        addafter("Create new Time Sheets")
+        addafter(CreatenewTimeSheets)
         {
             group("Hörmann")
             {
@@ -49,7 +50,7 @@ pageextension 50196 HISpageextension50196 extends "Time Sheet List PSA"
                     trigger OnAction()
                     begin
                         // START KVS003.stw
-                        StartPersPlanningT;
+                        Rec.StartPersPlanningT;
                         // STOP KVS003.stw
                     end;
                 }
@@ -57,4 +58,6 @@ pageextension 50196 HISpageextension50196 extends "Time Sheet List PSA"
         }
     }
 }
+
+#pragma implicitwith restore
 

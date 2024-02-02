@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50622 HISpageextension50622 extends "aWF - Time of Absence"
 {
     // ---------------------------------------------------------------
@@ -10,15 +11,17 @@ pageextension 50622 HISpageextension50622 extends "aWF - Time of Absence"
     {
         addafter("Changed At")
         {
-            field("HISReplacement by"; "Replacement by")
+            field("HISReplacement by"; Rec."hisReplacement by")
             {
                 Description = 'KVS New';
             }
-            field("HISManually Changed"; "Manually Changed")
+            field("HISManually Changed"; Rec."hisManually Changed")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

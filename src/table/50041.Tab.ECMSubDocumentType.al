@@ -9,7 +9,7 @@ table 50041 "HISECM-Sub Document Type"
 
     Caption = 'ECM-Sub Document Type';
     Description = 'ECM-Sub Document Type';
-    LookupPageID = "ECM-Sub Document Type";
+    LookupPageID = "HISECM-Sub Document Type";
 
     fields
     {

@@ -31,13 +31,13 @@ report 50105 "Build up Individual Commission"
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING("No.") WHERE("Final Invoice Created" = CONST(true));
+            DataItemTableView = SORTING("No.") WHERE("HISFinal Invoice Created" = CONST(true));
             RequestFilterFields = "No.", "Person Responsible", Status, "Closing Date";
 
             trigger OnAfterGetRecord()
             var
-                comJnlLineLoc: Record "Commission Journal Line";
-                comRateTempLoc: Record "Commission Rate" temporary;
+                comJnlLineLoc: Record "KVSKBACommissionJournalLine";
+                comRateTempLoc: Record "KVSKBACommissionRate" temporary;
             begin
                 Window.Update(1, "No.");
                 if ComLib.CreateNewJnlLineToJob(comJnlLineLoc, ComJnlBatch."Journal Template Name", ComJnlBatch.Name, NextLineNo, Job) then begin

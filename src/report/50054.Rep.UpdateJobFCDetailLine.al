@@ -7,7 +7,7 @@ report 50054 "HISUpdate Job FC Detail Line"
 
     dataset
     {
-        dataitem("Job Forecast Detail Line"; "Job Forecast Detail Line")
+        dataitem("Job Forecast Detail Line"; "HISJob Forecast Detail Line")
         {
 
             trigger OnAfterGetRecord()
@@ -16,7 +16,7 @@ report 50054 "HISUpdate Job FC Detail Line"
             begin
                 "Gen. Prod. Posting Group" := GetGenProdPostingGrp;
                 if Job.Get("Job No.") then
-                    "Responsibility Center" := Job."Responsibility Center";
+                    "Responsibility Center" := Job."KVSPSAResponsibility Center";
                 Modify(false);
             end;
         }

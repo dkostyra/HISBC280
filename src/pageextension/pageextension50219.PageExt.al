@@ -1,4 +1,5 @@
-pageextension 50219 HISpageextension50219 extends "Job Shipment List"
+#pragma implicitwith disable
+pageextension 50219 HISpageextension50219 extends "KVSPSAJob Shipment List"
 {
     // #1..16
     // 
@@ -12,9 +13,9 @@ pageextension 50219 HISpageextension50219 extends "Job Shipment List"
     //                         1053         Insert field "Job Description"
     layout
     {
-        addafter("Job No.")
+        addafter(JobNo)
         {
-            field("HISJob Description"; "Job Description")
+            field("HISJob Description"; Rec."Job Description")
             {
                 Description = 'KVS New';
                 DrillDown = false;
@@ -26,7 +27,7 @@ pageextension 50219 HISpageextension50219 extends "Job Shipment List"
         addfirst(reporting)
         {
         }
-        addafter("&Print")
+        addafter("Print")
         {
             action(HISPrintShipment)
             {
@@ -91,12 +92,12 @@ pageextension 50219 HISpageextension50219 extends "Job Shipment List"
 
     local procedure PrintUnpostedJobShipment(TypeOfPrintPar: Option Shipment,"Finishing Message","Order Confirmation")
     var
-        JobDocumentHeaderLoc: Record "Job Document Header";
+        JobDocumentHeaderLoc: Record "KVSPSAJob Document Header";
         UnpostedJobShipmentLoc: Report "HIS Unposted Job - Shipment";
     begin
         // START KVS001.stw
         // HIS.DAKO: Report changed to 50084!
-        JobDocumentHeaderLoc.SetRange("No.", "No.");
+        JobDocumentHeaderLoc.SetRange("No.", Rec."No.");
         UnpostedJobShipmentLoc.SetTableView(JobDocumentHeaderLoc);
         UnpostedJobShipmentLoc.SetTypeOfPrint(TypeOfPrintPar);
         UnpostedJobShipmentLoc.RunModal;
@@ -104,4 +105,6 @@ pageextension 50219 HISpageextension50219 extends "Job Shipment List"
         // STOP KVS001stw
     end;
 }
+
+#pragma implicitwith restore
 

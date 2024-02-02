@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50211 "HISRelease Reasons"
 {
     // ---------------------------------------------------------------
@@ -9,7 +10,7 @@ page 50211 "HISRelease Reasons"
 
     Caption = 'Release Reasons';
     PageType = List;
-    SourceTable = "Release Reason";
+    SourceTable = "HISRelease Reason";
 
     layout
     {
@@ -17,8 +18,8 @@ page 50211 "HISRelease Reasons"
         {
             repeater(Group)
             {
-                field("Code"; Code) { }
-                field(Description; Description) { }
+                field("Code"; Rec.Code) { }
+                field(Description; Rec.Description) { }
             }
         }
     }
@@ -27,4 +28,6 @@ page 50211 "HISRelease Reasons"
     {
     }
 }
+
+#pragma implicitwith restore
 

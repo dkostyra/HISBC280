@@ -11,7 +11,7 @@ report 50085 "HISSet Company Contact"
 
             trigger OnAfterGetRecord()
             begin
-                "Sales Header"."Company Contact No." := GetCompanyContact("Sales Header"."Sell-to Contact No.");
+                "Sales Header"."HISCompany Contact No." := GetCompanyContact("Sales Header"."Sell-to Contact No.");
                 "Sales Header".Modify;
             end;
         }
@@ -21,7 +21,7 @@ report 50085 "HISSet Company Contact"
 
             trigger OnAfterGetRecord()
             begin
-                "Purchase Header"."Company Contact No." := GetCompanyContact("Purchase Header"."Buy-from Contact No.");
+                "Purchase Header"."HISCompany Contact No." := GetCompanyContact("Purchase Header"."Buy-from Contact No.");
                 "Purchase Header".Modify;
             end;
         }
@@ -31,7 +31,7 @@ report 50085 "HISSet Company Contact"
 
             trigger OnAfterGetRecord()
             begin
-                "Sales Header Archive"."Company Contact No." := GetCompanyContact("Sales Header Archive"."Sell-to Contact No.");
+                "Sales Header Archive"."HISCompany Contact No." := GetCompanyContact("Sales Header Archive"."Sell-to Contact No.");
                 "Sales Header Archive".Modify;
             end;
         }
@@ -41,7 +41,7 @@ report 50085 "HISSet Company Contact"
 
             trigger OnAfterGetRecord()
             begin
-                "Purchase Header Archive"."Company Contact No." := GetCompanyContact("Purchase Header Archive"."Buy-from Contact No.");
+                "Purchase Header Archive"."HISCompany Contact No." := GetCompanyContact("Purchase Header Archive"."Buy-from Contact No.");
                 "Purchase Header Archive".Modify;
             end;
         }

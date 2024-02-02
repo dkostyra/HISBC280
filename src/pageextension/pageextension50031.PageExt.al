@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
 {
     // #1..125
@@ -23,14 +24,14 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
     {
         addafter("No.")
         {
-            field("HISNo. 2"; "No. 2")
+            field("HISNo. 2"; Rec."HISNo. 2")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Cross-Reference No.")
+        addafter("No.")
         {
-            field("HISVendor Item No."; "Vendor Item No.")
+            field("HISVendor Item No."; Rec."Vendor Item No.")
             {
                 Description = 'HIS New';
                 Visible = false;
@@ -38,13 +39,13 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         }
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
             }
         }
         addafter("Qty. Assigned")
         {
-            field("HISOrder Line Relationship"; "Order Line Relationship")
+            field("HISOrder Line Relationship"; Rec."HISOrder Line Relationship")
             {
                 AssistEdit = false;
                 BlankZero = true;
@@ -52,52 +53,52 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
                 DrillDown = false;
                 Editable = false;
                 Lookup = true;
-                LookupPageID = "Purchase Line Relationships";
+                LookupPageID = "HISPurchase Line Relationships";
             }
         }
         addafter("Job Line Disc. Amount (LCY)")
         {
-            field("HISJob Purchase w. Inventory"; "Job Purchase w. Inventory")
+            field("HISJob Purchase w. Inventory"; Rec.KVSPSAJobPurchWInventory)
             {
                 Description = 'HIS Visible TRUE';
                 Visible = true;
             }
         }
-        addafter("Document Process ID")
+        addafter("Item Reference No.")
         {
-            field("HISCustomer Reference"; "Customer Reference")
+            field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 Visible = false;
             }
         }
         addafter("Lead Time Calculation")
         {
-            field("HISReceipt not later than"; "Receipt not later than")
+            field("HISReceipt not later than"; Rec."HISReceipt not later than")
             {
             }
         }
         addafter(ShortcutDimCode8)
         {
-            field("HISGen. Prod. Posting Group"; "Gen. Prod. Posting Group")
+            field("HISGen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
             {
                 Description = 'HIS New';
                 Editable = false;
                 Visible = false;
             }
-            field("HISPurch. Account"; "Purch. Account")
+            field("HISPurch. Account"; Rec."HISPurch. Account")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISCauser of Demand Name"; "Causer of Demand Name")
+            field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
                 Description = 'HIS New';
             }
-            field("HISGuarantee Statement No."; "Guarantee Statement No.")
+            field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
             {
                 Description = 'HIS New';
             }
-            field("HISGuarantee Statement Status"; "Guarantee Statement Status")
+            field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
             {
                 Description = 'HIS New';
             }
@@ -275,7 +276,7 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         #5..7
         */
         //end;
-        addafter("Create Purch. Order C&onfirmations")
+        addafter("Item Tracking Lines")
         {
             action("HISEquipment Card")
             {
@@ -299,11 +300,11 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
 
                 trigger OnAction()
                 var
-                    pEqAss: Page "Equipment Assign";
+                    pEqAss: Page "HISEquipment Assign";
                 begin
                     // HIS410.DAKO++
                     pEqAss.LookupMode(true);
-                    pEqAss.SetSourceDocument(0, "Document No.");
+                    pEqAss.SetSourceDocument(0, Rec."Document No.");
                     pEqAss.RunModal;
                     // HIS410.DAKO--
                 end;
@@ -333,4 +334,6 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
     //Unsupported feature: Property Modification (Name) on "OnAfterValidateShortcutDimCode(PROCEDURE 27).ShortcutDimCode(Parameter 1001)".
 
 }
+
+#pragma implicitwith restore
 

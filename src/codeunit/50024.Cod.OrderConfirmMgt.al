@@ -45,7 +45,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
 
         // Update Document Type
         if IsOrderConfirmationLoc then begin
-            Rec."Document Type" := Rec."Document Type"::"Order Confirmation";
+            Rec."HISDocument Type" := Rec."HISDocument Type"::"Order Confirmation";
         end;
 
         // Update Line No. for manual matches
@@ -173,17 +173,17 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     begin
         if DCDocumentNo <> '' then begin
             if IsDocumentOrderConfirmation(DCDocumentNo) then begin
-                PurchDocMatch.SetRange("Document Type", PurchDocMatch."Document Type"::"Order Confirmation");
+                PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::"Order Confirmation");
             end else begin
-                PurchDocMatch.SetRange("Document Type", PurchDocMatch."Document Type"::Default);
+                PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::Default);
             end;
             exit;
         end;
 
         if IsAutoMatchForOrderConfirmation then begin
-            PurchDocMatch.SetRange("Document Type", PurchDocMatch."Document Type"::"Order Confirmation");
+            PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::"Order Confirmation");
         end else begin
-            PurchDocMatch.SetRange("Document Type", PurchDocMatch."Document Type"::Default);
+            PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::Default);
         end;
     end;
 
@@ -206,7 +206,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     [EventSubscriber(ObjectType::Codeunit, 6085709, 'OnCheckMatchedToQtyAfterSetFilterPurchDocMatch', '', true, false)]
     local procedure ExcludeOrderConfirmationMatchPurchDocManagementOnCheckMatchedToQtyAfterSetFilterPurchDocMatch(PurchaseLine: Record "Purchase Line"; OnTrigger: Option OnDelete,OnValidateQty; var PurchDocMatch: Record "CDC Purch. Doc. Match")
     begin
-        PurchDocMatch.SetRange("Document Type", PurchDocMatch."Document Type"::Default);
+        PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::Default);
     end;
 
     local procedure ___HelperFunctions___()
@@ -235,7 +235,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
             exit(false);
 
         LastDocNo := DocumentPar."No.";
-        LastDocIsOrderConfirmation := DCDocumentCategoryLoc."Document Type" = DCDocumentCategoryLoc."Document Type"::"Order Confirmation";
+        LastDocIsOrderConfirmation := DCDocumentCategoryLoc."HISDocument Type" = DCDocumentCategoryLoc."HISDocument Type"::"Order Confirmation";
         exit(LastDocIsOrderConfirmation);
     end;
 
@@ -258,7 +258,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
         PurchDocMatchLoc.SetRange("Purch. Doc. Type", PurchDocMatchLoc."Purch. Doc. Type"::Order);
         PurchDocMatchLoc.SetRange("Purch. Doc. No.", PurchLine."Document No.");
         PurchDocMatchLoc.SetRange("Purch. Line No.", PurchLine."Line No.");
-        PurchDocMatchLoc.SetRange("Document Type", PurchDocMatchLoc."Document Type"::"Order Confirmation");
+        PurchDocMatchLoc.SetRange("HISDocument Type", PurchDocMatchLoc."HISDocument Type"::"Order Confirmation");
         PurchDocMatchLoc.SetRange("Document No.", Document."No.");
         if PurchDocMatchLoc.FindFirst then begin
             PurchLineForManuallMatch := PurchLine;

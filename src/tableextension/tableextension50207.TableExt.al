@@ -1,4 +1,4 @@
-tableextension 50207 HIStableextension50207 extends "Work Package"
+tableextension 50207 HIStableextension50207 extends "kvspsaWork Package"
 {
     // #1..74
     // 
@@ -79,7 +79,7 @@ tableextension 50207 HIStableextension50207 extends "Work Package"
             Caption = 'Effort Range Code';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
-            TableRelation = "Effort Range";
+            TableRelation = "HISEffort Range";
         }
         field(50611; HISAddendum; Boolean)
         {
@@ -88,11 +88,11 @@ tableextension 50207 HIStableextension50207 extends "Work Package"
             Description = 'KVS001.stw';
         }
     }
-    keys
-    {
-        key(Key1; "Check Usage On Closing Invoice")
-        {
-        }
-    }
+    // keys
+    // {
+    //     key(Key1; "Check Usage On Closing Invoice")
+    //     {
+    //     }
+    // }
 }
 

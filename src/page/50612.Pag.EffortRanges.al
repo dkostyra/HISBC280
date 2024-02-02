@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50612 "HISEffort Ranges"
 {
     // ---------------------------------------------------------------
@@ -9,7 +10,7 @@ page 50612 "HISEffort Ranges"
 
     Caption = 'Effort Ranges';
     PageType = List;
-    SourceTable = "Effort Range";
+    SourceTable = "HISEffort Range";
 
     layout
     {
@@ -18,9 +19,9 @@ page 50612 "HISEffort Ranges"
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field("Code"; Code) { }
-                field(Description; Description) { }
-                field(Sequence; Sequence) { }
+                field("Code"; Rec.Code) { }
+                field(Description; Rec.Description) { }
+                field(Sequence; Rec.Sequence) { }
             }
         }
         area(factboxes)
@@ -38,4 +39,6 @@ page 50612 "HISEffort Ranges"
     {
     }
 }
+
+#pragma implicitwith restore
 

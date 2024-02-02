@@ -321,15 +321,15 @@ report 50058 "Trans. Res. Perf. f. Job Entry"
 
                 case CostRatePerfSource."Cost Type Overhead Cost" of
                     CostRatePerfSource."Cost Type Direct Cost"::Fix:
-                        Validate("Cost Rate Fix", "Job Ledger Entry"."Overhead Level 1 (LCY)");
+                        Validate("Cost Rate Fix", "Job Ledger Entry"."HISOverhead Level 1 (LCY)");
                     CostRatePerfSource."Cost Type Overhead Cost"::Variable:
-                        Validate("Cost Rate Var", "Job Ledger Entry"."Overhead Level 1 (LCY)");
+                        Validate("Cost Rate Var", "Job Ledger Entry"."HISOverhead Level 1 (LCY)");
                     CostRatePerfSource."Cost Type Overhead Cost"::"Mixed %":
                         begin
                             Validate("Cost Rate Fix", Round(
-                              ("Job Ledger Entry"."Overhead Level 1 (LCY)") * CostRatePerfSource."Fix % Direct Cost" / 100));
+                              ("Job Ledger Entry"."HISOverhead Level 1 (LCY)") * CostRatePerfSource."Fix % Direct Cost" / 100));
                             Validate("Cost Rate Var",
-                              "Job Ledger Entry"."Overhead Level 1 (LCY)" - "Cost Rate Fix");
+                              "Job Ledger Entry"."HISOverhead Level 1 (LCY)" - "Cost Rate Fix");
                         end;
                 end;
             end else begin
@@ -421,15 +421,15 @@ report 50058 "Trans. Res. Perf. f. Job Entry"
 
                 case RefUnitPostingSetup."Cost Type Overhead Cost" of
                     RefUnitPostingSetup."Cost Type Overhead Cost"::Fix:
-                        Validate("Cost Rate Fix", "Job Ledger Entry"."Overhead Level 1 (LCY)");
+                        Validate("Cost Rate Fix", "Job Ledger Entry"."HISOverhead Level 1 (LCY)");
                     RefUnitPostingSetup."Cost Type Overhead Cost"::Variable:
-                        Validate("Cost Rate Var", "Job Ledger Entry"."Overhead Level 1 (LCY)");
+                        Validate("Cost Rate Var", "Job Ledger Entry"."HISOverhead Level 1 (LCY)");
                     RefUnitPostingSetup."Cost Type Overhead Cost"::"Mixed %":
                         begin
                             Validate("Cost Rate Fix", Round(
-                              ("Job Ledger Entry"."Overhead Level 1 (LCY)") * RefUnitPostingSetup."Fix % Overhead Cost" / 100));
+                              ("Job Ledger Entry"."HISOverhead Level 1 (LCY)") * RefUnitPostingSetup."Fix % Overhead Cost" / 100));
                             Validate("Cost Rate Var",
-                              "Job Ledger Entry"."Overhead Level 1 (LCY)" - "Cost Rate Fix");
+                              "Job Ledger Entry"."HISOverhead Level 1 (LCY)" - "Cost Rate Fix");
                         end;
                 end;
             end else begin

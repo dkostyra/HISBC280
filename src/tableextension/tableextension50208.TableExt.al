@@ -1,4 +1,4 @@
-tableextension 50208 HIStableextension50208 extends "PSA Job Account Entry"
+tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
 {
     // #1..28
     // 
@@ -50,7 +50,7 @@ tableextension 50208 HIStableextension50208 extends "PSA Job Account Entry"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50502; "HISAdministration Overhead (LCY)"; Decimal)
+        field(50502; "HISAdministrationOverhead(LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -90,7 +90,7 @@ tableextension 50208 HIStableextension50208 extends "PSA Job Account Entry"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50509; "HISTotal Cost with Overhead (LCY)"; Decimal)
+        field(50509; "HISTotalCostwithOverhead (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -102,7 +102,7 @@ tableextension 50208 HIStableextension50208 extends "PSA Job Account Entry"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("PSA Job Account Entry"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("KVSPSA Job Account Entry"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -114,10 +114,10 @@ tableextension 50208 HIStableextension50208 extends "PSA Job Account Entry"
 
         //Unsupported feature: Property Modification (SumIndexFields) on ""Active,""Job Status"",""Job Account No."",""Sales Job Account No."",""Job No."",""Job Budget Name"",""Global Dimension 1 Code"",""Global Dimension 2 Code"",Date"(Key)".
 
-        key(Key1; "Job No.", "Job Account No.")
-        {
-            SumIndexFields = "Total Cost with Overhead (LCY)";
-        }
+        // key(Key1; "Job No.", "Job Account No.")
+        // {
+        //     SumIndexFields = "HISTotalCostwithOverhead (LCY)";
+        // }
     }
 }
 

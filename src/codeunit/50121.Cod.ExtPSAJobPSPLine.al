@@ -50,8 +50,8 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
 
     internal procedure GetGenProductPostingGrp(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Code[10]
     var
-        WorkPackageLoc: Record "Work Package";
-        ExtWorkPackageLoc: Codeunit "Ext. Work Package";
+        WorkPackageLoc: Record "KVSPSAWork Package";
+        ExtWorkPackageLoc: Codeunit "HISExt. Work Package";
     begin
         if (PSAJobPSPLineVar.Type <> PSAJobPSPLineVar.Type::"Work Package") or
            (PSAJobPSPLineVar."No." = '')
@@ -68,7 +68,7 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
     begin
         PSAJobPSPLineVar.TestField("Job No.");
         JobLoc.Get(PSAJobPSPLineVar."Job No.");
-        exit(JobLoc."Job Posting in Quote")
+        exit(JobLoc."HISJob Posting in Quote")
     end;
 
     internal procedure GetStartingDate(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) StartingDateRetVAl: Date
@@ -94,23 +94,23 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
 
     local procedure CheckWorkStatus(pPSPLine: Record KVSPSAJobPSPLine)
     var
-        rWorkPackage: Record "Work Package";
+        rWorkPackage: Record "KVSPSAWork Package";
     begin
         // HIS321.DAKO++
         if pPSPLine.Type <> pPSPLine.Type::"Work Package" then
             exit;
         if not rWorkPackage.Get(pPSPLine."No.") then
             exit;
-        case rWorkPackage."Work Status" of
-            rWorkPackage."Work Status"::open:
+        case rWorkPackage."HISWork Status" of
+            rWorkPackage."HISWork Status"::open:
                 begin
                     if not (pPSPLine."Work Status" in [pPSPLine."Work Status"::open, pPSPLine."Work Status"::finished, pPSPLine."Work Status"::canceled]) then
-                        Error(C_KVS_WorkStatusErr, pPSPLine."Work Status", rWorkPackage."Work Status");
+                        Error(C_KVS_WorkStatusErr, pPSPLine."Work Status", rWorkPackage."HISWork Status");
                 end;
-            rWorkPackage."Work Status"::"in progress":
+            rWorkPackage."HISWork Status"::"in progress":
                 begin
                     if not (pPSPLine."Work Status" in [pPSPLine."Work Status"::"in progress", pPSPLine."Work Status"::finished, pPSPLine."Work Status"::canceled]) then
-                        Error(C_KVS_WorkStatusErr, pPSPLine."Work Status", rWorkPackage."Work Status");
+                        Error(C_KVS_WorkStatusErr, pPSPLine."Work Status", rWorkPackage."HISWork Status");
                 end;
         end; //CASE
         // HIS321.DAKO--
@@ -118,7 +118,7 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
 
     internal procedure DetailedBudgetIntoPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine; var pCostSum: Decimal; var pPriceSum: Decimal; var pDiscountSum: Decimal; var pPriceSumFCY: Decimal; var pDiscountSumFCY: Decimal)
     var
-        rBudgetEntry: Record "PSA Job Budget Entry";
+        rBudgetEntry: Record "KVSPSA Job Budget Entry";
         rBudgetLine: Record "KVSPSA Job Budget Line";
     begin
         // HIS301.DAKO++
@@ -132,7 +132,7 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
         rBudgetLine.SetRange("Job Budget Name", PSAJobPSPLineVar."Job Budget Name");
         rBudgetLine.SetRange("Version No.", PSAJobPSPLineVar."Version No.");
         rBudgetLine.SetRange("PSP Line No.", PSAJobPSPLineVar."Line No.");
-        rBudgetLine.SetRange("Budget Calculation", true);
+        rBudgetLine.SetRange("HISBudget Calculation", true);
         if rBudgetLine.FindSet then begin
             repeat
                 rBudgetEntry.Reset;
@@ -169,7 +169,7 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
         BudgetLines.SetRange("Job Budget Name", PSAJobPSPLineVar."Job Budget Name");
         BudgetLines.SetRange("Version No.", PSAJobPSPLineVar."Version No.");
         BudgetLines.SetRange("PSP Line No.", PSAJobPSPLineVar."Line No.");
-        BudgetLines.SetRange("Budget Calculation", true);
+        BudgetLines.SetRange("HISBudget Calculation", true);
 
         SalesQty := 0;
         Qty := 0;
@@ -179,7 +179,7 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
                 if ((BudgetLines.Type = BudgetLines.Type::Resource) or
                     (BudgetLines.Type = BudgetLines.Type::"Group (Resource)")) and
                    (BudgetLines."Unit of Measure Code" = PSAJobPSPLineVar."Unit of Measure Code") and
-                   (BudgetLines."Invoicing Unit of Measure Code" = PSAJobPSPLineVar."Invoicing Unit of Measure Code")
+                   (BudgetLines.KVSPSAInvoicUnitOfMeasureCode = PSAJobPSPLineVar.KVSPSAInvoicUnitOfMeasureCode)
                 then begin
                     BudgetLines.CalcFields(Quantity, "Invoicing Quantity");
                     Qty := Qty + BudgetLines.Quantity;

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50076 "HISPurch. Order Lines HLG"
 {
     Caption = 'Purch. Order Lines';
@@ -24,9 +25,9 @@ page 50076 "HISPurch. Order Lines HLG"
                     trigger OnValidate()
                     begin
                         if DocNoFilter = '' then
-                            SetRange("Document No.")
+                            Rec.SetRange("Document No.")
                         else
-                            SetRange("Document No.", DocNoFilter);
+                            Rec.SetRange("Document No.", DocNoFilter);
                         CurrPage.Update;
                     end;
                 }
@@ -39,9 +40,9 @@ page 50076 "HISPurch. Order Lines HLG"
                     trigger OnValidate()
                     begin
                         if JobNoFilter = '' then
-                            SetRange("Job No.")
+                            Rec.SetRange("Job No.")
                         else
-                            SetRange("Job No.", JobNoFilter);
+                            Rec.SetRange("Job No.", JobNoFilter);
                         CurrPage.Update;
                     end;
                 }
@@ -54,185 +55,186 @@ page 50076 "HISPurch. Order Lines HLG"
                     trigger OnValidate()
                     begin
                         if VendNoFilter = '' then
-                            SetRange("Buy-from Vendor No.")
+                            Rec.SetRange("Buy-from Vendor No.")
                         else
-                            SetRange("Buy-from Vendor No.", VendNoFilter);
+                            Rec.SetRange("Buy-from Vendor No.", VendNoFilter);
                         CurrPage.Update;
                     end;
                 }
             }
             repeater(Group)
             {
-                field("Buy-from Vendor No."; "Buy-from Vendor No.") { }
+                field("Buy-from Vendor No."; Rec."Buy-from Vendor No.") { }
                 field("Buy-from Vendor Name"; VendorName)
                 {
                     Caption = 'Buy-from Vendor Name';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     Editable = false;
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     Editable = false;
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     Editable = false;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     Editable = false;
                 }
-                field("Location Code"; "Location Code") { }
-                field("Expected Receipt Date"; "Expected Receipt Date") { }
-                field(Description; Description) { }
-                field("Description 2"; "Description 2")
+                field("Location Code"; Rec."Location Code") { }
+                field("Expected Receipt Date"; Rec."Expected Receipt Date") { }
+                field(Description; Rec.Description) { }
+                field("Description 2"; Rec."Description 2")
                 {
                     Visible = false;
                 }
-                field("Unit of Measure"; "Unit of Measure")
+                field("Unit of Measure"; Rec."Unit of Measure")
                 {
                     Editable = false;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     Editable = false;
                 }
-                field("Outstanding Quantity"; "Outstanding Quantity") { }
-                field("Direct Unit Cost"; "Direct Unit Cost")
-                {
-                    Editable = false;
-                    Visible = false;
-                }
-                field("Unit Cost (LCY)"; "Unit Cost (LCY)")
-                {
-                    Visible = false;
-                }
-                field("VAT %"; "VAT %")
-                {
-                    Visible = false;
-                }
-                field(Amount; Amount) { }
-                field("Amount Including VAT"; "Amount Including VAT")
-                {
-                    Visible = false;
-                }
-                field("Unit Price (LCY)"; "Unit Price (LCY)")
-                {
-                    Visible = false;
-                }
-                field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
-                {
-                    Visible = false;
-                }
-                field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
-                {
-                    Visible = false;
-                }
-                field("Job No."; "Job No.") { }
-                field("Outstanding Amount"; "Outstanding Amount")
-                {
-                    Visible = false;
-                }
-                field("Qty. Rcd. Not Invoiced"; "Qty. Rcd. Not Invoiced")
-                {
-                    Visible = false;
-                }
-                field("Amt. Rcd. Not Invoiced"; "Amt. Rcd. Not Invoiced")
-                {
-                    Visible = false;
-                }
-                field("Quantity Received"; "Quantity Received") { }
-                field("Quantity Invoiced"; "Quantity Invoiced") { }
-                field("Pay-to Vendor No."; "Pay-to Vendor No.")
-                {
-                    Visible = false;
-                }
-                field("Vendor Item No."; "Vendor Item No.") { }
-                field("Gen. Bus. Posting Group"; "Gen. Bus. Posting Group")
+                field("Outstanding Quantity"; Rec."Outstanding Quantity") { }
+                field("Direct Unit Cost"; Rec."Direct Unit Cost")
                 {
                     Editable = false;
                     Visible = false;
                 }
-                field("Gen. Prod. Posting Group"; "Gen. Prod. Posting Group")
+                field("Unit Cost (LCY)"; Rec."Unit Cost (LCY)")
+                {
+                    Visible = false;
+                }
+                field("VAT %"; Rec."VAT %")
+                {
+                    Visible = false;
+                }
+                field(Amount; Rec.Amount) { }
+                field("Amount Including VAT"; Rec."Amount Including VAT")
+                {
+                    Visible = false;
+                }
+                field("Unit Price (LCY)"; Rec."Unit Price (LCY)")
+                {
+                    Visible = false;
+                }
+                field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
+                {
+                    Visible = false;
+                }
+                field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
+                {
+                    Visible = false;
+                }
+                field("Job No."; Rec."Job No.") { }
+                field("Outstanding Amount"; Rec."Outstanding Amount")
+                {
+                    Visible = false;
+                }
+                field("Qty. Rcd. Not Invoiced"; Rec."Qty. Rcd. Not Invoiced")
+                {
+                    Visible = false;
+                }
+                field("Amt. Rcd. Not Invoiced"; Rec."Amt. Rcd. Not Invoiced")
+                {
+                    Visible = false;
+                }
+                field("Quantity Received"; Rec."Quantity Received") { }
+                field("Quantity Invoiced"; Rec."Quantity Invoiced") { }
+                field("Pay-to Vendor No."; Rec."Pay-to Vendor No.")
+                {
+                    Visible = false;
+                }
+                field("Vendor Item No."; Rec."Vendor Item No.") { }
+                field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
                 {
                     Editable = false;
                     Visible = false;
                 }
-                field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
+                field("Gen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
                 {
                     Editable = false;
                     Visible = false;
                 }
-                field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
+                field("VAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
                 {
                     Editable = false;
                     Visible = false;
                 }
-                field("Currency Code"; "Currency Code")
-                {
-                    Visible = false;
-                }
-                field("Outstanding Amount (LCY)"; "Outstanding Amount (LCY)")
-                {
-                    Visible = false;
-                }
-                field("Amt. Rcd. Not Invoiced (LCY)"; "Amt. Rcd. Not Invoiced (LCY)")
-                {
-                    Visible = false;
-                }
-                field("Unit Cost"; "Unit Cost")
-                {
-                    Visible = false;
-                }
-                field("Line Amount"; "Line Amount")
+                field("VAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
                 {
                     Editable = false;
                     Visible = false;
                 }
-                field("Variant Code"; "Variant Code") { }
-                field("Unit of Measure Code"; "Unit of Measure Code")
-                {
-                    Editable = false;
-                }
-                field("Cross-Reference No."; "Cross-Reference No.") { }
-                field("Planned Receipt Date"; "Planned Receipt Date") { }
-                field("Order Date"; "Order Date") { }
-                field("Requested Receipt Date"; "Requested Receipt Date") { }
-                field("Promised Receipt Date"; "Promised Receipt Date") { }
-                field("Receipt not later than"; "Receipt not later than") { }
-                field("Guarantee Statement No."; "Guarantee Statement No.") { }
-                field("Guarantee Statement Status"; "Guarantee Statement Status")
-                {
-                    Editable = false;
-                }
-                field("Customer Reference"; "Customer Reference") { }
-                field("Work Package Code"; "Work Package Code") { }
-                field("Job Description"; "Job Description") { }
-                field("Job Account No."; "Job Account No.")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     Visible = false;
                 }
-                field("Budget Line No."; "Budget Line No.")
+                field("Outstanding Amount (LCY)"; Rec."Outstanding Amount (LCY)")
+                {
+                    Visible = false;
+                }
+                field("Amt. Rcd. Not Invoiced (LCY)"; Rec."Amt. Rcd. Not Invoiced (LCY)")
+                {
+                    Visible = false;
+                }
+                field("Unit Cost"; Rec."Unit Cost")
+                {
+                    Visible = false;
+                }
+                field("Line Amount"; Rec."Line Amount")
                 {
                     Editable = false;
                     Visible = false;
                 }
-                field("To-Do No."; "To-Do No.") { }
-                field("Phase Code"; "Phase Code")
+                field("Variant Code"; Rec."Variant Code") { }
+                field("Unit of Measure Code"; Rec."Unit of Measure Code")
+                {
+                    Editable = false;
+                }
+                //field("Cross-Reference No."; Rec."Cross-Reference No.") { }
+
+                field("Planned Receipt Date"; Rec."Planned Receipt Date") { }
+                field("Order Date"; Rec."Order Date") { }
+                field("Requested Receipt Date"; Rec."Requested Receipt Date") { }
+                field("Promised Receipt Date"; Rec."Promised Receipt Date") { }
+                field("Receipt not later than"; Rec."HISReceipt not later than") { }
+                FIELD("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.") { }
+                FIELD("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
+                {
+                    Editable = false;
+                }
+                field("HISCustomer Reference"; Rec."HISCustomer Reference") { }
+                field("Work Package Code"; Rec."KVSPSAWork Package Code") { }
+                field("Job Description"; Rec."KVSPSAJob Description") { }
+                field("Job Account No."; Rec."KVSPSAJob Account No.")
                 {
                     Visible = false;
                 }
-                field("Task Code"; "Task Code")
+                field("Budget Line No."; Rec."KVSPSABudget Line No.")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+                field("To-Do No."; Rec."KVSPSATo-Do No.") { }
+                field("Phase Code"; Rec."KVSPSAPhase Code")
                 {
                     Visible = false;
                 }
-                field("Step Code"; "Step Code")
+                field("Task Code"; Rec."KVSPSATask Code")
                 {
                     Visible = false;
                 }
-                field("Work Type Code"; "Work Type Code")
+                field("Step Code"; Rec."KVSPSAStep Code")
+                {
+                    Visible = false;
+                }
+                field("Work Type Code"; Rec."KVSPSAWork Type Code")
                 {
                     Visible = false;
                 }
@@ -261,7 +263,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                 trigger OnAction()
                 begin
-                    SetCurrentKey("Document Type", "Document No.", "Line No.");
+                    Rec.SetCurrentKey("Document Type", "Document No.", "Line No.");
                     CurrPage.Update;
                 end;
             }
@@ -333,7 +335,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                     trigger OnAction()
                     begin
-                        ShowReservationEntries(true);
+                        Rec.ShowReservationEntries(true);
                     end;
                 }
                 action("Item Tracking Lines")
@@ -344,7 +346,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                     trigger OnAction()
                     begin
-                        OpenItemTrackingLines;
+                        Rec.OpenItemTrackingLines;
                     end;
                 }
                 action(Dimensions)
@@ -356,7 +358,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                     trigger OnAction()
                     begin
-                        ShowDimensions;
+                        Rec.ShowDimensions;
                     end;
                 }
                 action("Co&mments")
@@ -366,7 +368,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                     trigger OnAction()
                     begin
-                        ShowLineComments;
+                        Rec.ShowLineComments;
                     end;
                 }
                 action(ItemChargeAssignment)
@@ -377,19 +379,19 @@ page 50076 "HISPurch. Order Lines HLG"
 
                     trigger OnAction()
                     begin
-                        ShowItemChargeAssgnt;
+                        Rec.ShowItemChargeAssgnt;
                     end;
                 }
                 action(DeferralSchedule)
                 {
                     Caption = 'Deferral Schedule';
-                    Enabled = "Deferral Code" <> '';
+                    Enabled = Rec."Deferral Code" <> '';
                     Image = PaymentPeriod;
 
                     trigger OnAction()
                     begin
-                        PurchHeader.Get("Document Type", "Document No.");
-                        ShowDeferrals(PurchHeader."Posting Date", PurchHeader."Currency Code")
+                        PurchHeader.Get(Rec."Document Type", Rec."Document No.");
+                        Rec.ShowDeferrals(PurchHeader."Posting Date", PurchHeader."Currency Code")
                     end;
                 }
                 action("Navigate Doc. Proc. ID")
@@ -566,8 +568,8 @@ page 50076 "HISPurch. Order Lines HLG"
 
                     trigger OnAction()
                     begin
-                        Find;
-                        ShowReservation;
+                        Rec.Find;
+                        Rec.ShowReservation;
                     end;
                 }
                 action(OrderTracking)
@@ -668,7 +670,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
     trigger OnOpenPage()
     begin
-        DocNoFilter := GetFilter("Document No.");
+        DocNoFilter := Rec.GetFilter("Document No.");
 
 
     end;
@@ -694,16 +696,16 @@ page 50076 "HISPurch. Order Lines HLG"
         RefreshMessageText: Text;
         TypeChosen: Boolean;
         _KFW_: Boolean;
-        PurchaseProc: Codeunit "Purchase Lib";
-        PurchasePrice: Codeunit "Purchase Price Lib";
+        PurchaseProc: Codeunit KVSKBAPurchaseLib;
+        PurchasePrice: Codeunit "KVSKBAPurchasePriceLib";
         SpecialNoteText: Text[50];
-        [InDataSet]
+
         SpecialNoteBtnVisible: Boolean;
-        [InDataSet]
+
         DescriptionIndent: Integer;
         _PSA_: Boolean;
         Job: Record Job;
-        [InDataSet]
+
         PrintBold: Boolean;
         Text000: Label 'Unable to run this function while in View mode.';
         Text001: Label 'You cannot use the Explode BOM function because a prepayment of the purchase order has been invoiced.';
@@ -722,7 +724,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
     local procedure ExplodeBOM()
     begin
-        if "Prepmt. Amt. Inv." <> 0 then
+        if Rec."Prepmt. Amt. Inv." <> 0 then
             Error(Text001);
         CODEUNIT.Run(CODEUNIT::"Purch.-Explode BOM", Rec);
     end;
@@ -732,8 +734,8 @@ page 50076 "HISPurch. Order Lines HLG"
         SalesHeader: Record "Sales Header";
         SalesOrder: Page "Sales Order";
     begin
-        TestField("Sales Order No.");
-        SalesHeader.SetRange("No.", "Sales Order No.");
+        Rec.TestField("Sales Order No.");
+        SalesHeader.SetRange("No.", Rec."Sales Order No.");
         SalesOrder.SetTableView(SalesHeader);
         SalesOrder.Editable := false;
         SalesOrder.Run;
@@ -762,8 +764,8 @@ page 50076 "HISPurch. Order Lines HLG"
         SalesHeader: Record "Sales Header";
         SalesOrder: Page "Sales Order";
     begin
-        TestField("Special Order Sales No.");
-        SalesHeader.SetRange("No.", "Special Order Sales No.");
+        Rec.TestField("Special Order Sales No.");
+        SalesHeader.SetRange("No.", Rec."Special Order Sales No.");
         SalesOrder.SetTableView(SalesHeader);
         SalesOrder.Editable := false;
         SalesOrder.Run;
@@ -790,14 +792,14 @@ page 50076 "HISPurch. Order Lines HLG"
 
     local procedure ShowPrices()
     begin
-        PurchHeader.Get("Document Type", "Document No.");
+        PurchHeader.Get(Rec."Document Type", Rec."Document No.");
         Clear(PurchPriceCalcMgt);
         PurchPriceCalcMgt.GetPurchLinePrice(PurchHeader, Rec);
     end;
 
     local procedure ShowLineDisc()
     begin
-        PurchHeader.Get("Document Type", "Document No.");
+        PurchHeader.Get(Rec."Document Type", Rec."Document No.");
         Clear(PurchPriceCalcMgt);
         PurchPriceCalcMgt.GetPurchLineLineDisc(PurchHeader, Rec);
     end;
@@ -805,7 +807,7 @@ page 50076 "HISPurch. Order Lines HLG"
     local procedure NoOnAfterValidate()
     begin
         InsertExtendedText(false);
-        if (Type = Type::"Charge (Item)") and ("No." <> xRec."No.") and
+        if (Rec.Type = Rec.Type::"Charge (Item)") and (Rec."No." <> xRec."No.") and
            (xRec."No." <> '')
         then
             CurrPage.SaveRecord;
@@ -820,7 +822,7 @@ page 50076 "HISPurch. Order Lines HLG"
     begin
         CurrPage.SaveRecord;
 
-        PurchHeader.Get("Document Type", "Document No.");
+        PurchHeader.Get(Rec."Document Type", Rec."Document No.");
         if DocumentTotals.PurchaseCheckNumberOfLinesLimit(PurchHeader) then
             DocumentTotals.PurchaseRedistributeInvoiceDiscountAmounts(Rec, VATAmount, TotalPurchaseLine);
         CurrPage.Update;
@@ -828,7 +830,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
     local procedure ValidateSaveShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
     begin
-        ValidateShortcutDimCode(FieldNumber, ShortcutDimCode);
+        Rec.ValidateShortcutDimCode(FieldNumber, ShortcutDimCode);
         CurrPage.SaveRecord;
     end;
 
@@ -853,7 +855,7 @@ page 50076 "HISPurch. Order Lines HLG"
     begin
         // Start kfw05.MS
         PurchaseProc.ShowPurchDocTextLines(
-          "Document Type", "Document No.", "Line No.",
+          Rec."Document Type", Rec."Document No.", Rec."Line No.",
           positionPar)
         // Stop kfw05.MS
     end;
@@ -881,14 +883,14 @@ page 50076 "HISPurch. Order Lines HLG"
     begin
         // stop KFW13.MS
         PurchaseProc.ShowPurchOrderConfLines(
-          "Document Type", "Document No.", "Line No.");
+          Rec."Document Type", Rec."Document No.", Rec."Line No.");
         // start KFW13.MS
     end;
 
     local procedure NewCalcDUnitCostLineDisc()
     var
         purchLineLoc: Record "Purchase Line";
-        purchPriceLibLoc: Codeunit "Purchase Price Lib";
+        purchPriceLibLoc: Codeunit KVSKBAPurchasePriceLib;
         C_PSA001Loc: Label 'Do you want to update the Unit Price and Line Discount of marked lines?';
     begin
         // start TKFW15.MS
@@ -954,10 +956,12 @@ page 50076 "HISPurch. Order Lines HLG"
     var
         irVend: Record Vendor;
     begin
-        if irVend.Get("Buy-from Vendor No.") then
+        if irVend.Get(Rec."Buy-from Vendor No.") then
             exit(irVend.Name)
         else
             exit('');
     end;
 }
+
+#pragma implicitwith restore
 

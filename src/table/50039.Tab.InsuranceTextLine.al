@@ -43,7 +43,7 @@ table 50039 "HISInsurance Text Line"
     var
         OneEditorMgtLoc: Codeunit KVSKBAEditorMgt;
     begin
-        OneEditorMgtLoc.RunEditor() //   TextEditInsurance(Rec);
+        OneEditorMgtLoc.RunEditor(Rec.Text) //   TextEditInsurance(Rec);
     end;
 }
 

@@ -104,7 +104,7 @@ tableextension 50164 HIStableextension50164 extends "KVSPSAJob Forecast Header"
         }
         field(50602; "HISJob Responsible Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("Job Person Responsible")));
+            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISJob Person Responsible")));
             Caption = 'Job Responsible Name';
             Description = 'KVS001.stw';
             Editable = false;
@@ -120,7 +120,7 @@ tableextension 50164 HIStableextension50164 extends "KVSPSAJob Forecast Header"
         }
         field(50604; "HISJob Responsible Subst. Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("Job Person Responsible Subst.")));
+            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISJob Person Responsible Subst.")));
             Caption = 'Job Responsible Substitute Name';
             Description = 'KVS001.stw';
             Editable = false;

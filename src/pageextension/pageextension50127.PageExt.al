@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50127 HISpageextension50127 extends "Location Card"
 {
     // #1..36
@@ -15,20 +16,20 @@ pageextension 50127 HISpageextension50127 extends "Location Card"
     {
         addafter(ContactDetails)
         {
-            field("HISResponsible No."; "Responsible No.")
+            field("HISResponsible No."; Rec."HISResponsible No.")
             {
                 Description = 'HIS New';
             }
-            field("HISResponsible Name"; "Responsible Name")
+            field("HISResponsible Name"; Rec."HISResponsible Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
             }
-            field("HISWhse. Clerk No."; "Whse. Clerk No.")
+            field("HISWhse. Clerk No."; Rec."HISWhse. Clerk No.")
             {
                 Description = 'HIS New';
             }
-            field("HISWhse. Clerk Name"; "Whse. Clerk Name")
+            field("HISWhse. Clerk Name"; Rec."HISWhse. Clerk Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
@@ -36,4 +37,6 @@ pageextension 50127 HISpageextension50127 extends "Location Card"
         }
     }
 }
+
+#pragma implicitwith restore
 

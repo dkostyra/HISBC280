@@ -33,11 +33,11 @@ tableextension 50105 HIStableextension50105 extends "Return Receipt Header"
             Description = 'ECM';
         }
     }
-    keys
-    {
-        key(Key1; "Document Archived")
-        {
-        }
-    }
+    // keys
+    // {
+    //     key(Key1; "Document Archived")
+    //     {
+    //     }
+    // }
 }
 

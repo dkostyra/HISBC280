@@ -1,4 +1,5 @@
-pageextension 50197 HISpageextension50197 extends "PSP Job Budget Line Template"
+#pragma implicitwith disable
+pageextension 50197 HISpageextension50197 extends KVSPSAPSPJobBudgetLineTemplate
 {
     // #1..20
     // 
@@ -12,28 +13,30 @@ pageextension 50197 HISpageextension50197 extends "PSP Job Budget Line Template"
     //                         200053730    New Field "Budget Calculation"
     layout
     {
-        addafter("Work Type Code")
+        addafter(WorkTypeCode)
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS New';
             }
         }
-        addafter("Invoicing Unit of Measure Code")
+        addafter(InvoicingUnitofMeasureCode)
         {
-            field("HISDirect Unit Cost (LCY)"; "Direct Unit Cost (LCY)")
+            field("HISDirect Unit Cost (LCY)"; Rec."HISDirect Unit Cost (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Calculation"; "Budget Calculation")
+            field("HISBudget Calculation"; Rec."HISBudget Calculation")
             {
                 Description = 'KVS New';
             }
-            field("HISPurchase By Vendor"; "Purchase By Vendor")
+            field("HISPurchase By Vendor"; Rec."HISPurchase By Vendor")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

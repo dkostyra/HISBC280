@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50210 "HISSanction Data Protocol"
 {
     // ---------------------------------------------------------------
@@ -9,7 +10,7 @@ page 50210 "HISSanction Data Protocol"
 
     Caption = 'Sanction Data Protocol';
     PageType = List;
-    SourceTable = "Sanction Data Protocol";
+    SourceTable = "HISSanction Data Protocol";
 
     layout
     {
@@ -17,42 +18,42 @@ page 50210 "HISSanction Data Protocol"
         {
             repeater(Group)
             {
-                field("Transaction No."; "Transaction No.") { }
-                field("Date/Time"; "Date/Time")
+                field("Transaction No."; Rec."Transaction No.") { }
+                field("Date/Time"; Rec."Date/Time")
                 {
                     Editable = false;
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     Editable = false;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     Editable = false;
                 }
-                field("Out. Name"; "Out. Name") { }
-                field("Out. City"; "Out. City") { }
-                field("Out. Country Code"; "Out. Country Code") { }
-                field("Out. Address"; "Out. Address") { }
-                field("Inc. Response"; "Inc. Response")
+                field("Out. Name"; Rec."Out. Name") { }
+                field("Out. City"; Rec."Out. City") { }
+                field("Out. Country Code"; Rec."Out. Country Code") { }
+                field("Out. Address"; Rec."Out. Address") { }
+                field("Inc. Response"; Rec."Inc. Response")
                 {
                     Editable = false;
                 }
-                field("Duration"; Duration)
+                field("Duration"; Rec.Duration)
                 {
                     Editable = false;
                 }
-                field("Sanction Check Response"; "Sanction Check Response")
+                field("Sanction Check Response"; Rec."Sanction Check Response")
                 {
                     Editable = false;
                 }
-                field("Release Reason"; "Release Reason") { }
-                field("Release given"; "Release given") { }
-                field("Release given by"; "Release given by")
+                field("Release Reason"; Rec."Release Reason") { }
+                field("Release given"; Rec."Release given") { }
+                field("Release given by"; Rec."Release given by")
                 {
                     Editable = false;
                 }
-                field("Release given on/at"; "Release given on/at")
+                field("Release given on/at"; Rec."Release given on/at")
                 {
                     Editable = false;
                 }
@@ -62,51 +63,51 @@ page 50210 "HISSanction Data Protocol"
                     Editable = false;
                     OptionCaption = 'Pending,Failed,Passed,Not Required,Skipped';
                 }
-                field("Position of the audit log ID"; "Position of the audit log ID")
+                field("Position of the audit log ID"; Rec."Position of the audit log ID")
                 {
                     Editable = false;
                 }
-                field("Date of the check in Zerberus"; "Date of the check in Zerberus")
+                field("Date of the check in Zerberus"; Rec."Date of the check in Zerberus")
                 {
                     Editable = false;
                 }
-                field("Time of testing in Zerberus"; "Time of testing in Zerberus")
+                field("Time of testing in Zerberus"; Rec."Time of testing in Zerberus")
                 {
                     Editable = false;
                 }
-                field("SAP User ID"; "SAP User ID")
+                field("SAP User ID"; Rec."SAP User ID")
                 {
                     Editable = false;
                 }
-                field("Status Address Check Zerberus"; "Status Address Check Zerberus")
+                field("Status Address Check Zerberus"; Rec."Status Address Check Zerberus")
                 {
                     Editable = false;
                 }
-                field("Version No. of Sanc. List"; "Version No. of Sanc. List")
+                field("Version No. of Sanc. List"; Rec."Version No. of Sanc. List")
                 {
                     Editable = false;
                 }
-                field("ID of the audit log"; "ID of the audit log")
+                field("ID of the audit log"; Rec."ID of the audit log")
                 {
                     Editable = false;
                 }
-                field("Entry No. of suspect enties"; "Entry No. of suspect enties")
+                field("Entry No. of suspect enties"; Rec."Entry No. of suspect enties")
                 {
                     Editable = false;
                 }
-                field("Type of suspected case"; "Type of suspected case")
+                field("Type of suspected case"; Rec."Type of suspected case")
                 {
                     Editable = false;
                 }
-                field("ID of list entry"; "ID of list entry")
+                field("ID of list entry"; Rec."ID of list entry")
                 {
                     Editable = false;
                 }
-                field("Percentage value of matching"; "Percentage value of matching")
+                field("Percentage value of matching"; Rec."Percentage value of matching")
                 {
                     Editable = false;
                 }
-                field("Rank of List Entries by pct."; "Rank of List Entries by pct.")
+                field("Rank of List Entries by pct."; Rec."Rank of List Entries by pct.")
                 {
                     Editable = false;
                 }
@@ -175,11 +176,11 @@ page 50210 "HISSanction Data Protocol"
         FieldRefLoc: FieldRef;
     begin
         case Rec.Type of
-            Type::Customer:
+            Rec.Type::Customer:
                 begin
                     RecRefLoc.Open(DATABASE::Customer);
                 end;
-            Type::Vendor:
+            Rec.Type::Vendor:
                 begin
                     RecRefLoc.Open(DATABASE::Vendor);
                 end;
@@ -189,11 +190,13 @@ page 50210 "HISSanction Data Protocol"
         end;
         FieldRefLoc := RecRefLoc.Field(1);
 
-        FieldRefLoc.SetRange("No.");
+        FieldRefLoc.SetRange(Rec."No.");
         if RecRefLoc.FindFirst then begin
             FieldRefLoc := RecRefLoc.Field(91000); // Sanction Check Status
             SanctionStatus := FieldRefLoc.Value;
         end;
     end;
 }
+
+#pragma implicitwith restore
 

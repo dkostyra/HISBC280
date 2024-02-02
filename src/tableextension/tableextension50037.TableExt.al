@@ -164,7 +164,7 @@ tableextension 50037 HIStableextension50037 extends Resource
             Caption = 'Release Limit Code';
             DataClassification = CustomerContent;
             Description = 'HIS091.dako';
-            TableRelation = "Release Limit".Code;
+            TableRelation = "HISRelease Limit".Code;
 
             trigger OnValidate()
             var
@@ -191,10 +191,10 @@ tableextension 50037 HIStableextension50037 extends Resource
 
             trigger OnValidate()
             var
-                ApplyDeleteRessourceName: Report ApplyDeleteRessourceName;
+                ApplyDeleteRessourceName: Report HISApplyDeleteRessourceName;
             begin
                 // HOER46-89
-                if "Retired Employee" then begin
+                if "HISRetired Employee" then begin
                     ApplyDeleteRessourceName.DeleteRessourceName(Rec);
                 end else begin
                     ApplyDeleteRessourceName.ApplyRessourceName(Rec);
@@ -215,19 +215,19 @@ tableextension 50037 HIStableextension50037 extends Resource
         }
         field(50039; "HISSupervisor Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("Supervisor No.")));
+            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISSupervisor No.")));
             Caption = 'Supervisor Name';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50040; "HISOrganizationally respons. Code"; Code[20])
+        field(50040; "HISOrganizationallyResponsCode"; Code[20])
         {
             Caption = 'Organizationally respons. No.';
             DataClassification = ToBeClassified;
         }
-        field(50041; "HISOrganizationally respons. Name"; Text[100])
+        field(50041; "HISOrganizationallyResponsName"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("Organizationally respons. Code")));
+            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD(HISOrganizationallyResponsCode)));
             Caption = 'Organizationally respons. Name';
             Editable = false;
             FieldClass = FlowField;
@@ -241,7 +241,7 @@ tableextension 50037 HIStableextension50037 extends Resource
         }
         field(50501; "HISAgiles Substitute Name"; Text[90])
         {
-            CalcFormula = Lookup("aWF - Employee".Name WHERE(Code = FIELD("Agiles Substitute No.")));
+            CalcFormula = Lookup("aWF - Employee".Name WHERE(Code = FIELD("HISAgiles Substitute No.")));
             Caption = 'Agiles Substitute Name';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -256,7 +256,7 @@ tableextension 50037 HIStableextension50037 extends Resource
         }
         field(50503; "HISResp. Center Name"; Text[50])
         {
-            CalcFormula = Lookup("Responsibility Center"."Name 2" WHERE(Code = FIELD("Responsibility Center")));
+            CalcFormula = Lookup("Responsibility Center"."Name 2" WHERE(Code = FIELD("HISResponsibility Center")));
             Caption = 'Resp. Center Name';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -264,7 +264,7 @@ tableextension 50037 HIStableextension50037 extends Resource
         }
         field(50504; "HISUser ID"; Code[50])
         {
-            CalcFormula = Lookup("User Setup"."User ID" WHERE("Resource No." = FIELD("No.")));
+            CalcFormula = Lookup("User Setup"."User ID" WHERE("KVSPSAResource No." = FIELD("No.")));
             Caption = 'User ID';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -272,7 +272,7 @@ tableextension 50037 HIStableextension50037 extends Resource
         }
         field(50505; "HISSalesperson/Purchaser Code"; Code[20])
         {
-            CalcFormula = Lookup("User Setup"."Salespers./Purch. Code" WHERE("Resource No." = FIELD("No.")));
+            CalcFormula = Lookup("User Setup"."Salespers./Purch. Code" WHERE("KVSPSAResource No." = FIELD("No.")));
             Caption = 'Salesperson/Purchaser Code';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -280,7 +280,7 @@ tableextension 50037 HIStableextension50037 extends Resource
         }
         field(50506; "HISUser E-Mail"; Text[100])
         {
-            CalcFormula = Lookup("User Setup"."E-Mail" WHERE("Resource No." = FIELD("No.")));
+            CalcFormula = Lookup("User Setup"."E-Mail" WHERE("KVSPSAResource No." = FIELD("No.")));
             Caption = 'User E-Mail';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -301,9 +301,9 @@ tableextension 50037 HIStableextension50037 extends Resource
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50509; "HISE-Mail Salesperson/Purchaser"; Text[100])
+        field(50509; "HISE-MailSalesperson/Purchaser"; Text[100])
         {
-            CalcFormula = Lookup("Salesperson/Purchaser"."E-Mail" WHERE(Code = FIELD("Salesperson/Purchaser Code")));
+            CalcFormula = Lookup("Salesperson/Purchaser"."E-Mail" WHERE(Code = FIELD("HISSalesperson/Purchaser Code")));
             Caption = 'E-Mail Salesperson/Purchaser';
             Description = 'HIS.DAKO';
             FieldClass = FlowField;

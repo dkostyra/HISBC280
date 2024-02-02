@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50200 "HISSAP Interface Setup"
 {
     // ---------------------------------------------------------------
@@ -26,7 +27,7 @@ page 50200 "HISSAP Interface Setup"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
-    SourceTable = "SAP Interface Setup";
+    SourceTable = "HISSAP Interface Setup";
 
     layout
     {
@@ -34,42 +35,42 @@ page 50200 "HISSAP Interface Setup"
         {
             group(Allgemein)
             {
-                field("SAP Interface active"; "SAP Interface active") { }
-                field("Accounting Unit"; "Accounting Unit") { }
+                field("SAP Interface active"; Rec."SAP Interface active") { }
+                field("Accounting Unit"; Rec."Accounting Unit") { }
             }
             group("Import G/L Data")
             {
                 Caption = 'Import G/L Data';
-                field("G/L Data Import Jnl. Tmp. Name"; "G/L Data Import Jnl. Tmp. Name") { }
-                field("G/L Data Import Jnl. Batch"; "G/L Data Import Jnl. Batch") { }
-                field("SAP Source Code"; "SAP Source Code") { }
-                field("Inc. G/L Acc. for TE Postings"; "Inc. G/L Acc. for TE Postings") { }
-                field("Clearing account for TE Post."; "Clearing account for TE Post.") { }
+                field("G/L Data Import Jnl. Tmp. Name"; Rec."G/L Data Import Jnl. Tmp. Name") { }
+                field("G/L Data Import Jnl. Batch"; Rec."G/L Data Import Jnl. Batch") { }
+                field("SAP Source Code"; Rec."SAP Source Code") { }
+                field("Inc. G/L Acc. for TE Postings"; Rec."Inc. G/L Acc. for TE Postings") { }
+                field("Clearing account for TE Post."; Rec."Clearing account for TE Post.") { }
             }
             group("TE-Account")
             {
                 Caption = 'TE-Account';
-                field("Jnl. Tmp. Name f. bal. Vend."; "Jnl. Tmp. Name f. bal. Vend.") { }
-                field("Jnl. Batch f. bal. Vend"; "Jnl. Batch f. bal. Vend") { }
-                field("SAP Payment Method Code"; "SAP Payment Method Code") { }
-                field("Auto close Vend. Ledg. Entry"; "Auto close Vend. Ledg. Entry") { }
+                field("Jnl. Tmp. Name f. bal. Vend."; Rec."Jnl. Tmp. Name f. bal. Vend.") { }
+                field("Jnl. Batch f. bal. Vend"; Rec."Jnl. Batch f. bal. Vend") { }
+                field("SAP Payment Method Code"; Rec."SAP Payment Method Code") { }
+                field("Auto close Vend. Ledg. Entry"; Rec."Auto close Vend. Ledg. Entry") { }
             }
             group("Zerberus Sanction Check")
             {
                 Caption = 'Zerberus Sanction Check';
-                field("Sanction check active"; "Sanction check active") { }
-                field("Save Response in Database"; "Save Response in Database") { }
-                field("Transation Nos."; "Transation Nos.") { }
-                field("S. Check Endpoint Address"; "S. Check Endpoint Address") { }
-                field("S. Check Endpoint Address 2"; "S. Check Endpoint Address 2") { }
-                field("Sanction Check Username"; "Sanction Check Username") { }
-                field("Sanction Check Password"; "Sanction Check Password")
+                field("Sanction check active"; Rec."Sanction check active") { }
+                field("Save Response in Database"; Rec."Save Response in Database") { }
+                field("Transation Nos."; Rec."Transation Nos.") { }
+                field("S. Check Endpoint Address"; Rec."S. Check Endpoint Address") { }
+                field("S. Check Endpoint Address 2"; Rec."S. Check Endpoint Address 2") { }
+                field("Sanction Check Username"; Rec."Sanction Check Username") { }
+                field("Sanction Check Password"; Rec."Sanction Check Password")
                 {
                     ExtendedDatatype = Masked;
                 }
-                field("S. Check E-Mail Recipient"; "S. Check E-Mail Recipient") { }
-                field("E-Mail Subject"; "E-Mail Subject") { }
-                field("E-Mail Body Text Code"; "E-Mail Body Text Code") { }
+                field("S. Check E-Mail Recipient"; Rec."S. Check E-Mail Recipient") { }
+                field("E-Mail Subject"; Rec."E-Mail Subject") { }
+                field("E-Mail Body Text Code"; Rec."E-Mail Body Text Code") { }
             }
         }
     }
@@ -93,7 +94,7 @@ page 50200 "HISSAP Interface Setup"
                 Image = CheckList;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Page "Sanction Data Protocol";
+                RunObject = Page "HISSanction Data Protocol";
             }
             action("Payroll Data Buffer")
             {
@@ -101,12 +102,12 @@ page 50200 "HISSAP Interface Setup"
                 Image = Journal;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Page "Payroll Data Buffer List";
+                RunObject = Page "HISPayroll Data Buffer List";
             }
             action("SAP Interface Protocol")
             {
                 Image = ElectronicRegister;
-                RunObject = Page "SAP Interface Protocol";
+                RunObject = Page "HISSAP Interface Protocol";
                 RunPageView = SORTING("Entry No.")
                               ORDER(Descending);
             }
@@ -115,11 +116,13 @@ page 50200 "HISSAP Interface Setup"
 
     trigger OnOpenPage()
     begin
-        Reset;
-        if not Get then begin
-            Init;
-            Insert;
+        Rec.Reset;
+        if not Rec.Get then begin
+            Rec.Init;
+            Rec.Insert;
         end;
     end;
 }
+
+#pragma implicitwith restore
 

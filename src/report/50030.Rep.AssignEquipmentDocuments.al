@@ -1,3 +1,5 @@
+/*
+// ToDo : Equipment Assign ECM Documents
 report 50030 "HISAssign Equipment Documents"
 {
     ProcessingOnly = true;
@@ -85,7 +87,7 @@ report 50030 "HISAssign Equipment Documents"
     var
         FileMgt: Codeunit "File Management";
         MyFolderName: Text[250];
-        ECMBridge: Codeunit ECMBridge;
+        ECMBridge: Codeunit HISECMBridge;
         InitModus: Boolean;
         Counter: Integer;
         f: Dialog;
@@ -122,7 +124,7 @@ report 50030 "HISAssign Equipment Documents"
 
     local procedure ImportFromData(pID: Text[10]; pPath: Text[250]; pFilename: Text[250])
     var
-        EqImport: Record "Equipment Import";
+        EqImport: Record "HISEquipment Import";
         File: File;
         Files: Record File;
         Equip: Record HISEquipment;
@@ -164,7 +166,7 @@ report 50030 "HISAssign Equipment Documents"
 
     local procedure ImportFromPath()
     var
-        EqImport: Record "Equipment Import";
+        EqImport: Record "HISEquipment Import";
         lFilename: Text[250];
     begin
         f.Open(ImportFilesProgressDlg);
@@ -212,4 +214,4 @@ report 50030 "HISAssign Equipment Documents"
         FileMgt.DeleteServerFile(pFilename);
     end;
 }
-
+*/

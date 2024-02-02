@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50022 HISpageextension50022 extends "Sales Invoice"
 {
     // #1..128
@@ -34,26 +35,24 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
 
         addafter("External Document No.")
         {
-            field(HISEffDateHIS387; "Efficiency Period")
+            field(HISEffDateHIS387; rec."KVSPSAEfficiency Period")
             {
             }
-        }
-        addafter("Post ClosingInvoice")
-        {
-            field("HISFinish Entry"; HISFinishEntry)
+
+            field("HISFinish Entry"; Rec."HISFinish Entry")
             {
                 Description = 'HIS New';
             }
         }
         addafter("EU 3-Party Trade")
         {
-            field("HISCompany Location Code"; "Company Location Code")
+            field("HISCompany Location Code"; Rec."HISCompany Location Code")
             {
             }
         }
-        addafter(Commission)
+        addafter(ApprovalFactBox)
         {
-            part(QueryPart; HitlistByPart)
+            part(QueryPart; HISHitlistByPart)
             {
                 Caption = 'DMS-Documents';
                 Description = 'ECM';
@@ -62,7 +61,7 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
         }
         addafter(Control1905767507)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -71,7 +70,7 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
     }
     actions
     {
-        addafter("Get &Shipment Lines")
+        addafter(Approve)
         {
             action("HISNew Audit")
             {
@@ -83,7 +82,7 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
                     HisMgt: Codeunit "HIS Management";
                 begin
                     // HIS140.DAKO++
-                    HisMgt.CreateAudit(2 /*Customer*/, "Sell-to Customer No.", 4 /*Sales Invoice*/, "No.", '');
+                    HisMgt.CreateAudit(2 /*Customer*/, Rec."Sell-to Customer No.", 4 /*Sales Invoice*/, Rec."No.", '');
                     // HIS140.DAKO--
 
                 end;
@@ -93,13 +92,13 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         _ECM_: Boolean;
-        [InDataSet]
+
         FilePlanActive: Boolean;
-        [InDataSet]
+
         QueryActive: Boolean;
 
 
@@ -205,4 +204,6 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
     */
     //end;
 }
+
+#pragma implicitwith restore
 

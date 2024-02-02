@@ -1,9 +1,10 @@
+#pragma implicitwith disable
 page 50078 "HISInsurance Text"
 {
     AutoSplitKey = true;
     Caption = 'Insurance Text';
     PageType = ListPart;
-    SourceTable = "Insurance Text Line";
+    SourceTable = "HISInsurance Text Line";
     SourceTableView = SORTING("Table No.", Code, "Line No.")
                       ORDER(Ascending);
 
@@ -13,7 +14,7 @@ page 50078 "HISInsurance Text"
         {
             repeater(Group)
             {
-                field("Text"; Text) { }
+                field("Text"; Rec.Text) { }
             }
         }
     }
@@ -33,7 +34,7 @@ page 50078 "HISInsurance Text"
                 trigger OnAction()
                 begin
                     // START PSA006.stw
-                    EditText;
+                    Rec.EditText;
                     CurrPage.Update;
                     // STOP PSA006.stw
                 end;
@@ -41,4 +42,6 @@ page 50078 "HISInsurance Text"
         }
     }
 }
+
+#pragma implicitwith restore
 

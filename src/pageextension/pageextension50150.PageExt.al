@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50150 HISpageextension50150 extends "Bin List"
 {
     // ---------------------------------------------------------------
@@ -20,7 +21,7 @@ pageextension 50150 HISpageextension50150 extends "Bin List"
                 trigger OnAction()
                 begin
                     // HIS077.DAKO++
-                    SetRange(Code);
+                    Rec.SetRange(Code);
                     FilterOnAvailableItem;
                     CurrPage.Update;
                     // HIS077.DAKO--
@@ -41,10 +42,10 @@ pageextension 50150 HISpageextension50150 extends "Bin List"
         lBinFilter: Text[500];
     begin
         // HIS077.DAKO++
-        if not Item.Get(GetFilter("Item Filter")) then begin
+        if not Item.Get(Rec.GetFilter("Item Filter")) then begin
             exit;
         end;
-        lBin.SetRange("Location Code", GetFilter("Location Code"));
+        lBin.SetRange("Location Code", Rec.GetFilter("Location Code"));
         lBin.SetFilter("Item Filter", Item."No.");
         if not lBin.FindSet then begin
             exit;
@@ -52,7 +53,7 @@ pageextension 50150 HISpageextension50150 extends "Bin List"
         BinCont.SetAutoCalcFields("Quantity (Base)");
 
         repeat
-            BinCont.SetRange("Location Code", GetFilter("Location Code"));
+            BinCont.SetRange("Location Code", Rec.GetFilter("Location Code"));
             BinCont.SetRange("Bin Code", lBin.Code);
             BinCont.SetRange("Item No.", Item."No.");
             if BinCont.FindSet then
@@ -66,9 +67,11 @@ pageextension 50150 HISpageextension50150 extends "Bin List"
                     end;
                 until BinCont.Next = 0;
         until lBin.Next = 0;
-        SetRange(Code);
-        SetFilter(Code, lBinFilter);
+        Rec.SetRange(Code);
+        Rec.SetFilter(Code, lBinFilter);
         // HIS077.DAKO--
     end;
 }
+
+#pragma implicitwith restore
 

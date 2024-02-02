@@ -10,7 +10,7 @@ pageextension 50134 HISpageextension50134 extends "Catalog Item Setup"
     {
         addafter("No. Format Separator")
         {
-            field("HISItem Nos."; "Item Nos.")
+            field("HISItem Nos."; rec."hisItem Nos.")
             {
                 Description = 'HIS New';
             }

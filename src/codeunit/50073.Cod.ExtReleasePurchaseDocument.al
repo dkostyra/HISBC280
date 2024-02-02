@@ -24,7 +24,7 @@ codeunit 50073 "Ext. Release Purchase Document"
     var
         PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
         HISManagementLoc: Codeunit "HIS Management";
-        ExtPurchaseHeaderLoc: Codeunit "Ext. Purchase Header";
+        ExtPurchaseHeaderLoc: Codeunit "HISExt. Purchase Header";
     begin
         // HIS087.dako++
         CheckRemainPmtDiscount(PurchaseHeader);
@@ -35,7 +35,7 @@ codeunit 50073 "Ext. Release Purchase Document"
         // HIS220.DAKO++
         if PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::Order then begin
             PurchasesPayablesSetupLoc.Get();
-            if PurchasesPayablesSetupLoc."Check Min. Order Value" = PurchasesPayablesSetupLoc."Check Min. Order Value"::Release then
+            if PurchasesPayablesSetupLoc."HISCheck Min. Order Value" = PurchasesPayablesSetupLoc."HISCheck Min. Order Value"::Release then
                 HISManagementLoc.CheckMinOrderValue(PurchaseHeader);
         end;
         // HIS22.DAKO--
@@ -46,7 +46,7 @@ codeunit 50073 "Ext. Release Purchase Document"
     begin
         // HIS060.dako++
         PurchaseHeader.CalcFields(Amount);
-        PurchaseHeader."aWF Amount" := PurchaseHeader.Amount;
+        PurchaseHeader."HISaWF Amount" := PurchaseHeader.Amount;
         // HIS060.dako--
     end;
 
@@ -60,12 +60,12 @@ codeunit 50073 "Ext. Release Purchase Document"
         case PurchHeader."Document Type" of
             PurchHeader."Document Type"::Order:
                 begin
-                    if not UserSetupLoc."Allow Purch. Order Release" then
+                    if not UserSetupLoc."HISAllow Purch. Order Release" then
                         Error(C_KVS_NoPermissionsForReleaseErr);
                 end;
             PurchHeader."Document Type"::Invoice, PurchHeader."Document Type"::"Credit Memo":
                 begin
-                    if not UserSetupLoc."Allow Purch. Invoice Release" then
+                    if not UserSetupLoc."HISAllow Purch. Invoice Release" then
                         Error(C_KVS_NoPermissionsForReleaseErr);
                 end;
         end;//CASE
@@ -79,7 +79,7 @@ codeunit 50073 "Ext. Release Purchase Document"
         AmountRoundingPrecision: Decimal;
     begin
         // HIS087.dako++
-        if pPurchHeader."Remaining Pmt. Disc. Possible" = 0 then
+        if pPurchHeader.HISRemainingPmtDiscPossible = 0 then
             exit;
         if pPurchHeader."Currency Code" = '' then begin
             Currency.InitRoundingPrecision;
@@ -93,8 +93,8 @@ codeunit 50073 "Ext. Release Purchase Document"
         OrigPmtDiscPossible :=
                 Round(
                   pPurchHeader."Amount Including VAT" * pPurchHeader."Payment Discount %" / 100, AmountRoundingPrecision);
-        if Abs(OrigPmtDiscPossible) < Abs(pPurchHeader."Remaining Pmt. Disc. Possible") then
-            Error(HIS_txt_RemPmtDisc, pPurchHeader."Remaining Pmt. Disc. Possible", OrigPmtDiscPossible);
+        if Abs(OrigPmtDiscPossible) < Abs(pPurchHeader.HISRemainingPmtDiscPossible) then
+            Error(HIS_txt_RemPmtDisc, pPurchHeader.HISRemainingPmtDiscPossible, OrigPmtDiscPossible);
         // HIS087.dako--
     end;
 }

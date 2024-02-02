@@ -1,4 +1,4 @@
-pageextension 50207 HISpageextension50207 extends "Job Documents FB"
+pageextension 50207 HISpageextension50207 extends "KVSPSAJob Documents FB"
 {
     // #1..39
     // 
@@ -10,9 +10,9 @@ pageextension 50207 HISpageextension50207 extends "Job Documents FB"
     // 001 HIS122  2020-09-10  DAKO    100059501    New Field "No. of archived Purch. Orders"
     layout
     {
-        addafter("Purch. Order Number")
+        addafter(PurchOrderNumber)
         {
-            field("HISNo. of archived Purch. Orders"; "No. of archived Purch. Orders")
+            field("HISNo. of archived Purch. Orders"; Rec.HISNoOfArchivedPurchOrders)
             {
                 Description = 'HIS New';
             }

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50623 HISpageextension50623 extends "aWF - Dec. Option Set Subform"
 {
     // #1..13
@@ -12,11 +13,13 @@ pageextension 50623 HISpageextension50623 extends "aWF - Dec. Option Set Subform
     {
         addafter(LanguageDescription)
         {
-            field("HISMandatory Comment"; "Mandatory Comment")
+            field("HISMandatory Comment"; Rec."hisMandatory Comment")
             {
                 Description = 'KVS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

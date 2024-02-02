@@ -18,12 +18,12 @@ tableextension 50405 HIStableextension50405 extends "CDC Purch. Doc. Match"
             OptionMembers = Default,"Order Confirmation";
         }
     }
-    keys
-    {
-        key(Key1; "Document Type", "Purch. Doc. Type", "Purch. Doc. No.", "Purch. Line No.")
-        {
-            SumIndexFields = Quantity, "Direct Unit Cost";
-        }
-    }
+    // keys
+    // {
+    //     key(Key1; "Document Type", "Purch. Doc. Type", "Purch. Doc. No.", "Purch. Line No.")
+    //     {
+    //         SumIndexFields = Quantity, "Direct Unit Cost";
+    //     }
+    // }
 }
 

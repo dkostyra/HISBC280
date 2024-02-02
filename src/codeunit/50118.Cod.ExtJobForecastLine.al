@@ -26,8 +26,8 @@ codeunit 50118 "HISExt. Job Forecast Line"
 
     internal procedure GetGenProductPostingGrp(var JobForecastLineVar: Record "KVSPSAJob Forecast Line"): Code[10]
     var
-        WorkPackageLoc: Record "Work Package";
-        ExtWorkPackageLoc: Codeunit "Ext. Work Package";
+        WorkPackageLoc: Record "KVSPSAWork Package";
+        ExtWorkPackageLoc: Codeunit "HISExt. Work Package";
     begin
         if (JobForecastLineVar.Type <> JobForecastLineVar.Type::"Work Package") or
            (JobForecastLineVar."Work Package Code" = '')
@@ -41,7 +41,7 @@ codeunit 50118 "HISExt. Job Forecast Line"
     local procedure FillJobAccountSetup(var JobForecastLineVar: Record "KVSPSAJob Forecast Line")
     var
         JobLoc: Record Job;
-        JobAccountSetupLoc: Record "Job Account Setup";
+        JobAccountSetupLoc: Record KVSPSAJobAccountSetupNew;
         SalesAccountLoc: Code[20];
         UsageAccountLoc: Code[20];
         ProductPostGrpLoc: Code[10];
@@ -56,11 +56,11 @@ codeunit 50118 "HISExt. Job Forecast Line"
 
         ProductPostGrpLoc := GetGenProductPostingGrp(JobForecastLineVar);
 
-        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."Job Type", JobForecastLineVar."Work Package Code", SalesAccountLoc, UsageAccountLoc);
-        JobForecastLineVar."Sales Job Account No." := SalesAccountLoc;
+        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."KVSPSAJob Type", JobForecastLineVar."Work Package Code", Jobforecastlinevar."Phase Code", SalesAccountLoc, UsageAccountLoc);
+        JobForecastLineVar."HISSales Job Account No." := SalesAccountLoc;
 
-        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."Job Type", JobForecastLineVar."Work Package Code", SalesAccountLoc, UsageAccountLoc);
-        JobForecastLineVar."Job Account No." := UsageAccountLoc;
+        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."KVSPSAJob Type", JobForecastLineVar."Work Package Code", Jobforecastlinevar."Phase Code", SalesAccountLoc, UsageAccountLoc);
+        JobForecastLineVar."HISJob Account No." := UsageAccountLoc;
     end;
 }
 

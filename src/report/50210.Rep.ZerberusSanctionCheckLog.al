@@ -24,7 +24,7 @@ report 50210 "HISZerberus Sanction Check Log"
                 IncludeCaption = false;
             }
         }
-        dataitem("Sanction Data Protocol"; "Sanction Data Protocol")
+        dataitem("Sanction Data Protocol"; "hisSanction Data Protocol")
         {
             //The property 'DataItemTableView' shouldn't have an empty value.
             //DataItemTableView = '';

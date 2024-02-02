@@ -1,3 +1,5 @@
+/*
+// ToDo : ECM Integration
 codeunit 50050 "HISArch. not post. Doc per NAS"
 {
     // ---------------------------------------------------------------
@@ -535,4 +537,4 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
         end;
     end;
 }
-
+*/

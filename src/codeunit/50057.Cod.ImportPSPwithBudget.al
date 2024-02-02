@@ -47,7 +47,7 @@ codeunit 50057 "HISImport PSP with Budget"
                     CurrH1 := Imp."Parent Sorting";
                     CurrH2 := Imp.Sorting;
                     InsertPSPSumBegin(1);
-                    if WorkPackage."Hierarchy 2" <> '' then
+                    if WorkPackage."HISHierarchy 2" <> '' then
                         InsertPSPSumBegin(2);
                     NextPSPPosNo := 1;
                 end else
@@ -57,7 +57,7 @@ codeunit 50057 "HISImport PSP with Budget"
                             InsertPSPSumEnd(2);
                         CurrAPCode := Imp."Hierarchy2 Description";
                         CurrH2 := Imp.Sorting;
-                        if WorkPackage."Hierarchy 2" <> '' then begin
+                        if WorkPackage."HISHierarchy 2" <> '' then begin
                             InsertPSPSumBegin(2);
                             NextPSPPosNo := 1;
                         end;
@@ -76,7 +76,7 @@ codeunit 50057 "HISImport PSP with Budget"
                 InsertPSPSumEnd(2);
             InsertPSPSumEnd(1);
 
-            Job."Active Version No." := NextVersionNo;
+            Job."KVSPSAActive Version No." := NextVersionNo;
             Job.Modify;
             Commit;
         end;
@@ -86,7 +86,7 @@ codeunit 50057 "HISImport PSP with Budget"
     end;
 
     var
-        Imp: Record "K-NAV Import PSP";
+        Imp: Record "HISK-NAV Import PSP";
         CurrAPCode: Text[50];
         NewAPCode: Text[50];
         NextPSPLineNo: Integer;
@@ -95,7 +95,7 @@ codeunit 50057 "HISImport PSP with Budget"
         NextBudgetEntryNo: Integer;
         NextPSPPosNo: Integer;
         PSPLine: Record KVSPSAJobPSPLine;
-        PSPHeader: Record "PSA Job PSP-Header";
+        PSPHeader: Record "KVSPSAJobPSPHeader";
         NextVersionNo: Code[10];
         Job: Record Job;
         DummyCode: Code[20];
@@ -106,7 +106,7 @@ codeunit 50057 "HISImport PSP with Budget"
         CurrH1: Code[10];
         NewH2: Code[10];
         CurrH2: Code[10];
-        WorkPackage: Record "Work Package";
+        WorkPackage: Record "KVSPSAWork Package";
         DifferBudget: Boolean;
         CurrLevel: Integer;
 
@@ -130,7 +130,7 @@ codeunit 50057 "HISImport PSP with Budget"
         PSPLine.Type := PSPLine.Type::"Work Package";
         PSPLine.Validate("No.", Imp.Arbeitspaketcode);
         //GetHierarchy(PSPLine."No.",DummyCode,DummyText,PSPLine."Position No.",PSPLine.Description);
-        if WorkPackage."Hierarchy 2" <> '' then
+        if WorkPackage."HISHierarchy 2" <> '' then
             PSPLine."Position No." := Imp.Sorting + '.' + Format(NextPSPPosNo)
         else
             PSPLine."Position No." := Imp."Parent Sorting" + '.' + Format(NextPSPPosNo);
@@ -139,9 +139,9 @@ codeunit 50057 "HISImport PSP with Budget"
         PSPLine."Starting Date" := Job."Starting Date";
         if PSPLine."Starting Date" = 0D then
             PSPLine."Starting Date" := WorkDate;
-        if WorkPackage."Budget Calculation" = WorkPackage."Budget Calculation"::Yes then
+        if WorkPackage."BudgetCalculation" = WorkPackage."BudgetCalculation" then
             PSPLine.Validate("Budget calculation", true);
-        PSPLine.Validate("Differ. Budget Calculation", WorkPackage."Differ. Budget Calculation");
+        PSPLine.Validate("HISDiffer. Budget Calculation", WorkPackage."HISDiffer. Budget Calculation");
         if Job.Status = Job.Status::Quote then
             PSPLine.Validate(Status, PSPLine.Status::Quote);
         if Job.Status = Job.Status::Open then
@@ -209,7 +209,7 @@ codeunit 50057 "HISImport PSP with Budget"
     local procedure InsertBudgetLine()
     var
         BudgetLine: Record "KVSPSA Job Budget Line";
-        BudgetEntry: Record "PSA Job Budget Entry";
+        BudgetEntry: Record "KVSPSA Job Budget Entry";
         ResGrp: Record "Resource Group";
         ResCost: Record "Resource Cost";
     begin
@@ -241,7 +241,7 @@ codeunit 50057 "HISImport PSP with Budget"
                 else
                     BudgetLine."Starting Date" := Imp.Startdatum;
                 BudgetLine.Description := CopyStr(Imp.Beschreibung, 1, MaxStrLen(BudgetLine.Description));
-                BudgetLine.Validate("Budget Calculation", WorkPackage."Differ. Budget Calculation");
+                BudgetLine.Validate("HISBudget Calculation", WorkPackage."HISDiffer. Budget Calculation");
                 BudgetLine.Modify;
 
             end;
@@ -272,7 +272,7 @@ codeunit 50057 "HISImport PSP with Budget"
 
             //BudgetEntry."No." := Imp.Budgetzeile;
             BudgetLine.Description := CopyStr(Imp.Beschreibung, 1, MaxStrLen(BudgetLine.Description));
-            BudgetLine.Validate("Budget Calculation", WorkPackage."Differ. Budget Calculation");
+            BudgetLine.Validate("HISBudget Calculation", WorkPackage."HISDiffer. Budget Calculation");
 
             BudgetLine.Validate("Job No.");
             BudgetLine.Modify;
@@ -383,32 +383,32 @@ codeunit 50057 "HISImport PSP with Budget"
             exit(BudgetLine.Type::Resource);
         if Item.Get(Imp.Budgetzeile) then
             exit(BudgetLine.Type::Item);
-        exit(BudgetLine.Type::"Account (G/L)");
+        exit(BudgetLine.Type::"G/L Account");
     end;
 
     local procedure GetHierarchy(pWP: Code[20]; var pH1: Code[20]; var pH1Name: Text[50]; var pH2: Code[20]; var pH2Name: Text[50])
     var
-        WorkPackage: Record "Work Package";
+        WorkPackage: Record "KVSPSAWork Package";
     begin
         if pWP = '' then
             exit;
 
         WorkPackage.Get(pWP);
-        if WorkPackage."Hierarchy 1" <> '' then begin
-            if StrPos(WorkPackage."Hierarchy 1", ' ') <> 0 then begin
-                pH1 := CopyStr(WorkPackage."Hierarchy 1", 1, StrPos(WorkPackage."Hierarchy 1", ' ') - 1);
-                pH1Name := CopyStr(WorkPackage."Hierarchy 1", StrPos(WorkPackage."Hierarchy 1", ' ') + 1);
+        if WorkPackage."HISHierarchy 1" <> '' then begin
+            if StrPos(WorkPackage."HISHierarchy 1", ' ') <> 0 then begin
+                pH1 := CopyStr(WorkPackage."HISHierarchy 1", 1, StrPos(WorkPackage."HISHierarchy 1", ' ') - 1);
+                pH1Name := CopyStr(WorkPackage."HISHierarchy 1", StrPos(WorkPackage."HISHierarchy 1", ' ') + 1);
             end;
-            if StrPos(WorkPackage."Hierarchy 2", ' ') <> 0 then begin
-                pH2 := CopyStr(WorkPackage."Hierarchy 2", 1, StrPos(WorkPackage."Hierarchy 2", ' ') - 1);
-                pH2Name := CopyStr(WorkPackage."Hierarchy 2", StrPos(WorkPackage."Hierarchy 2", ' ') + 1);
+            if StrPos(WorkPackage."HISHierarchy 2", ' ') <> 0 then begin
+                pH2 := CopyStr(WorkPackage."HISHierarchy 2", 1, StrPos(WorkPackage."HISHierarchy 2", ' ') - 1);
+                pH2Name := CopyStr(WorkPackage."HISHierarchy 2", StrPos(WorkPackage."HISHierarchy 2", ' ') + 1);
             end;
         end;
     end;
 
     local procedure SortImport()
     var
-        WorkPackage: Record "Work Package";
+        WorkPackage: Record "KVSPSAWork Package";
         CurrParentSort: Code[10];
         CurrSort: Code[10];
     begin
@@ -421,19 +421,19 @@ codeunit 50057 "HISImport PSP with Budget"
                     Imp.DecSort := 1000;
                 //IF Imp.DecSort <> 0 THEN BEGIN
                 if WorkPackage.Get(Imp.Arbeitspaketcode) then begin
-                    if WorkPackage."Hierarchy 1" <> '' then begin
-                        if StrPos(WorkPackage."Hierarchy 1", ' ') <> 0 then begin
+                    if WorkPackage."HISHierarchy 1" <> '' then begin
+                        if StrPos(WorkPackage."HISHierarchy 1", ' ') <> 0 then begin
                             //pH1 := COPYSTR(WorkPackage."Hierarchy 1",1,STRPOS(WorkPackage."Hierarchy 1",' ') -1);
-                            Imp."Hierarchy1 Description" := CopyStr(WorkPackage."Hierarchy 1", StrPos(WorkPackage."Hierarchy 1", ' ') + 1);
-                            Imp."Parent Sorting" := CopyStr(WorkPackage."Hierarchy 1", 1, StrPos(WorkPackage."Hierarchy 1", ' ') - 1);
+                            Imp."Hierarchy1 Description" := CopyStr(WorkPackage."HISHierarchy 1", StrPos(WorkPackage."HISHierarchy 1", ' ') + 1);
+                            Imp."Parent Sorting" := CopyStr(WorkPackage."HISHierarchy 1", 1, StrPos(WorkPackage."HISHierarchy 1", ' ') - 1);
                             if CurrParentSort <> Imp."Parent Sorting" then
                                 CurrSort := '';
                             CurrParentSort := Imp."Parent Sorting";
                         end;
 
-                        if StrPos(WorkPackage."Hierarchy 2", ' ') <> 0 then begin
-                            Imp.Sorting := CopyStr(WorkPackage."Hierarchy 2", 1, StrPos(WorkPackage."Hierarchy 2", ' ') - 1);
-                            Imp."Hierarchy2 Description" := CopyStr(WorkPackage."Hierarchy 2", StrPos(WorkPackage."Hierarchy 2", ' ') + 1);
+                        if StrPos(WorkPackage."HISHierarchy 2", ' ') <> 0 then begin
+                            Imp.Sorting := CopyStr(WorkPackage."HISHierarchy 2", 1, StrPos(WorkPackage."HISHierarchy 2", ' ') - 1);
+                            Imp."Hierarchy2 Description" := CopyStr(WorkPackage."HISHierarchy 2", StrPos(WorkPackage."HISHierarchy 2", ' ') + 1);
                         end else begin
                             if CurrSort = '' then begin
                                 Imp.Sorting := '1';

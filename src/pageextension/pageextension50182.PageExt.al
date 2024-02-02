@@ -1,4 +1,5 @@
-pageextension 50182 HISpageextension50182 extends "Job Account Schedule"
+#pragma implicitwith disable
+pageextension 50182 HISpageextension50182 extends "KVSPSAJob Account Schedule"
 {
     // #1..16
     // 
@@ -19,18 +20,18 @@ pageextension 50182 HISpageextension50182 extends "Job Account Schedule"
     {
         addafter("Schedule Type")
         {
-            field("HISAddition Type"; "Addition Type")
+            field("HISAddition Type"; Rec."HISAddition Type")
             {
                 Description = 'KVS New';
             }
-        }
-        addafter("New Page")
-        {
-            field("HISInclude in Project Control"; "Include in Project Control")
+
+            field("HISInclude in Project Control"; Rec."HISInclude in Project Control")
             {
                 Description = 'HIS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

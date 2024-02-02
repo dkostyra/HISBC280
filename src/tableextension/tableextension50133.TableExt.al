@@ -124,7 +124,7 @@ tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
             Caption = 'Outline Agreement No.';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
-            TableRelation = "Outline Agreement";
+            TableRelation = "HISOutline Agreement";
         }
     }
 
@@ -140,17 +140,17 @@ tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
         end;
         case FieldNoPar of
             1:
-                exit("Individual Field Caption 1");
+                exit("HISIndividual Field Caption 1");
             2:
-                exit("Individual Field Caption 2");
+                exit("HISIndividual Field Caption 2");
             3:
-                exit("Individual Field Caption 3");
+                exit("HISIndividual Field Caption 3");
             4:
-                exit("Individual Field Caption 4");
+                exit("HISIndividual Field Caption 4");
             5:
-                exit("Individual Field Caption 5");
+                exit("HISIndividual Field Caption 5");
             6:
-                exit("Individual Field Caption 6");
+                exit("HISIndividual Field Caption 6");
         end;
         // STOP KVS006.stw
     end;

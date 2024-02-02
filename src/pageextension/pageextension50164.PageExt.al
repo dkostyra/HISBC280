@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
 {
     // #1..35
@@ -28,31 +29,32 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
     {
         addafter("Location Code")
         {
-            field("HISPurchase Order Type"; "Purchase Order Type")
+            field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 Description = 'HIS New';
             }
         }
         addafter("Job Queue Status")
         {
-            field("HISFinish Entry"; HISFinishEntry)
+            field("HISFinish Entry"; Rec.HISFinishEntry)
             {
                 Description = 'KVS New';
             }
         }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // ToDo : ECM File Plan Integration
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+    //ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         _ECM_: Boolean;
@@ -134,14 +136,16 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
         rPurchSetup: Record "Purchases & Payables Setup";
     begin
         rUserSetup.Get(UserId);
-        if rUserSetup."All Vendors visible" then
+        if rUserSetup."HISAll Vendors visible" then
             exit;
         rPurchSetup.Get;
-        if rPurchSetup."Vendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."Vendor Filter");
-            FilterGroup(0);
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 }
+
+#pragma implicitwith restore
 

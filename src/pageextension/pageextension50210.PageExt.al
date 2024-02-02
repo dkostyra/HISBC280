@@ -1,4 +1,5 @@
-pageextension 50210 HISpageextension50210 extends "Job Evaluation Templ. Subform"
+#pragma implicitwith disable
+pageextension 50210 HISpageextension50210 extends KVSPSAJobEvaluationTempSubform
 {
     // #1..14
     // 
@@ -6,9 +7,9 @@ pageextension 50210 HISpageextension50210 extends "Job Evaluation Templ. Subform
     // HIS.DAKO  2023-03-28  New Fields "Prev. Input Amount", "Prev. Evaluation Amount"
     layout
     {
-        addafter("Input Amount")
+        addafter(InputAmount)
         {
-            field("HISPrev input"; GetPrevInputAmt)
+            field("HISPrev input"; Rec.GetPrevInputAmt)
             {
                 BlankZero = true;
                 Caption = 'Prev. Input Amount';
@@ -16,9 +17,9 @@ pageextension 50210 HISpageextension50210 extends "Job Evaluation Templ. Subform
                 Visible = false;
             }
         }
-        addafter("Evaluation Amount")
+        addafter(EvaluationAmount)
         {
-            field("HISPrev eval"; GetPrevEvalAmount)
+            field("HISPrev eval"; Rec.GetPrevEvalAmount)
             {
                 BlankZero = true;
                 Caption = 'Prev. Evaluation Amount';
@@ -26,16 +27,16 @@ pageextension 50210 HISpageextension50210 extends "Job Evaluation Templ. Subform
                 Visible = false;
             }
         }
-        addafter("Show Opposite Sign")
+        addafter(ShowOppositeSign)
         {
-            field("HISDiff. Input Amt"; "Input Amount" - GetPrevInputAmt)
+            field("HISDiff. Input Amt"; Rec."Input Amount" - Rec.GetPrevInputAmt)
             {
                 BlankZero = true;
                 Caption = 'Diff. Input Amt';
                 Editable = false;
                 Visible = false;
             }
-            field("HISDiff. Evaluation Amt."; "Evaluation Amount" - GetPrevEvalAmount)
+            field("HISDiff. Evaluation Amt."; Rec."Evaluation Amount" - Rec.GetPrevEvalAmount)
             {
                 BlankZero = true;
                 Caption = 'Diff. Evaluation Amt.';
@@ -45,4 +46,6 @@ pageextension 50210 HISpageextension50210 extends "Job Evaluation Templ. Subform
         }
     }
 }
+
+#pragma implicitwith restore
 

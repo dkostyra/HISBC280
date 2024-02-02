@@ -1,4 +1,5 @@
-pageextension 50227 HISpageextension50227 extends "Job Template List"
+#pragma implicitwith disable
+pageextension 50227 HISpageextension50227 extends "KVSPSAJob Template List"
 {
     // #1..33
     // 
@@ -10,9 +11,9 @@ pageextension 50227 HISpageextension50227 extends "Job Template List"
     // 001 2021-11-26  stw     39           New Field "Outline Agreement No."
     layout
     {
-        addafter("No Transfer To TempVision")
+        addafter(NoSeries)
         {
-            field("HISOutline Agreement No."; "Outline Agreement No.")
+            field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
             {
                 Description = 'KVS New';
                 Visible = false;
@@ -20,4 +21,6 @@ pageextension 50227 HISpageextension50227 extends "Job Template List"
         }
     }
 }
+
+#pragma implicitwith restore
 

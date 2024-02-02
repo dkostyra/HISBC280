@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50115 HISpageextension50115 extends "Salesperson/Purchaser Card"
 {
     // #1..23
@@ -7,17 +8,19 @@ pageextension 50115 HISpageextension50115 extends "Salesperson/Purchaser Card"
     // 001 2022-05-17  DAKO  Merge New Fields "ReleaseLimit Code", "HISRelease Limit Amount"
     layout
     {
-        addafter("Assigned contact no.")
+        addafter("E-Mail")
         {
-            field("HISRelease Limit Code"; "HISRelease Limit Code")
+            field("HISRelease Limit Code"; Rec."HISRelease Limit Code")
             {
                 Description = 'HIS';
             }
-            field("HISRelease Limit Amount"; "HISRelease Limit Amount")
+            field("HISRelease Limit Amount"; Rec."HISRelease Limit Amount")
             {
                 Description = 'HIS';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

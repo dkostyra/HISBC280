@@ -34,11 +34,11 @@ tableextension 50032 HIStableextension50032 extends "Purch. Inv. Line"
             Caption = 'Guarantee Statement No.';
             DataClassification = CustomerContent;
             Description = 'HIS317.DAKO';
-            TableRelation = "Guarantee Statement"."No.";
+            TableRelation = "HISGuarantee Statement"."No.";
         }
         field(50021; "HISGuarantee Statement Status"; Option)
         {
-            CalcFormula = Lookup ("Guarantee Statement".Status WHERE ("No." = FIELD ("Guarantee Statement No.")));
+            CalcFormula = Lookup("HISGuarantee Statement".Status WHERE("No." = FIELD("HISGuarantee Statement No.")));
             Caption = 'Guarantee Statement Status';
             Description = 'HIS317.DAKO';
             Editable = false;
@@ -48,7 +48,7 @@ tableextension 50032 HIStableextension50032 extends "Purch. Inv. Line"
         }
         field(90000; "HISJob No. Filter"; Code[10])
         {
-            CalcFormula = Lookup ("Purch. Inv. Line"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("Purch. Inv. Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

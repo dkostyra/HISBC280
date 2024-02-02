@@ -47,7 +47,7 @@ tableextension 50150 HIStableextension50150 extends "KVSPSAPostedJobDocumentHead
         }
         field(50003; "HISTotal Gross Weight"; Decimal)
         {
-            CalcFormula = Sum("KVSPSAPosted Job Document Line"."Total Gross Weight" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Sum("KVSPSAPosted Job Document Line"."HISTotal Gross Weight" WHERE("Document Type" = FIELD("Document Type"),
                                                                                      "Document No." = FIELD("No."),
                                                                                      Type = CONST(Item)));
             Caption = 'Total Gross Weight';

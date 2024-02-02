@@ -46,23 +46,25 @@ codeunit 50101 "HISExt. Sales Line"
     local procedure KeepAdvanceEntryNoOnValidateTypeOnCopyFromTempSalesLine(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     begin
         // HIS445.DAKO++
-        SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
-        SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
+        // ToDo : Advance
+        // SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
+        // SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
         // HIS445.DAKO--
     end;
 
     [EventSubscriber(ObjectType::Table, 37, 'OnValidateNoOnCopyFromTempSalesLine', '', false, false)]
     local procedure KeepAdvanceEntryNoOnValidateNoOnCopyFromTempSalesLine(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     begin
+        // ToDo : Advance
         // HIS445.DAKO++
-        SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
-        SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
+        // SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
+        // SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
         // HIS445.DAKO--
     end;
 
     local procedure GetFAPostingDim(var SalesLineVar: Record "Sales Line")
     var
-        FAPostingDimLoc: Record "FA Posting Type Dimensions";
+        FAPostingDimLoc: Record "HISFA Posting Type Dimensions";
     begin
         if SalesLineVar.Type = SalesLineVar.Type::"Fixed Asset" then
             FAPostingDimLoc.AssignFAPostingDim(FAPostingDimLoc."FA Posting Type"::Disposal,

@@ -19,7 +19,7 @@ tableextension 50048 HIStableextension50048 extends "General Posting Setup"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                CheckGLAcc("Direct Cost Capacity Account");
+                CheckGLAcc("HISDirect Cost Capacity Account");
                 // STOP KVS001.stw
             end;
         }
@@ -32,7 +32,7 @@ tableextension 50048 HIStableextension50048 extends "General Posting Setup"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                CheckGLAcc("Overhead Capacity Account");
+                CheckGLAcc("HISOverhead Capacity Account");
                 // STOP KVS001.stw
             end;
         }
@@ -45,7 +45,7 @@ tableextension 50048 HIStableextension50048 extends "General Posting Setup"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                CheckGLAcc("Revaluation Inv. Adjmt. Acc.");
+                CheckGLAcc("HISRevaluation Inv. Adjmt. Acc.");
                 // STOP KVS001.stw
             end;
         }
@@ -58,7 +58,7 @@ tableextension 50048 HIStableextension50048 extends "General Posting Setup"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                CheckGLAcc("Phys. Inventory Adjmt. Account");
+                CheckGLAcc("HISPhys. Inventory Adjmt. Account");
                 // STOP KVS001.stw
             end;
         }

@@ -18,14 +18,14 @@ codeunit 50119 "HISExt. ZDE-Header"
         C_KVS_CancelError: Label 'Abbruch durch Benutzer.';
 
     [EventSubscriber(ObjectType::Table, 5026244, 'OnAfterInsertEvent', '', false, false)]
-    local procedure CheckCapacityAfterInsertRecord(var Rec: Record "ZDE-Header"; RunTrigger: Boolean)
+    local procedure CheckCapacityAfterInsertRecord(var Rec: Record "KVSPSAZDE-Header"; RunTrigger: Boolean)
     begin
         CheckWarningIfNoCapForRes(Rec);
     end;
 
-    internal procedure PrintTVCard(var ZDEHeaderVar: Record "ZDE-Header")
+    internal procedure PrintTVCard(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
     var
-        EmployeeTLoc: Record "Employee/T";
+        EmployeeTLoc: Record "EmployeeTVX";
         ResourceLoc: Record Resource;
         TimeCardTLoc: Report "Time Card/T";
     begin
@@ -41,9 +41,9 @@ codeunit 50119 "HISExt. ZDE-Header"
         TimeCardTLoc.RunModal;
     end;
 
-    internal procedure PrintJobTimeEntryPerEmployee(var ZDEHeaderVar: Record "ZDE-Header")
+    internal procedure PrintJobTimeEntryPerEmployee(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
     var
-        JobTimeLedgerEntryLoc: Record "Job-Time Ledger Entry";
+        JobTimeLedgerEntryLoc: Record KVSPSAJobTimeLedgerEntry;
     begin
         ZDEHeaderVar.TestField("Res.-No.");
         ZDEHeaderVar.TestField(Date);
@@ -53,7 +53,7 @@ codeunit 50119 "HISExt. ZDE-Header"
         REPORT.Run(REPORT::"Job-Time Entr. per Employee/J.", true, true, JobTimeLedgerEntryLoc);
     end;
 
-    internal procedure PrintJobEntryPerEmployee(var ZDEHeaderVar: Record "ZDE-Header")
+    internal procedure PrintJobEntryPerEmployee(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
     var
         JobLedgerEntryLoc: Record "Job Ledger Entry";
     begin
@@ -67,9 +67,9 @@ codeunit 50119 "HISExt. ZDE-Header"
         REPORT.Run(REPORT::"Job-Entries per Employee/J.", true, true, JobLedgerEntryLoc);
     end;
 
-    local procedure CheckWarningIfNoCapForRes(var ZDEHeaderVar: Record "ZDE-Header")
+    local procedure CheckWarningIfNoCapForRes(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
     var
-        TimeCheckSetupLoc: Record "Time Check Setup";
+        TimeCheckSetupLoc: Record "HISTime Check Setup";
         ResourceLoc: Record Resource;
     begin
         TimeCheckSetupLoc.Get;
@@ -82,9 +82,9 @@ codeunit 50119 "HISExt. ZDE-Header"
         ResourceLoc.Reset;
         ResourceLoc.Get(ZDEHeaderVar."Res.-No.");
         ResourceLoc.SetRange("Date Filter", ZDEHeaderVar.Date);
-        ResourceLoc.CalcFields(Capacity, "Absence Qty.");
-        if ResourceLoc.Capacity - ResourceLoc."Absence Qty." <= 0 then begin
-            if not Confirm(C_KVS_NoCapaEntryAvailConfirm, false, ZDEHeaderVar.Date, ResourceLoc."Absence Qty.") then begin
+        ResourceLoc.CalcFields(Capacity, "KVSPSAAbsence Qty.");
+        if ResourceLoc.Capacity - ResourceLoc."KVSPSAAbsence Qty." <= 0 then begin
+            if not Confirm(C_KVS_NoCapaEntryAvailConfirm, false, ZDEHeaderVar.Date, ResourceLoc."KVSPSAAbsence Qty.") then begin
                 Error(C_KVS_CancelError);
             end;
         end;

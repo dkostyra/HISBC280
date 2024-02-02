@@ -1,3 +1,4 @@
+/*
 report 50097 "HISRelease Vendor Customer"
 {
     ProcessingOnly = true;
@@ -14,7 +15,7 @@ report 50097 "HISRelease Vendor Customer"
                 Vendor."Blocked (User)" := Vendor.Blocked;
                 MandFieldsLibLoc.FinishVend(Vendor);
                 Vendor."Blocked (User)" := oBlockedUser;
-                Vendor."Blocked By" := Vendor."Blocked By"::" ";
+                Vendor."KVSKBABlockedBy" := Vendor."KVSKBABlockedBy"::" ";
                 Vendor.Blocked := Vendor.Blocked::" ";
                 Vendor.Modify;
             end;
@@ -38,7 +39,7 @@ report 50097 "HISRelease Vendor Customer"
                 Customer."Blocked (User)" := Customer.Blocked;
                 MandFieldsLibLoc.FinishCust(Customer);
                 Customer."Blocked (User)" := oBlockedUser;
-                Customer."Blocked By" := Customer."Blocked By"::" ";
+                Customer."KVSKBABlockedBy" := Customer."KVSKBABlockedBy"::" ";
                 Customer.Blocked := Customer.Blocked::" ";
                 Customer.Modify;
             end;
@@ -82,3 +83,4 @@ report 50097 "HISRelease Vendor Customer"
         oBlockedUser: Integer;
 }
 
+*/

@@ -1,4 +1,4 @@
-pageextension 50244 HISpageextension50244 extends "ZDE Date Picker"
+pageextension 50244 HISpageextension50244 extends "KVSPSAZDE Date Picker"
 {
     // #1..42
     // 

@@ -22,19 +22,19 @@ codeunit 50026 "HISOrder Confirm. - Register"
         UpdateMode: Option "Yes - Update Order Positions incl. Prices","Yes - Update Order Positions without Prices","Yes - Do not update Order Positions",No;
     begin
         // The following code is based on Codeunit 6085706 "Purch. Doc. - Register", Trigger OnRun
-        ValidateDocument;
+        Rec.ValidateDocument;
 
         // Enforce Registration?
-        DocCat.Get("Document Category Code");
-        Template.Get("Template No.");
+        DocCat.Get(Rec."Document Category Code");
+        Template.Get(Rec."Template No.");
 
         // Start KVS003.psc
         CheckNonEnforceableErrorsExist(Rec, Template);
         // Stop KVS003.psc
 
-        if Template."Update Order Lines on Reg." then begin
+        if Template."HISUpdate Order Lines on Reg." then begin
             // Start KVS003.psc
-            if not Template."Transfer Prices to Order Lines" then begin
+            if not Template."HISTransfer Prices to Order Lines" then begin
                 UpdateMode := UpdateMode::"Yes - Update Order Positions without Prices";
             end else
                 // Stop KVS003.psc
@@ -43,21 +43,21 @@ codeunit 50026 "HISOrder Confirm. - Register"
             UpdateMode := UpdateMode::"Yes - Do not update Order Positions";
         end;
 
-        if not OK then begin
+        if not Rec.OK then begin
             // Start KVS003.psc
             // UpdateMode := STRMENU(SelectionMenuEnforceRegisterLbl,3,STRSUBSTNO(SelectEnforceRegisterAsk,"No.")) - 1;
-            UpdateMode := StrMenu(SelectionMenuEnforceRegisterLbl, 4, StrSubstNo(SelectEnforceRegisterAsk, "No.")) - 1;
+            UpdateMode := StrMenu(SelectionMenuEnforceRegisterLbl, 4, StrSubstNo(SelectEnforceRegisterAsk, Rec."No.")) - 1;
             // Stop KVS003.psc
             if UpdateMode in [-1, UpdateMode::No] then
                 Error('');
 
-            OK := true;
-            Modify(false);
+            Rec.OK := true;
+            Rec.Modify(false);
         end;
 
         Commit;
 
-        CheckOkToRegister;
+        Rec.CheckOkToRegister;
 
         if DocCat."Destination Header Table No." <> 0 then
             DocCat.TestField("Destination Header Table No.", DATABASE::"Purchase Header");
@@ -67,7 +67,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
 
         PerformStep1(Rec, Template, UpdateMode);
 
-        if GuiAllowed and ("Show after Register") and not "Batch Register" then
+        if GuiAllowed and (Rec."Show after Register") and not Rec."Batch Register" then
             ShowAfterRegister(Rec);
     end;
 
@@ -86,7 +86,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         PurchDocMatch: Record "CDC Purch. Doc. Match";
         FieldRule: Record "CDC Template Field Rule";
         PurchHeader: Record "Purchase Header";
-        OrderConfirmMgt: Codeunit "Order Confirm. - Mgt";
+        OrderConfirmMgt: Codeunit "HISOrder Confirm. - Mgt";
         PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
         OrderNoFilter: Text;
         OrderNoFound: Boolean;
@@ -215,7 +215,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
                         until PurchDocMatch.Next = 0;
 
                         // Start KVS004.psc
-                        if (not Template."Transfer Qty. from Order Conf.") and (UpdateMode = UpdateMode::"Yes - Update Order Positions incl. Prices") and
+                        if (not Template."HISTransfer Qty. from Order Conf.") and (UpdateMode = UpdateMode::"Yes - Update Order Positions incl. Prices") and
                           (QtyToInvoice <> PurchLine.Quantity) and (PurchLine.Quantity <> 0) then begin
                             // Recalculate direct unit cost to match line amount with unchanged quantity
                             PurchDocMatch."Direct Unit Cost" *= QtyToInvoice / PurchLine.Quantity;
@@ -241,7 +241,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
                             end;
                             // Stop KVS003.psc
                             // Start KVS004.psc
-                            if Template."Transfer Qty. from Order Conf." then
+                            if Template."HISTransfer Qty. from Order Conf." then
                                 // Stop KVS004.psc
                                 PurchLine.Validate(Quantity, QtyToInvoice)
                         end;
@@ -289,7 +289,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
             CODEUNIT.Run(CODEUNIT::"Release Purchase Document", PurchHeader);
 
         // Archive Purchase Order
-        if Template."Arch. Order on Register" then begin
+        if Template."HISArch. Order on Register" then begin
             Commit;
             ArchiveManagement.SetHideDialog(true);
             ArchiveManagement.ArchivePurchDocument(PurchHeader);
@@ -341,8 +341,8 @@ codeunit 50026 "HISOrder Confirm. - Register"
 
     local procedure CreateSingleOrderConfirmationLine(PurchaseLinePar: Record "Purchase Line")
     var
-        OrderConfLineLoc: Record "Purch. Order Conf. Line";
-        PurchaseLibLoc: Codeunit "Purchase Lib";
+        OrderConfLineLoc: Record KVSKBAPurchOrderConfLine;
+        PurchaseLibLoc: Codeunit KVSKBAPurchaseLib;
     begin
         // Start KVS001.psc
         OrderConfLineLoc.SetRange("Document Type", PurchaseLinePar."Document Type");

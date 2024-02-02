@@ -14,13 +14,13 @@ report 50600 "HISCreate Job Forecast Batch"
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = WHERE (Status = CONST (Open));
-            RequestFilterFields = "No.", "Responsibility Center", "Person Responsible";
+            DataItemTableView = WHERE(Status = CONST(Open));
+            RequestFilterFields = "No.", "KVSPSAResponsibility Center", "Person Responsible";
 
             trigger OnAfterGetRecord()
             var
-                JobForecastHeaderLoc: Record "Job Forecast Header";
-                PSAJobPSPHeaderLoc: Record "PSA Job PSP-Header";
+                JobForecastHeaderLoc: Record "KVSPSAJob Forecast Header";
+                PSAJobPSPHeaderLoc: Record KVSPSAJobPSPHeader;
             begin
                 if CheckForOpenForecast then begin
                     JobForecastHeaderLoc.Reset;
@@ -109,7 +109,7 @@ report 50600 "HISCreate Job Forecast Batch"
 
         trigger OnOpenPage()
         begin
-            OrderValueLowerLimit := JobsSetup."Def. Job Value Forecast Filter";
+            OrderValueLowerLimit := JobsSetup."HISDefJobValue Forecast Filter";
             CheckForOpenForecast := true;
         end;
     }
@@ -121,14 +121,14 @@ report 50600 "HISCreate Job Forecast Batch"
     trigger OnInitReport()
     begin
         JobsSetup.Get;
-        OrderValueLowerLimit := JobsSetup."Def. Job Value Forecast Filter";
+        OrderValueLowerLimit := JobsSetup."HISDefJobValue Forecast Filter";
     end;
 
     var
         JobsSetup: Record "Jobs Setup";
-        JobForecastHeader: Record "Job Forecast Header";
-        JobStatisticMgt: Codeunit "Job Statistic Mgt.";
-        JobForecastFunctions: Codeunit "Job Forecast Functions";
+        JobForecastHeader: Record "KVSPSAJob Forecast Header";
+        JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
+        JobForecastFunctions: Codeunit "KVSPSAJob Forecast Functions";
         OrderValueLowerLimit: Decimal;
         FirstNo: Code[20];
         SucessMsg: Label 'Forecasts %1 to %2 has been created.';

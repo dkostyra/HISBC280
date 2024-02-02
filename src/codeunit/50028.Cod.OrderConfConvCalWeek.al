@@ -19,7 +19,7 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
             exit;
         if not Field.Get(Rec."Template No.", Rec.Type, Rec.Code) then
             exit;
-        if (Field."Data Type" <> Field."Data Type"::Date) or (Field."Calendar Week Conversion" = Field."Calendar Week Conversion"::" ") then
+        if (Field."Data Type" <> Field."Data Type"::Date) or (Field."HISCalendar Week Conversion" = Field."HISCalendar Week Conversion"::" ") then
             exit;
 
         ConvertCalenderWeek(Rec, Field);
@@ -62,7 +62,7 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
         end;
 
         // Third: Assign numbers found to week
-        TempNumberBuffer.SetAscending("Old Line Number", FieldPar."Calendar Week Specification" = FieldPar."Calendar Week Specification"::"First CW then Year");
+        TempNumberBuffer.SetAscending("Old Line Number", FieldPar."HISCalendar Week Specification" = FieldPar."HISCalendar Week Specification"::"First CW then Year");
 
         if not TempNumberBuffer.FINDSET(FALSE) then
             exit;
@@ -82,7 +82,7 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
         YearFourDigitsLoc := Date2DMY(WorkDate, 3);
         YearTwoDigitsLoc := YearFourDigitsLoc mod 100;
 
-        TempNumberBuffer.SetAscending("Old Line Number", FieldPar."Calendar Week Specification" = FieldPar."Calendar Week Specification"::"First Year then CW");
+        TempNumberBuffer.SetAscending("Old Line Number", FieldPar."HISCalendar Week Specification" = FieldPar."HISCalendar Week Specification"::"First Year then CW");
         if TempNumberBuffer.FINDSET(FALSE) then begin
             repeat
                 // if values are between last and next year, they are valid years
@@ -129,14 +129,14 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
         if EnforceGetLastDayOfWeekPar then
             exit(NormalDate(DateLoc."Period End"));
 
-        case FieldPar."Calendar Week Conversion" of
-            FieldPar."Calendar Week Conversion"::"First Weekday":
+        case FieldPar."HISCalendar Week Conversion" of
+            FieldPar."HISCalendar Week Conversion"::"First Weekday":
                 exit(DateLoc."Period Start");
-            FieldPar."Calendar Week Conversion"::"Last Weekday":
+            FieldPar."HISCalendar Week Conversion"::"Last Weekday":
                 exit(NormalDate(DateLoc."Period End"));
-            FieldPar."Calendar Week Conversion"::"First Workday":
+            FieldPar."HISCalendar Week Conversion"::"First Workday":
                 exit(GetFirstWorkingDay(DateLoc."Period Start", true));
-            FieldPar."Calendar Week Conversion"::"Last Workday":
+            FieldPar."HISCalendar Week Conversion"::"Last Workday":
                 exit(GetFirstWorkingDay(NormalDate(DateLoc."Period End"), false));
         end;
     end;

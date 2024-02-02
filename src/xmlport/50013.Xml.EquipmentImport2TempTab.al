@@ -16,7 +16,7 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
     {
         textelement(Root)
         {
-            tableelement("Equipment Import"; "Equipment Import")
+            tableelement("Equipment Import"; "HISEquipment Import")
             {
                 XmlName = 'Equipment';
                 fieldelement(ID; "Equipment Import".ID) { }
@@ -91,7 +91,7 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
     var
         rEq: Record HISEquipment;
         rEqEntry: Record "HISEquipment Check Entry";
-        rImport: Record "Equipment Import";
+        rImport: Record "HISEquipment Import";
         tTestType: Text[20];
         tDate: Text[20];
         irResource: Record Resource;

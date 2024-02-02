@@ -24,14 +24,14 @@ codeunit 50510 "HISJob Posting Approval Mgt."
     begin
         // called in codeunit 86
         UserSetup.Get(UserId);
-        if UserSetup."Edit Job Closing" then begin
+        if UserSetup."HISEdit Job Closing" then begin
             exit;
         end;
         JobLoc.Get(JobNoPar);
-        if (JobLoc."Postings Allowed Until" < PostingDatePar) and
-           (JobLoc."Postings Allowed Until" <> 0D)
+        if (JobLoc."HISPostings Allowed Until" < PostingDatePar) and
+           (JobLoc."HISPostings Allowed Until" <> 0D)
         then begin
-            Error(C_NoPostingAllowedErr, JobNoPar, JobLoc."Postings Allowed Until");
+            Error(C_NoPostingAllowedErr, JobNoPar, JobLoc."HISPostings Allowed Until");
         end;
     end;
 
@@ -43,8 +43,8 @@ codeunit 50510 "HISJob Posting Approval Mgt."
         if Rec.IsTemporary then begin
             exit;
         end;
-        if Rec."Job No." <> '' then begin
-            IsJobPostingAllowed(Rec."Job No.", Rec."Posting Date");
+        if Rec."KVSPSAJob No." <> '' then begin
+            IsJobPostingAllowed(Rec."KVSPSAJob No.", Rec."Posting Date");
         end else begin
             PurchaseLineLoc.SetRange("Document Type", Rec."Document Type");
             PurchaseLineLoc.SetRange("Document No.", Rec."No.");
@@ -126,7 +126,7 @@ codeunit 50510 "HISJob Posting Approval Mgt."
         end;
 
         UserSetup.Get(UserId);
-        if UserSetup."Edit Job Closing" or UserSetup."Edit Job Sales Correction" then begin
+        if UserSetup."HISEdit Job Closing" or UserSetup."HISEdit Job Sales Correction" then begin
             Message(C_JobIsDeactivatedMsg, JobNoPar);
         end;
     end;
@@ -136,12 +136,12 @@ codeunit 50510 "HISJob Posting Approval Mgt."
     begin
         if Rec.IsTemporary or
            (Rec."Posting Date" = 0D) or
-           (Rec."Job No." = '')
+           (Rec."KVSPSAJob No." = '')
         then begin
             exit;
         end;
 
-        IsJobDeactivated(Rec."Job No.");
+        IsJobDeactivated(Rec."KVSPSAJob No.");
     end;
 
     [EventSubscriber(ObjectType::Table, 36, 'OnAfterValidateEvent', 'Posting Date', false, false)]
@@ -149,12 +149,12 @@ codeunit 50510 "HISJob Posting Approval Mgt."
     begin
         if Rec.IsTemporary or
            (Rec."Posting Date" = 0D) or
-           (Rec."Job No." = '')
+           (Rec."KVSPSAJob No." = '')
         then begin
             exit;
         end;
 
-        IsJobDeactivated(Rec."Job No.");
+        IsJobDeactivated(Rec."KVSPSAJob No.");
     end;
 }
 

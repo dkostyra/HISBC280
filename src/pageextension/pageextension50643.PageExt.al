@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50643 HISpageextension50643 extends "CDC Purch. Invoice Match Subp."
 {
     // ---------------------------------------------------------------
@@ -10,11 +11,13 @@ pageextension 50643 HISpageextension50643 extends "CDC Purch. Invoice Match Subp
     {
         addafter(Quantity)
         {
-            field("HISVendor Item No."; "Vendor Item No.")
+            field("HISVendor Item No."; Rec."Vendor Item No.")
             {
                 Description = 'HIS';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

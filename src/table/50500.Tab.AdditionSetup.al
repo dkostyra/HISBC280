@@ -15,25 +15,25 @@ table 50500 "HISAddition Setup"
         {
             Caption = 'Primary Key';
         }
-        field(20; "Sales Overhead Addition"; Code[10])
+        field(20; "HISSales Overhead Addition"; Code[10])
         {
             Caption = 'Sales Overhead Addition Code';
-            TableRelation = Addition;
+            TableRelation = HISAddition;
         }
         field(21; "Administr. Overhead Addition"; Code[10])
         {
             Caption = 'Administration Overhead Addition Code';
-            TableRelation = Addition;
+            TableRelation = HISAddition;
         }
         field(30; "Risk Overhead Addition"; Code[10])
         {
             Caption = 'Risk Overhead Addition Code';
-            TableRelation = Addition;
+            TableRelation = HISAddition;
         }
         field(31; "Interest Overhead Addition"; Code[10])
         {
             Caption = 'Interest Overhead Addition Code';
-            TableRelation = Addition;
+            TableRelation = HISAddition;
         }
         field(40; "Ovrhd Level 1 Not in Unit Cost"; Boolean)
         {

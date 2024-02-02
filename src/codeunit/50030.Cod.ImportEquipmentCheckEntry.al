@@ -1,6 +1,6 @@
 codeunit 50030 "Import Equipment Check Entry"
-{
-
+{/*
+    // TODO : File Management, DotNet ArrayList WorkBookReader
     trigger OnRun()
     begin
         OpenExcelSheet;
@@ -11,7 +11,7 @@ codeunit 50030 "Import Equipment Check Entry"
 
     var
         ExcelBuf: Record "Excel Buffer" temporary;
-        rTmpInvEntry: Record "Equipment Check Entry" temporary;
+        rTmpInvEntry: Record "HISEquipment Check Entry" temporary;
         TempNameValueBuffer: Record "Name/Value Buffer" temporary;
         AnzNew: Integer;
         AnzMod: Integer;
@@ -296,5 +296,6 @@ codeunit 50030 "Import Equipment Check Entry"
         Position := StrPos(UpperCase(DefaultFileName), FileExtension);
         exit((Position > 0) and (Position - 1 = StrLen(DefaultFileName) - StrLen(FileExtension)));
     end;
+    */
 }
 

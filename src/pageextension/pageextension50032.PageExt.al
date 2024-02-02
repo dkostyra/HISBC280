@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
 {
     // #1..87
@@ -24,30 +25,30 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
     {
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
             }
         }
-        addafter("Document Process ID")
+        addafter("Net Weight")
         {
-            field("HISInvoice Line Relationship"; "Invoice Line Relationship")
+            field("HISInvoice Line Relationship"; Rec."HISInvoice Line Relationship")
             {
                 AssistEdit = false;
                 BlankZero = true;
                 Description = 'HIS New';
                 DrillDown = false;
                 Lookup = true;
-                LookupPageID = "Purchase Line Relationships";
+                LookupPageID = "HISPurchase Line Relationships";
             }
         }
         addafter("Deferral Code")
         {
-            field("HISGuarantee Statement No."; "Guarantee Statement No.")
+            field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISGuarantee Statement Status"; "Guarantee Statement Status")
+            field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
             {
                 Description = 'HIS New';
                 Visible = false;
@@ -55,35 +56,35 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
         }
         addafter(ShortcutDimCode8)
         {
-            field("HISGen. Prod. Posting Group"; "Gen. Prod. Posting Group")
+            field("HISGen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
             {
                 Description = 'HIS New';
                 Editable = false;
                 Visible = false;
             }
-            field("HISPurch. Account"; "Purch. Account")
+            field("HISPurch. Account"; Rec."HISPurch. Account")
             {
                 Visible = false;
             }
         }
-        addafter("After Text")
+        addafter(ShortcutDimCode8)
         {
-            field("HISAdvance Document Type"; "Advance Document Type")
-            {
-                Editable = false;
-                Visible = false;
-            }
-            field("HISAdv. Source Type"; "Adv. Source Type")
-            {
-                Editable = false;
-                Visible = false;
-            }
-            field("HISAdv. Source No."; "Adv. Source No.")
-            {
-                Editable = false;
-                Visible = false;
-            }
-            field("HISEntry No. Planning Entry"; "Entry No. Planning Entry")
+            //     field("HISAdvance Document Type"; "Advance Document Type")
+            //     {
+            //         Editable = false;
+            //         Visible = false;
+            //     }
+            //     field("HISAdv. Source Type"; "Adv. Source Type")
+            //     {
+            //         Editable = false;
+            //         Visible = false;
+            //     }
+            //     field("HISAdv. Source No."; "Adv. Source No.")
+            //     {
+            //         Editable = false;
+            //         Visible = false;
+            //     }
+            field("HISEntry No. Planning Entry"; Rec."KVSADVEntry No. Planning Entry")
             {
                 Editable = false;
                 Visible = false;
@@ -92,7 +93,7 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
     }
     actions
     {
-        addafter("Navigate Doc. Proc. ID")
+        addafter(DocAttach)
         {
             action(HISShowPurchOrder)
             {
@@ -102,7 +103,7 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
                 trigger OnAction()
                 begin
                     //dako++
-                    HISManagement.OpenRelatedPurchOrder(0, "Document No.", "Line No.", "Order No.", "Order Line No.");
+                    HISManagement.OpenRelatedPurchOrder(0, Rec."Document No.", Rec."Line No.", Rec."Order No.", Rec."Order Line No.");
                     //dako--
                 end;
             }
@@ -128,11 +129,11 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
 
                 trigger OnAction()
                 var
-                    pEqAss: Page "Equipment Assign";
+                    pEqAss: Page "HISEquipment Assign";
                 begin
                     // HIS410.DAKO++
                     pEqAss.LookupMode(true);
-                    pEqAss.SetSourceDocument(1, "Document No.");
+                    pEqAss.SetSourceDocument(1, Rec."Document No.");
                     pEqAss.RunModal;
                     // HIS410.DAKO--
                 end;
@@ -172,7 +173,9 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
     var
         _HISV_: Boolean;
         HISManagement: Codeunit "HIS Management";
-        PurchSI: Codeunit "Purchase Order SI";
+        PurchSI: Codeunit "HISPurchase Order SI";
         goDescrDecision: Option " ","Keep Description","Overwrite Description";
 }
+
+#pragma implicitwith restore
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50649 HISpageextension50649 extends "CDC Purchase Cr. Memo Archive"
 {
     // ---------------------------------------------------------------
@@ -12,15 +13,17 @@ pageextension 50649 HISpageextension50649 extends "CDC Purchase Cr. Memo Archive
     {
         addafter(Status)
         {
-            field("HISaWF - Project No."; "aWF - Project No.")
+            field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
                 Description = 'HIS New';
             }
-            field("HISaWF - Responsibility Center"; "aWF - Responsibility Center")
+            field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
                 Description = 'HIS New';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

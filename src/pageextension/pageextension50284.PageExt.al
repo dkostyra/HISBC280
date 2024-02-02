@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50284 HISpageextension50284 extends "CRK Voucher Type Card"
 {
     layout
@@ -56,41 +57,41 @@ pageextension 50284 HISpageextension50284 extends "CRK Voucher Type Card"
 
         //Unsupported feature: Property Modification (SourceExpr) on ""Rounding Factor Hours"(Control 1113400020)".
 
-        modify("Job No./Customer")
-        {
-            Visible = false;
-        }
-        modify("Task Code")
-        {
-            Visible = false;
-        }
-        modify("Phase Code")
-        {
-            Visible = false;
-        }
-        modify("Work Package Code")
-        {
-            Visible = false;
-        }
-        modify("Additional Voucher Type")
-        {
-            Visible = false;
-        }
-        modify("Additional VT. Calculation")
-        {
-            Visible = false;
-        }
-        modify("Maximal Quantity")
-        {
-            Visible = false;
-        }
+        // modify("Job No./Customer")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Task Code")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Phase Code")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Work Package Code")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Additional Voucher Type")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Additional VT. Calculation")
+        // {
+        //     Visible = false;
+        // }
+        // modify("Maximal Quantity")
+        // {
+        //     Visible = false;
+        // }
 
         //Unsupported feature: Property Deletion (Editable) on ""Maximum Amount"(Control 1113400034)".
 
-        modify(Split)
-        {
-            Visible = false;
-        }
+        // modify(Split)
+        // {
+        //     Visible = false;
+        // }
 
         //Unsupported feature: Code Insertion on "Split(Control 1113400032)".
 
@@ -106,7 +107,7 @@ pageextension 50284 HISpageextension50284 extends "CRK Voucher Type Card"
 
         addafter(Blocked)
         {
-            field(HISShowAtDocumentEntry; ShowAtDocumentEntry)
+            field(HISShowAtDocumentEntry; Rec.ShowAtDocumentEntry)
             {
                 ApplicationArea = All;
                 ToolTip = 'This tick can be used to determine whether or not this document type is displayed in the selection when entering the document type.';
@@ -114,12 +115,12 @@ pageextension 50284 HISpageextension50284 extends "CRK Voucher Type Card"
         }
         addafter("Amount To Charge")
         {
-            field("HISAdditional Voucher Type"; "Additional Voucher Type")
+            field("HISAdditional Voucher Type"; Rec."Additional Voucher Type")
             {
                 ApplicationArea = All;
                 Importance = Promoted;
             }
-            field("HISAdditional VT. Calculation"; "Additional VT. Calculation")
+            field("HISAdditional VT. Calculation"; Rec."Additional VT. Calculation")
             {
                 ApplicationArea = All;
 
@@ -131,18 +132,18 @@ pageextension 50284 HISpageextension50284 extends "CRK Voucher Type Card"
         }
         addafter("Maximum Amount")
         {
-            field("HISMaximum Amount"; "Maximum Amount")
+            field("HISMaximum Amount"; Rec."Maximum Amount")
             {
                 ApplicationArea = All;
-                Editable = "Maximum AmountEditable";
+                //Editable = "Maximum AmountEditable";
             }
         }
         addafter("Key")
         {
-            field(HISKey; Key)
+            field(HISKey; Rec."Key")
             {
                 ApplicationArea = All;
-                Editable = KeyEditable;
+                //Editable = KeyEditable;
             }
         }
         addafter("Hour Calculation")
@@ -151,29 +152,27 @@ pageextension 50284 HISpageextension50284 extends "CRK Voucher Type Card"
             {
                 Caption = 'Job';
             }
-        }
-        addfirst("Chargable To Job")
-        {
-            field("HISJob No./Customer"; "Job No./Customer")
+
+            field("HISJob No./Customer"; Rec."Job No./Customer")
             {
                 ApplicationArea = All;
             }
-            field("HISJob Task"; "Job Task")
+            field("HISJob Task"; Rec."Job Task")
             {
                 ApplicationArea = All;
             }
-        }
-        addfirst("Not Chargeable In Job")
-        {
-            field("HISWork Package Code"; "Work Package Code")
+
+            field("HISWork Package Code"; Rec."Work Package Code")
             {
                 ApplicationArea = KVSPSABasic;
             }
         }
-        moveafter("Amount To Charge"; "Maximum Amount")
-        moveafter(Split; "Rounding Factor Hours")
-        moveafter("Hour Calculation"; "Hour Calculation")
-        moveafter("Rounding Factor Hours"; "Chargable To Job")
+        //     moveafter("Amount To Charge"; "Maximum Amount")
+        //     moveafter(Split; "Rounding Factor Hours")
+        //     moveafter("Hour Calculation"; "Hour Calculation")
+        //     moveafter("Rounding Factor Hours"; "Chargable To Job")
+        // }
     }
-}
+
+#pragma implicitwith restore
 

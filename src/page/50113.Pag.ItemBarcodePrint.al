@@ -1,8 +1,9 @@
+#pragma implicitwith disable
 page 50113 "HISItem Barcode Print"
 {
     Caption = 'Barcode Print';
     PageType = List;
-    SourceTable = "Barcode flag";
+    SourceTable = "HISBarcode flag";
     SourceTableTemporary = true;
 
     layout
@@ -11,11 +12,11 @@ page 50113 "HISItem Barcode Print"
         {
             repeater(Group)
             {
-                field(Barcode; Barcode)
+                field(Barcode; Rec.Barcode)
                 {
                     TableRelation = Item;
                 }
-                field(Quantity; TableID)
+                field(Quantity; Rec.TableID)
                 {
                     Caption = 'Quantity';
                 }
@@ -40,17 +41,17 @@ page 50113 "HISItem Barcode Print"
                     i: Integer;
                     j: Integer;
                 begin
-                    SetFilter(TableID, '>%1', 0);
-                    if FindSet then
+                    Rec.SetFilter(TableID, '>%1', 0);
+                    if Rec.FindSet then
                         repeat
-                            ItemLoc.Get(Barcode);
+                            ItemLoc.Get(Rec.Barcode);
                             ItemLoc.SetRecFilter;
-                            j := TableID;
+                            j := Rec.TableID;
                             for i := 1 to j do begin
-                                REPORT.RunModal(REPORT::"Item Label", false, false, ItemLoc);
+                                REPORT.RunModal(REPORT::"HISItem Label", false, false, ItemLoc);
                                 j += 1;
                             end;
-                        until Next = 0;
+                        until Rec.Next = 0;
                 end;
             }
         }
@@ -63,12 +64,14 @@ page 50113 "HISItem Barcode Print"
     begin
         if pItem.FindSet then
             repeat
-                Init;
-                Barcode := pItem."No.";
-                SessionID := 0;
-                TableID := 1;
-                Insert;
+                Rec.Init;
+                Rec.Barcode := pItem."No.";
+                Rec.SessionID := 0;
+                Rec.TableID := 1;
+                Rec.Insert;
             until pItem.Next = 0;
     end;
 }
+
+#pragma implicitwith restore
 

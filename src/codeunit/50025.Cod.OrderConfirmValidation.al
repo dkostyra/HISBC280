@@ -14,7 +14,7 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         PurchaseHeaderLoc: Record "Purchase Header";
         DocumentCommentLoc: Record "CDC Document Comment";
         TemplateFieldLoc: Record "CDC Template Field";
-        OrderConfirmMgtLoc: Codeunit "Order Confirm. - Mgt";
+        OrderConfirmMgtLoc: Codeunit "hisOrder Confirm. - Mgt";
         OrderNoFilterLoc: Text;
         IsValidLoc: Boolean;
         NoOrderFoundErrLoc: Label 'The Order Confirmation is linked to the order nos. %1, but no purchase orders could be found for these nos.';
@@ -110,12 +110,12 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         if OrderNoFilterPar = '' then
             exit;
 
-        case Template."Hint for unmatched order lines" of
-            Template."Hint for unmatched order lines"::"No Hint":
+        case Template."HISHint for unmatched order lines" of
+            Template."HISHint for unmatched order lines"::"No Hint":
                 exit;
-            Template."Hint for unmatched order lines"::Warning:
+            Template."HISHint for unmatched order lines"::Warning:
                 CommentTypeLoc := DocumentCommentLoc."Comment Type"::Warning;
-            Template."Hint for unmatched order lines"::Error:
+            Template."HISHint for unmatched order lines"::Error:
                 CommentTypeLoc := DocumentCommentLoc."Comment Type"::Error;
         end;
 
@@ -132,7 +132,7 @@ codeunit 50025 "HISOrder Confirm. - Validation"
             PurchDocMatchLoc.SetRange("Purch. Line No.", PurchaseLineLoc."Line No.");
             if PurchDocMatchLoc.IsEmpty then begin
                 DocumentCommentLoc.Add(DocumentVar, TemplateFieldLoc, TempDocumentLineVar."Line No.", DocumentCommentLoc.Area::Validation, CommentTypeLoc,
-                  StrSubstNo(UnmatchedOrderLineErrLoc, PurchaseLineLoc."Position No.", PurchaseLineLoc.Type, PurchaseLineLoc."No.", PurchaseLineLoc.Description, PurchaseLineLoc."Document No."));
+                  StrSubstNo(UnmatchedOrderLineErrLoc, PurchaseLineLoc.KVSKBAPositionNo, PurchaseLineLoc.Type, PurchaseLineLoc."No.", PurchaseLineLoc.Description, PurchaseLineLoc."Document No."));
                 if CommentTypeLoc = DocumentCommentLoc."Comment Type"::Error then begin
                     IsValidVar := false;
                 end;
@@ -153,8 +153,8 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         TemplateFieldLoc.SetRange("Template No.", DocumentVar."Template No.");
         TemplateFieldLoc.SetRange(Type, TemplateFieldLoc.Type::Line);
         TemplateFieldLoc.FilterGroup(-1);
-        TemplateFieldLoc.SetFilter("Compare with Line Field No.", '<>%1', 0);
-        TemplateFieldLoc.SetFilter("Compare with Header Field No.", '<>%1', 0);
+        TemplateFieldLoc.SetFilter("HISCompare with Line Field No.", '<>%1', 0);
+        TemplateFieldLoc.SetFilter("HISCompare with Header Field No.", '<>%1', 0);
         TemplateFieldLoc.FilterGroup(0);
 
         repeat
@@ -174,7 +174,7 @@ codeunit 50025 "HISOrder Confirm. - Validation"
     begin
         TemplateFieldLoc.SetRange("Template No.", DocumentVar."Template No.");
         TemplateFieldLoc.SetRange(Type, TemplateFieldLoc.Type::Header);
-        TemplateFieldLoc.SetFilter("Compare with Header Field No.", '<>%1', 0);
+        TemplateFieldLoc.SetFilter("HISCompare with Header Field No.", '<>%1', 0);
 
         PurchHeaderLoc.SetRange("Document Type", PurchHeaderLoc."Document Type"::Order);
         PurchHeaderLoc.SetFilter("No.", OrderNoFilterPar);
@@ -220,12 +220,12 @@ codeunit 50025 "HISOrder Confirm. - Validation"
             if not PurchaseHeaderLoc.Get(PurchaseHeaderLoc."Document Type"::Order, OrderNoPar) then
                 exit;
             RecRefLoc.GetTable(PurchaseHeaderLoc);
-            FieldRefLoc := RecRefLoc.Field(TemplateFieldPar."Compare with Header Field No.");
+            FieldRefLoc := RecRefLoc.Field(TemplateFieldPar."HISCompare with Header Field No.");
         end else begin // Get Value from Line
             if not PurchaseLineLoc.Get(PurchaseHeaderLoc."Document Type"::Order, OrderNoPar, PurchLineNoPar) then
                 exit;
             RecRefLoc.GetTable(PurchaseLineLoc);
-            FieldRefLoc := RecRefLoc.Field(TemplateFieldPar."Compare with Line Field No.");
+            FieldRefLoc := RecRefLoc.Field(TemplateFieldPar."HISCompare with Line Field No.");
         end;
 
         // Check Values are comparable
@@ -371,12 +371,12 @@ codeunit 50025 "HISOrder Confirm. - Validation"
     begin
         if BaseValuePar = NewValuePar then
             exit(ValuesMatchLoc::"Direct Match");
-        if (TemplateFieldPar."Tolerance allowed - Absolute" = 0) and (TemplateFieldPar."Tolerance allowed - Percentage" = 0) then
+        if (TemplateFieldPar."HISTolerance allowed - Absolute" = 0) and (TemplateFieldPar."HISTolerance allowed - Percentage" = 0) then
             exit(ValuesMatchLoc::"Out of Tolerance");
 
-        ToleranceAmountLoc := Abs(TemplateFieldPar."Tolerance allowed - Absolute");
-        if Abs(TemplateFieldPar."Tolerance allowed - Percentage" * BaseValuePar / 100) > ToleranceAmountLoc then begin
-            ToleranceAmountLoc := Abs(TemplateFieldPar."Tolerance allowed - Percentage" * BaseValuePar / 100);
+        ToleranceAmountLoc := Abs(TemplateFieldPar."HISTolerance allowed - Absolute");
+        if Abs(TemplateFieldPar."HISTolerance allowed - Percentage" * BaseValuePar / 100) > ToleranceAmountLoc then begin
+            ToleranceAmountLoc := Abs(TemplateFieldPar."HISTolerance allowed - Percentage" * BaseValuePar / 100);
         end;
 
         if Abs(BaseValuePar - NewValuePar) <= ToleranceAmountLoc then
@@ -399,15 +399,15 @@ codeunit 50025 "HISOrder Confirm. - Validation"
             exit(ValuesMatchLoc::"Direct Match");
 
         if NewValuePar > BaseValuePar then begin
-            if Format(TemplateFieldPar."Tolerance allowed - Date forw.") = '' then
+            if Format(TemplateFieldPar."HISTolerance allowed - Date forw.") = '' then
                 exit(ValuesMatchLoc::"Out of Tolerance");
-            ToleranceDateLoc := CalendarManagementLoc.CalcDateBOC(Format(TemplateFieldPar."Tolerance allowed - Date forw."), BaseValuePar, CalendarSourceType::Company, '', '', CalendarSourceType::Company, '', '', false);
+            ToleranceDateLoc := CalendarManagementLoc.CalcDateBOC(Format(TemplateFieldPar."HISTolerance allowed - Date forw."), BaseValuePar, CalendarSourceType::Company, '', '', CalendarSourceType::Company, '', '', false);
             if NewValuePar <= ToleranceDateLoc then
                 exit(ValuesMatchLoc::"In Tolerance");
         end else begin
-            if Format(TemplateFieldPar."Tolerance allowed - Date back.") = '' then
+            if Format(TemplateFieldPar."HISTolerance allowed - Date back.") = '' then
                 exit(ValuesMatchLoc::"Out of Tolerance");
-            ToleranceDateLoc := CalendarManagementLoc.CalcDateBOC2(Format(TemplateFieldPar."Tolerance allowed - Date back."), BaseValuePar, CalendarSourceType::Company, '', '', CalendarSourceType::Company, '', '', false);
+            ToleranceDateLoc := CalendarManagementLoc.CalcDateBOC2(Format(TemplateFieldPar."HISTolerance allowed - Date back."), BaseValuePar, CalendarSourceType::Company, '', '', CalendarSourceType::Company, '', '', false);
             if NewValuePar >= ToleranceDateLoc then
                 exit(ValuesMatchLoc::"In Tolerance");
         end;

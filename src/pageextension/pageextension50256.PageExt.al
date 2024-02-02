@@ -1,4 +1,5 @@
-pageextension 50256 HISpageextension50256 extends "PSA Job Budget"
+#pragma implicitwith disable
+pageextension 50256 HISpageextension50256 extends "KVSPSA Job Budget"
 {
     // #1..59
     // 
@@ -12,71 +13,71 @@ pageextension 50256 HISpageextension50256 extends "PSA Job Budget"
     //                         61           New Action "Split Lines by Amount"
     layout
     {
-        addafter("Total Cost (LCY)")
+        addafter(TotalCostLCY)
         {
-            field("HISBudget Overhead Level 1 (LCY)"; "Budget Overhead Level 1 (LCY)")
+            field("HISBudget Overhead Level 1 (LCY)"; Rec."HISBudgetOverheadLevel 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Overhead Level 2 (LCY)"; "Budget Overhead Level 2 (LCY)")
+            field("HISBudget Overhead Level 2 (LCY)"; Rec."HISBudgetOverheadLevel 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Administr. Oh. (LCY)"; "Budget Administr. Oh. (LCY)")
+            field("HISBudget Administr. Oh. (LCY)"; Rec."HISBudget Administr. Oh. (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Sales Overhead (LCY)"; "Budget Sales Overhead (LCY)")
+            field("HISBudget Sales Overhead (LCY)"; Rec."HISBudget Sales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Risk Overhead (LCY)"; "Budget Risk Overhead (LCY)")
+            field("HISBudget Risk Overhead (LCY)"; Rec."HISBudget Risk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Interest Overhead (LCY)"; "Budget Interest Overhead (LCY)")
+            field("HISBudget Interest Overhead (LCY)"; Rec."HISBudgetInterestOverhead(LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Total Cost w. Oh. (LCY)"; "Budget Total Cost w. Oh. (LCY)")
+            field("HISBudget Total Cost w. Oh. (LCY)"; Rec."HISBudgetTotalCost w Oh (LCY)")
             {
                 Description = 'KVS New';
             }
         }
-        addafter("Usage Cost (LCY)")
+        addafter(UsageCostLCY)
         {
-            field("HISUsg. Overhead Level 1 (LCY)"; "Usg. Overhead Level 1 (LCY)")
+            field("HISUsg. Overhead Level 1 (LCY)"; Rec."HISUsg. Overhead Level 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Overhead Level 2 (LCY)"; "Usg. Overhead Level 2 (LCY)")
+            field("HISUsg. Overhead Level 2 (LCY)"; Rec."HISUsg. Overhead Level 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Administration Oh. (LCY)"; "Usg. Administration Oh. (LCY)")
+            field("HISUsg. Administration Oh. (LCY)"; Rec."HISUsgAdministration Oh (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Sales Overhead (LCY)"; "Usg. Sales Overhead (LCY)")
+            field("HISUsg. Sales Overhead (LCY)"; Rec."HISUsg. Sales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Risk Overhead (LCY)"; "Usg. Risk Overhead (LCY)")
+            field("HISUsg. Risk Overhead (LCY)"; Rec."HISUsg. Risk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Interest Overhead (LCY)"; "Usg. Interest Overhead (LCY)")
+            field("HISUsg. Interest Overhead (LCY)"; Rec."HISUsgInterest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Total Cost with Oh. (LCY)"; "Usg. Total Cost with Oh. (LCY)")
+            field("HISUsg. Total Cost with Oh. (LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
             {
                 Description = 'KVS New';
             }
         }
-        addafter("Qty. unp. Time Sheet")
+        addafter(QtyunpTimeSheet)
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS New';
                 Visible = false;
@@ -95,7 +96,7 @@ pageextension 50256 HISpageextension50256 extends "PSA Job Budget"
 
                 trigger OnAction()
                 var
-                    ExtPSAJobBudgetLineLoc: Codeunit "Ext. PSA Job Budget Line";
+                    ExtPSAJobBudgetLineLoc: Codeunit "HISExt. PSA Job Budget Line";
                 begin
                     // START KVS001.stw
                     ExtPSAJobBudgetLineLoc.SplitLineByAmount(Rec);
@@ -106,4 +107,6 @@ pageextension 50256 HISpageextension50256 extends "PSA Job Budget"
         }
     }
 }
+
+#pragma implicitwith restore
 

@@ -200,11 +200,11 @@ page 71167 "HISGeneral Allowance Matrix"
     end;
 
     var
-        ObjectTab: Record "Object";
-        GenAllowReceiv: Record "General Allowance Receiv.";
+       // ObjectTab: Record "Object";
+        GenAllowReceiv: Record "HISGeneral Allowance Receiv.";
         C_GL001: Label '%1 must be Limited.';
-        MatrixRecord: Record "Report Period";
-        MatrixRecords: array[12] of Record "Report Period";
+        MatrixRecord: Record "HISReport Period";
+        MatrixRecords: array[12] of Record "HISReport Period";
         MATRIX_ColumnOrdinal: Integer;
         MATRIX_NoOfMatrixColumns: Integer;
         MATRIX_CellData: array[12] of Decimal;
@@ -236,7 +236,7 @@ page 71167 "HISGeneral Allowance Matrix"
         [InDataSet]
         Field12Visible: Boolean;
 
-    internal procedure Load(var MatrixColumns1: array[32] of Text[1024]; var MatrixRecords1: array[12] of Record "Report Period"; ReportID: Integer; LengthOfCurrSet: Integer)
+    internal procedure Load(var MatrixColumns1: array[32] of Text[1024]; var MatrixRecords1: array[12] of Record "HISReport Period"; ReportID: Integer; LengthOfCurrSet: Integer)
     begin
         CopyArray(MATRIX_ColumnCaption, MatrixColumns1, 1);
         CopyArray(MatrixRecords, MatrixRecords1, 1);

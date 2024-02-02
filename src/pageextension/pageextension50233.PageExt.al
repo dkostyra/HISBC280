@@ -1,4 +1,5 @@
-pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
+#pragma implicitwith disable
+pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
 {
     // #1..18
     // 
@@ -21,26 +22,26 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
     // 002 HIS315  2021-08-04  DAKO    200054352    New Field "Acceptance Date"
     layout
     {
-        addafter("FC Description")
+        addafter(FCDescription)
         {
-            field("HISJob Responsibility Center"; "Job Responsibility Center")
+            field("HISJob Responsibility Center"; Rec."hisJob Responsibility Center")
             {
                 Description = 'KVS New';
             }
-            field("HISJob Person Responsible"; "Job Person Responsible")
+            field("HISJob Person Responsible"; Rec."hisJob Person Responsible")
             {
                 Description = 'KVS New';
             }
-            field("HISJob Responsible Name"; "Job Responsible Name")
+            field("HISJob Responsible Name"; Rec."hisJob Responsible Name")
             {
                 Description = 'KVS New';
                 DrillDown = false;
             }
-            field("HISJob Person Responsible Subst."; "Job Person Responsible Subst.")
+            field("HISJob Person Responsible Subst."; Rec."hisJob Person Responsible Subst.")
             {
                 Description = 'KVS New';
             }
-            field("HISJob Responsible Subst. Name"; "Job Responsible Subst. Name")
+            field("HISJob Responsible Subst. Name"; Rec."hisJob Responsible Subst. Name")
             {
                 Description = 'KVS New';
                 DrillDown = false;
@@ -52,26 +53,26 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
             {
                 Caption = 'Status';
                 Description = 'HIS New';
-                field("HISDegree of Completion"; "Degree of Completion")
+                field("HISDegree of Completion"; Rec."hisDegree of Completion")
                 {
                     Description = 'HIS New';
                 }
-                field("HISProject Phase"; "Project Phase")
+                field("HISProject Phase"; Rec."hisProject Phase")
                 {
                     Description = 'HIS New';
                 }
-                field("HISStatus Summary"; "Status Summary")
+                field("HISStatus Summary"; Rec."hisStatus Summary")
                 {
                     ColumnSpan = 2;
                     Description = 'HIS New';
                     MultiLine = true;
                     RowSpan = 2;
                 }
-                field("HISAcceptance Date"; "Acceptance Date")
+                field("HISAcceptance Date"; Rec."hisAcceptance Date")
                 {
                     Description = 'HIS New';
                 }
-                field("HISBudget Status"; "Budget Status")
+                field("HISBudget Status"; Rec."hisBudget Status")
                 {
                     Description = 'HIS New';
                     StyleExpr = StyleBudget;
@@ -81,7 +82,7 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
                         CurrPage.Update;
                     end;
                 }
-                field("HISAppointment Status"; "Appointment Status")
+                field("HISAppointment Status"; Rec."hisAppointment Status")
                 {
                     Description = 'HIS New';
                     StyleExpr = StyleAppointment;
@@ -91,7 +92,7 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
                         CurrPage.Update;
                     end;
                 }
-                field("HISQuality Status"; "Quality Status")
+                field("HISQuality Status"; Rec."hisQuality Status")
                 {
                     Description = 'HIS New';
                     StyleExpr = StyleQuality;
@@ -101,7 +102,7 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
                         CurrPage.Update;
                     end;
                 }
-                field("HISResource Status"; "Resource Status")
+                field("HISResource Status"; Rec."hisResource Status")
                 {
                     Description = 'HIS New';
                     StyleExpr = StyleResource;
@@ -111,7 +112,7 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
                         CurrPage.Update;
                     end;
                 }
-                field("HISRisk Status"; "Risk Status")
+                field("HISRisk Status"; Rec."hisRisk Status")
                 {
                     Description = 'HIS New';
                     StyleExpr = StyleRisk;
@@ -125,7 +126,7 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
         }
         addafter(JobForecastLines)
         {
-            part(KVS_BudgetLines; "Job Forecast Detail Subform")
+            part(KVS_BudgetLines; "HISJob Forecast Detail Subform")
             {
                 Caption = 'Budget Lines';
                 Provider = JobForecastLines;
@@ -137,7 +138,7 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
     }
     actions
     {
-        addafter("Create Forecast")
+        addafter(CreateForecast)
         {
             action(HISKVS_CreationBatch)
             {
@@ -145,7 +146,7 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
                 Description = 'KVS New';
                 Ellipsis = true;
                 Image = CreateLinesFromJob;
-                RunObject = Report "Create Job Forecast Batch";
+                RunObject = Report "hisCreate Job Forecast Batch";
             }
             action("KVS_DeleteBatch#")
             {
@@ -153,10 +154,10 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
                 Description = 'KVS New';
                 Ellipsis = true;
                 Image = Delete;
-                RunObject = Report "Delete Job Forecasts";
+                RunObject = Report "hisDelete Job Forecasts";
             }
         }
-        addafter("&Print")
+        addafter("Print")
         {
             action("HISExcel Export/Import")
             {
@@ -171,7 +172,7 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
                 begin
                     // HIS105.DAKO++
                     irExcelMapHeader.FilterGroup(0);
-                    irExcelMapHeader.SetRange("Page ID", PAGE::"Job Forecast Card");
+                    irExcelMapHeader.SetRange("Page ID", PAGE::"kvspsaJob Forecast Card");
                     irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
                     irExcelMapHeader.FilterGroup(2);
                     if not irExcelMapHeader.FindFirst then
@@ -200,15 +201,15 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
 
     var
         _KVS_: Boolean;
-        [InDataSet]
+
         StyleBudget: Text[50];
-        [InDataSet]
+
         StyleAppointment: Text[50];
-        [InDataSet]
+
         StyleQuality: Text[50];
-        [InDataSet]
+
         StyleResource: Text[50];
-        [InDataSet]
+
         StyleRisk: Text[50];
         C_HIS_NoExcelMappingErr: Label 'No Excel Mapping Definitions found.';
 
@@ -240,4 +241,6 @@ pageextension 50233 HISpageextension50233 extends "Job Forecast Card"
         end;
     end;
 }
+
+#pragma implicitwith restore
 

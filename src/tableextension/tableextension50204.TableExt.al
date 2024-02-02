@@ -49,7 +49,7 @@ tableextension 50204 HIStableextension50204 extends "KVSPSA Job Budget Entry"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50502; "HISAdministration Overhead (LCY)"; Decimal)
+        field(50502; "HISAdministrationOverhead(LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -89,7 +89,7 @@ tableextension 50204 HIStableextension50204 extends "KVSPSA Job Budget Entry"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50509; "HISTotal Cost with Overhead (LCY)"; Decimal)
+        field(50509; "HISTotalCostwithOverhead (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;

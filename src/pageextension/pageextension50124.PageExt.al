@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50124 HISpageextension50124 extends "Fixed Asset List"
 {
     // #1..21
@@ -17,18 +18,18 @@ pageextension 50124 HISpageextension50124 extends "Fixed Asset List"
     {
         addafter(Description)
         {
-            field("HISDescription 2"; "Description 2")
+            field("HISDescription 2"; Rec."Description 2")
             {
                 Description = 'KVS New';
             }
         }
         addafter(Acquired)
         {
-            field("HISGlobal Dimension 1 Code"; "Global Dimension 1 Code")
+            field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
             {
                 Description = 'KVS NEw';
             }
-            field("HISGlobal Dimension 2 Code"; "Global Dimension 2 Code")
+            field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 Description = 'KVS New';
                 Visible = false;
@@ -38,7 +39,7 @@ pageextension 50124 HISpageextension50124 extends "Fixed Asset List"
                 Caption = 'HGB Booking Value';
                 Description = 'KVS New';
             }
-            field("HISSerial No."; "Serial No.")
+            field("HISSerial No."; Rec."Serial No.")
             {
                 Description = 'KVS NEw';
             }
@@ -65,9 +66,9 @@ pageextension 50124 HISpageextension50124 extends "Fixed Asset List"
                 begin
                     // HIS215.DAKO++
                     rEq.SetRange(Type, rEq.Type::Equipment);
-                    rEq.SetRange("No.", "No.");
+                    rEq.SetRange("No.", Rec."No.");
                     if not rEq.FindFirst then begin
-                        if Confirm(txtConfEqNew, true, rEq.Type::Equipment, "No.") then
+                        if Confirm(txtConfEqNew, true, rEq.Type::Equipment, Rec."No.") then
                             rEq.InsertFromFixedAsset(Rec);
                     end else begin
                         fEq.SetTableView(rEq);
@@ -81,6 +82,8 @@ pageextension 50124 HISpageextension50124 extends "Fixed Asset List"
 
     var
         _KVSV_: Boolean;
-        ExtFixedAsset: Codeunit "Ext. Fixed Asset";
+        ExtFixedAsset: Codeunit "HISExt. Fixed Asset";
 }
+
+#pragma implicitwith restore
 

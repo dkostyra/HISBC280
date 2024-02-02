@@ -50,7 +50,7 @@ codeunit 50055 "HISNew Audit Management"
             until rAuditType.Next = 0;
     end;
 
-    local procedure CreateTempAuditForAuditType(var prAudit: Record "HISAudit Header"; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "Audit Sequence Setup")
+    local procedure CreateTempAuditForAuditType(var prAudit: Record "HISAudit Header"; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "HISAudit Sequence Setup")
     begin
         // Find Records
         case prAuditType.Area of
@@ -75,7 +75,7 @@ codeunit 50055 "HISNew Audit Management"
         end; // CASE
     end;
 
-    local procedure FindPurchaseReferences(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "Audit Sequence Setup")
+    local procedure FindPurchaseReferences(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "HISAudit Sequence Setup")
     var
         rPurchInv: Record "Purch. Inv. Header";
         dDateBegin: Date;
@@ -94,7 +94,7 @@ codeunit 50055 "HISNew Audit Management"
         end;  // CASE
     end;
 
-    local procedure FindSalesReferences(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "Audit Sequence Setup")
+    local procedure FindSalesReferences(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "HISAudit Sequence Setup")
     var
         rSalesInv: Record "Sales Invoice Header";
         dDateBegin: Date;
@@ -113,7 +113,7 @@ codeunit 50055 "HISNew Audit Management"
         end;  // CASE
     end;
 
-    local procedure FindPurchaseReferencesPurchHeader(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "Audit Sequence Setup")
+    local procedure FindPurchaseReferencesPurchHeader(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "HISAudit Sequence Setup")
     var
         rPurchHeader: Record "Purchase Header";
         dDateBegin: Date;
@@ -137,15 +137,15 @@ codeunit 50055 "HISNew Audit Management"
         end; //CASE
 
         if prAuditType."Purchase Order Type" <> '' then
-            rPurchHeader.SetRange("Purchase Order Type", prAuditType."Purchase Order Type");
+            rPurchHeader.SetRange(KVSKBAPurchaseOrderType, prAuditType."Purchase Order Type");
 
         if prAuditType."Document No. Filter" <> '' then
             rPurchHeader.SetFilter("No.", prAuditType."Document No. Filter");
 
         if prAuditType."Job Date Reference" <> prAuditType."Job Date Reference"::" " then
-            rPurchHeader.SetFilter("Job No.", '<>%1', '');
+            rPurchHeader.SetFilter("KVSPSAJob No.", '<>%1', '');
         if prAuditType."Job No. Filter" <> '' then
-            rPurchHeader.SetFilter("Job No.", '%1', prAuditType."Job No. Filter");
+            rPurchHeader.SetFilter("KVSPSAJob No.", '%1', prAuditType."Job No. Filter");
         if prAuditType."Job Date Reference" = prAuditType."Job Date Reference"::" " then begin
             if (prAuditSeq."Starting Date" <> 0D) and (prAuditSeq."Ending Date" <> 0D) then
                 rPurchHeader.SetFilter("Document Date", '%1..%2', prAuditSeq."Starting Date", prAuditSeq."Ending Date")
@@ -162,17 +162,17 @@ codeunit 50055 "HISNew Audit Management"
             repeat
                 cAuditRef := '';
                 cContNo := '';
-                if rPurchHeader."Job No." = '' then
-                    rPurchHeader."Job No." := rPurchHeader."HISaWF - Project No.";
+                if rPurchHeader."KVSPSAJob No." = '' then
+                    rPurchHeader."KVSPSAJob No." := rPurchHeader."HISaWF - Project No.";
                 bCreateAudit := true;
                 if prAuditType."Job Date Reference" = prAuditType."Job Date Reference"::" " then
                     bCreateAudit := rPurchHeader."Document Date" >= CalculateDocDate(dDateBegin, prAuditType, prAuditSeq);
 
-                if rPurchHeader."Job No." = '' then
-                    rPurchHeader."Job No." := rPurchHeader."HISaWF - Project No.";
+                if rPurchHeader."KVSPSAJob No." = '' then
+                    rPurchHeader."KVSPSAJob No." := rPurchHeader."HISaWF - Project No.";
 
                 if bCreateAudit then begin
-                    if rJob.Get(rPurchHeader."Job No.") then begin
+                    if rJob.Get(rPurchHeader."KVSPSAJob No.") then begin
                         bCreateAudit := CheckJobStatus(prAuditType, rJob."No.", prAuditSeq, dDateBegin);
                         if bCreateAudit then
                             if prAuditType."Job Audit" then
@@ -225,9 +225,9 @@ codeunit 50055 "HISNew Audit Management"
                             prAuditType.Type::Job:
                                 // Job
                                 begin
-                                    if rPurchHeader."Job No." <> '' then begin
-                                        cAuditRef := rPurchHeader."Job No.";
-                                        rJob.Get(rPurchHeader."Job No.");
+                                    if rPurchHeader."KVSPSAJob No." <> '' then begin
+                                        cAuditRef := rPurchHeader."KVSPSAJob No.";
+                                        rJob.Get(rPurchHeader."KVSPSAJob No.");
                                         if prAuditType."Job Status" <> prAuditType."Job Status"::"not available" then
                                             if rJob.Status <> prAuditType."Job Status" then
                                                 bCreateAudit := false;
@@ -239,7 +239,7 @@ codeunit 50055 "HISNew Audit Management"
                         if bCreateAudit then
                             CheckAndInsertToDo(prAuditType,
                                                cAuditRef,
-                                               rPurchHeader."Job No.",
+                                               rPurchHeader."KVSPSAJob No.",
                                                prAuditType."Document Type",
                                                //2, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice,Quote
                                                rPurchHeader."No.",
@@ -251,7 +251,7 @@ codeunit 50055 "HISNew Audit Management"
             until rPurchHeader.Next(-1) = 0;
     end;
 
-    local procedure FindPurchaseReferencesPostedInv(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "Audit Sequence Setup")
+    local procedure FindPurchaseReferencesPostedInv(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "HISAudit Sequence Setup")
     var
         rPurchInv: Record "Purch. Inv. Header";
         dDateBegin: Date;
@@ -266,15 +266,15 @@ codeunit 50055 "HISNew Audit Management"
         rPurchInv.SetCurrentKey("Document Date");
 
         if prAuditType."Purchase Order Type" <> '' then
-            rPurchInv.SetRange("Purchase Order Type", prAuditType."Purchase Order Type");
+            rPurchInv.SetRange(KVSKBAPurchaseOrderType, prAuditType."Purchase Order Type");
 
         if prAuditType."Document No. Filter" <> '' then
             rPurchInv.SetFilter("No.", prAuditType."Document No. Filter");
 
         if prAuditType."Job Date Reference" <> prAuditType."Job Date Reference"::" " then
-            rPurchInv.SetFilter("Job No.", '<>%1', '');
+            rPurchInv.SetFilter("KVSPSAJob No.", '<>%1', '');
         if prAuditType."Job No. Filter" <> '' then
-            rPurchInv.SetFilter("Job No.", '%1', prAuditType."Job No. Filter");
+            rPurchInv.SetFilter("KVSPSAJob No.", '%1', prAuditType."Job No. Filter");
         if prAuditType."Job Date Reference" = prAuditType."Job Date Reference"::" " then begin
             if (prAuditSeq."Starting Date" <> 0D) and (prAuditSeq."Ending Date" <> 0D) then
                 rPurchInv.SetFilter("Document Date", '%1..%2', prAuditSeq."Starting Date", prAuditSeq."Ending Date")
@@ -291,21 +291,21 @@ codeunit 50055 "HISNew Audit Management"
             repeat
                 cAuditRef := '';
                 cContNo := '';
-                if rPurchInv."Job No." = '' then
-                    rPurchInv."Job No." := rPurchInv."HISaWF - Project No.";
+                if rPurchInv."KVSPSAJob No." = '' then
+                    rPurchInv."KVSPSAJob No." := rPurchInv."HISaWF - Project No.";
                 bCreateAudit := true;
                 if prAuditType."Job Date Reference" = prAuditType."Job Date Reference"::" " then
                     bCreateAudit := rPurchInv."Document Date" >= CalculateDocDate(dDateBegin, prAuditType, prAuditSeq);
 
                 if bCreateAudit then begin
-                    if rJob.Get(rPurchInv."Job No.") then begin
+                    if rJob.Get(rPurchInv."KVSPSAJob No.") then begin
                         bCreateAudit := CheckJobStatus(prAuditType, rJob."No.", prAuditSeq, dDateBegin);
                         if bCreateAudit then
                             if prAuditType."Job Audit" then
                                 bCreateAudit := CheckJobDate(prAuditType, rJob."No.", prAuditSeq, dDateBegin);
                     end;
 
-                    if not rCont.Get(rPurchInv."Company Contact No.") then begin
+                    if not rCont.Get(rPurchInv."HISCompany Contact No.") then begin
                         if not rCont.Get(rPurchInv."Buy-from Contact No.") then begin
                             if not rCont.Get(FindContactByBusinessRelation(2, rPurchInv."Buy-from Vendor No.")) then
                                 if prAuditType.Type = prAuditType.Type::Contact then
@@ -315,7 +315,7 @@ codeunit 50055 "HISNew Audit Management"
                         end;
                     end;
                     cContNo := rCont."No.";
-                    rPurchInv."Company Contact No." := rCont."No.";
+                    rPurchInv."HISCompany Contact No." := rCont."No.";
 
                     if bCreateAudit then
                         if prAuditType."Profile Questionnaire Code" <> '' then
@@ -351,9 +351,9 @@ codeunit 50055 "HISNew Audit Management"
                             prAuditType.Type::Job:
                                 // Job
                                 begin
-                                    if rPurchInv."Job No." <> '' then begin
-                                        cAuditRef := rPurchInv."Job No.";
-                                        rJob.Get(rPurchInv."Job No.");
+                                    if rPurchInv."KVSPSAJob No." <> '' then begin
+                                        cAuditRef := rPurchInv."KVSPSAJob No.";
+                                        rJob.Get(rPurchInv."KVSPSAJob No.");
                                         if prAuditType."Job Status" <> prAuditType."Job Status"::"not available" then
                                             if rJob.Status <> prAuditType."Job Status" then
                                                 bCreateAudit := false;
@@ -365,7 +365,7 @@ codeunit 50055 "HISNew Audit Management"
                         if bCreateAudit then
                             CheckAndInsertToDo(prAuditType,
                                                cAuditRef,
-                                               rPurchInv."Job No.",
+                                               rPurchInv."KVSPSAJob No.",
                                                5, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                                rPurchInv."No.",
                                                dDateBegin,
@@ -376,7 +376,7 @@ codeunit 50055 "HISNew Audit Management"
             until rPurchInv.Next(-1) = 0;
     end;
 
-    local procedure FindPurchaseReferencesReceipt(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "Audit Sequence Setup")
+    local procedure FindPurchaseReferencesReceipt(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "HISAudit Sequence Setup")
     var
         rPurchRcpt: Record "Purch. Rcpt. Header";
         dDateBegin: Date;
@@ -391,13 +391,13 @@ codeunit 50055 "HISNew Audit Management"
         rPurchRcpt.SetCurrentKey("Document Date");
 
         if prAuditType."Purchase Order Type" <> '' then
-            rPurchRcpt.SetRange("Purchase Order Type", prAuditType."Purchase Order Type");
+            rPurchRcpt.SetRange(KVSKBAPurchaseOrderType, prAuditType."Purchase Order Type");
 
         if prAuditType."Document No. Filter" <> '' then
             rPurchRcpt.SetFilter("No.", prAuditType."Document No. Filter");
 
         if prAuditType."Job No. Filter" <> '' then
-            rPurchRcpt.SetFilter("Job No.", '%1', prAuditType."Job No. Filter");
+            rPurchRcpt.SetFilter("KVSPSAJob No.", '%1', prAuditType."Job No. Filter");
 
         if (prAuditSeq."Starting Date" <> 0D) and (prAuditSeq."Ending Date" <> 0D) then
             rPurchRcpt.SetFilter("Document Date", '%1..%2', prAuditSeq."Starting Date", prAuditSeq."Ending Date")
@@ -416,7 +416,7 @@ codeunit 50055 "HISNew Audit Management"
                 bCreateAudit := true;
                 if rPurchRcpt."Document Date" >= CalculateDocDate(dDateBegin, prAuditType, prAuditSeq) then begin
                     if bCreateAudit then begin
-                        if rJob.Get(rPurchRcpt."Job No.") then begin
+                        if rJob.Get(rPurchRcpt."KVSPSAJob No.") then begin
                             bCreateAudit := CheckJobStatus(prAuditType, rJob."No.", prAuditSeq, dDateBegin);
                             if bCreateAudit then
                                 bCreateAudit := CheckJobDate(prAuditType, rJob."No.", prAuditSeq, dDateBegin);
@@ -461,9 +461,9 @@ codeunit 50055 "HISNew Audit Management"
                             prAuditType.Type::Job:
                                 // Job
                                 begin
-                                    if rPurchRcpt."Job No." <> '' then begin
-                                        cAuditRef := rPurchRcpt."Job No.";
-                                        rJob.Get(rPurchRcpt."Job No.");
+                                    if rPurchRcpt."KVSPSAJob No." <> '' then begin
+                                        cAuditRef := rPurchRcpt."KVSPSAJob No.";
+                                        rJob.Get(rPurchRcpt."KVSPSAJob No.");
                                         if prAuditType."Job Status" <> prAuditType."Job Status"::"not available" then
                                             if rJob.Status <> prAuditType."Job Status" then
                                                 bCreateAudit := false;
@@ -475,7 +475,7 @@ codeunit 50055 "HISNew Audit Management"
                         if bCreateAudit then
                             CheckAndInsertToDo(prAuditType,
                                                cAuditRef,
-                                               rPurchRcpt."Job No.",
+                                               rPurchRcpt."KVSPSAJob No.",
                                                //1, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                                prAuditType."Document Type",
                                                rPurchRcpt."No.",
@@ -487,7 +487,7 @@ codeunit 50055 "HISNew Audit Management"
             until rPurchRcpt.Next(-1) = 0;
     end;
 
-    local procedure FindSalesReferencesSalesHeader(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "Audit Sequence Setup")
+    local procedure FindSalesReferencesSalesHeader(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "HISAudit Sequence Setup")
     var
         rSalesHeader: Record "Sales Header";
         dDateBegin: Date;
@@ -510,7 +510,7 @@ codeunit 50055 "HISNew Audit Management"
             rSalesHeader.SetFilter("No.", prAuditType."Document No. Filter");
 
         if prAuditType."Job No. Filter" <> '' then
-            rSalesHeader.SetFilter("Job No.", '%1', prAuditType."Job No. Filter");
+            rSalesHeader.SetFilter("KVSPSAJob No.", '%1', prAuditType."Job No. Filter");
 
         rSalesHeader.SetRange("Document Type", rSalesHeader."Document Type"::Invoice);
         //rSalesHeader.SETFILTER("Document Date",'>=%1',dDateBegin);
@@ -529,7 +529,7 @@ codeunit 50055 "HISNew Audit Management"
                 bCreateAudit := true;
 
                 if bCreateAudit then begin
-                    if rJob.Get(rSalesHeader."Job No.") then begin
+                    if rJob.Get(rSalesHeader."KVSPSAJob No.") then begin
                         bCreateAudit := CheckJobStatus(prAuditType, rJob."No.", prAuditSeq, dDateBegin);
                         if bCreateAudit then
                             bCreateAudit := CheckJobDate(prAuditType, rJob."No.", prAuditSeq, dDateBegin);
@@ -578,11 +578,11 @@ codeunit 50055 "HISNew Audit Management"
                             prAuditType.Type::Job:
                                 // Job
                                 begin
-                                    if rSalesHeader."Job No." <> '' then begin
-                                        if not rJob.Get(rSalesHeader."Job No.") then
+                                    if rSalesHeader."KVSPSAJob No." <> '' then begin
+                                        if not rJob.Get(rSalesHeader."KVSPSAJob No.") then
                                             bCreateAudit := false
                                         else begin
-                                            cAuditRef := rSalesHeader."Job No.";
+                                            cAuditRef := rSalesHeader."KVSPSAJob No.";
                                             if prAuditType."Job Status" <> prAuditType."Job Status"::"not available" then
                                                 if rJob.Status <> prAuditType."Job Status" then
                                                     bCreateAudit := false;
@@ -595,7 +595,7 @@ codeunit 50055 "HISNew Audit Management"
                         if bCreateAudit then
                             CheckAndInsertToDo(prAuditType,
                                                cAuditRef,
-                                               rSalesHeader."Job No.",
+                                               rSalesHeader."KVSPSAJob No.",
                                                prAuditType."Document Type", //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                                rSalesHeader."No.",
                                                dDateBegin,
@@ -606,7 +606,7 @@ codeunit 50055 "HISNew Audit Management"
             until rSalesHeader.Next(-1) = 0;
     end;
 
-    local procedure FindSalesReferencesPostedInv(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "Audit Sequence Setup")
+    local procedure FindSalesReferencesPostedInv(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "HISAudit Sequence Setup")
     var
         rSalesInv: Record "Sales Invoice Header";
         dDateBegin: Date;
@@ -624,7 +624,7 @@ codeunit 50055 "HISNew Audit Management"
             rSalesInv.SetFilter("No.", prAuditType."Document No. Filter");
 
         if prAuditType."Job No. Filter" <> '' then
-            rSalesInv.SetFilter("Job No.", '%1', prAuditType."Job No. Filter");
+            rSalesInv.SetFilter("KVSPSAJob No.", '%1', prAuditType."Job No. Filter");
 
         //rSalesInv.SETFILTER("Document Date",'>=%1',dDateBegin);
         if (prAuditSeq."Starting Date" <> 0D) and (prAuditSeq."Ending Date" <> 0D) then
@@ -643,7 +643,7 @@ codeunit 50055 "HISNew Audit Management"
                 if rSalesInv."Document Date" >= CalculateDocDate(dDateBegin, prAuditType, prAuditSeq) then begin
 
                     if bCreateAudit then begin
-                        if rJob.Get(rSalesInv."Job No.") then begin
+                        if rJob.Get(rSalesInv."KVSPSAJob No.") then begin
                             bCreateAudit := CheckJobStatus(prAuditType, rJob."No.", prAuditSeq, dDateBegin);
                             if bCreateAudit then
                                 bCreateAudit := CheckJobDate(prAuditType, rJob."No.", prAuditSeq, dDateBegin);
@@ -695,11 +695,11 @@ codeunit 50055 "HISNew Audit Management"
                             prAuditType.Type::Job:
                                 // Job
                                 begin
-                                    if rSalesInv."Job No." <> '' then begin
-                                        if not rJob.Get(rSalesInv."Job No.") then
+                                    if rSalesInv."KVSPSAJob No." <> '' then begin
+                                        if not rJob.Get(rSalesInv."KVSPSAJob No.") then
                                             bCreateAudit := false
                                         else begin
-                                            cAuditRef := rSalesInv."Job No.";
+                                            cAuditRef := rSalesInv."KVSPSAJob No.";
                                             if prAuditType."Job Status" <> prAuditType."Job Status"::"not available" then
                                                 if rJob.Status <> prAuditType."Job Status" then
                                                     bCreateAudit := false;
@@ -712,7 +712,7 @@ codeunit 50055 "HISNew Audit Management"
                         if bCreateAudit then
                             CheckAndInsertToDo(prAuditType,
                                                cAuditRef,
-                                               rSalesInv."Job No.",
+                                               rSalesInv."KVSPSAJob No.",
                                                6, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                                rSalesInv."No.",
                                                dDateBegin,
@@ -723,7 +723,7 @@ codeunit 50055 "HISNew Audit Management"
             until rSalesInv.Next(-1) = 0;
     end;
 
-    local procedure FindSalesReferencesShipment(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "Audit Sequence Setup")
+    local procedure FindSalesReferencesShipment(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "HISAudit Sequence Setup")
     var
         rSalesShp: Record "Sales Shipment Header";
         dDateBegin: Date;
@@ -742,7 +742,7 @@ codeunit 50055 "HISNew Audit Management"
             rSalesShp.SetFilter("No.", prAuditType."Document No. Filter");
 
         if prAuditType."Job No. Filter" <> '' then
-            rSalesShp.SetFilter("Job No.", '%1', prAuditType."Job No. Filter");
+            rSalesShp.SetFilter("KVSPSAJob No.", '%1', prAuditType."Job No. Filter");
 
         if (prAuditSeq."Starting Date" <> 0D) and (prAuditSeq."Ending Date" <> 0D) then
             rSalesShp.SetFilter("Document Date", '%1..%2', prAuditSeq."Starting Date", prAuditSeq."Ending Date")
@@ -760,7 +760,7 @@ codeunit 50055 "HISNew Audit Management"
                 if rSalesShp."Document Date" >= CalculateDocDate(dDateBegin, prAuditType, prAuditSeq) then begin
 
                     if bCreateAudit then begin
-                        if rJob.Get(rSalesShp."Job No.") then begin
+                        if rJob.Get(rSalesShp."KVSPSAJob No.") then begin
                             bCreateAudit := CheckJobStatus(prAuditType, rJob."No.", prAuditSeq, dDateBegin);
                             if bCreateAudit then
                                 bCreateAudit := CheckJobDate(prAuditType, rJob."No.", prAuditSeq, dDateBegin);
@@ -807,11 +807,11 @@ codeunit 50055 "HISNew Audit Management"
                             prAuditType.Type::Job:
                                 // Job
                                 begin
-                                    if rSalesShp."Job No." <> '' then begin
-                                        if not rJob.Get(rSalesShp."Job No.") then
+                                    if rSalesShp."KVSPSAJob No." <> '' then begin
+                                        if not rJob.Get(rSalesShp."KVSPSAJob No.") then
                                             bCreateAudit := false
                                         else begin
-                                            cAuditRef := rSalesShp."Job No.";
+                                            cAuditRef := rSalesShp."KVSPSAJob No.";
                                             if prAuditType."Job Status" <> prAuditType."Job Status"::"not available" then
                                                 if rJob.Status <> prAuditType."Job Status" then
                                                     bCreateAudit := false;
@@ -824,7 +824,7 @@ codeunit 50055 "HISNew Audit Management"
                         if bCreateAudit then
                             CheckAndInsertToDo(prAuditType,
                                                cAuditRef,
-                                               rSalesShp."Job No.",
+                                               rSalesShp."KVSPSAJob No.",
                                                //3, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice,Quote
                                                prAuditType."Document Type",
                                                rSalesShp."No.",
@@ -836,7 +836,7 @@ codeunit 50055 "HISNew Audit Management"
             until rSalesShp.Next(-1) = 0;
     end;
 
-    local procedure FindJobReferences(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "Audit Sequence Setup")
+    local procedure FindJobReferences(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "HISAudit Sequence Setup")
     var
         rPurchInv: Record "Purch. Inv. Header";
         rSalesInv: Record "Sales Invoice Header";
@@ -845,7 +845,7 @@ codeunit 50055 "HISNew Audit Management"
         bCreateAudit: Boolean;
         cAuditRef: Code[20];
         rJob: Record Job;
-        rJobContact: Record "Job Contact";
+        rJobContact: Record "KVSPSAJob Contact";
         dJobDate: Date;
         dDateEnd: Date;
         cContNo: Code[20];
@@ -927,7 +927,7 @@ codeunit 50055 "HISNew Audit Management"
                             end;
                         prAuditType.Type::Vendor:
                             begin
-                                rPurchInv.SetRange("Job No.", rJob."No.");
+                                rPurchInv.SetRange("KVSPSAJob No.", rJob."No.");
                                 rPurchInv.SetFilter("Document Date", '>=%1', prAuditSeq."Starting Date");
                                 if rPurchInv.FindSet then
                                     repeat
@@ -971,7 +971,7 @@ codeunit 50055 "HISNew Audit Management"
             until rJob.Next = 0;
     end;
 
-    local procedure FindCommonReferences(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "Audit Sequence Setup")
+    local procedure FindCommonReferences(var prAudit: Record "HISAudit Header" temporary; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "HISAudit Sequence Setup")
     var
         dDateBegin: Date;
         irCont: Record Contact;
@@ -1046,7 +1046,7 @@ codeunit 50055 "HISNew Audit Management"
                             if (dJobDate = 0D) or (dJobDate < CalculateDocDate(dDateBegin, prAuditType, prAuditSeq)) then
                                 bCreateAudit := false;
                             //irJob.CALCFIELDS("Usage Cost (LCY)");
-                            if prAuditSeq."Min. Net Amount" > irJob."Quote Value (LCY)" then
+                            if prAuditSeq."Min. Net Amount" > irJob."HISQuote Value (LCY)" then
                                 bCreateAudit := false;
                             if bCreateAudit then
                                 CheckAndInsertToDo(prAuditType,
@@ -1125,7 +1125,7 @@ codeunit 50055 "HISNew Audit Management"
         rContBusRel: Record "Contact Business Relation";
         EntryNo: Integer;
         irJob: Record Job;
-        rAuditSeq: Record "Audit Sequence Setup" temporary;
+        rAuditSeq: Record "HISAudit Sequence Setup" temporary;
         rVend: Record Vendor;
         rCust: Record Customer;
     begin
@@ -1168,7 +1168,7 @@ codeunit 50055 "HISNew Audit Management"
             rAuditSeq.Init;
             if prAuditType."Job Audit" then
                 prTempAudit."Document Date" := GetJobDate(irJob, prAuditType, rAuditSeq);
-            prTempAudit.Amount := irJob."Quote Value (LCY)";
+            prTempAudit.Amount := irJob."HISQuote Value (LCY)";
         end;
 
         prTempAudit."Begin Date" := pDate;
@@ -1183,7 +1183,7 @@ codeunit 50055 "HISNew Audit Management"
     internal procedure SaveNewAuditFormToDo(pToDo: Record "HISAudit Header")
     var
         rAuditHeader: Record "HISAudit Header";
-        AuditCard: Page "Audit Card";
+        AuditCard: Page "HISAudit Card";
     begin
         rAuditHeader.Init;
         rAuditHeader.TransferFields(pToDo, false);
@@ -1203,7 +1203,7 @@ codeunit 50055 "HISNew Audit Management"
         end;
     end;
 
-    internal procedure GetExistingAudit(prAuditType: Record "HISAudit Type"; pcAuditReference: Code[20]; pdDate: Date; pJobNo: Code[20]; pDocType: Option " ","Purchase Rcpt.","Purchase Invoice","Sales Shipment","Sales Invoice","Posted Purch. Invoice","Posted Sales Invoice",Quote,"Order"; pDocNo: Code[20]): Integer
+    internal procedure GetExistingAudit(prAuditType: Record "HISAudit Type"; pcAuditReference: Code[20]; pdDate: Date; pJobNo: Code[20]; pDocType: enum HISAuditDocumentTypes; pDocNo: Code[20]): Integer
     var
         rAudit: Record "HISAudit Header";
         rJob: Record Job;
@@ -1301,7 +1301,7 @@ codeunit 50055 "HISNew Audit Management"
 
     end;
 
-    local procedure CalculateDocDate(pDate: Date; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "Audit Sequence Setup"): Date
+    local procedure CalculateDocDate(pDate: Date; prAuditType: Record "HISAudit Type"; prAuditSeq: Record "HISAudit Sequence Setup"): Date
     var
         EmptyTimeSpan: DateFormula;
     begin
@@ -1437,7 +1437,7 @@ codeunit 50055 "HISNew Audit Management"
         bCreateAudit := false;
         rProfileQuest.Reset;
         rProfileQuest.SetRange("Profile Questionnaire Code", pQuestCode);
-        rProfileQuest.SetRange("Audit mandatory", true);
+        rProfileQuest.SetRange("HISAudit mandatory", true);
         if rProfileQuest.FindSet then
             repeat
                 rProfileAnswer.Reset;
@@ -1450,7 +1450,7 @@ codeunit 50055 "HISNew Audit Management"
         exit(bCreateAudit);
     end;
 
-    local procedure GetAuditSequence(prAuditType: Record "HISAudit Type"; pcReference: Code[20]; var prAuditSequence: Record "Audit Sequence Setup"): Boolean
+    local procedure GetAuditSequence(prAuditType: Record "HISAudit Type"; pcReference: Code[20]; var prAuditSequence: Record "HISAudit Sequence Setup"): Boolean
     var
         rSeq: Record "HISAudit Sequence Setup";
     begin
@@ -1477,37 +1477,35 @@ codeunit 50055 "HISNew Audit Management"
         exit(false);
     end;
 
-    local procedure GetJobDate(prJob: Record Job; prAuditType: Record "HISAudit Type"; prAuditSequence: Record "Audit Sequence Setup"): Date
+    local procedure GetJobDate(prJob: Record Job; prAuditType: Record "HISAudit Type"; prAuditSequence: Record "HISAudit Sequence Setup"): Date
     var
         MyDate: Date;
     begin
-        with prAuditType do begin
-            MyDate := 0D;
-            case "Job Date Reference" of
-                "Job Date Reference"::"Creation Date":
-                    MyDate := prJob."Creation Date";
-                "Job Date Reference"::"Starting Date":
-                    MyDate := prJob."Starting Date";
-                "Job Date Reference"::"Ending Date":
-                    MyDate := prJob."Ending Date";
-                "Job Date Reference"::"Closing Date":
-                    MyDate := prJob."Closing Date";
-                "Job Date Reference"::"Postings Allowed Until":
-                    MyDate := prJob."Postings Allowed Until";
+        MyDate := 0D;
+        case prAuditType."Job Date Reference" of
+            prAuditType."Job Date Reference"::"Creation Date":
+                MyDate := prJob."Creation Date";
+            prAuditType."Job Date Reference"::"Starting Date":
+                MyDate := prJob."Starting Date";
+            prAuditType."Job Date Reference"::"Ending Date":
+                MyDate := prJob."Ending Date";
+            prAuditType."Job Date Reference"::"Closing Date":
+                MyDate := prJob."KVSPSAClosing Date";
+            prAuditType."Job Date Reference"::"Postings Allowed Until":
+                MyDate := prJob."HISPostings Allowed Until";
 
-                else
-                    MyDate := prJob."Creation Date";
-            end;//CASE
-                /*
-                IF prAuditSequence."Starting Date" <>0D THEN
-                  IF MyDate < prAuditSequence."Starting Date" THEN
-                    EXIT(0D);
-                IF prAuditSequence."Ending Date" <> 0D THEN
-                  IF MyDate > prAuditSequence."Ending Date" THEN
-                    EXIT(0D);
-                */
-            exit(MyDate);
-        end;
+            else
+                MyDate := prJob."Creation Date";
+        end;//CASE
+            /*
+            IF prAuditSequence."Starting Date" <>0D THEN
+              IF MyDate < prAuditSequence."Starting Date" THEN
+                EXIT(0D);
+            IF prAuditSequence."Ending Date" <> 0D THEN
+              IF MyDate > prAuditSequence."Ending Date" THEN
+                EXIT(0D);
+            */
+        exit(MyDate);
 
     end;
 
@@ -1560,7 +1558,7 @@ codeunit 50055 "HISNew Audit Management"
 
     internal procedure CreateMandatoryAuditToDo(AuditTypeCode: Code[20])
     var
-        AuditToDo: Record "Audit To-Do";
+        AuditToDo: Record "HISAudit To-Do";
         EntryNo: Integer;
         prTempAuditHeader: Record "HISAudit Header" temporary;
     begin
@@ -1577,18 +1575,18 @@ codeunit 50055 "HISNew Audit Management"
         AuditHeader: Record "HISAudit Header";
         ErrAuditMandatory: Label 'Please create an Audit for this Document first.';
     begin
-        if pPurchHeader."Audit mandatory" = false then
+        if pPurchHeader."HISAudit mandatory" = false then
             exit;
         if pPurchHeader."Document Type" = pPurchHeader."Document Type"::Invoice then begin
-            if pPurchHeader."Job No." = '' then
-                pPurchHeader."Job No." := pPurchHeader."HISaWF - Project No.";
+            if pPurchHeader."KVSPSAJob No." = '' then
+                pPurchHeader."KVSPSAJob No." := pPurchHeader."HISaWF - Project No.";
             AuditHeader.SetRange("Document Type", AuditHeader."Document Type"::"Purchase Invoice");
             AuditHeader.SetRange("Document No.", pPurchHeader."No.");
             if AuditHeader.FindFirst then begin
                 if AuditHeader.Status = AuditHeader.Status::Released then
                     CreateAudit(1, pPurchHeader."Buy-from Vendor No.", 2, pPurchHeader."No.", '', pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.")
                 else begin
-                    AuditHeader.SetResponsible(pPurchHeader."Job No.");
+                    AuditHeader.SetResponsible(pPurchHeader."KVSPSAJob No.");
                 end;
             end else
                 //CreateAudit(1,pPurchHeader."Buy-from Vendor No.",2,pPurchHeader."No.");
@@ -1713,7 +1711,7 @@ codeunit 50055 "HISNew Audit Management"
     local procedure CheckWorkPackageFilterPurchHeader(pPurchHeader: Record "Purchase Header"; pAuditType: Code[20]): Boolean
     var
         PurchLine: Record "Purchase Line";
-        WorkPackageFilter: Record "Audit Work Package Filter";
+        WorkPackageFilter: Record "HISAudit Work Package Filter";
         bReturnVal: Boolean;
     begin
         bReturnVal := false;
@@ -1727,7 +1725,7 @@ codeunit 50055 "HISNew Audit Management"
                 PurchLine.SetRange("Document Type", pPurchHeader."Document Type");
                 PurchLine.SetRange("Document No.", pPurchHeader."No.");
                 PurchLine.SetFilter(Type, '<>%1', 0);
-                PurchLine.SetRange("Work Package Code", WorkPackageFilter."Work Package Code");
+                PurchLine.SetRange("KVSPSAWork Package Code", WorkPackageFilter."Work Package Code");
                 if PurchLine.FindFirst then
                     if pPurchHeader.Amount >= WorkPackageFilter."Min. Net Amount" then
                         bReturnVal := true;
@@ -1739,7 +1737,7 @@ codeunit 50055 "HISNew Audit Management"
     local procedure CheckWorkPackageFilterSalesHeader(pSalesHeader: Record "Sales Header"; pAuditType: Code[20]): Boolean
     var
         SalesLine: Record "Purchase Line";
-        WorkPackageFilter: Record "Audit Work Package Filter";
+        WorkPackageFilter: Record "HISAudit Work Package Filter";
         bReturnVal: Boolean;
     begin
         bReturnVal := false;
@@ -1753,7 +1751,7 @@ codeunit 50055 "HISNew Audit Management"
                 SalesLine.SetRange("Document Type", pSalesHeader."Document Type");
                 SalesLine.SetRange("Document No.", pSalesHeader."No.");
                 SalesLine.SetFilter(Type, '<>%1', 0);
-                SalesLine.SetRange("Work Package Code", WorkPackageFilter."Work Package Code");
+                SalesLine.SetRange("KVSPSAWork Package Code", WorkPackageFilter."Work Package Code");
                 if SalesLine.FindFirst then
                     if pSalesHeader.Amount >= WorkPackageFilter."Min. Net Amount" then
                         bReturnVal := true;
@@ -1765,7 +1763,7 @@ codeunit 50055 "HISNew Audit Management"
     local procedure CheckWorkPackageFilterPurchInv(pPurchInvHeader: Record "Purch. Inv. Header"; pAuditType: Code[20]): Boolean
     var
         PurchInvLine: Record "Purch. Inv. Line";
-        WorkPackageFilter: Record "Audit Work Package Filter";
+        WorkPackageFilter: Record "HISAudit Work Package Filter";
         bReturnVal: Boolean;
     begin
         bReturnVal := false;
@@ -1778,7 +1776,7 @@ codeunit 50055 "HISNew Audit Management"
             repeat
                 PurchInvLine.SetRange("Document No.", pPurchInvHeader."No.");
                 PurchInvLine.SetFilter(Type, '<>%1', 0);
-                PurchInvLine.SetRange("Work Package Code", WorkPackageFilter."Work Package Code");
+                PurchInvLine.SetRange("KVSPSAWork Package Code", WorkPackageFilter."Work Package Code");
                 if PurchInvLine.FindFirst then
                     if pPurchInvHeader.Amount >= WorkPackageFilter."Min. Net Amount" then
                         bReturnVal := true;
@@ -1790,7 +1788,7 @@ codeunit 50055 "HISNew Audit Management"
     local procedure CheckWorkPackageFilterSalesInv(pSalesInvHeader: Record "Sales Invoice Header"; pAuditType: Code[20]): Boolean
     var
         SalesInvLine: Record "Sales Invoice Line";
-        WorkPackageFilter: Record "Audit Work Package Filter";
+        WorkPackageFilter: Record "HISAudit Work Package Filter";
         bReturnVal: Boolean;
     begin
         bReturnVal := false;
@@ -1803,7 +1801,7 @@ codeunit 50055 "HISNew Audit Management"
             repeat
                 SalesInvLine.SetRange("Document No.", pSalesInvHeader."No.");
                 SalesInvLine.SetFilter(Type, '<>%1', 0);
-                SalesInvLine.SetRange("Work Package Code", WorkPackageFilter."Work Package Code");
+                SalesInvLine.SetRange("KVSPSAWork Package Code", WorkPackageFilter."Work Package Code");
                 if SalesInvLine.FindFirst then
                     if pSalesInvHeader.Amount >= WorkPackageFilter."Min. Net Amount" then
                         bReturnVal := true;
@@ -1839,7 +1837,7 @@ codeunit 50055 "HISNew Audit Management"
     var
         rTempAudit: Record "HISAudit Header" temporary;
         AuditHeader: Record "HISAudit Header";
-        AuditCard: Page "Audit Card";
+        AuditCard: Page "HISAudit Card";
         AuditNo: Integer;
     begin
         AuditNo := CheckAndInsertToDo(prAuditType, pcAuditReference, pcJobNo, poDocumentType, pcDocumentNo, pDate, rTempAudit, '');
@@ -1858,7 +1856,7 @@ codeunit 50055 "HISNew Audit Management"
         end;
     end;
 
-    internal procedure CreateToDo(AuditTypeCode: Code[20]; var prToDo: Record "Audit To-Do" temporary)
+    internal procedure CreateToDo(AuditTypeCode: Code[20]; var prToDo: Record "HISAudit To-Do" temporary)
     var
         rAuditType: Record "HISAudit Type";
         rAuditSeq: Record "HISAudit Sequence Setup";
@@ -1971,12 +1969,12 @@ codeunit 50055 "HISNew Audit Management"
     var
         AuditHeader: Record "HISAudit Header";
         AuditType: Record "HISAudit Type";
-        AuditCard: Page "Audit Card";
-        AuditTypes: Page "Audit Types";
+        AuditCard: Page "HISAudit Card";
+        AuditTypes: Page "HISAudit Types";
         AuditSeq: Record "HISAudit Sequence Setup";
         rJob: Record Job;
         JobNo: Code[20];
-        JobStatus: Option Planning,Quote,Open,Completed,,,,,Lost;
+        JobStatus: enum KVSPSAJobBudgetStatus; //Option Planning,Quote,Open,Completed,,,,,Lost;
         dDateBegin: Date;
         bAuditTypeSelected: Boolean;
         TempAuditHeader: Record "HISAudit Header" temporary;
@@ -2190,7 +2188,7 @@ codeunit 50055 "HISNew Audit Management"
     internal procedure CreateSequence(pAuditType: Option " ",Vendor,Customer,Job,Contact; pReference: Code[20])
     var
         AuditType: Record "HISAudit Type";
-        AuditTypes: Page "Audit Types";
+        AuditTypes: Page "HISAudit Types";
         txtErrNoAuditType: Label 'No Audit Type found for Type %1.';
     begin
         AuditType.SetRange(Type, pAuditType);
@@ -2204,13 +2202,13 @@ codeunit 50055 "HISNew Audit Management"
     begin
     end;
 
-    internal procedure CreatAuditFromToDo(pAuditToDo: Record "Audit To-Do" temporary)
+    internal procedure CreatAuditFromToDo(pAuditToDo: Record "HISAudit To-Do" temporary)
     var
         AuditHeader: Record "HISAudit Header";
         AuditSeq: Record "HISAudit Sequence Setup";
         AuditType: Record "HISAudit Type";
         dDateBegin: Date;
-        AuditCard: Page "Audit Card";
+        AuditCard: Page "HISAudit Card";
     begin
         AuditType.Get(pAuditToDo."Audit Type Code");
         if GetAuditSequence(AuditType, pAuditToDo."Audit Reference", AuditSeq) then
@@ -2264,7 +2262,7 @@ codeunit 50055 "HISNew Audit Management"
         end;
     end;
 
-    local procedure CreateJobAuditToDo(pAuditType: Record "HISAudit Type"; var prToDo: Record "Audit To-Do" temporary)
+    local procedure CreateJobAuditToDo(pAuditType: Record "HISAudit Type"; var prToDo: Record "HISAudit To-Do" temporary)
     var
         rJob: Record Job;
         rAudit: Record "HISAudit Header";
@@ -2272,7 +2270,7 @@ codeunit 50055 "HISNew Audit Management"
         rTempAudit: Record "HISAudit Header" temporary;
         rPurchInv: Record "Purch. Inv. Header";
         rSalesInv: Record "Sales Invoice Header";
-        rJobContact: Record "Job Contact";
+        rJobContact: Record "KVSPSAJob Contact";
         rContact: Record Contact;
         rProfileQuest: Record "Profile Questionnaire Line";
         rProfileAnswer: Record "Contact Profile Answer";
@@ -2301,7 +2299,7 @@ codeunit 50055 "HISNew Audit Management"
                         // Job Audit Area Purchase Vendor
                         // Find all Vendors with Job
                         rPurchInv.Reset;
-                        rPurchInv.SetRange("Job No.", rJob."No.");
+                        rPurchInv.SetRange("KVSPSAJob No.", rJob."No.");
                         if rPurchInv.FindSet then
                             repeat
                                 // Check, if Audit already exists
@@ -2363,7 +2361,7 @@ codeunit 50055 "HISNew Audit Management"
                                 until rJobContact.Next = 0;
                         end else begin
                             rPurchInv.Reset;
-                            rPurchInv.SetRange("Job No.", rJob."No.");
+                            rPurchInv.SetRange("KVSPSAJob No.", rJob."No.");
                             if rPurchInv.FindSet then
                                 repeat
                                     bCreateAudit := false;
@@ -2409,7 +2407,7 @@ codeunit 50055 "HISNew Audit Management"
                         // Job Audit Area Sales Customer
                         // Find all Customer with Job
                         rSalesInv.Reset;
-                        rSalesInv.SetRange("Job No.", rJob."No.");
+                        rSalesInv.SetRange("KVSPSAJob No.", rJob."No.");
                         if rSalesInv.FindSet then
                             repeat
                                 // Check, if Audit already exists
@@ -2470,7 +2468,7 @@ codeunit 50055 "HISNew Audit Management"
                                 until rJobContact.Next = 0;
                         end else begin
                             rSalesInv.Reset;
-                            rSalesInv.SetRange("Job No.", rJob."No.");
+                            rSalesInv.SetRange("KVSPSAJob No.", rJob."No.");
                             if rSalesInv.FindSet then
                                 repeat
                                     if rContact.Get(rSalesInv."Sell-to Contact No.") then begin
@@ -2563,14 +2561,14 @@ codeunit 50055 "HISNew Audit Management"
         InsertAuditToDo(rTempAudit, prToDo);
     end;
 
-    local procedure CreateCommonAuditToDo(pAuditType: Record "HISAudit Type"; pAuditSeq: Record "HISAudit Sequence Setup"; var prToDo: Record "Audit To-Do" temporary)
+    local procedure CreateCommonAuditToDo(pAuditType: Record "HISAudit Type"; pAuditSeq: Record "HISAudit Sequence Setup"; var prToDo: Record "HISAudit To-Do" temporary)
     var
         rJob: Record Job;
         rAudit: Record "HISAudit Header";
         rTempAudit: Record "HISAudit Header" temporary;
         rPurchInv: Record "Purch. Inv. Header";
         rSalesInv: Record "Sales Invoice Header";
-        rJobContact: Record "Job Contact";
+        rJobContact: Record "KVSPSAJob Contact";
         rContact: Record Contact;
         rProfileQuest: Record "Profile Questionnaire Line";
         rProfileAnswer: Record "Contact Profile Answer";
@@ -2598,24 +2596,24 @@ codeunit 50055 "HISNew Audit Management"
                             repeat
                                 if CalculateDocDate(rPurchInv."Document Date", pAuditType, rAuditSeq) >= dDateBegin then begin
                                     rPurchInv.CalcFields(Amount);
-                                    if rPurchInv."Job No." = '' then
-                                        rPurchInv."Job No." := rPurchInv."HISaWF - Project No.";
-                                    if rPurchInv."Company Contact No." = '' then
+                                    if rPurchInv."KVSPSAJob No." = '' then
+                                        rPurchInv."KVSPSAJob No." := rPurchInv."HISaWF - Project No.";
+                                    if rPurchInv."HISCompany Contact No." = '' then
                                         if rContact.Get(rPurchInv."Buy-from Contact No.") then
                                             if rContact.Type = rContact.Type::Person then
-                                                rPurchInv."Company Contact No." := rContact."Company No."
+                                                rPurchInv."HISCompany Contact No." := rContact."Company No."
                                             else
-                                                rPurchInv."Company Contact No." := rContact."No.";
+                                                rPurchInv."HISCompany Contact No." := rContact."No.";
                                     if rPurchInv.Amount >= pAuditSeq."Min. Net Amount" then begin
                                         if pAuditType."Profile Questionnaire Code" <> '' then
-                                            bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code", rPurchInv."Company Contact No.")
+                                            bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code", rPurchInv."HISCompany Contact No.")
                                         else
                                             bCreateAudit := true;
                                         if bCreateAudit then
                                             // Fall ##02
                                             CheckAndInsertToDo(pAuditType,
-                                        rPurchInv."Company Contact No.",
-                                        rPurchInv."Job No.",
+                                        rPurchInv."HISCompany Contact No.",
+                                        rPurchInv."KVSPSAJob No.",
                                         5, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                         rPurchInv."No.",
                                         dDateBegin,
@@ -2645,7 +2643,7 @@ codeunit 50055 "HISNew Audit Management"
                                             // Fall ##05
                                             CheckAndInsertToDo(pAuditType,
                                         rSalesInv."Sell-to Contact No.",
-                                        rSalesInv."Job No.",
+                                        rSalesInv."KVSPSAJob No.",
                                         6, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                         rSalesInv."No.",
                                         dDateBegin,
@@ -2665,7 +2663,7 @@ codeunit 50055 "HISNew Audit Management"
                             pAuditType."Job Date Reference"::"Creation Date":
                                 rJob.SetFilter("Creation Date", '>=%1', dDateBegin);
                             pAuditType."Job Date Reference"::"Closing Date":
-                                rJob.SetFilter("Closing Date", '>=%1', dDateBegin);
+                                rJob.SetFilter("KVSPSAClosing Date", '>=%1', dDateBegin);
                             else
                                 Error('Projekt Datumsreferenz muss angegeben werden in Audit Typ');
                         end;
@@ -2705,7 +2703,7 @@ codeunit 50055 "HISNew Audit Management"
                                     // Fall ##14
                                     CheckAndInsertToDo(pAuditType,
                                                     rSalesInv."Sell-to Customer No.",
-                                                    rSalesInv."Job No.",
+                                                    rSalesInv."KVSPSAJob No.",
                                                     6, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                                     rSalesInv."No.",
                                                     dDateBegin,
@@ -2727,7 +2725,7 @@ codeunit 50055 "HISNew Audit Management"
                         pAuditType."Job Date Reference"::"Creation Date":
                             rJob.SetFilter("Creation Date", '>=%1', dDateBegin);
                         pAuditType."Job Date Reference"::"Closing Date":
-                            rJob.SetFilter("Closing Date", '>=%1', dDateBegin);
+                            rJob.SetFilter("KVSPSAClosing Date", '>=%1', dDateBegin);
                         else
                             Error('Projekt Datumsreferenz muss angegeben werden in Audit Typ');
                     end;
@@ -2756,13 +2754,13 @@ codeunit 50055 "HISNew Audit Management"
                         repeat
                             if CalculateDocDate(rPurchInv."Document Date", pAuditType, rAuditSeq) >= dDateBegin then begin
                                 rPurchInv.CalcFields(Amount);
-                                if rPurchInv."Job No." = '' then
-                                    rPurchInv."Job No." := rPurchInv."HISaWF - Project No.";
+                                if rPurchInv."KVSPSAJob No." = '' then
+                                    rPurchInv."KVSPSAJob No." := rPurchInv."HISaWF - Project No.";
                                 if rPurchInv.Amount >= pAuditSeq."Min. Net Amount" then begin
                                     // Fall ##11
                                     CheckAndInsertToDo(pAuditType,
                                             rPurchInv."Buy-from Vendor No.",
-                                            rPurchInv."Job No.",
+                                            rPurchInv."KVSPSAJob No.",
                                             5, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                             rPurchInv."No.",
                                             dDateBegin,
@@ -2776,14 +2774,14 @@ codeunit 50055 "HISNew Audit Management"
         InsertAuditToDo(rTempAudit, prToDo);
     end;
 
-    local procedure CreateOptionalAuditToDo(pAuditType: Record "HISAudit Type"; pAuditSeq: Record "HISAudit Sequence Setup"; var prToDo: Record "Audit To-Do" temporary)
+    local procedure CreateOptionalAuditToDo(pAuditType: Record "HISAudit Type"; pAuditSeq: Record "HISAudit Sequence Setup"; var prToDo: Record "HISAudit To-Do" temporary)
     var
         rJob: Record Job;
         rAudit: Record "HISAudit Header";
         rTempAudit: Record "HISAudit Header" temporary;
         rPurchInv: Record "Purch. Inv. Header";
         rSalesInv: Record "Sales Invoice Header";
-        rJobContact: Record "Job Contact";
+        rJobContact: Record "KVSPSAJob Contact";
         rContact: Record Contact;
         rProfileQuest: Record "Profile Questionnaire Line";
         rProfileAnswer: Record "Contact Profile Answer";
@@ -2810,24 +2808,24 @@ codeunit 50055 "HISNew Audit Management"
                             repeat
                                 if CalculateDocDate(rPurchInv."Document Date", pAuditType, pAuditSeq) >= dDateBegin then begin
                                     rPurchInv.CalcFields(Amount);
-                                    if rPurchInv."Job No." = '' then
-                                        rPurchInv."Job No." := rPurchInv."HISaWF - Project No.";
-                                    if rPurchInv."Company Contact No." = '' then
+                                    if rPurchInv."KVSPSAJob No." = '' then
+                                        rPurchInv."KVSPSAJob No." := rPurchInv."HISaWF - Project No.";
+                                    if rPurchInv."HISCompany Contact No." = '' then
                                         if rContact.Get(rPurchInv."Buy-from Contact No.") then
                                             if rContact.Type = rContact.Type::Person then
-                                                rPurchInv."Company Contact No." := rContact."Company No."
+                                                rPurchInv."HISCompany Contact No." := rContact."Company No."
                                             else
-                                                rPurchInv."Company Contact No." := rContact."No.";
+                                                rPurchInv."HISCompany Contact No." := rContact."No.";
                                     if rPurchInv.Amount >= pAuditSeq."Min. Net Amount" then begin
                                         if pAuditType."Profile Questionnaire Code" <> '' then
-                                            bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code", rPurchInv."Company Contact No.")
+                                            bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code", rPurchInv."HISCompany Contact No.")
                                         else
                                             bCreateAudit := true;
                                         if bCreateAudit then
                                             // Fall ##03
                                             CheckAndInsertToDo(pAuditType,
-                                      rPurchInv."Company Contact No.",
-                                      rPurchInv."Job No.",
+                                      rPurchInv."HISCompany Contact No.",
+                                      rPurchInv."KVSPSAJob No.",
                                       0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                       '',
                                       dDateBegin,
@@ -2861,7 +2859,7 @@ codeunit 50055 "HISNew Audit Management"
                                             // Fall ##06
                                             CheckAndInsertToDo(pAuditType,
                                       rSalesInv."Sell-to Contact No.",
-                                      rSalesInv."Job No.",
+                                      rSalesInv."KVSPSAJob No.",
                                       0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                       '',
                                       dDateBegin,
@@ -2881,7 +2879,7 @@ codeunit 50055 "HISNew Audit Management"
                             pAuditType."Job Date Reference"::"Creation Date":
                                 rJob.SetFilter("Creation Date", '>=%1', dDateBegin);
                             pAuditType."Job Date Reference"::"Closing Date":
-                                rJob.SetFilter("Closing Date", '>=%1', dDateBegin);
+                                rJob.SetFilter("KVSPSAClosing Date", '>=%1', dDateBegin);
                             else
                                 Error('Projekt Datumsreferenz muss angegeben werden in Audit Typ');
                         end;
@@ -2927,7 +2925,7 @@ codeunit 50055 "HISNew Audit Management"
                                 if rSalesInv.Amount >= pAuditSeq."Min. Net Amount" then begin
                                     CheckAndInsertToDo(pAuditType,
                                                        rSalesInv."Sell-to Customer No.",
-                                                       rSalesInv."Job No.",
+                                                       rSalesInv."KVSPSAJob No.",
                                                        0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                                        '',
                                                        dDateBegin,
@@ -2949,7 +2947,7 @@ codeunit 50055 "HISNew Audit Management"
                         pAuditType."Job Date Reference"::"Creation Date":
                             rJob.SetFilter("Creation Date", '>=%1', dDateBegin);
                         pAuditType."Job Date Reference"::"Closing Date":
-                            rJob.SetFilter("Closing Date", '>=%1', dDateBegin);
+                            rJob.SetFilter("KVSPSAClosing Date", '>=%1', dDateBegin);
                         else
                             Error('Projekt Datumsreferenz muss angegeben werden in Audit Typ');
                     end;
@@ -2980,14 +2978,14 @@ codeunit 50055 "HISNew Audit Management"
                         repeat
                             if CalculateDocDate(rPurchInv."Document Date", pAuditType, pAuditSeq) >= dDateBegin then begin
                                 rPurchInv.CalcFields(Amount);
-                                if rPurchInv."Job No." = '' then
-                                    rPurchInv."Job No." := rPurchInv."HISaWF - Project No.";
+                                if rPurchInv."KVSPSAJob No." = '' then
+                                    rPurchInv."KVSPSAJob No." := rPurchInv."HISaWF - Project No.";
                                 //IF AuditSeq."Audit Period" <> AuditSeq."Audit Period"::Always THEN BEGIN
                                 // Fall ##12
                                 if rPurchInv.Amount >= pAuditSeq."Min. Net Amount" then begin
                                     CheckAndInsertToDo(pAuditType,
                                                        rPurchInv."Buy-from Vendor No.",
-                                                       rPurchInv."Job No.",
+                                                       rPurchInv."KVSPSAJob No.",
                                                        0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
                                                        '',
                                                        dDateBegin,
@@ -3001,7 +2999,7 @@ codeunit 50055 "HISNew Audit Management"
         InsertAuditToDo(rTempAudit, prToDo);
     end;
 
-    local procedure InsertAuditToDo(var prTempAudit: Record "HISAudit Header"; var rToDo: Record "Audit To-Do" temporary)
+    local procedure InsertAuditToDo(var prTempAudit: Record "HISAudit Header"; var rToDo: Record "HISAudit To-Do" temporary)
     var
         EntryNo: Integer;
         rJob: Record Job;

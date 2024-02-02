@@ -14,12 +14,12 @@ report 50005 "HISCreate PSPs from Template"
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING ("No.") ORDER(Ascending) WHERE ("Copy PSP from Template" = FILTER (<> ''));
+            DataItemTableView = SORTING("No.") ORDER(Ascending) WHERE("KVSPSACopy PSP from Template" = FILTER(<> ''));
             RequestFilterFields = "No.", Status, "Bill-to Customer No.";
 
             trigger OnAfterGetRecord()
             var
-                CopyPSPTemplateManagementLoc: Codeunit "Copy PSP Template Management";
+                CopyPSPTemplateManagementLoc: Codeunit KVSPSACopyPSPTemplateMgmt;
             begin
                 Counter += 1;
                 Window.Update(1, (Counter * 10000 / NoOfRecs) div 1);

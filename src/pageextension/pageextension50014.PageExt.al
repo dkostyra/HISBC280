@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50014 HISpageextension50014 extends "Item Card"
 {
     // #1..109
@@ -27,7 +28,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
     // ---------------------------------------------------------------
     // 001 HIS107  2020-08-11  DAKO    100057069    New FactBox Part Item Image
     // 002 HIS151  2020-11-18  DAKO    KT425        New Field "Manufacturer Code"
-    // 003 HIS170  2021-01-11  DAKO    200042051    Fileplan integrated
+    // 003 HIS170  2021-01-11  DAKO    200042051    ECM File Plan integrated
     // 004 HIS204  2021-02-09  DAKO    200043574    New Field "Qty. to Complete PSA Budget"
     // 006 HIS251  2021-05-04  DAKO    200049639    New Field "Sales Price Export"
     // 007 HIS255  2021-05-11  DAKO    200050007    New Field "Vendor Name"
@@ -38,35 +39,30 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
     // 012 HIS     2023-04-28  DAKO                 New Fields "Latest Direct Unit Cost", "Latest Unit Price"
     layout
     {
-        modify("Description 2")
-        {
-            Importance = Standard;
-            Description = 'KVS/HIS: Importance STANDARD';
-        }
         addafter("No.")
         {
-            field("HISNo. 2"; "No. 2")
+            field("HISNo. 2"; Rec."No. 2")
             {
                 Description = 'HIS NEw';
             }
         }
         addafter("Common Item No.")
         {
-            field("HISNo. of Attributes"; "No. of Attributes")
+            field("HISNo. of Attributes"; Rec."HISNo. of Attributes")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Shelf No.")
         {
-            field(HISBin; Bin)
+            field(HISBin; Rec.HISBin)
             {
                 Description = 'KVS New';
             }
         }
         addafter("Qty. on Asm. Component")
         {
-            field(HISCalcJobBudgetOutstQty; CalcJobBudgetOutstQty)
+            field(HISCalcJobBudgetOutstQty; Rec.CalcJobBudgetOutstQty)
             {
                 Caption = 'Qty. in Job Budget';
                 DecimalPlaces = 0 : 5;
@@ -82,42 +78,42 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                     //stop psa08.ms
                 end;
             }
-            field("HISQty. to Complete PSA Budget"; "Qty. to Complete PSA Budget")
+            field("HISQty. to Complete PSA Budget"; Rec."HISQty. to Complete PSA Budget")
             {
                 Description = 'HIS NEw';
             }
         }
-        addafter("Unit List Price")
+        addafter("Unit Price")
         {
-            field("HISSales Price Export"; "Sales Price Export")
+            field("HISSales Price Export"; Rec."HISSales Price Export")
             {
                 Description = 'HIS New';
             }
         }
         addafter("Application Wksh. User ID")
         {
-            field("HISInventory Value Zero"; "Inventory Value Zero")
+            field("HISInventory Value Zero"; Rec."Inventory Value Zero")
             {
                 Description = 'HIS New';
                 Visible = false;
             }
         }
-        addafter("Indirect Cost % (Consumption)")
+        addafter("Price/Profit Calculation")
         {
-            field("HISDisable Job Bud. Price Finding"; "Disable Job Bud. Price Finding")
+            field("HISDisable Job Bud. Price Finding"; Rec."HISDisableJobBudPrice Finding")
             {
                 Description = 'HIS New';
             }
-            field("HISLatest Direct Unit Cost"; "Latest Direct Unit Cost")
+            field("HISLatest Direct Unit Cost"; Rec."HISLatest Direct Unit Cost")
             {
             }
-            field("HISLatest Unit Price"; "Latest Unit Price")
+            field("HISLatest Unit Price"; Rec."HISLatest Unit Price")
             {
             }
         }
         addafter("Vendor Item No.")
         {
-            field("HISVendor Name"; "Vendor Name")
+            field("HISVendor Name"; Rec."HISVendor Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
@@ -125,17 +121,17 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         }
         addafter("Purchasing Blocked")
         {
-            field("HISManufacturer Code"; "Manufacturer Code")
+            field("HISManufacturer Code"; Rec."Manufacturer Code")
             {
             }
         }
         addafter("Expiration Calculation")
         {
-            field("HISEPlan No."; "EPlan No.")
+            field("HISEPlan No."; Rec."HISEPlan No.")
             {
                 Description = 'HIS NEw';
             }
-            field("HISEPlan Manufacturer Item No."; "EPlan Manufacturer Item No.")
+            field("HISEPlan Manufacturer Item No."; Rec."HISEPlan Manufacturer Item No.")
             {
                 Description = 'HIS New';
             }
@@ -174,66 +170,67 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 end;
             }
         }
-        addafter(Control1907509201)
+        addafter(KVSPSAQtyJobBudget)
         {
             group("HISJob Reporting")
             {
                 Caption = 'Job Reporting';
-                field("HISEffort Type Code"; "Effort Type Code")
+                field("HISEffort Type Code"; Rec."HISEffort Type Code")
                 {
                     Description = 'KVS NEw';
                 }
             }
-            part(QueryPart; HitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
+            // ToDo: ECM File Plan Integration
+            // part(QueryPart; HISHitlistByPart)
+            // {
+            //     Caption = 'DMS-Documents';
+            //     Description = 'ECM';
+            //     Visible = false;
+            // }
         }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; FilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
     actions
     {
-        modify(PricesandDiscounts)
-        {
-            Visible = false;
-        }
-        modify("Set Special Prices")
-        {
-            Enabled = false;
-        }
-        modify("Set Special Discounts")
-        {
-            Visible = false;
-        }
-        modify(PricesDiscountsOverview)
-        {
-            Visible = false;
-        }
-        modify(PurchPricesandDiscounts)
-        {
-            Visible = false;
-        }
-        modify(Action86)
-        {
-            Visible = false;
-        }
-        modify(Action85)
-        {
-            Visible = false;
-        }
-        modify(PurchPricesDiscountsOverview)
-        {
-            Visible = false;
-        }
+        // modify(PricesandDiscounts)
+        // {
+        //     Visible = false;
+        // }
+        // modify("Set Special Prices")
+        // {
+        //     Enabled = false;
+        // }
+        // modify("Set Special Discounts")
+        // {
+        //     Visible = false;
+        // }
+        // modify(PricesDiscountsOverview)
+        // {
+        //     Visible = false;
+        // }
+        // modify(PurchPricesandDiscounts)
+        // {
+        //     Visible = false;
+        // }
+        // modify(Action86)
+        // {
+        //     Visible = false;
+        // }
+        // modify(Action85)
+        // {
+        //     Visible = false;
+        // }
+        // modify(PurchPricesDiscountsOverview)
+        // {
+        //     Visible = false;
+        // }
 
 
         //Unsupported feature: Code Modification on ""&Finish Item Maintenance"(Action 5048766).OnAction".
@@ -261,7 +258,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         #1..4
         */
         //end;
-        addafter("Inventory Tracing")
+        addafter(AdjustInventory)
         {
             action(HISItemLabel)
             {
@@ -276,7 +273,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                     // start kvs004.nu
                     ItemLoc := Rec;
                     ItemLoc.SetRecFilter;
-                    REPORT.RunModal(REPORT::"Item Label", true, false, ItemLoc);
+                    REPORT.RunModal(REPORT::"HISItem Label", true, false, ItemLoc);
                     // stop kvs004.nu
                 end;
             }
@@ -290,7 +287,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                     trigger OnAction()
                     begin
                         // HIS.DAKO++
-                        UpdateNo2(false);
+                        Rec.UpdateNo2(false);
                         // HIS.DAKO--
                     end;
                 }
@@ -301,7 +298,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                     trigger OnAction()
                     begin
                         // HIS.DAKO++
-                        UpdateNo2(true);
+                        Rec.UpdateNo2(true);
                         // HIS.DAKO--
                     end;
                 }
@@ -330,7 +327,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 ToolTip = 'View or set up different discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
             }
         }
-        addfirst("S&ales")
+        addfirst(Sales)
         {
             action(HISSales_Prices)
             {
@@ -355,16 +352,32 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
             }
         }
     }
+    procedure SetJobBudgetFilter(var PSAJobBudgetLine: Record "KVSPSA Job Budget Line")
+    var
+        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
+        OutstandingQtyLoc: Decimal;
+    begin
+        // Start psa11.ms
+        // universal function to filter the active JobBudgetlines for the item
+        PSAJobBudgetLine.RESET;
+        PSAJobBudgetLine.SETCURRENTKEY(Type, "No.", Active, Requisition, "Starting Date");
+        PSAJobBudgetLine.SETRANGE(Type, PSAJobBudgetLine.Type::Item);
+        PSAJobBudgetLine.SETRANGE("No.", Rec."No.");
+        PSAJobBudgetLine.SETRANGE(Active, TRUE);
+        PSAJobBudgetLine.SETRANGE(Requisition, TRUE);
+        rec.COPYFILTER("Date Filter", PSAJobBudgetLine."Starting Date");
+        rec.COPYFILTER("Location Filter", PSAJobBudgetLine."Location Code");
+        rec.COPYFILTER("Variant Filter", PSAJobBudgetLine."Variant Code");
+        // Stop psa11.ms
+    end;
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         _ECM_: Boolean;
-        [InDataSet]
         FilePlanActive: Boolean;
-        [InDataSet]
         QueryActive: Boolean;
         NoOfDuplicates: Integer;
         ConfirmDuplicate: Label 'Item with Description %1 or Vendor Item No. %2 already exists. Do you want to continue?';
@@ -475,4 +488,6 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
     */
     //end;
 }
+
+#pragma implicitwith restore
 

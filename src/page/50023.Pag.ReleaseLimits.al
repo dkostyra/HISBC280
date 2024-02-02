@@ -1,15 +1,9 @@
 page 50023 "HISRelease Limits"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS091  2020-06-18  DAKO    100056228    New Object
 
-    Caption = 'Freigabelimits';
+    Caption = 'Release Limits';
     PageType = List;
-    SourceTable = "Release Limit";
+    SourceTable = "HISRelease Limit";
 
     layout
     {
@@ -17,9 +11,9 @@ page 50023 "HISRelease Limits"
         {
             repeater(Group)
             {
-                field("Code"; Code) { }
-                field(Limit; Limit) { }
-                field("No. of Resources"; "No. of Resources")
+                field("Code"; Rec.Code) { }
+                field(Limit; Rec.Limit) { }
+                field("No. of Resources"; Rec."No. of Resources")
                 {
                     Editable = false;
                 }

@@ -1,4 +1,5 @@
-pageextension 50224 HISpageextension50224 extends "PSA Job Budget for PSPView"
+#pragma implicitwith disable
+pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
 {
     // #1..54
     // 
@@ -18,7 +19,7 @@ pageextension 50224 HISpageextension50224 extends "PSA Job Budget for PSPView"
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 HIS111  2020-08-13  DAKO    100058373    New Field "Vendor Name"
-    // 002 HIS126  2020-10-13  DAKO    KT1296       New Field "Customer reference"
+    // 002 HIS126  2020-10-13  DAKO    KT1296       New Field "HISCustomer Reference"
     // 003 HIS135  2020-10-16  DAKO    HIS135       New Fields
     //                                               - Ship-to Vendor No.
     //                                               - Ship-to Vendor Address
@@ -34,172 +35,170 @@ pageextension 50224 HISpageextension50224 extends "PSA Job Budget for PSPView"
     {
         addafter(Priority)
         {
-            field("HISSupplement Number"; "Supplement Number")
+            field("HISSupplement Number"; Rec."HISSupplement Number")
             {
             }
         }
-        addafter("Customer Disc. Group")
+        addafter(CustomerDiscGroup)
         {
-            field("HISCustomer Reference"; "Customer Reference")
+            field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 Description = 'HIS New';
             }
-            field("HISShip-to Job Address"; "Ship-to Job Address")
+            field("HISShip-to Job Address"; Rec."HISShip-to Job Address")
             {
                 Description = 'HIS New';
             }
-            field("HISShip-to Vendor No."; "Ship-to Vendor No.")
+            field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
             {
                 Description = 'HIS New';
             }
-            field("HISShip-to Vendor Address"; "Ship-to Vendor Address")
+            field("HISShip-to Vendor Address"; Rec."HISShip-to Vendor Address")
             {
                 Description = 'HIS New';
             }
-            field("HISShip-to Customer No."; "Ship-to Customer No.")
+            field("HISShip-to Customer No."; Rec."HISShip-to Customer No.")
             {
                 Description = 'HIS New';
             }
-            field("HISShip-to Customer Address"; "Ship-to Customer Address")
+            field("HISShip-to Customer Address"; Rec."HISShip-to Customer Address")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Purchase By Vendor")
+        addafter(PurchaseByVendor)
         {
-            field("HISPurchase By Vendor Name"; "Purchase By Vendor Name")
+            field("HISPurchase By Vendor Name"; Rec."HISPurchase By Vendor Name")
             {
                 Description = 'KVS New';
                 DrillDown = false;
             }
-            field("HISVendor Item No."; "Vendor Item No.")
+            field("HISVendor Item No."; Rec."HISVendor Item No.")
             {
                 Description = 'HIS New';
             }
-            field("HISExpected Rcpt. Date"; "Expected Rcpt. Date")
+            field("HISExpected Rcpt. Date"; Rec."HISExpected Rcpt. Date")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Qty. in Purchase Order (Base)")
+        addafter(QtyinPurchaseOrderBase)
         {
-            field("HISPurch. Order No."; "Purch. Order No.")
+            field("HISPurch. Order No."; Rec."HISPurch. Order No.")
             {
             }
-        }
-        addafter("CalcOutStandingInvQtyBase()")
-        {
-            field("HISPromised Delivery Date"; "Promised Delivery Date")
+
+            field("HISPromised Delivery Date"; Rec."HISPromised Delivery Date")
             {
                 Description = 'HIS New';
                 Editable = false;
             }
-            field("HISDate Shipped"; "Date Shipped")
+            field("HISDate Shipped"; Rec."HISDate Shipped")
             {
                 Description = 'HIS New';
                 Editable = false;
             }
         }
-        addafter("Total Cost (LCY)")
+        addafter(TotalCostLCY)
         {
-            field("HISBudget Calculation"; "Budget Calculation")
+            field("HISBudget Calculation"; Rec."HISBudget Calculation")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISBudget Overhead Level 1 (LCY)"; "Budget Overhead Level 1 (LCY)")
+            field("HISBudget Overhead Level 1 (LCY)"; Rec."HISBudgetOverheadLevel 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Overhead Level 2 (LCY)"; "Budget Overhead Level 2 (LCY)")
+            field("HISBudget Overhead Level 2 (LCY)"; Rec."HISBudgetOverheadLevel 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Administr. Oh. (LCY)"; "Budget Administr. Oh. (LCY)")
+            field("HISBudget Administr. Oh. (LCY)"; Rec."HISBudget Administr. Oh. (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Sales Overhead (LCY)"; "Budget Sales Overhead (LCY)")
+            field("HISBudget Sales Overhead (LCY)"; Rec."HISBudget Sales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Risk Overhead (LCY)"; "Budget Risk Overhead (LCY)")
+            field("HISBudget Risk Overhead (LCY)"; Rec."HISBudget Risk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Interest Overhead (LCY)"; "Budget Interest Overhead (LCY)")
+            field("HISBudget Interest Overhead (LCY)"; Rec."HISBudgetInterestOverhead(LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISBudget Total Cost w. Oh. (LCY)"; "Budget Total Cost w. Oh. (LCY)")
+            field("HISBudget Total Cost w. Oh. (LCY)"; Rec."HISBudgetTotalCost w Oh (LCY)")
             {
                 Description = 'KVS New';
             }
         }
-        addafter("Usage Cost (LCY)")
+        addafter(UsageCostLCY)
         {
-            field("HISUsg. Overhead Level 1 (LCY)"; "Usg. Overhead Level 1 (LCY)")
+            field("HISUsg. Overhead Level 1 (LCY)"; Rec."HISUsg. Overhead Level 1 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Overhead Level 2 (LCY)"; "Usg. Overhead Level 2 (LCY)")
+            field("HISUsg. Overhead Level 2 (LCY)"; Rec."HISUsg. Overhead Level 2 (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Administration Oh. (LCY)"; "Usg. Administration Oh. (LCY)")
+            field("HISUsg. Administration Oh. (LCY)"; Rec."HISUsgAdministration Oh (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Sales Overhead (LCY)"; "Usg. Sales Overhead (LCY)")
+            field("HISUsg. Sales Overhead (LCY)"; Rec."HISUsg. Sales Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Risk Overhead (LCY)"; "Usg. Risk Overhead (LCY)")
+            field("HISUsg. Risk Overhead (LCY)"; Rec."HISUsg. Risk Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Interest Overhead (LCY)"; "Usg. Interest Overhead (LCY)")
+            field("HISUsg. Interest Overhead (LCY)"; Rec."HISUsgInterest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Total Cost with Oh. (LCY)"; "Usg. Total Cost with Oh. (LCY)")
+            field("HISUsg. Total Cost with Oh. (LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
             {
                 Description = 'KVS New';
             }
         }
-        addafter("Estimated Amt to Compl. (LCY)")
+        addafter(EstimatedAmttoComplLCY)
         {
-            field("HISCalc. Unit Cost"; "Calc. Unit Cost")
+            field("HISCalc. Unit Cost"; Rec."HISCalc. Unit Cost")
             {
                 Description = 'HIS New';
             }
-            field("HISCalc. Quantity"; "Calc. Quantity")
+            field("HISCalc. Quantity"; Rec."HISCalc. Quantity")
             {
                 Description = 'HIS New';
             }
-            field("HISCalc. Cost Amount"; "Calc. Cost Amount")
+            field("HISCalc. Cost Amount"; Rec."HISCalc. Cost Amount")
             {
                 Description = 'HIS New';
             }
         }
-        addafter("Inv. Qty. post. Inv. Ledger")
+        addafter(InvQtypostInvLedger)
         {
-            field("HISEffort Type Code"; "Effort Type Code")
+            field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISQty. in unp. Job Shipment (B)"; "Qty. in unp. Job Shipment (B)")
+            field("HISQty. in unp. Job Shipment (B)"; Rec."Qty. in unp. Job Shipment (B)")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISQty. in post. Job Shipment (B)"; "Qty. in post. Job Shipment (B)")
+            field("HISQty. in post. Job Shipment (B)"; Rec."Qty. in post. Job Shipment (B)")
             {
                 Description = 'KVS New';
                 Visible = false;
             }
-            field("HISCauser of Demand Name"; "Causer of Demand Name")
+            field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
                 Description = 'HIS New';
                 Visible = false;
@@ -218,7 +217,7 @@ pageextension 50224 HISpageextension50224 extends "PSA Job Budget for PSPView"
 
                 trigger OnAction()
                 var
-                    ExtPSAJobBudgetLineLoc: Codeunit "Ext. PSA Job Budget Line";
+                    ExtPSAJobBudgetLineLoc: Codeunit "HISExt. PSA Job Budget Line";
                 begin
                     // START KVS001.stw
                     ExtPSAJobBudgetLineLoc.SplitLineByAmount(Rec);
@@ -240,4 +239,6 @@ pageextension 50224 HISpageextension50224 extends "PSA Job Budget for PSPView"
     */
     //end;
 }
+
+#pragma implicitwith restore
 

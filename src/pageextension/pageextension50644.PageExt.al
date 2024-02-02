@@ -108,20 +108,20 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
             {
                 Caption = 'Workflow';
                 Description = 'HIS';
-                field("HISaWF - Project No."; "aWF - Project No.")
+                field("HISaWF - Project No."; "HISaWF - Project No.")
                 {
                     Description = 'HIS';
                     Editable = false;
                 }
-                field("HISaWF - Responsibility Center"; "aWF - Responsibility Center")
+                field("HISaWF - Responsibility Center"; "HISaWF - Responsibility Center")
                 {
                     Editable = false;
                 }
-                field("HISaWF Amount"; "aWF Amount") { }
-                field("HISaWF Status Code"; "aWF Status Code") { }
-                field("HISaWF Status Name"; "aWF Status Name") { }
-                field("HISaWF Work Package Code"; "aWF Work Package Code") { }
-                field("HISaWF Part Project Leader"; "aWF Part Project Leader") { }
+                field("HISaWF Amount"; "HISaWF Amount") { }
+                field("HISaWF Status Code"; "HISaWF Status Code") { }
+                field("HISaWF Status Name"; "HISaWF Status Name") { }
+                field("HISaWF Work Package Code"; "HISaWF Work Package Code") { }
+                field("HISaWF Part Project Leader"; "HISaWF Part Project Leader") { }
             }
         }
         addafter("Prices Including VAT")
@@ -157,7 +157,7 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
         }
         addafter("Attached Documents")
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -251,7 +251,7 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
                 trigger OnAction()
                 var
                     _KVSLoc_: Boolean;
-                    AdvancePlanEntry: Record "Advance Planning Entry";
+                    AdvancePlanEntry: Record "KVSADVAdvance Planning Entry";
                     ChooseAdvancePlanEntry: Page "Purch. Advance Planning Entr.";
                 begin
                     // START KVS001.stw
@@ -315,7 +315,7 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
 
                 trigger OnAction()
                 var
-                    PurchaseLib: Codeunit "Purchase Lib";
+                    PurchaseLib: Codeunit KVSKBAPurchaseLib;
                 begin
                     // HIS.DAKO++
                     // start kfw04.ajy
@@ -335,7 +335,7 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
 
                 trigger OnAction()
                 var
-                    AuditMgt: Codeunit "New Audit Management";
+                    AuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS140.DAKO++
                     AuditMgt.CreateAudit(1 /*Vendor*/, "Buy-from Vendor No.", 2 /*Purchase Invoice*/, "No.", '', 0D, "Job No.");
@@ -378,13 +378,13 @@ pageextension 50644 HISpageextension50644 extends "CDC Purch. Invoice With Image
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
         _KVSLoc_: Boolean;
         PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
 
     var
         _KVSECM_: Integer;
-        GeneralLib: Codeunit "General Lib";
+        GeneralLib: ."HISUse Agiles WorkfloCodeunit KVSKBAGeneralLibw";
         [InDataSet]
         FilePlanActive: Boolean;
         _KVSV_: Boolean;

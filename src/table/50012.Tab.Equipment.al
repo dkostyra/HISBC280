@@ -845,11 +845,11 @@ table 50012 HISEquipment
         rEqEntry: Record "HISEquipment Check Entry";
         rSpare: Record "HISEquipment Spare Part";
     begin
-        RecordLinkLib.DeleteRecordLinks(RecID);
-        rEqEntry.SetRange("Equipment No.", "Equipment No.");
-        rEqEntry.DeleteAll;
-        rSpare.SetRange("No.", "Equipment No.");
-        rSpare.DeleteAll;
+        // RecordLinkLib.DeleteRecordLinks(RecID);
+        // rEqEntry.SetRange("Equipment No.", "Equipment No.");
+        // rEqEntry.DeleteAll;
+        // rSpare.SetRange("No.", "Equipment No.");
+        // rSpare.DeleteAll;
     end;
 
     trigger OnInsert()
@@ -879,14 +879,14 @@ table 50012 HISEquipment
         txtOverwriteDescr: Label 'Do you want to overwrite Description %1 with %2?';
         txtChangeNo: Label 'Equipment %1 is already assigned to %2. Doc you really want to change the assignment?';
         txtBreak: Label 'Processing has been interrupted.';
-        RecordLinkLib: Codeunit "Record Link Lib";
+        //RecordLinkLib: Codeunit "Record Link Lib";
         FixAssetExistsErr: Label 'Fixed Asset %1 already exists.';
         ResourceExistsErr: Label 'Resource %1 already exists.';
         DimensionExistsErr: Label 'Dimension %1 already exists.';
         ConfNoOfNew: Label 'Do you want to create %1 Equipment Records?';
-        ProductGrp: Record "Product Group";
+        //ProductGrp: Record "Product Group";
         MainEqNoErr: Label 'It is not possible to assign Equipment No. %1 as Main Equipment.';
-        fQtyInput: Page "Quantity Enter";
+        fQtyInput: Page "HISQuantity Enter";
         txtInsertFromPurchorder: Label 'Please enter the Quantity of new Equipment Cards';
         NoSeriesMgt: Codeunit NoSeriesManagement;
         EmptyDF: DateFormula;
@@ -1265,7 +1265,7 @@ table 50012 HISEquipment
         fEq.RunModal;
     end;
 
-    procedure CopyEquipment(pSourceEqRec: Record Equipment)
+    procedure CopyEquipment(pSourceEqRec: Record HISEquipment)
     var
         rDestEqRec: Record HISEquipment;
         txtCopyEq: Label 'New Equipment No. %1 %2 created.';
@@ -1323,7 +1323,7 @@ table 50012 HISEquipment
             until irEq.Next = 0;
     end;
 
-    procedure AssistEdit(OldEq: Record Equipment): Boolean
+    procedure AssistEdit(OldEq: Record HISEquipment): Boolean
     var
         rEq: Record HISEquipment;
         GLSetup: Record "General Ledger Setup";
@@ -1331,10 +1331,10 @@ table 50012 HISEquipment
         with rEq do begin
             rEq := Rec;
             GLSetup.Get;
-            GLSetup.TestField("Equipment Nos.");
-            if NoSeriesMgt.SelectSeries(GLSetup."Equipment Nos.", OldEq."No. Series", "No. Series") then begin
+            GLSetup.TestField("HISEquipment Nos.");
+            if NoSeriesMgt.SelectSeries(GLSetup."HISEquipment Nos.", OldEq."No. Series", "No. Series") then begin
                 GLSetup.Get;
-                GLSetup.TestField("Equipment Nos.");
+                GLSetup.TestField("HISEquipment Nos.");
                 NoSeriesMgt.SetSeries("Equipment No.");
                 Rec := rEq;
                 exit(true);
@@ -1347,8 +1347,8 @@ table 50012 HISEquipment
         UserSetup: Record "User Setup";
     begin
         UserSetup.Get(UserId);
-        UserSetup.TestField("Resource No.");
-        exit(UserSetup."Resource No.");
+        UserSetup.TestField("KVSPSAResource No.");
+        exit(UserSetup."KVSPSAResource No.");
     end;
 }
 

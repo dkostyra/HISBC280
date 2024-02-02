@@ -7,7 +7,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     // ---------------------------------------------------------------
     // 000 2021-12-10  stw     54/50        On Release of Forecast, Job Forecast entries will be created.
 
-    Permissions = TableData "Job Forecast Entry" = rimd;
+    Permissions = TableData "HISJob Forecast Entry" = rimd;
 
     trigger OnRun()
     begin
@@ -16,9 +16,9 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     var
         NextEntryNo: Integer;
 
-    local procedure MakeOldEntriesObsolete(var JobForecastHeaderVar: Record "Job Forecast Header")
+    local procedure MakeOldEntriesObsolete(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
     var
-        JobForecastEntryLoc: Record "Job Forecast Entry";
+        JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
         with JobForecastEntryLoc do begin
             Reset;
@@ -31,14 +31,14 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         end;
     end;
 
-    local procedure UpdateEntriesForReopenedForecast(var JobForecastHeaderVar: Record "Job Forecast Header")
+    local procedure UpdateEntriesForReopenedForecast(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
     begin
         UpdateEntriesForecast(JobForecastHeaderVar, false);
     end;
 
-    local procedure UpdateEntriesForecast(var JobForecastHeaderVar: Record "Job Forecast Header"; SetLatestVersionPar: Boolean)
+    local procedure UpdateEntriesForecast(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header"; SetLatestVersionPar: Boolean)
     var
-        JobForecastEntryLoc: Record "Job Forecast Entry";
+        JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
         with JobForecastEntryLoc do begin
             Reset;
@@ -50,9 +50,9 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         end;
     end;
 
-    local procedure DeleteOldEntriesOnANewRelease(var JobForecastHeaderVar: Record "Job Forecast Header")
+    local procedure DeleteOldEntriesOnANewRelease(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
     var
-        JobForecastEntryLoc: Record "Job Forecast Entry";
+        JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
         JobForecastEntryLoc.Reset;
         JobForecastEntryLoc.SetRange("Job Forecast No.", JobForecastHeaderVar."No.");
@@ -61,10 +61,10 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         end;
     end;
 
-    local procedure CreateUpdateForecastEntries(var JobForecastHeaderVar: Record "Job Forecast Header"; WithReleasePar: Boolean)
+    local procedure CreateUpdateForecastEntries(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header"; WithReleasePar: Boolean)
     var
         JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
-        JobForecastDetailLineLoc: Record "Job Forecast Detail Line";
+        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
     begin
         if WithReleasePar then begin
             DeleteOldEntriesOnANewRelease(JobForecastHeaderVar);
@@ -97,9 +97,9 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         end;
     end;
 
-    local procedure CreateJobAccEntryFromPSP(var JobForecastHeaderVar: Record "Job Forecast Header"; var JobForecastLineVar: Record "KVSPSAJob Forecast Line")
+    local procedure CreateJobAccEntryFromPSP(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header"; var JobForecastLineVar: Record "KVSPSAJob Forecast Line")
     var
-        JobForecastEntryLoc: Record "Job Forecast Entry";
+        JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
         with JobForecastEntryLoc do begin
             Init;
@@ -109,8 +109,8 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
             "Job No." := JobForecastLineVar."Job No.";
             Type := Type::"Work Package";
             "No." := JobForecastLineVar."Work Package Code";
-            "Shortcut Dimension 1 Code" := JobForecastLineVar."Shortcut Dimension 1 Code";
-            "Shortcut Dimension 2 Code" := JobForecastLineVar."Shortcut Dimension 2 Code";
+            "Shortcut Dimension 1 Code" := JobForecastLineVar."HISShortcut Dimension 1 Code";
+            "Shortcut Dimension 2 Code" := JobForecastLineVar."HISShortcut Dimension 2 Code";
             "Latest Version" := true;
             Date := JobForecastLineVar."Starting Date";
             "User ID" := UserId;
@@ -118,22 +118,22 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
             "Sales Profit EAC" := JobForecastLineVar."Sales Profit EAC";
             "Total EAC" := JobForecastLineVar."Total EAC";
             "Sales Profit EAC" := JobForecastLineVar."Sales Profit EAC";
-            "Job Account No." := JobForecastLineVar."Job Account No.";
-            "Sales Job Account No." := JobForecastLineVar."Sales Job Account No.";
-            "Overhead Level 1 (LCY)" := JobForecastLineVar."FC Overhead Level 1 (LCY)";
-            "Overhead Level 2 (LCY)" := JobForecastLineVar."FC Overhead Level 2 (LCY)";
-            "Administration Overhead (LCY)" := JobForecastLineVar."FC Administration Oh. (LCY)";
-            "Sales Overhead (LCY)" := JobForecastLineVar."FC Sales Overhead (LCY)";
-            "Risk Overhead (LCY)" := JobForecastLineVar."FC Risk Overhead (LCY)";
-            "Interest Overhead (LCY)" := JobForecastLineVar."FC Interest Overhead (LCY)";
-            "Total Cost with Overhead (LCY)" := JobForecastLineVar."FC Total Cost with Oh. (LCY)";
+            "Job Account No." := JobForecastLineVar."HISJob Account No.";
+            "Sales Job Account No." := JobForecastLineVar."HISSales Job Account No.";
+            "Overhead Level 1 (LCY)" := JobForecastLineVar."HISFC Overhead Level 1 (LCY)";
+            "Overhead Level 2 (LCY)" := JobForecastLineVar."HISFC Overhead Level 2 (LCY)";
+            "Administration Overhead (LCY)" := JobForecastLineVar."HISFC Administration Oh. (LCY)";
+            "HISSales Overhead (LCY)" := JobForecastLineVar."HISFC Sales Overhead (LCY)";
+            "Risk Overhead (LCY)" := JobForecastLineVar."HISFC Risk Overhead (LCY)";
+            "Interest Overhead (LCY)" := JobForecastLineVar."HISFC Interest Overhead (LCY)";
+            "Total Cost with Overhead (LCY)" := JobForecastLineVar."HISFC Total Cost with Oh. (LCY)";
             Insert(false);
         end;
     end;
 
-    local procedure CreateJobAccEntryFromBudgetEntry(var JobForecastHeaderVar: Record "Job Forecast Header"; var JobForecastDetailLineVar: Record "Job Forecast Detail Line")
+    local procedure CreateJobAccEntryFromBudgetEntry(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header"; var JobForecastDetailLineVar: Record "HISJob Forecast Detail Line")
     var
-        JobForecastEntryLoc: Record "Job Forecast Entry";
+        JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
         with JobForecastEntryLoc do begin
             Init;
@@ -157,9 +157,9 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
             "Job Account No." := JobForecastDetailLineVar."Job Account No.";
             "Sales Job Account No." := JobForecastDetailLineVar."Sales Job Account No.";
             "Overhead Level 1 (LCY)" := JobForecastDetailLineVar."FC Overhead Level 1 (LCY)";
-            "Overhead Level 2 (LCY)" := JobForecastDetailLineVar."FC Overhead Level 2 (LCY)";
+            "Overhead Level 2 (LCY)" := JobForecastDetailLineVar."HISFC Overhead Level 2 (LCY)";
             "Administration Overhead (LCY)" := JobForecastDetailLineVar."FC Administration Oh. (LCY)";
-            "Sales Overhead (LCY)" := JobForecastDetailLineVar."FC Sales Overhead (LCY)";
+            "HISSales Overhead (LCY)" := JobForecastDetailLineVar."FC Sales Overhead (LCY)";
             "Risk Overhead (LCY)" := JobForecastDetailLineVar."FC Risk Overhead (LCY)";
             "Interest Overhead (LCY)" := JobForecastDetailLineVar."FC Interest Overhead (LCY)";
             "Total Cost with Overhead (LCY)" := JobForecastDetailLineVar."FC Total Cost with Oh. (LCY)";
@@ -169,7 +169,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
 
     local procedure GetNextEntyNo(): Integer
     var
-        JobForecastEntryLoc: Record "Job Forecast Entry";
+        JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
         JobForecastEntryLoc.Reset;
         JobForecastEntryLoc.LockTable;
@@ -182,7 +182,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     [EventSubscriber(ObjectType::Table, 167, 'OnAfterDeleteEvent', '', false, false)]
     local procedure DeleteJobForecastEntriesAfterDeleteJob(var Rec: Record Job; RunTrigger: Boolean)
     var
-        JobForecastEntryLoc: Record "Job Forecast Entry";
+        JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
         if Rec.IsTemporary then begin
             exit;
@@ -196,7 +196,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 5026100, 'OnAfterReleasedForecast', '', false, false)]
-    local procedure CreateForecastEntriesOnReleaseForeCast(var JobForecastHeaderVar: Record "Job Forecast Header")
+    local procedure CreateForecastEntriesOnReleaseForeCast(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
     begin
         JobForecastHeaderVar.TestField("Job No.");
 
@@ -207,13 +207,13 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 5026100, 'OnAfterReOpenedForecast', '', false, false)]
-    local procedure ReactivateLatestVersionOnReopen(var JobForecastHeaderVar: Record "Job Forecast Header")
+    local procedure ReactivateLatestVersionOnReopen(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
     begin
         ReactivateLatestVersion(JobForecastHeaderVar);
     end;
 
     [EventSubscriber(ObjectType::Table, 5026100, 'OnAfterDeleteEvent', '', false, false)]
-    local procedure ReactivateLatestVersionOnDelete(var Rec: Record "Job Forecast Header"; RunTrigger: Boolean)
+    local procedure ReactivateLatestVersionOnDelete(var Rec: Record "KVSPSAJob Forecast Header"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then begin
             exit;
@@ -221,9 +221,9 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         ReactivateLatestVersion(Rec);
     end;
 
-    local procedure ReactivateLatestVersion(var JobForecastHeaderVar: Record "Job Forecast Header")
+    local procedure ReactivateLatestVersion(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
     var
-        LastJobForecastHeader: Record "Job Forecast Header";
+        LastJobForecastHeader: Record "KVSPSAJob Forecast Header";
     begin
         UpdateEntriesForReopenedForecast(JobForecastHeaderVar);
 

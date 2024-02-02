@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50009 HISpageextension50009 extends "Customer List"
 {
     // #1..71
@@ -27,44 +28,44 @@ pageextension 50009 HISpageextension50009 extends "Customer List"
     {
         addafter("Country/Region Code")
         {
-            field(HISCounty; County)
+            field(HISCounty; Rec.County)
             {
             }
         }
         addafter("Payments (LCY)")
         {
-            field(HISAddress; Address)
+            field(HISAddress; Rec.Address)
             {
                 Description = 'KVS NEw';
             }
-            field("HISAddress 2"; "Address 2")
+            field("HISAddress 2"; Rec."Address 2")
             {
                 Description = 'KVS NEw';
             }
-            field("HISE-Mail"; "E-Mail")
+            field("HISE-Mail"; Rec."E-Mail")
             {
                 Description = 'KVS NEw';
             }
-            field("HISName 2"; "Name 2")
+            field("HISName 2"; Rec."Name 2")
             {
                 Description = 'KVS NEw';
             }
-            field(HISCity; City)
+            field(HISCity; Rec.City)
             {
                 Description = 'KVS NEw';
             }
-            field(HISBalance; Balance)
+            field(HISBalance; Rec.Balance)
             {
                 Description = 'KVS NEw';
             }
-            field("HISVAT Registration No."; "VAT Registration No.")
+            field("HISVAT Registration No."; Rec."VAT Registration No.")
             {
                 Description = 'KVS NEw';
             }
         }
         addafter(Control1905767507)
         {
-            part(FilePlan; FilePlan)
+            part(FilePlan; HISFilePlan)
             {
                 Caption = 'File Plan';
                 Description = 'ECM';
@@ -74,78 +75,79 @@ pageextension 50009 HISpageextension50009 extends "Customer List"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "ECM Management";
+        ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         _ECMV_: Boolean;
-        [InDataSet]
         FilePlanActive: Boolean;
 
 
-        //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
+    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
-        //trigger OnAfterGetCurrRecord()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        if SocialListeningSetupVisible then
-          SocialListeningMgt.GetCustFactboxVisibility(Rec,SocialListeningSetupVisible,SocialListeningVisible);
+    //trigger OnAfterGetCurrRecord()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    if SocialListeningSetupVisible then
+      SocialListeningMgt.GetCustFactboxVisibility(Rec,SocialListeningSetupVisible,SocialListeningVisible);
 
-        #4..13
-        CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",false,PowerBIVisible);
+    #4..13
+    CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",false,PowerBIVisible);
 
-        SetWorkflowManagementEnabledState;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..16
+    SetWorkflowManagementEnabledState;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..16
 
-        // START ECM001.stw
-        if FilePlanActive then begin
-          CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-          CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        // STOP ECM001.stw
-        */
-        //end;
-
-
-        //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
-
-        //trigger (Variable: _ECMLoc_)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
+    // START ECM001.stw
+    if FilePlanActive then begin
+      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+    end;
+    // STOP ECM001.stw
+    */
+    //end;
 
 
-        //Unsupported feature: Code Modification on "OnOpenPage".
+    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-        //trigger OnOpenPage()
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
-        with SocialListeningSetup do
-          SocialListeningSetupVisible := Get and "Show on Customers" and "Accept License Agreement" and ("Solution ID" <> '');
-        #4..6
-        // start zpe-001.mkl
-        CallsVisible := ModuleMgtZPE.CallsVisible;
-        // stop zpe-001.mkl
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..9
+    //trigger (Variable: _ECMLoc_)()
+    //Parameters and return type have not been exported.
+    //begin
+    /*
+    */
+    //end;
 
-        // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Customer,2);
-        // STOP ECM001.stw
-        */
-        //end;
+
+    //Unsupported feature: Code Modification on "OnOpenPage".
+
+    //trigger OnOpenPage()
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+    with SocialListeningSetup do
+      SocialListeningSetupVisible := Get and "Show on Customers" and "Accept License Agreement" and ("Solution ID" <> '');
+    #4..6
+    // start zpe-001.mkl
+    CallsVisible := ModuleMgtZPE.CallsVisible;
+    // stop zpe-001.mkl
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..9
+
+    // START ECM001.stw
+    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Customer,2);
+    // STOP ECM001.stw
+    */
+    //end;
 }
+
+#pragma implicitwith restore
 

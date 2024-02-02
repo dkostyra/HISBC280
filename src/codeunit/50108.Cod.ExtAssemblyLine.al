@@ -15,7 +15,7 @@ codeunit 50108 "HISExt. Assembly Line"
     [EventSubscriber(ObjectType::Table, 901, 'OnAfterCopyFromItem', '', false, false)]
     local procedure TransferItemNetWeightAfterCopyFromItem(var AssemblyLine: Record "Assembly Line"; Item: Record Item; AssemblyHeader: Record "Assembly Header")
     begin
-        AssemblyLine."Net Weight" := Item."Net Weight";
+        AssemblyLine."HISNet Weight" := Item."Net Weight";
     end;
 
     [EventSubscriber(ObjectType::Table, 901, 'OnAfterValidateEvent', 'Quantity', false, false)]
@@ -30,7 +30,7 @@ codeunit 50108 "HISExt. Assembly Line"
         CalcTotalWeight(Rec); //????? Nino :D
     end;
 
-    [EventSubscriber(ObjectType::Table, 901, 'OnAfterValidateEvent', 'Net Weight', false, false)]
+    [EventSubscriber(ObjectType::Table, 901, 'OnAfterValidateEvent', 'HISNet Weight', false, false)]
     local procedure CalcTotalWeightAfterValidateNetWeight(var Rec: Record "Assembly Line"; var xRec: Record "Assembly Line"; CurrFieldNo: Integer)
     begin
         CalcTotalWeight(Rec);
@@ -38,7 +38,7 @@ codeunit 50108 "HISExt. Assembly Line"
 
     local procedure CalcTotalWeight(var AssemblyLineVar: Record "Assembly Line")
     begin
-        AssemblyLineVar."Total Weight" := AssemblyLineVar."Net Weight" * AssemblyLineVar.Quantity;
+        AssemblyLineVar."HISTotal Weight" := AssemblyLineVar."HISNet Weight" * AssemblyLineVar.Quantity;
     end;
 }
 

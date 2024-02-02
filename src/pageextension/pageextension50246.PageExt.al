@@ -1,4 +1,4 @@
-pageextension 50246 HISpageextension50246 extends "ZDE-Card"
+pageextension 50246 HISpageextension50246 extends "KVSPSAZDE-Card"
 {
     // #1..49
     // 
@@ -11,7 +11,7 @@ pageextension 50246 HISpageextension50246 extends "ZDE-Card"
     //                         85           Hide Reason Absence
     layout
     {
-        modify("Reason Absence Code")
+        modify(ReasonAbsenceCode)
         {
             Description = 'KVS Visibilty FALSE';
             Visible = false;
@@ -33,7 +33,7 @@ pageextension 50246 HISpageextension50246 extends "ZDE-Card"
                 trigger OnAction()
                 var
                     _KVSLoc_: Boolean;
-                    ExtZDEHeaderLoc: Codeunit "Ext. ZDE-Header";
+                    ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
                 begin
                     // START KVS001.stw
                     ExtZDEHeaderLoc.PrintTVCard(Rec);
@@ -52,7 +52,7 @@ pageextension 50246 HISpageextension50246 extends "ZDE-Card"
                 trigger OnAction()
                 var
                     _KVSLoc_: Boolean;
-                    ExtZDEHeaderLoc: Codeunit "Ext. ZDE-Header";
+                    ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
                 begin
                     // START KVS001.stw
                     ExtZDEHeaderLoc.PrintJobEntryPerEmployee(Rec);
@@ -71,7 +71,7 @@ pageextension 50246 HISpageextension50246 extends "ZDE-Card"
                 trigger OnAction()
                 var
                     _KVSLoc_: Boolean;
-                    ExtZDEHeaderLoc: Codeunit "Ext. ZDE-Header";
+                    ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
                 begin
                     // START KVS001.stw
                     ExtZDEHeaderLoc.PrintJobTimeEntryPerEmployee(Rec);

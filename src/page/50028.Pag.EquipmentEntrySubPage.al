@@ -2,7 +2,7 @@ page 50028 "HISEquipment Entry SubPage"
 {
     Caption = 'Equipment Entry SubPage';
     PageType = ListPart;
-    SourceTable = "Equipment Check Entry";
+    SourceTable = "HISEquipment Check Entry";
     SourceTableView = SORTING("Entry Date")
                       ORDER(Ascending);
 
