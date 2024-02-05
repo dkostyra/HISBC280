@@ -8,7 +8,7 @@ pageextension 50100 HISpageextension50100 extends "Assembly Order"
     // ---------------------------------------------------------------
     // 001 2021-12-02  stw     920          Insert fields "Total Cost Amount","Total Weight"
     //                         955          Insert PageAction "PrintDispositionList"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -22,6 +22,7 @@ pageextension 50100 HISpageextension50100 extends "Assembly Order"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -29,10 +30,12 @@ pageextension 50100 HISpageextension50100 extends "Assembly Order"
         {
             field("HISTotal Weight"; Rec."HISTotal Weight")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISTotal Cost Amount"; Rec."HISTotal Cost Amount")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -40,26 +43,29 @@ pageextension 50100 HISpageextension50100 extends "Assembly Order"
         {
             part("Spare Parts"; "HISAssembly Spare Parts")
             {
+                ApplicationArea = All;
                 Caption = 'Spare Parts';
                 Description = 'HIS';
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
             }
             part(Package; "HISAssembly Packing")
             {
+                ApplicationArea = All;
                 Caption = 'Package';
                 Description = 'HIS';
-                SubPageLink = "No." = FIELD("No.");
-                SubPageView = SORTING("No.", Type, "Line No.")
-                              ORDER(Ascending)
-                              WHERE(Type = CONST(Coverage));
+                SubPageLink = "No." = field("No.");
+                SubPageView = sorting("No.", Type, "Line No.")
+                              order(ascending)
+                              where(Type = const(Coverage));
             }
             part(Comments; "HISAssembly Comment Sub")
             {
+                ApplicationArea = All;
                 Caption = 'Comments';
                 Description = 'HIS';
-                SubPageLink = "Document Type" = FIELD("Document Type"),
-                              "Document No." = FIELD("No."),
-                              "Document Line No." = CONST(0);
+                SubPageLink = "Document Type" = field("Document Type"),
+                              "Document No." = field("No."),
+                              "Document Line No." = const(0);
             }
         }
     }
@@ -69,6 +75,7 @@ pageextension 50100 HISpageextension50100 extends "Assembly Order"
         {
             action(HISPrintDispositionList)
             {
+                ApplicationArea = All;
                 Caption = 'Disposition List';
                 Description = 'KVS New';
                 Ellipsis = true;
@@ -80,8 +87,8 @@ pageextension 50100 HISpageextension50100 extends "Assembly Order"
                 begin
                     // START KVS001.stw
                     AssemblyHeaderLoc := Rec;
-                    AssemblyHeaderLoc.SetRecFilter;
-                    REPORT.RunModal(REPORT::"Assembly Disposition List", true, false, AssemblyHeaderLoc);
+                    AssemblyHeaderLoc.SetRecFilter();
+                    Report.RunModal(Report::"HISAssembly Disposition List", true, false, AssemblyHeaderLoc);
                     // STOP KVS001.stw
                 end;
             }
@@ -90,4 +97,3 @@ pageextension 50100 HISpageextension50100 extends "Assembly Order"
 }
 
 #pragma implicitwith restore
-

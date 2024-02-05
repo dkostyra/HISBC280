@@ -52,6 +52,7 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
             {
                 Caption = 'Name/Description';
                 Description = 'KVS New';
+                ApplicationArea = All;
             }
         }
         addafter(Description)
@@ -59,6 +60,7 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
             field("HISDescription 2"; Rec."Description 2")
             {
                 Description = 'KVS NEw';
+                ApplicationArea = All;
             }
         }
     }
@@ -73,6 +75,7 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
                 Promoted = true;
                 PromotedCategory = Process;
                 RunObject = Codeunit "HISBOM-Explode Job Journal";
+                ApplicationArea = All;
             }
         }
         addafter(SuggestLinesFromTimeSheets)
@@ -81,6 +84,7 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
             {
                 Caption = 'CSV Import';
                 Image = Import;
+                ApplicationArea = All;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Process;
 

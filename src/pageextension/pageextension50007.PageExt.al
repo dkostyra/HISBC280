@@ -2,8 +2,8 @@
 pageextension 50007 HISpageextension50007 extends "General Ledger Entries"
 {
     // #1..9
-    // 
-    // 
+    //
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,7 +13,7 @@ pageextension 50007 HISpageextension50007 extends "General Ledger Entries"
     //                                       - Document Date
     //                                       - Source Type
     //                                       - Source No
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -26,10 +26,12 @@ pageextension 50007 HISpageextension50007 extends "General Ledger Entries"
         {
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -37,17 +39,19 @@ pageextension 50007 HISpageextension50007 extends "General Ledger Entries"
         {
             field("HISDocument Date"; Rec."Document Date")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Editable = false;
-
             }
             field("HISSource Type"; Rec."Source Type")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Editable = false;
             }
             field("HISSource No."; Rec."Source No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Editable = false;
             }
@@ -56,4 +60,3 @@ pageextension 50007 HISpageextension50007 extends "General Ledger Entries"
 }
 
 #pragma implicitwith restore
-

@@ -16,6 +16,7 @@ pageextension 50106 HISpageextension50106 extends "Job G/L Journal"
         {
             field("HISSales Posting"; Rec."KVSPSASales Posting")
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -28,6 +29,7 @@ pageextension 50106 HISpageextension50106 extends "Job G/L Journal"
                 Caption = 'CSV Import';
                 Description = 'KVS New';
                 Image = Import;
+                ApplicationArea = All;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Process;
 

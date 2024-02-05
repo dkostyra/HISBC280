@@ -1,3 +1,4 @@
+
 pageextension 50155 HISpageextension50155 extends "Purchase Agent Activities"
 {
     // ---------------------------------------------------------------
@@ -14,11 +15,13 @@ pageextension 50155 HISpageextension50155 extends "Purchase Agent Activities"
             {
                 Caption = 'Purchase Quotes';
                 Description = 'KVS New';
-                field(HISControl50000; "Purchase Quotes")
+                field(HISControl50000; Rec."HISPurchase Quotes")
                 {
                     Description = 'KVS New';
                     DrillDownPageID = "Purchase Quotes";
                 }
+
+
                 action("HISNew Purchase Quote")
                 {
                     Caption = 'New Purchase Quote';

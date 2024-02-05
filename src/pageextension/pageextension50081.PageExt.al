@@ -6,18 +6,15 @@ pageextension 50081 HISpageextension50081 extends "Purchase Invoice Statistics"
 
     //Unsupported feature: Code Insertion on "OnOpenPage".
 
-    //trigger OnOpenPage()
-    //begin
-    /*
-    // HIS.DAKO++
-    SetVendorFilter;
-    // HIS.DAKO--
-    */
-    //end;
-
-    local procedure _HISFct_()
+    trigger OnOpenPage()
     begin
+
+        //HIS.DAKO++
+        SetVendorFilter;
+        //HIS.DAKO--
+
     end;
+
 
     local procedure SetVendorFilter()
     var

@@ -14,10 +14,12 @@ pageextension 50108 HISpageextension50108 extends "Data Exch Field Mapping Part"
             field("HISUse Default Value"; Rec."Use Default Value")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISDefault Value"; Rec."Default Value")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
     }

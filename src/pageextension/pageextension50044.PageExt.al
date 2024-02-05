@@ -28,17 +28,20 @@ pageextension 50044 HISpageextension50044 extends "Purch. Cr. Memo Subform"
             field("HISPurch. Account"; Rec."HISPurch. Account")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
 
             field(HISAdvance; Rec.KVSADVAdvance)
             {
                 Editable = false;
                 Visible = false;
+                ApplicationArea = All;
             }
             field("HISAdvance Document Type"; Rec."KVSADVAdvance Document Type")
             {
                 Editable = false;
                 Visible = false;
+                ApplicationArea = All;
             }
             // field("HISAdv. Source Type"; "Adv. Source Type")
             // {
@@ -54,6 +57,7 @@ pageextension 50044 HISpageextension50044 extends "Purch. Cr. Memo Subform"
             field("HISEntry No. Planning Entry"; Rec."KVSADVEntry No. Planning Entry")
             {
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }

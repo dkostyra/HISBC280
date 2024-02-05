@@ -59,7 +59,7 @@ table 50204 "Incoming HR Cockpit Data Line"
         {
             Caption = 'County';
             Editable = false;
-            TableRelation = "KVSPSACalendar Code Setup"."HISSAP Region Code";
+            TableRelation = "KVSPSACalendar Code Setup"."SAP Region Code";
             ValidateTableRelation = false;
         }
         field(14; Sex; Option)
@@ -161,16 +161,26 @@ table 50204 "Incoming HR Cockpit Data Line"
             Editable = false;
 
             trigger OnLookup()
+            var
+                DimMgt: Codeunit DimensionManagement;
             begin
                 if HRCockpit.Get("Employee No.") then begin
-                    HRCockpit.LookupShortcutDimCode(1, ShortcutDimCode[1]);
+                    DimMgt.LookupDimValueCode(1, ShortcutDimCode[1]);
+                    DimMgt.ValidateDimValueCode(1, ShortcutDimCode[1]);
+                    ;
+                    //HRCockpit.LookupShortcutDimCode(1, ShortcutDimCode[1]);
                 end;
             end;
 
             trigger OnValidate()
+            var
+                DimMgt: Codeunit DimensionManagement;
             begin
                 if HRCockpit.Get("Employee No.") then begin
-                    HRCockpit.ValidateShortcutDimCode(1, ShortcutDimCode[1]);
+                    DimMgt.ValidateDimValueCode(1, ShortcutDimCode[1]);
+                    DimMgt.SaveDefaultDim(DATABASE::"KVSPSAHR Cockpit", "Employee No.", 1, ShortcutDimCode[1]);
+                    MODIFY(TRUE);
+                    //HRCockpit.ValidateShortcutDimCode(1, ShortcutDimCode[1]);
                 end;
             end;
         }

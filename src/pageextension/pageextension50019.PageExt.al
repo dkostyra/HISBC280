@@ -2,7 +2,7 @@
 pageextension 50019 HISpageextension50019 extends "General Journal"
 {
     // #1..42
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -10,7 +10,7 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
     // ---------------------------------------------------------------
     // 001 2021-12-08  stw     207          Action added: HR Works
     //                         1304         Action added: CSV Import
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -24,6 +24,7 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
         {
             action(HISCSVImport)
             {
+                ApplicationArea = All;
                 Caption = 'CSV Import';
                 Description = 'KVS New';
                 Image = Import;
@@ -36,7 +37,7 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
                 begin
                     // START KVS001.stw
                     OPPCSVPortLoc.SetRange("Table Caption", Rec.TableCaption);
-                    PAGE.Run(PAGE::"OPP CSV Port List", OPPCSVPortLoc);
+                    Page.Run(Page::"OPP CSV Port List", OPPCSVPortLoc);
                     // STOP KVS001.stw
                 end;
             }
@@ -45,6 +46,7 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
         {
             action("HISExcel Export/Import")
             {
+                ApplicationArea = All;
                 Caption = 'Excel Import/Export';
                 Image = Excel;
                 Promoted = true;
@@ -59,43 +61,45 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
                 begin
                     // HIS200.DAKO++
                     irExcelMapHeader.FilterGroup(2);
-                    irExcelMapHeader.SetRange("Page ID", PAGE::"General Journal");
+                    irExcelMapHeader.SetRange("Page ID", Page::"General Journal");
                     irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
                     irExcelMapHeader.FilterGroup(0);
-                    if not irExcelMapHeader.FindFirst then
+                    if not irExcelMapHeader.FindFirst() then
                         Error(TextErrExcelMap);
                     iExcelMapList.SetTableView(irExcelMapHeader);
-                    iExcelMapList.RunModal;
+                    iExcelMapList.RunModal();
                     // HIS200.DAKO--
                 end;
             }
             action("HISHR Works Import")
             {
+                ApplicationArea = All;
                 Caption = 'HR Works Import';
                 Image = Import;
 
                 trigger OnAction()
                 var
-                    ImportTEAccountingLoc: XMLport "HISImport TE Accounting";
+                    ImportTEAccountingLoc: XmlPort "HISImport TE Accounting";
                 begin
                     // START KVS001.stw
                     ImportTEAccountingLoc.SetGenJnlLineInfo(Rec."Journal Template Name", Rec."Journal Batch Name");
-                    ImportTEAccountingLoc.Run;
+                    ImportTEAccountingLoc.Run();
                     // STOP KVS001.stw
                 end;
             }
             action("HISHR Works Import HLG")
             {
+                ApplicationArea = All;
                 Caption = 'HR Works Import HLG';
                 Image = Import;
 
                 trigger OnAction()
                 var
-                    ImportTEAccountingHLGLoc: XMLport "HISImport TE Accounting HLG";
+                    ImportTEAccountingHLGLoc: XmlPort "HISImport TE Accounting HLG";
                 begin
                     // HIS153.DAKO++
                     ImportTEAccountingHLGLoc.SetGenJnlLineInfo(Rec."Journal Template Name", Rec."Journal Batch Name");
-                    ImportTEAccountingHLGLoc.Run;
+                    ImportTEAccountingHLGLoc.Run();
                     // HIS153.DAKO--
                 end;
             }
@@ -107,12 +111,14 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
                 Caption = 'Cash Pool';
                 action("HISCash Pool Account Mapping")
                 {
+                    ApplicationArea = All;
                     Caption = 'Cash Pool Account Mapping';
                     Image = MapAccounts;
-                    RunObject = Page "CashPool G/L Account Mapping";
+                    RunObject = page "CashPool G/L Account Mapping";
                 }
                 action("HISCalculate Cash Pool")
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculate Cash Pool';
                     Image = CalculateBalanceAccount;
 
@@ -121,7 +127,7 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
                         rpCashPool: Report "HISCalculate CashPool";
                     begin
                         rpCashPool.SetJnlTemplateBatch(Rec."Journal Template Name", Rec."Journal Batch Name");
-                        rpCashPool.RunModal;
+                        rpCashPool.RunModal();
                     end;
                 }
             }
@@ -130,4 +136,3 @@ pageextension 50019 HISpageextension50019 extends "General Journal"
 }
 
 #pragma implicitwith restore
-

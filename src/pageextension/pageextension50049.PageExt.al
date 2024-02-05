@@ -3,7 +3,7 @@
 pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
 {
     // #1..76
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -12,7 +12,7 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
     // 003 2022-02-23  kha     1615         New Action "EMail with Attachments"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSTECHNIK GmbH
     // ---------------------------------------------------------------
@@ -25,6 +25,7 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
         {
             field("HISPosting Description"; Rec."Posting Description")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
                 Editable = false;
             }
@@ -50,6 +51,7 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
         {
             action("HISNew Audit")
             {
+                ApplicationArea = All;
                 Caption = 'New Audit';
                 Image = Answers;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -57,7 +59,6 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
 
                 trigger OnAction()
                 var
-                    HisMgt: Codeunit "HIS Management";
                     NewAuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS140.DAKO++
@@ -69,6 +70,7 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
 
             action(HISEMailWithAttachment)
             {
+                ApplicationArea = All;
                 Caption = 'E-Mail with Attachments';
                 Ellipsis = true;
                 Image = SendAsPDF;
@@ -77,8 +79,6 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
                 PromotedIsBig = true;
 
                 trigger OnAction()
-                var
-                    SalesInvHeader: Record "Sales Invoice Header";
                 begin
                     //Start kvs003.kha
                     CreateEmailWithAttachments();
@@ -87,18 +87,6 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
             }
         }
     }
-
-    var
-        _ECMLoc_: Boolean;
-    //ECMManagementLoc: Codeunit "ECM Management";
-
-    var
-        _ECMGlobal_: Boolean;
-
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -123,7 +111,6 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
     //trigger OnNextRecord()
@@ -145,7 +132,6 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -154,7 +140,6 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -248,4 +233,3 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
 }
 
 #pragma implicitwith restore
-

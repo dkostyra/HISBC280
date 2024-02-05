@@ -28,6 +28,7 @@ pageextension 50071 HISpageextension50071 extends "Req. Worksheet"
             {
                 Description = 'KVS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
         }
         addafter("Ship-to Code")
@@ -35,26 +36,32 @@ pageextension 50071 HISpageextension50071 extends "Req. Worksheet"
             field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISShip-to Vendor Address"; Rec."HISShip-to Vendor Address")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISShip-to Customer No."; Rec."HISShip-to Customer No.")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISShip-to Customer Address"; Rec."HISShip-to Customer Address")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISShip-to Job Address"; Rec."HISShip-to Job Address")
             {
                 Description = 'HIS NEw';
+                ApplicationArea = All;
             }
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
         addafter("ShortcutDimCode[8]")
@@ -62,11 +69,13 @@ pageextension 50071 HISpageextension50071 extends "Req. Worksheet"
             field("HISTo-Do No."; Rec."KVSPSATo-Do No.")
             {
                 Description = 'KVS New';
+                ApplicationArea = All;
             }
 
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
                 Visible = false;
             }
         }

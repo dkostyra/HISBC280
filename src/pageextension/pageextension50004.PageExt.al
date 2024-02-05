@@ -2,7 +2,7 @@
 pageextension 50004 HISpageextension50004 extends "Chart of Accounts"
 {
     // #1..37
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -16,18 +16,19 @@ pageextension 50004 HISpageextension50004 extends "Chart of Accounts"
         {
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
+                ApplicationArea = All;
+                Caption = 'Effort Type Code';
                 Description = 'KVS New';
                 Visible = false;
-                Caption = 'Effort Type Code';
             }
             field("HISSearch Name"; Rec."Search Name")
             {
-                Description = 'KVS New';
+                ApplicationArea = All;
                 Caption = 'Search Name';
+                Description = 'KVS New';
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

@@ -14,10 +14,12 @@ pageextension 50099 HISpageextension50099 extends "Job Queue Category List"
             field(HISMonitoring; Rec.HISMonitoring)
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISSend Alert to E-Mail"; Rec."HISSend Alert to E-Mail")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
     }

@@ -2,7 +2,7 @@
 pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
 {
     // #1..47
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,7 +10,7 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-03  stw     600          Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -29,6 +29,7 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
         {
             field("HISPosting Description"; Rec."Posting Description")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -40,32 +41,39 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
                 Description = 'HIS';
                 field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                     Editable = false;
                 }
                 field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                     Editable = false;
                 }
                 field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
             }
@@ -74,48 +82,49 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
         {
             field("HISCreated by"; Rec."HISCreated by")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISCreated on"; Rec."HISCreated on")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISChanged by"; Rec."HISChanged by")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISChanged on"; Rec."HISChanged on")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
-            part(QueryPart; HISHitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
+            // part(QueryPart; HISHitlistByPart)
+            // {
+            //     Caption = 'DMS-Documents';
+            //     Description = 'ECM';
+            //     Visible = false;
+            // }
         }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // ToDo : ECM File Plan Integration, HitListByPart
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
 
-    var
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
 
-    var
-        _ECM_: Boolean;
+    // var
+    //     _ECM_: Boolean;
 
-        FilePlanActive: Boolean;
+    //     FilePlanActive: Boolean;
 
-        QueryActive: Boolean;
-
+    //     QueryActive: Boolean;
 
     //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
@@ -130,7 +139,6 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
@@ -153,7 +161,6 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -162,7 +169,6 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -190,9 +196,6 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
     */
     //end;
 
-    local procedure _HISFct_()
-    begin
-    end;
 
     local procedure SetVendorFilter()
     var
@@ -212,4 +215,3 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
 }
 
 #pragma implicitwith restore
-

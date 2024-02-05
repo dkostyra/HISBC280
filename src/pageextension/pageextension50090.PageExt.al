@@ -15,11 +15,13 @@ pageextension 50090 HISpageextension50090 extends "Requisition Lines"
             field("HISDirect Unit Cost"; Rec."Direct Unit Cost")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
 
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }

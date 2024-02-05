@@ -110,6 +110,18 @@ table 50046 "HISK-NAV Import PSP"
         {
             DataClassification = ToBeClassified;
         }
+        field(104; DecSort; Decimal)
+        {
+            DataClassification = ToBeClassified;
+        }
+        field(105; IntSortH1; Integer)
+        {
+            DataClassification = ToBeClassified;
+        }
+        field(106; IntSortH2; Integer)
+        {
+            DataClassification = ToBeClassified;
+        }
     }
 
     keys

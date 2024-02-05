@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50083 HISpageextension50083 extends "Vendor Bank Account List"
 {
     // #1..8
@@ -7,14 +8,16 @@ pageextension 50083 HISpageextension50083 extends "Vendor Bank Account List"
 
     //Unsupported feature: Code Insertion on "OnOpenPage".
 
-    //trigger OnOpenPage()
-    //begin
-    /*
-    FilterGroup(2);
-    SetRange("Vendor No.");
-    FilterGroup(0);
-    SetRange("Vendor No.",GetFilter("Vendor No."));
-    */
-    //end;
+    trigger OnOpenPage()
+    begin
+
+        Rec.FilterGroup(2);
+        Rec.SetRange("Vendor No.");
+        Rec.FilterGroup(0);
+        Rec.SetRange("Vendor No.", Rec.GetFilter("Vendor No."));
+
+    end;
 }
+
+#pragma implicitwith restore
 

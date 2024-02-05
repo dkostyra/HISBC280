@@ -16,10 +16,12 @@ pageextension 50080 HISpageextension50080 extends "General Posting Setup Card"
             field("HISRevaluation Inv. Adjmt. Acc."; Rec."HISRevaluation Inv. Adjmt. Acc.")
             {
                 Description = 'KVS New';
+                ApplicationArea = All;
             }
             field("HISPhys. Inventory Adjmt. Account"; Rec."HISPhys. Inventory Adjmt. Account")
             {
                 Description = 'KVS New';
+                ApplicationArea = All;
             }
         }
         addafter(Inventory)
@@ -32,10 +34,12 @@ pageextension 50080 HISpageextension50080 extends "General Posting Setup Card"
                 field("HISDirect Cost Capacity Account"; Rec."HISDirect Cost Capacity Account")
                 {
                     Description = 'KVS New';
+                    ApplicationArea = All;
                 }
                 field("HISOverhead Capacity Account"; Rec."HISOverhead Capacity Account")
                 {
                     Description = 'KVS New';
+                    ApplicationArea = All;
                 }
             }
         }

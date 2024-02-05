@@ -22,6 +22,7 @@ pageextension 50130 HISpageextension50130 extends "Responsibility Center List"
             {
                 Description = 'HIS';
                 Visible = false;
+                ApplicationArea = All;
             }
             // field("HISName 3"; "Name 3")
             // {
@@ -32,11 +33,13 @@ pageextension 50130 HISpageextension50130 extends "Responsibility Center List"
             {
                 Description = 'HIS';
                 Visible = false;
+                ApplicationArea = All;
             }
             field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 Description = 'HIS';
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }
@@ -53,6 +56,7 @@ pageextension 50130 HISpageextension50130 extends "Responsibility Center List"
                     Caption = 'Job Addition Rates';
                     Description = 'KVS New';
                     Image = LineDiscount;
+                    ApplicationArea = All;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
                     RunObject = Page "HISAddition Rates";

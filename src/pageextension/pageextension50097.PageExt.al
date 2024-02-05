@@ -15,6 +15,7 @@ pageextension 50097 HISpageextension50097 extends "Chart of Accounts (G/L)"
             {
                 Description = 'KVS New';
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }

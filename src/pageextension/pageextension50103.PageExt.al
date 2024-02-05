@@ -10,6 +10,7 @@ pageextension 50103 HISpageextension50103 extends "Posted Assembly Order"
             part("Assembly Spare Parts"; "HISPosted Assembly Spare Parts")
             {
                 Caption = 'Assembly Spare Parts';
+                ApplicationArea = All;
                 ShowFilter = false;
                 SubPageLink = "No." = FIELD("No.");
                 SubPageView = SORTING("No.", Type, "Line No.")
@@ -19,6 +20,7 @@ pageextension 50103 HISpageextension50103 extends "Posted Assembly Order"
             part("Assembly Package"; "HISPosted Assembly Packing")
             {
                 Caption = 'Assembly Package';
+                ApplicationArea = All;
                 ShowFilter = false;
                 SubPageLink = "No." = FIELD("No.");
                 SubPageView = SORTING("No.", Type, "Line No.")

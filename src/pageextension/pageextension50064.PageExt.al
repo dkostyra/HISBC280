@@ -14,9 +14,9 @@ pageextension 50064 HISpageextension50064 extends "Vendor Statistics"
     // HIS.DAKO--
     */
     //end;
-
-    local procedure _HISFct_()
+    trigger OnOpenPage()
     begin
+        SetVendorFilter();
     end;
 
     local procedure SetVendorFilter()

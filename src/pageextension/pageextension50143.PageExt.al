@@ -20,6 +20,7 @@ pageextension 50143 HISpageextension50143 extends "Posted Phys. Invt. Order List
             {
                 Description = 'HIS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
         }
     }

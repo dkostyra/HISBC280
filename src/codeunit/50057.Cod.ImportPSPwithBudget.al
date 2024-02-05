@@ -143,9 +143,9 @@ codeunit 50057 "HISImport PSP with Budget"
             PSPLine.Validate("Budget calculation", true);
         PSPLine.Validate("HISDiffer. Budget Calculation", WorkPackage."HISDiffer. Budget Calculation");
         if Job.Status = Job.Status::Quote then
-            PSPLine.Validate(Status, PSPLine.Status::Quote);
+            PSPLine.Validate(PSPStatus, PSPLine.PSPStatus::Quote);
         if Job.Status = Job.Status::Open then
-            PSPLine.Validate(Status, PSPLine.Status::Order);
+            PSPLine.Validate(PSPStatus, PSPLine.PSPStatus::Open);
         if PSPLine."Unit of Measure Code" = 'STD' then
             PSPLine.Validate(Quantity, Round(PSPLine.Quantity, 1));
         PSPLine.Indentation := CurrLevel + 1;

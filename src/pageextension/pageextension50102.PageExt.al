@@ -15,6 +15,7 @@ pageextension 50102 HISpageextension50102 extends "Assembly Orders"
             {
                 Description = 'HIS New';
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }

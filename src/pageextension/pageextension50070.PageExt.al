@@ -11,6 +11,7 @@ pageextension 50070 HISpageextension50070 extends "Recurring General Journal"
         {
             field("HISExternal Document No."; Rec."External Document No.")
             {
+                ApplicationArea = All;
             }
         }
     }

@@ -2,7 +2,7 @@
 pageextension 50039 HISpageextension50039 extends "Job Ledger Entries"
 {
     // #1..17
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,7 +18,7 @@ pageextension 50039 HISpageextension50039 extends "Job Ledger Entries"
     //                                       - 50505 Interest Overhead (LCY) (Decimal)
     //                                       - 50510 Total Cost with Overhead (LCY) (Decimal)
     //                         Adhoc        Job Account No., Gen. Bus. / Gen. Prod. Posting Group Editable No
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSTECHNIK GmbH
     // ---------------------------------------------------------------
@@ -41,6 +41,7 @@ pageextension 50039 HISpageextension50039 extends "Job Ledger Entries"
         {
             field("HISJob Account No."; Rec."KVSPSAJob Account No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -48,6 +49,7 @@ pageextension 50039 HISpageextension50039 extends "Job Ledger Entries"
         {
             field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -55,30 +57,37 @@ pageextension 50039 HISpageextension50039 extends "Job Ledger Entries"
         {
             field("HISOverhead Level 1 (LCY)"; Rec."HISOverhead Level 1 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISOverhead Level 2 (LCY)"; Rec."HISOverhead Level 2 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISAdministrationOverhead(LCY)"; Rec."HISAdministrationOverhead(LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISSales Overhead (LCY)"; Rec."HISSales Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISRisk Overhead (LCY)"; Rec."HISRisk Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISInterest Overhead (LCY)"; Rec."HISInterest Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISTotalCostwithOverhead (LCY)"; Rec."HISTotalCostwithOverhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -86,6 +95,7 @@ pageextension 50039 HISpageextension50039 extends "Job Ledger Entries"
         {
             field("HISPrice Source Document No."; Rec."HISPrice Source Document No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -96,6 +106,7 @@ pageextension 50039 HISpageextension50039 extends "Job Ledger Entries"
         {
             action("HISRecord Count")
             {
+                ApplicationArea = All;
                 Caption = 'Record Count';
                 Image = Questionaire;
 
@@ -111,4 +122,3 @@ pageextension 50039 HISpageextension50039 extends "Job Ledger Entries"
 }
 
 #pragma implicitwith restore
-

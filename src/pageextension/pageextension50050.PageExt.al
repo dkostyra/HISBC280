@@ -2,7 +2,7 @@
 pageextension 50050 HISpageextension50050 extends "Posted Sales Invoice Subform"
 {
     // #1..66
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -17,17 +17,20 @@ pageextension 50050 HISpageextension50050 extends "Posted Sales Invoice Subform"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
             }
 
             field("HISOrder No."; Rec."Order No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
                 Editable = false;
-                TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+                TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
                 Visible = false;
             }
             field("HISOrder Line No."; Rec."Order Line No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
                 Editable = false;
                 Visible = false;
@@ -37,10 +40,12 @@ pageextension 50050 HISpageextension50050 extends "Posted Sales Invoice Subform"
         {
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -51,6 +56,7 @@ pageextension 50050 HISpageextension50050 extends "Posted Sales Invoice Subform"
         {
             action(HIS_OpenLinkedOrder)
             {
+                ApplicationArea = All;
                 Caption = 'Open Order';
                 Description = 'HIS NEw';
                 Image = "Order";
@@ -62,15 +68,14 @@ pageextension 50050 HISpageextension50050 extends "Posted Sales Invoice Subform"
                 begin
                     //dako++
                     if PurchaseHeaderLoc.Get(PurchaseHeaderLoc."Document Type"::Order, Rec."Order No.") then
-                        PAGE.RunModal(PAGE::"Purchase Order", PurchaseHeaderLoc)
+                        Page.RunModal(Page::"Purchase Order", PurchaseHeaderLoc)
                     else begin
-                        PurchaseHeaderArchiveLoc.Reset;
+                        PurchaseHeaderArchiveLoc.Reset();
                         PurchaseHeaderArchiveLoc.SetRange("Document Type", PurchaseHeaderArchiveLoc."Document Type"::Order);
                         PurchaseHeaderArchiveLoc.SetRange("No.", Rec."Order No.");
                         // Multiple Version No. / Occurrences can exist!
-                        if PurchaseHeaderArchiveLoc.FindLast then begin
-                            PAGE.RunModal(PAGE::"Purchase Order Archive", PurchaseHeaderArchiveLoc);
-                        end;
+                        if PurchaseHeaderArchiveLoc.FindLast() then
+                            Page.RunModal(Page::"Purchase Order Archive", PurchaseHeaderArchiveLoc);
                     end;
                     //dako--
                 end;
@@ -80,4 +85,3 @@ pageextension 50050 HISpageextension50050 extends "Posted Sales Invoice Subform"
 }
 
 #pragma implicitwith restore
-

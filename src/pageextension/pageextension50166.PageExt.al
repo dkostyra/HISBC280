@@ -15,6 +15,7 @@ pageextension 50166 HISpageextension50166 extends "Firm Planned Prod. Orders"
             {
                 Description = 'HIS New';
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }

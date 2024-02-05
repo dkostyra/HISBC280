@@ -16,12 +16,15 @@ pageextension 50120 HISpageextension50120 extends "Employee List"
         {
             field(HISAddress; Rec.Address)
             {
+                ApplicationArea = All;
             }
             field(HISCity; Rec.City)
             {
+                ApplicationArea = All;
             }
             field(HISGender; Rec.Gender)
             {
+                ApplicationArea = All;
             }
         }
         addafter("E-Mail")
@@ -40,6 +43,7 @@ pageextension 50120 HISpageextension50120 extends "Employee List"
             {
                 Caption = 'Record Count';
                 Image = Questionaire;
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var

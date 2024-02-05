@@ -2,7 +2,7 @@
 pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
 {
     // #1..125
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -26,6 +26,7 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         {
             field("HISNo. 2"; Rec."HISNo. 2")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -33,6 +34,7 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         {
             field("HISVendor Item No."; Rec."Vendor Item No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
             }
@@ -41,25 +43,28 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Qty. Assigned")
         {
             field("HISOrder Line Relationship"; Rec."HISOrder Line Relationship")
             {
+                ApplicationArea = All;
                 AssistEdit = false;
                 BlankZero = true;
                 Description = 'HIS New';
                 DrillDown = false;
                 Editable = false;
                 Lookup = true;
-                LookupPageID = "HISPurchase Line Relationships";
+                LookupPageId = "HISPurchase Line Relationships";
             }
         }
         addafter("Job Line Disc. Amount (LCY)")
         {
             field("HISJob Purchase w. Inventory"; Rec.KVSPSAJobPurchWInventory)
             {
+                ApplicationArea = All;
                 Description = 'HIS Visible TRUE';
                 Visible = true;
             }
@@ -68,6 +73,7 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         {
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -75,39 +81,43 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         {
             field("HISReceipt not later than"; Rec."HISReceipt not later than")
             {
+                ApplicationArea = All;
             }
         }
         addafter(ShortcutDimCode8)
         {
             field("HISGen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
                 Visible = false;
             }
             field("HISPurch. Account"; Rec."HISPurch. Account")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
             }
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
     }
     actions
     {
-
-
         //Unsupported feature: Code Modification on "SetDefaultKey(Action 5487188).OnAction".
 
         //trigger OnAction()
@@ -127,7 +137,6 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on "Event(Action 5).OnAction".
 
         //trigger OnAction()
@@ -144,7 +153,6 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByEvent);
         */
         //end;
-
 
         //Unsupported feature: Code Modification on "Period(Action 1902027204).OnAction".
 
@@ -163,7 +171,6 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on "Variant(Action 1901633104).OnAction".
 
         //trigger OnAction()
@@ -180,7 +187,6 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByVariant);
         */
         //end;
-
 
         //Unsupported feature: Code Modification on "Location(Action 1902479904).OnAction".
 
@@ -199,7 +205,6 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""BOM Level"(Action 3).OnAction".
 
         //trigger OnAction()
@@ -216,7 +221,6 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByBOM);
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Order C&onfirmations"(Action 5487189).OnAction".
 
@@ -239,7 +243,6 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion (VariableCollection) on "BlanketOrder(Action 29).OnAction".
 
         //trigger (Variable: lPurchaseHeader)()
@@ -248,7 +251,6 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         /*
         */
         //end;
-
 
         //Unsupported feature: Code Modification on "BlanketOrder(Action 29).OnAction".
 
@@ -280,6 +282,7 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
         {
             action("HISEquipment Card")
             {
+                ApplicationArea = All;
                 Caption = 'Equipment Card';
                 Description = 'HIS New';
                 Image = MaintenanceRegistrations;
@@ -295,6 +298,7 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
             }
             action("HISEquipment Group")
             {
+                ApplicationArea = All;
                 Caption = 'Equipment Group';
                 Image = MaintenanceRegistrations;
 
@@ -305,19 +309,12 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
                     // HIS410.DAKO++
                     pEqAss.LookupMode(true);
                     pEqAss.SetSourceDocument(0, Rec."Document No.");
-                    pEqAss.RunModal;
+                    pEqAss.RunModal();
                     // HIS410.DAKO--
                 end;
             }
         }
     }
-
-    var
-        lPurchaseHeader: Record "Purchase Header";
-
-    var
-        ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
-
 
     //Unsupported feature: Code Insertion (VariableCollection) on "OnNewRecord".
 
@@ -330,10 +327,7 @@ pageextension 50031 HISpageextension50031 extends "Purchase Order Subform"
 
     //Unsupported feature: Property Modification (Name) on "OnAfterValidateShortcutDimCode(PROCEDURE 27).PurchaseLine(Parameter 1000)".
 
-
     //Unsupported feature: Property Modification (Name) on "OnAfterValidateShortcutDimCode(PROCEDURE 27).ShortcutDimCode(Parameter 1001)".
-
 }
 
 #pragma implicitwith restore
-

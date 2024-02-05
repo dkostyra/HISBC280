@@ -2,7 +2,7 @@
 pageextension 50047 HISpageextension50047 extends "User Setup"
 {
     // #1..25
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -20,7 +20,7 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
     //                         922          new field:
     //                                      - 50602 Set Job Status to Completed (Boolean)
     //                         1306         New Field "Update Prices in Entries"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -42,6 +42,7 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
         {
             field("HISUser Full Name"; Rec."HISUser Full Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
                 DrillDown = false;
             }
@@ -50,14 +51,17 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
         {
             field("HISAllow Purch. Order Release"; Rec."HISAllow Purch. Order Release")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
             }
             field("HISAllow Purch. Invoice Release"; Rec."HISAllow Purch. Invoice Release")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISAllow aWF To-Do deletion"; Rec."HISAllow aWF To-Do deletion")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -65,75 +69,91 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
         {
             field("HISResponsibility Center Filter"; Rec."HISResponsibility Center Filter")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Time Sheet Admin.")
         {
             field("HISCost Center Filter ZDE"; Rec."HISCost Center Filter ZDE")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
 
             field("HISAllow Job Status Change"; Rec."HISAllow Job Status Change")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISAllow Job Posting Quote Change"; Rec."HISAllow Job Posting Quote Change")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISSAP Interface Administrator"; Rec."HISSAP Interface Administrator")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISAllow Sales Posting wo Job No."; Rec."HISAllow Sales Posting wo Job No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISAllow Purch Posting wo Job No."; Rec."HISAllow Purch Posting wo Job No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISAllow Equipment License"; Rec."HISAllow Equipment License")
             {
+                ApplicationArea = All;
             }
             field("HISAllow Equipment OccSafety"; Rec."HISAllow Equipment OccSafety")
             {
+                ApplicationArea = All;
             }
             field("HISEquipment Admin"; Rec."HISEquipment Admin")
             {
+                ApplicationArea = All;
             }
             field("HISCompliance Officer"; Rec."HISCompliance Officer")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISCompany Location Code"; Rec."HISCompany Location Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISEdit Job Closing"; Rec."HISEdit Job Closing")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISEdit Job Sales Correction"; Rec."HISEdit Job Sales Correction")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISSet Job Status to Completed"; Rec."HISSet Job Status to Completed")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUpdate Prices In Entries"; Rec."HISUpdate Prices In Entries")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
             field("HISAll Vendors visible"; Rec."HISAll Vendors visible")
             {
+                ApplicationArea = All;
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

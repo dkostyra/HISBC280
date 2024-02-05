@@ -21,11 +21,13 @@ pageextension 50142 HISpageextension50142 extends "Posted Phys. Invt. Order"
             {
                 Description = 'HIS New';
                 Visible = false;
+                ApplicationArea = All;
             }
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
         }
     }

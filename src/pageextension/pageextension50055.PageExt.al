@@ -2,7 +2,7 @@
 pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
 {
     // #1..68
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,7 +10,7 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -35,6 +35,7 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         {
             field("HISOrder Date"; Rec."Order Date")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
@@ -43,6 +44,7 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         {
             field("HISOPP Invoice Entrance Date"; Rec."OPP Invoice Entrance Date")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
@@ -51,12 +53,14 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         {
             field("HISOrder No. Calculated"; Rec."HISOrder No. Calculated")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Vendor Order No.")
         {
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
@@ -65,6 +69,7 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         {
             field("HISCampaign No."; Rec."Campaign No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
@@ -77,32 +82,39 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
                 Description = 'HIS';
                 field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                     Editable = false;
                 }
                 field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                     Editable = false;
                 }
                 field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
             }
@@ -111,11 +123,13 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         {
             field("HISOPP Payment Bank Code"; Rec."OPP Payment Bank Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
             field("HISOPP Mandate ID"; Rec."OPP Mandate ID")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
@@ -124,51 +138,61 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         {
             field("HISPrices Including VAT"; Rec."Prices Including VAT")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
                 Editable = false;
             }
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
             field("HISPosting Description"; Rec."Posting Description")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
             field("HISOrigin E-Mail Date"; Rec."HISOrigin E-Mail Date")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Importance = Additional;
             }
             field("HISOrigin E-Mail Subject"; Rec."HISOrigin E-Mail Subject")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Importance = Additional;
             }
             field("HISTransaction Type"; Rec."Transaction Type")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
                 Editable = false;
             }
             field("HISTransaction Specification"; Rec."Transaction Specification")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
             field("HISTransport Method"; Rec."Transport Method")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
                 Editable = false;
             }
             field("HISEntry Point"; Rec."Entry Point")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
                 Editable = false;
             }
             field(HISArea; Rec."Area")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
                 Editable = false;
             }
@@ -197,6 +221,7 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
         {
             action("HISNew Audit")
             {
+                ApplicationArea = All;
                 Caption = 'New Audit';
                 Description = 'HIS New';
                 Image = Answers;
@@ -214,47 +239,36 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
             }
             action(HISEquipment)
             {
+                ApplicationArea = All;
                 Caption = 'Equipment';
                 Image = MaintenanceRegistrations;
 
                 trigger OnAction()
                 var
                     irEq: Record HISEquipment;
-                    ifEq: Page "HISEquipment List";
                     irPurchLine: Record "Purch. Inv. Line";
+                    ifEq: Page "HISEquipment List";
                 begin
                     // HIS390.DAKO++
                     irPurchLine.SetRange("Document No.", Rec."No.");
-                    if irPurchLine.FindSet then
+                    if irPurchLine.FindSet() then
                         repeat
                             irEq.SetRange("Posted Purchase Invoice No.", irPurchLine."Document No.");
                             irEq.SetRange("Posted Purch. Invoice Line No.", irPurchLine."Line No.");
-                            if irEq.FindSet then
+                            if irEq.FindSet() then
                                 repeat
                                     irEq.Mark(true);
-                                until irEq.Next = 0;
-                        until irPurchLine.Next = 0;
+                                until irEq.Next() = 0;
+                        until irPurchLine.Next() = 0;
                     irEq.SetRange("Order Line No.");
                     irEq.MarkedOnly(true);
                     ifEq.SetTableView(irEq);
-                    ifEq.RunModal;
+                    ifEq.RunModal();
                     // HIS390.DAKO--
                 end;
             }
         }
     }
-
-    var
-        _ECMLoc_: Boolean;
-    //ECMManagementLoc: Codeunit "ECM Management";
-
-    var
-        _ECM_: Boolean;
-
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
-
 
     //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
@@ -269,7 +283,6 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
@@ -292,7 +305,6 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -301,7 +313,6 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -340,13 +351,13 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -356,4 +367,3 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
 }
 
 #pragma implicitwith restore
-

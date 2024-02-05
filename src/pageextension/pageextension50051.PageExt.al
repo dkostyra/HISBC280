@@ -25,6 +25,7 @@ pageextension 50051 HISpageextension50051 extends "Posted Sales Credit Memo"
         {
             field("HISCompany Location Code"; Rec."HISCompany Location Code")
             {
+                ApplicationArea = All;
             }
         }
         // addafter("Shipping and Billing")

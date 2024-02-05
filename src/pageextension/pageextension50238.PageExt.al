@@ -162,13 +162,13 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
                 Description = 'KVS New';
             }
         }
-        addfirst(factboxes)
-        {
-            part(Control50009; "HISHR Cockpit FactBox")
-            {
-                SubPageLink = "Employee No." = FIELD("Employee No.");
-            }
-        }
+        // addfirst(factboxes)
+        // {
+        //     part(Control50009; "HISHR Cockpit FactBox")
+        //     {
+        //         SubPageLink = "Employee No." = FIELD("Employee No.");
+        //     }
+        // }
     }
     actions
     {

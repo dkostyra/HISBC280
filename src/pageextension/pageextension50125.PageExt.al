@@ -2,7 +2,7 @@
 pageextension 50125 HISpageextension50125 extends "Insurance Card"
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -18,7 +18,7 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
     //                                              - 50006Necessary Messages
     //                                              - 50007Responsible Resource No.
     //                                              - 50008  Insurance Vendor Name
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // ---------------------------------------------------------------
@@ -28,8 +28,6 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
     // 000 2022-07-14  MFE               Merged from NAV2016
     layout
     {
-
-
         //Unsupported feature: Code Insertion on ""Insurance Vendor No."(Control 8)".
 
         //trigger OnValidate()
@@ -45,36 +43,41 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
         {
             field("HISInsurance Vendor Name"; Rec."HISInsurance Vendor Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             field("HISInsurance Broker Contact No."; Rec."HISInsurance Broker Contact No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
 
                 trigger OnValidate()
                 begin
                     // HIS370.DAKO++
-                    CurrPage.Update;
+                    CurrPage.Update();
                     // HIS370.DAKO--
                 end;
             }
             field("HISInsurance Broker Name"; Rec."HISInsurance Broker Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             field(HISPolicyholder; Rec.HISPolicyholder)
             {
+                ApplicationArea = All;
                 Description = 'HIS';
 
                 trigger OnValidate()
                 begin
                     // HIS370.DAKO++
-                    CurrPage.Update;
+                    CurrPage.Update();
                     // HIS370.DAKO--
                 end;
             }
             field("HISPolicyholder Name"; Rec."HISPolicyholder Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
         }
@@ -82,10 +85,12 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
         {
             field("HISPeriod of Notice"; Rec."HISPeriod of Notice")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             field(HISStatus; Rec.HISStatus)
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             group(HISDetails)
@@ -97,10 +102,12 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
         {
             field("HISTransaction No. Broker"; Rec."HISTransaction No. Broker")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             field("HISNecessary Messages"; Rec."HISNecessary Messages")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
         }
@@ -108,29 +115,35 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
         {
             field("HISScope of Coverage Code"; Rec."HISScope of Coverage Code")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Last Date Modified")
         {
             field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             field("HISTime of Message"; Rec."HISTime of Message")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
                 Visible = false;
             }
             field("HISTime of Message Text"; Rec."HISTime of Message Text")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             field("HISScope of Coverage Description"; Rec."HISScope of Coverage Description")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
                 Importance = Additional;
                 MultiLine = true;
@@ -140,57 +153,53 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
         {
             part(Control50017; "HISInsurance Scope of Cov. Sub")
             {
-                SubPageLink = Code = FIELD("No.");
-                SubPageView = SORTING(Code, "Line No.");
+                ApplicationArea = All;
+                SubPageLink = Code = field("No.");
+                SubPageView = sorting(Code, "Line No.");
             }
             part(Control50018; "HISInsurance Text")
             {
-                SubPageLink = Code = FIELD("No.");
-                SubPageView = SORTING("Table No.", Code, "Line No.")
-                              WHERE("Table No." = CONST(50039));
+                ApplicationArea = All;
+                SubPageLink = Code = field("No.");
+                SubPageView = sorting("Table No.", Code, "Line No.")
+                              where("Table No." = const(50039));
             }
         }
-        addfirst(FactBoxes)
+        addfirst(factboxes)
         {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'KVS Visible TRUE';
-                Visible = FilePlanActive;
-            }
+            // ToDo : ECM File Plan Integration
+            // part(FilePlan; HISFilePlan)
+            // {
+            //     Caption = 'File Plan';
+            //     Description = 'KVS Visible TRUE';
+            //     Visible = FilePlanActive;
+            // }
         }
         addafter(Control1905767507)
         {
             part(Control50024; "Vendor Details FactBox")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
-                SubPageLink = "No." = FIELD("Insurance Vendor No.");
+                SubPageLink = "No." = field("Insurance Vendor No.");
                 Visible = false;
             }
             part(Control50023; "Vendor Statistics FactBox")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
-                SubPageLink = "No." = FIELD("Insurance Vendor No.");
+                SubPageLink = "No." = field("Insurance Vendor No.");
                 Visible = true;
             }
             part(Control50022; "Vendor Hist. Buy-from FactBox")
             {
+                ApplicationArea = All;
                 Description = 'v';
-                SubPageLink = "No." = FIELD("Insurance Vendor No.");
+                SubPageLink = "No." = field("Insurance Vendor No.");
                 Visible = true;
             }
         }
     }
-
-    var
-        _ECM_: Boolean;
-        GeneralLib: Codeunit "HISECM Management";
-        ECMBridge: Codeunit HISECMBridge;
-
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
-
 
     //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
@@ -203,7 +212,6 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
     // Stop KVS001
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
@@ -222,7 +230,6 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnOpenPage".
 
     //trigger OnOpenPage()
@@ -236,4 +243,3 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
 }
 
 #pragma implicitwith restore
-

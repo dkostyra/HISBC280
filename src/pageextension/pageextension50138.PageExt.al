@@ -20,6 +20,7 @@ pageextension 50138 HISpageextension50138 extends "Physical Inventory Order"
             field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
 
                 trigger OnValidate()
                 begin
@@ -32,6 +33,7 @@ pageextension 50138 HISpageextension50138 extends "Physical Inventory Order"
             {
                 Description = 'HIS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
         }
     }

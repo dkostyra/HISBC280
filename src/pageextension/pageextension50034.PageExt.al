@@ -14,6 +14,7 @@ pageextension 50034 HISpageextension50034 extends "Resource Groups"
             {
                 Description = 'KVS New';
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }

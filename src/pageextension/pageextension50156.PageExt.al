@@ -15,6 +15,7 @@ pageextension 50156 HISpageextension50156 extends "Item Planning FactBox"
             {
                 Caption = 'Bin Content';
                 Description = 'KVS New';
+                ApplicationArea = All;
             }
         }
     }
@@ -26,14 +27,14 @@ pageextension 50156 HISpageextension50156 extends "Item Planning FactBox"
 
     //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
-    //trigger OnAfterGetRecord()
-    //begin
-    /*
-    // START KVS001.stw
-    BinContentTxt := GetBinContent;
-    // STOP KVS00.stw
-    */
-    //end;
+    trigger OnAfterGetRecord()
+    begin
+
+        // START KVS001.stw
+        BinContentTxt := GetBinContent;
+        // STOP KVS00.stw
+
+    end;
 
     local procedure _KVSF_()
     begin

@@ -191,35 +191,33 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         // List of relevant Fields PSP Fields
         IntegerTMP.Reset;
         IntegerTMP.DeleteAll(false);
-        with Rec do begin
-            AddField(FieldNo(Type));
-            AddField(FieldNo("No."));
-            AddField(FieldNo(Quantity));
-            AddField(FieldNo("Direct Unit Cost (LCY)"));
-            AddField(FieldNo("Unit Cost (LCY)"));
-            AddField(FieldNo("Unit Price (LCY)"));
-            AddField(FieldNo("Manual Unit Price"));
-            AddField(FieldNo("Total Cost (LCY)"));
-            AddField(FieldNo("Total Price (LCY)"));
-            AddField(FieldNo("Invoicing Quantity"));
-            AddField(FieldNo("Manual Invoicing Quantity"));
-            AddField(FieldNo(KVSPSAInvoicUnitOfMeasureCode));
-            AddField(FieldNo("Unit of Measure Code"));
-            AddField(FieldNo("Line Discount %"));
-            AddField(FieldNo("Line Discount Amount (LCY)"));
-            AddField(FieldNo("Cost Factor"));
-            AddField(FieldNo(Status));
-            AddField(FieldNo("Unit Price (ICY)"));
-            AddField(FieldNo("Total Price (ICY)"));
-            AddField(FieldNo("Line Discount Amount (ICY)"));
-            AddField(FieldNo("HISPSP Overhead Level 1 (LCY)"));
-            AddField(FieldNo("HISPSP Overhead Level 2 (LCY)"));
-            AddField(FieldNo("HISPSPAdministration Oh. (LCY)"));
-            AddField(FieldNo("HISPSP Sales Overhead (LCY)"));
-            AddField(FieldNo("HISPSP Risk Overhead (LCY)"));
-            AddField(FieldNo("HISPSP Interest Overhead (LCY)"));
-            AddField(FieldNo("HISPSPTotalCost with Oh (LCY)"));
-        end;
+        AddField(Rec.FieldNo(Rec.Type));
+        AddField(Rec.FieldNo(Rec."No."));
+        AddField(Rec.FieldNo(Rec.Quantity));
+        AddField(Rec.FieldNo(Rec."Direct Unit Cost (LCY)"));
+        AddField(Rec.FieldNo(Rec."Unit Cost (LCY)"));
+        AddField(Rec.FieldNo(Rec."Unit Price (LCY)"));
+        AddField(Rec.FieldNo(Rec."Manual Unit Price"));
+        AddField(Rec.FieldNo(Rec."Total Cost (LCY)"));
+        AddField(Rec.FieldNo(Rec."Total Price (LCY)"));
+        AddField(Rec.FieldNo(Rec."Invoicing Quantity"));
+        AddField(Rec.FieldNo(Rec."Manual Invoicing Quantity"));
+        AddField(Rec.FieldNo(Rec.KVSPSAInvoicUnitOfMeasureCode));
+        AddField(Rec.FieldNo(Rec."Unit of Measure Code"));
+        AddField(Rec.FieldNo(Rec."Line Discount %"));
+        AddField(Rec.FieldNo(Rec."Line Discount Amount (LCY)"));
+        AddField(Rec.FieldNo(Rec."Cost Factor"));
+        AddField(Rec.FieldNo(Rec.PSPStatus));
+        AddField(Rec.FieldNo(Rec."Unit Price (ICY)"));
+        AddField(Rec.FieldNo(Rec."Total Price (ICY)"));
+        AddField(Rec.FieldNo(Rec."Line Discount Amount (ICY)"));
+        AddField(Rec.FieldNo(Rec."HISPSP Overhead Level 1 (LCY)"));
+        AddField(Rec.FieldNo(Rec."HISPSP Overhead Level 2 (LCY)"));
+        AddField(Rec.FieldNo(Rec."HISPSPAdministration Oh. (LCY)"));
+        AddField(Rec.FieldNo(Rec."HISPSP Sales Overhead (LCY)"));
+        AddField(Rec.FieldNo(Rec."HISPSP Risk Overhead (LCY)"));
+        AddField(Rec.FieldNo(Rec."HISPSP Interest Overhead (LCY)"));
+        AddField(Rec.FieldNo(Rec."HISPSPTotalCost with Oh (LCY)"));
 
         IntegerTMP.FindSet(false);
         repeat
@@ -310,52 +308,46 @@ codeunit 50502 "Job Status/Budget Modif. Check"
 
     local procedure ModificationIsNotAllowedBudgetEntry(var PSAJobBudgetEntryVar: Record "KVSPSA Job Budget Entry"): Boolean
     begin
-        with PSAJobBudgetEntryVar do begin
-            if IsTemporary then begin
-                exit(false);
-            end;
-            if "PSP Status" < "PSP Status"::Order then begin
-                exit(false);
-            end;
-
-            if not RecordMustBeChecked then begin
-                exit(false);
-            end;
-            exit(true);
+        if PSAJobBudgetEntryVar.IsTemporary then begin
+            exit(false);
         end;
+        if PSAJobBudgetEntryVar."PSP Status" < PSAJobBudgetEntryVar."PSP Status"::Open then begin
+            exit(false);
+        end;
+
+        if not RecordMustBeChecked then begin
+            exit(false);
+        end;
+        exit(true);
     end;
 
     local procedure ModificationIsNotAllowedPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Boolean
     begin
-        with PSAJobPSPLineVar do begin
-            if IsTemporary then begin
-                exit(false);
-            end;
-            if Status < Status::Order then begin
-                exit(false);
-            end;
-            if not RecordMustBeChecked then begin
-                exit(false);
-            end;
-            exit(true);
+        if PSAJobPSPLineVar.IsTemporary then begin
+            exit(false);
         end;
+        if PSAJobPSPLineVar.PSPStatus < PSAJobPSPLineVar.PSPStatus::Open then begin
+            exit(false);
+        end;
+        if not RecordMustBeChecked then begin
+            exit(false);
+        end;
+        exit(true);
     end;
 
     local procedure ModificationIsNotAllowedBudgetLine(var PSAJobBudgetLineVar: Record "KVSPSA Job Budget Line"): Boolean
     begin
-        with PSAJobBudgetLineVar do begin
-            if IsTemporary then begin
-                exit(false);
-            end;
-            CalcFields("PSP Line Status");
-            if "PSP Line Status" < "PSP Line Status"::Order then begin
-                exit(false);
-            end;
-            if not RecordMustBeChecked then begin
-                exit(false);
-            end;
-            exit(true);
+        if PSAJobBudgetLineVar.IsTemporary then begin
+            exit(false);
         end;
+        PSAJobBudgetLineVar.CalcFields(PSAJobBudgetLineVar."PSPLineStatus");
+        if PSAJobBudgetLineVar."PSPLineStatus" < "PSPLineStatus"::Order then begin
+            exit(false);
+        end;
+        if not RecordMustBeChecked then begin
+            exit(false);
+        end;
+        exit(true);
     end;
 
     local procedure RecordMustBeChecked(): Boolean
@@ -389,11 +381,9 @@ codeunit 50502 "Job Status/Budget Modif. Check"
 
     local procedure AddField(FieldNoPar: Integer)
     begin
-        with IntegerTMP do begin
-            Init;
-            Number := FieldNoPar;
-            Insert(false);
-        end;
+        IntegerTMP.Init;
+        IntegerTMP.Number := FieldNoPar;
+        IntegerTMP.Insert(false);
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Quantity (Base)', false, false)]
@@ -1020,10 +1010,10 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     internal procedure CheckUserPermissionBeforeValidateStatusInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         with Rec do begin
-            if CurrFieldNo <> FieldNo(Status) then begin
+            if CurrFieldNo <> FieldNo(PSPStatus) then begin
                 exit;
             end;
-            if Rec.Status = xRec.Status then begin
+            if Rec.PSPStatus = xRec.PSPStatus then begin
                 exit;
             end;
             if not RecordMustBeChecked then begin
@@ -1031,9 +1021,9 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             end;
 
             if ModificationIsNotAllowedPSPLine(Rec) or
-               (Rec.Status <> xRec.Status)
+               (Rec.PSPStatus <> xRec.PSPStatus)
             then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption(Status), Rec.GetLineNoAndUniquePos);
+                Error(C_KVS_PSPLineFieldError, FieldCaption(PSPStatus), Rec.GetLineNoAndUniquePos);
             end;
         end;
     end;

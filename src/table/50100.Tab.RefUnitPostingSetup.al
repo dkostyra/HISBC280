@@ -19,7 +19,7 @@ table 50100 "HISRef. Unit Posting Setup"
             Caption = 'Reference Unit Code';
             DataClassification = CustomerContent;
             NotBlank = true;
-            TableRelation = "Reference Unit";
+            TableRelation = KVSPSAResGroupUnitOfMeasure;
         }
         field(2; "Starting Date"; Date)
         {
@@ -48,13 +48,13 @@ table 50100 "HISRef. Unit Posting Setup"
         {
             Caption = 'Proj. Acc. Direct Cost';
             DataClassification = CustomerContent;
-            TableRelation = "Project Account";
+            TableRelation = "KVSPSAJob Account";
         }
         field(7; "Proj. Acc. Overhead Cost"; Code[20])
         {
             Caption = 'Proj. Acc. Overhead Cost';
             DataClassification = CustomerContent;
-            TableRelation = "Project Account";
+            TableRelation = "KVSPSAJob Account";
         }
         field(8; "Car Share"; Decimal)
         {
@@ -68,7 +68,7 @@ table 50100 "HISRef. Unit Posting Setup"
         {
             Caption = 'Proj. Acc. Car Share';
             DataClassification = CustomerContent;
-            TableRelation = "Project Account";
+            TableRelation = "KVSPSAJob Account";
         }
         field(10; "Cost Type Direct Cost"; Option)
         {
@@ -172,40 +172,41 @@ table 50100 "HISRef. Unit Posting Setup"
     var
         Msg_NoInputNec: Label 'This input is not necessary.';
 
-    internal procedure GetRefUnitPostingSetup(RefUnitCode: Code[10]; StartingDate: Date; ResGr: Code[20]; Dim1Code: Code[20]; Dim2Code: Code[20]; var RefUnitPostingSetup: Record "HISRef. Unit Posting Setup"): Boolean
-    var
-        GLSetup: Record "General Ledger Setup";
-        ProjAccSetup: Record KVSPSAJobAccountSetupNew;
-        DimValue: Record "Dimension Value";
-        RespCenterDim1: Record "Cost Acc. Default Dimension";
-        RespCenterDim2: Record "Cost Acc. Default Dimension";
-    begin
-        GLSetup.Get;
-        ProjAccSetup.Get;
-        ProjAccSetup.TestField("HISDim. Code Responsibility Cent.");
+    // internal procedure GetRefUnitPostingSetup(RefUnitCode: Code[10]; StartingDate: Date; ResGr: Code[20]; Dim1Code: Code[20]; Dim2Code: Code[20]; var RefUnitPostingSetup: Record "HISRef. Unit Posting Setup"): Boolean
+    // var
+    //     GLSetup: Record "General Ledger Setup";
+    //     ProjAccSetup: Record KVSPSAJobAccountSetupNew;
+    //     DimValue: Record "Dimension Value";
+    //     // ToDo : Cost Account Default Dimension
+    //     //RespCenterDim1: Record "Cost Acc. Default Dimension";
+    //     //RespCenterDim2: Record "Cost Acc. Default Dimension";
+    // begin
+    //     GLSetup.Get;
+    //     ProjAccSetup.Get;
+    //     ProjAccSetup.TestField("HISDim. Code Responsibility Cent.");
 
-        RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Reference Unit Code", RefUnitCode);
-        RefUnitPostingSetup.SetFilter(RefUnitPostingSetup."Starting Date", '<=%1', StartingDate);
-        RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Resource Group No.", ResGr);
+    //     RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Reference Unit Code", RefUnitCode);
+    //     RefUnitPostingSetup.SetFilter(RefUnitPostingSetup."Starting Date", '<=%1', StartingDate);
+    //     RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Resource Group No.", ResGr);
 
-        RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Resp. Center identical", false);
-        if RespCenterDim1.Get(GLSetup."Global Dimension 1 Code", Dim1Code, ProjAccSetup."HISDim. Code Responsibility Cent.") then begin
-            if RespCenterDim2.Get(GLSetup."Global Dimension 2 Code", Dim2Code, ProjAccSetup."HISDim. Code Responsibility Cent.") then begin
-                if RespCenterDim1."Dimension Value Code" = RespCenterDim2."Dimension Value Code" then
-                    RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Resp. Center identical", true);
-            end;
-        end;
+    //     RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Resp. Center identical", false);
+    //     if RespCenterDim1.Get(GLSetup."Global Dimension 1 Code", Dim1Code, ProjAccSetup."HISDim. Code Responsibility Cent.") then begin
+    //         if RespCenterDim2.Get(GLSetup."Global Dimension 2 Code", Dim2Code, ProjAccSetup."HISDim. Code Responsibility Cent.") then begin
+    //             if RespCenterDim1."Dimension Value Code" = RespCenterDim2."Dimension Value Code" then
+    //                 RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Resp. Center identical", true);
+    //         end;
+    //     end;
 
-        RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Admin. Project Code", false);
-        if DimValue.Get(GLSetup."Global Dimension 2 Code", Dim2Code) then begin
-            if DimValue."HISAdmin. Project Code" then
-                RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Admin. Project Code", true);
-        end;
+    //     RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Admin. Project Code", false);
+    //     if DimValue.Get(GLSetup."Global Dimension 2 Code", Dim2Code) then begin
+    //         if DimValue."HISAdmin. Project Code" then
+    //             RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Admin. Project Code", true);
+    //     end;
 
-        if RefUnitPostingSetup.FindLast then
-            exit(true);
-        exit(false);
+    //     if RefUnitPostingSetup.FindLast then
+    //         exit(true);
+    //     exit(false);
 
-    end;
+    // end;
 }
 

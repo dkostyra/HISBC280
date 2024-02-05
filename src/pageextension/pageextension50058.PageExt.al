@@ -17,10 +17,12 @@ pageextension 50058 HISpageextension50058 extends "Posted Purch. Cr. Memo Subfor
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
     }

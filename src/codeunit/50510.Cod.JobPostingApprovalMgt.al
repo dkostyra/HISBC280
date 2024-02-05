@@ -121,7 +121,7 @@ codeunit 50510 "HISJob Posting Approval Mgt."
         C_JobIsDeactivatedMsg: Label 'For Job %1 a deactivation was already posted.';
     begin
         JobLoc.Get(JobNoPar);
-        if not JobLoc."Deactivated with Cl. Invoice" then begin
+        if not JobLoc."HISDeactivated with Cl Invoice" then begin
             exit;
         end;
 

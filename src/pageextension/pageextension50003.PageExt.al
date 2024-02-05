@@ -2,7 +2,7 @@
 pageextension 50003 HISpageextension50003 extends "Salespersons/Purchasers"
 {
     // #1..27
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -17,15 +17,16 @@ pageextension 50003 HISpageextension50003 extends "Salespersons/Purchasers"
         {
             field("HISE-Mail"; Rec."E-Mail")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field(HISBlocked; Rec.Blocked)
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
     }
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -48,4 +49,3 @@ pageextension 50003 HISpageextension50003 extends "Salespersons/Purchasers"
 }
 
 #pragma implicitwith restore
-

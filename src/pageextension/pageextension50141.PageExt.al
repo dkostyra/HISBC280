@@ -15,17 +15,20 @@ pageextension 50141 HISpageextension50141 extends "Phys. Inventory Recording Lis
         {
             Description = 'HIS Visble FALSE';
             Visible = false;
+            ApplicationArea = All;
         }
         modify("Person Recorded")
         {
             Description = 'HIS Visible FALSE';
             Visible = false;
+            ApplicationArea = All;
         }
         addafter(Description)
         {
             field("HISLocation Code"; Rec."Location Code")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
         addafter("Person Recorded")
@@ -34,11 +37,13 @@ pageextension 50141 HISpageextension50141 extends "Phys. Inventory Recording Lis
             {
                 Description = 'HIS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
             field("HISRecording Resource Name"; Rec."HISRecording Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
         }
     }

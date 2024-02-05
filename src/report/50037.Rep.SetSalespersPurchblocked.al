@@ -65,6 +65,7 @@ report 50037 "Set Salespers./Purch. blocked"
     var
         RecRef: RecordRef;
         RecordLink: Record "Record Link";
+        OStr: OutStream;
     begin
         RecRef.GetTable(pSalespers);
         RecordLink.Init;
@@ -76,43 +77,50 @@ report 50037 "Set Salespers./Purch. blocked"
         RecordLink."User ID" := UserId;
         RecordLink.Company := CompanyName;
         RecordLink.Notify := true;
-        SetText(BlockedForLeavingDateTxt, RecordLink);
+        RecordLink.Note.CreateOutStream(OStr);
+        //SetText(BlockedForLeavingDateTxt, RecordLink);
+        Ostr.WriteText(BlockedForLeavingDateTxt);
         RecordLink.Insert;
     end;
 
-    local procedure SetText(NoteText: Text; var RecordLink: Record "Record Link")
-    var
-        OStr: OutStream;
-        s: Text;
-        lf: Text;
-        c1: Char;
-        c2: Char;
-        x: Integer;
-        y: Integer;
-        i: Integer;
-        SystemUTF8Encoder: DotNet UTF8Encoding;
-        SystemByteArray: DotNet Array;
-    begin
+    // local procedure SetText(NoteText: Text; var RecordLink: Record "Record Link")
+    // var
+    //     OStr: OutStream;
+    //     s: Text;
+    //     lf: Text;
+    //     c1: Char;
+    //     c2: Char;
+    //     x: Integer;
+    //     y: Integer;
+    //     i: Integer;
+    //     // SystemUTF8Encoder: DotNet UTF8Encoding;
+    //     // SystemByteArray: DotNet Array;
+    //      SystemUTF8Encoder: Codeunit Encoding;
+    //      SystemByteArray: Codeunit DotNet_Array;
 
-        s := NoteText;
-        SystemUTF8Encoder := SystemUTF8Encoder.UTF8Encoding;
-        SystemByteArray := SystemUTF8Encoder.GetBytes(s);
-        RecordLink.Note.CreateOutStream(OStr);
-        x := SystemByteArray.Length div 128;
-        if x > 1 then
-            y := SystemByteArray.Length - 128 * (x - 1)
-        else
-            y := SystemByteArray.Length;
-        c1 := y;
-        OStr.Write(c1);
-        if x > 0 then begin
-            c2 := x;
-            OStr.Write(c2);
-        end;
-        for i := 0 to SystemByteArray.Length - 1 do begin
-            c1 := SystemByteArray.GetValue(i);
-            OStr.Write(c1);
-        end;
-    end;
+    // begin
+
+    //     s := NoteText;
+    //     //SystemUTF8Encoder := SystemUTF8Encoder.UTF8Encoding;
+    //     //SystemByteArray := SystemUTF8Encoder.GetBytes(s);
+    //     SystemUTF8Encoder.Convert(8,16,s);
+    //     SystemByteArray.StringArray();;
+    //     RecordLink.Note.CreateOutStream(OStr);
+    //     x := SystemByteArray.Length div 128;
+    //     if x > 1 then
+    //         y := SystemByteArray.Length - 128 * (x - 1)
+    //     else
+    //         y := SystemByteArray.Length;
+    //     c1 := y;
+    //     OStr.Write(c1);
+    //     if x > 0 then begin
+    //         c2 := x;
+    //         OStr.Write(c2);
+    //     end;
+    //     for i := 0 to SystemByteArray.Length - 1 do begin
+    //         c1 := SystemByteArray.GetValue(i);
+    //         OStr.Write(c1);
+    //     end;
+    // end;
 }
 

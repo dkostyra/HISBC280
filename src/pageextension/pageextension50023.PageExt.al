@@ -2,7 +2,7 @@
 pageextension 50023 HISpageextension50023 extends "Sales Credit Memo"
 {
     // #1..91
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,14 +10,14 @@ pageextension 50023 HISpageextension50023 extends "Sales Credit Memo"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-08  stw     270          Insert new action to print Proforma Credit Memo
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -31,6 +31,7 @@ pageextension 50023 HISpageextension50023 extends "Sales Credit Memo"
         {
             field(HISCorrection; Rec.Correction)
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -38,29 +39,31 @@ pageextension 50023 HISpageextension50023 extends "Sales Credit Memo"
         {
             field("HISCompany Location Code"; Rec."HISCompany Location Code")
             {
+                ApplicationArea = All;
             }
         }
-        addafter(ApprovalFactBox)
-        {
-            part(QueryPart; HISHitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // ToDo : ECM File Plan Integration, HitListByPart
+        // addafter(ApprovalFactBox)
+        // {
+        //     part(QueryPart; HISHitlistByPart)
+        //     {
+        //         Caption = 'DMS-Documents';
+        //         Description = 'ECM';
+        //         Visible = false;
+        //     }
+        // }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
     actions
     {
-        addfirst(reporting)
+        addfirst(Reporting)
         {
             group(HISKVSPrint)
             {
@@ -69,6 +72,7 @@ pageextension 50023 HISpageextension50023 extends "Sales Credit Memo"
             }
             action(HISKVSPrintProfCrMemo)
             {
+                ApplicationArea = All;
                 Caption = 'Proforma-Credit Memo';
                 Description = 'KVS New';
                 Image = Print;
@@ -87,18 +91,6 @@ pageextension 50023 HISpageextension50023 extends "Sales Credit Memo"
             }
         }
     }
-
-    var
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Boolean;
-
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -125,7 +117,6 @@ pageextension 50023 HISpageextension50023 extends "Sales Credit Memo"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -139,7 +130,6 @@ pageextension 50023 HISpageextension50023 extends "Sales Credit Memo"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
@@ -162,7 +152,6 @@ pageextension 50023 HISpageextension50023 extends "Sales Credit Memo"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -171,7 +160,6 @@ pageextension 50023 HISpageextension50023 extends "Sales Credit Memo"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -202,4 +190,3 @@ pageextension 50023 HISpageextension50023 extends "Sales Credit Memo"
 }
 
 #pragma implicitwith restore
-

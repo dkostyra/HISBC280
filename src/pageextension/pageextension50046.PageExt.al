@@ -23,6 +23,7 @@ pageextension 50046 HISpageextension50046 extends "General Ledger Setup"
             field("Don't Update Doc. Date Auto."; Rec."Don't Update Doc. Date Auto.")
             {
                 Description = 'KVS New';
+                ApplicationArea = All;
             }
 
             group(HISKVSNumberingGrp)
@@ -34,17 +35,21 @@ pageextension 50046 HISpageextension50046 extends "General Ledger Setup"
 
             field("HISSales VAT Advance Notif. Nos."; Rec."Sales VAT Advance Notif. Nos.")
             {
+                ApplicationArea = All;
             }
             field("HISGuarantor Nos."; Rec."HISGuarantor Nos.")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISGuarantee Statement Nos."; Rec."HISGuarantee Statement Nos.")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISEquipment Nos."; Rec."HISEquipment Nos.")
             {
+                ApplicationArea = All;
             }
         }
         //moveafter("VAT Rounding Type"; "Bill-to/Sell-to VAT Calc.")

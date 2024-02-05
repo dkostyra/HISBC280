@@ -2,7 +2,7 @@
 pageextension 50110 HISpageextension50110 extends "Contact List"
 {
     // #1..48
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,7 +10,7 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // HIS.DAKO:
     // 001 HIS483  2022-07-05  DAKO   200075803     New Fields "Creation Date", "Created by"
     //                                              Add multiple other fields (starting with blocked)
@@ -23,12 +23,15 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
         {
             field("HISCreation Date"; Rec."HISCreation Date")
             {
+                ApplicationArea = All;
             }
             field("HISCreated by"; Rec."HISCreated by")
             {
+                ApplicationArea = All;
             }
             field(HISBlocked; Rec.HISBlocked)
             {
+                ApplicationArea = All;
             }
             // ToDo : HLG Contact E-Mail Allowed
             // field("HISE-Mail Allowed"; "HISE-Mail Allowed")
@@ -36,22 +39,27 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
             // }
             field("HISNo. of Job Responsibilities"; Rec."No. of Job Responsibilities")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISNo. of Industry Groups"; Rec."No. of Industry Groups")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISNo. of Business Relations"; Rec."No. of Business Relations")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISNo. of Mailing Groups"; Rec."No. of Mailing Groups")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISNo. of Interactions"; Rec."No. of Interactions")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             // field("HISNo. of Purchase Quotes"; "No. of Purchase Quotes")
@@ -59,42 +67,52 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
             // }
             field("HISNo. of Arch. Purch. Quotes"; Rec."HISNo. of Arch. Purch. Quotes")
             {
+                ApplicationArea = All;
             }
             field("HISNo. of Awards"; Rec."HISNo. of Awards")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISLast Job Date Purchase"; Rec."HISLast Job Date Purchase")
             {
+                ApplicationArea = All;
             }
             field("HISLast Purchase Invoice No."; Rec."HISLast Purchase Invoice No.")
             {
+                ApplicationArea = All;
             }
             field("HISLast Job No. Purchase"; LastJobNo)
             {
+                ApplicationArea = All;
                 Caption = 'Last Job No. Purchase';
                 Editable = false;
                 TableRelation = Job."No.";
             }
             field("HISLast Job Descr. Purchase"; LastJobDescription)
             {
+                ApplicationArea = All;
                 Caption = 'Last Job Descr. Purchase';
                 Editable = false;
             }
             field("HISLast Job No. Sales"; Rec."HISLast Job No. Sales")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISLast Job Name Sales"; Rec."HISLast Job Name Sales")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISNo. of Arch. Sales Quotes"; Rec."HISNo. of Arch. Sales Quotes")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISAudit Result"; Rec."HISAudit Result")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -114,6 +132,7 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
         {
             action("HISNew Audit")
             {
+                ApplicationArea = All;
                 Caption = 'New Audit';
                 Image = Answers;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -126,23 +145,15 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
                     // HIS140.DAKO++
                     AuditMgt.CreateAudit(4 /*Contact*/, Rec."No.", 0 /**/, '', '', 0D, '');
                     // HIS140.DAKO--
-
                 end;
             }
         }
     }
-
-    var
-        _ECMLoc_: Boolean;
     //ECMManagementLoc: Codeunit "ECM Management";
 
     var
-        _ECM_: Integer;
-        FilePlanActive: Boolean;
-        _HISVAR_: Integer;
         LastJobNo: Code[20];
         LastJobDescription: Text[100];
-
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
@@ -169,7 +180,6 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
     //trigger OnAfterGetRecord()
@@ -192,7 +202,6 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -201,7 +210,6 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -233,13 +241,13 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetRange("KVSKBA Internal", false);
@@ -248,10 +256,8 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
     end;
 
     local procedure GetLastJobNoPurch(): Code[20]
-    var
-        PurchInv: Record "Purch. Inv. Header";
     begin
-        // ToDo : Last Purchase Invoice No. 
+        // ToDo : Last Purchase Invoice No.
         // if PurchInv.Get(Rec."Last Purchase Invoice No.") then
         //     exit(PurchInv."KVSPSAJob No.")
         // else
@@ -262,7 +268,7 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
     var
         Job: Record Job;
     begin
-        if Job.Get(GetLastJobNoPurch) then
+        if Job.Get(GetLastJobNoPurch()) then
             exit(Job.Description)
         else
             exit('');
@@ -270,4 +276,3 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
 }
 
 #pragma implicitwith restore
-

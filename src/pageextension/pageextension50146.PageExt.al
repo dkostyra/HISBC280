@@ -11,29 +11,30 @@ pageextension 50146 HISpageextension50146 extends "Service Order"
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
     layout
     {
-        addafter(" Foreign Trade")
-        {
-            part(QueryPart; HISHitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-                Visible = false;
-            }
-        }
+        // ToDo : ECM FilePlan Integration, HitListByPart
+        // addafter(" Foreign Trade")
+        // {
+        //     part(QueryPart; HISHitlistByPart)
+        //     {
+        //         Caption = 'DMS-Documents';
+        //         Description = 'ECM';
+        //         Visible = false;
+        //     }
+        // }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //         Visible = false;
+        //     }
+        // }
     }
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
+    // ECMManagementLoc: Codeunit "HISECM Management";
 
     var
         // ToDo : ECM Integration

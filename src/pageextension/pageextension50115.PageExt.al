@@ -13,10 +13,12 @@ pageextension 50115 HISpageextension50115 extends "Salesperson/Purchaser Card"
             field("HISRelease Limit Code"; Rec."HISRelease Limit Code")
             {
                 Description = 'HIS';
+                ApplicationArea = All;
             }
             field("HISRelease Limit Amount"; Rec."HISRelease Limit Amount")
             {
                 Description = 'HIS';
+                ApplicationArea = All;
             }
         }
     }

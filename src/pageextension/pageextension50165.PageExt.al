@@ -14,6 +14,7 @@ pageextension 50165 HISpageextension50165 extends "Planned Production Orders"
             {
                 Description = 'HIS New';
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }

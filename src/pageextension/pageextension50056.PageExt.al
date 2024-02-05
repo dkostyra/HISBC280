@@ -2,7 +2,7 @@
 pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform"
 {
     // #1..56
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,15 +15,18 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
         {
             field("HISLocation Code"; Rec."Location Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
 
             field("HISInv. Discount Amount"; Rec."Inv. Discount Amount")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISOrder No."; Rec."Order No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -31,10 +34,12 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
         {
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
             }
             field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -45,6 +50,7 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
         {
             action(HIS_ShowPurchOrder)
             {
+                ApplicationArea = All;
                 Caption = 'Show Purchase Order';
                 Description = 'HIS New';
                 Image = "Order";
@@ -60,6 +66,7 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
             }
             action("HIS_Equipment Card")
             {
+                ApplicationArea = All;
                 Caption = 'Equipment Card';
                 Description = 'HIS New';
                 Image = MaintenanceRegistrations;
@@ -67,9 +74,6 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
                 trigger OnAction()
                 var
                     rEq: Record HISEquipment;
-                    fEq: Page "HISEquipment Card";
-                    txtConfEqNew: Label 'Do you want to create a new Equipment Card for %1 %2?';
-                    i: Integer;
                 begin
                     // HIS215.DAKO++
                     rEq.InsertFromPurchInv(Rec);
@@ -78,6 +82,7 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
             }
             action("HISEquipment Group")
             {
+                ApplicationArea = All;
                 Caption = 'Equipment Group';
                 Image = MaintenanceRegistrations;
 
@@ -88,7 +93,7 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
                     // HIS410.DAKO++
                     pEqAss.LookupMode(true);
                     pEqAss.SetSourceDocument(2, Rec."Document No.");
-                    pEqAss.RunModal;
+                    pEqAss.RunModal();
                     // HIS410.DAKO--
                 end;
             }
@@ -97,4 +102,3 @@ pageextension 50056 HISpageextension50056 extends "Posted Purch. Invoice Subform
 }
 
 #pragma implicitwith restore
-

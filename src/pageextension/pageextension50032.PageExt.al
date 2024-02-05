@@ -2,7 +2,7 @@
 pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
 {
     // #1..87
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -14,7 +14,7 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
     // 006 HIS226  2021-03-09  DAKO    HIS226       New Field "Purch. Account"
     // 007 HIS390  2022-02-07  DAKO    200066614    New Page Action "Equipment Card"
     // 008 HIS     2022-12-05  DAKO                 New Field "Description 2"
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // ---------------------------------------------------------------
@@ -27,29 +27,33 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Net Weight")
         {
             field("HISInvoice Line Relationship"; Rec."HISInvoice Line Relationship")
             {
+                ApplicationArea = All;
                 AssistEdit = false;
                 BlankZero = true;
                 Description = 'HIS New';
                 DrillDown = false;
                 Lookup = true;
-                LookupPageID = "HISPurchase Line Relationships";
+                LookupPageId = "HISPurchase Line Relationships";
             }
         }
         addafter("Deferral Code")
         {
             field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
             }
             field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
             }
@@ -58,12 +62,14 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
         {
             field("HISGen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
                 Visible = false;
             }
             field("HISPurch. Account"; Rec."HISPurch. Account")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -86,6 +92,7 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
             //     }
             field("HISEntry No. Planning Entry"; Rec."KVSADVEntry No. Planning Entry")
             {
+                ApplicationArea = All;
                 Editable = false;
                 Visible = false;
             }
@@ -97,6 +104,7 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
         {
             action(HISShowPurchOrder)
             {
+                ApplicationArea = All;
                 Caption = 'Show Purchase Order';
                 Image = "Order";
 
@@ -109,13 +117,13 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
             }
             action("HISEquipment Card")
             {
+                ApplicationArea = All;
                 Caption = 'Equipment Card';
                 Image = MaintenanceRegistrations;
 
                 trigger OnAction()
                 var
                     rEq: Record HISEquipment;
-                    txtConfEqNew: Label 'Do you want to create a new Equipment Card for %1 %2?';
                 begin
                     // HIS390.DAKO++
                     rEq.InsertFromPurchOrder(Rec);
@@ -124,6 +132,7 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
             }
             action("HISEquipment Group")
             {
+                ApplicationArea = All;
                 Caption = 'Equipment Group';
                 Image = MaintenanceRegistrations;
 
@@ -134,7 +143,7 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
                     // HIS410.DAKO++
                     pEqAss.LookupMode(true);
                     pEqAss.SetSourceDocument(1, Rec."Document No.");
-                    pEqAss.RunModal;
+                    pEqAss.RunModal();
                     // HIS410.DAKO--
                 end;
             }
@@ -146,6 +155,7 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
                 Caption = 'Description..';
                 action("HISKeep Description")
                 {
+                    ApplicationArea = All;
                     Caption = 'Keep Description';
 
                     trigger OnAction()
@@ -157,6 +167,7 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
                 }
                 action("HISOverwrite Description")
                 {
+                    ApplicationArea = All;
                     Caption = 'Overwrite Description';
 
                     trigger OnAction()
@@ -171,11 +182,9 @@ pageextension 50032 HISpageextension50032 extends "Purch. Invoice Subform"
     }
 
     var
-        _HISV_: Boolean;
         HISManagement: Codeunit "HIS Management";
         PurchSI: Codeunit "HISPurchase Order SI";
         goDescrDecision: Option " ","Keep Description","Overwrite Description";
 }
 
 #pragma implicitwith restore
-

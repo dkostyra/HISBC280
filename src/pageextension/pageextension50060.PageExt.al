@@ -19,10 +19,12 @@ pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
             {
                 Description = 'HIS New';
                 Visible = false;
+                ApplicationArea = All;
             }
             field("HISYour Reference"; Rec."Your Reference")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
     }
@@ -35,6 +37,7 @@ pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
                 Caption = 'New Audit';
                 Description = 'HIS New';
                 Image = Answers;
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var

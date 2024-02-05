@@ -11,6 +11,7 @@ pageextension 50149 HISpageextension50149 extends "Purchase Prices"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var

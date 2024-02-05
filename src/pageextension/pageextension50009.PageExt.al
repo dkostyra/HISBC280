@@ -2,7 +2,7 @@
 pageextension 50009 HISpageextension50009 extends "Customer List"
 {
     // #1..71
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,7 +10,7 @@ pageextension 50009 HISpageextension50009 extends "Customer List"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -30,57 +30,57 @@ pageextension 50009 HISpageextension50009 extends "Customer List"
         {
             field(HISCounty; Rec.County)
             {
+                ApplicationArea = All;
             }
         }
         addafter("Payments (LCY)")
         {
             field(HISAddress; Rec.Address)
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
             }
             field("HISAddress 2"; Rec."Address 2")
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
             }
             field("HISE-Mail"; Rec."E-Mail")
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
             }
             field("HISName 2"; Rec."Name 2")
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
             }
             field(HISCity; Rec.City)
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
             }
             field(HISBalance; Rec.Balance)
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
             }
             field("HISVAT Registration No."; Rec."VAT Registration No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
             }
         }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // ToDo : ECM File Plan Integration
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
-
-    var
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECMV_: Boolean;
-        FilePlanActive: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
@@ -111,7 +111,6 @@ pageextension 50009 HISpageextension50009 extends "Customer List"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -120,7 +119,6 @@ pageextension 50009 HISpageextension50009 extends "Customer List"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -150,4 +148,3 @@ pageextension 50009 HISpageextension50009 extends "Customer List"
 }
 
 #pragma implicitwith restore
-

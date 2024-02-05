@@ -90,7 +90,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         EmployeeLoc: Record Employee;
         IncomingHRDataHeaderLoc: Record "Incoming HR Cockpit Data Hdr.";
         IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
-        CalendarCodeSetupLoc: Record "Calendar Code Setup";
+        CalendarCodeSetupLoc: Record "KVSPSACalendar Code Setup";
         HRCockpitLoc: Record "KVSPSAHR Cockpit";
         DefDimLoc: Record "Default Dimension";
         GLSetupLoc: Record "General Ledger Setup";
@@ -610,14 +610,14 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         DimMgtLoc: Codeunit DimensionManagement;
     begin
         GLSetupLoc.Get;
-        if DefDimLoc.Get(DATABASE::"HR Cockpit", HRCockpitDataLineVar."Employee No.", GLSetupLoc."Global Dimension 1 Code") then begin
+        if DefDimLoc.Get(DATABASE::"KVSPSAHR Cockpit", HRCockpitDataLineVar."Employee No.", GLSetupLoc."Global Dimension 1 Code") then begin
             if DefDimLoc."Dimension Value Code" <> HRCockpitDataLineVar."Cost Center Code" then begin
                 DimMgtLoc.ValidateDimValueCode(1, HRCockpitDataLineVar."Cost Center Code");
-                DimMgtLoc.SaveDefaultDim(DATABASE::"HR Cockpit", HRCockpitLoc."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
+                DimMgtLoc.SaveDefaultDim(DATABASE::"KVSPSAHR Cockpit", HRCockpitLoc."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
             end;
         end else begin
             DimMgtLoc.ValidateDimValueCode(1, HRCockpitDataLineVar."Cost Center Code");
-            DimMgtLoc.SaveDefaultDim(DATABASE::"HR Cockpit", HRCockpitLoc."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
+            DimMgtLoc.SaveDefaultDim(DATABASE::"KVSPSAHR Cockpit", HRCockpitLoc."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
         end;
     end;
 }

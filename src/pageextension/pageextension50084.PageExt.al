@@ -8,9 +8,11 @@ pageextension 50084 HISpageextension50084 extends "Reminder Levels"
         {
             field("HISAlternative Headline"; Rec."HISAlternative Headline")
             {
+                ApplicationArea = All;
             }
             field("HISAlternative Salesperson"; Rec."HISAlternative Salesperson")
             {
+                ApplicationArea = All;
             }
         }
     }

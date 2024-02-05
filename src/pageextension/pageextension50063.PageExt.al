@@ -2,7 +2,7 @@
 pageextension 50063 HISpageextension50063 extends "Posted Purchase Credit Memos"
 {
     // #1..19
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,14 +10,14 @@ pageextension 50063 HISpageextension50063 extends "Posted Purchase Credit Memos"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-06  stw     774          Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-06  stw     679          New Field: "Pre-Assigned No."
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -34,6 +34,7 @@ pageextension 50063 HISpageextension50063 extends "Posted Purchase Credit Memos"
         {
             field("HISVendor Cr. Memo No."; Rec."Vendor Cr. Memo No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -41,10 +42,12 @@ pageextension 50063 HISpageextension50063 extends "Posted Purchase Credit Memos"
         {
             field("HISPosting Description"; Rec."Posting Description")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
             }
-            field("HISPurchase Order Type"; Rec."KVSKBAPurchaseOrderType")
+            field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -52,6 +55,7 @@ pageextension 50063 HISpageextension50063 extends "Posted Purchase Credit Memos"
         {
             field("HISPre-Assigned No."; Rec."Pre-Assigned No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -65,16 +69,6 @@ pageextension 50063 HISpageextension50063 extends "Posted Purchase Credit Memos"
         //     }
         // }
     }
-
-    var
-        _ECMLoc_: Boolean;
-    //ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Boolean;
-
-        FilePlanActive: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
@@ -99,7 +93,6 @@ pageextension 50063 HISpageextension50063 extends "Posted Purchase Credit Memos"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -108,7 +101,6 @@ pageextension 50063 HISpageextension50063 extends "Posted Purchase Credit Memos"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -140,19 +132,15 @@ pageextension 50063 HISpageextension50063 extends "Posted Purchase Credit Memos"
     */
     //end;
 
-    local procedure _HISFct_()
-    begin
-    end;
-
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -162,4 +150,3 @@ pageextension 50063 HISpageextension50063 extends "Posted Purchase Credit Memos"
 }
 
 #pragma implicitwith restore
-

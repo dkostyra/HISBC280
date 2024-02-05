@@ -2,7 +2,7 @@
 pageextension 50014 HISpageextension50014 extends "Item Card"
 {
     // #1..109
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,14 +13,14 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
     //                         1021         New Field "Inventory Value Zero"
     //                         1020         Insert new action "ItemLabel"
     //                         1058         Insert new field "Bin"
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-08  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -43,6 +43,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         {
             field("HISNo. 2"; Rec."No. 2")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
             }
         }
@@ -50,6 +51,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         {
             field("HISNo. of Attributes"; Rec."HISNo. of Attributes")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -57,13 +59,15 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         {
             field(HISBin; Rec.HISBin)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
         addafter("Qty. on Asm. Component")
         {
-            field(HISCalcJobBudgetOutstQty; Rec.CalcJobBudgetOutstQty)
+            field(HISCalcJobBudgetOutstQty; Rec.CalcJobBudgetOutstQty())
             {
+                ApplicationArea = All;
                 Caption = 'Qty. in Job Budget';
                 DecimalPlaces = 0 : 5;
                 Editable = false;
@@ -74,12 +78,13 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 begin
                     //start psa08.ms
                     SetJobBudgetFilter(PSAJobBudgetLineLoc);
-                    PAGE.RunModal(0, PSAJobBudgetLineLoc);
+                    Page.RunModal(0, PSAJobBudgetLineLoc);
                     //stop psa08.ms
                 end;
             }
             field("HISQty. to Complete PSA Budget"; Rec."HISQty. to Complete PSA Budget")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
             }
         }
@@ -87,6 +92,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         {
             field("HISSales Price Export"; Rec."HISSales Price Export")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -94,6 +100,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         {
             field("HISInventory Value Zero"; Rec."Inventory Value Zero")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
             }
@@ -102,19 +109,23 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         {
             field("HISDisable Job Bud. Price Finding"; Rec."HISDisableJobBudPrice Finding")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISLatest Direct Unit Cost"; Rec."HISLatest Direct Unit Cost")
             {
+                ApplicationArea = All;
             }
             field("HISLatest Unit Price"; Rec."HISLatest Unit Price")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Vendor Item No.")
         {
             field("HISVendor Name"; Rec."HISVendor Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 DrillDown = false;
             }
@@ -123,20 +134,24 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         {
             field("HISManufacturer Code"; Rec."Manufacturer Code")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Expiration Calculation")
         {
             field("HISEPlan No."; Rec."HISEPlan No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
             }
             field("HISEPlan Manufacturer Item No."; Rec."HISEPlan Manufacturer Item No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field(HISNoOfDuplicates; NoOfDuplicates)
             {
+                ApplicationArea = All;
                 Caption = 'No. of Duplicates';
 
                 trigger OnLookup(var Text: Text): Boolean
@@ -147,25 +162,25 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                     rItem.SetFilter("No.", '<>%1', Rec."No.");
                     if Rec.Description <> '' then begin
                         rItem.SetRange(Description, Rec.Description);
-                        if rItem.FindSet then
+                        if rItem.FindSet() then
                             repeat
                                 rItem.Mark(true);
-                            until rItem.Next = 0;
+                            until rItem.Next() = 0;
                         rItem.SetRange(Description);
                     end;
                     if Rec."Vendor Item No." <> '' then begin
                         rItem.SetRange("Vendor Item No.", Rec."Vendor Item No.");
-                        if rItem.FindSet then
+                        if rItem.FindSet() then
                             repeat
                                 rItem.Mark(true);
-                            until rItem.Next = 0;
+                            until rItem.Next() = 0;
                         rItem.SetRange("Vendor Item No.");
                     end;
                     rItem.MarkedOnly(true);
-                    if rItem.FindSet then begin
+                    if rItem.FindSet() then begin
                         ItemList.SetRecord(rItem);
                         ItemList.SetTableView(rItem);
-                        ItemList.RunModal;
+                        ItemList.RunModal();
                     end;
                 end;
             }
@@ -177,6 +192,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 Caption = 'Job Reporting';
                 field("HISEffort Type Code"; Rec."HISEffort Type Code")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS NEw';
                 }
             }
@@ -232,7 +248,6 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         //     Visible = false;
         // }
 
-
         //Unsupported feature: Code Modification on ""&Finish Item Maintenance"(Action 5048766).OnAction".
 
         //trigger OnAction()
@@ -262,6 +277,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         {
             action(HISItemLabel)
             {
+                ApplicationArea = All;
                 Caption = 'Item Label';
                 Description = 'kvs004.nu';
                 Image = PrintCheck;
@@ -272,8 +288,8 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 begin
                     // start kvs004.nu
                     ItemLoc := Rec;
-                    ItemLoc.SetRecFilter;
-                    REPORT.RunModal(REPORT::"HISItem Label", true, false, ItemLoc);
+                    ItemLoc.SetRecFilter();
+                    Report.RunModal(Report::"HISItem Label", true, false, ItemLoc);
                     // stop kvs004.nu
                 end;
             }
@@ -282,6 +298,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 Caption = 'Update No. 2';
                 action(HISCurrentItem)
                 {
+                    ApplicationArea = All;
                     Caption = 'Current Item';
 
                     trigger OnAction()
@@ -293,6 +310,7 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 }
                 action(HISAllItems)
                 {
+                    ApplicationArea = All;
                     Caption = 'All Items';
 
                     trigger OnAction()
@@ -311,9 +329,9 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 ApplicationArea = Advanced;
                 Caption = 'Prices';
                 Image = Price;
-                RunObject = Page "Purchase Prices";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
+                RunObject = page "Purchase Prices";
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.");
                 ToolTip = 'View or set up different prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
             }
             action("HISLine Discounts")
@@ -321,9 +339,9 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 ApplicationArea = Advanced;
                 Caption = 'Line Discounts';
                 Image = LineDiscount;
-                RunObject = Page "Purchase Line Discounts";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
+                RunObject = page "Purchase Line Discounts";
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.");
                 ToolTip = 'View or set up different discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
             }
         }
@@ -334,9 +352,9 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 ApplicationArea = Suite;
                 Caption = 'Prices';
                 Image = Price;
-                RunObject = Page "Sales Prices";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
+                RunObject = page "Sales Prices";
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.");
                 ToolTip = 'View or set up different prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
             }
             action(HISSales_LineDiscounts)
@@ -344,44 +362,33 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 ApplicationArea = Suite;
                 Caption = 'Line Discounts';
                 Image = LineDiscount;
-                RunObject = Page "Sales Line Discounts";
-                RunPageLink = Type = CONST(Item),
-                              Code = FIELD("No.");
-                RunPageView = SORTING(Type, Code);
+                RunObject = page "Sales Line Discounts";
+                RunPageLink = Type = const(Item),
+                              Code = field("No.");
+                RunPageView = sorting(Type, Code);
                 ToolTip = 'View or set up different discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
             }
         }
     }
     procedure SetJobBudgetFilter(var PSAJobBudgetLine: Record "KVSPSA Job Budget Line")
-    var
-        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
-        OutstandingQtyLoc: Decimal;
     begin
         // Start psa11.ms
         // universal function to filter the active JobBudgetlines for the item
-        PSAJobBudgetLine.RESET;
-        PSAJobBudgetLine.SETCURRENTKEY(Type, "No.", Active, Requisition, "Starting Date");
-        PSAJobBudgetLine.SETRANGE(Type, PSAJobBudgetLine.Type::Item);
-        PSAJobBudgetLine.SETRANGE("No.", Rec."No.");
-        PSAJobBudgetLine.SETRANGE(Active, TRUE);
-        PSAJobBudgetLine.SETRANGE(Requisition, TRUE);
-        rec.COPYFILTER("Date Filter", PSAJobBudgetLine."Starting Date");
-        rec.COPYFILTER("Location Filter", PSAJobBudgetLine."Location Code");
-        rec.COPYFILTER("Variant Filter", PSAJobBudgetLine."Variant Code");
+        PSAJobBudgetLine.Reset();
+        PSAJobBudgetLine.SetCurrentKey(Type, "No.", Active, Requisition, "Starting Date");
+        PSAJobBudgetLine.SetRange(Type, PSAJobBudgetLine.Type::Item);
+        PSAJobBudgetLine.SetRange("No.", Rec."No.");
+        PSAJobBudgetLine.SetRange(Active, true);
+        PSAJobBudgetLine.SetRange(Requisition, true);
+        Rec.CopyFilter("Date Filter", PSAJobBudgetLine."Starting Date");
+        Rec.CopyFilter("Location Filter", PSAJobBudgetLine."Location Code");
+        Rec.CopyFilter("Variant Filter", PSAJobBudgetLine."Variant Code");
         // Stop psa11.ms
     end;
+    //ECMManagementLoc: Codeunit "ECM Management";
 
     var
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Boolean;
-        FilePlanActive: Boolean;
-        QueryActive: Boolean;
         NoOfDuplicates: Integer;
-        ConfirmDuplicate: Label 'Item with Description %1 or Vendor Item No. %2 already exists. Do you want to continue?';
-
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
@@ -413,7 +420,6 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
     #20..29
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -450,7 +456,6 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -459,7 +464,6 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -490,4 +494,3 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
 }
 
 #pragma implicitwith restore
-

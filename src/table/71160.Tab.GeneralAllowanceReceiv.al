@@ -31,7 +31,7 @@ table 71160 "HISGeneral Allowance Receiv."
         field(3; "Use for report"; Integer)
         {
             Caption = 'Use for report';
-            TableRelation = Object.ID WHERE(Type = CONST(Report));
+            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Report));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

@@ -1,14 +1,14 @@
 pageextension 50250 HISpageextension50250 extends "KVSPSAJob Evaluation Entries"
 {
     // #1..22
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-25  stw     922          Show field "G/L Integration"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -21,6 +21,7 @@ pageextension 50250 HISpageextension50250 extends "KVSPSAJob Evaluation Entries"
         {
             field("HISG/L Integration"; Rec."G/L Integration")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -28,9 +29,9 @@ pageextension 50250 HISpageextension50250 extends "KVSPSAJob Evaluation Entries"
         {
             field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
     }
 }
-

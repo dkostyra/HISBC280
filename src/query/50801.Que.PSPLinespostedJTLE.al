@@ -17,7 +17,7 @@ query 50801 "HISPSP Lines posted (JTLE)"
             filter(JobNoFilter; "Job No.")
             {
             }
-            filter(OutlineAgreementPerfFilter; "Outline Agreement Performance")
+            filter(OutlineAgreementPerfFilter; "HISOutlineAgreementPerformance")
             {
             }
             filter(JobBudgetNameFilter; "Job Budget Name")

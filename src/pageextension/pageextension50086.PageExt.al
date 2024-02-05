@@ -2,7 +2,7 @@
 pageextension 50086 HISpageextension50086 extends "Purchases & Payables Setup"
 {
     // #1..91
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,7 +13,7 @@ pageextension 50086 HISpageextension50086 extends "Purchases & Payables Setup"
     //                         105          New Field 50400, Dummy Vendor No. (Code 20)
     //                         284          Add Fields Show Workflows Order/Invoice/CR. Memo
     //                         283          New Field: No Document Posting wo. Job No.
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -41,12 +41,14 @@ pageextension 50086 HISpageextension50086 extends "Purchases & Payables Setup"
         {
             field("HISArchive Order on Release"; Rec."HISArchive Order on Release")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Archive Return Orders")
         {
             field("HISArchiving Purchase Invoice"; Rec."HISArchiving Purchase Invoice")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
             }
 
@@ -55,93 +57,135 @@ pageextension 50086 HISpageextension50086 extends "Purchases & Payables Setup"
                 Caption = 'Hörmann';
                 field("HISDummy Vendor No."; Rec."HISDummy Vendor No.")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                     ShowMandatory = true;
                 }
-                field("HISVendor Filter"; Rec."HISVendor Filter") { }
+                field("HISVendor Filter"; Rec."HISVendor Filter")
+                {
+                    ApplicationArea = All;
+                }
                 field("HISCr. Purch. Quo. Perm. RoleID"; Rec."HISCr. Purch. Quo. Perm. RoleID")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISCr. Purch. Ord. Perm. RoleID"; Rec."HISCr. Purch. Ord. Perm. RoleID")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISCr. Purch. Inv. Perm. RoleID"; Rec."HISCr. Purch. Inv. Perm. RoleID")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISCr. Purch. CrMe. Perm. RoleID"; Rec."HISCr. Purch. CrMe. Perm. RoleID")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISCr. Purch. BlOrd. Perm. RoleID"; Rec."HISCr. Purch. BlOrd. Perm. RoleID")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISCr. Purch. RetO. Perm. RoleID"; Rec."HISCr. Purch. RetO. Perm. RoleID")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISText Code for Purch. Spec."; Rec."HISText Code for Purch. Spec.")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISShow Workflows Order"; Rec."HISShow Workflows Order")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISShow Workflows Invoice"; Rec."HISShow Workflows Invoice")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISShow Workflows Credit Memo"; Rec."HISShow Workflows Credit Memo")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISNo Document Posting wo Job No."; Rec."HISNo Document Posting wo Job No.")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS NEw';
                 }
                 field("HISSet Purchaser in Purch. Doc."; Rec."HISSet Purchaser in Purch. Doc.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS NEw';
                 }
                 field("HISInitial Purchase Order Type"; Rec."HISInitial Purchase Order Type")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISInterdict Del. of Released PO"; Rec."HISInterdict Del. of Released PO")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISUse Item Descr. for CrossRef"; Rec."HISUse Item Descr. for CrossRef")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISCheck Min. Order Value"; Rec."HISCheck Min. Order Value")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS NEw';
                 }
                 field("HISUse Finish Entry"; Rec."HISUse Finish Entry")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISMail Address Order Conf."; Rec."HISMail Address Order Conf.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
-                field("HISPost released Documents only"; Rec."HISPost released Documents only") { }
-                field("HISGet Rcpt. Lines Order Compare"; Rec."HISGet Rcpt. Lines Order Compare") { }
-                field("HISCheck Dimension on Post"; Rec."HISCheck Dimension on Post") { }
-                field("HISCheck Dim. Gen. Post. G Filter"; Rec."HISCheck Dim. Gen. Post. G Filter") { }
-                field("HISReq. create Order per Job"; Rec."HISReq. create Order per Job") { }
-                field("HISSkip VAT Reg.-No. Validation"; Rec."HISSkip VAT Reg.-No. Validation") { }
-                field("HISAlways continue Workflow"; Rec."HISAlways continue Workflow") { }
+                field("HISPost released Documents only"; Rec."HISPost released Documents only")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISGet Rcpt. Lines Order Compare"; Rec."HISGet Rcpt. Lines Order Compare")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISCheck Dimension on Post"; Rec."HISCheck Dimension on Post")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISCheck Dim. Gen. Post. G Filter"; Rec."HISCheck Dim. Gen. Post. G Filter")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISReq. create Order per Job"; Rec."HISReq. create Order per Job")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISSkip VAT Reg.-No. Validation"; Rec."HISSkip VAT Reg.-No. Validation")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISAlways continue Workflow"; Rec."HISAlways continue Workflow")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

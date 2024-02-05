@@ -17,6 +17,7 @@ pageextension 50150 HISpageextension50150 extends "Bin List"
                 Description = 'His NEw';
                 Image = FilterLines;
                 Promoted = true;
+                ApplicationArea = All;
 
                 trigger OnAction()
                 begin

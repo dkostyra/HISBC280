@@ -29,6 +29,7 @@ pageextension 50043 HISpageextension50043 extends "Purchase Quote Subform"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Location Code")
@@ -36,23 +37,28 @@ pageextension 50043 HISpageextension50043 extends "Purchase Quote Subform"
             field("HISRequested Receipt Date"; Rec."Requested Receipt Date")
             {
                 Visible = false;
+                ApplicationArea = All;
             }
             field("HISPlanned Receipt Date"; Rec."Planned Receipt Date")
             {
                 Visible = false;
+                ApplicationArea = All;
             }
             field("HISPromised Receipt Date"; Rec."Promised Receipt Date")
             {
                 Visible = false;
+                ApplicationArea = All;
             }
         }
         addafter(ShortcutDimCode8)
         {
             field("HISGen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
             {
+                ApplicationArea = All;
             }
             field("HISPurch. Account"; Rec."HISPurch. Account")
             {
+                ApplicationArea = All;
             }
         }
     }

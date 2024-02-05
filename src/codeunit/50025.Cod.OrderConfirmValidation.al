@@ -162,7 +162,7 @@ codeunit 50025 "HISOrder Confirm. - Validation"
                 exit;
 
             repeat
-                CheckFieldValueMatchesWithinTolerance(DocumentVar, TemplateFieldLoc, PurchDocMatchLoc."Document Line No.", PurchDocMatchLoc."Purch. Line No.", TemplateFieldLoc."Compare with Line Field No." <> 0, PurchDocMatchLoc."Purch. Doc. No.", IsValidVar);
+                CheckFieldValueMatchesWithinTolerance(DocumentVar, TemplateFieldLoc, PurchDocMatchLoc."Document Line No.", PurchDocMatchLoc."Purch. Line No.", TemplateFieldLoc."HISCompare with Line Field No." <> 0, PurchDocMatchLoc."Purch. Doc. No.", IsValidVar);
             until TemplateFieldLoc.Next = 0;
         until PurchDocMatchLoc.Next = 0;
     end;

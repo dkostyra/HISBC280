@@ -2,7 +2,7 @@
 pageextension 50022 HISpageextension50022 extends "Sales Invoice"
 {
     // #1..128
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,14 +10,14 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-08  stw     649          Show "Post ClosingInvoice" (Standard Visible=No)
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -30,17 +30,18 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
     // 005 HIS     2023-11-07  DAKO                 New Field "Company Location Code"
     layout
     {
-
         //Unsupported feature: Property Deletion (Visible) on ""Posting Description"(Control 35)".
 
         addafter("External Document No.")
         {
-            field(HISEffDateHIS387; rec."KVSPSAEfficiency Period")
+            field(HISEffDateHIS387; Rec."KVSPSAEfficiency Period")
             {
+                ApplicationArea = All;
             }
 
             field("HISFinish Entry"; Rec."HISFinish Entry")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -48,25 +49,27 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
         {
             field("HISCompany Location Code"; Rec."HISCompany Location Code")
             {
+                ApplicationArea = All;
             }
         }
-        addafter(ApprovalFactBox)
-        {
-            part(QueryPart; HISHitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // ToDo : ECM File Plan Integration, HitListByPart
+        // addafter(ApprovalFactBox)
+        // {
+        //     part(QueryPart; HISHitlistByPart)
+        //     {
+        //         Caption = 'DMS-Documents';
+        //         Description = 'ECM';
+        //         Visible = false;
+        //     }
+        // }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
     actions
     {
@@ -74,6 +77,7 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
         {
             action("HISNew Audit")
             {
+                ApplicationArea = All;
                 Caption = 'New Audit';
                 Image = Answers;
 
@@ -84,23 +88,10 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
                     // HIS140.DAKO++
                     HisMgt.CreateAudit(2 /*Customer*/, Rec."Sell-to Customer No.", 4 /*Sales Invoice*/, Rec."No.", '');
                     // HIS140.DAKO--
-
                 end;
             }
         }
     }
-
-    var
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Boolean;
-
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -129,7 +120,6 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -143,7 +133,6 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
@@ -166,7 +155,6 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -175,7 +163,6 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -206,4 +193,3 @@ pageextension 50022 HISpageextension50022 extends "Sales Invoice"
 }
 
 #pragma implicitwith restore
-

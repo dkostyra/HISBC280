@@ -2,7 +2,7 @@
 pageextension 50021 HISpageextension50021 extends "Sales Order"
 {
     // #1..141
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,7 +10,7 @@ pageextension 50021 HISpageextension50021 extends "Sales Order"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -27,28 +27,30 @@ pageextension 50021 HISpageextension50021 extends "Sales Order"
         {
             field("HISPost ClosingInvoice"; Rec."KVSADVPost ClosingInvoice")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
         }
-        addafter(ApprovalFactBox)
-        {
-            part(QueryPart; HISHitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-                Visible = false;
-            }
-        }
+        // ToDo : ECM File Plan Integration, HitListByPart
+        // addafter(ApprovalFactBox)
+        // {
+        //     part(QueryPart; HISHitlistByPart)
+        //     {
+        //         Caption = 'DMS-Documents';
+        //         Description = 'ECM';
+        //         Visible = false;
+        //     }
+        // }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //         Visible = false;
+        //     }
+        // }
     }
     actions
     {
@@ -56,6 +58,7 @@ pageextension 50021 HISpageextension50021 extends "Sales Order"
         {
             action(HISCreateJobShipment)
             {
+                ApplicationArea = All;
                 Caption = 'Create Job Shipment';
                 Image = CreateMovement;
 
@@ -68,19 +71,6 @@ pageextension 50021 HISpageextension50021 extends "Sales Order"
             }
         }
     }
-
-    var
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Integer;
-        GeneralLib: Codeunit KVSKBAGeneralLib;
-
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -109,7 +99,6 @@ pageextension 50021 HISpageextension50021 extends "Sales Order"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -123,7 +112,6 @@ pageextension 50021 HISpageextension50021 extends "Sales Order"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
@@ -146,7 +134,6 @@ pageextension 50021 HISpageextension50021 extends "Sales Order"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -155,7 +142,6 @@ pageextension 50021 HISpageextension50021 extends "Sales Order"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -186,4 +172,3 @@ pageextension 50021 HISpageextension50021 extends "Sales Order"
 }
 
 #pragma implicitwith restore
-

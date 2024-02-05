@@ -2,7 +2,7 @@
 pageextension 50008 HISpageextension50008 extends "Customer Card"
 {
     // #1..145
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,7 +10,7 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -24,6 +24,7 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
         {
             field("HISSanction Check Status"; Rec."HISSanction Check Status")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Disable Search by Name")
@@ -31,9 +32,13 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
             group(HISAudit)
             {
                 Caption = 'Audit';
-                field("HISAudit Result"; Rec."HISAudit Result") { }
+                field("HISAudit Result"; Rec."HISAudit Result")
+                {
+                    ApplicationArea = All;
+                }
                 field("HISOptional Audit Result"; Rec."HISOptional Audit Result")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                 }
             }
@@ -42,6 +47,7 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
         {
             field("HISCredit Booking"; Rec."HISCredit Booking")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -72,6 +78,7 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
         {
             action("HISNew Audit")
             {
+                ApplicationArea = All;
                 Caption = 'New Audit';
                 Image = Answers;
 
@@ -81,7 +88,7 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
                 begin
                     // HIS140.DAKO++
                     //AuditMgt.CreateAudit(2 {Customer},"No.",0 {},'','',0D);
-                    AuditMgt.CreateAudit(2, Rec."No.", 0, '', '', WorkDate, '');
+                    AuditMgt.CreateAudit(2, Rec."No.", 0, '', '', WorkDate(), '');
                     // HIS140.DAKO--
                 end;
             }
@@ -115,13 +122,6 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
         }
     }
 
-    var
-        _ECM_: Integer;
-        ECMManagement: Codeunit "HISECM Management";
-        FilePlanActive: Boolean;
-        QueryActive: Boolean;
-
-
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
     //trigger OnAfterGetRecord()
@@ -150,7 +150,6 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -164,7 +163,6 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
@@ -186,7 +184,6 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -217,4 +214,3 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
 }
 
 #pragma implicitwith restore
-
