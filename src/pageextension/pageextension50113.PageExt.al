@@ -6,6 +6,7 @@ pageextension 50113 HISpageextension50113 extends "Profile Questionnaire Setup"
         {
             field("HISAudit mandatory"; Rec."HISAudit mandatory")
             {
+                ApplicationArea = All;
             }
         }
     }

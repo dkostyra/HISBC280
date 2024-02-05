@@ -6,6 +6,7 @@ pageextension 50067 HISpageextension50067 extends "Incoming Documents Setup"
         {
             field("HISCSV Port KWP"; Rec."HISCSV Port KWP")
             {
+                ApplicationArea = All;
             }
         }
     }

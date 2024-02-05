@@ -25,6 +25,7 @@ pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
             field("HISDescription 2"; Rec."Description 2")
             {
                 Description = 'KVS New';
+                ApplicationArea = All;
             }
         }
         addafter("Last Date Modified")
@@ -32,10 +33,12 @@ pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
             field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
             {
                 Description = 'KVS New';
+                ApplicationArea = All;
             }
             field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 Description = 'KVS New';
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -48,6 +51,7 @@ pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
             {
                 Caption = 'Equipment Card';
                 Description = 'HIS New';
+                ApplicationArea = All;
                 Image = MaintenanceRegistrations;
                 Promoted = true;
                 PromotedCategory = Process;

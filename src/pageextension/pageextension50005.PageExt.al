@@ -2,7 +2,7 @@
 pageextension 50005 HISpageextension50005 extends "G/L Account Card"
 {
     // #1..49
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ pageextension 50005 HISpageextension50005 extends "G/L Account Card"
     //                         66           New Field added
     //                                       - Debit Amount
     //                                       - Credit Amount
-    // 
+    //
     // ---------------------------------------------------------------
     // Hörmann Informationssysteme GmbH
     // ---------------------------------------------------------------
@@ -26,10 +26,12 @@ pageextension 50005 HISpageextension50005 extends "G/L Account Card"
         {
             field("HISDebit Amount"; Rec."Debit Amount")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISCredit Amount"; Rec."Credit Amount")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -37,9 +39,11 @@ pageextension 50005 HISpageextension50005 extends "G/L Account Card"
         {
             field("HISOPP Account Group 1"; Rec."OPP Account Group 1")
             {
+                ApplicationArea = All;
             }
             field("HISOPP Account Group 2"; Rec."OPP Account Group 2")
             {
+                ApplicationArea = All;
             }
         }
         // ToDo : Datev Fields
@@ -66,6 +70,7 @@ pageextension 50005 HISpageextension50005 extends "G/L Account Card"
                 Description = 'KVS New';
                 field("HISEffort Type Code"; Rec."HISEffort Type Code")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
             }
@@ -74,4 +79,3 @@ pageextension 50005 HISpageextension50005 extends "G/L Account Card"
 }
 
 #pragma implicitwith restore
-

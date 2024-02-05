@@ -15,6 +15,7 @@ pageextension 50018 HISpageextension50018 extends "Assembly BOM"
             {
                 Caption = 'Description 2';
                 Editable = false;
+                ApplicationArea = All;
             }
         }
     }

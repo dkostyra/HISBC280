@@ -2,7 +2,7 @@
 pageextension 50109 HISpageextension50109 extends "Contact Card"
 {
     // #1..76
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,8 +10,8 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
-    // 
+    //
+    //
     // HIS
     // ---
     // 001         2022-05-17  DAKO   HIS Merge     New PartPage Contact Industry Group Sub
@@ -23,15 +23,18 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
         {
             field(HISBlocked; Rec.HISBlocked)
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
 
             field("HISCreation Date"; Rec."HISCreation Date")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             field("HISCreated by"; Rec."HISCreated by")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             group("Hörmann")
@@ -40,33 +43,54 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
                 Description = 'HIS';
                 field("HISNo. of Arch. Purch. Quotes"; Rec."HISNo. of Arch. Purch. Quotes")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISNo. of Awards"; Rec."HISNo. of Awards")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISLast Job No. Sales"; Rec."HISLast Job No. Sales")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISLast Job Name Sales"; Rec."HISLast Job Name Sales")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
-                field("HISLast Job No. Purchase"; Rec."HISLast Job Date Purchase") { }
-                field("HISLast Job Name Purchase"; Rec."HISLast Date Purchase") { }
+                field("HISLast Job No. Purchase"; Rec."HISLast Job Date Purchase")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISLast Job Name Purchase"; Rec."HISLast Date Purchase")
+                {
+                    ApplicationArea = All;
+                }
                 field("HISNo. of Arch. Sales Quotes"; Rec."HISNo. of Arch. Sales Quotes")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISAudit Result"; Rec."HISAudit Result")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
-                field("HISOptional Audit Result"; Rec."HISOptional Audit Result") { }
-                field("HISLast opt. Audit No."; Rec."HISLast opt. Audit No.") { }
-                field("HISLast opt. Audit Result"; Rec."HISLast opt. Audit Result") { }
+                field("HISOptional Audit Result"; Rec."HISOptional Audit Result")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISLast opt. Audit No."; Rec."HISLast opt. Audit No.")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISLast opt. Audit Result"; Rec."HISLast opt. Audit Result")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
         addafter("Foreign Trade")
@@ -77,7 +101,7 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
                 Caption = 'Industry Groups';
                 Description = 'HIS';
                 Enabled = bShowBranch;
-                SubPageLink = "Contact No." = FIELD("No.");
+                SubPageLink = "Contact No." = field("No.");
                 Visible = bShowBranch;
             }
         }
@@ -107,6 +131,7 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
         {
             action("HISNew Audit")
             {
+                ApplicationArea = All;
                 Caption = 'New Audit';
                 Image = Answers;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -114,32 +139,21 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
 
                 trigger OnAction()
                 var
-                    HisMgt: Codeunit "HIS Management";
                     AuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS140.DAKO++
                     //AuditMgt.CreateAudit(4 {Contact},"No.",0 {},'','',0D);
-                    AuditMgt.CreateAudit(4, Rec."No.", 0, '', '', WorkDate, '');
+                    AuditMgt.CreateAudit(4, Rec."No.", 0, '', '', WorkDate(), '');
                     // HIS140.DAKO--
                 end;
             }
         }
     }
-
-    var
-        _ECMLoc_: Boolean;
     //ECMManagementLoc: Codeunit "ECM Management";
 
     var
-        _ECM_: Boolean;
-
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
-        _HIS_: Boolean;
 
         bShowBranch: Boolean;
-
 
     //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
@@ -158,7 +172,6 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
     // HIS.DAKO--
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnInit".
 
@@ -186,7 +199,6 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -200,7 +212,6 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
@@ -223,7 +234,6 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -232,7 +242,6 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -272,13 +281,13 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetRange("KVSKBA Internal", false);
@@ -288,4 +297,3 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
 }
 
 #pragma implicitwith restore
-

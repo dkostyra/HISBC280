@@ -17,10 +17,10 @@ pageextension 50167 HISpageextension50167 extends "Released Production Orders"
             {
                 Description = 'HIS New';
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }
 }
-
 #pragma implicitwith restore
 

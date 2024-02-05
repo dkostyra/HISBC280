@@ -2,7 +2,7 @@
 pageextension 50027 HISpageextension50027 extends "Purchase Order"
 {
     // #1..120
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -10,7 +10,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
     // ---------------------------------------------------------------
     // 001 2021-12-07  stw     239          New Field: HISFinishEntry
     //                         284          Add Workflow SubPage + Code to Load.
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -18,7 +18,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -75,7 +75,6 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
             Editable = bEntryNotFinished;
         }
 
-
         //Unsupported feature: Code Modification on ""Buy-from Vendor No."(Control 4).OnValidate".
 
         //trigger "(Control 4)()
@@ -104,13 +103,13 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
 
         //Unsupported feature: Property Deletion (Visible) on ""Posting Description"(Control 110)".
 
-
         //Unsupported feature: Property Deletion (Editable) on ""Ship-to Contact"(Control 50)".
 
         addafter("Quote No.")
         {
             field("HISVendor Quote No."; Rec."HISVendor Quote No.")
             {
+                ApplicationArea = All;
                 Importance = Additional;
             }
         }
@@ -118,14 +117,17 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
         {
             field(HISControl50020; Rec.HISFinishEntry)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field(HISBarcode; Rec.HISBarcode)
             {
+                ApplicationArea = All;
                 Description = 'ECM';
             }
             field("HISArchived ECM"; Rec."HISArchived ECM")
             {
+                ApplicationArea = All;
                 Description = 'ECM';
             }
         }
@@ -133,6 +135,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
         {
             field("HISLanguage Code"; Rec."Language Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
             }
         }
@@ -140,6 +143,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
         {
             field("HISGen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -147,6 +151,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
         {
             field("HISRemaining Pmt. Disc. Possible"; Rec.HISRemainingPmtDiscPossible)
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -154,6 +159,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
         {
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -161,6 +167,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
         {
             field("HISReceipt not later than"; Rec."HISReceipt not later than")
             {
+                ApplicationArea = All;
             }
             group(HISWorkflow)
             {
@@ -169,32 +176,39 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
                 Editable = bEntryNotFinished;
                 field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                     Editable = false;
                 }
                 field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                     Editable = false;
                 }
                 field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
             }
@@ -207,10 +221,12 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
                 Visible = ShipToOptions = ShipToOptions::"Custom Address";
                 field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISShip-to Vendor Address Code"; Rec."HISShip-to Vendor Address Code")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
             }
@@ -219,11 +235,13 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
         {
             field("HISShip-to Customer No."; Rec."HISShip-to Customer No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
             }
             field("HISShip-to Customer Address Code"; Rec."HISShip-toCustomerAddress Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
             }
@@ -232,35 +250,38 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
         {
             part(TodoGrpExpandedViewSubf; "aWF - To-do Grp. X. View Subf")
             {
+                ApplicationArea = All;
                 Caption = 'Workflow Tasks';
                 Description = 'KVS NEw';
-                Enabled = Todogrpenabled;
-                SubPageLink = "Show Record" = CONST(true);
-                Visible = Todogrpenabled;
+                Enabled = ToDoGrpEnabled;
+                SubPageLink = "Show Record" = const(true);
+                Visible = ToDoGrpEnabled;
             }
-            part(QueryPart; HISHitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
+            // part(QueryPart; HISHitlistByPart)
+            // {
+            //     Caption = 'DMS-Documents';
+            //     Description = 'ECM';
+            //     Visible = false;
+            // }
         }
         addafter(ApprovalFactBox)
         {
             part(WorkflowNotes; "aWF Puchase Comments FactBox")
             {
+                ApplicationArea = All;
                 Caption = 'Workflow Notes';
                 Description = 'HIS New';
             }
         }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // ToDo : ECM File Plan Integration, HitListByPart
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
     actions
     {
@@ -277,9 +298,10 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
         {
             action("HISGuarantee Statements")
             {
+                ApplicationArea = All;
                 Caption = 'Guarantee Statements';
                 Description = 'HIS New';
-                RunObject = Page "HISGuarantee Statement List";
+                RunObject = page "HISGuarantee Statement List";
             }
         }
         addafter(Action13)
@@ -292,6 +314,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
                 separator(Action50031) { }
                 action("HISFinish Entry")
                 {
+                    ApplicationArea = All;
                     Caption = 'Finish Entry';
                     Enabled = bFinishEntry;
                     Image = Register;
@@ -300,21 +323,18 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
                     Visible = bFinishEntry;
 
                     trigger OnAction()
-                    var
-                        ReleasePurchDoc: Codeunit "Release Purchase Document";
-                        _KFWLoc_: Boolean;
-                        SanctionCheckOKLoc: Boolean;
                     begin
                         // HIS.DAKO++
                         if bFinishEntry then begin
                             Rec.Validate(HISFinishEntry, true);
-                            Rec.Modify;
+                            Rec.Modify();
                         end;
                         // HIS.DAKO--
                     end;
                 }
                 action("HISEdit Document")
                 {
+                    ApplicationArea = All;
                     Caption = 'Edit Document';
                     Enabled = bFinishEntry;
                     Image = EditLines;
@@ -342,12 +362,13 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
                 Caption = 'DMS';
                 action(HISCreateBarcode)
                 {
+                    ApplicationArea = All;
                     Caption = 'Assign Invoice';
                     Image = ExecuteBatch;
                     Promoted = true;
                     PromotedCategory = New;
                     PromotedIsBig = true;
-                    ShortCutKey = 'Ctrl+Y';
+                    ShortcutKey = 'Ctrl+Y';
 
                     trigger OnAction()
                     var
@@ -360,6 +381,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
                 }
                 action(HISRemoveBarcode)
                 {
+                    ApplicationArea = All;
                     Caption = 'Remove barcode';
                     Image = Reuse;
                     Promoted = true;
@@ -380,28 +402,29 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
         {
             action("HISLine List")
             {
+                ApplicationArea = All;
                 Caption = 'Line List';
                 Image = Line;
 
                 trigger OnAction()
                 var
-                    pLineList: Page "HISPurch. Order Lines HLG";
                     rPurchLine: Record "Purchase Line";
+                    pLineList: Page "HISPurch. Order Lines HLG";
                 begin
                     rPurchLine.SetRange("Document No.", Rec."No.");
                     pLineList.SetTableView(rPurchLine);
-                    pLineList.RunModal;
+                    pLineList.RunModal();
                 end;
             }
             action("HISNew Audit")
             {
+                ApplicationArea = All;
                 Caption = 'New Audit';
                 Description = 'HIS New';
                 Image = Answers;
 
                 trigger OnAction()
                 var
-                    HisMgt: Codeunit "HIS Management";
                     AuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS140.DAKO++
@@ -414,6 +437,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
             }
             action(HISEquipment)
             {
+                ApplicationArea = All;
                 Caption = 'Equipment';
                 Image = MaintenanceRegistrations;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -422,28 +446,29 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
                 trigger OnAction()
                 var
                     irEq: Record HISEquipment;
-                    ifEq: Page "HISEquipment List";
                     irPurchLine: Record "Purchase Line";
+                    ifEq: Page "HISEquipment List";
                 begin
                     irPurchLine.SetRange("Document Type", Rec."Document Type");
                     irPurchLine.SetRange("Document No.", Rec."No.");
-                    if irPurchLine.FindSet then
+                    if irPurchLine.FindSet() then
                         repeat
                             irEq.SetRange("Order No.", irPurchLine."Document No.");
                             irEq.SetRange("Order Line No.", irPurchLine."Line No.");
-                            if irEq.FindSet then
+                            if irEq.FindSet() then
                                 repeat
                                     irEq.Mark(true);
-                                until irEq.Next = 0;
-                        until irPurchLine.Next = 0;
+                                until irEq.Next() = 0;
+                        until irPurchLine.Next() = 0;
                     irEq.SetRange("Order Line No.");
                     irEq.MarkedOnly(true);
                     ifEq.SetTableView(irEq);
-                    ifEq.RunModal;
+                    ifEq.RunModal();
                 end;
             }
             action("HISEquipment Group")
             {
+                ApplicationArea = All;
                 Caption = 'Equipment Group';
                 Ellipsis = true;
                 Image = MaintenanceLedgerEntries;
@@ -459,7 +484,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
                     //pEqAss.SetOrderNo("No.");
                     pEqAss.SetSourceDocument(0, Rec."No.");
 
-                    pEqAss.RunModal;
+                    pEqAss.RunModal();
                     // HIS410.DAKO--
                 end;
             }
@@ -467,29 +492,11 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
     }
 
     var
-        rPurchPaySetup: Record "Purchases & Payables Setup";
 
-    var
-        _ECMLoc_: Integer;
-        ECMManagementLoc: Codeunit "HISECM Management";
-        _KVSLoc_: Boolean;
-        PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
-
-    var
-        _ECM_: Boolean;
-
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
-        _KVSV_: Boolean;
-
+        bEntryNotFinished: Boolean;
+        bFinishEntry: Boolean;
         ToDoGrpEnabled: Boolean;
         LastEntryNoBuffer: Integer;
-        EditModeFirstErr: Label 'Please switch to Edit Mode first.';
-        _HISGV_: Boolean;
-        bFinishEntry: Boolean;
-        bEntryNotFinished: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
@@ -517,7 +524,6 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
     //Stop HIS019.dako
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -552,7 +558,6 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnInit".
 
     //trigger (Variable: rPurchPaySetup)()
@@ -561,7 +566,6 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnInit".
 
@@ -586,7 +590,6 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -604,7 +607,6 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
     // HIS.DAKO--
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnNewRecord".
 
@@ -631,7 +633,6 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
     //trigger OnNextRecord()
@@ -653,7 +654,6 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -662,7 +662,6 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -707,29 +706,28 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
     local procedure LoadExpandedView()
     var
         aWFAssignedtoRecordIDRelLoc: Record "aWF - Assigned to RecordID Rel";
-        TableIDLoc: Integer;
         EntryNoLoc: Integer;
+        TableIDLoc: Integer;
     begin
         // START KVS001.stw
-        if not ToDoGrpEnabled then begin
+        if not ToDoGrpEnabled then
             exit;
-        end;
         TableIDLoc := 0;
         EntryNoLoc := 0;
-        if aWFAssignedtoRecordIDRelLoc.Get(DATABASE::"Purchase Header", Rec.RecordId) then begin
+        if aWFAssignedtoRecordIDRelLoc.Get(Database::"Purchase Header", Rec.RecordId) then begin
             TableIDLoc := aWFAssignedtoRecordIDRelLoc."Table ID";
             EntryNoLoc := aWFAssignedtoRecordIDRelLoc."Entry No.";
         end;
         if (EntryNoLoc <> 0) or
             (LastEntryNoBuffer <> EntryNoLoc)
         then begin
-            CurrPage.TodoGrpExpandedViewSubf.PAGE.LoadRec(
+            CurrPage.TodoGrpExpandedViewSubf.Page.LoadRec(
               EntryNoLoc,
               TableIDLoc,
               true, false);
             LastEntryNoBuffer := EntryNoLoc;
         end;
-        CurrPage.TodoGrpExpandedViewSubf.PAGE.DummyOnTimer;
+        CurrPage.TodoGrpExpandedViewSubf.Page.DummyOnTimer();
         // STOP KVS001.stw
     end;
 
@@ -739,13 +737,13 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -755,4 +753,3 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
 }
 
 #pragma implicitwith restore
-

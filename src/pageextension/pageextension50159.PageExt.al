@@ -25,6 +25,7 @@ pageextension 50159 HISpageextension50159 extends "Sales Credit Memos"
                 Image = Print;
                 Promoted = true;
                 PromotedCategory = "Report";
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var

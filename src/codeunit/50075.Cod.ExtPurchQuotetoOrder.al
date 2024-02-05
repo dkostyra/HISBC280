@@ -13,7 +13,7 @@ codeunit 50075 "HISExt. Purch.-Quote to Order"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 96, 'OnCreatePurchHeaderOnBeforePurchOrderHeaderInsert', '', false, false)]
-    local procedure x(var PurchOrderHeader: Record "Purchase Header"; PurchQuoteHeader: Record "Purchase Header")
+    local procedure x(var PurchOrderHeader: Record "Purchase Header")
     var
         JobPostingApprovalMgtLoc: Codeunit "HISJob Posting Approval Mgt.";
     begin

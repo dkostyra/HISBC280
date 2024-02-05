@@ -16,6 +16,7 @@ pageextension 50117 HISpageextension50117 extends "Purchase List Archive"
             field("HISPosting Description"; Rec."Posting Description")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -24,6 +25,7 @@ pageextension 50117 HISpageextension50117 extends "Purchase List Archive"
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
         addafter("Currency Code")
@@ -31,18 +33,22 @@ pageextension 50117 HISpageextension50117 extends "Purchase List Archive"
             field("HISCreated by"; Rec."HISCreated by")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISCreated on"; Rec."HISCreated on")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISChanged by"; Rec."HISChanged by")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISChanged on"; Rec."HISChanged on")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
     }
@@ -59,9 +65,6 @@ pageextension 50117 HISpageextension50117 extends "Purchase List Archive"
     */
     //end;
 
-    local procedure _HISFct_()
-    begin
-    end;
 
     local procedure SetVendorFilter()
     var

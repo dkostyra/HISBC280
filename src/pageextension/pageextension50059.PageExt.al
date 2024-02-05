@@ -18,6 +18,7 @@ pageextension 50059 HISpageextension50059 extends "Posted Sales Shipments"
                 Caption = 'New Audit';
                 Description = 'HIS New';
                 Image = Answers;
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var

@@ -123,7 +123,7 @@ report 50073 "HISHBP PSA Job PSP"
             column(PSA_Job_PSP_Header_BudgetstatusCaption; FieldCaption(Budgetstatus))
             {
             }
-            dataitem("PSA Job PSP Line"; "PSA Job PSP Line")
+            dataitem("PSA Job PSP Line"; "KVSPSAJobPSPLine")
             {
                 CalcFields = "Subtotal Total Qty.";
                 DataItemLink = "Job No." = FIELD("Job No."), "Job Budget Name" = FIELD("Job Budget Name"), "Version No." = FIELD("Version No.");
@@ -244,7 +244,7 @@ report 50073 "HISHBP PSA Job PSP"
                 dataitem("PSP Job Text Line"; "KVSPSAPSP Job Text Line")
                 {
                     DataItemLink = "Job No." = FIELD("Job No."), "Version No." = FIELD("Version No."), "Table Line" = FIELD("Line No.");
-                    DataItemTableView = SORTING("Table Name", "Job No.", "Job Budget Name", "Version No.", "Table Line", "Budget Line No.", Position, "Line No.") ORDER(Ascending) WHERE("Table Name" = CONST("PSA Job PSP Line"));
+                    DataItemTableView = SORTING("Table Name", "Job No.", "Job Budget Name", "Version No.", "Table Line", "Budget Line No.", Position, "Line No.") ORDER(Ascending) WHERE("Table Name" = CONST("KVSPSAJobPSPLine"));
                     column(PSPJobTextLine_TableName; "Table Name")
                     {
                     }
@@ -422,24 +422,24 @@ report 50073 "HISHBP PSA Job PSP"
                 }
                 dataitem("Job Ledger Entry"; "Job Ledger Entry")
                 {
-                    DataItemLink = "Job No." = FIELD("Job No."), "Work Package Code" = FIELD("No."), "Posting Date" = FIELD("Date Filter"), "Phase Code" = FIELD("Phase Code"), "Task Code" = FIELD("Task Code"), "Step Code" = FIELD("Step Code");
-                    DataItemTableView = SORTING("Job No.", "Entry Type", "Posting Date", "Work Package Code", "Phase Code", "Task Code", "Step Code", "Budget Line No.") WHERE("Entry Type" = CONST(Usage), Advance = CONST(false), "Clear unreal. Advance" = CONST(false), "Prepayment Closing" = CONST(false), "Prepayment Received/Payed" = CONST(false));
+                    DataItemLink = "Job No." = FIELD("Job No."), "KVSPSAWork Package Code" = FIELD("No."), "Posting Date" = FIELD("Date Filter"), "KVSPSAPhase Code" = FIELD("Phase Code"), "KVSPSATask Code" = FIELD("Task Code"), "KVSPSAStep Code" = FIELD("Step Code");
+                    DataItemTableView = SORTING("Job No.", "Entry Type", "Posting Date", "KVSPSAWork Package Code", "KVSPSAPhase Code", "KVSPSATask Code", "KVSPSAStep Code", "KVSPSABudget Line No.") WHERE("Entry Type" = CONST(Usage), Advance = CONST(false), "Clear unreal. Advance" = CONST(false), "Prepayment Closing" = CONST(false), "Prepayment Received/Payed" = CONST(false));
                     column(JobLedgerEntry_JobNo; "Job Ledger Entry"."Job No.")
                     {
                     }
                     column(JobLedgerEntry_TaskNo; "Job Ledger Entry"."Job Task No.")
                     {
                     }
-                    column(JobLedgerEntry_WorkPackageCode; "Job Ledger Entry"."Work Package Code")
+                    column(JobLedgerEntry_WorkPackageCode; "Job Ledger Entry"."KVSPSAWork Package Code")
                     {
                     }
-                    column(JobLedgerEntry_PhaseCode; "Job Ledger Entry"."Phase Code")
+                    column(JobLedgerEntry_PhaseCode; "Job Ledger Entry"."KVSPSAPhase Code")
                     {
                     }
-                    column(JobLedgerEntry_TaskCode; "Job Ledger Entry"."Task Code")
+                    column(JobLedgerEntry_TaskCode; "Job Ledger Entry"."KVSPSATask Code")
                     {
                     }
-                    column(JobLedgerEntry_StepCode; "Job Ledger Entry"."Step Code")
+                    column(JobLedgerEntry_StepCode; "Job Ledger Entry"."KVSPSAStep Code")
                     {
                     }
                     column(JobLedgerEntry_EntryNo; "Job Ledger Entry"."Entry No.")
@@ -478,7 +478,7 @@ report 50073 "HISHBP PSA Job PSP"
                     column(JobLedgerEntry_TotalPriceLCY; "Job Ledger Entry"."Total Price (LCY)")
                     {
                     }
-                    column(JobLedgerEntry_Invoiced; "Job Ledger Entry".Invoiced)
+                    column(JobLedgerEntry_Invoiced; "Job Ledger Entry".KVSPSAInvoiced)
                     {
                     }
                     column(JobLedgerEntry_UPM; "Job Ledger Entry"."Unit of Measure Code")
@@ -497,10 +497,10 @@ report 50073 "HISHBP PSA Job PSP"
                     begin
                         rJobLEntry.SetRange("Entry Type", rJobLEntry."Entry Type"::Usage);
                         rJobLEntry.SetRange("Job No.", "PSA Job PSP Line"."Job No.");
-                        rJobLEntry.SetRange("Work Package Code", "PSA Job PSP Line"."No.");
-                        rJobLEntry.SetRange("Phase Code", "PSA Job PSP Line"."Phase Code");
-                        rJobLEntry.SetRange("Task Code", "PSA Job PSP Line"."Task Code");
-                        rJobLEntry.SetRange("Step Code", "PSA Job PSP Line"."Step Code");
+                        rJobLEntry.SetRange("KVSPSAWork Package Code", "PSA Job PSP Line"."No.");
+                        rJobLEntry.SetRange("KVSPSAPhase Code", "PSA Job PSP Line"."Phase Code");
+                        rJobLEntry.SetRange("KVSPSATask Code", "PSA Job PSP Line"."Task Code");
+                        rJobLEntry.SetRange("KVSPSAStep Code", "PSA Job PSP Line"."Step Code");
                         rJobLEntry.SetRange(Advance, false);
                         rJobLEntry.SetRange("Clear unreal. Advance", false);
                         rJobLEntry.SetRange("Prepayment Closing", false);
@@ -525,7 +525,7 @@ report 50073 "HISHBP PSA Job PSP"
 
                     // START PSA017.stw
                     TypeOption := Type;
-                    RecordRefloc.Open(DATABASE::"PSA Job PSP Line");
+                    RecordRefloc.Open(DATABASE::"KVSPSAJobPSPLine");
                     typeFieldRefloc := RecordRefloc.Field(FieldNo(Type)); // Type
                     TypeOptionString := SelectStr((TypeOption + 1), typeFieldRefloc.OptionString);
                     // STOP PSA017.stw
@@ -604,7 +604,7 @@ report 50073 "HISHBP PSA Job PSP"
         Job: Record Job;
         Resource: Record Resource;
         Customer: Record Customer;
-        Subtotals: Codeunit "General Functions PSA";
+        Subtotals: Codeunit "KVSPSAGeneral Functions PSA";
         ShowBudgetLines: Boolean;
         IndentStr: Text[30];
         LoopCounter: Integer;

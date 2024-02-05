@@ -15,6 +15,7 @@ pageextension 50128 HISpageextension50128 extends "Get Receipt Lines"
             {
                 Description = 'KVS New';
                 HideValue = OrderNoHideValue;
+                ApplicationArea = All;
             }
         }
     }

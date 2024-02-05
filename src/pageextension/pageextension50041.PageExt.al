@@ -16,11 +16,13 @@ pageextension 50041 HISpageextension50041 extends "Sales Quote Subform"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
             }
 
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 Description = 'HIS NEw';
+                ApplicationArea = All;
             }
         }
     }

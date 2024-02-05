@@ -15,6 +15,7 @@ pageextension 50168 HISpageextension50168 extends "Finished Production Orders"
             {
                 Description = 'HIS New';
                 Visible = false;
+                ApplicationArea = ALl;
             }
         }
     }

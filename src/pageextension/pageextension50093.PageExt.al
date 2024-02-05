@@ -19,49 +19,59 @@ pageextension 50093 HISpageextension50093 extends "Dimension Values"
         {
             field(HISDescription; Rec.HISDescription)
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISIdentification Code"; Rec."HISIdentification Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISJob No."; Rec."HISJob No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 DrillDown = false;
             }
             field("HISJob Description"; Rec."HISJob Description")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 DrillDown = false;
             }
             field("HISJob Cost center"; Rec."HISJob Cost center")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 DrillDown = false;
             }
             field("HISResponsible Code"; Rec."HISResponsible Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 DrillDown = false;
             }
             field("HISResponsible Name"; Rec."HISResponsible Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 DrillDown = false;
             }
-            field("HISResponsible Cost Center Code"; GetResponsibleCostCenter)
+            field("HISResponsible Cost Center Code"; GetResponsibleCostCenter())
             {
+                ApplicationArea = All;
                 Caption = 'Responsible Cost Center Code';
                 Editable = false;
                 Visible = false;
             }
             field("HISNo. of Sets Used"; Rec."HISNo. of Sets Used")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISAdmin. Project Code"; Rec."HISAdmin. Project Code")
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -71,11 +81,12 @@ pageextension 50093 HISpageextension50093 extends "Dimension Values"
         {
             action("HISDimension Mapping")
             {
+                ApplicationArea = All;
                 Caption = 'Dimension Mapping';
                 Description = 'KVS New';
                 Image = MapAccounts;
-                RunObject = Page "HISDimension Mapping List";
-                RunPageLink = "Dimension Code" = FIELD("Dimension Code");
+                RunObject = page "HISDimension Mapping List";
+                RunPageLink = "Dimension Code" = field("Dimension Code");
             }
         }
     }
@@ -93,4 +104,3 @@ pageextension 50093 HISpageextension50093 extends "Dimension Values"
 }
 
 #pragma implicitwith restore
-

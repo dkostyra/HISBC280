@@ -6,14 +6,14 @@ pageextension 50082 HISpageextension50082 extends "Purch. Credit Memo Statistics
 
     //Unsupported feature: Code Insertion on "OnOpenPage".
 
-    //trigger OnOpenPage()
-    //begin
-    /*
-    // HIS.DAKO++
-    SetVendorFilter;
-    // HIS.DAKO--
-    */
-    //end;
+    trigger OnOpenPage()
+    begin
+
+        // HIS.DAKO++
+        SetVendorFilter;
+        // HIS.DAKO--
+
+    end;
 
     local procedure _HISFct_()
     begin

@@ -7,6 +7,7 @@ pageextension 50133 HISpageextension50133 extends "Item Categories"
         {
             field("HISParent Category"; Rec."Parent Category")
             {
+                ApplicationArea = All;
             }
         }
     }

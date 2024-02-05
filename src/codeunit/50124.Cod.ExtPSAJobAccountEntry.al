@@ -34,8 +34,8 @@ codeunit 50124 "HISExt. PSA Job Account Entry"
             PSAJobAccountEntryVar.Type::"Group (Resource)":
                 begin
                     ResourceGroupLoc.Get(PSAJobAccountEntryVar."No.");
-                    ResourceGroupLoc.TestField("Gen. Product Posting Group");
-                    exit(ResourceGroupLoc."Gen. Product Posting Group");
+                    ResourceGroupLoc.TestField(KVSPSAGenProductPostingGroup);
+                    exit(ResourceGroupLoc.KVSPSAGenProductPostingGroup);
                 end;
             PSAJobAccountEntryVar.Type::Resource:
                 begin

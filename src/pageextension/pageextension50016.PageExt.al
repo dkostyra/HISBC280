@@ -7,6 +7,7 @@ pageextension 50016 HISpageextension50016 extends "Item Lookup"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
             }
         }
     }

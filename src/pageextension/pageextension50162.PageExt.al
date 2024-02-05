@@ -2,7 +2,7 @@
 pageextension 50162 HISpageextension50162 extends "Purchase Order List"
 {
     // #1..57
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -10,7 +10,7 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
     // ---------------------------------------------------------------
     // 001 2021-11-30  stw     286          New Field HISFinishEntry
     //                         679          New Field: "Created by"
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -18,7 +18,7 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-30  stw     600,956      Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -35,7 +35,6 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
     // 008 HIS     2021-11-10   DAKO   (LUDU 600)   Added FilePlan
     layout
     {
-
         //Unsupported feature: Property Modification (Name) on ""No."(Control 2)".
 
         modify("Posting Description")
@@ -46,6 +45,7 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
         {
             field("HISVendor Posting Group"; Rec."Vendor Posting Group")
             {
+                ApplicationArea = All;
                 Editable = false;
             }
         }
@@ -53,6 +53,7 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
         {
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -60,6 +61,7 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
         {
             field("HISPromised Receipt Date"; Rec."Promised Receipt Date")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -67,6 +69,7 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
         {
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -74,6 +77,7 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
         {
             field("HISaWF Status Name"; Rec."HISaWF Status Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -81,18 +85,22 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
         {
             field("HISOutst. Amt. w. OH Lvl 1 (LCY)"; Rec."HISOutstAmt w. OH Lvl 1 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISOutst. Amt. w. OH Lvl 2 (LCY)"; Rec."HISOutstAmt w. OH Lvl 2 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISOutst. Amt. (LCY)"; Rec."HISOutst. Amt. (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISFinish Entry"; Rec.HISFinishEntry)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             // field("HISCreated By"; "KVSPSACreated By")
@@ -118,32 +126,24 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
         {
             action("HISLine List")
             {
+                ApplicationArea = All;
                 Caption = 'Line List';
                 Image = Line;
 
                 trigger OnAction()
                 var
-                    pLineList: Page "HISPurch. Order Lines HLG";
                     rPurchLine: Record "Purchase Line";
+                    pLineList: Page "HISPurch. Order Lines HLG";
                 begin
                     // HIS.Dako++
                     rPurchLine.SetRange("Document No.", Rec."No.");
                     pLineList.SetTableView(rPurchLine);
-                    pLineList.RunModal;
+                    pLineList.RunModal();
                     // HIS.Dako--
                 end;
             }
         }
     }
-
-    var
-        _ECMLoc_: Boolean;
-    //ECMManagementLoc: Codeunit "ECM Management";
-
-    var
-        _ECM_: Boolean;
-        FilePlanActive: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
@@ -170,7 +170,6 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -179,7 +178,6 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -217,13 +215,13 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -233,4 +231,3 @@ pageextension 50162 HISpageextension50162 extends "Purchase Order List"
 }
 
 #pragma implicitwith restore
-

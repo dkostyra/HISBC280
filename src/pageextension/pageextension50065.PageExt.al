@@ -6,18 +6,16 @@ pageextension 50065 HISpageextension50065 extends "Vendor Purchases"
 
     //Unsupported feature: Code Insertion on "OnOpenPage".
 
-    //trigger OnOpenPage()
-    //begin
-    /*
-    // HIS.DAKO++
-    SetVendorFilter;
-    // HIS.DAKO--
-    */
-    //end;
-
-    local procedure _HISFct_()
+    trigger OnOpenPage()
     begin
+
+        // HIS.DAKO++
+        SetVendorFilter;
+        // HIS.DAKO--
+
     end;
+
+
 
     local procedure SetVendorFilter()
     var

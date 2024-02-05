@@ -8,18 +8,22 @@ pageextension 50137 HISpageextension50137 extends "Inventory Posting Setup Card"
             field("HISConsumption Account No."; Rec."HISConsumption Account No.")
             {
                 Visible = PostInvAdjmtAccountsVisible;
+                ApplicationArea = All;
             }
             field("HISAccNo Change f. Semifin. Goods"; Rec."HISAccNo Change f. Semifin. Goods")
             {
                 Visible = PostInvAdjmtAccountsVisible;
+                ApplicationArea = All;
             }
             field("HISAccNo Change f. Finished Goods"; Rec."HISAccNo Change f. Finished Goods")
             {
                 Visible = PostInvAdjmtAccountsVisible;
+                ApplicationArea = All;
             }
             field("HISMfg. Overhead Account No."; Rec."HISMfg. Overhead Account No.")
             {
                 Visible = PostInvAdjmtAccountsVisible;
+                ApplicationArea = All;
             }
         }
     }

@@ -13,6 +13,7 @@ pageextension 50112 HISpageextension50112 extends "Contact Industry Groups"
             field(HISDescription; Rec.HISDescription)
             {
                 Description = 'HIS';
+                ApplicationArea = All;
             }
         }
     }

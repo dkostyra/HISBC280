@@ -2,7 +2,7 @@
 pageextension 50015 HISpageextension50015 extends "Item List"
 {
     // #1..57
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -11,7 +11,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
     // 001 2021-12-08  stw     51           New Field Effort Type
     //                         1032         Insert field "Description 2"
     //                         1043         Insert field Vendor Name
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -19,7 +19,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -35,6 +35,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
         {
             field("HISNo. 2"; Rec."No. 2")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
             }
         }
@@ -42,6 +43,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -49,6 +51,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
         {
             field("HISVendor Name"; Rec."HISVendor Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
             }
             // ToDo : Calculate Qty. in Active Budget Lines
@@ -71,6 +74,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
             // }
             field("HISQty. to Complete PSA Budget"; Rec."HISQty. to Complete PSA Budget")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
             }
         }
@@ -78,6 +82,7 @@ pageextension 50015 HISpageextension50015 extends "Item List"
         {
             field(HISNoOfDuplicates; NoOfDuplicates)
             {
+                ApplicationArea = All;
                 Caption = 'No. of Duplicates';
 
                 trigger OnLookup(var Text: Text): Boolean
@@ -88,25 +93,25 @@ pageextension 50015 HISpageextension50015 extends "Item List"
                     rItem.SetFilter("No.", '<>%1', Rec."No.");
                     if Rec.Description <> '' then begin
                         rItem.SetRange(Description, Rec.Description);
-                        if rItem.FindSet then
+                        if rItem.FindSet() then
                             repeat
                                 rItem.Mark(true);
-                            until rItem.Next = 0;
+                            until rItem.Next() = 0;
                         rItem.SetRange(Description);
                     end;
                     if Rec."Vendor Item No." <> '' then begin
                         rItem.SetRange("Vendor Item No.", Rec."Vendor Item No.");
-                        if rItem.FindSet then
+                        if rItem.FindSet() then
                             repeat
                                 rItem.Mark(true);
-                            until rItem.Next = 0;
+                            until rItem.Next() = 0;
                         rItem.SetRange("Vendor Item No.");
                     end;
                     rItem.MarkedOnly(true);
-                    if rItem.FindSet then begin
+                    if rItem.FindSet() then begin
                         ItemList.SetRecord(rItem);
                         ItemList.SetTableView(rItem);
-                        ItemList.RunModal;
+                        ItemList.RunModal();
                     end;
                 end;
             }
@@ -115,39 +120,44 @@ pageextension 50015 HISpageextension50015 extends "Item List"
         {
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
             field("HISLatest Direct Unit Cost"; Rec."HISLatest Direct Unit Cost")
             {
+                ApplicationArea = All;
             }
             field("HISLatest Unit Price"; Rec."HISLatest Unit Price")
             {
+                ApplicationArea = All;
             }
-            part(QueryPart; HISHitlistByPart)
-            {
-                Caption = 'DMS-Dokumente';
-                Description = 'ECM';
-                Visible = false;
-            }
+            // ToDo : HitListByPart
+            // part(QueryPart; HISHitlistByPart)
+            // {
+            //     Caption = 'DMS-Dokumente';
+            //     Description = 'ECM';
+            //     Visible = false;
+            // }
         }
-        addfirst(FactBoxes)
-        {
-            part("Item Picture FactBox"; "HISItem Picture FactBox")
-            {
-                Caption = 'Item Picture FactBox';
-                Description = 'HIS New';
-                SubPageLink = "No." = FIELD("No.");
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // addfirst(FactBoxes)
+        // {
+        //     part("Item Picture FactBox"; "HISItem Picture FactBox")
+        //     {
+        //         Caption = 'Item Picture FactBox';
+        //         Description = 'HIS New';
+        //         SubPageLink = "No." = FIELD("No.");
+        //     }
+        // }
+        // ToDo : ECM File Plan Integration
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
     actions
     {
@@ -155,16 +165,18 @@ pageextension 50015 HISpageextension50015 extends "Item List"
         {
             action("HISEPlan Import Worksheet")
             {
+                ApplicationArea = All;
                 Caption = 'EPlan Import Worksheet';
                 Description = 'HIS New';
                 Image = Import;
-                RunObject = Page "HISEPlan Item Im-/Export";
+                RunObject = page "HISEPlan Item Im-/Export";
             }
         }
         addafter("Stockkeepin&g Units")
         {
             action("HISBarcode Print")
             {
+                ApplicationArea = All;
                 Caption = 'Barcode Print...';
 
                 trigger OnAction()
@@ -175,23 +187,16 @@ pageextension 50015 HISpageextension50015 extends "Item List"
                     // HIS.DAKO++
                     CurrPage.SetSelectionFilter(rItem);
                     pPrint.SetItems(rItem);
-                    pPrint.RunModal;
+                    pPrint.RunModal();
                     // HIS.DAKO--
                 end;
             }
         }
     }
+    //ECMManagementLoc: Codeunit "ECM Management";
 
     var
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Integer;
-        FilePlanActive: Boolean;
-        QueryActive: Boolean;
         NoOfDuplicates: Integer;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
@@ -224,7 +229,6 @@ pageextension 50015 HISpageextension50015 extends "Item List"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
     //trigger OnAfterGetRecord()
@@ -244,7 +248,6 @@ pageextension 50015 HISpageextension50015 extends "Item List"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -253,7 +256,6 @@ pageextension 50015 HISpageextension50015 extends "Item List"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -283,4 +285,3 @@ pageextension 50015 HISpageextension50015 extends "Item List"
 }
 
 #pragma implicitwith restore
-

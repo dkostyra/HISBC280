@@ -222,6 +222,12 @@ tableextension 50053 HIStableextension50053 extends "Purchases & Payables Setup"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
+        field(71150; "Invoice Receipt Nos."; Code[20])
+        {
+            TableRelation = "No. Series";
+            Description = 'GL';
+            DataClassification = CustomerContent;
+        }
     }
 }
 

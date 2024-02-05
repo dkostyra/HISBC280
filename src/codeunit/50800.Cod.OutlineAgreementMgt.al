@@ -26,11 +26,9 @@ codeunit 50800 "HISOutline Agreement Mgt."
     var
         OutlineAgreementSetupLoc: Record "HISOutline Agreement Setup";
     begin
-        with OutlineAgreementSetupLoc do begin
-            if not FindFirst then begin
-                Init;
-                Insert(true);
-            end;
+        if not OutlineAgreementSetupLoc.FindFirst then begin
+            OutlineAgreementSetupLoc.Init;
+            OutlineAgreementSetupLoc.Insert(true);
         end;
     end;
 
@@ -58,7 +56,7 @@ codeunit 50800 "HISOutline Agreement Mgt."
         // Update PSP Lines (Even not active one)
         PSAJobPSPLineLoc.Reset;
         PSAJobPSPLineLoc.SetRange("Job No.", Rec."No.");
-        PSAJobPSPLineLoc.SetRange("HISOutline Agreement Performance", true);
+        PSAJobPSPLineLoc.SetRange("HISOutlineAgreementPerformance", true);
         if PSAJobPSPLineLoc.FINDSET(TRUE) then begin
             repeat
                 PSAJobPSPLineLoc.Validate("HISOutline Agreement No.", Rec."HISOutline Agreement No.");
@@ -67,7 +65,7 @@ codeunit 50800 "HISOutline Agreement Mgt."
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnAfterValidateEvent', 'HISOutline Agreement Performance', false, false)]
+    [EventSubscriber(ObjectType::Table, 5026264, 'OnAfterValidateEvent', 'HISOutlineAgreementPerformance', false, false)]
     local procedure FillOutlineAgreementNoAfterValidateOutlineAgreementPerformanceInPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     var
         JobLoc: Record Job;
@@ -102,7 +100,7 @@ codeunit 50800 "HISOutline Agreement Mgt."
         PSPLinespostedJTLELoc: Query "HISPSP Lines posted (JTLE)";
     begin
         PSPLinespostedJLELoc.SetRange(JobNoFilter, JobVar."No.");
-        PSPLinespostedJLELoc.SetRange(OutlineAgreementPerfFilter, true);
+        PSPLinespostedJLELoc.Setfilter(OutlineAgreementPerfFilter, '=true');
         PSPLinespostedJLELoc.Open;
         HasEntriesRetValue := PSPLinespostedJLELoc.Read;
         PSPLinespostedJLELoc.Close;

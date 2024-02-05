@@ -17,6 +17,7 @@ pageextension 50025 HISpageextension50025 extends "Sales Invoice Subform"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Blanket Order Line No.")
@@ -25,12 +26,14 @@ pageextension 50025 HISpageextension50025 extends "Sales Invoice Subform"
             {
                 Description = 'HIS New';
                 Visible = false;
+                ApplicationArea = All;
             }
             field("HISEntry No. Planning Entry"; Rec."KVSADVEntry No. Planning Entry")
             {
                 Description = 'HIS New';
                 Editable = false;
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }

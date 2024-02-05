@@ -16,6 +16,7 @@ pageextension 50024 HISpageextension50024 extends "Sales Order Subform"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Blanket Order Line No.")
@@ -24,6 +25,7 @@ pageextension 50024 HISpageextension50024 extends "Sales Order Subform"
             {
                 Description = 'HIS New';
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }

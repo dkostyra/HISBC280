@@ -32,6 +32,7 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
         addafter("Job Queue Status")
@@ -39,6 +40,7 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
             field("HISFinish Entry"; Rec.HISFinishEntry)
             {
                 Description = 'KVS New';
+                ApplicationArea = All;
             }
         }
         // ToDo : ECM File Plan Integration

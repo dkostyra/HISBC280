@@ -22,6 +22,7 @@ pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
         {
             field("HISVendor Name"; Rec."HISVendor Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -29,6 +30,7 @@ pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
         {
             field("HISDescription 2"; Rec."HISDescription 2")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -36,18 +38,22 @@ pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
         {
             field("HISCreation DateTime"; Rec."HISCreation DateTime")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field(HISObsolete; Rec.HISObsolete)
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field(HISTreated; Rec.HISTreated)
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field(HISGTIN; Rec.HISGTIN)
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -55,6 +61,7 @@ pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
         {
             field("HISQty. per Unit of Measure"; Rec."HISQty. per Unit of Measure")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -65,6 +72,7 @@ pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
         {
             action("HISUpdate Item")
             {
+                ApplicationArea = All;
                 Caption = 'Update Items';
                 Description = 'HIS NEw';
                 Image = UpdateDescription;
@@ -76,12 +84,13 @@ pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
                     HISNonstockItemMgtLoc: Codeunit "HIS Nonstock Item Mgt.";
                 begin
                     // HIS200.DAKO++
-                    HISNonstockItemMgtLoc.OnAfterImportNSItem;
+                    HISNonstockItemMgtLoc.OnAfterImportNSItem();
                     // HIS200.DAKO--
                 end;
             }
             action("HISDelete Obsolete Nonstock Items")
             {
+                ApplicationArea = All;
                 Caption = 'Delete Obsolete Nonstock Items';
                 Description = 'HIS New';
                 Image = DeleteExpiredComponents;
@@ -91,12 +100,13 @@ pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
                     HISNonstockItemMgtLoc: Codeunit "HIS Nonstock Item Mgt.";
                 begin
                     // HIS200.DAKO++
-                    HISNonstockItemMgtLoc.DeleteObsoleteNSItems;
+                    HISNonstockItemMgtLoc.DeleteObsoleteNSItems();
                     // HIS200.DAKO--
                 end;
             }
             action("HISExcel Export/Import")
             {
+                ApplicationArea = All;
                 Caption = 'Excel Import/Export';
                 Description = 'HIS New';
                 Image = Excel;
@@ -112,13 +122,13 @@ pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
                 begin
                     // HIS200.DAKO++
                     Rec.FilterGroup(0);
-                    irExcelMapHeader.SetRange("Page ID", PAGE::"Catalog Item Card");
+                    irExcelMapHeader.SetRange("Page ID", Page::"Catalog Item Card");
                     irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
                     Rec.FilterGroup(2);
-                    if not irExcelMapHeader.FindFirst then
+                    if not irExcelMapHeader.FindFirst() then
                         Error(TextErrExcelMap);
                     iExcelMapList.SetTableView(irExcelMapHeader);
-                    iExcelMapList.RunModal;
+                    iExcelMapList.RunModal();
                     // HIS200.DAKO--
                 end;
             }
@@ -127,4 +137,3 @@ pageextension 50131 HISpageextension50131 extends "Catalog Item Card"
 }
 
 #pragma implicitwith restore
-

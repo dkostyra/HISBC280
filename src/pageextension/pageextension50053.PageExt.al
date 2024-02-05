@@ -19,6 +19,7 @@ pageextension 50053 HISpageextension50053 extends "Posted Purchase Receipt"
                 Caption = 'New Audit';
                 Description = 'HIS New';
                 Image = Answers;
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var

@@ -130,7 +130,9 @@ table 50008 "HISJob auto. Dimension Mapping"
     local procedure LookUpFieldNo()
     var
         FieldLoc: Record "Field";
-        TableFieldListLoc: Page "Table Field List";
+        TableFieldListLoc: Page "Fields Lookup";
+    //TableFieldListLoc: Page "Table Field List";
+
     begin
         FieldLoc.FilterGroup := 2;
         FieldLoc.SetRange(TableNo, DATABASE::Job);

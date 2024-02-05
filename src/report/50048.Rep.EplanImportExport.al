@@ -57,6 +57,6 @@ report 50048 "HISEplan Import Export"
         ImExType: Option "Item Import","Item Export","BOM Import";
         ImExFileName: Text[150];
         Text001: Label 'Please enter a Filename.';
-        EPlanMgt: Codeunit "EPlan Mgt";
+        EPlanMgt: Codeunit "HISEPlan Mgt";
 }
 

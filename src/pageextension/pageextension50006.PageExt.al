@@ -2,7 +2,7 @@
 pageextension 50006 HISpageextension50006 extends "G/L Account List"
 {
     // #1..30
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,6 +15,7 @@ pageextension 50006 HISpageextension50006 extends "G/L Account List"
         {
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
                 Visible = false;
             }
@@ -23,4 +24,3 @@ pageextension 50006 HISpageextension50006 extends "G/L Account List"
 }
 
 #pragma implicitwith restore
-

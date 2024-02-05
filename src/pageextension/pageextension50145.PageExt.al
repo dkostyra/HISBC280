@@ -15,11 +15,13 @@ pageextension 50145 HISpageextension50145 extends "Posted Phys. Invt. Rec. List"
             {
                 Description = 'HIS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
             field("HISRecording Resource Name"; Rec."HISRecording Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
         }
     }

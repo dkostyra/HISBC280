@@ -17,18 +17,22 @@ pageextension 50116 HISpageextension50116 extends "Purchase Quote Archive"
             field("HISCreated by"; Rec."HISCreated by")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISCreated on"; Rec."HISCreated on")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISChanged by"; Rec."HISChanged by")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISChanged on"; Rec."HISChanged on")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
     }
@@ -55,9 +59,7 @@ pageextension 50116 HISpageextension50116 extends "Purchase Quote Archive"
     */
     //end;
 
-    local procedure _HISFct_()
-    begin
-    end;
+
 
     local procedure SetVendorFilter()
     var

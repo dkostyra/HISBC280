@@ -369,7 +369,7 @@ table 71157 "HISInvoice Receipt"
             begin
                 // Start gl03.skNo. - OnValidate()
                 DocDate := "Invoice Date";
-                "Invoice Date" := PaymentTerms.GetNewDocDate("Payment Terms Code", "Invoice Date", 0D, "Receipt Date");
+                "Invoice Date" := GetNewDocDate("Payment Terms Code", "Invoice Date", 0D, "Receipt Date");
 
                 "Due Date" := 0D;
                 "Pmt. Discount Date" := 0D;
@@ -561,5 +561,29 @@ table 71157 "HISInvoice Receipt"
             Modify;
         end;
     end;
+
+    local procedure GetNewDocDate(PaymTermsCodePar: Code[20]; DocDatePar: Date; PostingDatePar: Date; ReceiptDatePar: Date): Date
+    var
+        PaymentTermsLoc: Record "Payment Terms";
+    Begin
+        // Start gl01.sk
+        IF PaymentTermsLoc.GET(PaymTermsCodePar) THEN BEGIN
+            CASE PaymentTermsLoc."Due Date Calc. (Purch.)" OF
+                PaymentTermsLoc."Due Date Calc. (Purch.)"::"Document Date":
+                    EXIT(DocDatePar);
+                PaymentTermsLoc."Due Date Calc. (Purch.)"::"Posting Date":
+                    EXIT(PostingDatePar);
+                PaymentTermsLoc."Due Date Calc. (Purch.)"::"Receipt Date":
+                    // Start gl03.sk
+                    IF ReceiptDatePar = 0D THEN
+                        ERROR(C_GL001)
+                    ELSE
+                        // Stop gl03.sk
+                        EXIT(ReceiptDatePar);
+            END;
+        END;
+        // Stop gl01.sk
+    End;
+
 }
 

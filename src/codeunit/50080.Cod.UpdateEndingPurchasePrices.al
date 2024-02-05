@@ -3,8 +3,8 @@ codeunit 50080 "Update Ending Purchase Prices"
 
     trigger OnRun()
     var
-        PurchPrice: Record "Purchase Price";
-        SalesPrice: Record "Sales Price";
+        PurchPrice: Record KVSKBAPurchasePrice; //"Purchase Price";
+        SalesPrice: Record KVSKBASalesPrice; //"Sales Price";
         Vendor: Record Vendor;
         Item: Record Item;
         MyStartingDate: Date;

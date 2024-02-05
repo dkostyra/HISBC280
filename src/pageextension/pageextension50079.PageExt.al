@@ -18,6 +18,7 @@ pageextension 50079 HISpageextension50079 extends "Item Reclass. Journal"
                 Caption = 'Set Standard Bin';
                 Description = 'HIS New';
                 Image = Bin;
+                ApplicationArea = All;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Process;
 

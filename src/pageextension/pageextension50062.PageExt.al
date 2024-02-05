@@ -2,14 +2,14 @@
 pageextension 50062 HISpageextension50062 extends "Posted Purchase Invoices"
 {
     // #1..20
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-06  stw     679          New Field: "Pre-Assigned No.", Reason Code
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -17,7 +17,7 @@ pageextension 50062 HISpageextension50062 extends "Posted Purchase Invoices"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-06  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -32,10 +32,12 @@ pageextension 50062 HISpageextension50062 extends "Posted Purchase Invoices"
         {
             field("HISPosting Description"; Rec."Posting Description")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -43,6 +45,7 @@ pageextension 50062 HISpageextension50062 extends "Posted Purchase Invoices"
         {
             field("HISReason Code"; Rec."Reason Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -50,6 +53,7 @@ pageextension 50062 HISpageextension50062 extends "Posted Purchase Invoices"
         {
             field("HISPre-Assigned No."; Rec."Pre-Assigned No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
             }
         }
@@ -63,16 +67,6 @@ pageextension 50062 HISpageextension50062 extends "Posted Purchase Invoices"
         //     }
         // }
     }
-
-    var
-        _ECMLoc_: Boolean;
-    //ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Boolean;
-
-        FilePlanActive: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
@@ -97,7 +91,6 @@ pageextension 50062 HISpageextension50062 extends "Posted Purchase Invoices"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -106,7 +99,6 @@ pageextension 50062 HISpageextension50062 extends "Posted Purchase Invoices"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -144,13 +136,13 @@ pageextension 50062 HISpageextension50062 extends "Posted Purchase Invoices"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -160,4 +152,3 @@ pageextension 50062 HISpageextension50062 extends "Posted Purchase Invoices"
 }
 
 #pragma implicitwith restore
-

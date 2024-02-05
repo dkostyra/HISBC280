@@ -222,11 +222,15 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
             var
                 rJob: Record Job;
                 rRespCenter: Record "Responsibility Center";
+                DimMgt: codeunit DimensionManagement;
             begin
                 // HIS.DAKO++
                 if rJob.Get("hisAdministration Project No.") then
                     if rRespCenter.Get(rJob."kvspsaResponsibility Center") then begin
-                        Rec.ValidateShortcutDimCode(1, rRespCenter."Global Dimension 1 Code");
+                        DimMgt.ValidateDimValueCode(1, rRespCenter."Global Dimension 1 Code");
+                        DimMgt.SaveDefaultDim(DATABASE::"KVSPSAHR Cockpit", "Employee No.", 1, rRespCenter."Global Dimension 1 Code");
+                        Rec.Modify();
+                        //Rec.ValidateShortcutDimCode(1, rRespCenter."Global Dimension 1 Code");
                     end;
                 // HIS.DAKO--
             end;
@@ -895,15 +899,15 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
         // Stop KVS008.LUDU
     end;
 
-    local procedure InsertWithoutConfirm()
-    begin
-        // Start KVS008.LUDU
-        HRSetup.TestField("Employee Nos.");
-        NoSeriesMgt.InitSeries(HRSetup."Employee Nos.", xRec."No. Series", 0D, "Employee No.", "No. Series");
-        InitNewEmployee;
-        InsertDimensionValueRecord;
-        // Stop KVS008.LUDU
-    end;
+    // local procedure InsertWithoutConfirm()
+    // begin
+    //     // Start KVS008.LUDU
+    //     HRSetup.TestField("Employee Nos.");
+    //     NoSeriesMgt.InitSeries(HRSetup."Employee Nos.", xRec."No. Series", 0D, "Employee No.", "No. Series");
+    //     InitNewEmployee;
+    //     InsertDimensionValueRecord;
+    //     // Stop KVS008.LUDU
+    // end;
 
     local procedure CheckSAPInterfaceActive(): Boolean
     var

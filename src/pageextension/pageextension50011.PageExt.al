@@ -2,7 +2,7 @@
 pageextension 50011 HISpageextension50011 extends "Vendor Card"
 {
     // #1..135
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,7 +10,7 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -35,31 +35,35 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
         {
             field("HISNo. of Attributes"; Rec."HISNo. of Attributes")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             field("HISAudit Result"; Rec."HISAudit Result")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             field("HISOptional Audit Result"; Rec."HISOptional Audit Result")
             {
+                ApplicationArea = All;
             }
-            field(HISCalcNoOfAgreements; CalcNoOfAgreements)
+            field(HISCalcNoOfAgreements; CalcNoOfAgreements())
             {
+                ApplicationArea = All;
                 Caption = 'No. of valid Agreements';
                 Editable = false;
                 Importance = Additional;
 
                 trigger OnLookup(var Text: Text): Boolean
                 var
-                    pOutlAgree: Page "HISOutline Agreements";
                     rOutlAgree: Record "HISOutline Agreement";
+                    pOutlAgree: Page "HISOutline Agreements";
                 begin
                     rOutlAgree.SetRange("Agreement Partner Type", rOutlAgree."Agreement Partner Type"::Vendor);
                     rOutlAgree.SetRange("Customer No.", Rec."No.");
-                    rOutlAgree.SetFilter("Ending Date", '>%1|%2', WorkDate, 0D);
+                    rOutlAgree.SetFilter("Ending Date", '>%1|%2', WorkDate(), 0D);
                     pOutlAgree.SetTableView(rOutlAgree);
-                    pOutlAgree.RunModal;
+                    pOutlAgree.RunModal();
                 end;
             }
         }
@@ -67,6 +71,7 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
         {
             field("HISMin. Order Value"; Rec."HISMin. Order Value")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -74,9 +79,11 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
         {
             field("HISOPP Advice Shipping Type"; Rec."OPP Advice Shipping Type")
             {
+                ApplicationArea = All;
             }
             field("HISOPP Advice Shipping Address"; Rec."OPP Advice Shipping Address")
             {
+                ApplicationArea = All;
             }
         }
         // ToDo : ECM File Plan Integration
@@ -105,6 +112,7 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
         {
             action("HISNew Audit")
             {
+                ApplicationArea = All;
                 Caption = 'New Audit';
                 Description = 'HIS';
                 Image = Answers;
@@ -115,12 +123,13 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
                 begin
                     // HIS140.DAKO++
                     //AuditMgt.CreateAudit(1 {Vendor},"No.",0 {},'','',0D);
-                    AuditMgt.CreateAudit(1, Rec."No.", 0, '', '', WorkDate, '');
+                    AuditMgt.CreateAudit(1, Rec."No.", 0, '', '', WorkDate(), '');
                     // HIS140.DAKO--
                 end;
             }
             action("HISAudit Sequence Setup")
             {
+                ApplicationArea = All;
                 Caption = 'Audit Sequence Setup';
 
                 trigger OnAction()
@@ -162,16 +171,6 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
         // }
     }
 
-    var
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Boolean;
-        FilePlanActive: Boolean;
-        QueryActive: Boolean;
-
-
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
     //trigger OnAfterGetRecord()
@@ -199,7 +198,6 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -213,7 +211,6 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
@@ -236,7 +233,6 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -245,7 +241,6 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -284,14 +279,14 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         // HIS.DAKO++
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("No.", rPurchSetup."HISVendor Filter");
@@ -307,11 +302,10 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
         // HIS.DAKO++
         rOutlAgree.SetRange("Agreement Partner Type", rOutlAgree."Agreement Partner Type"::Vendor);
         rOutlAgree.SetRange("Customer No.", Rec."No.");
-        rOutlAgree.SetFilter("Ending Date", '>%1|%2', WorkDate, 0D);
+        rOutlAgree.SetFilter("Ending Date", '>%1|%2', WorkDate(), 0D);
         exit(rOutlAgree.Count);
         // HIS.DAKO--
     end;
 }
 
 #pragma implicitwith restore
-

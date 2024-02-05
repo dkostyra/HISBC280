@@ -14,20 +14,24 @@ pageextension 50144 HISpageextension50144 extends "Posted Phys. Invt. Recording"
             field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
             field("HISRecording Resource No."; Rec."HISRecording Resource No.")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
             field("HISRecording Resource Name"; Rec."HISRecording Resource Name")
             {
                 Description = 'HIS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
         }
     }

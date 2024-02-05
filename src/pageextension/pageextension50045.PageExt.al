@@ -19,6 +19,7 @@ pageextension 50045 HISpageextension50045 extends "Item Vendor Catalog"
             {
                 Description = 'HIS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
         }
     }

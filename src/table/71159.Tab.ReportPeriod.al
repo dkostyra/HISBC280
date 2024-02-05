@@ -18,16 +18,17 @@ table 71159 "HISReport Period"
         field(2; "Use for report"; Integer)
         {
             Caption = 'Use for report';
-            TableRelation = Object.ID WHERE (Type = CONST (Report));
+            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Report));
+            //TableRelation = Object.ID WHERE (Type = CONST (Report));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
 
             trigger OnValidate()
             begin
-                if Obj.Get(Obj.Type::Report, '', "Use for report") then begin
-                    Obj.CalcFields(Caption);
-                    "Report Name" := Obj.Caption;
+                if Obj.Get(Obj."Object Type"::Report, '', "Use for report") then begin
+                    Obj.CalcFields("Object Caption");
+                    "Report Name" := Obj."Object Caption";
                 end;
             end;
         }
@@ -66,6 +67,6 @@ table 71159 "HISReport Period"
     }
 
     var
-        Obj: Record "Object";
+        Obj: Record AllObjWithCaption;
 }
 

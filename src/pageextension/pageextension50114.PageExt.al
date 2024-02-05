@@ -8,6 +8,7 @@ pageextension 50114 HISpageextension50114 extends "Contact Profile Answers"
             {
                 Editable = false;
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }

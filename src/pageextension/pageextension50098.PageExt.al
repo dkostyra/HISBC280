@@ -15,6 +15,7 @@ pageextension 50098 HISpageextension50098 extends "Chart of Accounts Overview"
             {
                 Description = 'KVS New';
                 Visible = false;
+                ApplicationArea = All;
             }
         }
     }

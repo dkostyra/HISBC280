@@ -1016,14 +1016,14 @@ page 50027 "HISEquipment Card"
                         Rec.UpdateReleations(Rec."Equipment No.");
                     end;
                 }
-                action("Picture Import")
-                {
-                    Caption = 'Picture Import';
-                    Image = Picture;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = "Report";
-                    RunObject = Report "HISImport EquipmentPic";
-                }
+                // action("Picture Import")
+                // {
+                //     Caption = 'Picture Import';
+                //     Image = Picture;
+                //     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
+                //     //PromotedCategory = "Report";
+                //     RunObject = Report "HISImport EquipmentPic";
+                // }
                 action("Initial Doc Import")
                 {
                     Enabled = false;

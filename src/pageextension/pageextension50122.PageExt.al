@@ -13,6 +13,7 @@ pageextension 50122 HISpageextension50122 extends "Human Resources Setup"
             field("HISUse Agiles Workflow"; Rec."HISUse Agiles Workflow")
             {
                 Description = 'KVS New';
+                ApplicationArea = All;
             }
         }
     }

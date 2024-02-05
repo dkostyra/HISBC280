@@ -128,67 +128,61 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         if AccrualJobJnlLineExists then begin
             Error(C_KVS_JnlLineExistsErr, Job."No.");
         end;
-        with JobJournalLineLoc do begin
-            Init;
-            "Journal Template Name" := JobJournalTemplate.Name;
-            "Journal Batch Name" := JobJournalBatch.Name;
-            "Line No." := GetNextLineNo;
-            Insert(true);
-            if JobJournalBatch."No. Series" <> '' then begin
-                Clear(NoSeriesMgt);
-                "Document No." := NoSeriesMgt.TryGetNextNo(JobJournalBatch."No. Series", "Posting Date");
-            end;
-            "Entry Type" := "Entry Type"::Usage;
-            Validate("Posting Date", WorkDate);
-            Validate("Document Date", WorkDate);
-            Validate("Job No.", Job."No.");
-            "KVSPSAWork Package Code" := PSAJobPSPLine."No.";
-            "KVSPSAPhase Code" := PSAJobPSPLine."Phase Code";
-            "KVSPSATask Code" := PSAJobPSPLine."Task Code";
-            "KVSPSAStep Code" := PSAJobPSPLine."Step Code";
-            Validate("KVSPSAWork Package Code");
-            Validate(Type, Type::"G/L Account");
-            Validate("No.", OutlineAgreementSetup."Bonus Accrual G/L Account No.");
-            Validate(Quantity, 1);
-            Validate("Direct Unit Cost (LCY)", AmtToAccrualPar);
-            Validate("Unit Cost (LCY)", AmtToAccrualPar);
-            "Source Code" := JobJournalTemplate."Source Code";
-            "Reason Code" := JobJournalBatch."Reason Code";
-            "Posting No. Series" := JobJournalBatch."Posting No. Series";
-            Modify(true);
+        JobJournalLineLoc.Init;
+        JobJournalLineLoc."Journal Template Name" := JobJournalTemplate.Name;
+        JobJournalLineLoc."Journal Batch Name" := JobJournalBatch.Name;
+        JobJournalLineLoc."Line No." := GetNextLineNo;
+        JobJournalLineLoc.Insert(true);
+        if JobJournalBatch."No. Series" <> '' then begin
+            Clear(NoSeriesMgt);
+            JobJournalLineLoc."Document No." := NoSeriesMgt.TryGetNextNo(JobJournalBatch."No. Series", JobJournalLineLoc."Posting Date");
         end;
+        JobJournalLineLoc."Entry Type" := JobJournalLineLoc."Entry Type"::Usage;
+        JobJournalLineLoc.Validate(JobJournalLineLoc."Posting Date", WorkDate);
+        JobJournalLineLoc.Validate(JobJournalLineLoc."Document Date", WorkDate);
+        JobJournalLineLoc.Validate(JobJournalLineLoc."Job No.", Job."No.");
+        JobJournalLineLoc."KVSPSAWork Package Code" := PSAJobPSPLine."No.";
+        JobJournalLineLoc."KVSPSAPhase Code" := PSAJobPSPLine."Phase Code";
+        JobJournalLineLoc."KVSPSATask Code" := PSAJobPSPLine."Task Code";
+        JobJournalLineLoc."KVSPSAStep Code" := PSAJobPSPLine."Step Code";
+        JobJournalLineLoc.Validate(JobJournalLineLoc."KVSPSAWork Package Code");
+        JobJournalLineLoc.Validate(JobJournalLineLoc.Type, JobJournalLineLoc.Type::"G/L Account");
+        JobJournalLineLoc.Validate(JobJournalLineLoc."No.", OutlineAgreementSetup."Bonus Accrual G/L Account No.");
+        JobJournalLineLoc.Validate(JobJournalLineLoc.Quantity, 1);
+        JobJournalLineLoc.Validate(JobJournalLineLoc."Direct Unit Cost (LCY)", AmtToAccrualPar);
+        JobJournalLineLoc.Validate(JobJournalLineLoc."Unit Cost (LCY)", AmtToAccrualPar);
+        JobJournalLineLoc."Source Code" := JobJournalTemplate."Source Code";
+        JobJournalLineLoc."Reason Code" := JobJournalBatch."Reason Code";
+        JobJournalLineLoc."Posting No. Series" := JobJournalBatch."Posting No. Series";
+        JobJournalLineLoc.Modify(true);
     end;
 
     local procedure GetNextLineNo() NextLineNoRetVal: Integer
     var
         JobJournalLineLoc: Record "Job Journal Line";
     begin
-        with JobJournalLineLoc do begin
-            Reset;
-            SetRange("Journal Template Name", JobJournalTemplate.Name);
-            SetRange("Journal Batch Name", JobJournalBatch.Name);
-            if FindLast then begin
-                NextLineNoRetVal := "Line No.";
-            end;
-            NextLineNoRetVal := Round(NextLineNoRetVal + 1, 10000, '>');
+        JobJournalLineLoc.Reset;
+        JobJournalLineLoc.SetRange(JobJournalLineLoc."Journal Template Name", JobJournalTemplate.Name);
+        JobJournalLineLoc.SetRange(JobJournalLineLoc."Journal Batch Name", JobJournalBatch.Name);
+        if JobJournalLineLoc.FindLast then begin
+            NextLineNoRetVal := JobJournalLineLoc."Line No.";
         end;
+        NextLineNoRetVal := Round(NextLineNoRetVal + 1, 10000, '>');
     end;
 
     local procedure GetFirstActiveAccrualWorkPackageLine()
     begin
-        with PSAJobPSPLine do begin
-            Reset;
-            SetRange("Job No.", Job."No.");
-            SetRange(Active, true);
-            SetRange(Type, Type::"Work Package");
-            SetRange("No.", OutlineAgreementSetup."Work Package Accruals");
-            SetRange(Status, Status::Order);
-            SetRange("Work Status", "Work Status"::open, "Work Status"::"in progress");
-            if not FindFirst then begin
-                Error(C_KVS_NoAccrualWorkPackageFoundErr, Job."No.", GetFilters);
-            end;
-            TestField(HISOutlineAgreementPerformance, true);
+        PSAJobPSPLine.Reset;
+        PSAJobPSPLine.SetRange(PSAJobPSPLine."Job No.", Job."No.");
+        PSAJobPSPLine.SetRange(PSAJobPSPLine.Active, true);
+        PSAJobPSPLine.SetRange(PSAJobPSPLine.Type, PSAJobPSPLine.Type::"Work Package");
+        PSAJobPSPLine.SetRange(PSAJobPSPLine."No.", OutlineAgreementSetup."Work Package Accruals");
+        PSAJobPSPLine.SetRange(PSAJobPSPLine.PSPStatus, PSAJobPSPLine.PSPStatus::Open);
+        PSAJobPSPLine.SetRange(PSAJobPSPLine."Work Status", PSAJobPSPLine."Work Status"::open, PSAJobPSPLine."Work Status"::"in progress");
+        if not PSAJobPSPLine.FindFirst then begin
+            Error(C_KVS_NoAccrualWorkPackageFoundErr, Job."No.", PSAJobPSPLine.GetFilters);
         end;
+        PSAJobPSPLine.TestField(PSAJobPSPLine.HISOutlineAgreementPerformance, true);
     end;
 
     local procedure AccrualJobJnlLineExists(): Boolean
@@ -327,30 +321,26 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
     var
         PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
-        with PSAJobPSPLineLoc do begin
-            Reset;
-            SetRange("Job No.", PSAJobPSPLineVar."Job No.");
-            SetRange("Version No.", PSAJobPSPLineVar."Version No.");
-            SetRange("Job Budget Name", PSAJobPSPLineVar."Job Budget Name");
-            SetRange(HISOutlineAgreementPerformance, true);
-            SetRange(Type, Type::"Work Package");
-            SetFilter("No.", '<>%1', OutlineAgreementSetup."Work Package Accruals");
-            CalcSums("Total Price (ICY)");
-            exit("Total Price (ICY)");
-        end;
+        PSAJobPSPLineLoc.Reset;
+        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc."Job No.", PSAJobPSPLineVar."Job No.");
+        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc."Version No.", PSAJobPSPLineVar."Version No.");
+        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc."Job Budget Name", PSAJobPSPLineVar."Job Budget Name");
+        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc.HISOutlineAgreementPerformance, true);
+        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc.Type, PSAJobPSPLineLoc.Type::"Work Package");
+        PSAJobPSPLineLoc.SetFilter(PSAJobPSPLineLoc."No.", '<>%1', OutlineAgreementSetup."Work Package Accruals");
+        PSAJobPSPLineLoc.CalcSums(PSAJobPSPLineLoc."Total Price (ICY)");
+        exit(PSAJobPSPLineLoc."Total Price (ICY)");
     end;
 
     local procedure GetBonusLine(var SourcePSAJobPSPLineVar: Record KVSPSAJobPSPLine; var BonusPSAJobPSPLineVar: Record KVSPSAJobPSPLine): Boolean
     begin
-        with BonusPSAJobPSPLineVar do begin
-            Reset;
-            SetRange("Job No.", SourcePSAJobPSPLineVar."Job No.");
-            SetRange("Version No.", SourcePSAJobPSPLineVar."Version No.");
-            SetRange("Job Budget Name", SourcePSAJobPSPLineVar."Job Budget Name");
-            SetRange(Type, Type::"Work Package");
-            SetRange("No.", OutlineAgreementSetup."Work Package Accruals");
-            exit(FindFirst);
-        end;
+        BonusPSAJobPSPLineVar.Reset;
+        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar."Job No.", SourcePSAJobPSPLineVar."Job No.");
+        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar."Version No.", SourcePSAJobPSPLineVar."Version No.");
+        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar."Job Budget Name", SourcePSAJobPSPLineVar."Job Budget Name");
+        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar.Type, BonusPSAJobPSPLineVar.Type::"Work Package");
+        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar."No.", OutlineAgreementSetup."Work Package Accruals");
+        exit(BonusPSAJobPSPLineVar.FindFirst);
     end;
 }
 

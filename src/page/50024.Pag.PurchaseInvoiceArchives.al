@@ -220,12 +220,12 @@ page 50024 "HISPurchase Invoice Archives"
 
     trigger OnOpenPage()
     var
-        ECMManagementLoc: Codeunit "HISECM Management";
+    //ECMManagementLoc: Codeunit "ECM Management";
     begin
         Rec.SetSecurityFilterOnRespCenter;
-
+        // ToDo : ECM File Plan Integration
         // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header Archive", 2);
+        //FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header Archive", 2);
         // STOP ECM001.stw
         // HIS.DAKO++
         SetVendorFilter;

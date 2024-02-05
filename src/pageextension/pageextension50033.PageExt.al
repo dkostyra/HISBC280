@@ -11,14 +11,14 @@ pageextension 50033 HISpageextension50033 extends "Purchase Orders"
     // 002 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
     layout
     {
-        addafter(Control1905767507)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
 
     var

@@ -16,6 +16,7 @@ pageextension 50042 HISpageextension50042 extends "Sales Cr. Memo Subform"
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
     }

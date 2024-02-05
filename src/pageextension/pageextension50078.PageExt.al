@@ -15,9 +15,11 @@ pageextension 50078 HISpageextension50078 extends "General Posting Setup"
         {
             field("HISRevaluation Inv. Adjmt. Acc."; Rec."HISRevaluation Inv. Adjmt. Acc.")
             {
+                ApplicationArea = All;
             }
             field("HISPhys. Inventory Adjmt. Account"; Rec."HISPhys. Inventory Adjmt. Account")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Overhead Applied Account")
@@ -25,10 +27,12 @@ pageextension 50078 HISpageextension50078 extends "General Posting Setup"
             field("HISDirect Cost Capacity Account"; Rec."HISDirect Cost Capacity Account")
             {
                 Visible = PostInvAdjmtAccountsVisible;
+                ApplicationArea = All;
             }
             field("HISOverhead Capacity Account"; Rec."HISOverhead Capacity Account")
             {
                 Visible = PostInvAdjmtAccountsVisible;
+                ApplicationArea = All;
             }
         }
     }

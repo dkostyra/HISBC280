@@ -8,6 +8,7 @@ pageextension 50068 HISpageextension50068 extends "Incoming Doc. Attach. FactBox
             {
                 Caption = 'KWP Import';
                 Image = Import;
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var

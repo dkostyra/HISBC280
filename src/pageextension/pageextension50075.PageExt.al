@@ -10,30 +10,27 @@ pageextension 50075 HISpageextension50075 extends "Ship-to Address List"
 
     //Unsupported feature: Code Insertion on "OnClosePage".
 
-    //trigger OnClosePage()
-    //begin
-    /*
-    // DAKO ++
-    HISOnClosePage;
-    // DAKO --
-    */
-    //end;
+    trigger OnClosePage()
+    begin
+
+        //DAKO ++
+        HISOnClosePage;
+        //DAKO --
+
+    end;
 
 
     //Unsupported feature: Code Insertion on "OnOpenPage".
 
-    //trigger OnOpenPage()
-    //begin
-    /*
-    // DAKO ++
-    HISOnOpenPage;
-    // DAKO --
-    */
-    //end;
-
-    local procedure _HISF_()
+    trigger OnOpenPage()
     begin
+
+        // DAKO ++
+        HISOnOpenPage;
+        // DAKO --
+
     end;
+
 
     local procedure HISOnOpenPage()
     begin

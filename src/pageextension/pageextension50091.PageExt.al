@@ -8,6 +8,7 @@ pageextension 50091 HISpageextension50091 extends "Purchase Lines"
             field("HISBuy-from Vendor Name"; GetVendorName)
             {
                 Caption = 'Buy-from Vendor Name';
+                ApplicationArea = All;
             }
         }
     }

@@ -2,7 +2,7 @@
 pageextension 50012 HISpageextension50012 extends "Vendor List"
 {
     // #1..75
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,7 +18,7 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
     //                                       - "Registration No."
     //                                       - "Our Account No."
     //                                       - "Payment Method"
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -26,7 +26,7 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -42,47 +42,58 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
         {
             field(HISCounty; Rec.County)
             {
+                ApplicationArea = All;
             }
         }
         addafter("Payments (LCY)")
         {
             field(HISAddress; Rec.Address)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISAddress 2"; Rec."Address 2")
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
             }
             field("HISName 2"; Rec."Name 2")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field(HISCity; Rec.City)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field(HISBalance; Rec.Balance)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISRegistration No."; Rec."Registration Number")
             {
+                ApplicationArea = All;
             }
             field("HISOur Account No."; Rec."Our Account No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISVAT Registration No."; Rec."VAT Registration No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISPayment Method Code"; Rec."Payment Method Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
-            field(HISGetAttributes; GetAttributes)
+            field(HISGetAttributes; GetAttributes())
             {
+                ApplicationArea = All;
                 Caption = 'Assigned Attributes';
                 Description = 'HIS New';
                 Editable = false;
@@ -90,27 +101,32 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
             }
             field("HISE-Mail"; Rec."E-Mail")
             {
+                ApplicationArea = All;
             }
             field("HISPurchases (LCY)"; Rec."Purchases (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISNet Change (LCY)"; Rec."Net Change (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
             }
             field("HISAudit Result"; Rec."HISAudit Result")
             {
+                ApplicationArea = All;
             }
         }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-        }
+        // ToDo : ECM File Plan Integration
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //     }
+        // }
     }
     actions
     {
@@ -121,6 +137,7 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
             }
             action("HISRecord Count")
             {
+                ApplicationArea = All;
                 Caption = 'Record Count';
                 Image = Questionaire;
 
@@ -136,15 +153,6 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
             }
         }
     }
-
-    var
-        _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Boolean;
-        FilePlanActive: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
@@ -175,7 +183,6 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "OnInit".
 
     //trigger OnInit()
@@ -198,7 +205,6 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -207,7 +213,6 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -245,10 +250,10 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
     begin
         // START KVS001.stw
         pAttribs := '';
-        AssignedAttributeLoc.SetRange("Table No.", DATABASE::Vendor);
+        AssignedAttributeLoc.SetRange("Table No.", Database::Vendor);
         AssignedAttributeLoc.SetRange(Reference, Rec."No.");
         AssignedAttributeLoc.SetRange("Sub Reference", 0);
-        if not AssignedAttributeLoc.FINDSET(FALSE) then
+        if not AssignedAttributeLoc.FindSet(false) then
             exit;
 
         repeat
@@ -256,7 +261,7 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
                 pAttribs := AssignedAttributeLoc.Code
             else
                 pAttribs := pAttribs + ',' + AssignedAttributeLoc.Code;
-        until AssignedAttributeLoc.Next = 0;
+        until AssignedAttributeLoc.Next() = 0;
         // STOP KVS001.stw
     end;
 
@@ -266,13 +271,13 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("No.", rPurchSetup."HISVendor Filter");
@@ -282,4 +287,3 @@ pageextension 50012 HISpageextension50012 extends "Vendor List"
 }
 
 #pragma implicitwith restore
-

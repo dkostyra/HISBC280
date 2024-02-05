@@ -18,6 +18,7 @@ pageextension 50061 HISpageextension50061 extends "Posted Purchase Receipts"
             field("HISPosting Description"; Rec."Posting Description")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
         addafter("Shipment Method Code")
@@ -25,6 +26,7 @@ pageextension 50061 HISpageextension50061 extends "Posted Purchase Receipts"
             field("HISVendor Shipment No."; Rec."Vendor Shipment No.")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
     }
@@ -52,10 +54,6 @@ pageextension 50061 HISpageextension50061 extends "Posted Purchase Receipts"
     // HIS.DAKO--
     */
     //end;
-
-    local procedure _HISFct_()
-    begin
-    end;
 
     local procedure SetVendorFilter()
     var

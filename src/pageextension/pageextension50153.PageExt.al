@@ -13,6 +13,7 @@ pageextension 50153 HISpageextension50153 extends "Purchasing Agent Role Center"
             part(Control50000; "aWF - To-do Activities")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
     }

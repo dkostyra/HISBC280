@@ -32,21 +32,25 @@ report 50052 "HISSalary Import"
                 CurrFieldRefText1: Text[50];
                 CurrFieldRefTextOld: Text[50];
                 MainRow: Integer;
+
             begin
             end;
 
             trigger OnPreDataItem()
             var
                 ImportReportNo: Integer;
+                InS: InStream;
             begin
-                MyFileName := OpenFile('Excel Import', '', 2, '*.*', 0);
-                GetSheetsNames(MyFileName);
+                MyFileName := ExcelBuf.OpenBookStream(InS, TempNameValueBuffer.Value); //OpenFile('Excel Import', '', 2, '*.*', 0);
+                //GetSheetsNames(MyFileName);
+                ExcelBuf.GetSheetsNameListFromStream(InS, TempNameValueBuffer);
                 if TempNameValueBuffer.FindSet then
                     repeat
                         Clear(ExcelBuf);
                         ExcelBuf.DeleteAll;
-                        ExcelBuf.OpenBook(MyFileName, TempNameValueBuffer.Value);
-                        ExcelBuf.ReadSheet;
+                        //ExcelBuf.OpenBook(MyFileName, TempNameValueBuffer.Value);
+                        ExcelBuf.ReadSheetContinous(TempNameValueBuffer.Value, FALSE);
+                        //ExcelBuf.ReadSheet();
                         ExcelBuf.Get(1, 2);
                         Evaluate(ImportReportNo, ExcelBuf."Cell Value as Text");
                         if ImportReportNo <> ReportNo then
@@ -138,7 +142,7 @@ report 50052 "HISSalary Import"
         EvalTemplateCode: Code[20];
         i: Integer;
         j: Integer;
-        EvalTemplate: Record "Evaluation Template";
+        EvalTemplate: Record "KVSPSAEvaluation Template";
         ExcelBuf: Record "Excel Buffer" temporary;
         Row: Integer;
         NextColumn: Integer;
@@ -168,9 +172,8 @@ report 50052 "HISSalary Import"
         DateFilterValueCaption: Text[100];
         TextErr02: Label 'Import Reference Error: There are multiple records found in view %1 of Table %2';
         PeriodFilterText: Text[30];
-        [InDataSet]
+
         bShowParameter: Boolean;
-        [InDataSet]
         bShowDateFilter: Boolean;
         TextMes01: Label 'Warning: There are multiple Records for Input Field of Table %2 in View %1';
         TempNameValueBuffer: Record "Name/Value Buffer" temporary;
@@ -248,19 +251,19 @@ report 50052 "HISSalary Import"
                     2:
                         if ExcelBuf."Cell Value as Text" = 'S' then
                             bSoll := true;
-                    1:
+                    3:
                         FieldRef := RecRef.Field(3);
-                    1:
+                    4:
                         FieldRef := RecRef.Field(4);
-                    1:
+                    5:
                         FieldRef := RecRef.Field(5);
-                    1:
+                    6:
                         FieldRef := RecRef.Field(6);
-                    1:
+                    7:
                         FieldRef := RecRef.Field(7);
-                    1:
+                    8:
                         FieldRef := RecRef.Field(8);
-                    1:
+                    9:
                         FieldRef := RecRef.Field(9);
                 end;  //CASE
 
@@ -341,44 +344,44 @@ report 50052 "HISSalary Import"
     begin
     end;
 
-    internal procedure OpenFile(WindowTitle: Text[50]; DefaultFileName: Text; DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt; FilterString: Text[250]; "Action": Option Open,Save): Text
-    var
-        [RunOnClient]
-        FileDialog: DotNet FileDialog;
-        [RunOnClient]
-        OpenFileDialog: DotNet OpenFileDialog;
-        [RunOnClient]
-        SaveFileDialog: DotNet SaveFileDialog;
-        "Filter": Text[255];
-        DefaultFolder: Text;
-    begin
-        if DefaultFileType = DefaultFileType::Custom then begin
-            GetDefaultFileType(DefaultFileName, DefaultFileType);
-            Filter := FilterString;
-        end else
-            Filter := GetFilterString(DefaultFileType);
+    // internal procedure OpenFile(WindowTitle: Text[50]; DefaultFileName: Text; DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt; FilterString: Text[250]; "Action": Option Open,Save): Text
+    // var
+    //     [RunOnClient]
+    //     FileDialog: DotNet FileDialog;
+    //     [RunOnClient]
+    //     OpenFileDialog: DotNet OpenFileDialog;
+    //     [RunOnClient]
+    //     SaveFileDialog: DotNet SaveFileDialog;
+    //     "Filter": Text[255];
+    //     DefaultFolder: Text;
+    // begin
+    //     if DefaultFileType = DefaultFileType::Custom then begin
+    //         GetDefaultFileType(DefaultFileName, DefaultFileType);
+    //         Filter := FilterString;
+    //     end else
+    //         Filter := GetFilterString(DefaultFileType);
 
-        if Action = Action::Open then begin
-            OpenFileDialog := OpenFileDialog.OpenFileDialog;
-            OpenFileDialog.ShowReadOnly := false;
-            FileDialog := OpenFileDialog;
-        end else begin
-            SaveFileDialog := SaveFileDialog.SaveFileDialog;
-            SaveFileDialog.CheckPathExists := true;
-            SaveFileDialog.OverwritePrompt := true;
-            FileDialog := SaveFileDialog;
-        end;
+    //     if Action = Action::Open then begin
+    //         OpenFileDialog := OpenFileDialog.OpenFileDialog;
+    //         OpenFileDialog.ShowReadOnly := false;
+    //         FileDialog := OpenFileDialog;
+    //     end else begin
+    //         SaveFileDialog := SaveFileDialog.SaveFileDialog;
+    //         SaveFileDialog.CheckPathExists := true;
+    //         SaveFileDialog.OverwritePrompt := true;
+    //         FileDialog := SaveFileDialog;
+    //     end;
 
-        SplitFileName(DefaultFolder, DefaultFileName);
-        FileDialog.FileName := DefaultFileName;
-        FileDialog.Title := WindowTitle;
-        FileDialog.Filter := Filter;
-        FileDialog.InitialDirectory := DefaultFolder;
+    //     SplitFileName(DefaultFolder, DefaultFileName);
+    //     FileDialog.FileName := DefaultFileName;
+    //     FileDialog.Title := WindowTitle;
+    //     FileDialog.Filter := Filter;
+    //     FileDialog.InitialDirectory := DefaultFolder;
 
-        FileDialog.ShowDialog;
+    //     FileDialog.ShowDialog;
 
-        exit(FileDialog.FileName);
-    end;
+    //     exit(FileDialog.FileName);
+    // end;
 
     local procedure GetDefaultFileType(DefaultFileName: Text; var DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt)
     begin
@@ -452,33 +455,33 @@ report 50052 "HISSalary Import"
         exit(true);
     end;
 
-    internal procedure GetSheetsNames(FileName: Text)
-    var
-        SheetNames: DotNet ArrayList;
-        SheetName: Text[250];
-        SelectedSheetName: Text[250];
-        i: Integer;
-        XlWrkBkReader: DotNet WorkbookReader;
-        lColNo: Integer;
-    begin
-        if FileName = '' then
-            Error('Bitte geben Sie einen Dateinamen an');
+    // internal procedure GetSheetsNames(FileName: Text)
+    // var
+    //     SheetNames: DotNet ArrayList;
+    //     SheetName: Text[250];
+    //     SelectedSheetName: Text[250];
+    //     i: Integer;
+    //     XlWrkBkReader: DotNet WorkbookReader;
+    //     lColNo: Integer;
+    // begin
+    //     if FileName = '' then
+    //         Error('Bitte geben Sie einen Dateinamen an');
 
-        XlWrkBkReader := XlWrkBkReader.Open(FileName);
-        SelectedSheetName := '';
-        SheetNames := SheetNames.ArrayList(XlWrkBkReader.SheetNames);
-        if not IsNull(SheetNames) then begin
-            for i := 0 to SheetNames.Count - 1 do begin
-                SheetName := SheetNames.Item(i);
-                if SheetName <> '' then begin
-                    TempNameValueBuffer.Init;
-                    TempNameValueBuffer.ID := i;
-                    TempNameValueBuffer.Name := Format(i + 1);
-                    TempNameValueBuffer.Value := SheetName;
-                    TempNameValueBuffer.Insert;
-                end;
-            end;
-        end;
-    end;
+    //     XlWrkBkReader := XlWrkBkReader.Open(FileName);
+    //     SelectedSheetName := '';
+    //     SheetNames := SheetNames.ArrayList(XlWrkBkReader.SheetNames);
+    //     if not IsNull(SheetNames) then begin
+    //         for i := 0 to SheetNames.Count - 1 do begin
+    //             SheetName := SheetNames.Item(i);
+    //             if SheetName <> '' then begin
+    //                 TempNameValueBuffer.Init;
+    //                 TempNameValueBuffer.ID := i;
+    //                 TempNameValueBuffer.Name := Format(i + 1);
+    //                 TempNameValueBuffer.Value := SheetName;
+    //                 TempNameValueBuffer.Insert;
+    //             end;
+    //         end;
+    //     end;
+    // end;
 }
 

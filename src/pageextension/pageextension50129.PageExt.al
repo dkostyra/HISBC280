@@ -16,11 +16,13 @@ pageextension 50129 HISpageextension50129 extends "Responsibility Center Card"
             {
                 Caption = 'Hörmann';
                 Description = 'KVS NEw';
+
                 action(HISJobAdditionRates)
                 {
                     Caption = 'Job Addition Rates';
                     Description = 'KVS New';
                     Image = LineDiscount;
+                    ApplicationArea = All;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
                     RunObject = Page "HISAddition Rates";

@@ -29,8 +29,11 @@ pageextension 50066 HISpageextension50066 extends "Purchase Statistics"
     */
     //end;
 
-    local procedure _HISFct_()
+    trigger OnOpenPage()
     begin
+        // HIS.DAKO++
+        SetVendorFilter;
+        // HIS.DAKO--
     end;
 
     local procedure SetVendorFilter()

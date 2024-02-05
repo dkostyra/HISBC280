@@ -2,7 +2,7 @@
 pageextension 50085 HISpageextension50085 extends "Sales & Receivables Setup"
 {
     // #1..101
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,7 +13,7 @@ pageextension 50085 HISpageextension50085 extends "Sales & Receivables Setup"
     //                         251          Insert field "Print Paym. Info on Sales Inv."
     //                         283          New Field: No Document Posting wo. Job No.
     //                         537          Show New Field "Performance Date Necessary"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -29,6 +29,7 @@ pageextension 50085 HISpageextension50085 extends "Sales & Receivables Setup"
         {
             field("HISAdvance Entry mandatory"; Rec."HISAdvance Entry mandatory")
             {
+                ApplicationArea = All;
             }
             group("Hörmann")
             {
@@ -36,41 +37,51 @@ pageextension 50085 HISpageextension50085 extends "Sales & Receivables Setup"
                 Description = 'kvs002.nu';
                 field("HISText Code for Sales Invoice"; Rec."HISText Code for Sales Invoice")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISText Code for Sales Cr. Memo"; Rec."HISText Code for Sales Cr. Memo")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISPrint Paym. Info on Sales Inv."; Rec."HISPrint Paym. Info on Sales Inv.")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISPrint VAT Registration No."; Rec."HISPrint VAT Registration No.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISNo Document Posting wo Job No."; Rec."HISNo Document Posting wo Job No.")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISPerformance Date Necessary"; Rec."HISPerformance Date Necessary")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISAllow not to print Sales Lines"; Rec."HISAllow not to print Sales Lines")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISPrint Resp.-Center Addr."; Rec."HISPrint Resp.-Center Addr.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
-                field("HISUse Job Commission Grp."; Rec."HISUse Job Commission Grp.") { }
+                field("HISUse Job Commission Grp."; Rec."HISUse Job Commission Grp.")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

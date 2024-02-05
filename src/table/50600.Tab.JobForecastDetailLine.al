@@ -860,8 +860,8 @@ table 50600 "HISJob Forecast Detail Line"
             Type::"Group (Resource)":
                 begin
                     ResourceGroupLoc.Get("No.");
-                    ResourceGroupLoc.TestField("Gen. Product Posting Group");
-                    exit(ResourceGroupLoc."Gen. Product Posting Group");
+                    ResourceGroupLoc.TestField(KVSPSAGenProductPostingGroup);
+                    exit(ResourceGroupLoc.KVSPSAGenProductPostingGroup);
                 end;
             Type::Resource:
                 begin

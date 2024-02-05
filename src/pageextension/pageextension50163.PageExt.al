@@ -2,7 +2,7 @@
 pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
 {
     // #1..41
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,14 +10,14 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-30  stw     600,956      Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-30  stw     286          New Field HISFinishEntry
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -35,6 +35,7 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
         {
             field("HISPosting Description"; Rec."Posting Description")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -42,16 +43,19 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
         {
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISCalc. Order No."; Rec."HISCalc. Order No.")
             {
+                ApplicationArea = All;
             }
         }
         addafter(Status)
         {
             field("HISaWF Status Name"; Rec."HISaWF Status Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -59,6 +63,7 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
         {
             field("HISPmt. Discount Date"; Rec."Pmt. Discount Date")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -66,6 +71,7 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
         {
             field("HISFinish Entry"; Rec.HISFinishEntry)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -80,17 +86,6 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
         //     }
         // }
     }
-
-    // var
-    //     _ECMLoc_: Boolean;
-    //     ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Boolean;
-
-        FilePlanActive: Boolean;
-        GeneralLib: Codeunit KVSKBAGeneralLib;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
@@ -119,7 +114,6 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -128,7 +122,6 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -164,13 +157,13 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -180,4 +173,3 @@ pageextension 50163 HISpageextension50163 extends "Purchase Invoices"
 }
 
 #pragma implicitwith restore
-

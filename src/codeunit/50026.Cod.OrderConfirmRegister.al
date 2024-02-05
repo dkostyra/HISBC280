@@ -291,7 +291,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         // Archive Purchase Order
         if Template."HISArch. Order on Register" then begin
             Commit;
-            ArchiveManagement.SetHideDialog(true);
+            //ArchiveManagement.SetHideDialog(true);
             ArchiveManagement.ArchivePurchDocument(PurchHeader);
         end;
     end;

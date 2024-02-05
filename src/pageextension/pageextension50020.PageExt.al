@@ -11,27 +11,28 @@ pageextension 50020 HISpageextension50020 extends "Sales Quote"
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
     layout
     {
-        addafter(KVSKBASalesLineProfitFactbox)
-        {
-            part(QueryPart; HISHitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Visible = false;
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Visible = false;
-            }
-        }
+        // ToDo : ECM File Plan Integration, HitListByPart
+        // addafter(KVSKBASalesLineProfitFactbox)
+        // {
+        //     part(QueryPart; HISHitlistByPart)
+        //     {
+        //         Caption = 'DMS-Documents';
+        //         Visible = false;
+        //     }
+        // }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; HISFilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Visible = false;
+        //     }
+        // }
     }
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
+    // ECMManagementLoc: Codeunit "ECM Management";
 
     var
         _ECM_: Boolean;

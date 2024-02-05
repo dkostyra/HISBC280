@@ -21,6 +21,7 @@ pageextension 50139 HISpageextension50139 extends "Physical Inventory Orders"
             field("HISLocation Code"; Rec."Location Code")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
             }
         }
         addafter("Person Responsible")
@@ -29,6 +30,7 @@ pageextension 50139 HISpageextension50139 extends "Physical Inventory Orders"
             {
                 Description = 'HIS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
         }
     }

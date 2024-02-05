@@ -25,6 +25,7 @@ pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
             field("HISRecording Resource No."; Rec."HISRecording Resource No.")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
 
                 trigger OnValidate()
                 begin
@@ -37,6 +38,7 @@ pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
             {
                 Description = 'HIS New';
                 DrillDown = false;
+                ApplicationArea = All;
             }
         }
         addafter("Allow Recording Without Order")
@@ -44,6 +46,7 @@ pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
             field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
 
                 trigger OnValidate()
                 begin
@@ -55,6 +58,7 @@ pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 Description = 'HIS New';
+                ApplicationArea = All;
                 DrillDown = false;
             }
         }

@@ -1,7 +1,7 @@
 pageextension 50001 HISpageextension50001 extends "Company Information"
 {
     // #1..51
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,8 +13,9 @@ pageextension 50001 HISpageextension50001 extends "Company Information"
     {
         addafter("Home Page")
         {
-            field("HISCertificate Picture"; rec."HISCertificate Picture")
+            field("HISCertificate Picture"; Rec."HISCertificate Picture")
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
             }
         }
@@ -25,13 +26,13 @@ pageextension 50001 HISpageextension50001 extends "Company Information"
         {
             action(HISCompanyLocations)
             {
+                ApplicationArea = All;
                 Caption = 'Company Locations';
                 Image = Home;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Page "HISCompany Location List";
+                RunObject = page "HISCompany Location List";
             }
         }
     }
 }
-

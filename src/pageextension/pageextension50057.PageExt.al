@@ -2,7 +2,7 @@
 pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
 {
     // #1..53
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,7 +10,7 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-06  stw     246          Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -30,6 +30,7 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
         {
             field("HISPosting Description"; Rec."Posting Description")
             {
+                ApplicationArea = All;
                 Description = 'HIS NEw';
                 Editable = false;
             }
@@ -43,32 +44,39 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
                 Description = 'HIS';
                 field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                     Editable = false;
                 }
                 field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                     Editable = false;
                 }
                 field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
             }
@@ -77,11 +85,13 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
         {
             field("HISOrigin E-Mail Date"; Rec."HISOrigin E-Mail Date")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Importance = Additional;
             }
             field("HISOrigin E-Mail Subject"; Rec."HISOrigin E-Mail Subject")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Importance = Additional;
             }
@@ -97,11 +107,13 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
             // }
             field("HISPayment Terms Code"; Rec."Payment Terms Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
             field("HISOPP Mandate ID"; Rec."OPP Mandate ID")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
@@ -126,18 +138,6 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
         //     }
         // }
     }
-
-    var
-        _ECMLoc_: Boolean;
-    //ECMManagementLoc: Codeunit "ECM Management";
-
-    var
-        _ECM_: Boolean;
-
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -168,7 +168,6 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
     //trigger OnNextRecord()
@@ -190,7 +189,6 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -199,7 +197,6 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -238,13 +235,13 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -254,4 +251,3 @@ pageextension 50057 HISpageextension50057 extends "Posted Purchase Credit Memo"
 }
 
 #pragma implicitwith restore
-
