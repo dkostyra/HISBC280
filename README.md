@@ -1,3 +1,16 @@
+Aktuell sind keine HIS - Berichte mit Layout (VKRech, EKRech usw.) hier enthalten
+* FileManagement korrigiert
+* XML DotNet angepasst
+* Missing Objects / Missing Fields weitgehend korrigiert
+* Enums und Enum Extensions eingeführt
+
+Offen: 
+* Themen ECM, Fileplan, CRK, DC, TV, SAP, Sanction Check,  Advance, Forecast, HRCockpit, Invoice Receipts
+* Events, Subscriber
+* Master Layout
+
+
+
 TODO
 1) Tableextsion, Pageextenion andere Extension-Namen 
 2) Missing Objekts - Referenzhen /Namen ändern
