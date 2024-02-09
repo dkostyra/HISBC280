@@ -45,8 +45,8 @@ report 50102 "HISBuild up Job Commission"
                         DataItemTableView = SORTING(Number);
                         dataitem(Job; Job)
                         {
-                            DataItemTableView = SORTING("No.") WHERE("Closing Invoice created" = CONST(true));
-                            RequestFilterFields = "No.", "Person Responsible", Status, "Closing Date";
+                            DataItemTableView = SORTING("No.") WHERE("KVSPSAClosing Invoice created" = CONST(true));
+                            RequestFilterFields = "No.", "Person Responsible", Status, "KVSPSAClosing Date";
 
                             trigger OnAfterGetRecord()
                             var
@@ -58,7 +58,7 @@ report 50102 "HISBuild up Job Commission"
                                 case CalculationForSPLoop.Number of
                                     1:
                                         begin
-                                            if "Commission Posted (SP)" then
+                                            if "HISCommission Posted (SP)" then
                                                 CurrReport.Skip;
                                             if not ComLib.CreateNewJnlLineToJob(
                                               comJnlLineLoc,
@@ -69,11 +69,11 @@ report 50102 "HISBuild up Job Commission"
                                             comJnlLineLoc."Salesperson Code" := "Salesperson/Purchaser".Code;
                                             comJnlLineLoc."Posting Date" := PostDate;
                                             comJnlLineLoc."Posting Description" := Job.Description;
-                                            comJnlLineLoc."Job Postings Allowed Until" := Job."Postings Allowed Until";
+                                            comJnlLineLoc."HISJob Postings Allowed Until" := Job."HISPostings Allowed Until";
                                         end;
                                     2:
                                         begin
-                                            if "Commission Posted (SP2)" then
+                                            if "HISCommission Posted (SP2)" then
                                                 CurrReport.Skip;
                                             if not ComLib.CreateNewJnlLineToJob(
                                               comJnlLineLoc,
@@ -84,7 +84,7 @@ report 50102 "HISBuild up Job Commission"
                                             comJnlLineLoc."Salesperson Code" := "Salesperson/Purchaser".Code;
                                             comJnlLineLoc."Posting Date" := PostDate;
                                             comJnlLineLoc."Posting Description" := Job.Description;
-                                            comJnlLineLoc."Job Postings Allowed Until" := Job."Postings Allowed Until";
+                                            comJnlLineLoc."HISJob Postings Allowed Until" := Job."HISPostings Allowed Until";
                                         end;
                                 end;
 
@@ -138,9 +138,9 @@ report 50102 "HISBuild up Job Commission"
 
                                 //Job.SETRANGE("Person Responsible",Resource."No.");
                                 if DocDateFilter <> '' then
-                                    SetFilter("Postings Allowed Until", DocDateFilter)
+                                    SetFilter("HISPostings Allowed Until", DocDateFilter)
                                 else
-                                    SetRange("Postings Allowed Until");
+                                    SetRange("HISPostings Allowed Until");
                             end;
                         }
 
@@ -301,7 +301,7 @@ report 50102 "HISBuild up Job Commission"
     var
         ComJnlBatch: Record KVSKBACommissionJournalBatch;
         CustLedgEntry: Record "Cust. Ledger Entry";
-        ComLib: Codeunit "Com. Lib";
+        ComLib: Codeunit KVSKBAComLib;
         Window: Dialog;
         DocDateFilter: Text[250];
         PostDescript: Text[30];

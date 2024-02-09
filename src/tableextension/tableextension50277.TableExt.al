@@ -180,14 +180,14 @@ tableextension 50277 HIStableextension50277 extends "CRK Setup"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
-        field(50001; "HISVoucher Type Lodging fix rate"; Code[20])
+        field(50001; "HISVoucherTypeLodging fix rate"; Code[20])
         {
             Caption = 'Voucher Type Lodging fix rate (Arrival / departure days)';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "CRK Voucher Type";
         }
-        field(50002; "HISVoucher Type Lodging taxable"; Code[20])
+        field(50002; "HISVoucherType Lodging taxable"; Code[20])
         {
             Caption = 'Voucher Type Lodging fix rate taxable Freileit (Arrival / departure days)';
             DataClassification = CustomerContent;
@@ -214,21 +214,21 @@ tableextension 50277 HIStableextension50277 extends "CRK Setup"
             DataClassification = ToBeClassified;
             Description = 'KVS002.YZH';
         }
-        field(50006; "HISVouch. Type Lodging fix rate 2"; Code[20])
+        field(50006; "HISVouchTypeLodging fix rate 2"; Code[20])
         {
             Caption = 'Voucher Type Lodging fix rate (during the travel)';
             DataClassification = ToBeClassified;
             Description = 'KVS002.YZH';
             TableRelation = "CRK Voucher Type";
         }
-        field(50007; "HISVoucher Type Lodging taxable 2"; Code[20])
+        field(50007; "HISVoucherTypeLodgingtaxable 2"; Code[20])
         {
             Caption = 'Voucher Type Lodging fix rate taxable Freileit (during the travel)';
             DataClassification = ToBeClassified;
             Description = 'KVS002.YZH';
             TableRelation = "CRK Voucher Type";
         }
-        field(50008; "HISVoucher Type Lodging taxed 2"; Code[20])
+        field(50008; "HISVoucherType Lodging taxed 2"; Code[20])
         {
             Caption = 'Voucher Type Lodging flat taxed Freileit (during the travel)';
             DataClassification = ToBeClassified;

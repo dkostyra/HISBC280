@@ -22,13 +22,13 @@ pageextension 50155 HISpageextension50155 extends "Purchase Agent Activities"
                 }
 
 
-                action("HISNew Purchase Quote")
-                {
-                    Caption = 'New Purchase Quote';
-                    RunObject = Page "Purchase Quote";
-                                    RunPageMode = Create;
-                                    ToolTip = 'Prepare a request for quote';
-                }
+                // action("HISNew Purchase Quote")
+                // {
+                //     Caption = 'New Purchase Quote';
+                //     RunObject = Page "Purchase Quote";
+                //                     RunPageMode = Create;
+                //                     ToolTip = 'Prepare a request for quote';
+                // }
 
                 actions
                 {
@@ -36,8 +36,8 @@ pageextension 50155 HISpageextension50155 extends "Purchase Agent Activities"
                     {
                         Caption = 'New Purchase Quote';
                         RunObject = Page "Purchase Quote";
-                                        RunPageMode = Create;
-                                        ToolTip = 'Prepare a request for quote';
+                        RunPageMode = Create;
+                        ToolTip = 'Prepare a request for quote';
                     }
                 }
             }
@@ -45,15 +45,15 @@ pageextension 50155 HISpageextension50155 extends "Purchase Agent Activities"
     }
     actions
     {
-        modify("""Pre-arrival Follow-up on Purchase Orders""(Control 9).""New Purchase Quote""")
-        {
+        // modify("""Pre-arrival Follow-up on Purchase Orders""(Control 9).""New Purchase Quote""")
+        // {
 
-            //Unsupported feature: Property Modification (Name) on ""Pre-arrival Follow-up on Purchase Orders"(Control 9)."New Purchase Quote"(Action 3)".
+        //     //Unsupported feature: Property Modification (Name) on ""Pre-arrival Follow-up on Purchase Orders"(Control 9)."New Purchase Quote"(Action 3)".
 
-            Description = 'KVS: Moved Action';
-            Visible = false;
-            Enabled = false;
-        }
+        //     Description = 'KVS: Moved Action';
+        //     Visible = false;
+        //     Enabled = false;
+        // }
     }
 }
 

@@ -1,4 +1,4 @@
-pageextension 50195 HISpageextension50195 extends "Time Sheet PSA"
+pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
 {
     // #1..42
     // 
@@ -76,37 +76,36 @@ pageextension 50195 HISpageextension50195 extends "Time Sheet PSA"
         // Stop KVS005 + KVS006
         */
         //end;
-        addafter(ResourceNo)
+        addafter("Resource No.")
         {
-            field("TimeSheetHeader.""Resource Name"""; TimeSheetHeader."Resource Name")
+            field("Resource Name"; Rec."Resource Name")
             {
                 Caption = 'Ressourcenname';
                 Description = 'KVS New';
                 Editable = false;
             }
-        }
-        addafter(Description)
-        {
-            field(HISExpenses; Expenses)
+
+
+            field(HISExpenses; Rec."HISExpense Amount")
             {
             }
         }
-        addafter(ActivityDetailsFactBox)
-        {
-            part("FilePlan Line"; "FilePlan Line")
-            {
-                Caption = 'DMS FilePlan';
-                SubPageLink = Template = CONST('TextField1,IntField1'),
-                              "Table Id" = CONST(951),
-                              TextField1 = FIELD("Time Sheet No."),
-                              IntField1 = FIELD("Line No.");
-                Visible = FilePlanActive;
-            }
-        }
+        // addafter(ActivityDetailsFactBox)
+        // {
+        //     part("FilePlan Line"; "FilePlan Line")
+        //     {
+        //         Caption = 'DMS FilePlan';
+        //         SubPageLink = Template = CONST('TextField1,IntField1'),
+        //                       "Table Id" = CONST(951),
+        //                       TextField1 = FIELD("Time Sheet No."),
+        //                       IntField1 = FIELD("Line No.");
+        //         Visible = FilePlanActive;
+        //     }
+        // }
     }
     actions
     {
-        addafter(NewLineAfter)
+        addlast("F&unctions")
         {
             group("Hörmann")
             {
@@ -152,9 +151,10 @@ pageextension 50195 HISpageextension50195 extends "Time Sheet PSA"
 
     var
         _ECMGlobal_: Integer;
-        GeneralLib: Codeunit "HISECM Management";
-        ECMBridge: Codeunit HISECMBridge;
-        FilePlanActive: Boolean;
+    // ToDo : ECM File Plan Integration
+    // GeneralLib: Codeunit "ECM Management";
+    // ECMBridge: Codeunit ECMBridge;
+    // FilePlanActive: Boolean;
 
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
@@ -238,13 +238,13 @@ pageextension 50195 HISpageextension50195 extends "Time Sheet PSA"
 
     local procedure EcmAddJobNoToDocs(JobNoPar: Code[20]; TimeSheetNrPar: Code[20]): Boolean
     var
-        ECMBridgeLoc: Codeunit HISECMBridge;
-        [RunOnClient]
+        ECMBridgeLoc: Codeunit ECMBridge;
+
         QueryLoc: DotNet Query;
         ParameterBuilderLoc: DotNet ParameterBuilder;
-        [RunOnClient]
+
         ECMFieldList: DotNet Array;
-        [RunOnClient]
+
         ECMField: DotNet Field;
         ParamaterLoc: Text;
         TimeSheetNoText: Text[30];

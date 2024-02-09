@@ -57,7 +57,7 @@ pageextension 50259 HISpageextension50259 extends "KVSPSAWork Packages"
             {
                 Description = 'KVS New';
             }
-            field("HISCheck Usage On Closing Invoice"; Rec."HISCheck Usage On Closing Invoice")
+            field("HISCheck Usage On Closing Invoice"; Rec."HISCheckUsageOnClosing Invoice")
             {
                 Description = 'KVS New';
             }

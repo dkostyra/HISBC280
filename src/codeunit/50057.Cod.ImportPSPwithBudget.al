@@ -245,7 +245,7 @@ codeunit 50057 "HISImport PSP with Budget"
                 BudgetLine.Modify;
 
             end;
-            PSPLine.SetForceCalcUnitPriceFCY(true);
+            //PSPLine.SetForceCalcUnitPriceFCY(true);
             PSPLine.Validate("Unit Price (LCY)", PSPLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
             PSPLine.Validate(Quantity, 1);
             PSPLine.Modify;
@@ -258,7 +258,7 @@ codeunit 50057 "HISImport PSP with Budget"
             BudgetLine."Version No." := PSPHeader."Version No.";
             BudgetLine."PSP Line No." := PSPLine."Line No.";
             BudgetLine.Validate(Type, Imp.Budgetart);
-            BudgetLine.SetCurrentFieldNo(BudgetLine.FieldNo("No."));
+            //BudgetLine.SetCurrentFieldNo(BudgetLine.FieldNo("No."));
             BudgetLine.Validate("No.", Imp.Budgetzeile);
             BudgetLine."Line No." := GetNextBudgetLineNo;
             BudgetLine.Insert(true);
@@ -370,7 +370,7 @@ codeunit 50057 "HISImport PSP with Budget"
 
     end;
 
-    local procedure GetBudgetLineType(): Integer
+    local procedure GetBudgetLineType(): enum KVSPSAJobBudgetLineType //Integer
     var
         ResourceGroup: Record "Resource Group";
         Resource: Record Resource;

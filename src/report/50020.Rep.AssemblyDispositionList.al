@@ -93,7 +93,7 @@ report 50020 "HISAssembly Disposition List"
                     SetFilter("Remaining Quantity", '<>0');
                 end;
             }
-            dataitem(SparePart; "Assembly Spare Part")
+            dataitem(SparePart; "HISAssembly Spare Part")
             {
                 DataItemLink = "No." = FIELD("No.");
                 DataItemTableView = SORTING("No.", Type, "Line No.") ORDER(Ascending) WHERE(Type = CONST("Spare Part"));
@@ -104,7 +104,7 @@ report 50020 "HISAssembly Disposition List"
                 column(SP_Quantity; Quantity) { }
                 column(SP_TotalQty; "Total Quantity") { }
             }
-            dataitem(Packing; "Assembly Spare Part")
+            dataitem(Packing; "HISAssembly Spare Part")
             {
                 DataItemLink = "No." = FIELD("No.");
                 DataItemTableView = SORTING("No.", Type, "Line No.") ORDER(Ascending) WHERE(Type = CONST(Coverage));

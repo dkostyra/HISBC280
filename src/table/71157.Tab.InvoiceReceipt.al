@@ -485,7 +485,7 @@ table 71157 "HISInvoice Receipt"
         DimMgt: Codeunit DimensionManagement;
         DocDate: Date;
 
-    internal procedure AssistEdit(OldInvReceipt: Record "Invoice Receipt"): Boolean
+    internal procedure AssistEdit(OldInvReceipt: Record "HISInvoice Receipt"): Boolean
     begin
         PurchSetup.Get;
         PurchSetup.TestField("Invoice Receipt Nos.");

@@ -156,7 +156,7 @@ page 71162 "HISInvoice Receipts"
                                     begin
                                         if GenJnlTempl.Get(Rec."Journal Template Name") then begin
                                             if GenJnlTempl."Page ID" = 254 then begin
-                                                PurchJnl.SetBatchName(Rec."Journal Batch Name");
+                                                PurchJnl.SetCurrentJnlBatchName(Rec."Journal Batch Name");
                                                 PurchJnl.Run;
                                             end;
                                             if GenJnlTempl."Page ID" = 39 then begin
@@ -202,7 +202,7 @@ page 71162 "HISInvoice Receipts"
 
                     trigger OnAction()
                     begin
-                        InvRec.SetRange(Rec."No.", Rec."No.");
+                        InvRec.SetRange("No.", Rec."No.");
                         REPORT.RunModal(REPORT::"Create Inv. Receipt Document", true, true, InvRec);
                         CurrPage.Update;
                     end;

@@ -77,7 +77,7 @@ table 50601 "HISJob Forecast Entry"
 
             trigger OnLookup()
             var
-                LoginMgt: Codeunit "User Management";
+                LoginMgt: Codeunit LogInManagement;
             begin
                 LoginMgt.LookupUserID("User ID");
             end;

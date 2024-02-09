@@ -21,14 +21,14 @@ tableextension 50204 HIStableextension50204 extends "KVSPSA Job Budget Entry"
     //                         195          New Field 90000 "Job No. Filter" Code20
     fields
     {
-        modify("PSP Status")
-        {
-            OptionCaption = 'Planning,Quote,Order,Completed,,,,,Lost';
+        // modify("PSP Status")
+        // {
+        //     OptionCaption = 'Planning,Quote,Order,Completed,,,,,Lost';
 
-            //Unsupported feature: Property Modification (OptionString) on ""PSP Status"(Field 2)".
+        //     //Unsupported feature: Property Modification (OptionString) on ""PSP Status"(Field 2)".
 
-            Description = 'aus PSP-Zeile, KVS Extend with Lost';
-        }
+        //     Description = 'aus PSP-Zeile, KVS Extend with Lost';
+        // }
         field(50500; "HISOverhead Level 1 (LCY)"; Decimal)
         {
             AutoFormatExpression = '';

@@ -40,7 +40,7 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
     }
     actions
     {
-        addafter("Get last activity")
+        addafter(Getlastactivity)
         {
             action("HISImport Lines")
             {
@@ -162,7 +162,7 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
     begin
         // START KVS001.stw
         JobsSetupLoc.Get;
-        ShowStartEndTime := JobsSetupLoc."TempVision Integration" <> JobsSetupLoc."TempVision Integration"::Quantities;
+        ShowStartEndTime := JobsSetupLoc."KVSPSATempVisionIntegration" <> JobsSetupLoc."KVSPSATempVisionIntegration"::Quantities;
         // STOP KVS001.stw
     end;
 

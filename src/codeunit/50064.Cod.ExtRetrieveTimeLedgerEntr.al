@@ -15,11 +15,11 @@ codeunit 50064 "Ext. Retrieve Time Ledger Entr"
     end;
 
     [EventSubscriber(ObjectType::Report, 5025854, 'KVSPSAOnBeforeInsertJobJnlLineForJobTimeEntry', '', false, false)]
-    local procedure TransferOriginalDimensionsBeforeInsertJobJnlLineForJobTimeEntry(var JobJournalLineVar: Record "Job Journal Line"; JobTimeLedgerEntryPar: Record KVSPSAJobTimeLedgerEntry)
+    local procedure TransferOriginalDimensionsBeforeInsertJobJnlLineForJobTimeEntry(var JobJournalLine: Record "Job Journal Line"; JobTimeLedgerEntry: Record KVSPSAJobTimeLedgerEntry)
     begin
-        JobJournalLineVar."Dimension Set ID" := JobTimeLedgerEntryPar."Dimension Set ID";
-        JobJournalLineVar."Shortcut Dimension 1 Code" := JobTimeLedgerEntryPar."Shortcut Dimension 1 Code";
-        JobJournalLineVar."Shortcut Dimension 2 Code" := JobTimeLedgerEntryPar."Shortcut Dimension 2 Code";
+        JobJournalLine."Dimension Set ID" := JobTimeLedgerEntry."Dimension Set ID";
+        JobJournalLine."Shortcut Dimension 1 Code" := JobTimeLedgerEntry."Shortcut Dimension 1 Code";
+        JobJournalLine."Shortcut Dimension 2 Code" := JobTimeLedgerEntry."Shortcut Dimension 2 Code";
     end;
 
     [EventSubscriber(ObjectType::Table, 952, 'OnAfterCopyFromTimeSheetLine', '', false, false)]

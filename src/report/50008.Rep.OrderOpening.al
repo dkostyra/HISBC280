@@ -98,7 +98,7 @@ report 50008 "HISOrder Opening"
             dataitem("PSA Job PSP Line"; "KVSPSAJobPSPLine")
             {
                 DataItemLink = "Job No." = FIELD("No.");
-                DataItemTableView = SORTING(Active, "Job No.", Type, "No.", "Phase Code", "Task Code", "Step Code", Status) WHERE(Active = CONST(true), Type = CONST("Work Package"));
+                DataItemTableView = SORTING(Active, "Job No.", Type, "No.", "Phase Code", "Task Code", "Step Code", PSPStatus) WHERE(Active = CONST(true), Type = CONST("Work Package"));
                 column(JobNo_PSPSLine; "Job No.") { }
                 column(Version_PSPSLine; "Version No.") { }
                 column(Type_PSPLine; Type) { }

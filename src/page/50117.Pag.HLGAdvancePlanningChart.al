@@ -109,7 +109,7 @@ page 50117 "HISHLG Advance Planning Chart"
     DataCaptionFields = "Source Type", "Source No.";
     DelayedInsert = true;
     PageType = List;
-    SourceTable = "HISAdvance Planning Entry";
+    SourceTable = "KVSADVAdvance Planning Entry";
 
     layout
     {
@@ -221,7 +221,7 @@ page 50117 "HISHLG Advance Planning Chart"
                 {
                     ApplicationArea = KVSAZBase;
                 }
-                field("Adv. Amount"; Rec."Adv. Amount")
+                field("Adv. Amount"; Rec."Adv.Amount")
                 {
                     ApplicationArea = KVSAZBase;
                     DecimalPlaces = 2 : 5;
@@ -335,7 +335,7 @@ page 50117 "HISHLG Advance Planning Chart"
                     Caption = 'Job Description';
                     Description = 'HIS New';
                 }
-                field("Work Package Code"; Rec."Work Package Code")
+                field("Work Package Code"; Rec."KVSPSAADVWork Package Code")
                 {
                     ApplicationArea = KVSAZBase;
 
@@ -345,7 +345,7 @@ page 50117 "HISHLG Advance Planning Chart"
                     begin
                         GetActivity;
                         // HIS422.DAKO++
-                        if rWorkPackage.Get(Rec."Work Package Code") then
+                        if rWorkPackage.Get(Rec."KVSPSAADVWork Package Code") then
                             if Rec.Description = '' then begin
                                 Rec.Description := CopyStr(rWorkPackage.Description, 1, MaxStrLen(Rec.Description));
                                 Rec."Description 2" := CopyStr(rWorkPackage."Description 2", 1, MaxStrLen(Rec."Description 2"));
@@ -354,17 +354,17 @@ page 50117 "HISHLG Advance Planning Chart"
                         // HIS422.DAKO--
                     end;
                 }
-                field("Phase Code"; Rec."Phase Code")
+                field("Phase Code"; Rec."KVSPSAADVPhase Code")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
                 }
-                field("Task Code"; Rec."Task Code")
+                field("Task Code"; Rec."KVSPSAADVTask Code")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
                 }
-                field("Step Code"; Rec."Step Code")
+                field("Step Code"; Rec."KVSPSAADVStep Code")
                 {
                     ApplicationArea = KVSAZBase;
                     Visible = false;
@@ -437,14 +437,14 @@ page 50117 "HISHLG Advance Planning Chart"
                     Caption = 'Filter Lineno.';
                     Editable = false;
                 }
-                field(Balance; Balance + Rec."Adv. Amount" - xRec."Adv. Amount")
+                field(Balance; Balance + Rec."Adv.Amount" - xRec."Adv.Amount")
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = 'Balance';
                     Editable = false;
                     Visible = BalanceVisible;
                 }
-                field(TotalBalance; TotalBalance + Rec."Adv. Amount" - xRec."Adv. Amount")
+                field(TotalBalance; TotalBalance + Rec."Adv.Amount" - xRec."Adv.Amount")
                 {
                     ApplicationArea = KVSAZBase;
                     Caption = 'TotalBalance';
@@ -464,15 +464,16 @@ page 50117 "HISHLG Advance Planning Chart"
                 }
             }
         }
-        area(factboxes)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-                Visible = FilePlanActive;
-            }
-        }
+        // ToDo ECM File Plan Integration
+        // area(factboxes)
+        // {
+        //     part(FilePlan; FilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //         Visible = FilePlanActive;
+        //     }
+        // }
     }
 
     actions
@@ -898,8 +899,8 @@ page 50117 "HISHLG Advance Planning Chart"
     begin
         InitRec;
         UpdateBalance;
-        Balance := Balance + xRec."Adv. Amount";
-        TotalBalance := TotalBalance + xRec."Adv. Amount";
+        Balance := Balance + xRec."Adv.Amount";
+        TotalBalance := TotalBalance + xRec."Adv.Amount";
         // HIS126.DAKO++
         TotalSalesAmount := CalcSalesAmountPSP;
         RemainingAmount := TotalSalesAmount - TotalBalance;
@@ -946,7 +947,7 @@ page 50117 "HISHLG Advance Planning Chart"
         // Stop PSA015.psc
 
         // START ECM001.stw
-        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Advance Planning Entry", 2);
+        FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"KVSADVAdvance Planning Entry", 2);
         // STOP ECM001.stw
 
     end;
@@ -1176,9 +1177,9 @@ page 50117 "HISHLG Advance Planning Chart"
         // HIS447.DAKO++
         TempAdvPlanEntry.SetRange(Rec."Advance Credit Memo No.", '');
         // HIS447.DAKO--
-        ShowTotalBalance := TempAdvPlanEntry.CalcSums(Rec."Adv. Amount");
+        ShowTotalBalance := TempAdvPlanEntry.CalcSums(Rec."Adv.Amount");
         if ShowTotalBalance then begin
-            TotalBalance := TempAdvPlanEntry."Adv. Amount";
+            TotalBalance := TempAdvPlanEntry."Adv.Amount";
         end;
 
         // start az010.mz
@@ -1191,9 +1192,9 @@ page 50117 "HISHLG Advance Planning Chart"
             FilterLineNoVisible := false;
         // stop az010.mz
         TempAdvPlanEntry.SetRange("Source Line No.", AdvPlanEntry."Source Line No.");
-        ShowBalance := TempAdvPlanEntry.CalcSums(Rec."Adv. Amount");
+        ShowBalance := TempAdvPlanEntry.CalcSums(Rec."Adv.Amount");
         if ShowBalance then
-            Balance := TempAdvPlanEntry."Adv. Amount";
+            Balance := TempAdvPlanEntry."Adv.Amount";
     end;
 
     local procedure SourceLineNoC42OnAfterValidate()

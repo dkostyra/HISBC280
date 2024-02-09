@@ -1,10 +1,10 @@
-pageextension 50276 HISpageextension50276 extends "Commission Rates"
+pageextension 50276 HISpageextension50276 extends KVSKBAValidCommisionRates
 {
     layout
     {
         addafter("Salesperson Code")
         {
-            field("HISJob Commission"; "HISJob Commission")
+            field("HISJob Commission"; Rec."HISJob Commission")
             {
             }
         }

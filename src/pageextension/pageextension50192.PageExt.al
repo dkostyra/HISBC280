@@ -56,6 +56,7 @@ pageextension 50192 HISpageextension50192 extends "KVSPSAJob Statistics PSA"
     var
         _KVSV_: Boolean;
         ForecastTotalCostLCY: Decimal;
+        Text000: Label '--------------';
 
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
@@ -94,23 +95,23 @@ pageextension 50192 HISpageextension50192 extends "KVSPSAJob Statistics PSA"
     local procedure _KVSF_()
     begin
     end;
-
-    local procedure GetJobProgressFromPSPLine(): Decimal
-    var
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
-    begin
-        // START KVS001.stw
-        PSAJobPSPLineLoc.Reset;
-        PSAJobPSPLineLoc.SetRange("Job No.", "No.");
-        PSAJobPSPLineLoc.SetRange(Active, true);
-        PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
-        PSAJobPSPLineLoc.CalcSums("HISTotal Cost (LCY) FC");
-        ForecastTotalCostLCY := PSAJobPSPLineLoc."HISTotal Cost (LCY) FC";
-        if ForecastTotalCostLCY = 0 then begin
-            exit(0);
-        end;
-        exit(JobUsageTotalCost[4] / ForecastTotalCostLCY * 100);
-        // STOP KVS001.stw
-    end;
+    // ToDo : JobUsageTotalCost in Job Statistics
+    // local procedure GetJobProgressFromPSPLine(): Decimal
+    // var
+    //     PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
+    // begin
+    //     // START KVS001.stw
+    //     PSAJobPSPLineLoc.Reset;
+    //     PSAJobPSPLineLoc.SetRange("Job No.", "No.");
+    //     PSAJobPSPLineLoc.SetRange(Active, true);
+    //     PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
+    //     PSAJobPSPLineLoc.CalcSums("HISTotal Cost (LCY) FC");
+    //     ForecastTotalCostLCY := PSAJobPSPLineLoc."HISTotal Cost (LCY) FC";
+    //     if ForecastTotalCostLCY = 0 then begin
+    //         exit(0);
+    //     end;
+    //     exit(Rec.JobUsageTotalCost[4] / ForecastTotalCostLCY * 100);
+    //     // STOP KVS001.stw
+    // end;
 }
 

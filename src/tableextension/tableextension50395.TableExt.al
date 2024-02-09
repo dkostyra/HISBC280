@@ -22,14 +22,15 @@ tableextension 50395 HIStableextension50395 extends "CDC Document Capture Setup"
             Caption = 'Fieldmapping Guarantee Statement Customer';
             DataClassification = CustomerContent;
             Description = 'KVS002.TEN';
-            TableRelation = "Fieldmapping Header"."Entry No.";
+            // ToDo : Fieldmapping Tablerelation
+            //TableRelation = "Fieldmapping Header"."Entry No.";
         }
         field(50001; "HISFieldmapping Guar. Vend."; Integer)
         {
             Caption = 'Fieldmapping Guarantee Statement Vendor';
             DataClassification = CustomerContent;
             Description = 'KVS002.TEN';
-            TableRelation = "Fieldmapping Header"."Entry No.";
+            //TableRelation = "Fieldmapping Header"."Entry No.";
         }
         field(75001; "HISMulti-Line Recognition Mode"; Option)
         {

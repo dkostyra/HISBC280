@@ -32,7 +32,7 @@ report 50105 "Build up Individual Commission"
         dataitem(Job; Job)
         {
             DataItemTableView = SORTING("No.") WHERE("HISFinal Invoice Created" = CONST(true));
-            RequestFilterFields = "No.", "Person Responsible", Status, "Closing Date";
+            RequestFilterFields = "No.", "Person Responsible", Status, "KVSPSAClosing Date";
 
             trigger OnAfterGetRecord()
             var
@@ -44,9 +44,9 @@ report 50105 "Build up Individual Commission"
                     comJnlLineLoc."Salesperson Code" := inpSalesPerson;
                     comJnlLineLoc."Posting Date" := PostDate;
                     comJnlLineLoc."Posting Description" := Job.Description;
-                    comJnlLineLoc."Job Postings Allowed Until" := Job."Postings Allowed Until";
+                    comJnlLineLoc."HISJob Postings Allowed Until" := Job."HISPostings Allowed Until";
 
-                    comJnlLineLoc."Product Commission Group" := Job."Product Comm. Grp. Code";
+                    comJnlLineLoc."Product Commission Group" := Job."HISProduct Comm. Grp. Code";
                     comJnlLineLoc.Validate("Commission Base", inpComRate);
                     comJnlLineLoc.Validate("Commission %", inpComPercent);
                     comJnlLineLoc."Count of valid Comm.-Rates" := 1;
@@ -59,9 +59,9 @@ report 50105 "Build up Individual Commission"
             begin
                 //Job.SETRANGE("Person Responsible",Resource."No.");
                 if DocDateFilter <> '' then
-                    SetFilter("Postings Allowed Until", DocDateFilter)
+                    SetFilter("HISPostings Allowed Until", DocDateFilter)
                 else
-                    SetRange("Postings Allowed Until");
+                    SetRange("HISPostings Allowed Until");
             end;
         }
     }
@@ -107,7 +107,7 @@ report 50105 "Build up Individual Commission"
                         field(inpProdComGrp; inpProdComGrp)
                         {
                             Caption = 'Product Code';
-                            TableRelation = "Product Commission Group";
+                            TableRelation = KVSKBAProductCommissionGroup;
                         }
                     }
                     group("Daten für Buchblatt:")
@@ -151,7 +151,7 @@ report 50105 "Build up Individual Commission"
 
     trigger OnPreReport()
     var
-        comJnlLineLoc: Record "Commission Journal Line";
+        comJnlLineLoc: Record KVSKBACommissionJournalLine;
     begin
         if ComJnlBatch.Name = '' then
             Error(Text000);
@@ -175,9 +175,9 @@ report 50105 "Build up Individual Commission"
     end;
 
     var
-        ComJnlBatch: Record "Commission Journal Batch";
+        ComJnlBatch: Record KVSKBACommissionJournalBatch;
         CustLedgEntry: Record "Cust. Ledger Entry";
-        ComLib: Codeunit "Com. Lib";
+        ComLib: Codeunit KVSKBAComLib;
         Window: Dialog;
         DocDateFilter: Text[250];
         PostDescript: Text[30];
@@ -203,7 +203,7 @@ report 50105 "Build up Individual Commission"
         inpComPercent: Decimal;
         inpProdComGrp: Code[20];
 
-    internal procedure SetCurrentJnlBatch(comJnlBatchPar: Record "Commission Journal Batch")
+    internal procedure SetCurrentJnlBatch(comJnlBatchPar: Record KVSKBACommissionJournalBatch)
     begin
         ComJnlBatch := comJnlBatchPar;
     end;
