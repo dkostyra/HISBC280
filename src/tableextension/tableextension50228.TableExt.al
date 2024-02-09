@@ -1,4 +1,4 @@
-tableextension 50228 HIStableextension50228 extends KVSKBACommissionRate
+tableextension 50228 HIStableextension50228 extends KVSKBAComRate //CommissionRate
 {
     // #1..20
     // 

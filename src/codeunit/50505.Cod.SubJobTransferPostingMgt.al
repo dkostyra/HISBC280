@@ -26,8 +26,8 @@ codeunit 50505 "Sub Job Transfer Posting Mgt."
         end;
 
         WorkPackageLoc.Reset;
-        WorkPackageLoc.SetCurrentKey("HISCheck Usage On Closing Invoice");
-        WorkPackageLoc.SetRange("HISCheck Usage On Closing Invoice", true);
+        WorkPackageLoc.SetCurrentKey("HISCheckUsageOnClosing Invoice");
+        WorkPackageLoc.SetRange("HISCheckUsageOnClosing Invoice", true);
         if not WorkPackageLoc.FINDSET(FALSE) then begin
             exit;
         end;

@@ -74,7 +74,7 @@ report 50077 "Aut. Create P.Ord. Conf. Rem."
     trigger OnPostReport()
     var
         NewPurchOrdConfRemHeader: Record KVSKBAPOrdConfRemHeader;
-        RegRem: Report "Issue P.Ord. Conf. Rem.";
+        RegRem: Report KVSKBAIssuePOrdConfRem;
     begin
         if PurchOrdConfRemHeader."Vendor No." <> '' then begin
             CreatePurchOrdConfRem.HeaderReminderLevelRefresh(PurchOrdConfRemHeader);

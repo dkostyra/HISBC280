@@ -68,7 +68,7 @@ tableextension 50207 HIStableextension50207 extends "kvspsaWork Package"
             Description = 'HIS.DAKO';
             TableRelation = "Gen. Product Posting Group";
         }
-        field(50500; "HISCheck Usage On Closing Invoice"; Boolean)
+        field(50500; "HISCheckUsageOnClosing Invoice"; Boolean)
         {
             Caption = 'Check Usage On Set Closing Invoice';
             DataClassification = CustomerContent;

@@ -21,7 +21,8 @@ tableextension 50396 HIStableextension50396 extends "CDC Document Category"
             Caption = 'Fieldmapping for ECM';
             DataClassification = CustomerContent;
             Description = 'KVS001.psc';
-            TableRelation = "Fieldmapping Header"."Entry No.";
+            // ToDo : Fielmapping TableRelation
+            //TableRelation = "Fieldmapping Header"."Entry No.";
         }
     }
 }

@@ -1,5 +1,6 @@
 page 50013 "HISJob Cockpit"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50013 "HISJob Cockpit"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control50000)
             {
@@ -26,60 +27,60 @@ page 50013 "HISJob Cockpit"
                     trigger OnValidate()
                     begin
                         if UseDateFilter then
-                            SetFilter("Posting Date Filter", '%1..%2', CalcDate('<-1M>', Today), Today)
+                            Rec.SetFilter("Posting Date Filter", '%1..%2', CalcDate('<-1M>', Today), Today)
                         else
-                            SetFilter("Posting Date Filter", '%1..%2', "Starting Date", "Ending Date");
-                        SetAddFilter;
-                        CurrPage.Update;
+                            Rec.SetFilter("Posting Date Filter", '%1..%2', Rec."Starting Date", Rec."Ending Date");
+                        SetAddFilter();
+                        CurrPage.Update();
                     end;
                 }
             }
             repeater(Group)
             {
                 Editable = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     Editable = false;
                     TableRelation = Job."No.";
                 }
-                field(Description; Description) { }
-                field("Description 2"; "Description 2")
+                field(Description; Rec.Description) { }
+                field("Description 2"; Rec."Description 2")
                 {
                     Visible = false;
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     Visible = false;
                 }
-                field(Status; Status) { }
-                field("Starting Date"; "Starting Date") { }
-                field("Ending Date"; "Ending Date") { }
-                field("Global Dimension 1 Code"; "Global Dimension 1 Code")
+                field(Status; Rec.Status) { }
+                field("Starting Date"; Rec."Starting Date") { }
+                field("Ending Date"; Rec."Ending Date") { }
+                field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code")
                 {
-                    TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+                    TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
                     Visible = false;
                 }
-                field("Global Dimension 2 Code"; "Global Dimension 2 Code")
-                {
-                    Visible = false;
-                }
-                field(Blocked; Blocked)
+                field("Global Dimension 2 Code"; Rec."Global Dimension 2 Code")
                 {
                     Visible = false;
                 }
-                field("Last Date Modified"; "Last Date Modified")
+                field(Blocked; Rec.Blocked)
                 {
                     Visible = false;
                 }
-                field("Sell-to Customer No."; "Sell-to Customer No.")
+                field("Last Date Modified"; Rec."Last Date Modified")
                 {
                     Visible = false;
                 }
-                field("Sell-to Name"; "Sell-to Name")
+                field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     Visible = false;
                 }
-                field("Quote Value (LCY)"; "Quote Value (LCY)")
+                field("Sell-to Name"; Rec."Sell-to Customer Name")
+                {
+                    Visible = false;
+                }
+                field("Quote Value (LCY)"; "HISQuote Value (LCY)")
                 {
                     BlankZero = true;
                     Visible = false;
@@ -772,25 +773,25 @@ page 50013 "HISJob Cockpit"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
-            part(Control60187; "Job FactBox")
+            part(Control60187; "KVSPSAJob FactBox")
             {
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
             }
-            part(Control60190; "Job Adv.-Invoice Plan FactBox")
+            part(Control60190; KVSPSAADVJobAdvanceFactbox)
             {
-                SubPageLink = "Job No." = FIELD("No.");
+                SubPageLink = "HISVT Job No." = field("No.");
                 Visible = false;
             }
             part(Control60193; "Job No. of Prices FactBox")
             {
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = false;
             }
             part(Control60192; "Job WIP/Recognition FactBox")
             {
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = false;
             }
         }
@@ -798,7 +799,7 @@ page 50013 "HISJob Cockpit"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Job")
             {
@@ -806,17 +807,17 @@ page 50013 "HISJob Cockpit"
                 Image = Job;
                 action("Excel Export")
                 {
+                    Caption = 'Excel Export';
                     Image = Excel;
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-
                     trigger OnAction()
                     var
                         JobLoc: Record Job;
                     begin
                         JobLoc.CopyFilters(Rec);
-                        REPORT.RunModal(REPORT::"HISJob Control 2 Excel", true, false, JobLoc);
+                        Report.RunModal(Report::"HISJob Control 2 Excel", true, false, JobLoc);
                     end;
                 }
                 action(Statistics)
@@ -825,23 +826,23 @@ page 50013 "HISJob Cockpit"
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = Process;
-                    RunObject = Page "KVSPSAJob Statistics PSA";
-                    RunPageLink = "No." = FIELD("No."),
-                                  "Resource Filter" = FIELD("Resource Filter"),
-                                  "Posting Date Filter" = FIELD("Posting Date Filter"),
-                                  "Phase Filter" = FIELD("Phase Filter"),
-                                  "Task Filter" = FIELD("Task Filter"),
-                                  "Step Filter" = FIELD("Step Filter"),
-                                  "Resource Gr. Filter" = FIELD("Resource Gr. Filter");
-                    ShortCutKey = 'F7';
+                    RunObject = page "KVSPSAJob Statistics PSA";
+                    RunPageLink = "No." = field("No."),
+                                  "Resource Filter" = field("Resource Filter"),
+                                  "Posting Date Filter" = field("Posting Date Filter"),
+                                  "KVSPSAPhase Filter" = field("KVSPSAPhase Filter"),
+                                  "KVSPSATask Filter" = field("KVSPSATask Filter"),
+                                  "KVSPSAStep Filter" = field("KVSPSAStep Filter"),
+                                  "Resource Gr. Filter" = field("Resource Gr. Filter");
+                    ShortcutKey = 'F7';
                 }
                 action("Co&mments")
                 {
                     Caption = 'Co&mments';
                     Image = ViewComments;
-                    RunObject = Page "Comment Sheet";
-                    RunPageLink = "Table Name" = CONST(Job),
-                                  "No." = FIELD("No.");
+                    RunObject = page "Comment Sheet";
+                    RunPageLink = "Table Name" = const(Job),
+                                  "No." = field("No.");
                 }
                 action("<Action5025857>")
                 {
@@ -875,10 +876,10 @@ page 50013 "HISJob Cockpit"
                     {
                         Caption = 'Dimensions-Single';
                         Image = Dimensions;
-                        RunObject = Page "Default Dimensions";
-                        RunPageLink = "Table ID" = CONST(167),
-                                      "No." = FIELD("No.");
-                        ShortCutKey = 'Shift+Ctrl+D';
+                        RunObject = page "Default Dimensions";
+                        RunPageLink = "Table ID" = const(167),
+                                      "No." = field("No.");
+                        ShortcutKey = 'Shift+Ctrl+D';
                     }
                     action("Dimensions-&Multiple")
                     {
@@ -891,8 +892,8 @@ page 50013 "HISJob Cockpit"
                             DefaultDimensionsMultipleLoc: Page "Default Dimensions-Multiple";
                         begin
                             CurrPage.SetSelectionFilter(Job);
-                            DefaultDimensionsMultipleLoc.SetMultiRecord(Job, FieldNo("No."));
-                            DefaultDimensionsMultipleLoc.RunModal;
+                            DefaultDimensionsMultipleLoc.SetMultiRecord(Job, Rec.FieldNo("No."));
+                            DefaultDimensionsMultipleLoc.RunModal();
                         end;
                     }
                 }
@@ -906,33 +907,33 @@ page 50013 "HISJob Cockpit"
                         Image = JobLedger;
                         Promoted = true;
                         PromotedCategory = Process;
-                        RunObject = Page "Job Ledger Entries";
-                        RunPageLink = "Job No." = FIELD("No.");
-                        RunPageView = SORTING("Job No.", "Posting Date");
-                        ShortCutKey = 'Ctrl+F7';
+                        RunObject = page "Job Ledger Entries";
+                        RunPageLink = "Job No." = field("No.");
+                        RunPageView = sorting("Job No.", "Posting Date");
+                        ShortcutKey = 'Ctrl+F7';
                     }
                     action("Time Ledger Entries")
                     {
                         Caption = 'Time Ledger Entries';
                         Image = JobLedger;
-                        RunObject = Page "KVSPSAJob-Time Ledger Entries";
-                        RunPageLink = "Job No." = FIELD("No.");
+                        RunObject = page "KVSPSAJob-Time Ledger Entries";
+                        RunPageLink = "Job No." = field("No.");
                     }
                     action("Invoice Ledger Entry")
                     {
                         Caption = 'Invoice Ledger Entry';
                         Image = Entry;
-                        RunObject = Page KVSPSAPostedInvoiceLedgEntries;
-                        RunPageLink = "Job No." = FIELD("No.");
-                        RunPageView = SORTING("Job No.");
+                        RunObject = page KVSPSAPostedInvoiceLedgEntries;
+                        RunPageLink = "Job No." = field("No.");
+                        RunPageView = sorting("Job No.");
                     }
                     action("Job Evaluation Entries")
                     {
                         Caption = 'Job Evaluation Entries';
                         Image = WIPEntries;
-                        RunObject = Page "KVSPSAJob Evaluation Entries";
-                        RunPageLink = "Job No." = FIELD("No.");
-                        RunPageView = SORTING("Job No.", "Posting Date");
+                        RunObject = page "KVSPSAJob Evaluation Entries";
+                        RunPageLink = "Job No." = field("No.");
+                        RunPageView = sorting("Job No.", "Posting Date");
                     }
                 }
                 action("Change Log")
@@ -951,19 +952,19 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'Sales Doc - Job Budget-Changing Log';
                     Image = ChangeLog;
-                    RunObject = Page KVSPSASalesJobBudgetChangLog;
-                    RunPageLink = "Job No." = FIELD("No.");
+                    RunObject = page KVSPSASalesJobBudgetChangLog;
+                    RunPageLink = "Job No." = field("No.");
                     RunPageMode = View;
-                    RunPageView = SORTING("Job No.", "Changing Date");
+                    RunPageView = sorting("Job No.", "Changing Date");
                 }
                 separator(Action60075) { }
                 action("Interaction Log E&ntries")
                 {
                     Caption = 'Interaction Log E&ntries';
                     Image = InteractionLog;
-                    RunObject = Page "Interaction Log Entries";
-                    RunPageLink = "KVSPSAJob No." = FIELD("No.");
-                    RunPageView = SORTING("KVSPSAJob No.", Date);
+                    RunObject = page "Interaction Log Entries";
+                    RunPageLink = "KVSPSAJob No." = field("No.");
+                    RunPageView = sorting("KVSPSAJob No.", Date);
                 }
                 action("D&ocuments")
                 {
@@ -983,20 +984,20 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'Steps';
                     Image = "1099Form";
-                    RunObject = Page Steps;
-                    RunPageLink = "Job No." = FIELD("No.");
+                    RunObject = page KVSPSASteps;
+                    RunPageLink = "Job No." = field("No.");
                 }
-                action(Licenses)
-                {
-                    Caption = 'Licenses';
-                    Description = 'SUPS001';
-                    Image = SerialNo;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
-                    RunObject = Page Page72033;
-                    RunPageLink = Field2 = FIELD("No.");
-                    RunPageView = SORTING(Field1, Field2);
-                }
+                // action(Licenses)
+                // {
+                //     Caption = 'Licenses';
+                //     Description = 'SUPS001';
+                //     Image = SerialNo;
+                //     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
+                //     //PromotedCategory = Process;
+                //     RunObject = page Page72033;
+                //     RunPageLink = Field2 = field("No.");
+                //     RunPageView = sorting(Field1, Field2);
+                // }
                 group("&Job Evaluation")
                 {
                     Caption = '&Job Evaluation';
@@ -1005,38 +1006,38 @@ page 50013 "HISJob Cockpit"
                     {
                         Caption = '&Progress';
                         Image = WIP;
-                        RunObject = Page "Job Progress";
-                        RunPageLink = "Job No." = FIELD("No.");
+                        RunObject = page "KVSPSAJob Progress";
+                        RunPageLink = "Job No." = field("No.");
                     }
                     action("Job &Evaluation Books")
                     {
                         Caption = 'Job &Evaluation Books';
                         Image = DepreciationBooks;
-                        RunObject = Page "Job Evaluation Books";
-                        RunPageLink = "Job No." = FIELD("No.");
+                        RunObject = page "KVSPSAJob Evaluation Books";
+                        RunPageLink = "Job No." = field("No.");
                     }
                     action("JobE&valuation")
                     {
                         Caption = 'JobE&valuation';
                         Image = WIP;
-                        RunObject = Page "Job Evaluation";
-                        RunPageLink = "No." = FIELD("No.");
+                        RunObject = page "KVSPSAJob Evaluation";
+                        RunPageLink = "No." = field("No.");
                     }
                     action("Evaluation &Templates")
                     {
                         Caption = 'Evaluation &Templates';
                         Image = Template;
-                        RunObject = Page "Job Evaluation Template";
-                        RunPageLink = "Job No." = FIELD("No.");
-                        RunPageView = SORTING("Job No.", "Evaluation Book Code", "Posting Period");
+                        RunObject = page "KVSPSAJob Evaluation Template";
+                        RunPageLink = "Job No." = field("No.");
+                        RunPageView = sorting("Job No.", "Evaluation Book Code", "Posting Period");
                     }
                     action("&Posted Evaluation Templates")
                     {
                         Caption = '&Posted Evaluation Templates';
                         Image = PostingEntries;
-                        RunObject = Page "Posted Job Eval. Template List";
-                        RunPageLink = "Job No." = FIELD("No.");
-                        RunPageView = SORTING("Job No.", "Evaluation Book Code", "Posting Period");
+                        RunObject = page KVSPSAPostedJobEvalTemplatList;
+                        RunPageLink = "Job No." = field("No.");
+                        RunPageView = sorting("Job No.", "Evaluation Book Code", "Posting Period");
                     }
                 }
                 separator(Action60064) { }
@@ -1044,15 +1045,15 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'C&ontacts';
                     Image = ContactPerson;
-                    RunObject = Page "Job Contacts";
-                    RunPageLink = "Job No." = FIELD("No.");
+                    RunObject = page "KVSPSAJob Contacts";
+                    RunPageLink = "Job No." = field("No.");
                 }
                 action("Job-Team")
                 {
                     Caption = 'Job-Team';
                     Image = Users;
-                    RunObject = Page "Job Team Setup";
-                    RunPageLink = "Job No." = FIELD("No.");
+                    RunObject = page "KVSPSAJob Team Setup";
+                    RunPageLink = "Job No." = field("No.");
                 }
                 action("Budget To-dos")
                 {
@@ -1061,11 +1062,11 @@ page 50013 "HISJob Cockpit"
 
                     trigger OnAction()
                     var
-                        PageBudgetLinesWithToDoLoc: Page "Budget Lines with To-do";
+                        PageBudgetLinesWithToDoLoc: Page "KVSPSABudget Lines with To-do";
                     begin
                         // Start psa25.dde
                         Clear(PageBudgetLinesWithToDoLoc);
-                        PageBudgetLinesWithToDoLoc.DefJobNo("No.");
+                        PageBudgetLinesWithToDoLoc.DefJobNo(Rec."No.");
                         PageBudgetLinesWithToDoLoc.RunModal;
                         // Start psa25.dde
                     end;
@@ -1074,8 +1075,8 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'Job IC Partners';
                     Image = IntercompanyOrder;
-                    RunObject = Page "Job IC Partners";
-                    RunPageLink = "Job No." = FIELD("No.");
+                    RunObject = page "KVSPSAJob IC Partners";
+                    RunPageLink = "Job No." = field("No.");
                 }
                 separator(Action60059) { }
                 action("Pre Payment Plan")
@@ -1086,7 +1087,7 @@ page 50013 "HISJob Cockpit"
 
                     trigger OnAction()
                     var
-                        AdvPlanEntry: Page "Advance Planning Chart";
+                        AdvPlanEntry: Page "KVSADVAdvance Planning Chart";
                     begin
                         AdvPlanEntry.JobPlan(Rec);
                         AdvPlanEntry.Run;
@@ -1096,12 +1097,12 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'Adv. Cust. Ledger Entries';
                     Image = CustomerLedger;
-                    RunObject = Page "Cust.Advance Ledger Entries";
-                    RunPageLink = "Customer No." = FIELD("Bill-to Customer No."),
-                                  "Adv. Source Type" = CONST(Job),
-                                  "Adv. Source No." = FIELD("No.");
-                    RunPageView = SORTING("Customer No.", "Advance Document Type", Advance, "Adv. Source Type", "Adv. Source No.", "Posting Date")
-                                  WHERE("Advance Document Type" = FILTER(<> " "));
+                    RunObject = page KVSADVCustAdvanceLedgerEntries;
+                    RunPageLink = "Customer No." = field("Bill-to Customer No."),
+                                  "Adv. Source Type" = const(Job),
+                                  "Adv. Source No." = field("No.");
+                    RunPageView = sorting("Customer No.", "Advance Document Type", Advance, "Adv. Source Type", "Adv. Source No.", "Posting Date")
+                                  where("Advance Document Type" = filter(<> " "));
                     Visible = ShowAZ;
                 }
                 action("Ad&v. Statistic")
@@ -1112,10 +1113,10 @@ page 50013 "HISJob Cockpit"
 
                     trigger OnAction()
                     var
-                        AdvStatistic: Page "Adv. SourceNo. Statistics";
+                        AdvStatistic: Page KVSADVAdvChainStatistics;
                     begin
                         Clear(AdvStatistic);
-                        AdvStatistic.SetSource(1, "No.");
+                        AdvStatistic.SetSource(1, Rec."No.");
                         AdvStatistic.RunModal;
                     end;
                 }
@@ -1126,7 +1127,7 @@ page 50013 "HISJob Cockpit"
 
                     trigger OnAction()
                     var
-                        formJobPaymPlanChart: Page "Job Payment Planning Chart";
+                        formJobPaymPlanChart: Page "KVSPSAJobPaymentPlanningChart";
                     begin
                         formJobPaymPlanChart.SetJob(Rec);
                         formJobPaymPlanChart.RunModal;
@@ -1142,29 +1143,29 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'Resource';
                     Image = Resource;
-                    RunObject = Page "Job Resource Prices";
-                    RunPageLink = "Job No." = FIELD("No.");
+                    RunObject = page "KVSPSAJob Resource Prices";
+                    RunPageLink = "Job No." = field("No.");
                 }
                 action(Item)
                 {
                     Caption = 'Item';
                     Image = Item;
-                    RunObject = Page "Job Item Prices";
-                    RunPageLink = "Job No." = FIELD("No.");
+                    RunObject = page "Job Item Prices";
+                    RunPageLink = "Job No." = field("No.");
                 }
                 action("G/L Account")
                 {
                     Caption = 'G/L Account';
                     Image = JobPrice;
-                    RunObject = Page "Job G/L Account Prices";
-                    RunPageLink = "Job No." = FIELD("No.");
+                    RunObject = page "Job G/L Account Prices";
+                    RunPageLink = "Job No." = field("No.");
                 }
                 action("IC Partner Resource Prices")
                 {
                     Caption = 'IC Partner Resource Prices';
                     Image = SalesPrices;
-                    RunObject = Page "Job IC Partner Resource Prices";
-                    RunPageLink = "Job No." = FIELD("No.");
+                    RunObject = page KVSPSAJobICPartnerResourcePric;
+                    RunPageLink = "Job No." = field("No.");
                 }
             }
             group("Hörmann")
@@ -1179,14 +1180,14 @@ page 50013 "HISJob Cockpit"
                     Image = LineDiscount;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
-                    RunObject = Page "Job Addition Rates";
-                    RunPageLink = "Job No." = FIELD("No.");
-                    RunPageView = SORTING("Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
+                    RunObject = page "Job Addition Rates";
+                    RunPageLink = "Job No." = field("No.");
+                    RunPageView = sorting("Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
                     Visible = false;
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("Plan&ning")
             {
@@ -1199,7 +1200,7 @@ page 50013 "HISJob Cockpit"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    ShortCutKey = 'Shift+F9';
+                    ShortcutKey = 'Shift+F9';
 
                     trigger OnAction()
                     begin
@@ -1212,8 +1213,8 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'PSP (List)';
                     Image = ResourcePlanning;
-                    RunObject = Page "PSA Job PSP List";
-                    RunPageLink = "Job No." = FIELD("No.");
+                    RunObject = page "KVSPSA Job PSP List";
+                    RunPageLink = "Job No." = field("No.");
                 }
                 action("PSP with budget &view")
                 {
@@ -1279,11 +1280,11 @@ page 50013 "HISJob Cockpit"
 
                     trigger OnAction()
                     var
-                        PagePSPJobBudToDoOverviewLoc: Page "PSP - Job Budget To-Do Overvie";
+                        PagePSPJobBudToDoOverviewLoc: Page KVSPSAPSPJobBudgetToDoOverview;
                     begin
                         // Start psa25.dde
                         Clear(PagePSPJobBudToDoOverviewLoc);
-                        PagePSPJobBudToDoOverviewLoc.DefJobNo("No.");
+                        PagePSPJobBudToDoOverviewLoc.DefJobNo(Rec."No.");
                         PagePSPJobBudToDoOverviewLoc.RunModal;
                         // Stop psa25.dde
                     end;
@@ -1297,24 +1298,23 @@ page 50013 "HISJob Cockpit"
 
                     trigger OnAction()
                     var
-                        BudgetOverviewLoc: Record "Budget Overview";
-                        BudgetOverviewPageLoc: Page "Budget Overview";
+                        BudgetOverviewLoc: Record "KVSPSABudget Overview";
                         PSAJobPSPHeaderLoc: Record KVSPSAJobPSPHeader;
+                        BudgetOverviewPageLoc: Page "KVSPSABudget Overview";
                     begin
                         // Start PSA056.dde
-                        TestField("No.");
-                        PSAJobPSPHeaderLoc.Reset;
-                        PSAJobPSPHeaderLoc.SetRange("Job No.", "No.");
+                        Rec.TestField("No.");
+                        PSAJobPSPHeaderLoc.Reset();
+                        PSAJobPSPHeaderLoc.SetRange("Job No.", Rec."No.");
                         PSAJobPSPHeaderLoc.SetRange(Active, true);
-                        if PSAJobPSPHeaderLoc.IsEmpty then begin
+                        if PSAJobPSPHeaderLoc.IsEmpty then
                             Error(C_PSA_NoActivePSPErr);
-                        end;
 
-                        CalcFields("Active Job Budget Name", "Active Version No.");
+                        Rec.CalcFields("KVSPSAActive Job Budget Name", "KVSPSAActive Version No.");
                         BudgetOverviewLoc.Reset;
-                        BudgetOverviewLoc.SetRange("Job No.", "No.");
-                        BudgetOverviewLoc.SetRange("Job Budget Name", "Active Job Budget Name");
-                        BudgetOverviewLoc.SetRange("Version No.", "Active Version No.");
+                        BudgetOverviewLoc.SetRange("Job No.", Rec."No.");
+                        BudgetOverviewLoc.SetRange("Job Budget Name", "KVSPSAActive Job Budget Name");
+                        BudgetOverviewLoc.SetRange("Version No.", "KVSPSAActive Version No.");
                         BudgetOverviewPageLoc.SetTableView(BudgetOverviewLoc);
                         BudgetOverviewPageLoc.RunModal;
                         // Stop PSA056.dde
@@ -1334,37 +1334,37 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'Job Budget Calc. Defaults';
                     Image = CalculatePlanChange;
-                    RunObject = Page "Job Budget Calc. Defaults";
-                    RunPageLink = "Job No." = FIELD("No.");
+                    RunObject = page KVSPSAJobBudgetCalcDefaults;
+                    RunPageLink = "Job No." = field("No.");
                 }
-                action("<Action5025889>")
-                {
-                    Caption = 'MS Project E&xport';
-                    Image = Export;
+                // action("<Action5025889>")
+                // {
+                //     Caption = 'MS Project E&xport';
+                //     Image = Export;
 
-                    trigger OnAction()
-                    begin
-                        // START PSA036.stw
-                        MSProjectExport;
-                        // STOP PSA036.stw
-                    end;
-                }
+                //     trigger OnAction()
+                //     begin
+                //         // START PSA036.stw
+                //         MSProjectExport;
+                //         // STOP PSA036.stw
+                //     end;
+                // }
                 action("Capacity Plan")
                 {
                     Caption = 'Capacity Plan';
                     Image = WorkCenterLoad;
-                    RunObject = Page "Res. Capacity Plan";
+                    RunObject = page "KVSPSARes. Capacity Plan";
                 }
                 action("Complete Jobs/Create Closing Invoice")
                 {
                     Caption = 'Complete Jobs/Create Closing Invoice';
                     Image = ChangeStatus;
-                    RunObject = Report "Compl. Jobs/Create Clsg Inv.";
+                    RunObject = report "Compl. Jobs/Create Clsg Inv.";
                     RunPageOnRec = true;
                 }
             }
         }
-        area(reporting)
+        area(Reporting)
         {
             action("Job Master Data List")
             {
@@ -1460,10 +1460,10 @@ page 50013 "HISJob Cockpit"
                 var
                     JobLoc: Record Job;
                 begin
-                    TestField("No.");
+                    Rec.TestField("No.");
                     JobLoc := Rec;
-                    JobLoc.SetRecFilter;
-                    REPORT.RunModal(REPORT::"Job Reporting", true, false, JobLoc);
+                    JobLoc.SetRecFilter();
+                    Report.RunModal(Report::"HISJob Reporting", true, false, JobLoc);
                 end;
             }
             group(Action60013)
@@ -1498,10 +1498,10 @@ page 50013 "HISJob Cockpit"
                         JobLoc: Record Job;
                     begin
                         // start kvs007.nu
-                        TestField("No.");
+                        Rec.TestField("No.");
                         JobLoc := Rec;
-                        JobLoc.SetRecFilter;
-                        REPORT.RunModal(REPORT::"Order Opening", true, false, JobLoc);
+                        JobLoc.SetRecFilter();
+                        Report.RunModal(Report::"Order Opening", true, false, JobLoc);
                         // stop kvs007.nu
                     end;
                 }
@@ -1511,19 +1511,19 @@ page 50013 "HISJob Cockpit"
 
     trigger OnAfterGetCurrRecord()
     begin
-        SetAddFilter;
+        SetAddFilter();
     end;
 
     trigger OnAfterGetRecord()
     begin
         JobReportingSetup.Get;
         if not UseDateFilter then
-            SetFilter("Posting Date Filter", '%1..%2', "Starting Date", "Ending Date")
+            Rec.SetFilter("Posting Date Filter", '%1..%2', Rec."Starting Date", Rec."Ending Date")
         else
-            SetFilter("Posting Date Filter", GetFilter("Posting Date Filter"));
-        if GetRangeMax("Posting Date Filter") = 0D then
-            SetFilter("Posting Date Filter", Format(GetRangeMin("Posting Date Filter")) + '..' + Format(DMY2Date(31, 12, Date2DMY(WorkDate, 3))));
-        SetAddFilter; // DAKO New
+            Rec.SetFilter("Posting Date Filter", Rec.GetFilter("Posting Date Filter"));
+        if Rec.GetRangeMax("Posting Date Filter") = 0D then
+            Rec.SetFilter("Posting Date Filter", Format(Rec.GetRangeMin("Posting Date Filter")) + '..' + Format(DMY2Date(31, 12, Date2DMY(WorkDate(), 3))));
+        SetAddFilter(); // DAKO New
         CalcBudgetIndicators;
         CalcProfitIndicators;
 
@@ -1539,12 +1539,12 @@ page 50013 "HISJob Cockpit"
 
         // Offene Bestellungen
         // dako++
-        OpenOrderValueLCY := CalcOpenOrderValueLCY("No.");
+        OpenOrderValueLCY := CalcOpenOrderValueLCY(Rec."No.");
         // dako--
         // HIS081.dako++
         // Offener Rechnungsbetrag
-        OpenSalesAmountLCY := CalcOpenSalesAmtLCY("No.");
-        SalesAmountLCY := CalcSalesAmtLCY("No.");
+        OpenSalesAmountLCY := CalcOpenSalesAmtLCY(Rec."No.");
+        SalesAmountLCY := CalcSalesAmtLCY(Rec."No.");
         // HIS081.dako--
 
         // Kenngrößen
@@ -1567,8 +1567,8 @@ page 50013 "HISJob Cockpit"
             CalcResult(ActualOrderValueLCY, ActualCostsLCY, ActualResultLCY, ActualResultPerc);
 
         if GetJobForecast(Rec) then begin
-            ForecastOrderValueLCY := CalcForecastOrderValue;
-            ForecastCostsLCY := -CalcForecastCosts;
+            ForecastOrderValueLCY := CalcForecastOrderValue();
+            ForecastCostsLCY := -CalcForecastCosts();
             CalcResult(ForecastOrderValueLCY, ForecastCostsLCY, ForecastResultLCY, ForecastResultPerc);
         end else begin
             ForecastCostsLCY := 0;
@@ -1647,16 +1647,13 @@ page 50013 "HISJob Cockpit"
         ForecastUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)";
         ForecastTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)";
 
-        CalcAccSchedule;
+        CalcAccSchedule();
         // HIS081.DAKO++
-        SetGLIntegration("No.");
+        SetGLIntegration(Rec."No.");
         // HIS081.DAKO--
-
     end;
 
     trigger OnOpenPage()
-    var
-        LicPermission: Record "License Permission";
     begin
         // START PSA032.stw
         SetSecurityFilterOnRespCenter;
@@ -1668,117 +1665,94 @@ page 50013 "HISJob Cockpit"
         //  CODEUNIT::"Auto. Posting Sales");
         //ShowAZ := LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes;
         // Stop psa34.mr
-        SetFilter(Status, '<>%1&<>%2', Status::Completed, Status::Lost);
+        Rec.SetFilter(Status, '<>%1&<>%2', Rec.Status::Completed, Rec.Status::Lost);
         if UseDateFilter then
-            SetFilter("Posting Date Filter", '%1..%2', CalcDate('<-1M>', Today), Today);
+            Rec.SetFilter("Posting Date Filter", '%1..%2', CalcDate('<-1M>', Today), Today);
     end;
 
     var
+        EffortRangeBuffer: Record "Job Reporting Buffer" temporary;
+        EffortTypeExternalBuffer: Record "Job Reporting Buffer" temporary;
+        EffortTypeInternalBuffer: Record "Job Reporting Buffer" temporary;
+        EffortTypeTravelCostBuffer: Record "Job Reporting Buffer" temporary;
         JobReportingSetup: Record "Job Reporting Setup";
         JobForecastHeader: Record "KVSPSAJob Forecast Header";
-        AnalysisView: Record "Analysis View";
-        GLSetup: Record "General Ledger Setup";
         OutlineAgreementSetup: Record "Outline Agreement Setup";
         AccSchedManagement: Codeunit JobAccSchedManagement;
         JobStatisticMgt: Codeunit "Job Statistic Mgt.";
-        DateFilter: Text;
-        DateFilterWoStartingDate: Text;
-        EntryNo: Integer;
-        OrderValueLCY: Decimal;
-        OpenOrderValueLCY: Decimal;
-        OpenSalesAmountLCY: Decimal;
-        SalesAmountLCY: Decimal;
-        AddendumValueLCY: Decimal;
-        PlanOrderValueLCY: Decimal;
-        PlanBonusValueLCY: Decimal;
-        PlanCostsLCY: Decimal;
-        PlanResultLCY: Decimal;
-        PlanResultPerc: Text;
-        ActualOrderValueLCY: Decimal;
+        SelectionFilterManagement: Codeunit SelectionFilterManagement;
+        ShowAZ: Boolean;
+        UseDateFilter: Boolean;
+        StartingDateFilter: Date;
         ActualBonusValueLCY: Decimal;
         ActualCostsLCY: Decimal;
-        ActualResultLCY: Decimal;
-        ActualResultPerc: Text;
-        ForecastOrderValueLCY: Decimal;
-        ForecastCostsLCY: Decimal;
-        ForecastResultLCY: Decimal;
-        ForecastResultPerc: Text;
-        Commitment: Decimal;
-        PlannedCommitment: Decimal;
-        ForeCastTxt: Text;
-        LastClosingDate: Date;
-        LastClosingAmount: Decimal;
-        Dim1Filter: Text;
-        Dim2Filter: Text;
-        Dim3Filter: Text;
-        Dim4Filter: Text;
-        UpdateJobAccEntries: Boolean;
-        GLIntegrationValue: Decimal;
-        MaxRemBudgetFilter: Decimal;
-        MinRemBudgetFilter: Decimal;
-        MinJobResultFullCostFilter: Decimal;
-        MaxJobResultFullCostFilter: Decimal;
-        JobAccScheduleName: Code[10];
-        EffortRangeBuffer: Record "Job Reporting Buffer" temporary;
-        EffortTypeInternalBuffer: Record "Job Reporting Buffer" temporary;
-        EffortTypeExternalBuffer: Record "Job Reporting Buffer" temporary;
-        EffortTypeTravelCostBuffer: Record "Job Reporting Buffer" temporary;
-        StartingDateFilter: Date;
-        SellToFilter: Code[20];
-        ShortcutDim1Filter: Code[20];
-        ShortcutDim2Filter: Code[20];
-        Shown: Boolean;
-        PlanQty_SoP: Decimal;
-        PlanUnitPriceLCY_SoP: Decimal;
-        PlanTotalPriceLCY_SoP: Decimal;
-        ActualQty_SoP: Decimal;
-        ActualUnitPriceLCY_SoP: Decimal;
-        ActualTotalPriceLCY_SoP: Decimal;
-        ForecastQty_SoP: Decimal;
-        ForecastUnitPriceLCY_SoP: Decimal;
-        ForecastTotalPriceLCY_SoP: Decimal;
-        PlanQty_IntEff: Decimal;
-        PlanUnitPriceLCY_IntEff: Decimal;
-        PlanTotalPriceLCY_IntEff: Decimal;
+        ActualOrderValueLCY: Decimal;
         ActualQty_IntEff: Decimal;
-        ActualUnitPriceLCY_IntEff: Decimal;
-        ActualTotalPriceLCY_IntEff: Decimal;
-        ForecastQty_IntEff: Decimal;
-        ForecastUnitPriceLCY_IntEff: Decimal;
-        ForecastTotalPriceLCY_IntEff: Decimal;
-        ForeignPlanLCY_ExtEff: Decimal;
-        ForeignActualLCY_ExtEff: Decimal;
-        ForecastLCY_ExtEff: Decimal;
-        DifferenceLCY_ExtEff: Decimal;
-        PlanQty_TravCost: Decimal;
-        PlanUnitPriceLCY_TravCost: Decimal;
-        PlanTotalPriceLCY_TravCost: Decimal;
+        ActualQty_SoP: Decimal;
         ActualQty_TravCost: Decimal;
-        ActualUnitPriceLCY_TravCost: Decimal;
+        ActualResultLCY: Decimal;
+        ActualTotalPriceLCY_IntEff: Decimal;
+        ActualTotalPriceLCY_SoP: Decimal;
         ActualTotalPriceLCY_TravCost: Decimal;
-        ForecastQty_TravCost: Decimal;
-        ForecastUnitPriceLCY_TravCost: Decimal;
-        ForecastTotalPriceLCY_TravCost: Decimal;
-        ShowAZ: Boolean;
-        C_PSA_NoActivePSPErr: Label 'There is no active PSP.';
-        C_KVS_ValuePercTxt: Label '%1%';
-        SelectionFilterManagement: Codeunit SelectionFilterManagement;
+        ActualUnitPriceLCY_IntEff: Decimal;
+        ActualUnitPriceLCY_SoP: Decimal;
+        ActualUnitPriceLCY_TravCost: Decimal;
+        AddendumValueLCY: Decimal;
         ColumnValuesDisplayed: array[10, 10] of Decimal;
-        ColumnTextDisplayed: array[10, 10] of Text;
+        Commitment: Decimal;
+        ForecastCostsLCY: Decimal;
+        ForecastLCY_ExtEff: Decimal;
+        ForecastOrderValueLCY: Decimal;
+        ForecastQty_IntEff: Decimal;
+        ForecastQty_SoP: Decimal;
+        ForecastQty_TravCost: Decimal;
+        ForecastResultLCY: Decimal;
+        ForecastTotalPriceLCY_IntEff: Decimal;
+        ForecastTotalPriceLCY_SoP: Decimal;
+        ForecastTotalPriceLCY_TravCost: Decimal;
+        ForecastUnitPriceLCY_IntEff: Decimal;
+        ForecastUnitPriceLCY_SoP: Decimal;
+        ForecastUnitPriceLCY_TravCost: Decimal;
+        ForeignActualLCY_ExtEff: Decimal;
+        ForeignPlanLCY_ExtEff: Decimal;
+        OpenOrderValueLCY: Decimal;
+        OpenSalesAmountLCY: Decimal;
+        OrderValueLCY: Decimal;
+        PlanBonusValueLCY: Decimal;
+        PlanCostsLCY: Decimal;
+        PlannedCommitment: Decimal;
+        PlanOrderValueLCY: Decimal;
+        PlanQty_IntEff: Decimal;
+        PlanQty_SoP: Decimal;
+        PlanQty_TravCost: Decimal;
+        PlanResultLCY: Decimal;
+        PlanTotalPriceLCY_IntEff: Decimal;
+        PlanTotalPriceLCY_SoP: Decimal;
+        PlanTotalPriceLCY_TravCost: Decimal;
+        PlanUnitPriceLCY_IntEff: Decimal;
+        PlanUnitPriceLCY_SoP: Decimal;
+        PlanUnitPriceLCY_TravCost: Decimal;
+        SalesAmountLCY: Decimal;
+        EntryNo: Integer;
         i_Global: Integer;
         j_Global: Integer;
-        UseDateFilter: Boolean;
+        C_KVS_ValuePercTxt: Label '%1%';
+        C_PSA_NoActivePSPErr: Label 'There is no active PSP.';
+        ActualResultPerc: Text;
+        ColumnTextDisplayed: array[10, 10] of Text;
+        DateFilter: Text;
+        DateFilterWoStartingDate: Text;
+        ForecastResultPerc: Text;
+        PlanResultPerc: Text;
 
     local procedure GetJobForecast(JobPar: Record Job): Boolean
     begin
-        with JobForecastHeader do begin
-            Clear(JobForecastHeader);
-            Reset;
-            SetCurrentKey("Job No.", "Forecast Status", "Release Date");
-            SetRange("Job No.", JobPar."No.");
-            SetRange("Forecast Status", "Forecast Status"::Released);
-            exit(FindLast);
-        end;
+        Clear(JobForecastHeader);
+        JobForecastHeader.Reset();
+        JobForecastHeader.SetCurrentKey("Job No.", "Forecast Status", "Release Date");
+        JobForecastHeader.SetRange("Job No.", JobPar."No.");
+        JobForecastHeader.SetRange("Forecast Status", JobForecastHeader."Forecast Status"::Released);
+        exit(JobForecastHeader.FindLast());
     end;
 
     local procedure CreateSoPBuffer(JobPar: Record Job)
@@ -1814,8 +1788,8 @@ page 50013 "HISJob Cockpit"
         BudgetLinesPerEffortTypeLoc.SetFilter(DateFilter, DateFilter);
         BudgetLinesPerEffortTypeLoc.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
         // STOP KVS007.stw
-        BudgetLinesPerEffortTypeLoc.Open;
-        while BudgetLinesPerEffortTypeLoc.Read do begin
+        BudgetLinesPerEffortTypeLoc.Open();
+        while BudgetLinesPerEffortTypeLoc.Read() do begin
             EffortTypeLoc.Get(BudgetLinesPerEffortTypeLoc.Effort_Type_Code);
             case EffortTypeLoc."Effort Source" of
                 EffortTypeLoc."Effort Source"::Internal:
@@ -1842,94 +1816,83 @@ page 50013 "HISJob Cockpit"
 
     local procedure AddSoP(EffortRangePar: Record "Effort Range"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
     begin
-        with EffortRangeBuffer do begin
 
-            Init;
-            "Entry No." := EntryNo;
-            Validate("Effort Range Code", EffortRangePar.Code);
+        Rec.Init();
+        "Entry No." := EntryNo;
+        Rec.Validate("Effort Range Code", EffortRangePar.Code);
 
-            "Plan Qty." := PlanQtyPar;
-            "Plan Total Cost (LCY)" := PlanAmtPar;
-            CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
+        "Plan Qty." := PlanQtyPar;
+        "Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
 
-            "Actual Qty." := ActualQtyPar;
-            "Actual Total Cost (LCY)" := ActualAmtPar;
-            CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
+        "Actual Qty." := ActualQtyPar;
+        "Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
 
-            CalcForeCastSOP(EffortRangePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
-            Insert(true);
-        end;
+        CalcForeCastSOP(EffortRangePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
+        Rec.Insert(true);
     end;
 
     local procedure AddInHouseEffort(EffortTypePar: Record "Effort Type"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
     begin
-        with EffortTypeInternalBuffer do begin
-            Init;
-            "Entry No." := EntryNo;
-            Validate("Effort Type Code", EffortTypePar.Code);
+        Rec.Init();
+        "Entry No." := EntryNo;
+        Rec.Validate("Effort Type Code", EffortTypePar.Code);
 
-            "Plan Qty." := PlanQtyPar;
-            "Plan Total Cost (LCY)" := PlanAmtPar;
-            CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
+        "Plan Qty." := PlanQtyPar;
+        "Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
 
-            "Actual Qty." := ActualQtyPar;
-            "Actual Total Cost (LCY)" := ActualAmtPar;
-            CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
+        "Actual Qty." := ActualQtyPar;
+        "Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
 
-            CalcForeCastByEffortType(EffortTypePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
-            Insert(true);
-        end;
+        CalcForeCastByEffortType(EffortTypePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
+        Rec.Insert(true);
     end;
 
     local procedure AddExtEffort(EffortTypePar: Record "Effort Type"; PlanAmtPar: Decimal; ActualAmtPar: Decimal)
     begin
-        with EffortTypeExternalBuffer do begin
-            Init;
-            "Entry No." := EntryNo;
-            Validate("Effort Type Code", EffortTypePar.Code);
+        Rec.Init();
+        "Entry No." := EntryNo;
+        Rec.Validate("Effort Type Code", EffortTypePar.Code);
 
-            "Plan Total Cost (LCY)" := PlanAmtPar;
-            CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
+        "Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
 
-            "Actual Total Cost (LCY)" := ActualAmtPar;
-            CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
+        "Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
 
-            CalcForeCastByEffortType(EffortTypePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
+        CalcForeCastByEffortType(EffortTypePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
 
-            // START KVS016.stw
-            if EffortTypePar."Use Diff. in Rem Budget" then begin
-                "Difference (LCY)" := "Plan Total Cost (LCY)" - "Actual Total Cost (LCY)";
-            end else begin
-                "Difference (LCY)" := 0;
-            end;
-            // STOP KVS016.stw
+        // START KVS016.stw
+        if EffortTypePar."Use Diff. in Rem Budget" then
+            "Difference (LCY)" := "Plan Total Cost (LCY)" - "Actual Total Cost (LCY)"
+        else
+            "Difference (LCY)" := 0;
+        // STOP KVS016.stw
 
-            Insert(true);
-        end;
+        Rec.Insert(true);
     end;
 
     local procedure AddTravelCosts(EffortTypePar: Record "Effort Type"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
     begin
         // START KVS013.stw
-        with EffortTypeTravelCostBuffer do begin
-            Init;
-            "Entry No." := EntryNo;
-            Validate("Effort Type Code", EffortTypePar.Code);
-            if not EffortTypePar."Print Amount Only" then begin
-                "Plan Qty." := PlanQtyPar;
-            end;
-            "Plan Total Cost (LCY)" := PlanAmtPar;
-            CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
+        Rec.Init();
+        "Entry No." := EntryNo;
+        Rec.Validate("Effort Type Code", EffortTypePar.Code);
+        if not EffortTypePar."Print Amount Only" then
+            "Plan Qty." := PlanQtyPar;
+        "Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
 
-            if not EffortTypePar."Print Amount Only" then begin
-                "Actual Qty." := ActualQtyPar;
-            end;
-            "Actual Total Cost (LCY)" := ActualAmtPar;
-            CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
+        if not EffortTypePar."Print Amount Only" then
+            "Actual Qty." := ActualQtyPar;
+        "Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
 
-            CalcForeCastByEffortType(EffortTypePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
-            Insert(true);
-        end;
+        CalcForeCastByEffortType(EffortTypePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
+        Rec.Insert(true);
         // STOP KVS013.stw
     end;
 
@@ -1938,21 +1901,19 @@ page 50013 "HISJob Cockpit"
         ResultPercLoc: Decimal;
     begin
         ResultVar := SalePar + CostPar;
-        if SalePar <> 0 then begin
-            ResultPercLoc := Round(ResultVar / SalePar * 100, 0.1);
-        end else begin
+        if SalePar <> 0 then
+            ResultPercLoc := Round(ResultVar / SalePar * 100, 0.1)
+        else
             ResultPercLoc := 0;
-        end;
         ResultPercVar := StrSubstNo(C_KVS_ValuePercTxt, Format(ResultPercLoc, 0, '<Sign><Integer Thousand><Decimals,2>'));
     end;
 
     local procedure CalcPriceByQtyTotal(QtyPar: Decimal; TotalPar: Decimal; var UnitVar: Decimal)
     begin
-        if QtyPar <> 0 then begin
-            UnitVar := TotalPar / QtyPar;
-        end else begin
+        if QtyPar <> 0 then
+            UnitVar := TotalPar / QtyPar
+        else
             UnitVar := 0;
-        end;
         UnitVar := Round(UnitVar, 0.01);
     end;
 
@@ -1960,75 +1921,66 @@ page 50013 "HISJob Cockpit"
     var
         PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
-        with PSAJobPSPLineLoc do begin
-            Reset;
-            SetRange("Job No.", JobPar."No.");
-            SetRange(Active, true);
-            SetRange(Type, Type::"Work Package");
-            // START KVS014.stw
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            // STOP KVS014.stw
-            // START KVS012.stw
-            SetFilter("Date Filter", DateFilter);
-            SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)");
-            if FINDSET(FALSE) then begin
-                repeat
-                    TotalRetVal := TotalRetVal + "Budget Total Cost w. Oh. (LCY)";
-                until Next = 0;
-            end;
-            // STOP KVS012.stw
-        end;
+        PSAJobPSPLineLoc.Reset();
+        PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
+        PSAJobPSPLineLoc.SetRange(Active, true);
+        PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
+        // START KVS014.stw
+        PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+        // STOP KVS014.stw
+        // START KVS012.stw
+        PSAJobPSPLineLoc.SetFilter("Date Filter", DateFilter);
+        PSAJobPSPLineLoc.SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)");
+        if PSAJobPSPLineLoc.FindSet(false) then
+            repeat
+                TotalRetVal := TotalRetVal + "Budget Total Cost w. Oh. (LCY)";
+            until PSAJobPSPLineLoc.Next() = 0;
+        // STOP KVS012.stw
     end;
 
     local procedure CalcActualCosts(JobPar: Record Job): Decimal
     var
         JobLedgerEntryLoc: Record "Job Ledger Entry";
     begin
-        with JobLedgerEntryLoc do begin
-            Reset;
-            SetRange("Job No.", JobPar."No.");
-            SetRange("Entry Type", "Entry Type"::Usage);
-            // START KVS007.stw
-            SetFilter("Posting Date", DateFilter);
-            // STOP KVS007.stw
-            // START KVS004.stw
-            // CALCSUMS("Total Cost (LCY)");
-            // EXIT("Total Cost (LCY)");
-            CalcSums("Total Cost with Overhead (LCY)");
-            exit("Total Cost with Overhead (LCY)");
-            // STOP KVS004.stw
-        end;
+        JobLedgerEntryLoc.Reset();
+        JobLedgerEntryLoc.SetRange("Job No.", JobPar."No.");
+        JobLedgerEntryLoc.SetRange("Entry Type", JobLedgerEntryLoc."Entry Type"::Usage);
+        // START KVS007.stw
+        JobLedgerEntryLoc.SetFilter("Posting Date", DateFilter);
+        // STOP KVS007.stw
+        // START KVS004.stw
+        // CALCSUMS("Total Cost (LCY)");
+        // EXIT("Total Cost (LCY)");
+        JobLedgerEntryLoc.CalcSums("Total Cost with Overhead (LCY)");
+        exit("Total Cost with Overhead (LCY)");
+        // STOP KVS004.stw
     end;
 
     local procedure CalcForecastOrderValue(): Decimal
     var
         JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
-        with JobForecastLineLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeader."No.");
-            SetRange(Type, Type::"Work Package");
-            CalcSums("Sales Profit EAC");
-            exit("Sales Profit EAC");
-        end;
+        JobForecastLineLoc.Reset();
+        JobForecastLineLoc.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        JobForecastLineLoc.SetRange(Type, JobForecastLineLoc.Type::"Work Package");
+        JobForecastLineLoc.CalcSums("Sales Profit EAC");
+        exit(JobForecastLineLoc."Sales Profit EAC");
     end;
 
     local procedure CalcForecastCosts(): Decimal
     var
         JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
-        with JobForecastLineLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeader."No.");
-            SetRange(Type, Type::"Work Package");
-            // START KVS007.stw
-            // START KVS014.stw
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            // STOP KVS014.stw
-            CalcSums("FC Total Cost with Oh. (LCY)");
-            exit("FC Total Cost with Oh. (LCY)");
-            // STOP KVS007.stw
-        end;
+        JobForecastLineLoc.Reset();
+        JobForecastLineLoc.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        JobForecastLineLoc.SetRange(Type, JobForecastLineLoc.Type::"Work Package");
+        // START KVS007.stw
+        // START KVS014.stw
+        JobForecastLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+        // STOP KVS014.stw
+        JobForecastLineLoc.CalcSums("FC Total Cost with Oh. (LCY)");
+        exit("FC Total Cost with Oh. (LCY)");
+        // STOP KVS007.stw
     end;
 
     local procedure CalcForeCastSOP(EffortRangePar: Record "Effort Range"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
@@ -2038,25 +1990,22 @@ page 50013 "HISJob Cockpit"
         QtyVar := 0;
         UnitCostVar := 0;
         TotalCostVar := 0;
-        if JobForecastHeader."No." = '' then begin
+        if JobForecastHeader."No." = '' then
             exit;
-        end;
 
-        with JobForecastLineLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeader."No.");
-            SetRange("Effort Range Code", EffortRangePar.Code);
-            // START KVS014.stw
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            // STOP KVS014.stw
-            // START KVS007.stw
-            CalcSums("H EAC", "FC Total Cost with Oh. (LCY)");
+        JobForecastLineLoc.Reset();
+        JobForecastLineLoc.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        JobForecastLineLoc.SetRange("Effort Range Code", EffortRangePar.Code);
+        // START KVS014.stw
+        JobForecastLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+        // STOP KVS014.stw
+        // START KVS007.stw
+        JobForecastLineLoc.CalcSums("H EAC", "FC Total Cost with Oh. (LCY)");
 
-            QtyVar := "H EAC";
-            TotalCostVar := "FC Total Cost with Oh. (LCY)";
-            // STOP KVS007.stw
-            CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
-        end;
+        QtyVar := JobForecastLineLoc."H EAC";
+        TotalCostVar := "FC Total Cost with Oh. (LCY)";
+        // STOP KVS007.stw
+        CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
     end;
 
     local procedure CalcForeCastByEffortType(EffortTypePar: Record "Effort Type"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
@@ -2066,24 +2015,21 @@ page 50013 "HISJob Cockpit"
         QtyVar := 0;
         UnitCostVar := 0;
         TotalCostVar := 0;
-        if JobForecastHeader."No." = '' then begin
+        if JobForecastHeader."No." = '' then
             exit;
-        end;
 
-        with JobForecastDetailLineLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeader."No.");
-            SetRange("Effort Type Code", EffortTypePar.Code);
-            // START KVS014.stw
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            // STOP KVS014.stw
-            // START KVS007.stw
-            CalcSums("H EAC", "FC Total Cost with Oh. (LCY)");
-            QtyVar := "H EAC";
-            TotalCostVar := "FC Total Cost with Oh. (LCY)";
-            // STOP KVS007.stw
-            CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
-        end;
+        JobForecastDetailLineLoc.Reset();
+        JobForecastDetailLineLoc.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        JobForecastDetailLineLoc.SetRange("Effort Type Code", EffortTypePar.Code);
+        // START KVS014.stw
+        JobForecastDetailLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+        // STOP KVS014.stw
+        // START KVS007.stw
+        JobForecastDetailLineLoc.CalcSums("H EAC", "FC Total Cost with Oh. (LCY)");
+        QtyVar := JobForecastDetailLineLoc."H EAC";
+        TotalCostVar := JobForecastDetailLineLoc."FC Total Cost with Oh. (LCY)";
+        // STOP KVS007.stw
+        CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
     end;
 
     local procedure CalcPlannedCommitment(JobPar: Record Job) PlannedCommitRetVal: Decimal
@@ -2094,37 +2040,32 @@ page 50013 "HISJob Cockpit"
     begin
         EffortTypeLoc.Reset;
         EffortTypeLoc.SetRange("Effort Source", EffortTypeLoc."Effort Source"::External);
-        if not EffortTypeLoc.FINDSET(FALSE) then begin
+        if not EffortTypeLoc.FINDSET(false) then
             exit(0);
-        end;
 
         repeat
-            with PSAJobBudgetLineLoc do begin
-                Reset;
-                SetRange("Job No.", JobPar."No.");
-                SetRange(Active, true);
-                SetRange("Effort Type Code", EffortTypeLoc.Code);
-                // START KVS014.stw
-                SetFilter("Starting Date", DateFilterWoStartingDate);
-                // STOP KVS014.stw
-                // START KVS005.stw + KVS007.stw
-                SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)", "Usg. Total Cost with Oh. (LCY)", "Commitment w. OH Lvl 2 (LCY)");
-                if FINDSET(FALSE) then begin
-                    repeat
-                        PlannedAmtLoc :=
-                           "Budget Total Cost w. Oh. (LCY)" - "Usg. Total Cost with Oh. (LCY)"
-                           // START KVS005.stw
-                           - "Commitment w. OH Lvl 2 (LCY)";
-                        // - PSAJobBudgetLineLoc."Qty. in Purchase Order (Base)" * PSAJobBudgetLineLoc."Unit Cost (LCY)";
-                        // STOP KVS005.stw + KVS007.stw
-                        // START KVS005.stw
-                        if PlannedAmtLoc > 0 then begin
-                            PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmtLoc;
-                        end;
-                    // STOP KVS005.stw
-                    until Next = 0;
-                end;
-            end;
+            PSAJobBudgetLineLoc.Reset();
+            PSAJobBudgetLineLoc.SetRange("Job No.", JobPar."No.");
+            PSAJobBudgetLineLoc.SetRange(Active, true);
+            PSAJobBudgetLineLoc.SetRange("Effort Type Code", EffortTypeLoc.Code);
+            // START KVS014.stw
+            PSAJobBudgetLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+            // STOP KVS014.stw
+            // START KVS005.stw + KVS007.stw
+            PSAJobBudgetLineLoc.SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)", "Usg. Total Cost with Oh. (LCY)", "Commitment w. OH Lvl 2 (LCY)");
+            if PSAJobBudgetLineLoc.FindSet(false) then
+                repeat
+                    PlannedAmtLoc :=
+                       "Budget Total Cost w. Oh. (LCY)" - "Usg. Total Cost with Oh. (LCY)"
+                       // START KVS005.stw
+                       - "Commitment w. OH Lvl 2 (LCY)";
+                    // - PSAJobBudgetLineLoc."Qty. in Purchase Order (Base)" * PSAJobBudgetLineLoc."Unit Cost (LCY)";
+                    // STOP KVS005.stw + KVS007.stw
+                    // START KVS005.stw
+                    if PlannedAmtLoc > 0 then
+                        PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmtLoc;
+                // STOP KVS005.stw
+                until PSAJobBudgetLineLoc.Next() = 0;
         until EffortTypeLoc.Next = 0;
         exit(PlannedCommitRetVal);
     end;
@@ -2133,40 +2074,34 @@ page 50013 "HISJob Cockpit"
     var
         PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
-        if OutlineAgreementSetup."Work Package Accruals" = '' then begin
+        if OutlineAgreementSetup."Work Package Accruals" = '' then
             exit(0);
-        end;
-        with PSAJobPSPLineLoc do begin
-            Reset;
-            SetRange("Job No.", JobPar."No.");
-            SetRange(Active, true);
-            SetRange("No.", OutlineAgreementSetup."Work Package Accruals");
-            // START KVS014.stw
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            // STOP KVS014.stw
-            CalcSums("Total Price (LCY)");
-            exit("Total Price (LCY)");
-        end;
+        PSAJobPSPLineLoc.Reset();
+        PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
+        PSAJobPSPLineLoc.SetRange(Active, true);
+        PSAJobPSPLineLoc.SetRange("No.", OutlineAgreementSetup."Work Package Accruals");
+        // START KVS014.stw
+        PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+        // STOP KVS014.stw
+        PSAJobPSPLineLoc.CalcSums("Total Price (LCY)");
+        exit(PSAJobPSPLineLoc."Total Price (LCY)");
     end;
 
     local procedure CalcBonusValueActualLCY(JobPar: Record Job): Decimal
     var
         JobLedgerEntryLoc: Record "Job Ledger Entry";
     begin
-        if OutlineAgreementSetup."Work Package Accruals" = '' then begin
+        if OutlineAgreementSetup."Work Package Accruals" = '' then
             exit(0);
-        end;
 
-        with JobLedgerEntryLoc do begin
-            Reset;
-            SetRange("Job No.", JobPar."No.");
-            SetRange("Work Package Code", OutlineAgreementSetup."Work Package Accruals");
-            // START KVS007.stw
-            SetFilter("Posting Date", DateFilter);
-            CalcSums("Total Cost with Overhead (LCY)");
-            exit("Total Cost with Overhead (LCY)");
-            // STOP KVS007.stw
-        end;
+        JobLedgerEntryLoc.Reset();
+        JobLedgerEntryLoc.SetRange("Job No.", JobPar."No.");
+        JobLedgerEntryLoc.SetRange("Work Package Code", OutlineAgreementSetup."Work Package Accruals");
+        // START KVS007.stw
+        JobLedgerEntryLoc.SetFilter("Posting Date", DateFilter);
+        JobLedgerEntryLoc.CalcSums("Total Cost with Overhead (LCY)");
+        exit("Total Cost with Overhead (LCY)");
+        // STOP KVS007.stw
     end;
 
     local procedure GetValueFromJobEvaluationEntry(var JobVar: Record Job; GLIntegrationCodeFilterPar: Text): Decimal
@@ -2176,36 +2111,32 @@ page 50013 "HISJob Cockpit"
         i: Integer;
     begin
         // START KVS003.stw
-        if GLIntegrationCodeFilterPar = '' then begin
+        if GLIntegrationCodeFilterPar = '' then
             exit(0);
-        end;
 
-        with JobEvaluationEntryLoc do begin
-            // START KVS019.stw
-            for i := 0 to 1 do begin
-                Reset;
-                // STOP KVS019.stw
-                SetRange("Job No.", JobVar."No.");
-                SetFilter("G/L Integration", GLIntegrationCodeFilterPar);
-                // START KVS007.stw
-                SetFilter("Posting Date", DateFilter);
-                // STOP KVS007.stw
-                // START KVS019.stw
-                SetRange("Evaluation Type", i);
-                // STOP KVS019.stw
-                CalcSums("Post. Evaluation Amount");
-                // START KVS019.stw
-                if i = 0 then begin
-                    ActivationAmtLoc := "Post. Evaluation Amount";
-                end else begin
-                    ActivationAmtLoc := ActivationAmtLoc - "Post. Evaluation Amount";
-                end;
-            end;
+        // START KVS019.stw
+        for i := 0 to 1 do begin
+            Rec.Reset();
             // STOP KVS019.stw
+            Rec.SetRange("Job No.", JobVar."No.");
+            Rec.SetFilter("G/L Integration", GLIntegrationCodeFilterPar);
+            // START KVS007.stw
+            Rec.SetFilter("Posting Date", DateFilter);
+            // STOP KVS007.stw
             // START KVS019.stw
-            exit(ActivationAmtLoc);
+            Rec.SetRange("Evaluation Type", i);
             // STOP KVS019.stw
+            Rec.CalcSums("Post. Evaluation Amount");
+            // START KVS019.stw
+            if i = 0 then
+                ActivationAmtLoc := "Post. Evaluation Amount"
+            else
+                ActivationAmtLoc := ActivationAmtLoc - "Post. Evaluation Amount";
         end;
+        // STOP KVS019.stw
+        // START KVS019.stw
+        exit(ActivationAmtLoc);
+        // STOP KVS019.stw
         // STOP KVS003.stw
     end;
 
@@ -2215,13 +2146,13 @@ page 50013 "HISJob Cockpit"
         OpenAmt: Decimal;
     begin
         // HIS081.dako++
-        lCustLEntry.SetRange("Job No.", pJobNo);
+        lCustLEntry.SetRange("KVSPSAJob No.", pJobNo);
         lCustLEntry.SetRange(Open, true);
         lCustLEntry.SetAutoCalcFields("Remaining Amt. (LCY)");
-        if lCustLEntry.FindSet then
+        if lCustLEntry.FindSet() then
             repeat
                 OpenAmt += lCustLEntry."Remaining Amt. (LCY)";
-            until lCustLEntry.Next = 0;
+            until lCustLEntry.Next() = 0;
         exit(OpenAmt);
         // HIS081.dako--
     end;
@@ -2232,13 +2163,13 @@ page 50013 "HISJob Cockpit"
         SalesAmt: Decimal;
     begin
         // HIS081.dako++
-        lCustLEntry.SetRange("Job No.", pJobNo);
+        lCustLEntry.SetRange("KVSPSAJob No.", pJobNo);
         //lCustLEntry.SETRANGE(Open,TRUE);
         lCustLEntry.SetAutoCalcFields("Amount (LCY)");
-        if lCustLEntry.FindSet then
+        if lCustLEntry.FindSet() then
             repeat
                 SalesAmt += lCustLEntry."Amount (LCY)";
-            until lCustLEntry.Next = 0;
+            until lCustLEntry.Next() = 0;
         exit(SalesAmt);
         // HIS081.dako--
     end;
@@ -2246,13 +2177,13 @@ page 50013 "HISJob Cockpit"
     local procedure SetAddFilter()
     begin
         if not UseDateFilter then
-            DateFilter := GetFilter("Starting Date")
+            DateFilter := Rec.GetFilter("Starting Date")
         else
-            DateFilter := GetFilter("Posting Date Filter");
-        if GetRangeMax("Posting Date Filter") = 0D then
-            DateFilter := Format(GetRangeMin("Posting Date Filter")) + '..' + Format(DMY2Date(31, 12, Date2DMY(WorkDate, 3)));
-        if GetRangeMax("Posting Date Filter") <> 0D then
-            DateFilterWoStartingDate := '..' + Format(GetRangeMax("Posting Date Filter"))
+            DateFilter := Rec.GetFilter("Posting Date Filter");
+        if Rec.GetRangeMax("Posting Date Filter") = 0D then
+            DateFilter := Format(Rec.GetRangeMin("Posting Date Filter")) + '..' + Format(DMY2Date(31, 12, Date2DMY(WorkDate(), 3)));
+        if Rec.GetRangeMax("Posting Date Filter") <> 0D then
+            DateFilterWoStartingDate := '..' + Format(Rec.GetRangeMax("Posting Date Filter"))
         else
             DateFilterWoStartingDate := '';
     end;
@@ -2264,8 +2195,8 @@ page 50013 "HISJob Cockpit"
 
     internal procedure GetSelectionFilter(): Text
     var
-        RecRefLoc: RecordRef;
         JobLoc: Record Job;
+        RecRefLoc: RecordRef;
     begin
         // START PSA038.stw
         CurrPage.SetSelectionFilter(JobLoc);
@@ -2276,12 +2207,12 @@ page 50013 "HISJob Cockpit"
 
     local procedure CalcAccSchedule()
     var
-        JobReportingSetup: Record "Job Reporting Setup";
-        AccScheduleName: Record "Job Acc. Schedule Name";
-        JobAccScheduleLine: Record "Job Acc. Schedule Line";
-        JobColumnLayout: Record "Job Column Layout";
-        GLSetup: Record "General Ledger Setup";
         AnalysisView: Record "Analysis View";
+        GLSetup: Record "General Ledger Setup";
+        JobAccScheduleLine: Record "Job Acc. Schedule Line";
+        AccScheduleName: Record "Job Acc. Schedule Name";
+        JobColumnLayout: Record "Job Column Layout";
+        JobReportingSetup: Record "Job Reporting Setup";
         i: Integer;
         j: Integer;
     begin
@@ -2298,17 +2229,17 @@ page 50013 "HISJob Cockpit"
         if AccScheduleName."Analysis View Name" <> '' then
             AnalysisView.Get(AccScheduleName."Analysis View Name")
         else begin
-            AnalysisView.Init;
+            AnalysisView.Init();
             AnalysisView."Dimension 1 Code" := GLSetup."Global Dimension 1 Code";
             AnalysisView."Dimension 2 Code" := GLSetup."Global Dimension 2 Code";
         end;
         JobAccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
-        JobAccScheduleLine.SetFilter("Date Filter", GetFilter("Posting Date Filter"));
+        JobAccScheduleLine.SetFilter("Date Filter", Rec.GetFilter("Posting Date Filter"));
         JobAccScheduleLine.SetRange("Include in Project Control", true);
-        JobAccScheduleLine.SetFilter("Job Filter", "No.");
+        JobAccScheduleLine.SetFilter("Job Filter", Rec."No.");
         i := 1;
         j := 1;
-        if JobAccScheduleLine.FINDSET(FALSE) then
+        if JobAccScheduleLine.FINDSET(false) then
             repeat
                 if JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard then
                     JobColumnLayout.SetRange("Column Layout Name", JobReportingSetup."Job Column Layout Name")
@@ -2317,7 +2248,7 @@ page 50013 "HISJob Cockpit"
                 JobColumnLayout.SetRange("Include in Project Control", true);
                 if not JobColumnLayout.FindFirst then
                     JobColumnLayout.SetRange("Include in Project Control");
-                if JobColumnLayout.FINDSET(FALSE) then
+                if JobColumnLayout.FINDSET(false) then
                     repeat
                         ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
                         ColumnTextDisplayed[i, j] := JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header";
@@ -2348,9 +2279,9 @@ page 50013 "HISJob Cockpit"
     local procedure SetGLIntegration(pJobNo: Code[20])
     var
         GLIntegration: Record "G/L Integration Code";
+        Job: Record Job;
         i: Integer;
         j: Integer;
-        Job: Record Job;
     begin
         // HIS081.DAKO++
         if not Job.Get(pJobNo) then
@@ -2373,4 +2304,3 @@ page 50013 "HISJob Cockpit"
         // HIS081.DAKO--
     end;
 }
-

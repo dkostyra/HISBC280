@@ -895,10 +895,10 @@ table 50600 "HISJob Forecast Detail Line"
         ProductPostGrpLoc := GetGenProdPostingGrp;
         "Gen. Prod. Posting Group" := ProductPostGrpLoc;
         "Responsibility Center" := JobLoc."KVSPSAResponsibility Center";
-        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."KVSPSAJob Type", "Work Package Code", SalesAccountLoc, UsageAccountLoc);
+        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."KVSPSAJob Type", "Work Package Code", "Phase Code", SalesAccountLoc, UsageAccountLoc);
         "Sales Job Account No." := SalesAccountLoc;
 
-        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."KVSPSAJob Type", "Work Package Code", SalesAccountLoc, UsageAccountLoc);
+        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."KVSPSAJob Type", "Work Package Code", "Phase Code", SalesAccountLoc, UsageAccountLoc);
         "Job Account No." := UsageAccountLoc;
     end;
 

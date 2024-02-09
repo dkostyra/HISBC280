@@ -10,7 +10,7 @@ page 50119 HISCreateNewAdvPlanEntry
 
     Caption = 'Create new Advance Planning Entry';
     PageType = StandardDialog;
-    SourceTable = "HISAdvance Planning Entry";
+    SourceTable = "KVSADVAdvance Planning Entry";
     SourceTableTemporary = true;
 
     layout
@@ -33,7 +33,7 @@ page 50119 HISCreateNewAdvPlanEntry
                         if Rec."Percent of Amount" <> 0 then
                             Rec.Validate("Percent of Amount")
                         else
-                            Rec.Validate("Adv. Amount");
+                            Rec.Validate("Adv.Amount");
 
                         Rec.Validate("Date of Invoice");
                     end;
@@ -57,7 +57,7 @@ page 50119 HISCreateNewAdvPlanEntry
                 {
                     ShowMandatory = true;
                 }
-                field("Adv. Amount"; Rec."Adv. Amount")
+                field("Adv. Amount"; Rec."Adv.Amount")
                 {
                     ShowMandatory = true;
                 }
@@ -92,7 +92,7 @@ page 50119 HISCreateNewAdvPlanEntry
             if OrderNo = '' then
                 Error(OrderNoMissingErr);
             Rec.TestField("Date of Invoice");
-            Rec.TestField("Adv. Amount");
+            Rec.TestField("Adv.Amount");
         end;
 
         exit(true);
@@ -126,7 +126,7 @@ page 50119 HISCreateNewAdvPlanEntry
             Rec.Validate("Date of Invoice", NewInvoiceDate);
 
         if NewAmount <> 0 then
-            Rec."Adv. Amount" := NewAmount;
+            Rec."Adv.Amount" := NewAmount;
 
         if NewDescription <> '' then
             Rec.Validate(Description, NewDescription);

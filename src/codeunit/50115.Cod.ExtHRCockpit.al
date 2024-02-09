@@ -85,25 +85,25 @@ codeunit 50115 "HISExt. HR Cockpit"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5025891, 'OnInitNewEmployee', '', false, false)]
-    local procedure FillEffortTypeOnInitNewEmployee(var HRCockpitVar: Record "KVSPSAHR Cockpit"; var HRCockpitSetupVar: Record "KVSPSAHR Cockpit Setup")
+    [EventSubscriber(ObjectType::Table, 5025891, KVSPSAOnInitNewEmployee, '', false, false)]
+    local procedure FillEffortTypeOnInitNewEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var HRCockpitSetup: Record "KVSPSAHR Cockpit Setup")
     begin
-        HRCockpitVar."HISEffort Type Code" := HRCockpitSetupVar."HISDefault Effort Type Code";
+        HRCockpit."HISEffort Type Code" := HRCockpitSetup."HISDefault Effort Type Code";
     end;
 
-    [EventSubscriber(ObjectType::Table, 5025891, 'OnFillFieldsFromResource', '', false, false)]
-    local procedure TransferOwnFieldsOnFillFieldsFromResource(var HRCockpitVar: Record "KVSPSAHR Cockpit"; ResourcePar: Record Resource)
+    [EventSubscriber(ObjectType::Table, 5025891, 'KVSPSAOnFillFieldsFromResource', '', false, false)]
+    local procedure TransferOwnFieldsOnFillFieldsFromResource(var HRCockpit: Record "KVSPSAHR Cockpit"; Resource: Record Resource)
     begin
-        HRCockpitVar."HISEffort Type Code" := ResourcePar."HISEffort Type Code";
-        if HRCockpitVar."HISEmployee Type" = HRCockpitVar."HISEmployee Type"::External then begin
-            HRCockpitVar."First Name" := ResourcePar.Name;
-            HRCockpitVar."Last Name" := ResourcePar."Name 2";
-            HRCockpitVar.Address := ResourcePar.Address;
-            HRCockpitVar."Address 2" := ResourcePar."Address 2";
-            HRCockpitVar."Post Code" := ResourcePar."Post Code";
-            HRCockpitVar.City := ResourcePar.City;
-            HRCockpitVar."Country/Region Code" := ResourcePar."Country/Region Code";
-            HRCockpitVar.County := ResourcePar.County;
+        HRCockpit."HISEffort Type Code" := Resource."HISEffort Type Code";
+        if HRCockpit."HISEmployee Type" = HRCockpit."HISEmployee Type"::External then begin
+            HRCockpit."First Name" := Resource.Name;
+            HRCockpit."Last Name" := Resource."Name 2";
+            HRCockpit.Address := Resource.Address;
+            HRCockpit."Address 2" := Resource."Address 2";
+            HRCockpit."Post Code" := Resource."Post Code";
+            HRCockpit.City := Resource.City;
+            HRCockpit."Country/Region Code" := Resource."Country/Region Code";
+            HRCockpit.County := Resource.County;
         end;
     end;
 
@@ -134,44 +134,44 @@ codeunit 50115 "HISExt. HR Cockpit"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5025891, 'OnUpsertUserSetup', '', false, false)]
-    local procedure CopyCompanyLocationOnUpsertUserSetup(var HRCockpitVar: Record "KVSPSAHR Cockpit"; var UserSetupVar: Record "User Setup")
+    [EventSubscriber(ObjectType::Table, 5025891, KVSPSAOnUpsertUserSetupAfterModifySetup, '', false, false)]
+    local procedure CopyCompanyLocationOnUpsertUserSetup(var HRCockpit: Record "KVSPSAHR Cockpit"; var UserSetup: Record "User Setup")
     begin
-        if HRCockpitVar."HISEmployee Type" <> HRCockpitVar."HISEmployee Type"::Internal then begin
-            UserSetupVar."HISEmployee No." := '';
+        if HRCockpit."HISEmployee Type" <> HRCockpit."HISEmployee Type"::Internal then begin
+            UserSetup."KVSPSAEmployee No." := '';
         end;
-        UserSetupVar."HISCompany Location Code" := HRCockpitVar."HISCompany Location Code";
+        UserSetup."HISCompany Location Code" := HRCockpit."HISCompany Location Code";
     end;
 
-    [EventSubscriber(ObjectType::Table, 5025891, 'OnUpsertResource', '', false, false)]
-    local procedure TransferOwnFieldsOnUpsertResource(var HRCockpitVar: Record "KVSPSAHR Cockpit"; var ResourceVar: Record Resource)
+    [EventSubscriber(ObjectType::Table, 5025891, 'KVSPSAOnUpsertResourceAfterModifyResource', '', false, false)]
+    local procedure TransferOwnFieldsOnUpsertResource(var HRCockpit: Record "KVSPSAHR Cockpit"; var Resource: Record Resource)
     var
         ShortCutDimArrLoc: array[8] of Code[20];
     begin
-        ResourceVar.Validate("HISEffort Type Code", HRCockpitVar."HISEffort Type Code");
+        Resource.Validate("HISEffort Type Code", HRCockpit."HISEffort Type Code");
         Clear(ShortCutDimArrLoc);
-        HRCockpitVar.ShowShortcutDimCode(ShortCutDimArrLoc);
-        ResourceVar.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
-        ResourceVar.Validate("Global Dimension 2 Code", ShortCutDimArrLoc[2]);
+        HRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
+        Resource.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
+        Resource.Validate("Global Dimension 2 Code", ShortCutDimArrLoc[2]);
         // HIS240.DAKO++
-        if HRCockpitVar."HISEmployee Type" = HRCockpitVar."HISEmployee Type"::External then begin
-            ResourceVar.Type := ResourceVar.Type::External;
+        if HRCockpit."HISEmployee Type" = HRCockpit."HISEmployee Type"::External then begin
+            Resource.Type := Resource.Type::External;
         end;
-        if HRCockpitVar."Vendor No." <> '' then
-            ResourceVar.Validate("Vendor No.", HRCockpitVar."Vendor No.");
+        if HRCockpit."Vendor No." <> '' then
+            Resource.Validate("Vendor No.", HRCockpit."Vendor No.");
 
         // HIS240.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, 5025891, 'OnUpsertEmployee', '', false, false)]
-    local procedure TransferOwnFieldsOnUpsertEmployee(var HRCockpitVar: Record "KVSPSAHR Cockpit"; var EmployeeVar: Record Employee)
+    [EventSubscriber(ObjectType::Table, 5025891, KVSPSAOnUpsertEmployeeAfterModifyEmployee, '', false, false)]
+    local procedure TransferOwnFieldsOnUpsertEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var Employee: Record Employee)
     var
         ShortCutDimArrLoc: array[8] of Code[20];
     begin
         Clear(ShortCutDimArrLoc);
-        HRCockpitVar.ShowShortcutDimCode(ShortCutDimArrLoc);
-        EmployeeVar.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
-        EmployeeVar.Validate("Global Dimension 2 Code", ShortCutDimArrLoc[2]);
+        HRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
+        Employee.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
+        Employee.Validate("Global Dimension 2 Code", ShortCutDimArrLoc[2]);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 5026232, 'OnUpsertCRKEmployee', '', false, false)]
@@ -220,16 +220,16 @@ codeunit 50115 "HISExt. HR Cockpit"
         EmployeeTVar.Validate("Employment Date", HRCockpitVar."Employment Date");
     end;
 
-    [EventSubscriber(ObjectType::Table, 5025891, 'OnInitExistingEmployee', '', false, false)]
-    local procedure GetAWfEmployeeOnInitExistingAWFEmployee(var HRCockpitVar: Record "KVSPSAHR Cockpit"; var HRCockpitSetupVar: Record "KVSPSAHR Cockpit Setup")
+    [EventSubscriber(ObjectType::Table, 5025891, KVSPSAOnInitExistingEmployee, '', false, false)]
+    local procedure GetAWfEmployeeOnInitExistingAWFEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var HRCockpitSetup: Record "KVSPSAHR Cockpit Setup")
     begin
-        GetAWfEmployee(HRCockpitVar);
+        GetAWfEmployee(HRCockpit);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5025891, 'OnUpsertData', '', false, false)]
-    local procedure UpsertAWFEmployeeOnUpsertData(var HRCockpitVar: Record "KVSPSAHR Cockpit"; EmployeePar: Record Employee)
+    [EventSubscriber(ObjectType::Table, 5025891, 'KVSPSAOnUpsertData', '', false, false)]
+    local procedure UpsertAWFEmployeeOnUpsertData(var HRCockpit: Record "KVSPSAHR Cockpit"; Employee: Record Employee)
     begin
-        UpsertAWFEmployee(HRCockpitVar);
+        UpsertAWFEmployee(HRCockpit);
     end;
 
     [EventSubscriber(ObjectType::Table, 5025891, 'OnBeforeValidateEvent', 'HISCreate aWF Employee', false, false)]

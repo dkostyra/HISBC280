@@ -109,18 +109,18 @@ codeunit 50600 "ForeCast Budgetline Management"
         Message(C_KVS_NoUpdateDetailLine, FieldLoc."Field Caption");
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5026100, 'OnAfterReleasedForecast', '', false, false)]
-    local procedure UpdatePSPLinesOnRelease(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
+    [EventSubscriber(ObjectType::Codeunit, 5026100, KVSPSAOnAfterReleasedForecast, '', false, false)]
+    local procedure UpdatePSPLinesOnRelease(var JobForecastHeader: Record "KVSPSAJob Forecast Header")
     var
         JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
-        if not ExistsActiveJobPSP(JobForecastHeaderVar."Job No.") then begin
-            Message(C_KVS_NoActivePSPMsg, JobForecastHeaderVar."Job No.");
+        if not ExistsActiveJobPSP(JobForecastHeader."Job No.") then begin
+            Message(C_KVS_NoActivePSPMsg, JobForecastHeader."Job No.");
             exit;
         end;
 
         JobForecastLineLoc.Reset;
-        JobForecastLineLoc.SetRange("Job Forecast No.", JobForecastHeaderVar."No.");
+        JobForecastLineLoc.SetRange("Job Forecast No.", JobForecastHeader."No.");
         JobForecastLineLoc.SetRange(Type, JobForecastLineLoc.Type::"Work Package");
         if not JobForecastLineLoc.FINDSET(FALSE) then begin
             exit;
@@ -131,21 +131,21 @@ codeunit 50600 "ForeCast Budgetline Management"
         until JobForecastLineLoc.Next = 0;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5026100, 'OnAfterReOpenedForecast', '', false, false)]
-    local procedure UpdateLastVersionPSPLinesOnReopen(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
+    [EventSubscriber(ObjectType::Codeunit, 5026100, KVSPSAOnAfterReOpenedForecast, '', false, false)]
+    local procedure UpdateLastVersionPSPLinesOnReopen(var JobForecastHeader: Record "KVSPSAJob Forecast Header")
     var
         LastReleasedVersionJobForecastHeaderLoc: Record "KVSPSAJob Forecast Header";
         JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
         PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
-        if not ExistsActiveJobPSP(JobForecastHeaderVar."Job No.") then begin
-            Message(C_KVS_NoActivePSPMsg, JobForecastHeaderVar."Job No.");
+        if not ExistsActiveJobPSP(JobForecastHeader."Job No.") then begin
+            Message(C_KVS_NoActivePSPMsg, JobForecastHeader."Job No.");
             exit;
         end;
 
         LastReleasedVersionJobForecastHeaderLoc.Reset;
         LastReleasedVersionJobForecastHeaderLoc.SetCurrentKey("Job No.", "Forecast Status", "Release Date");
-        LastReleasedVersionJobForecastHeaderLoc.SetRange("Job No.", JobForecastHeaderVar."Job No.");
+        LastReleasedVersionJobForecastHeaderLoc.SetRange("Job No.", JobForecastHeader."Job No.");
         LastReleasedVersionJobForecastHeaderLoc.SetRange("Forecast Status", LastReleasedVersionJobForecastHeaderLoc."Forecast Status"::Released);
         if LastReleasedVersionJobForecastHeaderLoc.FindLast then begin
             JobForecastLineLoc.Reset;
@@ -160,7 +160,7 @@ codeunit 50600 "ForeCast Budgetline Management"
             until JobForecastLineLoc.Next = 0;
         end else begin
             PSAJobPSPLineLoc.Reset;
-            PSAJobPSPLineLoc.SetRange("Job No.", JobForecastHeaderVar."Job No.");
+            PSAJobPSPLineLoc.SetRange("Job No.", JobForecastHeader."Job No.");
             PSAJobPSPLineLoc.SetRange(Active, true);
             if PSAJobPSPLineLoc.FINDSET(FALSE) then begin
                 repeat
@@ -236,11 +236,11 @@ codeunit 50600 "ForeCast Budgetline Management"
         exit(PSAJobPSPLineVar.FindFirst);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5026100, 'OnBeforeInsertJobForecastLineFromPSPLine', '', false, false)]
-    local procedure FillDimensionsBeforeInsertJobForecastLineFromPSPLine(var JobForecastLineVar: Record "KVSPSAJob Forecast Line"; var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
+    [EventSubscriber(ObjectType::Codeunit, 5026100, KVSPSAOnBeforeInsertJobForecastLineFromPSPLine, '', false, false)]
+    local procedure FillDimensionsBeforeInsertJobForecastLineFromPSPLine(var JobForecastLine: Record "KVSPSAJob Forecast Line"; var JobPSPLine: Record KVSPSAJobPSPLine)
     begin
-        JobForecastLineVar."HISShortcut Dimension 1 Code" := PSAJobPSPLineVar."Shortcut Dimension 1 Code";
-        JobForecastLineVar."HISShortcut Dimension 2 Code" := PSAJobPSPLineVar."Shortcut Dimension 2 Code";
+        JobForecastLine."HISShortcut Dimension 1 Code" := JobPSPLine."Shortcut Dimension 1 Code";
+        JobForecastLine."HISShortcut Dimension 2 Code" := JobPSPLine."Shortcut Dimension 2 Code";
     end;
 
     [EventSubscriber(ObjectType::Table, 5026100, 'OnAfterValidateEvent', 'Job No.', false, false)]

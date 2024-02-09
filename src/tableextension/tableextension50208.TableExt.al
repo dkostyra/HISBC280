@@ -22,14 +22,14 @@ tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
     // HIS.DAKO 2022-10-25 Key added: "Job No.","Job Account No." (Missing in Job reporting RP50610)
     fields
     {
-        modify("Job Status")
-        {
-            OptionCaption = 'Planning,Quote,Order,Completed,,,,,Lost';
+        // modify("Job Status")
+        // {
+        //     OptionCaption = 'Planning,Quote,Order,Completed,,,,,Lost';
 
-            //Unsupported feature: Property Modification (OptionString) on ""Job Status"(Field 2)".
+        //     //Unsupported feature: Property Modification (OptionString) on ""Job Status"(Field 2)".
 
-            Description = 'KVS Extend Status with Lost';
-        }
+        //     Description = 'KVS Extend Status with Lost';
+        // }
         field(50500; "HISOverhead Level 1 (LCY)"; Decimal)
         {
             AutoFormatExpression = '';

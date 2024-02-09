@@ -579,7 +579,7 @@ codeunit 50501 "HISAddition Mgt."
                 begin
                     Rec.TestField(Code);
                     ResourceGroupLoc.Get(Rec.Code);
-                    GenProductPostingGrpLoc := ResourceGroupLoc."Gen. Product Posting Group";
+                    GenProductPostingGrpLoc := ResourceGroupLoc.KVSPSAGenProductPostingGroup;
                 end;
             Rec.Type::Resource:
                 begin

@@ -124,11 +124,11 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         AddField(Rec.FieldNo("Line Discount Amount (ICY)"));
         AddField(Rec.FieldNo("HISOverhead Level 1 (LCY)"));
         AddField(Rec.FieldNo("HISOverhead Level 2 (LCY)"));
-        AddField(Rec.FieldNo("HISAdministrationOverhead(LCY)");
+        AddField(Rec.FieldNo("HISAdministrationOverhead(LCY)"));
         AddField(Rec.FieldNo("HISSales Overhead (LCY)"));
         AddField(Rec.FieldNo("HISRisk Overhead (LCY)"));
         AddField(Rec.FieldNo("HISInterest Overhead (LCY)"));
-        AddField(Rec.FieldNo("HISTotalCostwithOverhead (LCY)");
+        AddField(Rec.FieldNo("HISTotalCostwithOverhead (LCY)"));
 
         IntegerTMP.FindSet(false);
         repeat
@@ -341,7 +341,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             exit(false);
         end;
         PSAJobBudgetLineVar.CalcFields(PSAJobBudgetLineVar."PSPLineStatus");
-        if PSAJobBudgetLineVar."PSPLineStatus" < "PSPLineStatus"::Order then begin
+        if PSAJobBudgetLineVar."PSPLineStatus" < PSAJobBudgetLineVar."PSPLineStatus"::Open then begin
             exit(false);
         end;
         if not RecordMustBeChecked then begin
@@ -1562,7 +1562,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         JobVar.Modify(true);
     end;
 
-    [EventSubscriber(ObjectType::Page, 88, 'OnAfterActionEvent', 'SetLoss', false, false)]
+    [EventSubscriber(ObjectType::Page, 88, 'OnAfterActionEvent', 'HISSetLoss', false, false)]
     local procedure SetJobLossOnJobCard(var Rec: Record Job)
     begin
         SetJobLost(Rec);

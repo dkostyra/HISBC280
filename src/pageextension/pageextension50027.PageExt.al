@@ -360,25 +360,26 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
             group(HISDMS)
             {
                 Caption = 'DMS';
-                action(HISCreateBarcode)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Assign Invoice';
-                    Image = ExecuteBatch;
-                    Promoted = true;
-                    PromotedCategory = New;
-                    PromotedIsBig = true;
-                    ShortcutKey = 'Ctrl+Y';
+                // ToDo : ECM Barcode
+                // action(HISCreateBarcode)
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Assign Invoice';
+                //     Image = ExecuteBatch;
+                //     Promoted = true;
+                //     PromotedCategory = New;
+                //     PromotedIsBig = true;
+                //     ShortcutKey = 'Ctrl+Y';
 
-                    trigger OnAction()
-                    var
-                        ExtPurchaseHeaderLoc: Codeunit "HISExt. Purchase Header";
-                    begin
-                        // START ECM001.stw
-                        ExtPurchaseHeaderLoc.BarCodeArchive(Rec);
-                        // STOP ECM001.stw
-                    end;
-                }
+                //     trigger OnAction()
+                //     var
+                //         ExtPurchaseHeaderLoc: Codeunit "HISExt. Purchase Header";
+                //     begin
+                //         // START ECM001.stw
+                //         ExtPurchaseHeaderLoc.BarCodeArchive(Rec);
+                //         // STOP ECM001.stw
+                //     end;
+                // }
                 action(HISRemoveBarcode)
                 {
                     ApplicationArea = All;

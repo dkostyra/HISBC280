@@ -605,10 +605,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
                                                                                  "KVSPSAPhase Code" = FIELD("Phase Code"),
                                                                                  "KVSPSATask Code" = FIELD("Task Code"),
                                                                                  "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                                 Advance = CONST(false),
-                                                                                 "Prepayment Received/Payed" = CONST(false),
-                                                                                 "Prepayment Closing" = CONST(false),
-                                                                                 "Clear unreal. Advance" = CONST(false)));
+                                                                                 "KVSADVDeposit Code" = CONST('')
+                                                                                 //Advance = CONST(false),
+                                                                                 //"Prepayment Received/Payed" = CONST(false),
+                                                                                 //"Prepayment Closing" = CONST(false),
+                                                                                 //"Clear unreal. Advance" = CONST(false)
+                                                                                 ));
             Caption = 'Usage Overhead Level 1 (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -626,10 +628,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
                                                                                  "KVSPSAPhase Code" = FIELD("Phase Code"),
                                                                                  "KVSPSATask Code" = FIELD("Task Code"),
                                                                                  "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                                 Advance = CONST(false),
-                                                                                 "Prepayment Received/Payed" = CONST(false),
-                                                                                 "Prepayment Closing" = CONST(false),
-                                                                                 "Clear unreal. Advance" = CONST(false)));
+                                                                                 "KVSADVDeposit Code" = CONST('')
+                                                                                 //Advance = CONST(false),
+                                                                                 //"Prepayment Received/Payed" = CONST(false),
+                                                                                 //"Prepayment Closing" = CONST(false),
+                                                                                 //"Clear unreal. Advance" = CONST(false)
+                                                                                 ));
             Caption = 'Usage Overhead Level 2 (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -647,10 +651,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
                                                                                         "KVSPSAPhase Code" = FIELD("Phase Code"),
                                                                                         "KVSPSATask Code" = FIELD("Task Code"),
                                                                                         "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                                        Advance = CONST(false),
-                                                                                        "Prepayment Received/Payed" = CONST(false),
-                                                                                        "Prepayment Closing" = CONST(false),
-                                                                                        "Clear unreal. Advance" = CONST(false)));
+                                                                                        "KVSADVDeposit Code" = CONST('')
+                                                                                        // Advance = CONST(false),
+                                                                                        // "Prepayment Received/Payed" = CONST(false),
+                                                                                        // "Prepayment Closing" = CONST(false),
+                                                                                        // "Clear unreal. Advance" = CONST(false)
+                                                                                        ));
             Caption = 'Usage Administration Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -668,10 +674,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
                                                                                "KVSPSAPhase Code" = FIELD("Phase Code"),
                                                                                "KVSPSATask Code" = FIELD("Task Code"),
                                                                                "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                               Advance = CONST(false),
-                                                                               "Prepayment Received/Payed" = CONST(false),
-                                                                               "Prepayment Closing" = CONST(false),
-                                                                               "Clear unreal. Advance" = CONST(false)));
+                                                                               "KVSADVDeposit Code" = CONST('')
+                                                                            //    Advance = CONST(false),
+                                                                            //    "Prepayment Received/Payed" = CONST(false),
+                                                                            //    "Prepayment Closing" = CONST(false),
+                                                                            //    "Clear unreal. Advance" = CONST(false)
+                                                                            ));
             Caption = 'Usage Sales Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -689,10 +697,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
                                                                               "KVSPSAPhase Code" = FIELD("Phase Code"),
                                                                               "KVSPSATask Code" = FIELD("Task Code"),
                                                                               "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                              Advance = CONST(false),
-                                                                              "Prepayment Received/Payed" = CONST(false),
-                                                                              "Prepayment Closing" = CONST(false),
-                                                                              "Clear unreal. Advance" = CONST(false)));
+                                                                              "KVSADVDeposit Code" = CONST('')
+                                                                            //   Advance = CONST(false),
+                                                                            //   "Prepayment Received/Payed" = CONST(false),
+                                                                            //   "Prepayment Closing" = CONST(false),
+                                                                            //   "Clear unreal. Advance" = CONST(false)
+                                                                            ));
             Caption = 'Usage Risk Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -710,10 +720,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
                                                                                   "KVSPSAPhase Code" = FIELD("Phase Code"),
                                                                                   "KVSPSATask Code" = FIELD("Task Code"),
                                                                                   "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                                  Advance = CONST(false),
-                                                                                  "Prepayment Received/Payed" = CONST(false),
-                                                                                  "Prepayment Closing" = CONST(false),
-                                                                                  "Clear unreal. Advance" = CONST(false)));
+                                                                                  "KVSADVDeposit Code" = CONST('')
+                                                                                //   Advance = CONST(false),
+                                                                                //   "Prepayment Received/Payed" = CONST(false),
+                                                                                //   "Prepayment Closing" = CONST(false),
+                                                                                //   "Clear unreal. Advance" = CONST(false)
+                                                                                ));
             Caption = 'Usage Interest Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -731,10 +743,12 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
                                                                                          "KVSPSAPhase Code" = FIELD("Phase Code"),
                                                                                          "KVSPSATask Code" = FIELD("Task Code"),
                                                                                          "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                                         Advance = CONST(false),
-                                                                                         "Prepayment Received/Payed" = CONST(false),
-                                                                                         "Prepayment Closing" = CONST(false),
-                                                                                         "Clear unreal. Advance" = CONST(false)));
+                                                                                         "KVSADVDeposit Code" = CONST('')
+                                                                                        //  Advance = CONST(false),
+                                                                                        //  "Prepayment Received/Payed" = CONST(false),
+                                                                                        //  "Prepayment Closing" = CONST(false),
+                                                                                        //  "Clear unreal. Advance" = CONST(false)
+                                                                                        ));
             Caption = 'Usage Total Cost including Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -978,164 +992,164 @@ tableextension 50205 HIStableextension50205 extends "KVSPSAJobPSPLine"
         }
     }
     keys
-    // {
-    //     key(Key1; "HISOutline Agreement No.", Active)
-    //     {
-    //         SumIndexFields = "Total Price (LCY)";
-    //     }
-    // }
+    {
+        //     key(Key1; "HISOutline Agreement No.", Active)
+        //     {
+        //         SumIndexFields = "Total Price (LCY)";
+        //     }
+    }
 
 
-        //Unsupported feature: Code Modification on "InitNewRecord(PROCEDURE 5025926)".
+    //Unsupported feature: Code Modification on "InitNewRecord(PROCEDURE 5025926)".
 
-        //procedure InitNewRecord();
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // START PSA193.stw
-        Type := xRec.Type;
+    //procedure InitNewRecord();
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    // START PSA193.stw
+    Type := xRec.Type;
 
-        GetJob;
-        "Starting Date" := Job."Starting Date";
-        Validate("Ending Date",Job."Ending Date"); // Calc. of Duration
+    GetJob;
+    "Starting Date" := Job."Starting Date";
+    Validate("Ending Date",Job."Ending Date"); // Calc. of Duration
 
-        "Invoice Currency Factor" := Job."Invoice Currency Factor";
-        "Invoice Currency Date" := Job."Invoice Currency Date";
-        // STOP PSA193.stw
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..4
-        // START KVS001.stw
-        // "Starting Date" := Job."Starting Date";
-        "Starting Date" := ExtPSAJobPSPLine.GetStartingDate(Rec);
-        // STOP KVS001.stw
-        #6..10
-        */
-        //end;
-
-
-        //Unsupported feature: Code Modification on "BudgetIntoPSPLine(PROCEDURE 5025909)".
-
-        //procedure BudgetIntoPSPLine();
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // start psa171.mr
-        if not "Budget calculation" or Blocked then
-          exit;
-        //start psa223.mr
-        if not "WP-BOM in Usage" then
-        //stop psa223.mr
-          TransferBudgetQty;
-
-        //IF Quantity = 0 THEN
-        //  Quantity := 1;
-        #11..45
-
-        Modify(true);
-        // stop psa171.mr
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..4
-        if not "WP-BOM in Usage" then begin
-        //stop psa223.mr
-          // HIS301.DAKO++
-          if "Differ. Budget Calculation" then
-            ExtPSAJobPSPLine.DetailedBudgetIntoPSPLine(Rec,CostSum,PriceSum,DiscountSum,PriceSumFCY,DiscountSumFCY);
-          SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
-          if "Differ. Budget Calculation" then
-            ExtPSAJobPSPLine.TransferDetailedBudgetQty(Rec)
-          else
-          // HIS301.DAKO--
-            TransferBudgetQty;
-        end;
-
-        // START KVS001.stw
-        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
-        // STOP KVS001.stw
-        #8..48
-
-        // START KVS001.stw
-        SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
-        // STOP KVS001.stw
-        */
-        //end;
-
-        //Unsupported feature: Property Deletion (Local) on "UpdateSalesPriceLCY(PROCEDURE 5025858)".
+    "Invoice Currency Factor" := Job."Invoice Currency Factor";
+    "Invoice Currency Date" := Job."Invoice Currency Date";
+    // STOP PSA193.stw
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..4
+    // START KVS001.stw
+    // "Starting Date" := Job."Starting Date";
+    "Starting Date" := ExtPSAJobPSPLine.GetStartingDate(Rec);
+    // STOP KVS001.stw
+    #6..10
+    */
+    //end;
 
 
+    //Unsupported feature: Code Modification on "BudgetIntoPSPLine(PROCEDURE 5025909)".
 
-        //Unsupported feature: Code Modification on "UpdateSalesPriceLCY(PROCEDURE 5025858)".
+    //procedure BudgetIntoPSPLine();
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    // start psa171.mr
+    if not "Budget calculation" or Blocked then
+      exit;
+    //start psa223.mr
+    if not "WP-BOM in Usage" then
+    //stop psa223.mr
+      TransferBudgetQty;
 
-        //procedure UpdateSalesPriceLCY();
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        GLSetupLoc.Get;
-        CalcFields("Job Invoice Currency Code");
-        if "Job Invoice Currency Code" <> '' then begin
-        #4..13
-        end else begin
-          "Unit Price (LCY)" := "Unit Price (ICY)";
-        end;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        // KVS: Set Global
-        #1..16
-        */
-        //end;
+    //IF Quantity = 0 THEN
+    //  Quantity := 1;
+    #11..45
 
-
-        //Unsupported feature: Code Modification on "FillSumLinesForPage(PROCEDURE 5025881)".
-
-        //procedure FillSumLinesForPage();
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // START PSA182.stw
-        CalcFields(
-          "Subtotal Total Qty.",
-        #4..50
-        // STOP PSA194.stw
-
-        // STOP PSA182.stw
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..53
-
-        // START KVS001.stw
-        "Commitment w. OH Lvl 1 (LCY)" := "Subtotal Commit w. OH L1 (LCY)";
-        "Commitment w. OH Lvl 2 (LCY)" := "Subtotal Commit w. OH L2 (LCY)";
-
-        "PSP Total Cost with Oh. (LCY)" := "Subt.PSP Total Cost w.Oh.(LCY)";
-        "Budget Total Cost w. Oh. (LCY)" := "SubtBudg. TotalCost w.Oh.(LCY)";
-        "Usg. Total Cost with Oh. (LCY)" := "Subt.Usg.Total Cost w.Oh.(LCY)";
-        "FC Total Cost with Oh. (LCY)" := "Subt.FC Total Cost w.Oh.(LCY)";
-        "Quantity FC" := "Subtotal Quantity FC";
-        "Total Cost (LCY) FC" := "Subtotal Total Cost (LCY) FC";
-        // STOP KVS001.stw
-        */
-        //end;
-
-    local procedure _KVSF_()
-    begin
+    Modify(true);
+    // stop psa171.mr
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..4
+    if not "WP-BOM in Usage" then begin
+    //stop psa223.mr
+      // HIS301.DAKO++
+      if "Differ. Budget Calculation" then
+        ExtPSAJobPSPLine.DetailedBudgetIntoPSPLine(Rec,CostSum,PriceSum,DiscountSum,PriceSumFCY,DiscountSumFCY);
+      SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+      if "Differ. Budget Calculation" then
+        ExtPSAJobPSPLine.TransferDetailedBudgetQty(Rec)
+      else
+      // HIS301.DAKO--
+        TransferBudgetQty;
     end;
+
+    // START KVS001.stw
+    SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+    // STOP KVS001.stw
+    #8..48
+
+    // START KVS001.stw
+    SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+    // STOP KVS001.stw
+    */
+    //end;
+
+    //Unsupported feature: Property Deletion (Local) on "UpdateSalesPriceLCY(PROCEDURE 5025858)".
+
+
+
+    //Unsupported feature: Code Modification on "UpdateSalesPriceLCY(PROCEDURE 5025858)".
+
+    //procedure UpdateSalesPriceLCY();
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    GLSetupLoc.Get;
+    CalcFields("Job Invoice Currency Code");
+    if "Job Invoice Currency Code" <> '' then begin
+    #4..13
+    end else begin
+      "Unit Price (LCY)" := "Unit Price (ICY)";
+    end;
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    // KVS: Set Global
+    #1..16
+    */
+    //end;
+
+
+    //Unsupported feature: Code Modification on "FillSumLinesForPage(PROCEDURE 5025881)".
+
+    //procedure FillSumLinesForPage();
+    //Parameters and return type have not been exported.
+    //>>>> ORIGINAL CODE:
+    //begin
+    /*
+    // START PSA182.stw
+    CalcFields(
+      "Subtotal Total Qty.",
+    #4..50
+    // STOP PSA194.stw
+
+    // STOP PSA182.stw
+    */
+    //end;
+    //>>>> MODIFIED CODE:
+    //begin
+    /*
+    #1..53
+
+    // START KVS001.stw
+    "Commitment w. OH Lvl 1 (LCY)" := "Subtotal Commit w. OH L1 (LCY)";
+    "Commitment w. OH Lvl 2 (LCY)" := "Subtotal Commit w. OH L2 (LCY)";
+
+    "PSP Total Cost with Oh. (LCY)" := "Subt.PSP Total Cost w.Oh.(LCY)";
+    "Budget Total Cost w. Oh. (LCY)" := "SubtBudg. TotalCost w.Oh.(LCY)";
+    "Usg. Total Cost with Oh. (LCY)" := "Subt.Usg.Total Cost w.Oh.(LCY)";
+    "FC Total Cost with Oh. (LCY)" := "Subt.FC Total Cost w.Oh.(LCY)";
+    "Quantity FC" := "Subtotal Quantity FC";
+    "Total Cost (LCY) FC" := "Subtotal Total Cost (LCY) FC";
+    // STOP KVS001.stw
+    */
+    //end;
+
+    // local procedure _KVSF_()
+    // begin
+    // end;
 
     procedure SetSkipBlockedTest(NewSkipBlockedCheck: Boolean)
     begin

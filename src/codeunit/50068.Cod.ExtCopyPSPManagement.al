@@ -14,45 +14,45 @@ codeunit 50068 "HISExt. Copy PSP Management"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5026251, 'OnAfterCopyPSPLineFieldsOnPSPCopy', '', false, false)]
-    local procedure CopyMyFieldsAfterCopyPSPLineFieldsOnPSPCopy(var FromPSAJobPSPLineVar: Record KVSPSAJobPSPLine; var ToPSAJobPSPLineVar: Record KVSPSAJobPSPLine)
+    [EventSubscriber(ObjectType::Codeunit, 5026251, KVSPSAOnAfterCopyPSPLineFieldsOnPSPCopy, '', false, false)]
+    local procedure CopyMyFieldsAfterCopyPSPLineFieldsOnPSPCopy(var FromJobPSPLine: Record KVSPSAJobPSPLine; var ToJobPSPLine: Record KVSPSAJobPSPLine)
     var
         FromJobLoc: Record Job;
         ToJobLoc: Record Job;
         WorkPackageLoc: Record "KVSPSAWork Package";
     begin
-        FromPSAJobPSPLineVar.TestField("Job No.");
-        ToPSAJobPSPLineVar.TestField("Job No.");
+        FromJobPSPLine.TestField("Job No.");
+        ToJobPSPLine.TestField("Job No.");
 
-        if FromPSAJobPSPLineVar."Job No." <> ToPSAJobPSPLineVar."Job No." then begin
-            ToPSAJobPSPLineVar."HISFC Overhead Level 1 (LCY)" := 0;
-            ToPSAJobPSPLineVar."HISFC Overhead Level 2 (LCY)" := 0;
-            ToPSAJobPSPLineVar."HISFC Administration Oh. (LCY)" := 0;
-            ToPSAJobPSPLineVar."HISFC Sales Overhead (LCY)" := 0;
-            ToPSAJobPSPLineVar."HISFC Risk Overhead (LCY)" := 0;
-            ToPSAJobPSPLineVar."HISFC Interest Overhead (LCY)" := 0;
-            ToPSAJobPSPLineVar."HISFCTotal Cost with Oh. (LCY)" := 0;
-            ToPSAJobPSPLineVar."HISQuantity FC" := 0;
-            ToPSAJobPSPLineVar."HISTotal Cost (LCY) FC" := 0;
-            ToPSAJobPSPLineVar."HISTotal Price (LCY) FC" := 0;
+        if FromJobPSPLine."Job No." <> ToJobPSPLine."Job No." then begin
+            ToJobPSPLine."HISFC Overhead Level 1 (LCY)" := 0;
+            ToJobPSPLine."HISFC Overhead Level 2 (LCY)" := 0;
+            ToJobPSPLine."HISFC Administration Oh. (LCY)" := 0;
+            ToJobPSPLine."HISFC Sales Overhead (LCY)" := 0;
+            ToJobPSPLine."HISFC Risk Overhead (LCY)" := 0;
+            ToJobPSPLine."HISFC Interest Overhead (LCY)" := 0;
+            ToJobPSPLine."HISFCTotal Cost with Oh. (LCY)" := 0;
+            ToJobPSPLine."HISQuantity FC" := 0;
+            ToJobPSPLine."HISTotal Cost (LCY) FC" := 0;
+            ToJobPSPLine."HISTotal Price (LCY) FC" := 0;
         end;
 
-        FromJobLoc.Get(FromPSAJobPSPLineVar."Job No.");
-        ToJobLoc.Get(ToPSAJobPSPLineVar."Job No.");
+        FromJobLoc.Get(FromJobPSPLine."Job No.");
+        ToJobLoc.Get(ToJobPSPLine."Job No.");
 
         if ToJobLoc."HISOutline Agreement No." <> FromJobLoc."HISOutline Agreement No." then begin
-            if ToPSAJobPSPLineVar.HISOutlineAgreementPerformance then begin
-                ToPSAJobPSPLineVar."HISOutline Agreement No." := ToJobLoc."HISOutline Agreement No.";
+            if ToJobPSPLine.HISOutlineAgreementPerformance then begin
+                ToJobPSPLine."HISOutline Agreement No." := ToJobLoc."HISOutline Agreement No.";
             end else begin
-                ToPSAJobPSPLineVar."HISOutline Agreement No." := '';
+                ToJobPSPLine."HISOutline Agreement No." := '';
             end;
         end;
 
-        if (ToPSAJobPSPLineVar.Type = ToPSAJobPSPLineVar.Type::"Work Package") and
-           (ToPSAJobPSPLineVar."No." <> '')
+        if (ToJobPSPLine.Type = ToJobPSPLine.Type::"Work Package") and
+           (ToJobPSPLine."No." <> '')
         then begin
-            WorkPackageLoc.Get(ToPSAJobPSPLineVar."No.");
-            ToPSAJobPSPLineVar.HISAddendum := WorkPackageLoc.HISAddendum;
+            WorkPackageLoc.Get(ToJobPSPLine."No.");
+            ToJobPSPLine.HISAddendum := WorkPackageLoc.HISAddendum;
         end;
     end;
 }

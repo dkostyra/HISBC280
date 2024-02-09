@@ -195,21 +195,21 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5026100, 'OnAfterReleasedForecast', '', false, false)]
-    local procedure CreateForecastEntriesOnReleaseForeCast(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
+    [EventSubscriber(ObjectType::Codeunit, 5026100, KVSPSAOnAfterReleasedForecast, '', false, false)]
+    local procedure CreateForecastEntriesOnReleaseForeCast(var JobForecastHeader: Record "KVSPSAJob Forecast Header")
     begin
-        JobForecastHeaderVar.TestField("Job No.");
+        JobForecastHeader.TestField("Job No.");
 
-        MakeOldEntriesObsolete(JobForecastHeaderVar);
+        MakeOldEntriesObsolete(JobForecastHeader);
 
         // Create New Entries
-        CreateUpdateForecastEntries(JobForecastHeaderVar, true);
+        CreateUpdateForecastEntries(JobForecastHeader, true);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5026100, 'OnAfterReOpenedForecast', '', false, false)]
-    local procedure ReactivateLatestVersionOnReopen(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
+    [EventSubscriber(ObjectType::Codeunit, 5026100, KVSPSAOnAfterReOpenedForecast, '', false, false)]
+    local procedure ReactivateLatestVersionOnReopen(var JobForecastHeader: Record "KVSPSAJob Forecast Header")
     begin
-        ReactivateLatestVersion(JobForecastHeaderVar);
+        ReactivateLatestVersion(JobForecastHeader);
     end;
 
     [EventSubscriber(ObjectType::Table, 5026100, 'OnAfterDeleteEvent', '', false, false)]

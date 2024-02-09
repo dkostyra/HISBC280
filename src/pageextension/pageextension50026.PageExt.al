@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50026 HISpageextension50026 extends "Purchase Quote"
 {
     // #1..111
@@ -29,28 +30,28 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
         }
         addafter("Document Date")
         {
-            field("HISBid Deadline"; "Bid Deadline")
+            field("HISBid Deadline"; Rec."HISBid Deadline")
             {
             }
         }
         addafter("Requested Receipt Date")
         {
-            field("HISVendor Authorization No."; "Vendor Authorization No.")
+            field("HISVendor Authorization No."; Rec."Vendor Authorization No.")
             {
             }
-            field("HISVendor Quote No."; "Vendor Quote No.")
+            field("HISVendor Quote No."; Rec."HISVendor Quote No.")
             {
             }
         }
         addafter("Assigned User ID")
         {
-            field("HISFinish Entry"; HISFinishEntry)
+            field("HISFinish Entry"; Rec.HISFinishEntry)
             {
             }
         }
         addafter("Payment Reference")
         {
-            field("HISCustomer Reference"; "HISCustomer Reference")
+            field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 Description = 'HIS New';
             }
@@ -61,33 +62,33 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
             {
                 Caption = 'Workflow';
                 Description = 'HIS New';
-                field("HISaWF - Project No."; "HISaWF - Project No.")
+                field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
                     Description = 'HIS New';
                     Editable = false;
                 }
-                field("HISaWF - Responsibility Center"; "HISaWF - Responsibility Center")
+                field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
                     Description = 'HIS New';
                     Editable = false;
                 }
-                field("HISaWF Amount"; "HISaWF Amount")
+                field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Status Code"; "HISaWF Status Code")
+                field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Status Name"; "HISaWF Status Name")
+                field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Work Package Code"; "HISaWF Work Package Code")
+                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
                     Description = 'HIS New';
                 }
-                field("HISaWF Part Project Leader"; "HISaWF Part Project Leader")
+                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
                     Description = 'HIS New';
                 }
@@ -99,11 +100,11 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
             {
                 ShowCaption = false;
                 Visible = ShipToOptions = ShipToOptions::"Custom Address";
-                field("HISShip-to Vendor No."; "Ship-to Vendor No.")
+                field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
                 {
                     Description = 'HIS New';
                 }
-                field("HISShip-to Vendor Address Code"; "Ship-to Vendor Address Code")
+                field("HISShip-to Vendor Address Code"; Rec."HISShip-to Vendor Address Code")
                 {
                     Description = 'HIS New';
                 }
@@ -115,37 +116,38 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
             {
                 ShowCaption = false;
                 Visible = ShipToOptions = ShipToOptions::"Customer Address";
-                field("HISSell-to Customer No."; "Sell-to Customer No.")
+                field("HISSell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     Caption = 'Customer';
                 }
-                field("HISShip-to Code"; "Ship-to Code") { }
+                field("HISShip-to Code"; Rec."Ship-to Code") { }
             }
         }
-        addafter("Foreign Trade")
-        {
-            part(QueryPart; HISHitlistByPart)
-            {
-                Caption = 'DMS-Documents';
-                Description = 'ECM';
-                Visible = false;
-            }
-        }
-        addafter(Control1905767507)
-        {
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-                Visible = true;
-            }
-        }
-        moveafter("Ship-to Address 2"; "Ship-to City")
+        // addafter("Foreign Trade")
+        // {
+        //     part(QueryPart; HitlistByPart)
+        //     {
+        //         Caption = 'DMS-Documents';
+        //         Description = 'ECM';
+        //         Visible = false;
+        //     }
+        // }
+        // addafter(Control1905767507)
+        // {
+        //     part(FilePlan; FilePlan)
+        //     {
+        //         Caption = 'File Plan';
+        //         Description = 'ECM';
+        //         Visible = true;
+        //     }
+        // }
+        // moveafter("Ship-to Address 2"; "Ship-to City")
     }
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
+    //ECMManagementLoc: Codeunit "ECM Management";
+    // ToDo : ECM File Plan Integration, HitListByPart
 
 
     //Unsupported feature: Property Modification (OptionString) on "ShipToOptions(Variable 1014)".
@@ -160,9 +162,8 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
 
     var
         _ECM_: Boolean;
-        [InDataSet]
         FilePlanActive: Boolean;
-        [InDataSet]
+
         QueryActive: Boolean;
         txtConfDelShippingAddress: Label 'Do you want to keep then existing Shipping Address?';
 
@@ -328,9 +329,6 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
     */
     //end;
 
-    local procedure _HISFct_()
-    begin
-    end;
 
     local procedure SetVendorFilter()
     var
@@ -342,30 +340,32 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
             exit;
         rPurchSetup.Get;
         if rPurchSetup."HISVendor Filter" <> '' then begin
-            FilterGroup(2);
-            SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
-            FilterGroup(0);
+            Rec.FilterGroup(2);
+            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.FilterGroup(0);
         end;
     end;
 
     local procedure ClearFieldsOnValidateShippingOption()
     begin
-        if ("Ship-to Name" <> '') or
-           ("Ship-to Address" <> '') or
-           ("Ship-to Contact" <> '') then begin
+        if (Rec."Ship-to Name" <> '') or
+           (Rec."Ship-to Address" <> '') or
+           (Rec."Ship-to Contact" <> '') then begin
             if not Confirm(txtConfDelShippingAddress, true) then begin
-                "Ship-to Name" := '';
-                "Ship-to Name 2" := '';
-                "Ship-to Name 3" := '';
-                "Ship-to Address" := '';
-                "Ship-to Address 2" := '';
-                "Ship-to Post Code" := '';
-                "Ship-to City" := '';
-                "Ship-to Country/Region Code" := '';
-                "Ship-to County" := '';
-                "Ship-to Contact" := '';
+                Rec."Ship-to Name" := '';
+                Rec."Ship-to Name 2" := '';
+                //"Ship-to Name 3" := '';
+                Rec."Ship-to Address" := '';
+                Rec."Ship-to Address 2" := '';
+                Rec."Ship-to Post Code" := '';
+                Rec."Ship-to City" := '';
+                Rec."Ship-to Country/Region Code" := '';
+                Rec."Ship-to County" := '';
+                Rec."Ship-to Contact" := '';
             end;
         end;
     end;
 }
+
+#pragma implicitwith restore
 

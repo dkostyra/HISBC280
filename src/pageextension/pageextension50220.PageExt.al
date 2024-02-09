@@ -72,12 +72,12 @@ pageextension 50220 HISpageextension50220 extends "KVSPSAPosted Job Shipment Lis
     local procedure PrintReportType(ReportTypePar: Option Shipment,"Finishing Message")
     var
         PostedJobDocumentHeaderLoc: Record KVSPSAPostedJobDocumentHeader;
-        PostedJobShipmentLoc: Report "HIS Posted Job - Shipment";
+        PostedJobShipmentLoc: Report "KVSPSAPosted Job - Shipment";
     begin
         // START KVS001.stw
         PostedJobDocumentHeaderLoc.SetRange("No.", Rec."No.");
         PostedJobShipmentLoc.SetTableView(PostedJobDocumentHeaderLoc);
-        PostedJobShipmentLoc.SetTypeOfPrint(ReportTypePar);
+        // PostedJobShipmentLoc.SetTypeOfPrint(ReportTypePar);
         PostedJobShipmentLoc.RunModal;
         CurrPage.Update(false);
         // STOP KVS001.stw
