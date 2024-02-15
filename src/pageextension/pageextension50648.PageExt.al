@@ -53,16 +53,17 @@ pageextension 50648 HISpageextension50648 extends "CDC Purchase Invoice Archive"
                 Visible = true;
             }
         }
-        addafter(RecordLinks)
-        {
-            part(CaptureUI; "DC Client Addin - Post.-Inv.")
-            {
-                Caption = 'Document';
-                SubPageLink = "Pre-Assigned No." = FIELD("No.");
-                SubPageView = SORTING("No.");
-                Visible = false;
-            }
-        }
+        // ToDo : DC Client AddIn
+        // addafter(RecordLinks)
+        // {
+        //     part(CaptureUI; "DC Client Addin - Post.-Inv.")
+        //     {
+        //         Caption = 'Document';
+        //         SubPageLink = "Pre-Assigned No." = FIELD("No.");
+        //         SubPageView = SORTING("No.");
+        //         Visible = false;
+        //     }
+        // }
     }
 
     var

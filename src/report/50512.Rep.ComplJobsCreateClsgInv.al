@@ -1,5 +1,7 @@
 report 50512 "Compl. Jobs/Create Clsg Inv."
 {
+    // ToDo : Check if Object still needed
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -76,5 +78,6 @@ report 50512 "Compl. Jobs/Create Clsg Inv."
         Factor: Integer;
         ProgessBarDlg: Label '#1#################################\\Job  #2###### @3@@@@@@@@';
         ProgessBarUpdateTxt: Label 'Jobs will be checked. Please wait!';
+        */
 }
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50038 "HISAudit Help Texts"
 {
     // ---------------------------------------------------------------
@@ -18,8 +19,8 @@ page 50038 "HISAudit Help Texts"
         {
             repeater(Group)
             {
-                field(Question; Question) { }
-                field("Help Text"; "Help Text") { }
+                field(Question; Rec.Question) { }
+                field("Help Text"; Rec."Help Text") { }
             }
         }
     }
@@ -28,4 +29,6 @@ page 50038 "HISAudit Help Texts"
     {
     }
 }
+
+#pragma implicitwith restore
 

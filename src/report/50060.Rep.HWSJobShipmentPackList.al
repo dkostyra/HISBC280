@@ -1,5 +1,7 @@
 report 50060 "HWS - Job Shipment Pack List"
 {
+    // ToDo : Check if Object still needed
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // Module : KUMAVISION project (PSA)
@@ -1046,7 +1048,7 @@ report 50060 "HWS - Job Shipment Pack List"
             "Job Document Line"."Total Cost (LCY)" := "Job Document Line"."Unit Cost (LCY)" * "Job Document Line"."Quantity (Base)";
         end;
         // HIS079.DAKO++
-        /*
+ 
         iUnitCostLong := ROUND("Job Document Line"."Unit Cost (LCY)",0.001);
         iUnitCostShort := ROUND("Job Document Line"."Unit Cost (LCY)",0.01);
         IF iUnitCostLong - iUnitCostShort < 0.005 THEN
@@ -1054,7 +1056,7 @@ report 50060 "HWS - Job Shipment Pack List"
         ELSE
           "Job Document Line"."Unit Cost (LCY)" := ROUND("Job Document Line"."Unit Cost (LCY)",0.01,'>');
         //"Job Document Line"."Total Cost (LCY)" := ROUND("Job Document Line"."Total Cost (LCY)",0.01,'=');
-        */
+ 
         // HIS079.DAKO--
         TotalAmount := TotalAmount + "Job Document Line"."Total Cost (LCY)";
         // stop kvs004.nu
@@ -1101,5 +1103,6 @@ report 50060 "HWS - Job Shipment Pack List"
         end;
         // HIS109.Dako++
     end;
+    */
 }
 

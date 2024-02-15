@@ -34,81 +34,79 @@ codeunit 50202 "HISSAP Payroll Data Management"
             exit;
         end;
         TVSetupVol1TLoc.Get('1');
-        with TEPstdPartAccountLineLoc do begin
-            SetRange("Account No.", AccountNoPar);
-            if not ReversePar then begin
-                SetRange("Part Account No.", PartAccNoPar);
-            end;
-            if TEPstdPartAccountLineLoc.FINDSET(FALSE) then begin
-                repeat
-                    PayrollExpBufferLoc.SetRange("Pay Type", "Pay Type");
-                    PayrollExpBufferLoc.SetRange("Employee No.", "Employee No.");
-                    PayrollExpBufferLoc.SetRange(Date, Date);
-                    if not PayrollExpBufferLoc.FindLast then begin
-                        PayrollExpBufferLoc.Reset;
-                        if PayrollExpBufferLoc.FindLast then begin
-                            LineNoLoc := PayrollExpBufferLoc."Line No." + 1;
-                        end else begin
-                            LineNoLoc := 1;
-                        end;
-                        PayrollExpBufferLoc.Init;
-                        PayrollExpBufferLoc."Line No." := LineNoLoc;
-                        PayrollExpBufferLoc."Pay Type" := "Pay Type";
-                        PayrollExpBufferLoc.Date := Date;
-                        PayrollExpBufferLoc."Employee No." := "Employee No.";
-                        PayrollExpBufferLoc.Value := "Total Payed Amount (LCY)";
-                        PayrollExpBufferLoc."In Period" := TVSetupVol1TLoc."GE/Begin of Current Period";
-                        PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
-                        PayrollExpBufferLoc.Insert(false);
+        TEPstdPartAccountLineLoc.SetRange(TEPstdPartAccountLineLoc."Account No.", AccountNoPar);
+        if not ReversePar then begin
+            TEPstdPartAccountLineLoc.SetRange(TEPstdPartAccountLineLoc."Part Account No.", PartAccNoPar);
+        end;
+        if TEPstdPartAccountLineLoc.FINDSET(FALSE) then begin
+            repeat
+                PayrollExpBufferLoc.SetRange("Pay Type", TEPstdPartAccountLineLoc."Pay Type");
+                PayrollExpBufferLoc.SetRange("Employee No.", TEPstdPartAccountLineLoc."Employee No.");
+                PayrollExpBufferLoc.SetRange(Date, TEPstdPartAccountLineLoc.Date);
+                if not PayrollExpBufferLoc.FindLast then begin
+                    PayrollExpBufferLoc.Reset;
+                    if PayrollExpBufferLoc.FindLast then begin
+                        LineNoLoc := PayrollExpBufferLoc."Line No." + 1;
                     end else begin
-                        PayrollExpBufferLoc2.Reset;
-                        if PayrollExpBufferLoc2.FindLast then begin
-                            LineNoLoc := PayrollExpBufferLoc2."Line No." + 1;
-                        end else begin
-                            LineNoLoc := 1;
-                        end;
-                        if ReversePar then begin
-                            if TVSetupVol1TLoc."GE/Begin of Current Period" = PayrollExpBufferLoc."In Period" then begin
-                                if PayrollExpBufferLoc.Cancelled then begin
-                                    PayrollExpBufferLoc.Value += "Total Payed Amount (LCY)";
-                                end else begin
-                                    PayrollExpBufferLoc.Value -= "Total Payed Amount (LCY)";
-                                end;
-                            end else begin
-                                PayrollExpBufferLoc.Init;
-                                PayrollExpBufferLoc."Line No." := LineNoLoc;
-                                PayrollExpBufferLoc."Pay Type" := "Pay Type";
-                                PayrollExpBufferLoc.Date := Date;
-                                PayrollExpBufferLoc."Employee No." := "Employee No.";
-                                PayrollExpBufferLoc.Value := "Total Payed Amount (LCY)";
-                                PayrollExpBufferLoc."In Period" := TVSetupVol1TLoc."GE/Begin of Current Period";
-                                PayrollExpBufferLoc.Cancelled := true;
-                                PayrollExpBufferLoc."Cancel Date" := Today;
-                                PayrollExpBufferLoc."Cancel Time" := Time;
-                                PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
-                                PayrollExpBufferLoc.Insert(false);
-                            end;
-                        end else begin
-                            if PayrollExpBufferLoc.Cancelled then begin
-                                PayrollExpBufferLoc.Init;
-                                PayrollExpBufferLoc."Line No." := LineNoLoc;
-                                PayrollExpBufferLoc."Pay Type" := "Pay Type";
-                                PayrollExpBufferLoc.Date := Date;
-                                PayrollExpBufferLoc."Employee No." := "Employee No.";
-                                PayrollExpBufferLoc.Value := "Total Payed Amount (LCY)";
-                                PayrollExpBufferLoc."In Period" := TVSetupVol1TLoc."GE/Begin of Current Period";
-                                PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
-                                PayrollExpBufferLoc.Insert(false);
-                            end else begin
-                                PayrollExpBufferLoc.Value += "Total Payed Amount (LCY)";
-                            end;
-                        end;
-                        PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
-                        PayrollExpBufferLoc.Modify(false);
+                        LineNoLoc := 1;
                     end;
-                until TEPstdPartAccountLineLoc.Next = 0;
-                FillAndPostGenJnlLine(AccountNoPar, ReversePar);
-            end;
+                    PayrollExpBufferLoc.Init;
+                    PayrollExpBufferLoc."Line No." := LineNoLoc;
+                    PayrollExpBufferLoc."Pay Type" := TEPstdPartAccountLineLoc."Pay Type";
+                    PayrollExpBufferLoc.Date := TEPstdPartAccountLineLoc.Date;
+                    PayrollExpBufferLoc."Employee No." := TEPstdPartAccountLineLoc."Employee No.";
+                    PayrollExpBufferLoc.Value := TEPstdPartAccountLineLoc."Total Payed Amount (LCY)";
+                    PayrollExpBufferLoc."In Period" := TVSetupVol1TLoc."GE/Begin of Current Period";
+                    PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
+                    PayrollExpBufferLoc.Insert(false);
+                end else begin
+                    PayrollExpBufferLoc2.Reset;
+                    if PayrollExpBufferLoc2.FindLast then begin
+                        LineNoLoc := PayrollExpBufferLoc2."Line No." + 1;
+                    end else begin
+                        LineNoLoc := 1;
+                    end;
+                    if ReversePar then begin
+                        if TVSetupVol1TLoc."GE/Begin of Current Period" = PayrollExpBufferLoc."In Period" then begin
+                            if PayrollExpBufferLoc.Cancelled then begin
+                                PayrollExpBufferLoc.Value += TEPstdPartAccountLineLoc."Total Payed Amount (LCY)";
+                            end else begin
+                                PayrollExpBufferLoc.Value -= TEPstdPartAccountLineLoc."Total Payed Amount (LCY)";
+                            end;
+                        end else begin
+                            PayrollExpBufferLoc.Init;
+                            PayrollExpBufferLoc."Line No." := LineNoLoc;
+                            PayrollExpBufferLoc."Pay Type" := TEPstdPartAccountLineLoc."Pay Type";
+                            PayrollExpBufferLoc.Date := TEPstdPartAccountLineLoc.Date;
+                            PayrollExpBufferLoc."Employee No." := TEPstdPartAccountLineLoc."Employee No.";
+                            PayrollExpBufferLoc.Value := TEPstdPartAccountLineLoc."Total Payed Amount (LCY)";
+                            PayrollExpBufferLoc."In Period" := TVSetupVol1TLoc."GE/Begin of Current Period";
+                            PayrollExpBufferLoc.Cancelled := true;
+                            PayrollExpBufferLoc."Cancel Date" := Today;
+                            PayrollExpBufferLoc."Cancel Time" := Time;
+                            PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
+                            PayrollExpBufferLoc.Insert(false);
+                        end;
+                    end else begin
+                        if PayrollExpBufferLoc.Cancelled then begin
+                            PayrollExpBufferLoc.Init;
+                            PayrollExpBufferLoc."Line No." := LineNoLoc;
+                            PayrollExpBufferLoc."Pay Type" := TEPstdPartAccountLineLoc."Pay Type";
+                            PayrollExpBufferLoc.Date := TEPstdPartAccountLineLoc.Date;
+                            PayrollExpBufferLoc."Employee No." := TEPstdPartAccountLineLoc."Employee No.";
+                            PayrollExpBufferLoc.Value := TEPstdPartAccountLineLoc."Total Payed Amount (LCY)";
+                            PayrollExpBufferLoc."In Period" := TVSetupVol1TLoc."GE/Begin of Current Period";
+                            PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
+                            PayrollExpBufferLoc.Insert(false);
+                        end else begin
+                            PayrollExpBufferLoc.Value += TEPstdPartAccountLineLoc."Total Payed Amount (LCY)";
+                        end;
+                    end;
+                    PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
+                    PayrollExpBufferLoc.Modify(false);
+                end;
+            until TEPstdPartAccountLineLoc.Next = 0;
+            FillAndPostGenJnlLine(AccountNoPar, ReversePar);
         end;
     end;
 

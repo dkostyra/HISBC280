@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50002 "HISFA Posting Type Dimensions"
 {
     // ---------------------------------------------------------------
@@ -18,12 +19,12 @@ page 50002 "HISFA Posting Type Dimensions"
             repeater(Control1119300000)
             {
                 ShowCaption = false;
-                field("Dimension Code"; "Dimension Code") { }
-                field("Dimension Value Code"; "Dimension Value Code") { }
-                field(Name; Name) { }
-                field("FA Posting Type"; "FA Posting Type") { }
-                field("FA Reclassification Entry"; "FA Reclassification Entry") { }
-                field("FA Disposal"; "FA Disposal") { }
+                field("Dimension Code"; Rec."Dimension Code") { }
+                field("Dimension Value Code"; Rec."Dimension Value Code") { }
+                field(Name; Rec.Name) { }
+                field("FA Posting Type"; Rec."FA Posting Type") { }
+                field("FA Reclassification Entry"; Rec."FA Reclassification Entry") { }
+                field("FA Disposal"; Rec."FA Disposal") { }
             }
         }
     }
@@ -32,4 +33,6 @@ page 50002 "HISFA Posting Type Dimensions"
     {
     }
 }
+
+#pragma implicitwith restore
 

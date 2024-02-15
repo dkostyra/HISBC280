@@ -17,7 +17,7 @@ pageextension 50261 HISpageextension50261 extends "KVSPSA Job PSP Usage Line"
     {
         addafter(Description)
         {
-            field("HISOutline Agreement Performance"; Rec."HISOutlineAgreementPerformance")
+            field("HISOutlineAgreementPerform"; Rec."HISOutlineAgreementPerformance")
             {
                 Description = 'KVS New';
 
@@ -104,7 +104,7 @@ pageextension 50261 HISpageextension50261 extends "KVSPSA Job PSP Usage Line"
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Administration Oh. (LCY)"; Rec."HISUsgAdministration Oh (LCY)")
+            field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministration Oh (LCY)")
             {
                 Description = 'KVS New';
             }
@@ -116,11 +116,11 @@ pageextension 50261 HISpageextension50261 extends "KVSPSA Job PSP Usage Line"
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Interest Overhead (LCY)"; Rec."HISUsgInterest Overhead (LCY)")
+            field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Total Cost with Oh. (LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
+            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
                 Description = 'KVS New';
                 //StyleExpr = MySumStyle;
@@ -192,7 +192,7 @@ pageextension 50261 HISpageextension50261 extends "KVSPSA Job PSP Usage Line"
             {
                 Description = 'KVS New';
             }
-            field("HISFC Total Cost with Oh. (LCY)"; Rec."HISFCTotal Cost with Oh. (LCY)")
+            field("HISFCTotalCostwithOh(LCY)"; Rec."HISFCTotal Cost with Oh. (LCY)")
             {
                 Description = 'KVS New';
                 //                StyleExpr = MySumStyle;

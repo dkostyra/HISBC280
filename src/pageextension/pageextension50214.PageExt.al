@@ -19,7 +19,7 @@ pageextension 50214 HISpageextension50214 extends "KVSPSAG/L Integration Codes"
             {
                 Description = 'KVS New';
             }
-            field("HISEvaluation after Cl. Invoice"; Rec."HISEvaluation after Cl. Invoice")
+            field("HISEvaluationafterClInvoice"; Rec."HISEvaluationafterClInvoice")
             {
                 Description = 'KVS New';
             }

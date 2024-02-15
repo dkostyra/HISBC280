@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50028 "HISEquipment Entry SubPage"
 {
     Caption = 'Equipment Entry SubPage';
@@ -12,17 +13,17 @@ page 50028 "HISEquipment Entry SubPage"
         {
             repeater(Group)
             {
-                field("Equipment No."; "Equipment No.") { }
-                field("Entry No."; "Entry No.")
+                field("Equipment No."; Rec."Equipment No.") { }
+                field("Entry No."; Rec."Entry No.")
                 {
                     Visible = false;
                 }
-                field("Entry Type"; "Entry Type") { }
-                field("Entry Date"; "Entry Date")
+                field("Entry Type"; Rec."Entry Type") { }
+                field("Entry Date"; Rec."Entry Date")
                 {
                     Visible = false;
                 }
-                field("Date"; Date)
+                field("Date"; Rec.Date)
                 {
 
                     trigger OnValidate()
@@ -30,8 +31,8 @@ page 50028 "HISEquipment Entry SubPage"
                         CurrPage.Update;
                     end;
                 }
-                field("Test Type"; "Test Type") { }
-                field(Control50008; "Test Result")
+                field("Test Type"; Rec."Test Type") { }
+                field(Control50008; Rec."Test Result")
                 {
 
                     trigger OnValidate()
@@ -39,7 +40,7 @@ page 50028 "HISEquipment Entry SubPage"
                         CurrPage.Update;
                     end;
                 }
-                field(Open; Open)
+                field(Open; Rec.Open)
                 {
 
                     trigger OnValidate()
@@ -47,23 +48,23 @@ page 50028 "HISEquipment Entry SubPage"
                         CurrPage.Update;
                     end;
                 }
-                field("Promised Test Date"; "Promised Test Date") { }
-                field("Internal Test"; "Internal Test") { }
-                field("Test Description"; "Test Description") { }
-                field("Test Comment"; "Test Comment") { }
-                field("Test Responsibility"; "Test Responsibility") { }
-                field("Test Responsible Name"; "Test Responsible Name") { }
-                field("Handover to Resource No."; "Handover to Resource No.") { }
-                field("Handover to Resouce Name"; "Handover to Resouce Name") { }
-                field(Responsible; Responsible)
+                field("Promised Test Date"; Rec."Promised Test Date") { }
+                field("Internal Test"; Rec."Internal Test") { }
+                field("Test Description"; Rec."Test Description") { }
+                field("Test Comment"; Rec."Test Comment") { }
+                field("Test Responsibility"; Rec."Test Responsibility") { }
+                field("Test Responsible Name"; Rec."Test Responsible Name") { }
+                field("Handover to Resource No."; Rec."Handover to Resource No.") { }
+                field("Handover to Resouce Name"; Rec."Handover to Resouce Name") { }
+                field(Responsible; Rec.Responsible)
                 {
                     Visible = false;
                 }
-                field("Responsible Name"; "Responsible Name")
+                field("Responsible Name"; Rec."Responsible Name")
                 {
                     Visible = false;
                 }
-                field("User ID"; "User ID")
+                field("User ID"; Rec."User ID")
                 {
                     Visible = false;
                 }
@@ -100,8 +101,8 @@ page 50028 "HISEquipment Entry SubPage"
 
                     trigger OnAction()
                     begin
-                        Validate("Test Result", "Test Result"::okay);
-                        Modify;
+                        Rec.Validate("Test Result", Rec."Test Result"::okay);
+                        Rec.Modify;
                     end;
                 }
                 action("not passed")
@@ -111,8 +112,8 @@ page 50028 "HISEquipment Entry SubPage"
 
                     trigger OnAction()
                     begin
-                        Validate("Test Result", "Test Result"::"not okay");
-                        Modify;
+                        Rec.Validate("Test Result", Rec."Test Result"::"not okay");
+                        Rec.Modify;
                     end;
                 }
                 action(omitted)
@@ -122,8 +123,8 @@ page 50028 "HISEquipment Entry SubPage"
 
                     trigger OnAction()
                     begin
-                        Validate("Test Result", "Test Result"::"not applicable");
-                        Modify;
+                        Rec.Validate("Test Result", Rec."Test Result"::"not applicable");
+                        Rec.Modify;
                     end;
                 }
             }
@@ -132,8 +133,10 @@ page 50028 "HISEquipment Entry SubPage"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        "Entry Date" := Today;
-        Date := Today;
+        Rec."Entry Date" := Today;
+        Rec.Date := Today;
     end;
 }
+
+#pragma implicitwith restore
 

@@ -52,7 +52,7 @@ table 50006 "HISAssigned Attribute"
         {
             Caption = 'Description';
         }
-        field(20; "Department Name"; Text[50])
+        field(20; "Department Name"; Text[100])
         {
             CalcFormula = Lookup("Responsibility Center".Name WHERE(Code = FIELD(Department)));
             Caption = 'Department Name';

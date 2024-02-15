@@ -83,7 +83,7 @@ tableextension 50166 HIStableextension50166 extends "KVSPSAFC Hist. Data"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50600; "HISJob Forecast Detail Line No."; Integer)
+        field(50600; "HISJobForecastDetailLineNo"; Integer)
         {
             Caption = 'Job Forecast Detail Line No.';
             DataClassification = CustomerContent;

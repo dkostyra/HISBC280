@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 71167 "HISGeneral Allowance Matrix"
 {
     // ---------------------------------------------
@@ -24,7 +25,7 @@ page 71167 "HISGeneral Allowance Matrix"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     Editable = false;
                 }
@@ -200,7 +201,7 @@ page 71167 "HISGeneral Allowance Matrix"
     end;
 
     var
-       // ObjectTab: Record "Object";
+        // ObjectTab: Record "Object";
         GenAllowReceiv: Record "HISGeneral Allowance Receiv.";
         C_GL001: Label '%1 must be Limited.';
         MatrixRecord: Record "HISReport Period";
@@ -249,7 +250,7 @@ page 71167 "HISGeneral Allowance Matrix"
 
     local procedure MATRIX_OnAfterGetRecord()
     begin
-        if GenAllowReceiv.Get(Code, MatrixRecord."Report Period", MatrixRecord."Use for report") then begin
+        if GenAllowReceiv.Get(Rec.Code, MatrixRecord."Report Period", MatrixRecord."Use for report") then begin
             MATRIX_CellData[MATRIX_ColumnOrdinal] := (GenAllowReceiv."Allowance %");
             SetVisible;
         end else begin
@@ -294,7 +295,7 @@ page 71167 "HISGeneral Allowance Matrix"
         LogInsertion: Boolean;
         NewAmount: Decimal;
     begin
-        GenAllowReceiv."Customer Posting Group" := Code;
+        GenAllowReceiv."Customer Posting Group" := Rec.Code;
         GenAllowReceiv."Report Period" := Format(MATRIX_ColumnOrdinal);
         GenAllowReceiv."Use for report" := MatrixRecord."Use for report";
         GenAllowReceiv."Allowance %" := (MATRIX_CellData[MATRIX_ColumnOrdinal]);
@@ -302,4 +303,6 @@ page 71167 "HISGeneral Allowance Matrix"
             GenAllowReceiv.Modify;
     end;
 }
+
+#pragma implicitwith restore
 

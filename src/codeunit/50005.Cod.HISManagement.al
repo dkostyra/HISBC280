@@ -433,7 +433,7 @@ codeunit 50005 "HIS Management"
         if pPurchHeader.Status <> pPurchHeader.Status::Released then
             exit(true);
         lrPurchSetup.Get;
-        if not lrPurchSetup."HISInterdict Del. of Released PO" then
+        if not lrPurchSetup."HISInterdictDelofReleasedPO" then
             exit(true);
         lrPurchLine.SetRange("Document No.", pPurchHeader."No.");
         lrPurchLine.SetFilter(Type, '<>%1', lrPurchLine.Type::" ");
@@ -732,29 +732,25 @@ codeunit 50005 "HIS Management"
         end;
 
         if ChangePurchDimLoc then begin
-            with PurchaseHeader do begin
-                Reset;
-                SetRange("KVSPSAJob No.", JobPar."No.");
-                SetRange(Status, Status::Open);
-                if FINDSET(TRUE) then begin
-                    repeat
-                        PurchaseHeader.SetHideValidationDialog(true);
-                        OldDimensionSetIDLoc := "Dimension Set ID";
-                        "Dimension Set ID" :=
-                          ExtDimMgt.UpdateDimensionInExistingSet("Dimension Set ID", DefDimPar."Dimension Code", DefDimPar."Dimension Value Code", FromDeletePar, 2);
-                        if OldDimensionSetIDLoc <> "Dimension Set ID" then begin
-                            // Only if the change has an effect, the change should be modified and transferred to Budget Line?
-                            DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
-                            Modify;//(TRUE);
-                            if PurchLinesExist then
-                                UpdateAllLineDim("Dimension Set ID", OldDimensionSetIDLoc);
-
-                            //VALIDATE("Shortcut Dimension 1 Code");
-
-                            //UpdateSingleDimInBudgetLineFromPSPLine(PSPLineLoc,FromDeletePar,DefDimPar."Dimension Code",DefDimPar."Dimension Value Code");
-                        end;
-                    until Next = 0;
-                end;
+            PurchaseHeader.Reset;
+            PurchaseHeader.SetRange(PurchaseHeader."KVSPSAJob No.", JobPar."No.");
+            PurchaseHeader.SetRange(PurchaseHeader.Status, PurchaseHeader.Status::Open);
+            if PurchaseHeader.FINDSET(TRUE) then begin
+                repeat
+                    PurchaseHeader.SetHideValidationDialog(true);
+                    OldDimensionSetIDLoc := PurchaseHeader."Dimension Set ID";
+                    PurchaseHeader."Dimension Set ID" :=
+                      ExtDimMgt.UpdateDimensionInExistingSet(PurchaseHeader."Dimension Set ID", DefDimPar."Dimension Code", DefDimPar."Dimension Value Code", FromDeletePar, 2);
+                    if OldDimensionSetIDLoc <> PurchaseHeader."Dimension Set ID" then begin
+                        // Only if the change has an effect, the change should be modified and transferred to Budget Line?
+                        DimMgt.UpdateGlobalDimFromDimSetID(PurchaseHeader."Dimension Set ID", PurchaseHeader."Shortcut Dimension 1 Code", PurchaseHeader."Shortcut Dimension 2 Code");
+                        PurchaseHeader.Modify;//(TRUE);
+                        if PurchaseHeader.PurchLinesExist then
+                            PurchaseHeader.UpdateAllLineDim(PurchaseHeader."Dimension Set ID", OldDimensionSetIDLoc);
+                        //VALIDATE("Shortcut Dimension 1 Code");
+                        //UpdateSingleDimInBudgetLineFromPSPLine(PSPLineLoc,FromDeletePar,DefDimPar."Dimension Code",DefDimPar."Dimension Value Code");
+                    end;
+                until PurchaseHeader.Next = 0;
             end;
         end;
     end;
@@ -985,18 +981,18 @@ codeunit 50005 "HIS Management"
         if not GuiAllowed then
             exit;
         if UserSetup.Get(UserId) then begin
-            if (UserSetup."HISResponsibility Center Filter" = UserSetup."HISResponsibility Center Filter") or
-               (UserSetup."HISResponsibility Center Filter" = '')
+            if (UserSetup."HISResponsibilityCenterFilter" = UserSetup."HISResponsibilityCenterFilter") or
+               (UserSetup."HISResponsibilityCenterFilter" = '')
             then
                 exit;
             rRespCenter.FilterGroup := 2;
-            rRespCenter.SetFilter(Code, UserSetup."HISResponsibility Center Filter");
+            rRespCenter.SetFilter(Code, UserSetup."HISResponsibilityCenterFilter");
             rRespCenter.FilterGroup := 0;
             fRespCenterList.LookupMode(true);
             fRespCenterList.SetTableView(rRespCenter);
             if fRespCenterList.RunModal = ACTION::LookupOK then begin
                 fRespCenterList.GetRecord(rRespCenter);
-                UserSetup."HISResponsibility Center Filter" := rRespCenter.Code;
+                UserSetup."HISResponsibilityCenterFilter" := rRespCenter.Code;
                 UserSetup."Sales Resp. Ctr. Filter" := rRespCenter.Code;
                 UserSetup."Purchase Resp. Ctr. Filter" := rRespCenter.Code;
                 UserSetup.Modify;
@@ -1047,7 +1043,7 @@ codeunit 50005 "HIS Management"
     begin
         // HIS.DAKO++
         PurchSetup.Get;
-        IsHandled := PurchSetup."hisSkip VAT Reg.-No. Validation";
+        IsHandled := PurchSetup."HISSkipVATRegNoValidation";
         // HIS.DAKO--
     end;
 }

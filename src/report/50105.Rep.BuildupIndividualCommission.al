@@ -1,5 +1,7 @@
 report 50105 "Build up Individual Commission"
 {
+    /*
+    // ToDo : Check if Object still needed
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // Modul : KUMAVISION Framework (KFW)
@@ -220,5 +222,6 @@ report 50105 "Build up Individual Commission"
         glAccLoc.SetFilter("Date Filter", dateFilterTextPar);
         DocDateFilter := glAccLoc.GetFilter("Date Filter");
     end;
+    */
 }
 

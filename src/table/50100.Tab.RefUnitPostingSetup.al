@@ -183,15 +183,15 @@ table 50100 "HISRef. Unit Posting Setup"
     // begin
     //     GLSetup.Get;
     //     ProjAccSetup.Get;
-    //     ProjAccSetup.TestField("HISDim. Code Responsibility Cent.");
+    //     ProjAccSetup.TestField("HISDimCodeResponsibilityCent");
 
     //     RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Reference Unit Code", RefUnitCode);
     //     RefUnitPostingSetup.SetFilter(RefUnitPostingSetup."Starting Date", '<=%1', StartingDate);
     //     RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Resource Group No.", ResGr);
 
     //     RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Resp. Center identical", false);
-    //     if RespCenterDim1.Get(GLSetup."Global Dimension 1 Code", Dim1Code, ProjAccSetup."HISDim. Code Responsibility Cent.") then begin
-    //         if RespCenterDim2.Get(GLSetup."Global Dimension 2 Code", Dim2Code, ProjAccSetup."HISDim. Code Responsibility Cent.") then begin
+    //     if RespCenterDim1.Get(GLSetup."Global Dimension 1 Code", Dim1Code, ProjAccSetup."HISDimCodeResponsibilityCent") then begin
+    //         if RespCenterDim2.Get(GLSetup."Global Dimension 2 Code", Dim2Code, ProjAccSetup."HISDimCodeResponsibilityCent") then begin
     //             if RespCenterDim1."Dimension Value Code" = RespCenterDim2."Dimension Value Code" then
     //                 RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Resp. Center identical", true);
     //         end;

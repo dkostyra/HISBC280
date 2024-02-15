@@ -1,5 +1,7 @@
 report 50058 "Trans. Res. Perf. f. Job Entry"
 {
+    // ToDo : Check if Object still needed
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -497,5 +499,6 @@ report 50058 "Trans. Res. Perf. f. Job Entry"
             exit(true);
         end;
     end;
+    */
 }
 

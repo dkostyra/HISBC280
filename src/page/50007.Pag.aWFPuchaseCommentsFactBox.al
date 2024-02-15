@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50007 "aWF Puchase Comments FactBox"
 {
     // ---------------------------------------------------------------
@@ -19,9 +20,9 @@ page 50007 "aWF Puchase Comments FactBox"
         {
             repeater(Group)
             {
-                field("Date"; Date) { }
-                field("Workflow Code"; "Workflow Code") { }
-                field("Text"; Text) { }
+                field("Date"; Rec.Date) { }
+                field("Workflow Code"; Rec."Workflow Code") { }
+                field("Text"; Rec.Text) { }
             }
         }
     }
@@ -53,7 +54,7 @@ page 50007 "aWF Puchase Comments FactBox"
         iStream: InStream;
         iiNextLineNo: Integer;
     begin
-        DeleteAll;
+        Rec.DeleteAll;
         TableIDLoc := 0;
         EntryNoLoc := 0;
         RecRefLoc.GetTable(pPurchHeader);
@@ -95,12 +96,12 @@ page 50007 "aWF Puchase Comments FactBox"
                                         while not iStream.EOS do begin
                                             iStream.Read(NoteText, 80);
                                             //MESSAGE('%1',NoteText);
-                                            Init;
-                                            "Line No." := iiNextLineNo;
-                                            Date := DT2Date(lRecordLink.Created);
-                                            Text := NoteText;
-                                            "Workflow Code" := aWFTodo."No.";
-                                            Insert;
+                                            Rec.Init;
+                                            Rec."Line No." := iiNextLineNo;
+                                            Rec.Date := DT2Date(lRecordLink.Created);
+                                            Rec.Text := NoteText;
+                                            Rec."Workflow Code" := aWFTodo."No.";
+                                            Rec.Insert;
                                             iiNextLineNo += 10000;
                                         end;
                                     until lRecordLink.Next = 0;
@@ -123,4 +124,6 @@ page 50007 "aWF Puchase Comments FactBox"
         gPurchHeader := pPurchHeader;
     end;
 }
+
+#pragma implicitwith restore
 

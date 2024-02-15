@@ -35,9 +35,10 @@ tableextension 67420 "HISExtAdvancePlanningEntry" extends "KVSADVAdvance Plannin
             Caption = 'Customer Reference No.';
             DataClassification = ToBeClassified;
             Description = 'HIS126.DAKO';
-            TableRelation = IF ("Source Type" = CONST(Job)) "HISCustomer Reference"."Customer Reference No." WHERE("Job No." = FIELD("Source No."),
-                                                                                                               Treated = CONST(false));
-            ValidateTableRelation = false;
+            // ToDo : Advance Plan Source Type
+            // TableRelation = IF ("Source Type" = CONST(Job)) "HISCustomer Reference"."Customer Reference No." WHERE("Job No." = FIELD("Source No."),
+            //                                                                                                    Treated = CONST(false));
+            // ValidateTableRelation = false;
 
             trigger OnLookup()
             var
@@ -58,16 +59,17 @@ tableextension 67420 "HISExtAdvancePlanningEntry" extends "KVSADVAdvance Plannin
                 end;
             end;
         }
-        field(50004; "Remaining Amount"; Decimal)
-        {
-            CalcFormula = Sum("Detailed Cust. Ledg. Entry"."KVSADVNet Amount (LCY)" WHERE("Document Type" = CONST(Invoice),
-                                                                                     "Document No." = FIELD("Advance Invoice No."),
-                                                                                     "Adv. Source No." = FIELD("Source No.")));
-            Caption = 'Remaining Amunt (net) Sales';
-            Description = 'HIS146.DAKO';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+        // ToDo : Advance Plan Source Type
+        // field(50004; "Remaining Amount"; Decimal)
+        // {
+        //     CalcFormula = Sum("Detailed Cust. Ledg. Entry"."KVSADVNet Amount (LCY)" WHERE("Document Type" = CONST(Invoice),
+        //                                                                              "Document No." = FIELD("Advance Invoice No."),
+        //                                                                              "Adv. Source No." = FIELD("Source No.")));
+        //     Caption = 'Remaining Amunt (net) Sales';
+        //     Description = 'HIS146.DAKO';
+        //     Editable = false;
+        //     FieldClass = FlowField;
+        // }
         field(50005; "Advance Credit Memo No."; Code[20])
         {
             Caption = 'Advance Credit Memo No.';
@@ -83,17 +85,18 @@ tableextension 67420 "HISExtAdvancePlanningEntry" extends "KVSADVAdvance Plannin
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50007; "Purchase Remaining Amount"; Decimal)
-        {
+        // ToDo : Advance Plan Source Type
+        // field(50007; "Purchase Remaining Amount"; Decimal)
+        // {
 
-            Caption = 'Remaining Amunt (net) Purch.';
-            Description = 'HIS.DAKO';
-            Editable = false;
-            FieldClass = FlowField;
-            CalcFormula = Sum("Detailed Vendor Ledg. Entry"."KVSADVNet Amount (LCY)" WHERE("Document Type" = CONST(Invoice),
-                                                                                      "Document No." = FIELD("Advance Invoice No."),
-                                                                                      "Adv. Source No." = FIELD("Source No.")));
-        }
+        //     Caption = 'Remaining Amunt (net) Purch.';
+        //     Description = 'HIS.DAKO';
+        //     Editable = false;
+        //     FieldClass = FlowField;
+        //     CalcFormula = Sum("Detailed Vendor Ledg. Entry"."KVSADVNet Amount (LCY)" WHERE("Document Type" = CONST(Invoice),
+        //                                                                               "Document No." = FIELD("Advance Invoice No."),
+        //                                                                               "Adv. Source No." = FIELD("Source No.")));
+        // }
         field(50010; "Milestone Date"; Date)
         {
             Caption = 'Mailestone Date';
@@ -115,17 +118,18 @@ tableextension 67420 "HISExtAdvancePlanningEntry" extends "KVSADVAdvance Plannin
             Caption = 'Guarantee Statement No.';
             DataClassification = ToBeClassified;
             Description = 'HIS317.DAKO';
-            TableRelation = IF ("Source Type" = CONST(Sales)) "HISGuarantee Statement" WHERE(Type = CONST(Customer),
-                                                                                         "Cust. Vend. No." = FIELD("Source Account No."),
-                                                                                         "Job No." = FIELD("Job No."))
-            ELSE
-            IF ("Source Type" = CONST(Purchase)) "Guarantee Statement" WHERE(Type = CONST(Vendor),
-                                                                                                                                                              "Cust. Vend. No." = FIELD("Source Account No."),
-                                                                                                                                                              "Job No." = FIELD("Job No."))
-            ELSE
-            IF ("Source Type" = CONST(Job)) "Guarantee Statement" WHERE(Type = CONST(Customer),
-                                                                                                                                                                                                                              "Cust. Vend. No." = FIELD("Source Account No."),
-                                                                                                                                                                                                                              "Job No." = FIELD("Job No."));
+            // ToDo : Advance Plan Source Type
+            // TableRelation = IF ("Source Type" = CONST(Sales)) "HISGuarantee Statement" WHERE(Type = CONST(Customer),
+            //                                                                              "Cust. Vend. No." = FIELD("Source Account No."),
+            //                                                                              "Job No." = FIELD("Job No."))
+            // ELSE
+            // IF ("Source Type" = CONST(Purchase)) "Guarantee Statement" WHERE(Type = CONST(Vendor),
+            //                                                                                                                                                   "Cust. Vend. No." = FIELD("Source Account No."),
+            //                                                                                                                                                   "Job No." = FIELD("Job No."))
+            // ELSE
+            // IF ("Source Type" = CONST(Job)) "Guarantee Statement" WHERE(Type = CONST(Customer),
+            //                                                                                                                                                                                                                   "Cust. Vend. No." = FIELD("Source Account No."),
+            //                                                                                                                                                                                                                   "Job No." = FIELD("Job No."));
         }
         field(50021; "Guarantee Statement Status"; Option)
         {

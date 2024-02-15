@@ -35,7 +35,7 @@ tableextension 50161 HIStableextension50161 extends "KVSPSAG/L Integration Code"
                 // STOP KVS001.stw
             end;
         }
-        field(50601; "HISEvaluation after Cl. Invoice"; Boolean)
+        field(50601; "HISEvaluationafterClInvoice"; Boolean)
         {
             Caption = 'Evaluation after Closing Invoice';
             DataClassification = CustomerContent;

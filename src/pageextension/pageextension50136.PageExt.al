@@ -18,12 +18,12 @@ pageextension 50136 HISpageextension50136 extends "Inventory Posting Setup"
                 Visible = PostInvAdjmtAccountsVisible;
                 ApplicationArea = All;
             }
-            field("HISAccNo Change f. Semifin. Goods"; Rec."HISAccNo Change f. Semifin. Goods")
+            field("HISAccNoChangefSemifinGoods"; Rec."HISAccNoChangefSemifinGoods")
             {
                 Visible = PostInvAdjmtAccountsVisible;
                 ApplicationArea = All;
             }
-            field("HISAccNo Change f. Finished Goods"; Rec."HISAccNo Change f. Finished Goods")
+            field("HISAccNoChangefFinishedGoods"; Rec."HISAccNoChangefFinishedGoods")
             {
                 Visible = PostInvAdjmtAccountsVisible;
                 ApplicationArea = All;

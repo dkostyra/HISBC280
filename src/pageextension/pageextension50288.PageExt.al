@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 pageextension 50288 HISpageextension50288 extends "CRK Account"
 {
+    // ToDo : Check if Object still needed 
     // #1..15
     // 
     // ---------------------------------------------------------------
@@ -639,12 +640,12 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
         JobTaskVisible: Boolean;
         JobTaskEditable: Boolean;
         _ECMGlobal_: Boolean;
-        GeneralLib: Codeunit "HISECM Management";
+        //GeneralLib: Codeunit "ECM Management";
 
         FilePlanActive: Boolean;
 
         QueryActive: Boolean;
-        ECMBridge: Codeunit HISECMBridge;
+    //ECMBridge: Codeunit ECMBridge;
 
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".

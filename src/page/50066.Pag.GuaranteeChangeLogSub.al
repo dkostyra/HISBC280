@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50066 "HISGuarantee ChangeLog Sub"
 {
     // ---------------------------------------------------------------
@@ -20,23 +21,23 @@ page 50066 "HISGuarantee ChangeLog Sub"
         {
             repeater(Group)
             {
-                field("Date and Time"; "Date and Time") { }
-                field("User ID"; "User ID") { }
-                field("Field Caption"; "Field Caption") { }
-                field("Type of Change"; "Type of Change") { }
-                field("Old Value"; "Old Value")
+                field("Date and Time"; Rec."Date and Time") { }
+                field("User ID"; Rec."User ID") { }
+                field("Field Caption"; Rec."Field Caption") { }
+                field("Type of Change"; Rec."Type of Change") { }
+                field("Old Value"; Rec."Old Value")
                 {
                     Visible = false;
                 }
-                field("Old Value Local"; GetLocalOldValue)
+                field("Old Value Local"; Rec.GetLocalOldValue)
                 {
                     Caption = 'Old Value (Local)';
                 }
-                field("New Value"; "New Value")
+                field("New Value"; Rec."New Value")
                 {
                     Visible = false;
                 }
-                field("New Value Local"; GetLocalNewValue)
+                field("New Value Local"; Rec.GetLocalNewValue)
                 {
                     Caption = 'New Value (Local)';
                 }
@@ -48,4 +49,6 @@ page 50066 "HISGuarantee ChangeLog Sub"
     {
     }
 }
+
+#pragma implicitwith restore
 

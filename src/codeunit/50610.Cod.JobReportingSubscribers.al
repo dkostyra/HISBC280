@@ -24,35 +24,33 @@ codeunit 50610 "HISJob Reporting Subscribers"
         ItemLoc: Record Item;
         ResourceLoc: Record Resource;
     begin
-        with Rec do begin
-            if "No." = '' then begin
-                exit;
-            end;
+        if Rec."No." = '' then begin
+            exit;
+        end;
 
-            case Type of
-                Type::"G/L Account":
-                    begin
-                        GLAccountLoc.Get("No.");
-                        "HISEffort Type Code" := GLAccountLoc."HISEffort Type Code";
-                    end;
-                Type::"Group (Resource)":
-                    begin
-                        ResourceGroupLoc.Get("No.");
-                        "HISEffort Type Code" := ResourceGroupLoc."HISEffort Type Code";
-                    end;
-                Type::Item:
-                    begin
-                        ItemLoc.Get("No.");
-                        "HISEffort Type Code" := ItemLoc."HISEffort Type Code";
-                    end;
-                Type::Resource:
-                    begin
-                        ResourceLoc.Get("No.");
-                        "HISEffort Type Code" := ResourceLoc."HISEffort Type Code";
-                    end;
-                else
-                    FieldError(Type);
-            end;
+        case Rec.Type of
+            Rec.Type::"G/L Account":
+                begin
+                    GLAccountLoc.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := GLAccountLoc."HISEffort Type Code";
+                end;
+            Rec.Type::"Group (Resource)":
+                begin
+                    ResourceGroupLoc.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := ResourceGroupLoc."HISEffort Type Code";
+                end;
+            Rec.Type::Item:
+                begin
+                    ItemLoc.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := ItemLoc."HISEffort Type Code";
+                end;
+            Rec.Type::Resource:
+                begin
+                    ResourceLoc.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := ResourceLoc."HISEffort Type Code";
+                end;
+            else
+                Rec.FieldError(Rec.Type);
         end;
     end;
 
@@ -64,35 +62,33 @@ codeunit 50610 "HISJob Reporting Subscribers"
         ItemLoc: Record Item;
         ResourceLoc: Record Resource;
     begin
-        with Rec do begin
-            if "No." = '' then begin
-                exit;
-            end;
+        if Rec."No." = '' then begin
+            exit;
+        end;
 
-            case Type of
-                Type::"G/L Account":
-                    begin
-                        GLAccountLoc.Get("No.");
-                        "HISEffort Type Code" := GLAccountLoc."HISEffort Type Code";
-                    end;
-                Type::"Group (Resource)":
-                    begin
-                        ResourceGroupLoc.Get("No.");
-                        "HISEffort Type Code" := ResourceGroupLoc."HISEffort Type Code";
-                    end;
-                Type::Item:
-                    begin
-                        ItemLoc.Get("No.");
-                        "HISEffort Type Code" := ItemLoc."HISEffort Type Code";
-                    end;
-                Type::Resource:
-                    begin
-                        ResourceLoc.Get("No.");
-                        "HISEffort Type Code" := ResourceLoc."HISEffort Type Code";
-                    end;
-                else
-                    FieldError(Type);
-            end;
+        case Rec.Type of
+            Rec.Type::"G/L Account":
+                begin
+                    GLAccountLoc.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := GLAccountLoc."HISEffort Type Code";
+                end;
+            Rec.Type::"Group (Resource)":
+                begin
+                    ResourceGroupLoc.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := ResourceGroupLoc."HISEffort Type Code";
+                end;
+            Rec.Type::Item:
+                begin
+                    ItemLoc.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := ItemLoc."HISEffort Type Code";
+                end;
+            Rec.Type::Resource:
+                begin
+                    ResourceLoc.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := ResourceLoc."HISEffort Type Code";
+                end;
+            else
+                Rec.FieldError(Rec.Type);
         end;
     end;
 
@@ -101,15 +97,13 @@ codeunit 50610 "HISJob Reporting Subscribers"
     var
         WorkPackageLoc: Record "KVSPSAWork Package";
     begin
-        with Rec do begin
-            if ("No." = '') or
-               (Type <> Type::"Work Package")
-            then begin
-                exit;
-            end;
-            WorkPackageLoc.Get("No.");
-            "HISEffort Range Code" := WorkPackageLoc."HISEffort Range Code";
+        if (Rec."No." = '') or
+   (Rec.Type <> Rec.Type::"Work Package")
+then begin
+            exit;
         end;
+        WorkPackageLoc.Get(Rec."No.");
+        Rec."HISEffort Range Code" := WorkPackageLoc."HISEffort Range Code";
     end;
 
     [EventSubscriber(ObjectType::Page, 88, 'OnAfterActionEvent', 'HISJobReporting', false, false)]

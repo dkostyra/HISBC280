@@ -397,7 +397,7 @@ codeunit 50501 "HISAddition Mgt."
     begin
         CalculateFields(
           JobForecastLineVar."Job No.", ExtJobForecastLineLoc.GetGenProductPostingGrp(JobForecastLineVar), JobForecastLineVar."Starting Date", JobForecastLineVar."Total EAC", 0,
-          JobForecastLineVar."HISFC Overhead Level 1 (LCY)", JobForecastLineVar."HISFC Overhead Level 2 (LCY)", JobForecastLineVar."HISFC Total Cost with Oh. (LCY)",
+          JobForecastLineVar."HISFC Overhead Level 1 (LCY)", JobForecastLineVar."HISFC Overhead Level 2 (LCY)", JobForecastLineVar."HISFCTotalCostwithOh(LCY)",
           JobForecastLineVar."HISFC Sales Overhead (LCY)", JobForecastLineVar."HISFC Administration Oh. (LCY)", JobForecastLineVar."HISFC Risk Overhead (LCY)", JobForecastLineVar."HISFC Interest Overhead (LCY)");
     end;
 

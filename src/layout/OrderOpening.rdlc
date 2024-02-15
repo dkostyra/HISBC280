@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -11,135 +11,6 @@
       <rd:DataSourceID>1a1b17be-1bd4-48b4-a4ef-2d2ab723bd28</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="No_Job">
-          <DataField>No_Job</DataField>
-        </Field>
-        <Field Name="Description_Job">
-          <DataField>Description_Job</DataField>
-        </Field>
-        <Field Name="Description2_Job">
-          <DataField>Description2_Job</DataField>
-        </Field>
-        <Field Name="StartingDate_Job">
-          <DataField>StartingDate_Job</DataField>
-        </Field>
-        <Field Name="EndingDate_Job">
-          <DataField>EndingDate_Job</DataField>
-        </Field>
-        <Field Name="ResponsibleName_Job">
-          <DataField>ResponsibleName_Job</DataField>
-        </Field>
-        <Field Name="Responsible2Name_Job">
-          <DataField>Responsible2Name_Job</DataField>
-        </Field>
-        <Field Name="PaymentTermsCode_Job">
-          <DataField>PaymentTermsCode_Job</DataField>
-        </Field>
-        <Field Name="IndividualField1Caption_Job">
-          <DataField>IndividualField1Caption_Job</DataField>
-        </Field>
-        <Field Name="IndividualField1Value_Job">
-          <DataField>IndividualField1Value_Job</DataField>
-        </Field>
-        <Field Name="IndividualField2Caption_Job">
-          <DataField>IndividualField2Caption_Job</DataField>
-        </Field>
-        <Field Name="IndividualField2Value_Job">
-          <DataField>IndividualField2Value_Job</DataField>
-        </Field>
-        <Field Name="IndividualField3Caption_Job">
-          <DataField>IndividualField3Caption_Job</DataField>
-        </Field>
-        <Field Name="IndividualField3Value_Job">
-          <DataField>IndividualField3Value_Job</DataField>
-        </Field>
-        <Field Name="IndividualField4Caption_Job">
-          <DataField>IndividualField4Caption_Job</DataField>
-        </Field>
-        <Field Name="IndividualField4Value_Job">
-          <DataField>IndividualField4Value_Job</DataField>
-        </Field>
-        <Field Name="IndividualField5Caption_Job">
-          <DataField>IndividualField5Caption_Job</DataField>
-        </Field>
-        <Field Name="IndividualField5Value_Job">
-          <DataField>IndividualField5Value_Job</DataField>
-        </Field>
-        <Field Name="IndividualField6Caption_Job">
-          <DataField>IndividualField6Caption_Job</DataField>
-        </Field>
-        <Field Name="IndividualField6Value_Job">
-          <DataField>IndividualField6Value_Job</DataField>
-        </Field>
-        <Field Name="SellToContact_Job">
-          <DataField>SellToContact_Job</DataField>
-        </Field>
-        <Field Name="SellToAddr1">
-          <DataField>SellToAddr1</DataField>
-        </Field>
-        <Field Name="SellToAddr2">
-          <DataField>SellToAddr2</DataField>
-        </Field>
-        <Field Name="SellToAddr3">
-          <DataField>SellToAddr3</DataField>
-        </Field>
-        <Field Name="SellToAddr4">
-          <DataField>SellToAddr4</DataField>
-        </Field>
-        <Field Name="PlaceOfPerformance">
-          <DataField>PlaceOfPerformance</DataField>
-        </Field>
-        <Field Name="JobNo_PSPSLine">
-          <DataField>JobNo_PSPSLine</DataField>
-        </Field>
-        <Field Name="Version_PSPSLine">
-          <DataField>Version_PSPSLine</DataField>
-        </Field>
-        <Field Name="Type_PSPLine">
-          <DataField>Type_PSPLine</DataField>
-        </Field>
-        <Field Name="No_PSPLine">
-          <DataField>No_PSPLine</DataField>
-        </Field>
-        <Field Name="TotalCostLCY_PSPLine">
-          <DataField>TotalCostLCY_PSPLine</DataField>
-        </Field>
-        <Field Name="TotalCostLCY_PSPLineFormat">
-          <DataField>TotalCostLCY_PSPLineFormat</DataField>
-        </Field>
-        <Field Name="TotalPriceLCY_PSPLine">
-          <DataField>TotalPriceLCY_PSPLine</DataField>
-        </Field>
-        <Field Name="TotalPriceLCY_PSPLineFormat">
-          <DataField>TotalPriceLCY_PSPLineFormat</DataField>
-        </Field>
-        <Field Name="BudgetTotalCostWOh_PSPLine">
-          <DataField>BudgetTotalCostWOh_PSPLine</DataField>
-        </Field>
-        <Field Name="BudgetTotalCostWOh_PSPLineFormat">
-          <DataField>BudgetTotalCostWOh_PSPLineFormat</DataField>
-        </Field>
-        <Field Name="WorkPackageDescription_PSPLine">
-          <DataField>WorkPackageDescription_PSPLine</DataField>
-        </Field>
-        <Field Name="Picture_CompanyInfo">
-          <DataField>Picture_CompanyInfo</DataField>
-        </Field>
-      </Fields>
-      <rd:DataSetInfo>
-        <rd:DataSetName>DataSet</rd:DataSetName>
-        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
-        <rd:TableName>Result</rd:TableName>
-      </rd:DataSetInfo>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -4083,4 +3954,128 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="No_Job">
+          <DataField>No_Job</DataField>
+        </Field>
+        <Field Name="Description_Job">
+          <DataField>Description_Job</DataField>
+        </Field>
+        <Field Name="Description2_Job">
+          <DataField>Description2_Job</DataField>
+        </Field>
+        <Field Name="StartingDate_Job">
+          <DataField>StartingDate_Job</DataField>
+        </Field>
+        <Field Name="EndingDate_Job">
+          <DataField>EndingDate_Job</DataField>
+        </Field>
+        <Field Name="ResponsibleName_Job">
+          <DataField>ResponsibleName_Job</DataField>
+        </Field>
+        <Field Name="Responsible2Name_Job">
+          <DataField>Responsible2Name_Job</DataField>
+        </Field>
+        <Field Name="PaymentTermsCode_Job">
+          <DataField>PaymentTermsCode_Job</DataField>
+        </Field>
+        <Field Name="IndividualField1Caption_Job">
+          <DataField>IndividualField1Caption_Job</DataField>
+        </Field>
+        <Field Name="IndividualField1Value_Job">
+          <DataField>IndividualField1Value_Job</DataField>
+        </Field>
+        <Field Name="IndividualField2Caption_Job">
+          <DataField>IndividualField2Caption_Job</DataField>
+        </Field>
+        <Field Name="IndividualField2Value_Job">
+          <DataField>IndividualField2Value_Job</DataField>
+        </Field>
+        <Field Name="IndividualField3Caption_Job">
+          <DataField>IndividualField3Caption_Job</DataField>
+        </Field>
+        <Field Name="IndividualField3Value_Job">
+          <DataField>IndividualField3Value_Job</DataField>
+        </Field>
+        <Field Name="IndividualField4Caption_Job">
+          <DataField>IndividualField4Caption_Job</DataField>
+        </Field>
+        <Field Name="IndividualField4Value_Job">
+          <DataField>IndividualField4Value_Job</DataField>
+        </Field>
+        <Field Name="IndividualField5Caption_Job">
+          <DataField>IndividualField5Caption_Job</DataField>
+        </Field>
+        <Field Name="IndividualField5Value_Job">
+          <DataField>IndividualField5Value_Job</DataField>
+        </Field>
+        <Field Name="IndividualField6Caption_Job">
+          <DataField>IndividualField6Caption_Job</DataField>
+        </Field>
+        <Field Name="IndividualField6Value_Job">
+          <DataField>IndividualField6Value_Job</DataField>
+        </Field>
+        <Field Name="SellToContact_Job">
+          <DataField>SellToContact_Job</DataField>
+        </Field>
+        <Field Name="SellToAddr1">
+          <DataField>SellToAddr1</DataField>
+        </Field>
+        <Field Name="SellToAddr2">
+          <DataField>SellToAddr2</DataField>
+        </Field>
+        <Field Name="SellToAddr3">
+          <DataField>SellToAddr3</DataField>
+        </Field>
+        <Field Name="SellToAddr4">
+          <DataField>SellToAddr4</DataField>
+        </Field>
+        <Field Name="PlaceOfPerformance">
+          <DataField>PlaceOfPerformance</DataField>
+        </Field>
+        <Field Name="JobNo_PSPSLine">
+          <DataField>JobNo_PSPSLine</DataField>
+        </Field>
+        <Field Name="Version_PSPSLine">
+          <DataField>Version_PSPSLine</DataField>
+        </Field>
+        <Field Name="Type_PSPLine">
+          <DataField>Type_PSPLine</DataField>
+        </Field>
+        <Field Name="No_PSPLine">
+          <DataField>No_PSPLine</DataField>
+        </Field>
+        <Field Name="TotalCostLCY_PSPLine">
+          <DataField>TotalCostLCY_PSPLine</DataField>
+        </Field>
+        <Field Name="TotalCostLCY_PSPLineFormat">
+          <DataField>TotalCostLCY_PSPLineFormat</DataField>
+        </Field>
+        <Field Name="TotalPriceLCY_PSPLine">
+          <DataField>TotalPriceLCY_PSPLine</DataField>
+        </Field>
+        <Field Name="TotalPriceLCY_PSPLineFormat">
+          <DataField>TotalPriceLCY_PSPLineFormat</DataField>
+        </Field>
+        <Field Name="BudgetTotalCostWOh_PSPLine">
+          <DataField>BudgetTotalCostWOh_PSPLine</DataField>
+        </Field>
+        <Field Name="BudgetTotalCostWOh_PSPLineFormat">
+          <DataField>BudgetTotalCostWOh_PSPLineFormat</DataField>
+        </Field>
+        <Field Name="WorkPackageDescription_PSPLine">
+          <DataField>WorkPackageDescription_PSPLine</DataField>
+        </Field>
+        <Field Name="Picture_CompanyInfo">
+          <DataField>Picture_CompanyInfo</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

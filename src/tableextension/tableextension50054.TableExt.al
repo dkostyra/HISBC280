@@ -25,7 +25,7 @@ tableextension 50054 HIStableextension50054 extends "Inventory Setup"
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
-        field(50001; "HISLocation Filter Shelf Update"; Text[30])
+        field(50001; "HISLocationFilterShelfUpdate"; Text[30])
         {
             Caption = 'Location Filter Shelf Update';
             DataClassification = CustomerContent;
@@ -43,7 +43,7 @@ tableextension 50054 HIStableextension50054 extends "Inventory Setup"
             DataClassification = ToBeClassified;
             Description = 'HIS.DAKO';
         }
-        field(50004; "HISPost Inv. Adjmt. with Changes"; Boolean)
+        field(50004; "HISPostInvAdjmtwithChanges"; Boolean)
         {
             Caption = 'Post Inv. Adjmt. with Changes';
             DataClassification = CustomerContent;

@@ -120,7 +120,7 @@ tableextension 50018 HIStableextension50018 extends "Gen. Journal Line"
                 // STOP KVS001.stw
             end;
         }
-        field(50100; "HISRemaining Pmt. Disc. Possible"; Decimal)
+        field(50100; "HISRemainingPmt Disc. Possible"; Decimal)
         {
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;

@@ -21,7 +21,7 @@ pageextension 50204 HISpageextension50204 extends "KVSPSAPSP-Line FactBox 3"
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Administration Oh. (LCY)"; Rec."HISUsgAdministration Oh (LCY)")
+            field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministration Oh (LCY)")
             {
                 Description = 'KVS New';
             }
@@ -33,11 +33,11 @@ pageextension 50204 HISpageextension50204 extends "KVSPSAPSP-Line FactBox 3"
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Interest Overhead (LCY)"; Rec."HISUsgInterest Overhead (LCY)")
+            field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Total Cost with Oh. (LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
+            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
                 Description = 'KVS New';
             }

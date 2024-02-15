@@ -35,27 +35,27 @@ pageextension 50636 HISpageextension50636 extends "CDC Document Capture Setup"
             }
         }
     }
-    actions
-    {
-        addafter(ImportClientAddIns)
-        {
-            action(HISImportMultilineExample)
-            {
-                Caption = 'Import Examples for multiline recognition';
-                Description = 'KVS New';
-                Image = ImportCodes;
+    // actions
+    // {
+    //     addafter(ImportClientAddIns)
+    //     {
+    //         action(HISImportMultilineExample)
+    //         {
+    //             Caption = 'Import Examples for multiline recognition';
+    //             Description = 'KVS New';
+    //             Image = ImportCodes;
 
-                trigger OnAction()
-                var
-                    KDCMultilineRecognitionLibLoc: Codeunit "KDC Multiline Recognition Lib";
-                begin
-                    // START KVS001.stw
-                    KDCMultilineRecognitionLibLoc.ImportWizardExamplesForDCSetup(Rec);
-                    // STOP KVS001.stw
-                end;
-            }
-        }
-    }
+    //             trigger OnAction()
+    //             var
+    //                 KDCMultilineRecognitionLibLoc: Codeunit "KDC Multiline Recognition Lib";
+    //             begin
+    //                 // START KVS001.stw
+    //                 KDCMultilineRecognitionLibLoc.ImportWizardExamplesForDCSetup(Rec);
+    //                 // STOP KVS001.stw
+    //             end;
+    //         }
+    //     }
+    // }
 }
 
 #pragma implicitwith restore

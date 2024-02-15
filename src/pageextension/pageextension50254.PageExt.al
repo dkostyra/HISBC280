@@ -31,7 +31,7 @@ pageextension 50254 HISpageextension50254 extends "kvsPSA PSP-Line (Activity)"
         }
         addafter(Description)
         {
-            field("HISOutline Agreement Performance"; rec.HISOutlineAgreementPerformance)
+            field("HISOutlineAgreementPerform"; rec.HISOutlineAgreementPerformance)
             {
                 Description = 'KVS New';
                 Visible = false;
@@ -131,7 +131,7 @@ pageextension 50254 HISpageextension50254 extends "kvsPSA PSP-Line (Activity)"
             {
                 Description = 'KVS New';
             }
-            field("HISFC Total Cost with Oh. (LCY)"; Rec."HISFCTotal Cost with Oh. (LCY)")
+            field("HISFCTotalCostwithOh(LCY)"; Rec."HISFCTotal Cost with Oh. (LCY)")
             {
                 Description = 'KVS New';
             }
@@ -171,7 +171,7 @@ pageextension 50254 HISpageextension50254 extends "kvsPSA PSP-Line (Activity)"
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Administration Oh. (LCY)"; Rec."HISUsgAdministration Oh (LCY)")
+            field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministration Oh (LCY)")
             {
                 Description = 'KVS New';
             }
@@ -183,11 +183,11 @@ pageextension 50254 HISpageextension50254 extends "kvsPSA PSP-Line (Activity)"
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Interest Overhead (LCY)"; Rec."HISUsgInterest Overhead (LCY)")
+            field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Total Cost with Oh. (LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
+            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
                 Description = 'KVS New';
             }

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 codeunit 50013 "HISDC Find Work Package"
 {
     // HIS Ticket#200046881
@@ -26,7 +27,7 @@ codeunit 50013 "HISDC Find Work Package"
 
         if Rec."Value (Text)" <> '' then begin
             Rec."Value (Text)" := GetToDo(Rec."Value (Text)", Document."Source Record Name");
-            Rec."Is Valid" := "Value (Text)" <> '';
+            Rec."Is Valid" := Rec."Value (Text)" <> '';
             Rec.Modify;
             if Rec."Is Valid" then
                 Comment.Add(Document, Field, 0, Comment.Area::Capture, Comment."Comment Type"::Information, StrSubstNo(Text001, Rec."Value (Text)"))
@@ -60,4 +61,6 @@ codeunit 50013 "HISDC Find Work Package"
         end;
     end;
 }
+
+#pragma implicitwith restore
 

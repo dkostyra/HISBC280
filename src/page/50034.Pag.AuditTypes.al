@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50034 "HISAudit Types"
 {
     // ---------------------------------------------------------------
@@ -18,40 +19,40 @@ page 50034 "HISAudit Types"
         {
             repeater(Group)
             {
-                field("Code"; Code) { }
-                field(Description; Description) { }
-                field(Type; Type) { }
-                field("Area"; Area) { }
-                field("Document Type"; "Document Type") { }
-                field("Document No. Filter"; "Document No. Filter") { }
-                field("Every Document"; "Every Document") { }
-                field("Job Status"; "Job Status") { }
-                field("Job Date Reference"; "Job Date Reference") { }
-                field("Job No. Filter"; "Job No. Filter") { }
-                field("Timespan after Job finished"; "Timespan after Job finished")
+                field("Code"; Rec.Code) { }
+                field(Description; Rec.Description) { }
+                field(Type; Rec.Type) { }
+                field("Area"; Rec."Area") { }
+                field("Document Type"; Rec."Document Type") { }
+                field("Document No. Filter"; Rec."Document No. Filter") { }
+                field("Every Document"; Rec."Every Document") { }
+                field("Job Status"; Rec."Job Status") { }
+                field("Job Date Reference"; Rec."Job Date Reference") { }
+                field("Job No. Filter"; Rec."Job No. Filter") { }
+                field("Timespan after Job finished"; Rec."Timespan after Job finished")
                 {
                     Caption = 'Timespan';
                 }
-                field("Profile Questionnaire Code"; "Profile Questionnaire Code")
+                field("Profile Questionnaire Code"; Rec."Profile Questionnaire Code")
                 {
 
                     trigger OnValidate()
                     begin
-                        if "Profile Questionnaire Code" <> '' then
-                            TestField(Type, Type::Contact);
+                        if Rec."Profile Questionnaire Code" <> '' then
+                            Rec.TestField(Type, Rec.Type::Contact);
                     end;
                 }
-                field("Job Contacts"; "Job Contacts") { }
-                field(Mandatory; Mandatory) { }
-                field(Optional; Optional) { }
-                field("Relevant to Assessment"; "Relevant to Assessment") { }
-                field(Standard; Standard) { }
-                field("No. of Audit Codes"; "No. of Audit Codes") { }
-                field("No. of Sequences"; "No. of Sequences") { }
-                field("No. of Audts"; "No. of Audts") { }
-                field("Mail Recipient"; "Mail Recipient") { }
-                field("Job Queue Processing"; "Job Queue Processing") { }
-                field("Job Audit"; "Job Audit")
+                field("Job Contacts"; Rec."Job Contacts") { }
+                field(Mandatory; Rec.Mandatory) { }
+                field(Optional; Rec.Optional) { }
+                field("Relevant to Assessment"; Rec."Relevant to Assessment") { }
+                field(Standard; Rec.Standard) { }
+                field("No. of Audit Codes"; Rec."No. of Audit Codes") { }
+                field("No. of Sequences"; Rec."No. of Sequences") { }
+                field("No. of Audts"; Rec."No. of Audts") { }
+                field("Mail Recipient"; Rec."Mail Recipient") { }
+                field("Job Queue Processing"; Rec."Job Queue Processing") { }
+                field("Job Audit"; Rec."Job Audit")
                 {
                     Visible = false;
                 }
@@ -118,7 +119,7 @@ page 50034 "HISAudit Types"
                 var
                     pAuditToDo: Page "HISAudit To-Dos";
                 begin
-                    pAuditToDo.SetAuditType(Code);
+                    pAuditToDo.SetAuditType(Rec.Code);
                     pAuditToDo.RunModal;
                 end;
             }
@@ -127,8 +128,10 @@ page 50034 "HISAudit Types"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        "Relevant to Assessment" := true;
-        "Job Status" := "Job Status"::"not available";
+        Rec."Relevant to Assessment" := true;
+        Rec."Job Status" := Rec."Job Status"::"not available";
     end;
 }
+
+#pragma implicitwith restore
 

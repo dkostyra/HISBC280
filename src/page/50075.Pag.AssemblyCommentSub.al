@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50075 "HISAssembly Comment Sub"
 {
     AutoSplitKey = true;
@@ -12,19 +13,19 @@ page 50075 "HISAssembly Comment Sub"
         {
             repeater(Group)
             {
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     Visible = false;
                 }
-                field("Date"; Date)
+                field("Date"; Rec.Date)
                 {
                     Visible = false;
                 }
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     Visible = false;
                 }
-                field(Comment; Comment) { }
+                field(Comment; Rec.Comment) { }
             }
         }
     }
@@ -35,7 +36,9 @@ page 50075 "HISAssembly Comment Sub"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        SetupNewLine;
+        Rec.SetupNewLine;
     end;
 }
+
+#pragma implicitwith restore
 

@@ -149,7 +149,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
         }
         addafter("Pmt. Discount Date")
         {
-            field("HISRemaining Pmt. Disc. Possible"; Rec.HISRemainingPmtDiscPossible)
+            field("HISRemainingPmt Disc. Possible"; Rec.HISRemainingPmtDiscPossible)
             {
                 ApplicationArea = All;
                 Description = 'HIS New';
@@ -239,7 +239,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISShip-to Customer Address Code"; Rec."HISShip-toCustomerAddress Code")
+            field("HISShiptoCustomerAddressCode"; Rec."HISShip-toCustomerAddress Code")
             {
                 ApplicationArea = All;
                 Description = 'HIS New';

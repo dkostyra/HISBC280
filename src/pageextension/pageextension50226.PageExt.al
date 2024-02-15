@@ -27,11 +27,11 @@ pageextension 50226 HISpageextension50226 extends "KVSPSABudget Line To-Do Card"
                 field("HISBudget Total Cost w. Oh. (LCY)"; Rec."HISBudgetTotalCost w Oh (LCY)") { }
                 field("HISUsg. Overhead Level 1 (LCY)"; Rec."HISUsg. Overhead Level 1 (LCY)") { }
                 field("HISUsg. Overhead Level 2 (LCY)"; Rec."HISUsg. Overhead Level 2 (LCY)") { }
-                field("HISUsg. Administration Oh. (LCY)"; Rec."HISUsgAdministration Oh (LCY)") { }
+                field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministration Oh (LCY)") { }
                 field("HISUsg. Sales Overhead (LCY)"; Rec."HISUsg. Sales Overhead (LCY)") { }
                 field("HISUsg. Risk Overhead (LCY)"; Rec."HISUsg. Risk Overhead (LCY)") { }
-                field("HISUsg. Interest Overhead (LCY)"; Rec."HISUsgInterest Overhead (LCY)") { }
-                field("HISUsg. Total Cost with Oh. (LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)") { }
+                field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterest Overhead (LCY)") { }
+                field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)") { }
             }
         }
     }

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50031 "HISEquipment Entry List"
 {
     // New Fields "Manufacturer","Model",Manufacturer Serial No."
@@ -14,47 +15,47 @@ page 50031 "HISEquipment Entry List"
         {
             repeater(Group)
             {
-                field(ID; ID)
+                field(ID; Rec.ID)
                 {
                     Visible = false;
                 }
-                field("Entry No."; "Entry No.") { }
-                field("Entry Type"; "Entry Type") { }
-                field("Entry Date"; "Entry Date") { }
-                field("Date"; Date) { }
-                field("Test Type"; "Test Type") { }
-                field("Test Result"; "Test Result") { }
-                field("Handover to Resource No."; "Handover to Resource No.") { }
-                field("Handover to Resouce Name"; "Handover to Resouce Name") { }
-                field(Open; Open) { }
-                field("Equipment No."; "Equipment No.") { }
-                field("Test Description"; "Test Description") { }
-                field("Test Comment"; "Test Comment") { }
-                field("User ID"; "User ID") { }
-                field(Responsible; Responsible) { }
-                field("Responsible Name"; "Responsible Name") { }
-                field("Internal Test"; "Internal Test") { }
-                field("Test Responsibility"; "Test Responsibility") { }
-                field("Test Responsible Name"; "Test Responsible Name") { }
-                field("Promised Test Date"; "Promised Test Date") { }
-                field(Type; Type) { }
-                field("No."; "No.") { }
-                field(Description; Description) { }
-                field("Dimension Code"; "Dimension Code") { }
-                field("Location Code"; "Location Code") { }
-                field("Current Location Code"; "Current Location Code") { }
-                field(Manufacturer; Manufacturer) { }
-                field(Model; Model) { }
-                field("Serial No. Manufacturer"; "Serial No. Manufacturer") { }
-                field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code") { }
-                field("Resource blocked"; "Resource blocked") { }
-                field("Department Code"; "Department Code") { }
-                field("Department Name"; "Department Name") { }
-                field("Supervisor No."; "Supervisor No.") { }
-                field("Supervisor Name"; "Supervisor Name") { }
-                field("Organizationally respons. Code"; "Organizationally respons. Code") { }
-                field("Organizationally respons. Name"; "Organizationally respons. Name") { }
-                field("Blocked Since"; "Blocked Since") { }
+                field("Entry No."; Rec."Entry No.") { }
+                field("Entry Type"; Rec."Entry Type") { }
+                field("Entry Date"; Rec."Entry Date") { }
+                field("Date"; Rec.Date) { }
+                field("Test Type"; Rec."Test Type") { }
+                field("Test Result"; Rec."Test Result") { }
+                field("Handover to Resource No."; Rec."Handover to Resource No.") { }
+                field("Handover to Resouce Name"; Rec."Handover to Resouce Name") { }
+                field(Open; Rec.Open) { }
+                field("Equipment No."; Rec."Equipment No.") { }
+                field("Test Description"; Rec."Test Description") { }
+                field("Test Comment"; Rec."Test Comment") { }
+                field("User ID"; Rec."User ID") { }
+                field(Responsible; Rec.Responsible) { }
+                field("Responsible Name"; Rec."Responsible Name") { }
+                field("Internal Test"; Rec."Internal Test") { }
+                field("Test Responsibility"; Rec."Test Responsibility") { }
+                field("Test Responsible Name"; Rec."Test Responsible Name") { }
+                field("Promised Test Date"; Rec."Promised Test Date") { }
+                field(Type; Rec.Type) { }
+                field("No."; Rec."No.") { }
+                field(Description; Rec.Description) { }
+                field("Dimension Code"; Rec."Dimension Code") { }
+                field("Location Code"; Rec."Location Code") { }
+                field("Current Location Code"; Rec."Current Location Code") { }
+                field(Manufacturer; Rec.Manufacturer) { }
+                field(Model; Rec.Model) { }
+                field("Serial No. Manufacturer"; Rec."Serial No. Manufacturer") { }
+                field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code") { }
+                field("Resource blocked"; Rec."Resource blocked") { }
+                field("Department Code"; Rec."Department Code") { }
+                field("Department Name"; Rec."Department Name") { }
+                field("Supervisor No."; Rec."Supervisor No.") { }
+                field("Supervisor Name"; Rec."Supervisor Name") { }
+                field("Organizationally respons. Code"; Rec."Organizationally respons. Code") { }
+                field("Organizationally respons. Name"; Rec."Organizationally respons. Name") { }
+                field("Blocked Since"; Rec."Blocked Since") { }
             }
         }
     }
@@ -65,8 +66,8 @@ page 50031 "HISEquipment Entry List"
 
     trigger OnAfterGetRecord()
     begin
-        if ("Entry Type" = "Entry Type"::test) and Open then begin
-            if Date <= Today then
+        if (Rec."Entry Type" = Rec."Entry Type"::test) and Rec.Open then begin
+            if Rec.Date <= Today then
                 bAttention := true
             else
                 bAttention := false;
@@ -77,4 +78,6 @@ page 50031 "HISEquipment Entry List"
     var
         bAttention: Boolean;
 }
+
+#pragma implicitwith restore
 

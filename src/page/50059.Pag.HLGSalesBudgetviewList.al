@@ -133,18 +133,18 @@ page 50059 "HISHLG Sales Budget view List"
         C_PSA004: Label 'Transaction break';
         C_PSA005: Label 'PSP-Line Status is quote.';
 
-    local procedure ShowResListWithSkill()
-    var
-        FormResListbySkill: Page "KVSPSARes.-List by Skill";
-    begin
-        FormResListbySkill.SetPSAJobPSPLineData(
-          Rec.GetRangeMin("Job No."),
-          Rec.GetRangeMin("Job Budget Name"),
-          Rec.GetRangeMin("Version No."),
-          Rec.GetRangeMin("PSP Line No."));
-        FormResListbySkill.RunModal;
-        Clear(FormResListbySkill);
-    end;
+    // local procedure ShowResListWithSkill()
+    // var
+    //     FormResListbySkill: Page "KVSPSARes.-List by Skill";
+    // begin
+    //     FormResListbySkill.SetPSAJobPSPLineData(
+    //       Rec.GetRangeMin("Job No."),
+    //       Rec.GetRangeMin("Job Budget Name"),
+    //       Rec.GetRangeMin("Version No."),
+    //       Rec.GetRangeMin("PSP Line No."));
+    //     FormResListbySkill.RunModal;
+    //     Clear(FormResListbySkill);
+    // end;
 
     local procedure ShowQtyAllocated()
     var
@@ -181,46 +181,46 @@ page 50059 "HISHLG Sales Budget view List"
     end;
 
     local procedure ShowResCapPlan()
-    var
-        ResLoc: Record Resource;
-        ResGroupLoc: Record "Resource Group";
-        CapPlanLoc: Page "KVSPSARes. Capacity Plan";
-        ResNoLoc: Code[20];
-        ValidResLoc: Boolean;
-        PeriodTypeLoc: Option Day,Week,Month,Quarter,Year,"Accounting Period";
+    // var
+    //     ResLoc: Record Resource;
+    //     ResGroupLoc: Record "Resource Group";
+    //     CapPlanLoc: Page "KVSPSARes. Capacity Plan";
+    //     ResNoLoc: Code[20];
+    //     ValidResLoc: Boolean;
+    //     PeriodTypeLoc: Option Day,Week,Month,Quarter,Year,"Accounting Period";
     begin
-        ValidResLoc := false;
+        //     ValidResLoc := false;
 
-        PeriodTypeLoc := PeriodTypeLoc::Week;
+        //     PeriodTypeLoc := PeriodTypeLoc::Week;
 
-        repeat
-            Clear(CapPlanLoc);
-            if Rec."Starting Date" <> 0D then
-                CapPlanLoc.SetDateFilter(Rec."Starting Date", PeriodTypeLoc);
-            CapPlanLoc.LookupMode(true);
-            if not (CapPlanLoc.RunModal = ACTION::LookupOK) then
-                exit;
-            CapPlanLoc.TransferValue(ResNoLoc);
-            if ResLoc.Get(ResNoLoc) then begin
-                ValidResLoc := true;
-                Rec.Validate(Type, Rec.Type::Resource);
-                Rec.Validate("No.", ResLoc."No.");
-            end else
-                if ResGroupLoc.Get(ResNoLoc) then begin
-                    ValidResLoc := true;
-                    Rec.Validate(Type, Rec.Type::"Group (Resource)");
-                    Rec.Validate("No.", ResGroupLoc."No.");
-                end;
-            if not ValidResLoc then
-                Message(C_PSA001);
-        until ValidResLoc;
+        //     repeat
+        //         Clear(CapPlanLoc);
+        //         if Rec."Starting Date" <> 0D then
+        //             CapPlanLoc.SetDateFilter(Rec."Starting Date", PeriodTypeLoc);
+        //         CapPlanLoc.LookupMode(true);
+        //         if not (CapPlanLoc.RunModal = ACTION::LookupOK) then
+        //             exit;
+        //         CapPlanLoc.TransferValue(ResNoLoc);
+        //         if ResLoc.Get(ResNoLoc) then begin
+        //             ValidResLoc := true;
+        //             Rec.Validate(Type, Rec.Type::Resource);
+        //             Rec.Validate("No.", ResLoc."No.");
+        //         end else
+        //             if ResGroupLoc.Get(ResNoLoc) then begin
+        //                 ValidResLoc := true;
+        //                 Rec.Validate(Type, Rec.Type::"Group (Resource)");
+        //                 Rec.Validate("No.", ResGroupLoc."No.");
+        //             end;
+        //         if not ValidResLoc then
+        //             Message(C_PSA001);
+        //     until ValidResLoc;
 
-        if Rec."Line No." <> 0 then
-            if (xRec."No." <> '') and (xRec."No." <> Rec."No.") then
-                if not Confirm(C_PSA003) then
-                    Error(C_PSA004);
+        //     if Rec."Line No." <> 0 then
+        //         if (xRec."No." <> '') and (xRec."No." <> Rec."No.") then
+        //             if not Confirm(C_PSA003) then
+        //                 Error(C_PSA004);
 
-        CurrPage.Update;
+        //     CurrPage.Update;
     end;
 
     local procedure ShowResJob()

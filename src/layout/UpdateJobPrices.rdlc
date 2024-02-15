@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -11,93 +11,6 @@
       <rd:DataSourceID>4ece286c-fe2b-4847-85b0-f9a0f8091361</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="JobNo_Job">
-          <DataField>JobNo_Job</DataField>
-        </Field>
-        <Field Name="EntryNo_JLE">
-          <DataField>EntryNo_JLE</DataField>
-        </Field>
-        <Field Name="PostingDate_JLE">
-          <DataField>PostingDate_JLE</DataField>
-        </Field>
-        <Field Name="DocNo_JLE">
-          <DataField>DocNo_JLE</DataField>
-        </Field>
-        <Field Name="Type_JLE">
-          <DataField>Type_JLE</DataField>
-        </Field>
-        <Field Name="No_JLE">
-          <DataField>No_JLE</DataField>
-        </Field>
-        <Field Name="WorkPackage_JLE">
-          <DataField>WorkPackage_JLE</DataField>
-        </Field>
-        <Field Name="DirectUnitCost_JLE">
-          <DataField>DirectUnitCost_JLE</DataField>
-        </Field>
-        <Field Name="DirectUnitCost_JLEFormat">
-          <DataField>DirectUnitCost_JLEFormat</DataField>
-        </Field>
-        <Field Name="UnitCost_JLE">
-          <DataField>UnitCost_JLE</DataField>
-        </Field>
-        <Field Name="UnitCost_JLEFormat">
-          <DataField>UnitCost_JLEFormat</DataField>
-        </Field>
-        <Field Name="TotalCost_JLE">
-          <DataField>TotalCost_JLE</DataField>
-        </Field>
-        <Field Name="TotalCost_JLEFormat">
-          <DataField>TotalCost_JLEFormat</DataField>
-        </Field>
-        <Field Name="NewDirectUnitCost_JLE">
-          <DataField>NewDirectUnitCost_JLE</DataField>
-        </Field>
-        <Field Name="NewDirectUnitCost_JLEFormat">
-          <DataField>NewDirectUnitCost_JLEFormat</DataField>
-        </Field>
-        <Field Name="NewUnitCost_JLE">
-          <DataField>NewUnitCost_JLE</DataField>
-        </Field>
-        <Field Name="NewUnitCost_JLEFormat">
-          <DataField>NewUnitCost_JLEFormat</DataField>
-        </Field>
-        <Field Name="NewTotalCost_JLE">
-          <DataField>NewTotalCost_JLE</DataField>
-        </Field>
-        <Field Name="NewTotalCost_JLEFormat">
-          <DataField>NewTotalCost_JLEFormat</DataField>
-        </Field>
-        <Field Name="StatusTxt_JLE">
-          <DataField>StatusTxt_JLE</DataField>
-        </Field>
-        <Field Name="PriceChanged_JLE">
-          <DataField>PriceChanged_JLE</DataField>
-        </Field>
-        <Field Name="CompanyName">
-          <DataField>CompanyName</DataField>
-        </Field>
-        <Field Name="JobLedgerEntryFilter">
-          <DataField>JobLedgerEntryFilter</DataField>
-        </Field>
-        <Field Name="PrintNoDocument">
-          <DataField>PrintNoDocument</DataField>
-        </Field>
-      </Fields>
-      <rd:DataSetInfo>
-        <rd:DataSetName>DataSet</rd:DataSetName>
-        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
-        <rd:TableName>Result</rd:TableName>
-      </rd:DataSetInfo>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -1421,6 +1334,60 @@
     </ReportSection>
   </ReportSections>
   <ReportParameters>
+    <ReportParameter Name="NewDirectCostLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>NewDirectCostLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>NewDirectCostLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="NewCostLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>NewCostLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>NewCostLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="NewTotalCostLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>NewTotalCostLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>NewTotalCostLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="StatusTxtLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>StatusTxtLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>StatusTxtLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ReportCaptionLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ReportCaptionLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ReportCaptionLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PriceChangedCaptionLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PriceChangedCaptionLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PriceChangedCaptionLbl</Prompt>
+    </ReportParameter>
     <ReportParameter Name="JobNo_JobCaption">
       <DataType>String</DataType>
       <DefaultValue>
@@ -1511,60 +1478,6 @@
       </DefaultValue>
       <Prompt>TotalCost_JLECaption</Prompt>
     </ReportParameter>
-    <ReportParameter Name="NewDirectCostLbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>NewDirectCostLbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>NewDirectCostLbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="NewCostLbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>NewCostLbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>NewCostLbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="NewTotalCostLbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>NewTotalCostLbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>NewTotalCostLbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="StatusTxtLbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>StatusTxtLbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>StatusTxtLbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="ReportCaptionLbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>ReportCaptionLbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>ReportCaptionLbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PriceChangedCaptionLbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PriceChangedCaptionLbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PriceChangedCaptionLbl</Prompt>
-    </ReportParameter>
   </ReportParameters>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
@@ -1605,4 +1518,86 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="JobNo_Job">
+          <DataField>JobNo_Job</DataField>
+        </Field>
+        <Field Name="EntryNo_JLE">
+          <DataField>EntryNo_JLE</DataField>
+        </Field>
+        <Field Name="PostingDate_JLE">
+          <DataField>PostingDate_JLE</DataField>
+        </Field>
+        <Field Name="DocNo_JLE">
+          <DataField>DocNo_JLE</DataField>
+        </Field>
+        <Field Name="Type_JLE">
+          <DataField>Type_JLE</DataField>
+        </Field>
+        <Field Name="No_JLE">
+          <DataField>No_JLE</DataField>
+        </Field>
+        <Field Name="WorkPackage_JLE">
+          <DataField>WorkPackage_JLE</DataField>
+        </Field>
+        <Field Name="DirectUnitCost_JLE">
+          <DataField>DirectUnitCost_JLE</DataField>
+        </Field>
+        <Field Name="DirectUnitCost_JLEFormat">
+          <DataField>DirectUnitCost_JLEFormat</DataField>
+        </Field>
+        <Field Name="UnitCost_JLE">
+          <DataField>UnitCost_JLE</DataField>
+        </Field>
+        <Field Name="UnitCost_JLEFormat">
+          <DataField>UnitCost_JLEFormat</DataField>
+        </Field>
+        <Field Name="TotalCost_JLE">
+          <DataField>TotalCost_JLE</DataField>
+        </Field>
+        <Field Name="TotalCost_JLEFormat">
+          <DataField>TotalCost_JLEFormat</DataField>
+        </Field>
+        <Field Name="NewDirectUnitCost_JLE">
+          <DataField>NewDirectUnitCost_JLE</DataField>
+        </Field>
+        <Field Name="NewDirectUnitCost_JLEFormat">
+          <DataField>NewDirectUnitCost_JLEFormat</DataField>
+        </Field>
+        <Field Name="NewUnitCost_JLE">
+          <DataField>NewUnitCost_JLE</DataField>
+        </Field>
+        <Field Name="NewUnitCost_JLEFormat">
+          <DataField>NewUnitCost_JLEFormat</DataField>
+        </Field>
+        <Field Name="NewTotalCost_JLE">
+          <DataField>NewTotalCost_JLE</DataField>
+        </Field>
+        <Field Name="NewTotalCost_JLEFormat">
+          <DataField>NewTotalCost_JLEFormat</DataField>
+        </Field>
+        <Field Name="StatusTxt_JLE">
+          <DataField>StatusTxt_JLE</DataField>
+        </Field>
+        <Field Name="PriceChanged_JLE">
+          <DataField>PriceChanged_JLE</DataField>
+        </Field>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
+        </Field>
+        <Field Name="JobLedgerEntryFilter">
+          <DataField>JobLedgerEntryFilter</DataField>
+        </Field>
+        <Field Name="PrintNoDocument">
+          <DataField>PrintNoDocument</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

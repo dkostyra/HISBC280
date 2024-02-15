@@ -28,7 +28,7 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
         if PurchaseHeader.KVSKBAPurchaseOrderType = '' then begin
             PurchaseHeader.KVSKBAPurchaseOrderType := OrderPurchaseHeaderLoc.KVSKBAPurchaseOrderType;
         end else
-            if PurchSetup."HISGet Rcpt. Lines Order Compare" then
+            if PurchSetup."HISGetRcptLinesOrderCompare" then
                 if OrderPurchaseHeaderLoc.KVSKBAPurchaseOrderType <> PurchaseHeader.KVSKBAPurchaseOrderType then
                     if Confirm(UpdateDifferingValueQst, true, OrderPurchaseHeaderLoc.FieldCaption(KVSKBAPurchaseOrderType), OrderPurchaseHeaderLoc.KVSKBAPurchaseOrderType, PurchaseHeader.KVSKBAPurchaseOrderType) then
                         PurchaseHeader.KVSKBAPurchaseOrderType := OrderPurchaseHeaderLoc.KVSKBAPurchaseOrderType;
@@ -37,7 +37,7 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
         if PurchaseHeader."Location Code" = '' then begin
             PurchaseHeader."Location Code" := OrderPurchaseHeaderLoc."Location Code";
         end else
-            if PurchSetup."HISGet Rcpt. Lines Order Compare" then
+            if PurchSetup."HISGetRcptLinesOrderCompare" then
                 if OrderPurchaseHeaderLoc."Location Code" <> PurchaseHeader."Location Code" then
                     if Confirm(UpdateDifferingValueQst, true, OrderPurchaseHeaderLoc.FieldCaption("Location Code"), OrderPurchaseHeaderLoc."Location Code", PurchaseHeader."Location Code") then
                         PurchaseHeader."Location Code" := OrderPurchaseHeaderLoc."Location Code";
@@ -46,7 +46,7 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
         if PurchaseHeader."Purchaser Code" = '' then begin
             PurchaseHeader."Purchaser Code" := OrderPurchaseHeaderLoc."Purchaser Code";
         end else
-            if PurchSetup."HISGet Rcpt. Lines Order Compare" then
+            if PurchSetup."HISGetRcptLinesOrderCompare" then
                 if OrderPurchaseHeaderLoc."Purchaser Code" <> PurchaseHeader."Purchaser Code" then
                     if Confirm(UpdateDifferingValueQst, true, OrderPurchaseHeaderLoc.FieldCaption("Purchaser Code"), OrderPurchaseHeaderLoc."Purchaser Code", PurchaseHeader."Purchaser Code") then
                         PurchaseHeader."Purchaser Code" := OrderPurchaseHeaderLoc."Purchaser Code";

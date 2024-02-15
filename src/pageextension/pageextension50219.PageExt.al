@@ -99,7 +99,8 @@ pageextension 50219 HISpageextension50219 extends "KVSPSAJob Shipment List"
         // HIS.DAKO: Report changed to 50084!
         JobDocumentHeaderLoc.SetRange("No.", Rec."No.");
         UnpostedJobShipmentLoc.SetTableView(JobDocumentHeaderLoc);
-        UnpostedJobShipmentLoc.SetTypeOfPrint(TypeOfPrintPar);
+        // ToDo : Report UnpostedJobShipment Review, Missing Function Unposted Job Shipment : "SetTypeOfPrint"
+        //UnpostedJobShipmentLoc.SetTypeOfPrint(TypeOfPrintPar);
         UnpostedJobShipmentLoc.RunModal;
         CurrPage.Update(false);
         // STOP KVS001stw

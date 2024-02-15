@@ -1,5 +1,7 @@
 codeunit 50048 "HISSanction Check Mgt."
 {
+    // ToDo : Sanction Check
+    /*
 
     trigger OnRun()
     begin
@@ -168,5 +170,6 @@ codeunit 50048 "HISSanction Check Mgt."
         end; // WITH VendVar DO
         // Stop KFW001.wme + kfw002.wme
     end;
+    */
 }
 

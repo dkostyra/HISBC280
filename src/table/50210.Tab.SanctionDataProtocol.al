@@ -193,13 +193,14 @@ table 50210 "HISSanction Data Protocol"
                 if not "Release given" and xRec."Release given" then begin
                     Error(C_CannotChangeReleaseCodeErr, FieldCaption("Release given"));
                 end;
-                if Confirm(C_ReleaseCurrRecConf, false) then begin
-                    UserSetupLoc.Get(UserId);
-                    UserSetupLoc.TestField("HISCompliance Officer", true);
-                    ZerberusSanctionCheckMgtLoc.ReleaseRecordFromLog(Rec);
-                    "Release given by" := UserId;
-                    "Release given on/at" := CurrentDateTime;
-                end;
+                // ToDo : Sanction Check
+                // if Confirm(C_ReleaseCurrRecConf, false) then begin
+                //     UserSetupLoc.Get(UserId);
+                //     UserSetupLoc.TestField("HISCompliance Officer", true);
+                //     ZerberusSanctionCheckMgtLoc.ReleaseRecordFromLog(Rec);
+                //     "Release given by" := UserId;
+                //     "Release given on/at" := CurrentDateTime;
+                // end;
             end;
         }
         field(36; "Release given by"; Code[50])
@@ -328,22 +329,23 @@ table 50210 "HISSanction Data Protocol"
 
     local procedure DownloadResponse()
     var
-        FileMgtLoc: Codeunit "File Management";
-        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
-        TempBlobLoc: Record TempBlob temporary;
-        FileNameLoc: Text;
+    // ToDo : Download Response Sanction Data Protocol
+    // FileMgtLoc: Codeunit "File Management";
+    // SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
+    // TempBlobLoc: Record TempBlob temporary;
+    // FileNameLoc: Text;
     begin
-        SanctionDataProtocolLoc.SetRange("Transaction No.", Rec."Transaction No.");
-        if SanctionDataProtocolLoc.FindLast then begin
-            CalcFields("Sanction Check Response");
-            TempBlobLoc.Init;
-            TempBlobLoc.Blob := SanctionDataProtocolLoc."Sanction Check Response";
-            FileNameLoc := FileMgtLoc.ServerTempFileName('xml');
-            FileMgtLoc.BLOBExportToServerFile(TempBlobLoc, FileNameLoc);
-            FileMgtLoc.MoveAndRenameClientFile(FileMgtLoc.DownloadTempFile(FileNameLoc),
-                                               FileMgtLoc.SaveFileDialog(FieldCaption("Sanction Check Response"), '*.xml', ''),
-                                               '.xml');
-        end;
+        // SanctionDataProtocolLoc.SetRange("Transaction No.", Rec."Transaction No.");
+        // if SanctionDataProtocolLoc.FindLast then begin
+        //     CalcFields("Sanction Check Response");
+        //     TempBlobLoc.Init;
+        //     TempBlobLoc.Blob := SanctionDataProtocolLoc."Sanction Check Response";
+        //     FileNameLoc := FileMgtLoc.ServerTempFileName('xml');
+        //     FileMgtLoc.BLOBExportToServerFile(TempBlobLoc, FileNameLoc);
+        //     FileMgtLoc.MoveAndRenameClientFile(FileMgtLoc.DownloadTempFile(FileNameLoc),
+        //                                        FileMgtLoc.SaveFileDialog(FieldCaption("Sanction Check Response"), '*.xml', ''),
+        //                                        '.xml');
+        // end;
     end;
 }
 

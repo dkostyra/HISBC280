@@ -77,7 +77,8 @@ tableextension 50006 HIStableextension50006 extends Customer
                 if Rec."HISSkip Sanction Check" <> xRec."HISSkip Sanction Check" then begin
                     if Rec.KVSKBAMaintenance = Rec.KVSKBAMaintenance::"Maintenance Completed" then
                         FieldError(KVSKBAMaintenance);
-                    SanctionCheckMgt.InitCustSanctionCheckStatus(Rec);
+                    // ToDo : Sanction Check    
+                    //SanctionCheckMgt.InitCustSanctionCheckStatus(Rec);
                 end;
             end;
         }

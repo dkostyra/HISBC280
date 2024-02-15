@@ -1,5 +1,6 @@
 page 50103 "HISHR Job Activities"
 {
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -297,5 +298,6 @@ page 50103 "HISHR Job Activities"
         ActMonthEnd: Date;
         LastMonthStart: Date;
         LastMonthEnd: Date;
+        */
 }
 

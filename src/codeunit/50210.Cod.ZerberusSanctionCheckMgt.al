@@ -1,5 +1,6 @@
 codeunit 50210 "Zerberus Sanction Check Mgt."
-{
+{/*
+// ToDo : Zerberus Sanction Check
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -339,16 +340,16 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         TempBlob.Blob.CreateInStream(XMLInStream);
 
         // Save File from XML DotNet - only for tests TODO
-        /*
-        IF (STRPOS(USERID,'KVD') = 1) OR (STRPOS(USERID,'HIADK') <> 0) THEN BEGIN
-          IF CONFIRM('Save xml Request?',TRUE) THEN BEGIN
-            XMLFileNameLoc := FileMgtLoc.ServerTempFileName('xml');
-            FileMgtLoc.BLOBExportToServerFile(TempBlob,XMLFileNameLoc);
-            FileMgtLoc.SelectFolderDialog('Save Request XML',FolderLoc);
-            XMLFileNameLoc := FileMgtLoc.MoveAndRenameClientFile(FileMgtLoc.DownloadTempFile(XMLFileNameLoc),'Request.xml',FolderLoc);
-          END;
-        END;
-        */
+        
+        // IF (STRPOS(USERID,'KVD') = 1) OR (STRPOS(USERID,'HIADK') <> 0) THEN BEGIN
+        //   IF CONFIRM('Save xml Request?',TRUE) THEN BEGIN
+        //     XMLFileNameLoc := FileMgtLoc.ServerTempFileName('xml');
+        //     FileMgtLoc.BLOBExportToServerFile(TempBlob,XMLFileNameLoc);
+        //     FileMgtLoc.SelectFolderDialog('Save Request XML',FolderLoc);
+        //     XMLFileNameLoc := FileMgtLoc.MoveAndRenameClientFile(FileMgtLoc.DownloadTempFile(XMLFileNameLoc),'Request.xml',FolderLoc);
+        //   END;
+        // END;
+        
 
     end;
 
@@ -1082,5 +1083,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         exit(false);
         //HIS043.dako--
     end;
+    */
 }
 

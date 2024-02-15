@@ -1,5 +1,6 @@
 page 50013 "HISJob Cockpit"
 {
+    /*
     ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
@@ -1534,8 +1535,8 @@ page 50013 "HISJob Cockpit"
         EffortTypeTravelCostBuffer.DeleteAll(false);
 
         // Auftragseingang
-        OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Rec, 0 /*Base*/, DateFilter);
-        AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Rec, 1/*Addendum*/, DateFilter);
+        OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Rec, 0 /Base/, DateFilter);
+        AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Rec, 1/Addendum/, DateFilter);
 
         // Offene Bestellungen
         // dako++
@@ -2303,4 +2304,5 @@ page 50013 "HISJob Cockpit"
             until GLIntegration.Next = 0;
         // HIS081.DAKO--
     end;
+    */
 }

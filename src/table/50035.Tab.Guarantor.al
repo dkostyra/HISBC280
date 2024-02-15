@@ -81,17 +81,15 @@ table 50035 HISGuarantor
     var
         Guarantor: Record HISGuarantor;
     begin
-        with Guarantor do begin
-            Guarantor := Rec;
+        Guarantor := Rec;
+        GLSetup.Get;
+        GLSetup.TestField("HISGuarantor Nos.");
+        if NoSeriesMgt.SelectSeries(GLSetup."HISGuarantor Nos.", OldGuarantor."No. Series", Guarantor."No. Series") then begin
             GLSetup.Get;
             GLSetup.TestField("HISGuarantor Nos.");
-            if NoSeriesMgt.SelectSeries(GLSetup."HISGuarantor Nos.", OldGuarantor."No. Series", "No. Series") then begin
-                GLSetup.Get;
-                GLSetup.TestField("HISGuarantor Nos.");
-                NoSeriesMgt.SetSeries("No.");
-                Rec := Guarantor;
-                exit(true);
-            end;
+            NoSeriesMgt.SetSeries(Guarantor."No.");
+            Rec := Guarantor;
+            exit(true);
         end;
     end;
 }

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50230 HISpageextension50230 extends "KVSPSAJob Team Setup"
 {
     // #1..15
@@ -9,15 +10,17 @@ pageextension 50230 HISpageextension50230 extends "KVSPSAJob Team Setup"
     {
         addafter(JobTitle)
         {
-            field("HISResource Group Code"; "HISResource Group Code")
+            field("HISResource Group Code"; Rec."HISResource Group Code")
             {
                 Description = 'HIS';
             }
-            field("HISResource Group Name"; "HISResource Group Name")
+            field("HISResource Group Name"; Rec."HISResource Group Name")
             {
                 Description = 'HIS';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

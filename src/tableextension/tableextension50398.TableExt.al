@@ -10,7 +10,7 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
     // 002 2022-02-14  psc     HOER46-5     Fields added: 50000 - 50007
     fields
     {
-        field(50000; "HISCompare with Header Field No."; Integer)
+        field(50000; "HISComparewithHeaderFieldNo."; Integer)
         {
             BlankZero = true;
             Caption = 'Compare with Header Field No.';
@@ -27,14 +27,14 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
             begin
                 // Start KVS002.psc
                 // Code based on Validation of Field "Destination Header Field No."
-                if ("HISCompare with Header Field No." = xRec."HISCompare with Header Field No.") or ("HISCompare with Header Field No." = 0) then
+                if ("HISComparewithHeaderFieldNo." = xRec."HISComparewithHeaderFieldNo.") or ("HISComparewithHeaderFieldNo." = 0) then
                     exit;
 
                 Template.Get("Template No.");
                 DocCat.Get(Template."Category Code");
                 DocCat.TestField("Destination Header Table No.");
 
-                Field.Get(DocCat."Destination Header Table No.", "HISCompare with Header Field No.");
+                Field.Get(DocCat."Destination Header Table No.", "HISComparewithHeaderFieldNo.");
                 Field.TestField(Enabled);
                 Field.TestField(Class, Field.Class::Normal);
                 // Stop KVS002.psc
@@ -72,7 +72,7 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
                 // Stop KVS002.psc
             end;
         }
-        field(50002; "HISTolerance allowed - Absolute"; Decimal)
+        field(50002; "HISToleranceallowedAbsolute"; Decimal)
         {
             Caption = 'Tolerance allowed - Absolute';
             DataClassification = CustomerContent;
@@ -86,7 +86,7 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
                 // Stop KVS002.psc
             end;
         }
-        field(50003; "HISTolerance allowed - Percentage"; Decimal)
+        field(50003; "HISToleranceallowedPercentage"; Decimal)
         {
             Caption = 'Tolerance allowed - Percentage Deviation';
             DataClassification = CustomerContent;
@@ -100,7 +100,7 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
                 // Stop KVS002.psc
             end;
         }
-        field(50004; "HISTolerance allowed - Date forw."; DateFormula)
+        field(50004; "HISToleranceAllowedDateForw."; DateFormula)
         {
             Caption = 'Tolerance allowed - Late Date';
             DataClassification = CustomerContent;
@@ -113,7 +113,7 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
                 // Stop KVS002.psc
             end;
         }
-        field(50005; "HISTolerance allowed - Date back."; DateFormula)
+        field(50005; "HISToleranceallowedDateback"; DateFormula)
         {
             Caption = 'Tolerance allowed - Early Date';
             DataClassification = CustomerContent;
@@ -233,31 +233,31 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75008; "HISMultiline has separate Caption"; Boolean)
+        field(75008; "HISMultilineHasSeparateCaption"; Boolean)
         {
             Caption = 'Has separate Caption';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75009; "HISMultiline Caption Offset Left"; Integer)
+        field(75009; "HISMultilineCaptionOffsetLeft"; Integer)
         {
             Caption = 'Multiline Caption Offset Left';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75010; "HISMultiline Caption Offset Right"; Integer)
+        field(75010; "HISMultilineCaptionOffsetRight"; Integer)
         {
             Caption = 'Multiline Caption Offset Right';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75011; "HISMultiline Caption Offset Top"; Integer)
+        field(75011; "HISMultilineCaptionOffsetTop"; Integer)
         {
             Caption = 'Multiline Caption Offset Top';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75012; "HISMultiline Caption Offset Botm."; Integer)
+        field(75012; "HISMultilineCaptionOffsetBotm"; Integer)
         {
             Caption = 'Multiline CaptionOffset Bottom';
             DataClassification = CustomerContent;

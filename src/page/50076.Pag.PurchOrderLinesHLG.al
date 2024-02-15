@@ -394,29 +394,29 @@ page 50076 "HISPurch. Order Lines HLG"
                         Rec.ShowDeferrals(PurchHeader."Posting Date", PurchHeader."Currency Code")
                     end;
                 }
-                action("Navigate Doc. Proc. ID")
-                {
-                    Caption = 'Navigate Doc. Proc. ID';
-                    Image = Navigate;
+                // action("Navigate Doc. Proc. ID")
+                // {
+                //     Caption = 'Navigate Doc. Proc. ID';
+                //     Image = Navigate;
 
-                    trigger OnAction()
-                    begin
-                        NavigateDocProcID;
-                    end;
-                }
-                action("S&ubcontracting Tracking")
-                {
-                    Caption = 'S&ubcontracting Tracking';
-                    Image = SubcontractingWorksheet;
-                    Visible = false;
+                //     trigger OnAction()
+                //     begin
+                //         NavigateDocProcID;
+                //     end;
+                // }
+                // action("S&ubcontracting Tracking")
+                // {
+                //     Caption = 'S&ubcontracting Tracking';
+                //     Image = SubcontractingWorksheet;
+                //     Visible = false;
 
-                    trigger OnAction()
-                    begin
-                        // start kfw03.usc
-                        ShowSubcontrTracking;
-                        // stop kfw03.usc
-                    end;
-                }
+                //     trigger OnAction()
+                //     begin
+                //         // start kfw03.usc
+                //         ShowSubcontrTracking;
+                //         // stop kfw03.usc
+                //     end;
+                // }
                 action("Order C&onfirmations")
                 {
                     Caption = 'Order C&onfirmations';
@@ -499,45 +499,45 @@ page 50076 "HISPurch. Order Lines HLG"
                         end;
                     }
                 }
-                action("Purch. Inv. Ledger Entries")
-                {
-                    Caption = 'Purch. Inv. Ledger Entries';
-                    Image = Entry;
+                // action("Purch. Inv. Ledger Entries")
+                // {
+                //     Caption = 'Purch. Inv. Ledger Entries';
+                //     Image = Entry;
 
-                    trigger OnAction()
-                    begin
-                        ShowPurchInvLederEntries;
-                    end;
-                }
-                action("Purchase Line Job Split")
-                {
-                    Caption = 'Purchase Line Job Split';
-                    Image = Splitlines;
+                //     trigger OnAction()
+                //     begin
+                //         ShowPurchInvLederEntries;
+                //     end;
+                // }
+                // action("Purchase Line Job Split")
+                // {
+                //     Caption = 'Purchase Line Job Split';
+                //     Image = Splitlines;
 
-                    trigger OnAction()
-                    begin
-                        // Start psa22.ms
-                        ShowPurchLineJobSplit;
-                        // Stop psa22.ms
-                    end;
-                }
+                //     trigger OnAction()
+                //     begin
+                //         // Start psa22.ms
+                //         ShowPurchLineJobSplit;
+                //         // Stop psa22.ms
+                //     end;
+                // }
             }
             group("F&unctions")
             {
                 Caption = 'F&unctions';
                 Image = "Action";
-                action("&Update Direct Unit Costs and Line Discounts")
-                {
-                    Caption = '&Update Direct Unit Costs and Line Discounts';
-                    Image = RefreshDiscount;
+                // action("&Update Direct Unit Costs and Line Discounts")
+                // {
+                //     Caption = '&Update Direct Unit Costs and Line Discounts';
+                //     Image = RefreshDiscount;
 
-                    trigger OnAction()
-                    begin
-                        // start TKFW15.MS
-                        NewCalcDUnitCostLineDisc();
-                        // stop TKFW15.MS
-                    end;
-                }
+                //     trigger OnAction()
+                //     begin
+                //         // start TKFW15.MS
+                //         NewCalcDUnitCostLineDisc();
+                //         // stop TKFW15.MS
+                //     end;
+                // }
                 action("E&xplode BOM")
                 {
                     AccessByPermission = TableData "BOM Component" = R;
@@ -595,33 +595,33 @@ page 50076 "HISPurch. Order Lines HLG"
                         // stop KFW14.MS
                     end;
                 }
-                group("Get &Work Package")
-                {
-                    Caption = 'Get &Work Package';
-                    Image = TransferToLines;
-                    action("For &current Line")
-                    {
-                        Caption = 'For &current Line';
-                        Ellipsis = true;
-                        Image = TransferToLines;
+                // group("Get &Work Package")
+                // {
+                //     Caption = 'Get &Work Package';
+                //     Image = TransferToLines;
+                //     action("For &current Line")
+                //     {
+                //         Caption = 'For &current Line';
+                //         Ellipsis = true;
+                //         Image = TransferToLines;
 
-                        trigger OnAction()
-                        begin
-                            GetActivity;
-                        end;
-                    }
-                    action("For &marked Lines")
-                    {
-                        Caption = 'For &marked Lines';
-                        Ellipsis = true;
-                        Image = TransferToLines;
+                //         trigger OnAction()
+                //         begin
+                //             GetActivity;
+                //         end;
+                //     }
+                //     action("For &marked Lines")
+                //     {
+                //         Caption = 'For &marked Lines';
+                //         Ellipsis = true;
+                //         Image = TransferToLines;
 
-                        trigger OnAction()
-                        begin
-                            GetActivityForMarkedLines;
-                        end;
-                    }
-                }
+                //         trigger OnAction()
+                //         begin
+                //             GetActivityForMarkedLines;
+                //         end;
+                //     }
+                // }
             }
             group("O&rder")
             {
@@ -838,18 +838,18 @@ page 50076 "HISPurch. Order Lines HLG"
     begin
     end;
 
-    local procedure ShowSubcontrTracking()
-    var
-        FormSubcontrTrackingLoc: Page "Subcontracting Tracking";
-    begin
-        // start kfw02.usc, kfw08.MS
-        // displaying part providing tracking lines
+    // local procedure ShowSubcontrTracking()
+    // var
+    //     FormSubcontrTrackingLoc: Page "Subcontracting Tracking";
+    // begin
+    //     // start kfw02.usc, kfw08.MS
+    //     // displaying part providing tracking lines
 
-        Clear(FormSubcontrTrackingLoc);
-        FormSubcontrTrackingLoc.SetPurchLine(Rec);
-        FormSubcontrTrackingLoc.RunModal;
-        // stop kfw02.usc, kfw08.MS
-    end;
+    //     Clear(FormSubcontrTrackingLoc);
+    //     FormSubcontrTrackingLoc.SetPurchLine(Rec);
+    //     FormSubcontrTrackingLoc.RunModal;
+    //     // stop kfw02.usc, kfw08.MS
+    // end;
 
     local procedure ShowPurchDocText(positionPar: Option Beginning,Ending)
     begin
@@ -887,22 +887,22 @@ page 50076 "HISPurch. Order Lines HLG"
         // start KFW13.MS
     end;
 
-    local procedure NewCalcDUnitCostLineDisc()
-    var
-        purchLineLoc: Record "Purchase Line";
-        purchPriceLibLoc: Codeunit KVSKBAPurchasePriceLib;
-        C_PSA001Loc: Label 'Do you want to update the Unit Price and Line Discount of marked lines?';
-    begin
-        // start TKFW15.MS
-        if not Confirm(C_PSA001Loc, false) then
-            exit;
+    // local procedure NewCalcDUnitCostLineDisc()
+    // var
+    //     purchLineLoc: Record "Purchase Line";
+    //     purchPriceLibLoc: Codeunit KVSKBAPurchasePriceLib;
+    //     C_PSA001Loc: Label 'Do you want to update the Unit Price and Line Discount of marked lines?';
+    // begin
+    //     // start TKFW15.MS
+    //     if not Confirm(C_PSA001Loc, false) then
+    //         exit;
 
-        CurrPage.SetSelectionFilter(purchLineLoc);
-        purchPriceLibLoc.NewCalcDUCostLDiscPurchLines(purchLineLoc);
+    //     CurrPage.SetSelectionFilter(purchLineLoc);
+    //     purchPriceLibLoc.NewCalcDUCostLDiscPurchLines(purchLineLoc);
 
-        CurrPage.Update;
-        // stop TKFW15.MS
-    end;
+    //     CurrPage.Update;
+    //     // stop TKFW15.MS
+    // end;
 
     local procedure PreviousTextOnPush()
     begin
@@ -920,37 +920,37 @@ page 50076 "HISPurch. Order Lines HLG"
         // stop kfw12.sm
     end;
 
-    local procedure DescriptionOnFormat()
-    begin
-        // Start kfw04.MS
-        if Indentation > 0 then begin
-            DescriptionIndent := Indentation - 1;
-        end;
-        // Stop kfw04.MS
-    end;
+    // local procedure DescriptionOnFormat()
+    // begin
+    //     // Start kfw04.MS
+    //     if Indentation > 0 then begin
+    //         DescriptionIndent := Indentation - 1;
+    //     end;
+    //     // Stop kfw04.MS
+    // end;
 
     internal procedure _PSAF_()
     begin
     end;
 
-    local procedure GetActivity()
-    begin
-        // START PSA031.stw
-        GetActivitySingleLine;
-        CurrPage.Update;
-        // STOP PSA031.stw
-    end;
+    // local procedure GetActivity()
+    // begin
+    //     // START PSA031.stw
+    //     GetActivitySingleLine;
+    //     CurrPage.Update;
+    //     // STOP PSA031.stw
+    // end;
 
-    local procedure GetActivityForMarkedLines()
-    var
-        PurchLineLoc: Record "Purchase Line";
-    begin
-        // Start psa14.ms
-        CurrPage.SetSelectionFilter(PurchLineLoc);
-        GetActivityMultipleLines(PurchLineLoc);
-        CurrPage.Update;
-        // Stop psa14.ms
-    end;
+    // local procedure GetActivityForMarkedLines()
+    // var
+    //     PurchLineLoc: Record "Purchase Line";
+    // begin
+    //     // Start psa14.ms
+    //     CurrPage.SetSelectionFilter(PurchLineLoc);
+    //     GetActivityMultipleLines(PurchLineLoc);
+    //     CurrPage.Update;
+    //     // Stop psa14.ms
+    // end;
 
     local procedure GetVendorName(): Text[100]
     var

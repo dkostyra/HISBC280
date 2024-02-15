@@ -23,7 +23,7 @@ query 50001 "Budget Line Fields Diff. Sums"
             filter(Type; Type)
             {
             }
-            filter(Budget_Calculation; "Budget Calculation")
+            filter(Budget_Calculation; "HISBudget Calculation")
             {
             }
             column(Sum_Total_Price_LCY; "Total Price (LCY)")

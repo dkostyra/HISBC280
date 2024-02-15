@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50069 "HISHLG PSP Lines with Budget"
 {
+    /*
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -1545,6 +1546,7 @@ page 50069 "HISHLG PSP Lines with Budget"
         Rec.CalcFields("Job Decription");
         exit(StrSubstNo('%1 - %2 - %3', Rec."Job No.", "Job Decription", Rec."Version No."));
     end;
+    */
 }
 
 #pragma implicitwith restore

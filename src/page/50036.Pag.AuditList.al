@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50036 "HISAudit List"
 {
     // ---------------------------------------------------------------
@@ -19,26 +20,26 @@ page 50036 "HISAudit List"
         {
             repeater(Group)
             {
-                field("No."; "No.") { }
-                field(Description; Description) { }
-                field("Audit Type Code"; "Audit Type Code") { }
-                field("Audit Type"; "Audit Type") { }
-                field("Audit Reference"; "Audit Reference") { }
-                field("Job No."; "Job No.") { }
-                field("Job Description"; "Job Description") { }
-                field("Job Status"; "Job Status") { }
-                field("Document Type"; "Document Type") { }
-                field("Document No."; "Document No.") { }
-                field("Document Date"; "Document Date") { }
-                field("Date"; Date) { }
-                field(Rating; Rating)
+                field("No."; Rec."No.") { }
+                field(Description; Rec.Description) { }
+                field("Audit Type Code"; Rec."Audit Type Code") { }
+                field("Audit Type"; Rec."Audit Type") { }
+                field("Audit Reference"; Rec."Audit Reference") { }
+                field("Job No."; Rec."Job No.") { }
+                field("Job Description"; Rec."Job Description") { }
+                field("Job Status"; Rec."Job Status") { }
+                field("Document Type"; Rec."Document Type") { }
+                field("Document No."; Rec."Document No.") { }
+                field("Document Date"; Rec."Document Date") { }
+                field("Date"; Rec.Date) { }
+                field(Rating; Rec.Rating)
                 {
                     Caption = 'Rating %';
                 }
-                field(Status; Status) { }
-                field("Contact No."; "Contact No.") { }
-                field("Contact Name"; "Contact Name") { }
-                field("Purchase Order Type"; "Purchase Order Type") { }
+                field(Status; Rec.Status) { }
+                field("Contact No."; Rec."Contact No.") { }
+                field("Contact Name"; Rec."Contact Name") { }
+                field("Purchase Order Type"; Rec."Purchase Order Type") { }
             }
         }
     }
@@ -47,4 +48,6 @@ page 50036 "HISAudit List"
     {
     }
 }
+
+#pragma implicitwith restore
 

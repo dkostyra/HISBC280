@@ -199,17 +199,15 @@ table 50801 "HISOutline Agreement"
     var
         OutlineAgreementLoc: Record "HISOutline Agreement";
     begin
-        with OutlineAgreementLoc do begin
-            OutlineAgreementLoc := Rec;
+        OutlineAgreementLoc := Rec;
+        OutlineAgreementSetup.Get;
+        OutlineAgreementSetup.TestField("Outline Agreement Nos.");
+        if NoSeriesMgt.SelectSeries(OutlineAgreementSetup."Outline Agreement Nos.", OldOutlineAgreementPar."No. Series", OutlineAgreementLoc."No. Series") then begin
             OutlineAgreementSetup.Get;
             OutlineAgreementSetup.TestField("Outline Agreement Nos.");
-            if NoSeriesMgt.SelectSeries(OutlineAgreementSetup."Outline Agreement Nos.", OldOutlineAgreementPar."No. Series", "No. Series") then begin
-                OutlineAgreementSetup.Get;
-                OutlineAgreementSetup.TestField("Outline Agreement Nos.");
-                NoSeriesMgt.SetSeries("No.");
-                Rec := OutlineAgreementLoc;
-                exit(true);
-            end;
+            NoSeriesMgt.SetSeries(OutlineAgreementLoc."No.");
+            Rec := OutlineAgreementLoc;
+            exit(true);
         end;
     end;
 

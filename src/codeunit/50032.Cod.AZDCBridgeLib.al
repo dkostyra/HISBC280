@@ -1,5 +1,7 @@
 codeunit 50032 HISAZDCBridgeLib
 {
+    // ToDo : Check, if Codeunit still necessary
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // ---------------------------------------------------------------
@@ -665,5 +667,6 @@ codeunit 50032 HISAZDCBridgeLib
             PurchHeader.Validate("Advance Document Type", PurchHeader."Advance Document Type"::"AdvCredit Memo");
         end;
     end;
+    */
 }
 

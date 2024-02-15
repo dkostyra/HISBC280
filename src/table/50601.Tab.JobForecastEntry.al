@@ -74,13 +74,14 @@ table 50601 "HISJob Forecast Entry"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            // ToDo : LookUp UserID
 
-            trigger OnLookup()
-            var
-                LoginMgt: Codeunit LogInManagement;
-            begin
-                LoginMgt.LookupUserID("User ID");
-            end;
+            // trigger OnLookup()
+            // var
+            //     LoginMgt: Codeunit LogInManagement;
+            // begin
+            //     LoginMgt.LookupUserID("User ID");
+            // end;
         }
         field(31; "Release Date"; Date)
         {

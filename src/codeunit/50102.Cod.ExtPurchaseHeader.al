@@ -59,7 +59,7 @@ codeunit 50102 "HISExt. Purchase Header"
             exit;
         end;
         PurchasesPayablesSetupLoc.Get;
-        if not PurchasesPayablesSetupLoc."HISSet Purchaser in Purch. Doc." then begin
+        if not PurchasesPayablesSetupLoc."HISSetPurchaserinPurchDoc" then begin
             exit;
         end;
 

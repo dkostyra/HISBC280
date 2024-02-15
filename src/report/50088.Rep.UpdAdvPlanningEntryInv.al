@@ -1,5 +1,7 @@
 report 50088 "Upd. Adv. Planning Entry Inv."
 {
+    // ToDo : Check if Object still needed
+    /*
     ProcessingOnly = true;
 
     dataset
@@ -54,5 +56,6 @@ report 50088 "Upd. Adv. Planning Entry Inv."
 
     var
         i: Integer;
+        */
 }
 

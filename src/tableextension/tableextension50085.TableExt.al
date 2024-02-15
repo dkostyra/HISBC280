@@ -103,7 +103,7 @@ tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
             begin
             end;
         }
-        field(50061; "HISShip-to Customer Address Code"; Code[10])
+        field(50061; "HISShiptoCustomerAddressCode"; Code[10])
         {
             Caption = 'Ship-to Customer Address Code';
             DataClassification = ToBeClassified;
@@ -199,7 +199,7 @@ tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
             DataClassification = ToBeClassified;
             Description = 'HIS058';
         }
-        field(50105; "HISRemaining Pmt. Disc. Possible"; Decimal)
+        field(50105; "HISRemainingPmt Disc. Possible"; Decimal)
         {
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;

@@ -132,7 +132,7 @@ tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
             Description = 'HIS058';
             Editable = false;
         }
-        field(90000; "HISJob No. Filter"; Code[10])
+        field(90000; "HISJob No. Filter"; Code[20])
         {
             CalcFormula = Lookup("Purch. Inv. Header"."KVSPSAJob No." WHERE("KVSPSAJob No." = FIELD("KVSPSAJob No.")));
             Caption = 'Job No. Filter';

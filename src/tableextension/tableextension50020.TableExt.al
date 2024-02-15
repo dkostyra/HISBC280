@@ -32,7 +32,7 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
     // 005 HIS318  2021-08-04  DAKO    KT1508       New Field "Cost Center Filter ZDE"
     // 006 HIS432  2022-04-27  DAKO    200071870    New Field "Allow Equipment License"
     // 007 HIS434  2022-04-29  DAKO    200071870+   New Field "Allow Equipment OccSafety"
-    // 008 HIS446  2022-06-13  DAKO    200073650    New Field "HISResponsibility Center Filter"
+    // 008 HIS446  2022-06-13  DAKO    200073650    New Field "HISResponsibilityCenterFilter"
     // 009 HIS     2022-10-19  DAKO                 New Field "All Vendors visible"
     fields
     {
@@ -57,7 +57,7 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
-        field(50001; "HISAllow Job Posting Quote Change"; Boolean)
+        field(50001; "HISAllowJobPostingQuoteChange"; Boolean)
         {
             Caption = 'Allow Job Posting Quote Change';
             DataClassification = CustomerContent;
@@ -97,7 +97,7 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
                 // HIS318.DAKO--
             end;
         }
-        field(50009; "HISResponsibility Center Filter"; Text[100])
+        field(50009; "HISResponsibilityCenterFilter"; Text[100])
         {
             Caption = 'Responsibility Center Filter';
             DataClassification = CustomerContent;
@@ -112,20 +112,20 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
                 fRespCenterList.LookupMode(true);
                 if fRespCenterList.RunModal = ACTION::LookupOK then begin
                     fRespCenterList.GetRecord(rRespCenter);
-                    if "HISResponsibility Center Filter" = '' then
-                        "HISResponsibility Center Filter" := rRespCenter.Code
+                    if "HISResponsibilityCenterFilter" = '' then
+                        "HISResponsibilityCenterFilter" := rRespCenter.Code
                     else
-                        "HISResponsibility Center Filter" := "HISResponsibility Center Filter" + '|' + rRespCenter.Code;
+                        "HISResponsibilityCenterFilter" := "HISResponsibilityCenterFilter" + '|' + rRespCenter.Code;
                 end;
             end;
         }
-        field(50010; "HISAllow Sales Posting wo Job No."; Boolean)
+        field(50010; "HISAllowSalesPostingwoJobNo"; Boolean)
         {
             Caption = 'Allow Sales Posting without Job No.';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
-        field(50011; "HISAllow Purch Posting wo Job No."; Boolean)
+        field(50011; "HISAllowPurchPostingwoJob No."; Boolean)
         {
             Caption = 'Allow Purchase Posting without Job No.';
             DataClassification = CustomerContent;
@@ -137,7 +137,7 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
             DataClassification = ToBeClassified;
             Description = 'HIS017.dko';
         }
-        field(50021; "HISAllow Purch. Invoice Release"; Boolean)
+        field(50021; "HISAllowPurchInvoiceRelease"; Boolean)
         {
             Caption = 'Allow Purch. Invoice Release';
             DataClassification = ToBeClassified;

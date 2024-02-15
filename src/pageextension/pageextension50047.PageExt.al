@@ -34,7 +34,7 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
     // 005 HIS318  2021-08-04  DAKO    KT1508       New Field "Cost Center Filter ZDE"
     // 006 HIS432  2022-04-27  DAKO    200071870    New Field "Allow Equipment License"
     // 007 HIS434  2022-04-29  DAKO    200071870+   New Field "Allow Equipment OccSafety"
-    // 008 HIS446  2022-06-13  DAKO    200073650    New Field "HISResponsibility Center Filter"
+    // 008 HIS446  2022-06-13  DAKO    200073650    New Field "HISResponsibilityCenterFilter"
     // 009 HIS     2022-10-19  DAKO                 New Field "All Vendors visible"
     layout
     {
@@ -54,7 +54,7 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
                 ApplicationArea = All;
                 Description = 'HIS NEw';
             }
-            field("HISAllow Purch. Invoice Release"; Rec."HISAllow Purch. Invoice Release")
+            field("HISAllowPurchInvoiceRelease"; Rec."HISAllowPurchInvoiceRelease")
             {
                 ApplicationArea = All;
                 Description = 'HIS New';
@@ -67,7 +67,7 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
         }
         addafter("Service Resp. Ctr. Filter")
         {
-            field("HISResponsibility Center Filter"; Rec."HISResponsibility Center Filter")
+            field("HISResponsibilityCenterFilter"; Rec."HISResponsibilityCenterFilter")
             {
                 ApplicationArea = All;
             }
@@ -85,7 +85,7 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
                 ApplicationArea = All;
                 Description = 'KVS New';
             }
-            field("HISAllow Job Posting Quote Change"; Rec."HISAllow Job Posting Quote Change")
+            field("HISAllowJobPostingQuoteChange"; Rec."HISAllowJobPostingQuoteChange")
             {
                 ApplicationArea = All;
                 Description = 'KVS New';
@@ -95,12 +95,12 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
                 ApplicationArea = All;
                 Description = 'KVS New';
             }
-            field("HISAllow Sales Posting wo Job No."; Rec."HISAllow Sales Posting wo Job No.")
+            field("HISAllowSalesPostingwoJobNo"; Rec."HISAllowSalesPostingwoJobNo")
             {
                 ApplicationArea = All;
                 Description = 'KVS New';
             }
-            field("HISAllow Purch Posting wo Job No."; Rec."HISAllow Purch Posting wo Job No.")
+            field("HISAllowPurchPostingwoJob No."; Rec."HISAllowPurchPostingwoJob No.")
             {
                 ApplicationArea = All;
                 Description = 'KVS New';

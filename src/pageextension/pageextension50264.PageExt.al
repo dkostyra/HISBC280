@@ -29,40 +29,41 @@ pageextension 50264 HISpageextension50264 extends "KVSPSAZDE-Cards List"
                     // STOP KVS001.stw
                 end;
             }
-            action("HISJob Time Entries")
-            {
-                Caption = 'Job Time Entries';
-                Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
+            // ToDo : Print JobEntryPerEmployee
+            // action("HISJob Time Entries")
+            // {
+            //     Caption = 'Job Time Entries';
+            //     Image = "Report";
+            //     Promoted = true;
+            //     PromotedCategory = "Report";
+            //     PromotedIsBig = true;
 
-                trigger OnAction()
-                var
-                    ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
-                begin
-                    // START KVS001.stw
-                    ExtZDEHeaderLoc.PrintJobEntryPerEmployee(Rec);
-                    // STOP KVS001.stw
-                end;
-            }
-            action(HISAction50000)
-            {
-                Caption = 'Job Time Entries';
-                Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
+            //     trigger OnAction()
+            //     var
+            //         ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
+            //     begin
+            //         // START KVS001.stw
+            //         ExtZDEHeaderLoc.PrintJobEntryPerEmployee(Rec);
+            //         // STOP KVS001.stw
+            //     end;
+            // }
+            // action(HISAction50000)
+            // {
+            //     Caption = 'Job Time Entries';
+            //     Image = "Report";
+            //     Promoted = true;
+            //     PromotedCategory = "Report";
+            //     PromotedIsBig = true;
 
-                trigger OnAction()
-                var
-                    ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
-                begin
-                    // START KVS001.stw
-                    ExtZDEHeaderLoc.PrintJobTimeEntryPerEmployee(Rec);
-                    // STOP KVS001.stw
-                end;
-            }
+            //     trigger OnAction()
+            //     var
+            //         ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
+            //     begin
+            //         // START KVS001.stw
+            //         ExtZDEHeaderLoc.PrintJobTimeEntryPerEmployee(Rec);
+            //         // STOP KVS001.stw
+            //     end;
+            // }
         }
     }
 }

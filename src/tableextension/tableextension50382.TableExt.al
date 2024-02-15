@@ -1,3 +1,5 @@
+/*
+// ToDo : Not in License
 tableextension 50382 HIStableextension50382 extends "aWF - Workflow Comment Line"
 {
     // #1..18
@@ -18,4 +20,4 @@ tableextension 50382 HIStableextension50382 extends "aWF - Workflow Comment Line
         }
     }
 }
-
+*/

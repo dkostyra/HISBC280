@@ -146,11 +146,11 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
                 {
                     Description = 'KVS New';
                 }
-                field("HISVoucher Type Lodging fix rate"; Rec."HISVoucher Type Lodging fix rate")
+                field("HISVoucher Type Lodging fix rate"; Rec."HISVoucherTypeLodging fix rate")
                 {
                     Description = 'KVS New';
                 }
-                field("HISVoucher Type Lodging taxable"; Rec."HISVoucher Type Lodging taxable")
+                field("HISVoucher Type Lodging taxable"; Rec."HISVoucherType Lodging taxable")
                 {
                     Description = 'KVS New';
                 }
@@ -166,15 +166,15 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
                 {
                     Description = 'KVS New';
                 }
-                field("HISVouch. Type Lodging fix rate 2"; Rec."HISVouch. Type Lodging fix rate 2")
+                field("HISVouch. Type Lodging fix rate 2"; Rec."HISVouchTypeLodging fix rate 2")
                 {
                     Description = 'KVS New';
                 }
-                field("HISVoucher Type Lodging taxable 2"; Rec."HISVoucher Type Lodging taxable 2")
+                field("HISVoucher Type Lodging taxable 2"; Rec."HISVoucherTypeLodgingtaxable 2")
                 {
                     Description = 'KVS New';
                 }
-                field("HISVoucher Type Lodging taxed 2"; Rec."HISVoucher Type Lodging taxed 2")
+                field("HISVoucher Type Lodging taxed 2"; Rec."HISVoucherType Lodging taxed 2")
                 {
                     Description = 'KVS New';
                 }
@@ -319,10 +319,11 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
 
     local procedure EnableFields()
     begin
-        SMTPMailCopyEditable := Rec."Mail Client" = Rec."Mail Client"::SMTP;
-        UserIsTEAdmin := CommonHooks.ActiveUserIsTEAdmin();
-        TransferEnabled := UserIsTEAdmin;
-        ApprovalByJobManagerEnabled := Rec."Job Integration" <> Rec."Job Integration"::Customer;
+        // ToDo : Enable Fields CRK Setup
+        // SMTPMailCopyEditable := Rec."Mail Client" = Rec."Mail Client"::SMTP;
+        // UserIsTEAdmin := CommonHooks.ActiveUserIsTEAdmin();
+        // TransferEnabled := UserIsTEAdmin;
+        // ApprovalByJobManagerEnabled := Rec."Job Integration" <> Rec."Job Integration"::Customer;
 
         PeriodStartCaption := Rec.GetPeriodStartCaption();
         PeriodEndCaption := Rec.GetPeriodEndCaption();

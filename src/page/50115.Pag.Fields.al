@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50115 "HIS Fields"
 {
     PageType = List;
@@ -9,23 +10,23 @@ page 50115 "HIS Fields"
         {
             repeater(Group)
             {
-                field(TableNo; TableNo) { }
-                field("No."; "No.") { }
-                field(TableName; TableName) { }
-                field(FieldName; FieldName) { }
-                field(Type; Type) { }
-                field(Len; Len) { }
-                field(Class; Class) { }
-                field(Enabled; Enabled) { }
-                field("Type Name"; "Type Name") { }
-                field("Field Caption"; "Field Caption") { }
-                field(RelationTableNo; RelationTableNo) { }
-                field(RelationFieldNo; RelationFieldNo) { }
-                field(SQLDataType; SQLDataType) { }
-                field(OptionString; OptionString) { }
-                field(ObsoleteState; ObsoleteState) { }
-                field(ObsoleteReason; ObsoleteReason) { }
-                field(DataClassification; DataClassification) { }
+                field(TableNo; Rec.TableNo) { }
+                field("No."; Rec."No.") { }
+                field(TableName; Rec.TableName) { }
+                field(FieldName; Rec.FieldName) { }
+                field(Type; Rec.Type) { }
+                field(Len; Rec.Len) { }
+                field(Class; Rec.Class) { }
+                field(Enabled; Rec.Enabled) { }
+                field("Type Name"; Rec."Type Name") { }
+                field("Field Caption"; Rec."Field Caption") { }
+                field(RelationTableNo; Rec.RelationTableNo) { }
+                field(RelationFieldNo; Rec.RelationFieldNo) { }
+                field(SQLDataType; Rec.SQLDataType) { }
+                field(OptionString; Rec.OptionString) { }
+                field(ObsoleteState; Rec.ObsoleteState) { }
+                field(ObsoleteReason; Rec.ObsoleteReason) { }
+                field(DataClassification; Rec.DataClassification) { }
             }
         }
     }
@@ -34,4 +35,6 @@ page 50115 "HIS Fields"
     {
     }
 }
+
+#pragma implicitwith restore
 

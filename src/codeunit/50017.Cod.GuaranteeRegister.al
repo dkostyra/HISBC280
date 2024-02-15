@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 codeunit 50017 "HISGuarantee - Register"
 {
     // ---------------------------------------------------------------
@@ -16,19 +17,19 @@ codeunit 50017 "HISGuarantee - Register"
         Template: Record "CDC Template";
         GuaranteeStatement: Record "HISGuarantee Statement";
     begin
-        ValidateDocument;
+        Rec.ValidateDocument;
         Commit;
 
-        CheckOkToRegister;
+        Rec.CheckOkToRegister;
 
-        DocCat.Get("Document Category Code");
-        Template.Get("Template No.");
+        DocCat.Get(Rec."Document Category Code");
+        Template.Get(Rec."Template No.");
 
         // PERFORM STEP 1
         PerformStep1(Rec, Template, GuaranteeStatement);
 
         // SHOW REGISTERED DOCUMENT
-        if GuiAllowed and "Show after Register" and not "Batch Register" then
+        if GuiAllowed and Rec."Show after Register" and not Rec."Batch Register" then
             ShowAfterRegister(Rec);
     end;
 
@@ -125,4 +126,6 @@ codeunit 50017 "HISGuarantee - Register"
           GetLastErrorText) + Text009);
     end;
 }
+
+#pragma implicitwith restore
 

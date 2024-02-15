@@ -1,3 +1,5 @@
+/*
+// ToDo : Missing Field "Lost Jobs as PM"
 pageextension 50203 HISpageextension50203 extends KVSPSAProjectManagerActivit
 {
     // #1..53
@@ -19,4 +21,4 @@ pageextension 50203 HISpageextension50203 extends KVSPSAProjectManagerActivit
         }
     }
 }
-
+*/

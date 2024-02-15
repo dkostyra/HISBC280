@@ -1,5 +1,6 @@
 page 50107 "HISHKN Job Activities"
 {
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -319,5 +320,6 @@ page 50107 "HISHKN Job Activities"
         ActMonthEnd: Date;
         LastMonthStart: Date;
         LastMonthEnd: Date;
+        */
 }
 

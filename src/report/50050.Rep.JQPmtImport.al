@@ -1,5 +1,6 @@
 report 50050 "HISJQ Pmt. Import"
-{
+{  // ToDo : Check if Object still needed
+    /*
     // HIS
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/JQPmtImport.rdlc';
@@ -108,5 +109,6 @@ report 50050 "HISJQ Pmt. Import"
         end;
 
     end;
+    */
 }
 

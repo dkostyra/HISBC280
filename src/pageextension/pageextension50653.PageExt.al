@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50653 HISpageextension50653 extends "CDC Purchase List Archive"
 {
     // ---------------------------------------------------------------
@@ -12,15 +13,17 @@ pageextension 50653 HISpageextension50653 extends "CDC Purchase List Archive"
     {
         addafter("Currency Code")
         {
-            field("HISaWF - Project No."; "HISaWF - Project No.")
+            field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
                 Description = 'HIS';
             }
-            field("HISaWF - Responsibility Center"; "HISaWF - Responsibility Center")
+            field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
                 Description = 'HIS';
             }
         }
     }
 }
+
+#pragma implicitwith restore
 

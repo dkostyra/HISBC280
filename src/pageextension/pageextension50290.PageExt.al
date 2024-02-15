@@ -280,7 +280,7 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
                 Visible = JobIndependentVisible;
             }
         }
-        addafter("Work Package Code")
+        addafter("KVSPSATC Work Package Code")
         {
             field("HISTask Code"; Rec."Task Code")
             {
@@ -433,31 +433,31 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
         //end;
 
         //Unsupported feature: Property Deletion (Enabled) on ""Dokument löschen"(Action 1113400013)".
+        // ToDo : Show/delete Documents
+        // addafter(Documents)
+        // {
+        //     group(HISDocuments)
+        //     {
+        //         Caption = 'Documents';
+        //         Image = ElectronicDoc;
+        //         Visible = NOT ScanDocumentVisible;
+        //     }
+        // }
+        // addafter("Dokument anzeigen")
+        // {
+        //     action("Dokument löschen")
+        //     {
+        //         ApplicationArea = All;
+        //         Caption = 'Delete Document';
+        //         Enabled = OneDocumentAvailable;
+        //         Image = Delete;
 
-        addafter(Documents)
-        {
-            group(HISDocuments)
-            {
-                Caption = 'Documents';
-                Image = ElectronicDoc;
-                Visible = NOT ScanDocumentVisible;
-            }
-        }
-        addafter("Dokument anzeigen")
-        {
-            action("Dokument löschen")
-            {
-                ApplicationArea = All;
-                Caption = 'Delete Document';
-                Enabled = OneDocumentAvailable;
-                Image = Delete;
-
-                trigger OnAction()
-                begin
-                    DocScanHook.DeleteDocumentPartAcc(Rec);
-                end;
-            }
-        }
+        //         trigger OnAction()
+        //         begin
+        //             DocScanHook.DeleteDocumentPartAcc(Rec);
+        //         end;
+        //     }
+        // }
         addafter(Dimensions)
         {
             action("HISRecalculation meal deduction")
@@ -470,7 +470,8 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
 
                 trigger OnAction()
                 begin
-                    PartAccountHooks.RecalculateMealDeductionSameDay(Rec);
+                    // ToDo : Missing Functins "RecalculateMealDeductionSameDay"
+                    //PartAccountHooks.RecalculateMealDeductionSameDay(Rec);
                 end;
             }
         }
@@ -603,57 +604,58 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
     var
         lSetup: Record "CRK Setup";
     begin
-        lSetup.Get;
-        JobIndependentVisible := lSetup.ApprovalByJobManager;
+        // ToDo : CRK Setup visibility
+        // lSetup.Get;
+        // JobIndependentVisible := lSetup.ApprovalByJobManager;
 
-        HotelAndMealsVisible := lSetup."Hotel and Meals Unvisible";
-        TravelCourseVisible := lSetup."Travel Course Unvisible";
-        SplittingVisible := lSetup."Splitting Unvisible";
-        StaffCarVisible := lSetup."Staff Car Unvisible";
-        CommentsVisible := lSetup."Comments Unvisible";
-        DimensionsVisible := lSetup."Dimensions Unvisible";
-        ScanDocumentVisible := lSetup."Scan Document Unvisible";
-        RecalcMealDeductionVisible := not lSetup.ReCalcMealDeductionUnvisible;
+        // HotelAndMealsVisible := lSetup."Hotel and Meals Unvisible";
+        // TravelCourseVisible := lSetup."Travel Course Unvisible";
+        // SplittingVisible := lSetup."Splitting Unvisible";
+        // StaffCarVisible := lSetup."Staff Car Unvisible";
+        // CommentsVisible := lSetup."Comments Unvisible";
+        // DimensionsVisible := lSetup."Dimensions Unvisible";
+        // ScanDocumentVisible := lSetup."Scan Document Unvisible";
+        // RecalcMealDeductionVisible := not lSetup.ReCalcMealDeductionUnvisible;
 
-        PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Shortcut Dimension 1 Code"), SC1Visible, SC1Editable);
-        PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Shortcut Dimension 2 Code"), SC2Visible, SC2Editable);
-        PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Job No./Customer"), JobVisible, JobEditable);
-        PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Travel-Type"), TravelTypeVisible, TravelTypeEditable);
-        PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Job Task Code"), JobTaskVisible, JobTaskEditable);
-        PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Job Line Type"), JobLineTypeVisible, JobLineTypeEditable);
-        PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Reason Code"), ReasonCodeVisible, ReasonCodeEditable);
-        PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Expenses Group"), ExpensesGroupVisible, ExpensesGroupEditable);
-        PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Resource No."), ResourceVisible, ResourceEditable);
-        PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo(Destination), DestinationVisible, DestinationEditable);
-        PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Travel-Purpose"), PurposeVisible, PurposeEditable);
-        PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo(Kilometers), KilometerVisible, KilometerEditable);
+        // PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Shortcut Dimension 1 Code"), SC1Visible, SC1Editable);
+        // PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Shortcut Dimension 2 Code"), SC2Visible, SC2Editable);
+        // PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Job No./Customer"), JobVisible, JobEditable);
+        // PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Travel-Type"), TravelTypeVisible, TravelTypeEditable);
+        // PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Job Task Code"), JobTaskVisible, JobTaskEditable);
+        // PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Job Line Type"), JobLineTypeVisible, JobLineTypeEditable);
+        // PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Reason Code"), ReasonCodeVisible, ReasonCodeEditable);
+        // PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Expenses Group"), ExpensesGroupVisible, ExpensesGroupEditable);
+        // PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Resource No."), ResourceVisible, ResourceEditable);
+        // PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo(Destination), DestinationVisible, DestinationEditable);
+        // PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo("Travel-Purpose"), PurposeVisible, PurposeEditable);
+        // PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account", Rec.FieldNo(Kilometers), KilometerVisible, KilometerEditable);
 
-        //in dieser Page soll der Schreibschutz ignoriert werden...
-        SC1Editable := true;
-        SC2Editable := true;
-        JobEditable := true;
-        TravelTypeEditable := true;
-        JobTaskEditable := true;
-        JobLineTypeEditable := true;
-        ReasonCodeEditable := true;
-        ExpensesGroupEditable := true;
-        ResourceEditable := true;
-        DestinationEditable := true;
-        PurposeEditable := true;
-        KilometerEditable := true;
+        // //in dieser Page soll der Schreibschutz ignoriert werden...
+        // SC1Editable := true;
+        // SC2Editable := true;
+        // JobEditable := true;
+        // TravelTypeEditable := true;
+        // JobTaskEditable := true;
+        // JobLineTypeEditable := true;
+        // ReasonCodeEditable := true;
+        // ExpensesGroupEditable := true;
+        // ResourceEditable := true;
+        // DestinationEditable := true;
+        // PurposeEditable := true;
+        // KilometerEditable := true;
 
-        PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Shortcut Dimension 1 Code"), SC1Mandatory);
-        PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Shortcut Dimension 2 Code"), SC2Mandatory);
-        PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Job No./Customer"), JobMandatory);
-        PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Travel-Type"), TravelTypeMandatory);
-        PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Job Task Code"), JobTaskMandatory);
-        PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Job Line Type"), JobLineTypeMandatory);
-        PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Reason Code"), ReasonCodeMandatory);
-        PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Expenses Group"), ExpensesGroupMandatory);
-        PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Resource No."), ResourceMandatory);
-        PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo(Destination), DestinationMandatory);
-        PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Travel-Purpose"), PurposeMandatory);
-        PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo(Kilometers), KilometerMandatory);
+        // PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Shortcut Dimension 1 Code"), SC1Mandatory);
+        // PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Shortcut Dimension 2 Code"), SC2Mandatory);
+        // PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Job No./Customer"), JobMandatory);
+        // PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Travel-Type"), TravelTypeMandatory);
+        // PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Job Task Code"), JobTaskMandatory);
+        // PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Job Line Type"), JobLineTypeMandatory);
+        // PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Reason Code"), ReasonCodeMandatory);
+        // PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Expenses Group"), ExpensesGroupMandatory);
+        // PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Resource No."), ResourceMandatory);
+        // PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo(Destination), DestinationMandatory);
+        // PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo("Travel-Purpose"), PurposeMandatory);
+        // PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account", Rec.FieldNo(Kilometers), KilometerMandatory);
     end;
 }
 

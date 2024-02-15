@@ -1,5 +1,7 @@
 report 50500 "HISUpdate Addition"
 {
+    // ToDo : Update Addition
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -241,5 +243,6 @@ report 50500 "HISUpdate Addition"
         SuccessMsg: Label 'The batch has been successful.';
         UserSetup: Record "User Setup";
         SingleInstanceMgt: Codeunit "Single Instance Mgt";
+        */
 }
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50098 "HISJob Time Activities HBP"
 {
     // ---------------------------------------------------------------
@@ -130,16 +131,16 @@ page 50098 "HISJob Time Activities HBP"
             cuegroup("Posted Times")
             {
                 Caption = 'Posted Times';
-                field("Time Qty. last Week"; "Time Qty. last Week")
+                field("Time Qty. last Week"; Rec."Time Qty. last Week")
                 {
                     DecimalPlaces = 0 : 2;
 
-                    trigger OnDrillDown()
-                    begin
-                        // START PSA007.stw
-                        DrillDownFields(FieldNo("Time Qty. last Week"));
-                        // STOP PSA007.stw
-                    end;
+                    // trigger OnDrillDown()
+                    // begin
+                    //     // START PSA007.stw
+                    //     DrillDownFields(FieldNo("Time Qty. last Week"));
+                    //     // STOP PSA007.stw
+                    // end;
                 }
                 field(PercLastWeek; PercLastWeek)
                 {
@@ -148,16 +149,16 @@ page 50098 "HISJob Time Activities HBP"
                     Caption = 'Last Week';
                     Visible = UserHasReadPermission;
                 }
-                field("Time Qty. this Week"; "Time Qty. this Week")
+                field("Time Qty. this Week"; Rec."Time Qty. this Week")
                 {
                     DecimalPlaces = 0 : 2;
 
-                    trigger OnDrillDown()
-                    begin
-                        // START PSA007.stw
-                        DrillDownFields(FieldNo("Time Qty. this Week"));
-                        // STOP PSA007.stw
-                    end;
+                    // trigger OnDrillDown()
+                    // begin
+                    //     // START PSA007.stw
+                    //     DrillDownFields(FieldNo("Time Qty. this Week"));
+                    //     // STOP PSA007.stw
+                    // end;
                 }
                 field(PercThisWeek; PercThisWeek)
                 {
@@ -178,14 +179,14 @@ page 50098 "HISJob Time Activities HBP"
     begin
         // START PSA005.stw
         if UserHasReadPermission then begin
-            CalcFields("Res. Capacity t. Week", "Res. Capacity l. Week");
+            Rec.CalcFields("Res. Capacity t. Week", "Res. Capacity l. Week");
 
-            if "Res. Capacity t. Week" > 0 then begin
-                PercThisWeek := "Time Qty. this Week" / "Res. Capacity t. Week";
+            if Rec."Res. Capacity t. Week" > 0 then begin
+                PercThisWeek := Rec."Time Qty. this Week" / Rec."Res. Capacity t. Week";
             end;
 
-            if "Res. Capacity l. Week" > 0 then begin
-                PercLastWeek := "Time Qty. last Week" / "Res. Capacity l. Week";
+            if Rec."Res. Capacity l. Week" > 0 then begin
+                PercLastWeek := Rec."Time Qty. last Week" / Rec."Res. Capacity l. Week";
             end;
         end;
         // STOP PSA005.stw
@@ -196,16 +197,16 @@ page 50098 "HISJob Time Activities HBP"
         ResCapacityEntryLoc: Record "Res. Capacity Entry";
         JobTimeLedgerEntryLoc: Record KVSPSAJobTimeLedgerEntry;
     begin
-        Reset;
-        if not Get then begin
-            Init;
-            Insert;
+        Rec.Reset;
+        if not Rec.Get then begin
+            Rec.Init;
+            Rec.Insert;
         end;
 
-        SetFilter("Date Filter this Week", '%1..%2', CalcDate('<-WD1>'), Today);
-        SetFilter("Date Filter last Week", '%1..%2', CalcDate('<-WD1-1W>'), CalcDate('<-WD7>'));
+        Rec.SetFilter("Date Filter this Week", '%1..%2', CalcDate('<-WD1>'), Today);
+        Rec.SetFilter("Date Filter last Week", '%1..%2', CalcDate('<-WD1-1W>'), CalcDate('<-WD7>'));
         if UserSetup.Get(UserId) then;
-        SetFilter("Resource Filter", '%1', UserSetup."KVSPSAResource No.");
+        Rec.SetFilter("Resource Filter", '%1', UserSetup."KVSPSAResource No.");
 
         PercThisWeek := 0;
         PercLastWeek := 0;
@@ -261,4 +262,6 @@ page 50098 "HISJob Time Activities HBP"
         exit(true);
     end;
 }
+
+#pragma implicitwith restore
 

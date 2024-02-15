@@ -1,5 +1,7 @@
 report 50110 "Job Eval. Input - Period Comp."
 {
+    // ToDo : Check if Object still needed
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // Module : KUMAVISION project (PSA)
@@ -302,5 +304,6 @@ report 50110 "Job Eval. Input - Period Comp."
         end;
         // HIS.DAKO--
     end;
+    */
 }
 

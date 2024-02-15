@@ -1,3 +1,5 @@
+/*
+// ToDo : ECM File Plan Integration
 pageextension 50293 HISpageextension50293 extends "CRK Posted Account"
 {
     // #1..13
@@ -40,7 +42,7 @@ pageextension 50293 HISpageextension50293 extends "CRK Posted Account"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
+        ECMManagementLoc: Codeunit "ECM Management";
 
     var
         _ECM_: Boolean;
@@ -62,78 +64,78 @@ pageextension 50293 HISpageextension50293 extends "CRK Posted Account"
 
     ShowAllDocsEnabled := DocScanHook.PostedAccountHasDocuments(Rec);
     */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..7
-    // START ECM001.stw
-    if FilePlanActive then
-      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-    if QueryActive then
-      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-    // STOP ECM001.stw
-    */
-    //end;
+//end;
+//>>>> MODIFIED CODE:
+//begin
+/*
+#1..7
+// START ECM001.stw
+if FilePlanActive then
+  CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+if QueryActive then
+  CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+// STOP ECM001.stw
+*/
+//end;
 
 
-    //Unsupported feature: Code Insertion on "OnNextRecord".
+//Unsupported feature: Code Insertion on "OnNextRecord".
 
-    //trigger OnNextRecord()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    // START ECM001.stw
-    Next(Steps);
-    if FilePlanActive then begin
-      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-    end;
-    if QueryActive then begin
-      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-      CurrPage.QueryPart.PAGE.QueryAction();
-    end;
-    exit(Steps);
-    // STOP ECM001.stw
-    */
-    //end;
-
-
-    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
-
-    //trigger (Variable: _ECMLoc_)()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    */
-    //end;
+//trigger OnNextRecord()
+//Parameters and return type have not been exported.
+//begin
+/*
+// START ECM001.stw
+Next(Steps);
+if FilePlanActive then begin
+  CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+  CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+end;
+if QueryActive then begin
+  CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+  CurrPage.QueryPart.PAGE.QueryAction();
+end;
+exit(Steps);
+// STOP ECM001.stw
+*/
+//end;
 
 
-    //Unsupported feature: Code Modification on "OnOpenPage".
+//Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
-    //trigger OnOpenPage()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    //Returncode Warranty
-    //1 no filter
-    //2 Employee
-    #4..22
-    CalcFields("Employee Authorization");
+//trigger (Variable: _ECMLoc_)()
+//Parameters and return type have not been exported.
+//begin
+/*
+*/
+//end;
 
-    SetFieldVisibilities();
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..25
 
-    // START ECM001.stw
-    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"CRK Posted Account",2);
-    QueryActive := ECMManagementLoc.ECMActive(DATABASE::"CRK Posted Account",1);
-    // STOP ECM001.stw
-    */
-    //end;
-}
+//Unsupported feature: Code Modification on "OnOpenPage".
+
+//trigger OnOpenPage()
+//>>>> ORIGINAL CODE:
+//begin
+/*
+//Returncode Warranty
+//1 no filter
+//2 Employee
+#4..22
+CalcFields("Employee Authorization");
+
+SetFieldVisibilities();
+*/
+//end;
+//>>>> MODIFIED CODE:
+//begin
+/*
+#1..25
+
+// START ECM001.stw
+FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"CRK Posted Account",2);
+QueryActive := ECMManagementLoc.ECMActive(DATABASE::"CRK Posted Account",1);
+// STOP ECM001.stw
+*/
+//end;
+//}
 

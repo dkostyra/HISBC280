@@ -37,7 +37,7 @@ tableextension 50134 HIStableextension50134 extends "KVSPSA Job PSP Line Templat
             Description = 'HIS.DAKO';
             TableRelation = Resource."No.";
         }
-        field(50800; "HISOutline Agreement Performance"; Boolean)
+        field(50800; "HISOutlineAgreementPerform"; Boolean)
         {
             Caption = 'Outline Agreement Performance';
             DataClassification = CustomerContent;

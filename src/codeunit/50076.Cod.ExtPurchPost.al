@@ -17,7 +17,7 @@ codeunit 50076 "HISExt. Purch. Post"
     local procedure FillRemaingPmtDiscPossibleBeforePostVendorEntry(var GenJnlLine: Record "Gen. Journal Line"; var PurchHeader: Record "Purchase Header"; var TotalPurchLine: Record "Purchase Line"; var TotalPurchLineLCY: Record "Purchase Line"; PreviewMode: Boolean)
     begin
         // HIS087.dako++
-        GenJnlLine."HISRemaining Pmt. Disc. Possible" := PurchHeader.HISRemainingPmtDiscPossible;
+        GenJnlLine."HISRemainingPmt Disc. Possible" := PurchHeader.HISRemainingPmtDiscPossible;
         // HIS087.dako--
     end;
 
@@ -35,14 +35,14 @@ codeunit 50076 "HISExt. Purch. Post"
     begin
         // HIS.DAKO++
         PurchSetup.Get;
-        if PurchSetup."HISPost released Documents only" then
+        if PurchSetup."HISPostreleasedDocumentsonly" then
             PurchaseHeader.TestField(Status, PurchaseHeader.Status::Released);
         if PurchSetup."HISCheck Dimension on Post" <> '' then begin
-            if PurchSetup."HISCheck Dim. Gen. Post. G Filter" <> '' then begin
+            if PurchSetup."HISCheckDimGenPostGFilter" <> '' then begin
                 lPurchHeader.SetRange("Document Type", PurchaseHeader."Document Type");
                 lPurchHeader.SetRange("No.", PurchaseHeader."No.");
-                if PurchSetup."HISCheck Dim. Gen. Post. G Filter" <> '' then
-                    lPurchHeader.SetFilter("Gen. Bus. Posting Group", PurchSetup."HISCheck Dim. Gen. Post. G Filter");
+                if PurchSetup."HISCheckDimGenPostGFilter" <> '' then
+                    lPurchHeader.SetFilter("Gen. Bus. Posting Group", PurchSetup."HISCheckDimGenPostGFilter");
                 if not lPurchHeader.FindFirst then
                     exit;
             end;

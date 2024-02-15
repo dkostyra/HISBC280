@@ -65,7 +65,7 @@ codeunit 50073 "Ext. Release Purchase Document"
                 end;
             PurchHeader."Document Type"::Invoice, PurchHeader."Document Type"::"Credit Memo":
                 begin
-                    if not UserSetupLoc."HISAllow Purch. Invoice Release" then
+                    if not UserSetupLoc."HISAllowPurchInvoiceRelease" then
                         Error(C_KVS_NoPermissionsForReleaseErr);
                 end;
         end;//CASE

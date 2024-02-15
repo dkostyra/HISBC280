@@ -89,27 +89,24 @@ report 50104 "HISCalculate CashPool"
     var
         dPostDate: Date;
     begin
-        with GLJournal do begin
-            Init;
-            "Journal Template Name" := TemlateName;
-            "Journal Batch Name" := BatchName;
-            "Line No." := NextLineNo;
-            "Document No." := 'CASHPOOL';
+        GLJournal.Init;
+        GLJournal."Journal Template Name" := TemlateName;
+        GLJournal."Journal Batch Name" := BatchName;
+        GLJournal."Line No." := NextLineNo;
+        GLJournal."Document No." := 'CASHPOOL';
 
-            dPostDate := "G/L Account".GetRangeMax("Date Filter");
-            if dPostDate <> 0D then
-                "Posting Date" := dPostDate
-            else
-                "Posting Date" := WorkDate;
-            NextLineNo += 10000;
-            Validate("Account Type", "Account Type"::"G/L Account");
-            Validate("Account No.", pFordKto);
-            Validate(Amount, pAmount);
-            Validate("Bal. Account Type", "Bal. Account Type"::"G/L Account");
-            Validate("Bal. Account No.", pVerbKto);
-            Insert;
-
-        end;
+        dPostDate := "G/L Account".GetRangeMax("Date Filter");
+        if dPostDate <> 0D then
+            GLJournal."Posting Date" := dPostDate
+        else
+            GLJournal."Posting Date" := WorkDate;
+        NextLineNo += 10000;
+        GLJournal.Validate(GLJournal."Account Type", GLJournal."Account Type"::"G/L Account");
+        GLJournal.Validate(GLJournal."Account No.", pFordKto);
+        GLJournal.Validate(GLJournal.Amount, pAmount);
+        GLJournal.Validate(GLJournal."Bal. Account Type", GLJournal."Bal. Account Type"::"G/L Account");
+        GLJournal.Validate(GLJournal."Bal. Account No.", pVerbKto);
+        GLJournal.Insert;
     end;
 
     internal procedure SetJnlTemplateBatch(pTempateName: Code[20]; pBatchName: Code[20])

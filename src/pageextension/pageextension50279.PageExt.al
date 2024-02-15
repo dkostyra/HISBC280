@@ -1,3 +1,5 @@
+/*
+// ToDo : Missing Page "Person in Charge Cockpit"
 pageextension 50279 HISpageextension50279 extends "Person in Charge Cockpit"
 {
     // #1..82
@@ -80,7 +82,7 @@ pageextension 50279 HISpageextension50279 extends "Person in Charge Cockpit"
 
     var
         _ECMLoc_: Boolean;
-        ECMManagementLoc: Codeunit "HISECM Management";
+        ECMManagementLoc: Codeunit "ECM Management";
 
     var
         _ECM_: Boolean;
@@ -91,146 +93,146 @@ pageextension 50279 HISpageextension50279 extends "Person in Charge Cockpit"
         _HIS_: Boolean;
         bShowBranch: Boolean;
 
+*/
+//Unsupported feature: Code Modification on "OnAfterGetRecord".
 
-    //Unsupported feature: Code Modification on "OnAfterGetRecord".
+//trigger OnAfterGetRecord()
+//>>>> ORIGINAL CODE:
+//begin
+/*
+if Type = Type::Company then begin
+  ContactLib.GetCurrNoAndTableIDByContNo("No.",CurrNo,CurrTableID);
+end else begin
+  ContactLib.GetCurrNoAndTableIDByContNo("Company No.",CurrNo,CurrTableID);
+end;
+*/
+//end;
+//>>>> MODIFIED CODE:
+//begin
+/*
+#1..5
 
-    //trigger OnAfterGetRecord()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    if Type = Type::Company then begin
-      ContactLib.GetCurrNoAndTableIDByContNo("No.",CurrNo,CurrTableID);
-    end else begin
-      ContactLib.GetCurrNoAndTableIDByContNo("Company No.",CurrNo,CurrTableID);
-    end;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..5
+// START ECM001.stw
+if FilePlanActive then
+  CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
+if QueryActive then
+  CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+// STOP ECM001.stw
 
-    // START ECM001.stw
-    if FilePlanActive then
-      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-    if QueryActive then
-      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-    // STOP ECM001.stw
-
-    // HIS.DAKO++
-    bShowBranch := Type = Type::Company;
-    CurrPage."Contact Industry Group Sub".PAGE.Editable(bShowBranch);
-    // HIS.DAKO--
-    */
-    //end;
-
-
-    //Unsupported feature: Code Modification on "OnInit".
-
-    //trigger OnInit()
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    NoOfJobResponsibilitiesEnabled := true;
-    OrganizationalLevelCodeEnabled := true;
-    CompanyNameEnabled := true;
-    #4..11
-    EMailEnabled := true;
-    FaxNoEnabled := true;
-    // Stop kfw014.wme
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..14
-
-    // HIS.DAKO++
-    bShowBranch := false;
-    // HIS.DAKO--
-    */
-    //end;
+// HIS.DAKO++
+bShowBranch := Type = Type::Company;
+CurrPage."Contact Industry Group Sub".PAGE.Editable(bShowBranch);
+// HIS.DAKO--
+*/
+//end;
 
 
-    //Unsupported feature: Code Insertion on "OnModifyRecord".
+//Unsupported feature: Code Modification on "OnInit".
 
-    //trigger OnModifyRecord(): Boolean
-    //begin
-    /*
-    // START ECM001.stw
-    if QueryActive then begin
-      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-      CurrPage.QueryPart.PAGE.QueryAction;
-    end;
-    // STOP ECM001.stw
-    */
-    //end;
+//trigger OnInit()
+//Parameters and return type have not been exported.
+//>>>> ORIGINAL CODE:
+//begin
+/*
+NoOfJobResponsibilitiesEnabled := true;
+OrganizationalLevelCodeEnabled := true;
+CompanyNameEnabled := true;
+#4..11
+EMailEnabled := true;
+FaxNoEnabled := true;
+// Stop kfw014.wme
+*/
+//end;
+//>>>> MODIFIED CODE:
+//begin
+/*
+#1..14
 
-
-    //Unsupported feature: Code Modification on "OnNextRecord".
-
-    //trigger OnNextRecord()
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    // START ECM001.stw
-    Next(Steps);
-    if FilePlanActive then begin
-      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-    end;
-    if QueryActive then begin
-      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-      CurrPage.QueryPart.PAGE.QueryAction();
-    end;
-    exit(Steps);
-    // STOP ECM001.stw
-    */
-    //end;
+// HIS.DAKO++
+bShowBranch := false;
+// HIS.DAKO--
+*/
+//end;
 
 
-    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+//Unsupported feature: Code Insertion on "OnModifyRecord".
 
-    //trigger (Variable: _ECMLoc_)()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    */
-    //end;
+//trigger OnModifyRecord(): Boolean
+//begin
+/*
+// START ECM001.stw
+if QueryActive then begin
+  CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
+  CurrPage.QueryPart.PAGE.QueryAction;
+end;
+// STOP ECM001.stw
+*/
+//end;
 
 
-    //Unsupported feature: Code Modification on "OnOpenPage".
+//Unsupported feature: Code Modification on "OnNextRecord".
 
-    //trigger OnOpenPage()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    if not MapMgt.TestSetup then
-      MapPointVisible := false;
+//trigger OnNextRecord()
+//Parameters and return type have not been exported.
+//>>>> ORIGINAL CODE:
+//begin
+/*
+*/
+//end;
+//>>>> MODIFIED CODE:
+//begin
+/*
+// START ECM001.stw
+Next(Steps);
+if FilePlanActive then begin
+  CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
+  CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+end;
+if QueryActive then begin
+  CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
+  CurrPage.QueryPart.PAGE.QueryAction();
+end;
+exit(Steps);
+// STOP ECM001.stw
+*/
+//end;
 
-    #4..10
-    // start zpe-001.mkl
-    CallsVisible := ModuleMgtZPE.CallsVisible;
-    // stop zpe-001.mkl
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..13
 
-    // START ECM001.stw
-    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Contact,2);
-    QueryActive := ECMManagementLoc.ECMActive(DATABASE::Contact,1);
-    // STOP ECM001.stw
-    */
-    //end;
-}
+//Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
+
+//trigger (Variable: _ECMLoc_)()
+//Parameters and return type have not been exported.
+//begin
+/*
+*/
+//end;
+
+
+//Unsupported feature: Code Modification on "OnOpenPage".
+
+//trigger OnOpenPage()
+//>>>> ORIGINAL CODE:
+//begin
+/*
+if not MapMgt.TestSetup then
+  MapPointVisible := false;
+
+#4..10
+// start zpe-001.mkl
+CallsVisible := ModuleMgtZPE.CallsVisible;
+// stop zpe-001.mkl
+*/
+//end;
+//>>>> MODIFIED CODE:
+//begin
+/*
+#1..13
+
+// START ECM001.stw
+FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Contact,2);
+QueryActive := ECMManagementLoc.ECMActive(DATABASE::Contact,1);
+// STOP ECM001.stw
+*/
+//end;
+//}
 

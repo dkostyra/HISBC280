@@ -1,5 +1,7 @@
 page 50109 "HISFilePlan Line"
 {
+    // ToDo : Check if Object still needed
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION Projekt KVS HIS
     // ---------------------------------------------------------------
@@ -150,7 +152,7 @@ page 50109 "HISFilePlan Line"
         RecPositionOld: Text;
         Text50002: Label 'To create a new document, please drop a file onto recordtree';
         TableIDGlo: Integer;
-        ECMManagement: Codeunit "HISECM Management";
+        ECMManagement: Codeunit "ECM Management";
         FilePlanActive: Boolean;
 
     internal procedure InitECMBridge(TableNamePar: Text[250]; RecPositionPar: Text[1024]; FieldMapNoQueryPar: Integer; FieldMapNoArcPar: Integer; ForceInit: Boolean; ContextIdPar: Text)
@@ -280,5 +282,6 @@ page 50109 "HISFilePlan Line"
 
         exit(RecPositionLoc);
     end;
+    */
 }
 

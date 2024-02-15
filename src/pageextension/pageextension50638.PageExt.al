@@ -17,12 +17,12 @@ pageextension 50638 HISpageextension50638 extends "CDC Template Card"
     {
         addafter("Purch. Validate VAT Calc.")
         {
-            field("HISUpdate Adv. Plan on Register"; Rec."HISUpdate Adv. Plan on Register")
+            field("HISUpdate Adv. Plan on Register"; Rec."KVSADVDCUpd. Adv. Plan on Reg.")
             {
                 Description = 'KVS New';
                 ToolTip = 'Specifies whether registering Advance Invoices leads to an update of the corresponding advance plan.';
             }
-            field("HISAllow Create Adv. Entry"; Rec."HISAllow Create Adv. Entry")
+            field("HISAllow Create Adv. Entry"; Rec."KVSADVDCAllow create Adv.Entr.")
             {
                 ToolTip = 'Specifies whether new Advance Planning Entries can be created while registering a document.';
             }
@@ -34,7 +34,7 @@ pageextension 50638 HISpageextension50638 extends "CDC Template Card"
                 {
                     Description = 'KVS';
                 }
-                field("HISHint for unmatched order lines"; Rec."HISHint for unmatched order lines")
+                field("HISHintForUnmatchedOrderLines"; Rec."HISHintForUnmatchedOrderLines")
                 {
                     Description = 'KVS';
                 }
@@ -42,11 +42,11 @@ pageextension 50638 HISpageextension50638 extends "CDC Template Card"
                 {
                     Description = 'KVS';
                 }
-                field("HISTransfer Prices to Order Lines"; Rec."HISTransfer Prices to Order Lines")
+                field("HISTransferPricestoOrderLines"; Rec."HISTransferPricestoOrderLines")
                 {
                     Description = 'KVS';
                 }
-                field("HISTransfer Qty. from Order Conf."; Rec."HISTransfer Qty. from Order Conf.") { }
+                field("HISTransferQtyfromOrderConf"; Rec."HISTransferQtyfromOrderConf") { }
             }
         }
     }

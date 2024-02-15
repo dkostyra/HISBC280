@@ -1,3 +1,5 @@
+/*
+// ToDo : Not Allowed by License
 tableextension 50380 HIStableextension50380 extends "aWF - To-do Template"
 {
     // #1..12
@@ -25,4 +27,5 @@ tableextension 50380 HIStableextension50380 extends "aWF - To-do Template"
         }
     }
 }
+*/
 

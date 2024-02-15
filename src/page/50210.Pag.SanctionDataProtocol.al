@@ -131,7 +131,8 @@ page 50210 "HISSanction Data Protocol"
                 var
                     ZerberusSanctionCheckMgtLoc: Codeunit "Zerberus Sanction Check Mgt.";
                 begin
-                    ZerberusSanctionCheckMgtLoc.SendMailToSCheckOfficer(Rec."Transaction No.");
+                    // ToDo : Zerberus Send Mail
+                    //ZerberusSanctionCheckMgtLoc.SendMailToSCheckOfficer(Rec."Transaction No.");
                 end;
             }
             action(CheckCurrTansaction)
@@ -146,7 +147,8 @@ page 50210 "HISSanction Data Protocol"
                 var
                     ZerberusSanctionCheckMgtLoc: Codeunit "Zerberus Sanction Check Mgt.";
                 begin
-                    ZerberusSanctionCheckMgtLoc.RunSingleCheckFromLog(Rec."Transaction No.");
+                    // ToDo : Zerberus Single Check
+                    //ZerberusSanctionCheckMgtLoc.RunSingleCheckFromLog(Rec."Transaction No.");
                 end;
             }
         }

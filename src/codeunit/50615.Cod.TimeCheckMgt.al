@@ -31,41 +31,42 @@ codeunit 50615 "HISTime Check Mgt."
         C_KVS_NoOldHeaderFoundErr: Label 'Neither a open nor a posted ZDE Card has been found for resource %1.';
         C_KVS_FinishOldZDEFirstErr: Label 'On %1 a ZDE Card has been found, but without lines. Please finish the old ZDE-Card first, so that it can be used as a base.';
 
-    [EventSubscriber(ObjectType::Codeunit, 5026225, 'OnBeforeReleaseZDEHeader', '', false, false)]
-    local procedure CheckTimesZDEHeaderOnRelease(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
-    var
-        TimeCheckSetupLoc: Record "HISTime Check Setup";
-        TimeCheckStageLoc: Record "HISTime Check Stage";
-    begin
-        //IF ZDEHeaderVar.Status <> ZDEHeaderVar.Status::released THEN BEGIN  // HIS.DAKO--
-        if ZDEHeaderVar.Status = ZDEHeaderVar.Status::released then begin     // HIS.DAKO++
-            exit;
-        end;
+    // ToDo : Missing Event
+    // [EventSubscriber(ObjectType::Codeunit, 5026225, 'OnBeforeReleaseZDEHeader', '', false, false)]
+    // local procedure CheckTimesZDEHeaderOnRelease(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
+    // var
+    //     TimeCheckSetupLoc: Record "HISTime Check Setup";
+    //     TimeCheckStageLoc: Record "HISTime Check Stage";
+    // begin
+    //     //IF ZDEHeaderVar.Status <> ZDEHeaderVar.Status::released THEN BEGIN  // HIS.DAKO--
+    //     if ZDEHeaderVar.Status = ZDEHeaderVar.Status::released then begin     // HIS.DAKO++
+    //         exit;
+    //     end;
 
-        if not TimeCheckSetupLoc.Get then begin
-            exit;
-        end;
-        if not TimeCheckSetupLoc."Time Check Activated" then begin
-            exit;
-        end;
+    //     if not TimeCheckSetupLoc.Get then begin
+    //         exit;
+    //     end;
+    //     if not TimeCheckSetupLoc."Time Check Activated" then begin
+    //         exit;
+    //     end;
 
-        ZDEHeaderVar.CalcFields("Qty. Allocated");
-        TimeCheckStageLoc.SetFilter("From Minimum Working Time (H.)", '..%1', ZDEHeaderVar."Qty. Allocated");
+    //     ZDEHeaderVar.CalcFields("Qty. Allocated");
+    //     TimeCheckStageLoc.SetFilter("From Minimum Working Time (H.)", '..%1', ZDEHeaderVar."Qty. Allocated");
 
-        // Keine Einrichtung oder Menge noch nicht erreicht.
-        if not TimeCheckStageLoc.FindLast then begin
-            exit;
-        end;
+    //     // Keine Einrichtung oder Menge noch nicht erreicht.
+    //     if not TimeCheckStageLoc.FindLast then begin
+    //         exit;
+    //     end;
 
-        if ZDEHeaderVar."Break Time" < TimeCheckStageLoc."Minimum Break (H.)" then begin
-            Error(C_KVS_MakeMoreBreaksErr,
-              TimeCheckStageLoc."From Minimum Working Time (H.)", TimeCheckStageLoc."Minimum Break (H.)",
-              TimeCheckStageLoc."Minimum Break (H.)" - ZDEHeaderVar."Break Time", ZDEHeaderVar.Date);
-        end;
-        if not TimeCheckStageLoc.Allowed then begin
-            Error(C_KVS_BurnOutErr, ZDEHeaderVar.Date, TimeCheckStageLoc."From Minimum Working Time (H.)");
-        end;
-    end;
+    //     if ZDEHeaderVar."Break Time" < TimeCheckStageLoc."Minimum Break (H.)" then begin
+    //         Error(C_KVS_MakeMoreBreaksErr,
+    //           TimeCheckStageLoc."From Minimum Working Time (H.)", TimeCheckStageLoc."Minimum Break (H.)",
+    //           TimeCheckStageLoc."Minimum Break (H.)" - ZDEHeaderVar."Break Time", ZDEHeaderVar.Date);
+    //     end;
+    //     if not TimeCheckStageLoc.Allowed then begin
+    //         Error(C_KVS_BurnOutErr, ZDEHeaderVar.Date, TimeCheckStageLoc."From Minimum Working Time (H.)");
+    //     end;
+    // end;
 
     [EventSubscriber(ObjectType::Table, 5026244, 'OnBeforeInsertEvent', '', false, false)]
     local procedure SetDefaultValuesInZDEHeaderInsert(var Rec: Record "KVSPSAZDE-Header"; RunTrigger: Boolean)
@@ -119,8 +120,9 @@ codeunit 50615 "HISTime Check Mgt."
                     if ResourceLoc.Get(ResNoPar) then begin
                         if ResourceLoc."KVSPSAWorking Hour Template" <> '' then begin
                             PSAWorkHourTemplateLoc.Get(ResourceLoc."KVSPSAWorking Hour Template");
-                            StartTimeVar := PSAWorkHourTemplateLoc."Default Start Time ZDE";
-                            EndTimeVar := PSAWorkHourTemplateLoc."Default End Time ZDE";
+                            // ToDo : Missing Fields in PSAWorkHourTemplate
+                            // StartTimeVar := PSAWorkHourTemplateLoc."Default Start Time ZDE";
+                            // EndTimeVar := PSAWorkHourTemplateLoc."Default End Time ZDE";
                             BreakVar := PSAWorkHourTemplateLoc.KVSPSADefaultBreakTime;
                         end;
                     end;

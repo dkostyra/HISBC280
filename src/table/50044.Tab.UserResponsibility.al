@@ -18,9 +18,9 @@ table 50044 "HISUser Responsibility"
             Caption = 'Responsibility Center';
             TableRelation = "Responsibility Center".Code;
         }
-        field(3; "Responsibility Center Name"; Text[50])
+        field(3; "Responsibility Center Name"; Text[100])
         {
-            CalcFormula = Lookup ("Responsibility Center".Name WHERE (Code = FIELD ("Responsibility Center")));
+            CalcFormula = Lookup("Responsibility Center".Name WHERE(Code = FIELD("Responsibility Center")));
             Caption = 'Responsibility Center Name';
             Editable = false;
             FieldClass = FlowField;

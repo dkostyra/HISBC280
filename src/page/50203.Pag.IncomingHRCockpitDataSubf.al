@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50203 "Incoming HR Cockpit Data Subf."
 {
     // ---------------------------------------------------------------
@@ -22,24 +23,24 @@ page 50203 "Incoming HR Cockpit Data Subf."
         {
             repeater(Group)
             {
-                field("Line No."; "Line No.") { }
-                field("Employee No."; "Employee No.") { }
-                field(Abbreviation; Abbreviation) { }
-                field(County; County) { }
-                field(Sex; Sex) { }
-                field("First Name"; "First Name") { }
-                field("Last Name"; "Last Name") { }
-                field(Address; Address) { }
-                field("Address 2"; "Address 2") { }
-                field("Post Code"; "Post Code") { }
-                field(City; City) { }
-                field("Country/Region Code"; "Country/Region Code") { }
-                field("Birth Date"; "Birth Date") { }
-                field("Employment Date"; "Employment Date") { }
-                field("Bank Name"; "Bank Name") { }
-                field(IBAN; IBAN) { }
-                field("Inactive Date"; "Inactive Date") { }
-                field("Cost Center Code"; "Cost Center Code") { }
+                field("Line No."; Rec."Line No.") { }
+                field("Employee No."; Rec."Employee No.") { }
+                field(Abbreviation; Rec.Abbreviation) { }
+                field(County; Rec.County) { }
+                field(Sex; Rec.Sex) { }
+                field("First Name"; Rec."First Name") { }
+                field("Last Name"; Rec."Last Name") { }
+                field(Address; Rec.Address) { }
+                field("Address 2"; Rec."Address 2") { }
+                field("Post Code"; Rec."Post Code") { }
+                field(City; Rec.City) { }
+                field("Country/Region Code"; Rec."Country/Region Code") { }
+                field("Birth Date"; Rec."Birth Date") { }
+                field("Employment Date"; Rec."Employment Date") { }
+                field("Bank Name"; Rec."Bank Name") { }
+                field(IBAN; Rec.IBAN) { }
+                field("Inactive Date"; Rec."Inactive Date") { }
+                field("Cost Center Code"; Rec."Cost Center Code") { }
             }
         }
     }
@@ -48,4 +49,6 @@ page 50203 "Incoming HR Cockpit Data Subf."
     {
     }
 }
+
+#pragma implicitwith restore
 

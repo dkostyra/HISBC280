@@ -108,7 +108,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
                 // Stop KVS001.psc
             end;
         }
-        field(50001; "HISHint for unmatched order lines"; Option)
+        field(50001; "HISHintForUnmatchedOrderLines"; Option)
         {
             Caption = 'Hint for Order lines without matched OC Line';
             DataClassification = CustomerContent;
@@ -119,7 +119,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
             trigger OnValidate()
             begin
                 // Start KVS001.psc
-                ModifyAllTemplatesOptions("HISHint for unmatched order lines", FieldNo("HISHint for unmatched order lines"));
+                ModifyAllTemplatesOptions("HISHintForUnmatchedOrderLines", FieldNo("HISHintForUnmatchedOrderLines"));
                 // Stop KVS001.psc
             end;
         }
@@ -136,7 +136,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
                 // Stop KVS001.psc
             end;
         }
-        field(50003; "HISTransfer Prices to Order Lines"; Boolean)
+        field(50003; "HISTransferPricestoOrderLines"; Boolean)
         {
             Caption = 'Transfer Prices to Order Lines';
             DataClassification = CustomerContent;
@@ -146,41 +146,42 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
             trigger OnValidate()
             begin
                 // Start KVS001.psc
-                ModifyAllTemplates(Format("HISTransfer Prices to Order Lines", 0, 9), FieldNo("HISTransfer Prices to Order Lines"));
+                ModifyAllTemplates(Format("HISTransferPricestoOrderLines", 0, 9), FieldNo("HISTransferPricestoOrderLines"));
                 // Stop KVS001.psc
             end;
         }
-        field(50004; "HISTransfer Qty. from Order Conf."; Boolean)
+        field(50004; "HISTransferQtyfromOrderConf"; Boolean)
         {
             Caption = 'Transfer Qty. from Order Conf.';
             Description = 'KVS003.psc';
         }
-        field(75770; "HISUpdate Adv. Plan on Register"; Boolean)
-        {
-            Caption = 'Update Adv. Plan on Register';
-            DataClassification = CustomerContent;
-            Description = 'KVS004.stw';
+        // ToDo : Advance Plan Fields
+        // field(75770; "HISUpdate Adv. Plan on Register"; Boolean)
+        // {
+        //     Caption = 'Update Adv. Plan on Register';
+        //     DataClassification = CustomerContent;
+        //     Description = 'KVS004.stw';
 
-            trigger OnValidate()
-            begin
-                // START KVS004.stw
-                ModifyAllTemplates(Format("HISUpdate Adv. Plan on Register"), FieldNo("HISUpdate Adv. Plan on Register"));
-                // STOP KVS004.stw
-            end;
-        }
-        field(75771; "HISAllow Create Adv. Entry"; Boolean)
-        {
-            Caption = 'Allow create new Adv. Plan Entries';
-            DataClassification = CustomerContent;
-            Description = 'KVS004.stw';
+        //     trigger OnValidate()
+        //     begin
+        //         // START KVS004.stw
+        //         ModifyAllTemplates(Format("HISUpdate Adv. Plan on Register"), FieldNo("HISUpdate Adv. Plan on Register"));
+        //         // STOP KVS004.stw
+        //     end;
+        // }
+        // field(75771; "HISAllow Create Adv. Entry"; Boolean)
+        // {
+        //     Caption = 'Allow create new Adv. Plan Entries';
+        //     DataClassification = CustomerContent;
+        //     Description = 'KVS004.stw';
 
-            trigger OnValidate()
-            begin
-                // START KVS004.stw
-                ModifyAllTemplates(Format("HISAllow Create Adv. Entry"), FieldNo("HISAllow Create Adv. Entry"));
-                // STOP KVS004.stw
-            end;
-        }
+        //     trigger OnValidate()
+        //     begin
+        //         // START KVS004.stw
+        //         ModifyAllTemplates(Format("HISAllow Create Adv. Entry"), FieldNo("HISAllow Create Adv. Entry"));
+        //         // STOP KVS004.stw
+        //     end;
+        // }
     }
 
 

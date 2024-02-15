@@ -40,7 +40,7 @@ pageextension 50280 HISpageextension50280 extends KVSKBAUserSetupCard
                 {
                     Description = 'KVS New';
                 }
-                field("HISAllow Job Posting Quote Change"; Rec."HISAllow Job Posting Quote Change")
+                field("HISAllowJobPostingQuoteChange"; Rec."HISAllowJobPostingQuoteChange")
                 {
                     Description = 'KVS New';
                 }
@@ -48,11 +48,11 @@ pageextension 50280 HISpageextension50280 extends KVSKBAUserSetupCard
                 {
                     Description = 'KVS New';
                 }
-                field("HISAllow Sales Posting wo Job No."; Rec."HISAllow Sales Posting wo Job No.")
+                field("HISAllowSalesPostingwoJobNo"; Rec."HISAllowSalesPostingwoJobNo")
                 {
                     Description = 'KVS New';
                 }
-                field("HISAllow Purch Posting wo Job No."; Rec."HISAllow Purch Posting wo Job No.")
+                field("HISAllowPurchPostingwoJob No."; Rec."HISAllowPurchPostingwoJob No.")
                 {
                     Description = 'KVS New';
                 }
@@ -64,7 +64,7 @@ pageextension 50280 HISpageextension50280 extends KVSKBAUserSetupCard
                 {
                     Description = 'KVS New';
                 }
-                field("HISAllow Purch. Invoice Release"; Rec."HISAllow Purch. Invoice Release")
+                field("HISAllowPurchInvoiceRelease"; Rec."HISAllowPurchInvoiceRelease")
                 {
                     Description = 'KVS New';
                 }

@@ -115,7 +115,7 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
             group(HISControl50008)
             {
                 ShowCaption = false;
-                Visible = ShipToOptions = ShipToOptions::"Customer Address";
+                Visible = ShipToOptions = ShipToOptions::"Custom Address";
                 field("HISSell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     Caption = 'Customer';

@@ -22,7 +22,7 @@ pageextension 50087 HISpageextension50087 extends "Inventory Setup"
     {
         addafter("Expected Cost Posting to G/L")
         {
-            field("HISPost Inv. Adjmt. with Changes"; Rec."HISPost Inv. Adjmt. with Changes")
+            field("HISPostInvAdjmtwithChanges"; Rec."HISPostInvAdjmtwithChanges")
             {
                 Description = 'KVS New';
                 ApplicationArea = All;
@@ -35,7 +35,7 @@ pageextension 50087 HISpageextension50087 extends "Inventory Setup"
                 Description = 'HIS New';
                 ApplicationArea = All;
             }
-            field("HISLocation Filter Shelf Update"; Rec."HISLocation Filter Shelf Update")
+            field("HISLocationFilterShelfUpdate"; Rec."HISLocationFilterShelfUpdate")
             {
                 Description = 'HIS New';
                 ApplicationArea = All;

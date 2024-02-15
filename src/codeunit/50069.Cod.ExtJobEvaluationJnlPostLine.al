@@ -26,7 +26,7 @@ codeunit 50069 "Ext. JobEvaluationJnlPost Line"
             exit;
         end;
 
-        if GLIntegrationCodeLoc."HISEvaluation after Cl. Invoice" then begin
+        if GLIntegrationCodeLoc."HISEvaluationafterClInvoice" then begin
             exit;
         end;
 

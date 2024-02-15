@@ -12,17 +12,17 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
     //                         KT1508       Check "Cost Center Filter ZDE"
     // 
     // HIS.DAKO  Caption for "Zeilen" ZDE Lines and Posted ZDE Lines changed.
-    layout
-    {
-        modify(ZDELines)
-        {
-            Caption = 'ZDE Lines';
-        }
-        modify(PostZDELines)
-        {
-            Caption = 'Posted ZDE Lines';
-        }
-    }
+    // layout
+    // {
+    //     modify(ZDELines)
+    //     {
+    //         Caption = 'ZDE Lines';
+    //     }
+    //     modify(PostZDELines)
+    //     {
+    //         Caption = 'Posted ZDE Lines';
+    //     }
+    // }
     actions
     {
         modify("Absence Registration")
@@ -32,31 +32,31 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
         }
         addafter(BatchPosting)
         {
-            group("Hörmann")
-            {
-                Caption = 'Hörmann';
-                Description = 'KVS New';
-                action(HISKVS_CopyFromLastZDE)
-                {
-                    Caption = 'Initialize from last ZDE-Card';
-                    Description = 'KVS New';
-                    Enabled = IsOpenZDE;
-                    Image = CopyWorksheet;
-                    Promoted = true;
+            // group("Hörmann")
+            // {
+            //     Caption = 'Hörmann';
+            //     Description = 'KVS New';
+            //     action(HISKVS_CopyFromLastZDE)
+            //     {
+            //         Caption = 'Initialize from last ZDE-Card';
+            //         Description = 'KVS New';
+            //         Enabled = IsOpenZDE;
+            //         Image = CopyWorksheet;
+            //         Promoted = true;
 
-                    trigger OnAction()
-                    var
-                        TimeCheckMgtLoc: Codeunit "Time Check Mgt.";
-                    begin
-                        TimeCheckMgtLoc.CopyLastZDEtoZDE(ResNo, "Period Start");
-                        CurrPage.Update(false);
-                    end;
-                }
-            }
-            area(reporting)
-            {
-                Description = 'KVS New';
-            }
+            //         trigger OnAction()
+            //         var
+            //             TimeCheckMgtLoc: Codeunit "Time Check Mgt.";
+            //         begin
+            //             TimeCheckMgtLoc.CopyLastZDEtoZDE(ResNo, "Period Start");
+            //             CurrPage.Update(false);
+            //         end;
+            //     }
+            // }
+            // area(reporting)
+            // {
+            //     Description = 'KVS New';
+            // }
             action("HISTime Card")
             {
                 Caption = 'Time Card';
@@ -115,32 +115,32 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
     //Parameters and return type have not been exported.
     //>>>> ORIGINAL CODE:
     //begin
-        /*
-        if ResNo = '' then begin
-          exit;
-        end;
-        ResLoc.Get(ResNo);
-        if ResLoc.Type = ResLoc.Type::Machine then begin
-          ResLoc.FieldError(Type);
-        end;
-        CurrPage.OpenHeader.PAGE.SetResNo(ResNo);
-        CurrPage.PostedHeader.PAGE.SetResNo(ResNo);
-        CurrPage.DateChoicePrvMonth.PAGE.SetResNo(ResNo);
-        #11..20
-        // START PSA009.stw
-        SetFilterOnLinePages;
-        // STOP PSA009.stw
-        */
+    /*
+    if ResNo = '' then begin
+      exit;
+    end;
+    ResLoc.Get(ResNo);
+    if ResLoc.Type = ResLoc.Type::Machine then begin
+      ResLoc.FieldError(Type);
+    end;
+    CurrPage.OpenHeader.PAGE.SetResNo(ResNo);
+    CurrPage.PostedHeader.PAGE.SetResNo(ResNo);
+    CurrPage.DateChoicePrvMonth.PAGE.SetResNo(ResNo);
+    #11..20
+    // START PSA009.stw
+    SetFilterOnLinePages;
+    // STOP PSA009.stw
+    */
     //end;
     //>>>> MODIFIED CODE:
     //begin
-        /*
-        #1..7
-        // START KVS001.stw
-        CheckGlobalDimFilter;
-        // STOP KVS001.stw
-        #8..23
-        */
+    /*
+    #1..7
+    // START KVS001.stw
+    CheckGlobalDimFilter;
+    // STOP KVS001.stw
+    #8..23
+    */
     //end;
 
     local procedure _KVSF_()
@@ -150,7 +150,8 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
     local procedure CheckGlobalDimFilter()
     begin
         // START KVS001.stw
-        PSATimeManagement.ValidateResNoWithResAdministration(ResNo);
+        // ToDo : ZDE Time Recording
+        //PSATimeManagement.ValidateResNoWithResAdministration(ResNo);
         // STOP KVS001.stw
     end;
 
@@ -158,54 +159,57 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
     var
         EmployeeTLoc: Record "EmployeeTVX";
         ResourceLoc: Record Resource;
-        TimeCardTLoc: Report "Time Card/T";
+    //TimeCardTLoc: Report "Time Card/T";
     begin
+        // ToDo : ZDE Time Recording
         // START KVS001.stw
-        if ResNo = '' then begin
-          Error(C_PSA_EnterResFirstMsg);
-        end;
-        TestField("Period Start");
+        // if ResNo = '' then begin
+        //   Error(C_PSA_EnterResFirstMsg);
+        // end;
+        // TestField("Period Start");
 
-        EmployeeTLoc.SetRange("Employee No. - Resource",ResNo);
-        EmployeeTLoc.FindFirst;
+        // EmployeeTLoc.SetRange("Employee No. - Resource",ResNo);
+        // EmployeeTLoc.FindFirst;
 
-        TimeCardTLoc.SetEmployeeNo(EmployeeTLoc."No.");
-        TimeCardTLoc.SetDate("Period Start");
-        TimeCardTLoc.SetTableView(EmployeeTLoc);
-        TimeCardTLoc.RunModal;
+        // TimeCardTLoc.SetEmployeeNo(EmployeeTLoc."No.");
+        // TimeCardTLoc.SetDate("Period Start");
+        // TimeCardTLoc.SetTableView(EmployeeTLoc);
+        // TimeCardTLoc.RunModal;
         // STOP KVS001.stw
     end;
 
     local procedure PrintJobTimeEntryPerEmployee()
-    var
-        JobTimeLedgerEntryLoc: Record "Job-Time Ledger Entry";
+    // ToDo : ZDE Time Recording
+    // var
+    //     JobTimeLedgerEntryLoc: Record "Job-Time Ledger Entry";
     begin
-        // START KVS001.stw
-        if ResNo = '' then begin
-          Error(C_PSA_EnterResFirstMsg);
-        end;
-        TestField("Period Start");
-        JobTimeLedgerEntryLoc.Reset;
-        JobTimeLedgerEntryLoc.SetRange("Resource No.",ResNo);
-        JobTimeLedgerEntryLoc.SetRange("Posting Date",CalcDate('<-CM>',"Period Start"),CalcDate('<+CM>',"Period Start"));
-        REPORT.Run(REPORT::"Job-Time Entr. per Employee/J.",true,true,JobTimeLedgerEntryLoc);
+        // // START KVS001.stw
+        // if ResNo = '' then begin
+        //   Error(C_PSA_EnterResFirstMsg);
+        // end;
+        // TestField("Period Start");
+        // JobTimeLedgerEntryLoc.Reset;
+        // JobTimeLedgerEntryLoc.SetRange("Resource No.",ResNo);
+        // JobTimeLedgerEntryLoc.SetRange("Posting Date",CalcDate('<-CM>',"Period Start"),CalcDate('<+CM>',"Period Start"));
+        // REPORT.Run(REPORT::"Job-Time Entr. per Employee/J.",true,true,JobTimeLedgerEntryLoc);
     end;
 
     local procedure PrintJobEntryPerEmployee()
     var
         JobLedgerEntryLoc: Record "Job Ledger Entry";
     begin
-        // START KVS001.stw
-        if ResNo = '' then begin
-          Error(C_PSA_EnterResFirstMsg);
-        end;
-        TestField("Period Start");
-        JobLedgerEntryLoc.Reset;
-        JobLedgerEntryLoc.SetRange(Type,JobLedgerEntryLoc.Type::Resource);
-        JobLedgerEntryLoc.SetRange("No.",ResNo);
-        JobLedgerEntryLoc.SetRange("Posting Date",CalcDate('<-CM>',"Period Start"),CalcDate('<+CM>',"Period Start"));
-        JobLedgerEntryLoc.SetRange("Entry Type",JobLedgerEntryLoc."Entry Type"::Usage);
-        REPORT.Run(REPORT::"Job-Entries per Employee/J.",true,true,JobLedgerEntryLoc);
+        // ToDo : ZDE Time Recording
+        // // START KVS001.stw
+        // if ResNo = '' then begin
+        //   Error(C_PSA_EnterResFirstMsg);
+        // end;
+        // TestField("Period Start");
+        // JobLedgerEntryLoc.Reset;
+        // JobLedgerEntryLoc.SetRange(Type,JobLedgerEntryLoc.Type::Resource);
+        // JobLedgerEntryLoc.SetRange("No.",ResNo);
+        // JobLedgerEntryLoc.SetRange("Posting Date",CalcDate('<-CM>',"Period Start"),CalcDate('<+CM>',"Period Start"));
+        // JobLedgerEntryLoc.SetRange("Entry Type",JobLedgerEntryLoc."Entry Type"::Usage);
+        // REPORT.Run(REPORT::"Job-Entries per Employee/J.",true,true,JobLedgerEntryLoc);
         // STOP KVS001.stw
     end;
 }
