@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50079 "HISEquipment Assign"
 {
     Caption = 'Equipment Assign';
@@ -13,58 +14,58 @@ page 50079 "HISEquipment Assign"
         {
             repeater(Group)
             {
-                field("Equipment No."; "Equipment No.") { }
-                field(Type; Type) { }
-                field("No."; "No.") { }
-                field(Description; Description) { }
-                field(Quantity; ID)
+                field("Equipment No."; Rec."Equipment No.") { }
+                field(Type; Rec.Type) { }
+                field("No."; Rec."No.") { }
+                field(Description; Rec.Description) { }
+                field(Quantity; Rec.ID)
                 {
                     Caption = 'Quantity';
 
                     trigger OnValidate()
                     begin
-                        if GetRemainingQty("Order No.", "Order Line No.", ID) < 0 then
-                            ID := xRec.ID;
+                        if GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Rec.ID) < 0 then
+                            Rec.ID := xRec.ID;
                     end;
                 }
-                field("Main Item"; "Internal Test")
+                field("Main Item"; Rec."Internal Test")
                 {
                     Caption = 'Main Item';
 
                     trigger OnValidate()
                     begin
-                        if "Internal Test" then begin
-                            ID := 1;
-                            SetFilter("Equipment No.", '<>%1', "Equipment No.");
-                            ModifyAll("Internal Test", false);
-                            ModifyAll("Category Code", "Category Code");
-                            SetRange("Equipment No.");
+                        if Rec."Internal Test" then begin
+                            Rec.ID := 1;
+                            Rec.SetFilter("Equipment No.", '<>%1', Rec."Equipment No.");
+                            Rec.ModifyAll("Internal Test", false);
+                            Rec.ModifyAll("Category Code", Rec."Category Code");
+                            Rec.SetRange("Equipment No.");
                         end;
                     end;
                 }
-                field("Category Code"; "Category Code")
+                field("Category Code"; Rec."Category Code")
                 {
 
                     trigger OnValidate()
                     begin
-                        if "Internal Test" then begin
-                            SetFilter("Equipment No.", '<>%1', "Equipment No.");
-                            ModifyAll("Category Code", "Category Code");
-                            SetRange("Equipment No.");
+                        if Rec."Internal Test" then begin
+                            Rec.SetFilter("Equipment No.", '<>%1', Rec."Equipment No.");
+                            Rec.ModifyAll("Category Code", Rec."Category Code");
+                            Rec.SetRange("Equipment No.");
                         end;
                     end;
                 }
-                field("Item Category Code"; "Item Category Code") { }
-                field("Product Group Code"; "Product Group Code") { }
-                field("Belongs to Equipment No."; "Belongs to Equipment No.")
+                field("Item Category Code"; Rec."Item Category Code") { }
+                field("Product Group Code"; Rec."Product Group Code") { }
+                field("Belongs to Equipment No."; Rec."Belongs to Equipment No.")
                 {
                     DrillDownPageID = "HISEquipment List";
                     LookupPageID = "HISEquipment List";
 
                     trigger OnValidate()
                     begin
-                        if "Belongs to Equipment No." <> '' then
-                            "Internal Test" := false;
+                        if Rec."Belongs to Equipment No." <> '' then
+                            Rec."Internal Test" := false;
                     end;
                 }
             }
@@ -88,19 +89,19 @@ page 50079 "HISEquipment Assign"
 
         if CloseAction = ACTION::LookupOK then begin
             MainEqExists := false;
-            SetRange("Internal Test", true);
-            if FindFirst then begin
-                PurchLine.Get(PurchLine."Document Type"::Order, "Order No.", "Order Line No.");
+            Rec.SetRange("Internal Test", true);
+            if Rec.FindFirst then begin
+                PurchLine.Get(PurchLine."Document Type"::Order, Rec."Order No.", Rec."Order Line No.");
                 InsertFromTempRecords;
                 MainEqNo := LastEqNo;
                 MainEqExists := true;
             end;
-            SetRange("Internal Test", false);
-            if FindSet then
+            Rec.SetRange("Internal Test", false);
+            if Rec.FindSet then
                 repeat
-                    PurchLine.Get(PurchLine."Document Type"::Order, "Order No.", "Order Line No.");
+                    PurchLine.Get(PurchLine."Document Type"::Order, Rec."Order No.", Rec."Order Line No.");
                     InsertFromTempRecords;
-                until Next = 0;
+                until Rec.Next = 0;
             Message(Text001, NoCreated);
         end;
     end;
@@ -126,7 +127,7 @@ page 50079 "HISEquipment Assign"
         PurchLine: Record "Purchase Line";
         NoStr: Code[20];
     begin
-        DeleteAll;
+        Rec.DeleteAll;
         NoStr := '1';
         /*
         PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::Order);
@@ -136,72 +137,72 @@ page 50079 "HISEquipment Assign"
         if DocType <> DocType::"Posted Invoice" then begin
             if gPurchLine.FindSet then
                 repeat
-                    Init;
-                    "Equipment No." := NoStr;
+                    Rec.Init;
+                    Rec."Equipment No." := NoStr;
                     NoStr := IncStr(NoStr);
                     case gPurchLine.Type of
                         gPurchLine.Type::"Fixed Asset":
                             begin
-                                Type := Type::Equipment;
-                                "No." := gPurchLine."No.";
+                                Rec.Type := Rec.Type::Equipment;
+                                Rec."No." := gPurchLine."No.";
                             end;
                         gPurchLine.Type::Resource:
                             begin
-                                Type := Type::Resource;
-                                "No." := gPurchLine."No.";
+                                Rec.Type := Rec.Type::Resource;
+                                Rec."No." := gPurchLine."No.";
                             end;
                         else begin
-                            Type := Type::Equipment;
-                            "No." := gPurchLine."No.";
+                            Rec.Type := Rec.Type::Equipment;
+                            Rec."No." := gPurchLine."No.";
                         end;
                     end;  //CASE
 
-                    Description := gPurchLine.Description;
+                    Rec.Description := gPurchLine.Description;
                     if DocType = DocType::Order then begin
-                        Validate("Order No.", gPurchLine."Document No.");
-                        Validate("Order Line No.", gPurchLine."Line No.");
+                        Rec.Validate("Order No.", gPurchLine."Document No.");
+                        Rec.Validate("Order Line No.", gPurchLine."Line No.");
                     end else begin
-                        Validate("Order No.", gPurchLine."Order No.");
-                        Validate("Order Line No.", gPurchLine."Order Line No.");
-                        "Posted Purchase Invoice No." := gPurchLine."Document No.";
-                        "Posted Purch. Invoice Line No." := gPurchLine."Line No.";
+                        Rec.Validate("Order No.", gPurchLine."Order No.");
+                        Rec.Validate("Order Line No.", gPurchLine."Order Line No.");
+                        Rec."Posted Purchase Invoice No." := gPurchLine."Document No.";
+                        Rec."Posted Purch. Invoice Line No." := gPurchLine."Line No.";
                     end;
-                    Status_old := Status_old::new;
-                    ID := GetRemainingQty("Order No.", "Order Line No.", Round(gPurchLine."Quantity (Base)", 1));
-                    Insert;
+                    Rec.Status_old := Rec.Status_old::new;
+                    Rec.ID := GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Round(gPurchLine."Quantity (Base)", 1));
+                    Rec.Insert;
                     Commit;
                 until gPurchLine.Next = 0;
         end else begin
             if gPurchInvLine.FindSet then
                 repeat
-                    Init;
-                    "Equipment No." := NoStr;
+                    Rec.Init;
+                    Rec."Equipment No." := NoStr;
                     NoStr := IncStr(NoStr);
                     case gPurchInvLine.Type of
                         gPurchInvLine.Type::"Fixed Asset":
                             begin
-                                Type := Type::Equipment;
-                                "No." := gPurchInvLine."No.";
+                                Rec.Type := Rec.Type::Equipment;
+                                Rec."No." := gPurchInvLine."No.";
                             end;
                         gPurchInvLine.Type::Resource:
                             begin
-                                Type := Type::Resource;
-                                "No." := gPurchInvLine."No.";
+                                Rec.Type := Rec.Type::Resource;
+                                Rec."No." := gPurchInvLine."No.";
                             end;
                         else begin
-                            Type := Type::Equipment;
-                            "No." := gPurchInvLine."No.";
+                            Rec.Type := Rec.Type::Equipment;
+                            Rec."No." := gPurchInvLine."No.";
                         end;
                     end;  //CASE
 
-                    Description := gPurchInvLine.Description;
-                    Validate("Order No.", gPurchInvLine."Order No.");
-                    Validate("Order Line No.", gPurchInvLine."Order Line No.");
-                    "Posted Purchase Invoice No." := gPurchInvLine."Document No.";
-                    "Posted Purch. Invoice Line No." := gPurchInvLine."Line No.";
-                    Status_old := Status_old::new;
-                    ID := GetRemainingQty("Order No.", "Order Line No.", Round(gPurchInvLine."Quantity (Base)", 1));
-                    Insert;
+                    Rec.Description := gPurchInvLine.Description;
+                    Rec.Validate("Order No.", gPurchInvLine."Order No.");
+                    Rec.Validate("Order Line No.", gPurchInvLine."Order Line No.");
+                    Rec."Posted Purchase Invoice No." := gPurchInvLine."Document No.";
+                    Rec."Posted Purch. Invoice Line No." := gPurchInvLine."Line No.";
+                    Rec.Status_old := Rec.Status_old::new;
+                    Rec.ID := GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Round(gPurchInvLine."Quantity (Base)", 1));
+                    Rec.Insert;
                     Commit;
                 until gPurchInvLine.Next = 0;
         end;
@@ -219,13 +220,13 @@ page 50079 "HISEquipment Assign"
         txtErrNoPurchLineExists: Label 'To create a relation to Equipment from a Purchase Invoice, you need to connect your Invoice Line with a Order Line (Function "Get order Lines DC"), ';
     begin
         if DocType = DocType::Order then begin
-            gPurchLine.Get(gPurchLine."Document Type"::Order, "Order No.", "Order Line No.");
+            gPurchLine.Get(gPurchLine."Document Type"::Order, Rec."Order No.", Rec."Order Line No.");
             rEq.SetRange("Order No.", gPurchLine."Document No.");
             rEq.SetRange("Order Line No.", gPurchLine."Line No.");
             NoOfRemaining := GetRemainingQty(gPurchLine."Document No.", gPurchLine."Line No.", Round(gPurchLine."Quantity (Base)", 1));
         end;
         if DocType = DocType::Invoice then begin
-            gPurchLine.Get(gPurchLine."Document Type"::Invoice, "Posted Purchase Invoice No.", "Posted Purch. Invoice Line No.");
+            gPurchLine.Get(gPurchLine."Document Type"::Invoice, Rec."Posted Purchase Invoice No.", Rec."Posted Purch. Invoice Line No.");
             // Check Purch.-Line Relation
             rPurchLineRel.SetRange("Document Type", gPurchLine."Document Type");
             rPurchLineRel.SetRange("Document No.", gPurchLine."Document No.");
@@ -239,7 +240,7 @@ page 50079 "HISEquipment Assign"
             NoOfRemaining := GetRemainingQty(gPurchLine."Order No.", gPurchLine."Order Line No.", Round(gPurchLine."Quantity (Base)", 1));
         end;
         if DocType = DocType::"Posted Invoice" then begin
-            gPurchInvLine.Get("Posted Purchase Invoice No.", "Posted Purch. Invoice Line No.");
+            gPurchInvLine.Get(Rec."Posted Purchase Invoice No.", Rec."Posted Purch. Invoice Line No.");
             rEq.SetRange("Order No.", gPurchInvLine."Order No.");
             rEq.SetRange("Order Line No.", gPurchInvLine."Order Line No.");
             NoOfRemaining := GetRemainingQty(gPurchInvLine."Order No.", gPurchInvLine."Order Line No.", Round(gPurchInvLine."Quantity (Base)", 1));
@@ -247,14 +248,14 @@ page 50079 "HISEquipment Assign"
 
 
 
-        if ID > NoOfRemaining then begin
+        if Rec.ID > NoOfRemaining then begin
             if DocType <> DocType::"Posted Invoice" then
                 Error(Text002, NoOfRemaining, gPurchLine."No.")
             else
                 Error(Text002, NoOfRemaining, gPurchInvLine."No.");
         end;
 
-        if ID > 0 then begin
+        if Rec.ID > 0 then begin
             //ERROR(ErrOrderLineExists,pPurchOrderLine."Document No.",pPurchOrderLine."Line No.");
             rEq.LockTable(true);
             if DocType <> DocType::"Posted Invoice" then begin
@@ -262,7 +263,7 @@ page 50079 "HISEquipment Assign"
                 if gPurchLine.Type in [gPurchLine.Type::"Fixed Asset", gPurchLine.Type::Resource] then
                     NoOfRemaining := 1;
 
-                for i := 1 to ID do begin
+                for i := 1 to Rec.ID do begin
                     rEq.Reset;
                     Clear(rEq);
                     rEq.Init;
@@ -295,13 +296,13 @@ page 50079 "HISEquipment Assign"
                         rEq.Validate("Order No.", gPurchLine."Document No.");
                         rEq.Validate("Order Line No.", gPurchLine."Line No.");
                     end;
-                    rEq."Category Code" := "Category Code";
-                    rEq."Item Category Code" := "Item Category Code";
-                    rEq."Product Group Code" := "Product Group Code";
-                    if (MainEqExists) and ("Belongs to Equipment No." = '') then
+                    rEq."Category Code" := Rec."Category Code";
+                    rEq."Item Category Code" := Rec."Item Category Code";
+                    rEq."Product Group Code" := Rec."Product Group Code";
+                    if (MainEqExists) and (Rec."Belongs to Equipment No." = '') then
                         rEq."Belongs to Equipment No." := MainEqNo
                     else
-                        rEq."Belongs to Equipment No." := "Belongs to Equipment No.";
+                        rEq."Belongs to Equipment No." := Rec."Belongs to Equipment No.";
                     rEq.Status_old := rEq.Status_old::new;
                     rEq.Insert(true);
                     LastEqNo := rEq."Equipment No.";
@@ -310,7 +311,7 @@ page 50079 "HISEquipment Assign"
             end else begin
                 if gPurchInvLine.Type in [gPurchInvLine.Type::"Fixed Asset", gPurchInvLine.Type::Resource] then
                     NoOfRemaining := 1;
-                for i := 1 to ID do begin
+                for i := 1 to Rec.ID do begin
                     rEq.Reset;
                     Clear(rEq);
                     rEq.Init;
@@ -340,13 +341,13 @@ page 50079 "HISEquipment Assign"
                     rEq.Validate("Order Line No.", gPurchInvLine."Order Line No.");
                     rEq.Validate("Posted Purchase Invoice No.", gPurchInvLine."Document No.");
                     rEq.Validate("Posted Purch. Invoice Line No.", gPurchInvLine."Line No.");
-                    rEq."Category Code" := "Category Code";
-                    rEq."Item Category Code" := "Item Category Code";
-                    rEq."Product Group Code" := "Product Group Code";
-                    if (MainEqExists) and ("Belongs to Equipment No." = '') then
+                    rEq."Category Code" := Rec."Category Code";
+                    rEq."Item Category Code" := Rec."Item Category Code";
+                    rEq."Product Group Code" := Rec."Product Group Code";
+                    if (MainEqExists) and (Rec."Belongs to Equipment No." = '') then
                         rEq."Belongs to Equipment No." := MainEqNo
                     else
-                        rEq."Belongs to Equipment No." := "Belongs to Equipment No.";
+                        rEq."Belongs to Equipment No." := Rec."Belongs to Equipment No.";
                     rEq.Status_old := rEq.Status_old::new;
                     rEq.Insert(true);
                     LastEqNo := rEq."Equipment No.";
@@ -393,4 +394,6 @@ page 50079 "HISEquipment Assign"
         end;
     end;
 }
+
+#pragma implicitwith restore
 

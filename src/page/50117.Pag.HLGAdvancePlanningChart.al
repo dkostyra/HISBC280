@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50117 "HISHLG Advance Planning Chart"
 {
+    /*
     // ----------------------------------------------
     // Kumavision AG : Modul Advance (Anzahlungen)
     // ----------------------------------------------
@@ -913,7 +914,7 @@ page 50117 "HISHLG Advance Planning Chart"
         _ECMLoc_: Boolean;
         ECMManagementLoc: Codeunit "HISECM Management";
     begin
-        /*
+        
         LineReference := FALSE;
         SETRANGE("Source No.");
         SETRANGE("Source Line No.");
@@ -939,7 +940,7 @@ page 50117 "HISHLG Advance Planning Chart"
             BlockFields;
           END
         END;
-        */
+        
         // Start PSA015.psc
         ShowHOAI := HOAILicenseMgtLoc.CheckHOAIIsActive(false) and (SourceType2 = SourceType2::Job);
         if ShowHOAI then
@@ -1556,6 +1557,7 @@ page 50117 "HISHLG Advance Planning Chart"
         end;
         // Stop KVS003.mfe
     end;
+    */
 }
 
 #pragma implicitwith restore

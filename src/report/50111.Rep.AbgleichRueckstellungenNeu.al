@@ -329,7 +329,7 @@ report 50111 "Abgleich Rueckstellungen Neu"
     begin
         if NextEntryNo = 0 then
             NextEntryNo := 1;
-        GLIntegration.SetRange("HISEvaluation after Cl. Invoice", true);
+        GLIntegration.SetRange("HISEvaluationafterClInvoice", true);
         if GLIntegration.FindSet then
             repeat
 

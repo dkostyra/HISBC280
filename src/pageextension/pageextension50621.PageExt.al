@@ -1,3 +1,5 @@
+/*
+// ToDo : Not in License
 pageextension 50621 HISpageextension50621 extends "aWF - To-do Templ Cmnt. Subf"
 {
     // ---------------------------------------------------------------
@@ -19,3 +21,4 @@ pageextension 50621 HISpageextension50621 extends "aWF - To-do Templ Cmnt. Subf"
     }
 }
 
+*/

@@ -1,5 +1,6 @@
 report 50039 "HISJob Evaluation 2 Excel"
-{
+{  // ToDo : Check if Object still needed
+    /*
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -189,5 +190,6 @@ report 50039 "HISJob Evaluation 2 Excel"
         ExcelBuf.Insert;
         ColumnNo += 1;
     end;
+    */
 }
 

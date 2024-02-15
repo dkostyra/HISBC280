@@ -1,6 +1,9 @@
 report 50114 "Set Distributed Amt. to Zero"
 {
+    // ToDo : Check if Object still needed
     // HIS.DAKO  2023-10-20  New Report
+
+    /*
 
     Caption = 'Set Distributed Amt. to Zero';
     Permissions = TableData "Project Account Ledger Entry" = rm;
@@ -60,5 +63,6 @@ report 50114 "Set Distributed Amt. to Zero"
         txtConf: Label '%1 Records were found. Do You really want to set Field %2 and Field %3 to Zero (0) ?';
         i: Integer;
         txtResult: Label '%1 Records modified';
+        */
 }
 

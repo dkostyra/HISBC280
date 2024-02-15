@@ -34,7 +34,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
 
         if Template."HISUpdate Order Lines on Reg." then begin
             // Start KVS003.psc
-            if not Template."HISTransfer Prices to Order Lines" then begin
+            if not Template."HISTransferPricestoOrderLines" then begin
                 UpdateMode := UpdateMode::"Yes - Update Order Positions without Prices";
             end else
                 // Stop KVS003.psc
@@ -215,7 +215,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
                         until PurchDocMatch.Next = 0;
 
                         // Start KVS004.psc
-                        if (not Template."HISTransfer Qty. from Order Conf.") and (UpdateMode = UpdateMode::"Yes - Update Order Positions incl. Prices") and
+                        if (not Template."HISTransferQtyfromOrderConf") and (UpdateMode = UpdateMode::"Yes - Update Order Positions incl. Prices") and
                           (QtyToInvoice <> PurchLine.Quantity) and (PurchLine.Quantity <> 0) then begin
                             // Recalculate direct unit cost to match line amount with unchanged quantity
                             PurchDocMatch."Direct Unit Cost" *= QtyToInvoice / PurchLine.Quantity;
@@ -241,7 +241,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
                             end;
                             // Stop KVS003.psc
                             // Start KVS004.psc
-                            if Template."HISTransfer Qty. from Order Conf." then
+                            if Template."HISTransferQtyfromOrderConf" then
                                 // Stop KVS004.psc
                                 PurchLine.Validate(Quantity, QtyToInvoice)
                         end;

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -11,132 +11,6 @@
       <rd:DataSourceID>19469799-b2b4-487d-a9f7-b13072566965</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="CompanyName">
-          <DataField>CompanyName</DataField>
-        </Field>
-        <Field Name="TableCaptionFilter">
-          <DataField>TableCaptionFilter</DataField>
-        </Field>
-        <Field Name="No_AssemblyHdr">
-          <DataField>No_AssemblyHdr</DataField>
-        </Field>
-        <Field Name="Desc_AssemblyHdr">
-          <DataField>Desc_AssemblyHdr</DataField>
-        </Field>
-        <Field Name="Desc2_AssemblyHdr">
-          <DataField>Desc2_AssemblyHdr</DataField>
-        </Field>
-        <Field Name="SourceNo_AssemblyHdr">
-          <DataField>SourceNo_AssemblyHdr</DataField>
-        </Field>
-        <Field Name="Status_AssemblyHdr">
-          <DataField>Status_AssemblyHdr</DataField>
-        </Field>
-        <Field Name="Qty_AssemblyHdr">
-          <DataField>Qty_AssemblyHdr</DataField>
-        </Field>
-        <Field Name="Qty_AssemblyHdrFormat">
-          <DataField>Qty_AssemblyHdrFormat</DataField>
-        </Field>
-        <Field Name="Filter_AssemblyHdr">
-          <DataField>Filter_AssemblyHdr</DataField>
-        </Field>
-        <Field Name="ItemNo">
-          <DataField>ItemNo</DataField>
-        </Field>
-        <Field Name="No_AssemblyLine">
-          <DataField>No_AssemblyLine</DataField>
-        </Field>
-        <Field Name="Desc_AssemblyLine">
-          <DataField>Desc_AssemblyLine</DataField>
-        </Field>
-        <Field Name="Qtyper_AssemblyLine">
-          <DataField>Qtyper_AssemblyLine</DataField>
-        </Field>
-        <Field Name="Qtyper_AssemblyLineFormat">
-          <DataField>Qtyper_AssemblyLineFormat</DataField>
-        </Field>
-        <Field Name="UOMCode_AssemblyLine">
-          <DataField>UOMCode_AssemblyLine</DataField>
-        </Field>
-        <Field Name="RemainingQty_AssemblyLine">
-          <DataField>RemainingQty_AssemblyLine</DataField>
-        </Field>
-        <Field Name="RemainingQty_AssemblyLineFormat">
-          <DataField>RemainingQty_AssemblyLineFormat</DataField>
-        </Field>
-        <Field Name="DueDate_AssemblyLine">
-          <DataField>DueDate_AssemblyLine</DataField>
-        </Field>
-        <Field Name="BinCode_BinContent">
-          <DataField>BinCode_BinContent</DataField>
-        </Field>
-        <Field Name="Desc2_AssemblyLine">
-          <DataField>Desc2_AssemblyLine</DataField>
-        </Field>
-        <Field Name="SP_ItemNo">
-          <DataField>SP_ItemNo</DataField>
-        </Field>
-        <Field Name="SP_LocationCode">
-          <DataField>SP_LocationCode</DataField>
-        </Field>
-        <Field Name="SP_ItemDescr">
-          <DataField>SP_ItemDescr</DataField>
-        </Field>
-        <Field Name="SP_ItemDescr2">
-          <DataField>SP_ItemDescr2</DataField>
-        </Field>
-        <Field Name="SP_Quantity">
-          <DataField>SP_Quantity</DataField>
-        </Field>
-        <Field Name="SP_QuantityFormat">
-          <DataField>SP_QuantityFormat</DataField>
-        </Field>
-        <Field Name="SP_TotalQty">
-          <DataField>SP_TotalQty</DataField>
-        </Field>
-        <Field Name="SP_TotalQtyFormat">
-          <DataField>SP_TotalQtyFormat</DataField>
-        </Field>
-        <Field Name="PA_Position">
-          <DataField>PA_Position</DataField>
-        </Field>
-        <Field Name="PA_Quantity">
-          <DataField>PA_Quantity</DataField>
-        </Field>
-        <Field Name="PA_QuantityFormat">
-          <DataField>PA_QuantityFormat</DataField>
-        </Field>
-        <Field Name="PA_UOM">
-          <DataField>PA_UOM</DataField>
-        </Field>
-        <Field Name="PA_Dimension">
-          <DataField>PA_Dimension</DataField>
-        </Field>
-        <Field Name="PA_Weight">
-          <DataField>PA_Weight</DataField>
-        </Field>
-        <Field Name="PA_WeightFormat">
-          <DataField>PA_WeightFormat</DataField>
-        </Field>
-        <Field Name="PA_Description">
-          <DataField>PA_Description</DataField>
-        </Field>
-      </Fields>
-      <rd:DataSetInfo>
-        <rd:DataSetName>DataSet</rd:DataSetName>
-        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
-        <rd:TableName>Result</rd:TableName>
-      </rd:DataSetInfo>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -4224,60 +4098,6 @@
     </ReportSection>
   </ReportSections>
   <ReportParameters>
-    <ReportParameter Name="Qty_AssemblyHdrCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>Qty_AssemblyHdrCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>Qty_AssemblyHdrCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PA_PositionCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PA_PositionCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PA_PositionCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PA_QuantityCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PA_QuantityCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PA_QuantityCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PA_DimensionCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PA_DimensionCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PA_DimensionCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PA_WeightCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PA_WeightCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PA_WeightCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PA_DescriptionCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PA_DescriptionCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PA_DescriptionCaption</Prompt>
-    </ReportParameter>
     <ReportParameter Name="ReportCaptionLbl">
       <DataType>String</DataType>
       <DefaultValue>
@@ -4377,6 +4197,60 @@
       </DefaultValue>
       <Prompt>CommentCaptionLbl</Prompt>
     </ReportParameter>
+    <ReportParameter Name="Qty_AssemblyHdrCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Qty_AssemblyHdrCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Qty_AssemblyHdrCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PA_PositionCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PA_PositionCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PA_PositionCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PA_QuantityCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PA_QuantityCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PA_QuantityCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PA_DimensionCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PA_DimensionCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PA_DimensionCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PA_WeightCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PA_WeightCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PA_WeightCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PA_DescriptionCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PA_DescriptionCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PA_DescriptionCaption</Prompt>
+    </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
     <GridLayoutDefinition>
@@ -4386,87 +4260,87 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>0</RowIndex>
-          <ParameterName>Qty_AssemblyHdrCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>1</RowIndex>
-          <ParameterName>PA_PositionCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>2</RowIndex>
-          <ParameterName>PA_QuantityCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>3</RowIndex>
-          <ParameterName>PA_DimensionCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>4</RowIndex>
-          <ParameterName>PA_WeightCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>5</RowIndex>
-          <ParameterName>PA_DescriptionCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>6</RowIndex>
           <ParameterName>ReportCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>7</RowIndex>
+          <RowIndex>1</RowIndex>
           <ParameterName>PageCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>8</RowIndex>
+          <RowIndex>2</RowIndex>
           <ParameterName>QtyPerCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>9</RowIndex>
+          <RowIndex>3</RowIndex>
           <ParameterName>BinCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>10</RowIndex>
+          <RowIndex>4</RowIndex>
           <ParameterName>NoCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>11</RowIndex>
+          <RowIndex>5</RowIndex>
           <ParameterName>ItemNoCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>12</RowIndex>
+          <RowIndex>6</RowIndex>
           <ParameterName>UOMCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>13</RowIndex>
+          <RowIndex>7</RowIndex>
           <ParameterName>RemainingQtyCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>14</RowIndex>
+          <RowIndex>8</RowIndex>
           <ParameterName>DescriptionCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>15</RowIndex>
+          <RowIndex>9</RowIndex>
           <ParameterName>Description2CaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>16</RowIndex>
+          <RowIndex>10</RowIndex>
           <ParameterName>CommentCaptionLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>11</RowIndex>
+          <ParameterName>Qty_AssemblyHdrCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>12</RowIndex>
+          <ParameterName>PA_PositionCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>13</RowIndex>
+          <ParameterName>PA_QuantityCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>14</RowIndex>
+          <ParameterName>PA_DimensionCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>15</RowIndex>
+          <ParameterName>PA_WeightCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>16</RowIndex>
+          <ParameterName>PA_DescriptionCaption</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>
@@ -4534,4 +4408,125 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>f4355aed-d23a-4dff-a00b-d826a436da84</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
+        </Field>
+        <Field Name="TableCaptionFilter">
+          <DataField>TableCaptionFilter</DataField>
+        </Field>
+        <Field Name="No_AssemblyHdr">
+          <DataField>No_AssemblyHdr</DataField>
+        </Field>
+        <Field Name="Desc_AssemblyHdr">
+          <DataField>Desc_AssemblyHdr</DataField>
+        </Field>
+        <Field Name="Desc2_AssemblyHdr">
+          <DataField>Desc2_AssemblyHdr</DataField>
+        </Field>
+        <Field Name="SourceNo_AssemblyHdr">
+          <DataField>SourceNo_AssemblyHdr</DataField>
+        </Field>
+        <Field Name="Status_AssemblyHdr">
+          <DataField>Status_AssemblyHdr</DataField>
+        </Field>
+        <Field Name="Qty_AssemblyHdr">
+          <DataField>Qty_AssemblyHdr</DataField>
+        </Field>
+        <Field Name="Qty_AssemblyHdrFormat">
+          <DataField>Qty_AssemblyHdrFormat</DataField>
+        </Field>
+        <Field Name="Filter_AssemblyHdr">
+          <DataField>Filter_AssemblyHdr</DataField>
+        </Field>
+        <Field Name="ItemNo">
+          <DataField>ItemNo</DataField>
+        </Field>
+        <Field Name="No_AssemblyLine">
+          <DataField>No_AssemblyLine</DataField>
+        </Field>
+        <Field Name="Desc_AssemblyLine">
+          <DataField>Desc_AssemblyLine</DataField>
+        </Field>
+        <Field Name="Qtyper_AssemblyLine">
+          <DataField>Qtyper_AssemblyLine</DataField>
+        </Field>
+        <Field Name="Qtyper_AssemblyLineFormat">
+          <DataField>Qtyper_AssemblyLineFormat</DataField>
+        </Field>
+        <Field Name="UOMCode_AssemblyLine">
+          <DataField>UOMCode_AssemblyLine</DataField>
+        </Field>
+        <Field Name="RemainingQty_AssemblyLine">
+          <DataField>RemainingQty_AssemblyLine</DataField>
+        </Field>
+        <Field Name="RemainingQty_AssemblyLineFormat">
+          <DataField>RemainingQty_AssemblyLineFormat</DataField>
+        </Field>
+        <Field Name="DueDate_AssemblyLine">
+          <DataField>DueDate_AssemblyLine</DataField>
+        </Field>
+        <Field Name="BinCode_BinContent">
+          <DataField>BinCode_BinContent</DataField>
+        </Field>
+        <Field Name="Desc2_AssemblyLine">
+          <DataField>Desc2_AssemblyLine</DataField>
+        </Field>
+        <Field Name="SP_ItemNo">
+          <DataField>SP_ItemNo</DataField>
+        </Field>
+        <Field Name="SP_LocationCode">
+          <DataField>SP_LocationCode</DataField>
+        </Field>
+        <Field Name="SP_ItemDescr">
+          <DataField>SP_ItemDescr</DataField>
+        </Field>
+        <Field Name="SP_ItemDescr2">
+          <DataField>SP_ItemDescr2</DataField>
+        </Field>
+        <Field Name="SP_Quantity">
+          <DataField>SP_Quantity</DataField>
+        </Field>
+        <Field Name="SP_QuantityFormat">
+          <DataField>SP_QuantityFormat</DataField>
+        </Field>
+        <Field Name="SP_TotalQty">
+          <DataField>SP_TotalQty</DataField>
+        </Field>
+        <Field Name="SP_TotalQtyFormat">
+          <DataField>SP_TotalQtyFormat</DataField>
+        </Field>
+        <Field Name="PA_Position">
+          <DataField>PA_Position</DataField>
+        </Field>
+        <Field Name="PA_Quantity">
+          <DataField>PA_Quantity</DataField>
+        </Field>
+        <Field Name="PA_QuantityFormat">
+          <DataField>PA_QuantityFormat</DataField>
+        </Field>
+        <Field Name="PA_UOM">
+          <DataField>PA_UOM</DataField>
+        </Field>
+        <Field Name="PA_Dimension">
+          <DataField>PA_Dimension</DataField>
+        </Field>
+        <Field Name="PA_Weight">
+          <DataField>PA_Weight</DataField>
+        </Field>
+        <Field Name="PA_WeightFormat">
+          <DataField>PA_WeightFormat</DataField>
+        </Field>
+        <Field Name="PA_Description">
+          <DataField>PA_Description</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

@@ -1,5 +1,6 @@
 page 50045 "HISKDC Multiline Wizard"
-{
+{/*
+// ToDo : Check if Object still needed
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -414,7 +415,7 @@ page 50045 "HISKDC Multiline Wizard"
 
         TemplateField.Find('=');
         TemplateField.Validate("hisMultiline Field", true);
-        TemplateField.Validate("hisMultiline has separate Caption", (not FixedHeight) and ContainsCaption and (NewCaption <> ''));
+        TemplateField.Validate("HISMultilineHasSeparateCaption", (not FixedHeight) and ContainsCaption and (NewCaption <> ''));
         MultilineRecognitionMgtLoc.AutoAssignReferenceFieldByDocValue(TemplateField, DocValue, true, true);
 
         if not FixedHeight then begin
@@ -512,5 +513,6 @@ page 50045 "HISKDC Multiline Wizard"
         CaptionLoc.DPI := DocPageLoc."TIFF Image Resolution";
         CaptionLoc.Insert(true);
     end;
+    */
 }
 

@@ -162,7 +162,7 @@ pageextension 50284 HISpageextension50284 extends "CRK Voucher Type Card"
                 ApplicationArea = All;
             }
 
-            field("HISWork Package Code"; Rec."Work Package Code")
+            field("HISWork Package Code"; Rec."KVSPSATC Work Package Code")
             {
                 ApplicationArea = KVSPSABasic;
             }
@@ -175,4 +175,4 @@ pageextension 50284 HISpageextension50284 extends "CRK Voucher Type Card"
     }
 
 #pragma implicitwith restore
-
+}

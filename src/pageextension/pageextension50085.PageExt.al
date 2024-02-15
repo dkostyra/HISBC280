@@ -40,12 +40,12 @@ pageextension 50085 HISpageextension50085 extends "Sales & Receivables Setup"
                     ApplicationArea = All;
                     Description = 'KVS New';
                 }
-                field("HISText Code for Sales Cr. Memo"; Rec."HISText Code for Sales Cr. Memo")
+                field("HISTextCodeforSalesCrMemo"; Rec."HISTextCodeforSalesCrMemo")
                 {
                     ApplicationArea = All;
                     Description = 'KVS New';
                 }
-                field("HISPrint Paym. Info on Sales Inv."; Rec."HISPrint Paym. Info on Sales Inv.")
+                field("HISPrintPaymInfoonSalesInv"; Rec."HISPrintPaymInfoonSalesInv")
                 {
                     ApplicationArea = All;
                     Description = 'KVS New';
@@ -55,7 +55,7 @@ pageextension 50085 HISpageextension50085 extends "Sales & Receivables Setup"
                     ApplicationArea = All;
                     Description = 'HIS New';
                 }
-                field("HISNo Document Posting wo Job No."; Rec."HISNo Document Posting wo Job No.")
+                field("HISNoDocumentPostingwoJobNo"; Rec."HISNoDocumentPostingwoJobNo")
                 {
                     ApplicationArea = All;
                     Description = 'KVS New';
@@ -65,7 +65,7 @@ pageextension 50085 HISpageextension50085 extends "Sales & Receivables Setup"
                     ApplicationArea = All;
                     Description = 'KVS New';
                 }
-                field("HISAllow not to print Sales Lines"; Rec."HISAllow not to print Sales Lines")
+                field("HISAllownottoprintSalesLines"; Rec."HISAllownottoprintSalesLines")
                 {
                     ApplicationArea = All;
                     Description = 'HIS New';

@@ -115,7 +115,7 @@ pageextension 50263 HISpageextension50263 extends "KVSPSAJobBudgetList"
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Administration Oh. (LCY)"; Rec."HISUsgAdministration Oh (LCY)")
+            field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministration Oh (LCY)")
             {
                 Description = 'KVS New';
             }
@@ -127,11 +127,11 @@ pageextension 50263 HISpageextension50263 extends "KVSPSAJobBudgetList"
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Interest Overhead (LCY)"; Rec."HISUsgInterest Overhead (LCY)")
+            field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Total Cost with Oh. (LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
+            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
             {
                 Description = 'KVS New';
             }

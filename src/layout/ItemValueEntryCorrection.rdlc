@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -11,147 +11,6 @@
       <rd:DataSourceID>df3591fa-0bec-4e09-9973-b122d70a4d63</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="PrintRecord_ItemLedgEntry">
-          <DataField>PrintRecord_ItemLedgEntry</DataField>
-        </Field>
-        <Field Name="EntryNo_ItemLedgEntry">
-          <DataField>EntryNo_ItemLedgEntry</DataField>
-        </Field>
-        <Field Name="ItemNo_ItemLedgEntry">
-          <DataField>ItemNo_ItemLedgEntry</DataField>
-        </Field>
-        <Field Name="DocNo_ItemLedgEntry">
-          <DataField>DocNo_ItemLedgEntry</DataField>
-        </Field>
-        <Field Name="InvQty_ItemLedgEntry">
-          <DataField>InvQty_ItemLedgEntry</DataField>
-        </Field>
-        <Field Name="InvQty_ItemLedgEntryFormat">
-          <DataField>InvQty_ItemLedgEntryFormat</DataField>
-        </Field>
-        <Field Name="ComplInvoiced_ItemLedgEntry">
-          <DataField>ComplInvoiced_ItemLedgEntry</DataField>
-        </Field>
-        <Field Name="ApplEntryToAdjust_ItemLedgEntry">
-          <DataField>ApplEntryToAdjust_ItemLedgEntry</DataField>
-        </Field>
-        <Field Name="ShipQtyNotReturned_ItemLedgEntry">
-          <DataField>ShipQtyNotReturned_ItemLedgEntry</DataField>
-        </Field>
-        <Field Name="ShipQtyNotReturned_ItemLedgEntryFormat">
-          <DataField>ShipQtyNotReturned_ItemLedgEntryFormat</DataField>
-        </Field>
-        <Field Name="InvQty_xItemLedgEntry">
-          <DataField>InvQty_xItemLedgEntry</DataField>
-        </Field>
-        <Field Name="InvQty_xItemLedgEntryFormat">
-          <DataField>InvQty_xItemLedgEntryFormat</DataField>
-        </Field>
-        <Field Name="ComplInvoiced_xItemLedgEntry">
-          <DataField>ComplInvoiced_xItemLedgEntry</DataField>
-        </Field>
-        <Field Name="ApplEntryToAdjust_xItemLedgEntry">
-          <DataField>ApplEntryToAdjust_xItemLedgEntry</DataField>
-        </Field>
-        <Field Name="ShipQtyNotReturned_xItemLedgEntry">
-          <DataField>ShipQtyNotReturned_xItemLedgEntry</DataField>
-        </Field>
-        <Field Name="ShipQtyNotReturned_xItemLedgEntryFormat">
-          <DataField>ShipQtyNotReturned_xItemLedgEntryFormat</DataField>
-        </Field>
-        <Field Name="EntryNo_ValueEntry">
-          <DataField>EntryNo_ValueEntry</DataField>
-        </Field>
-        <Field Name="ItemLedgerEntryNo_ValueEntry">
-          <DataField>ItemLedgerEntryNo_ValueEntry</DataField>
-        </Field>
-        <Field Name="InvQty_ValueEntry">
-          <DataField>InvQty_ValueEntry</DataField>
-        </Field>
-        <Field Name="InvQty_ValueEntryFormat">
-          <DataField>InvQty_ValueEntryFormat</DataField>
-        </Field>
-        <Field Name="CostAmountAct_ValueEntry">
-          <DataField>CostAmountAct_ValueEntry</DataField>
-        </Field>
-        <Field Name="CostAmountAct_ValueEntryFormat">
-          <DataField>CostAmountAct_ValueEntryFormat</DataField>
-        </Field>
-        <Field Name="CostAmountActACY_ValueEntry">
-          <DataField>CostAmountActACY_ValueEntry</DataField>
-        </Field>
-        <Field Name="CostAmountActACY_ValueEntryFormat">
-          <DataField>CostAmountActACY_ValueEntryFormat</DataField>
-        </Field>
-        <Field Name="PurchAmountExp_ValueEntry">
-          <DataField>PurchAmountExp_ValueEntry</DataField>
-        </Field>
-        <Field Name="PurchAmountExp_ValueEntryFormat">
-          <DataField>PurchAmountExp_ValueEntryFormat</DataField>
-        </Field>
-        <Field Name="CostAmountExp_ValueEntry">
-          <DataField>CostAmountExp_ValueEntry</DataField>
-        </Field>
-        <Field Name="CostAmountExp_ValueEntryFormat">
-          <DataField>CostAmountExp_ValueEntryFormat</DataField>
-        </Field>
-        <Field Name="CostAmountExpACY_ValueEntry">
-          <DataField>CostAmountExpACY_ValueEntry</DataField>
-        </Field>
-        <Field Name="CostAmountExpACY_ValueEntryFormat">
-          <DataField>CostAmountExpACY_ValueEntryFormat</DataField>
-        </Field>
-        <Field Name="InvQty_xValueEntry">
-          <DataField>InvQty_xValueEntry</DataField>
-        </Field>
-        <Field Name="InvQty_xValueEntryFormat">
-          <DataField>InvQty_xValueEntryFormat</DataField>
-        </Field>
-        <Field Name="CostAmountAct_xValueEntry">
-          <DataField>CostAmountAct_xValueEntry</DataField>
-        </Field>
-        <Field Name="CostAmountAct_xValueEntryFormat">
-          <DataField>CostAmountAct_xValueEntryFormat</DataField>
-        </Field>
-        <Field Name="CostAmountActACY_xValueEntry">
-          <DataField>CostAmountActACY_xValueEntry</DataField>
-        </Field>
-        <Field Name="CostAmountActACY_xValueEntryFormat">
-          <DataField>CostAmountActACY_xValueEntryFormat</DataField>
-        </Field>
-        <Field Name="PurchAmountExp_xValueEntry">
-          <DataField>PurchAmountExp_xValueEntry</DataField>
-        </Field>
-        <Field Name="PurchAmountExp_xValueEntryFormat">
-          <DataField>PurchAmountExp_xValueEntryFormat</DataField>
-        </Field>
-        <Field Name="CostAmountExp_xValueEntry">
-          <DataField>CostAmountExp_xValueEntry</DataField>
-        </Field>
-        <Field Name="CostAmountExp_xValueEntryFormat">
-          <DataField>CostAmountExp_xValueEntryFormat</DataField>
-        </Field>
-        <Field Name="CostAmountExpACY_xValueEntry">
-          <DataField>CostAmountExpACY_xValueEntry</DataField>
-        </Field>
-        <Field Name="CostAmountExpACY_xValueEntryFormat">
-          <DataField>CostAmountExpACY_xValueEntryFormat</DataField>
-        </Field>
-      </Fields>
-      <rd:DataSetInfo>
-        <rd:DataSetName>DataSet</rd:DataSetName>
-        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
-        <rd:TableName>Result</rd:TableName>
-      </rd:DataSetInfo>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -1949,4 +1808,140 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Inch</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="PrintRecord_ItemLedgEntry">
+          <DataField>PrintRecord_ItemLedgEntry</DataField>
+        </Field>
+        <Field Name="EntryNo_ItemLedgEntry">
+          <DataField>EntryNo_ItemLedgEntry</DataField>
+        </Field>
+        <Field Name="ItemNo_ItemLedgEntry">
+          <DataField>ItemNo_ItemLedgEntry</DataField>
+        </Field>
+        <Field Name="DocNo_ItemLedgEntry">
+          <DataField>DocNo_ItemLedgEntry</DataField>
+        </Field>
+        <Field Name="InvQty_ItemLedgEntry">
+          <DataField>InvQty_ItemLedgEntry</DataField>
+        </Field>
+        <Field Name="InvQty_ItemLedgEntryFormat">
+          <DataField>InvQty_ItemLedgEntryFormat</DataField>
+        </Field>
+        <Field Name="ComplInvoiced_ItemLedgEntry">
+          <DataField>ComplInvoiced_ItemLedgEntry</DataField>
+        </Field>
+        <Field Name="ApplEntryToAdjust_ItemLedgEntry">
+          <DataField>ApplEntryToAdjust_ItemLedgEntry</DataField>
+        </Field>
+        <Field Name="ShipQtyNotReturned_ItemLedgEntry">
+          <DataField>ShipQtyNotReturned_ItemLedgEntry</DataField>
+        </Field>
+        <Field Name="ShipQtyNotReturned_ItemLedgEntryFormat">
+          <DataField>ShipQtyNotReturned_ItemLedgEntryFormat</DataField>
+        </Field>
+        <Field Name="InvQty_xItemLedgEntry">
+          <DataField>InvQty_xItemLedgEntry</DataField>
+        </Field>
+        <Field Name="InvQty_xItemLedgEntryFormat">
+          <DataField>InvQty_xItemLedgEntryFormat</DataField>
+        </Field>
+        <Field Name="ComplInvoiced_xItemLedgEntry">
+          <DataField>ComplInvoiced_xItemLedgEntry</DataField>
+        </Field>
+        <Field Name="ApplEntryToAdjust_xItemLedgEntry">
+          <DataField>ApplEntryToAdjust_xItemLedgEntry</DataField>
+        </Field>
+        <Field Name="ShipQtyNotReturned_xItemLedgEntry">
+          <DataField>ShipQtyNotReturned_xItemLedgEntry</DataField>
+        </Field>
+        <Field Name="ShipQtyNotReturned_xItemLedgEntryFormat">
+          <DataField>ShipQtyNotReturned_xItemLedgEntryFormat</DataField>
+        </Field>
+        <Field Name="EntryNo_ValueEntry">
+          <DataField>EntryNo_ValueEntry</DataField>
+        </Field>
+        <Field Name="ItemLedgerEntryNo_ValueEntry">
+          <DataField>ItemLedgerEntryNo_ValueEntry</DataField>
+        </Field>
+        <Field Name="InvQty_ValueEntry">
+          <DataField>InvQty_ValueEntry</DataField>
+        </Field>
+        <Field Name="InvQty_ValueEntryFormat">
+          <DataField>InvQty_ValueEntryFormat</DataField>
+        </Field>
+        <Field Name="CostAmountAct_ValueEntry">
+          <DataField>CostAmountAct_ValueEntry</DataField>
+        </Field>
+        <Field Name="CostAmountAct_ValueEntryFormat">
+          <DataField>CostAmountAct_ValueEntryFormat</DataField>
+        </Field>
+        <Field Name="CostAmountActACY_ValueEntry">
+          <DataField>CostAmountActACY_ValueEntry</DataField>
+        </Field>
+        <Field Name="CostAmountActACY_ValueEntryFormat">
+          <DataField>CostAmountActACY_ValueEntryFormat</DataField>
+        </Field>
+        <Field Name="PurchAmountExp_ValueEntry">
+          <DataField>PurchAmountExp_ValueEntry</DataField>
+        </Field>
+        <Field Name="PurchAmountExp_ValueEntryFormat">
+          <DataField>PurchAmountExp_ValueEntryFormat</DataField>
+        </Field>
+        <Field Name="CostAmountExp_ValueEntry">
+          <DataField>CostAmountExp_ValueEntry</DataField>
+        </Field>
+        <Field Name="CostAmountExp_ValueEntryFormat">
+          <DataField>CostAmountExp_ValueEntryFormat</DataField>
+        </Field>
+        <Field Name="CostAmountExpACY_ValueEntry">
+          <DataField>CostAmountExpACY_ValueEntry</DataField>
+        </Field>
+        <Field Name="CostAmountExpACY_ValueEntryFormat">
+          <DataField>CostAmountExpACY_ValueEntryFormat</DataField>
+        </Field>
+        <Field Name="InvQty_xValueEntry">
+          <DataField>InvQty_xValueEntry</DataField>
+        </Field>
+        <Field Name="InvQty_xValueEntryFormat">
+          <DataField>InvQty_xValueEntryFormat</DataField>
+        </Field>
+        <Field Name="CostAmountAct_xValueEntry">
+          <DataField>CostAmountAct_xValueEntry</DataField>
+        </Field>
+        <Field Name="CostAmountAct_xValueEntryFormat">
+          <DataField>CostAmountAct_xValueEntryFormat</DataField>
+        </Field>
+        <Field Name="CostAmountActACY_xValueEntry">
+          <DataField>CostAmountActACY_xValueEntry</DataField>
+        </Field>
+        <Field Name="CostAmountActACY_xValueEntryFormat">
+          <DataField>CostAmountActACY_xValueEntryFormat</DataField>
+        </Field>
+        <Field Name="PurchAmountExp_xValueEntry">
+          <DataField>PurchAmountExp_xValueEntry</DataField>
+        </Field>
+        <Field Name="PurchAmountExp_xValueEntryFormat">
+          <DataField>PurchAmountExp_xValueEntryFormat</DataField>
+        </Field>
+        <Field Name="CostAmountExp_xValueEntry">
+          <DataField>CostAmountExp_xValueEntry</DataField>
+        </Field>
+        <Field Name="CostAmountExp_xValueEntryFormat">
+          <DataField>CostAmountExp_xValueEntryFormat</DataField>
+        </Field>
+        <Field Name="CostAmountExpACY_xValueEntry">
+          <DataField>CostAmountExpACY_xValueEntry</DataField>
+        </Field>
+        <Field Name="CostAmountExpACY_xValueEntryFormat">
+          <DataField>CostAmountExpACY_xValueEntryFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

@@ -79,15 +79,16 @@ page 50200 "HISSAP Interface Setup"
     {
         area(navigation)
         {
-            action("County Code Mapping")
-            {
-                Caption = 'County Code Mapping';
-                Image = MapSetup;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                RunObject = Page "Calendar Setup";
-            }
+            // ToDo : Calendar Setup
+            // action("County Code Mapping")
+            // {
+            //     Caption = 'County Code Mapping';
+            //     Image = MapSetup;
+            //     Promoted = true;
+            //     PromotedCategory = Process;
+            //     PromotedIsBig = true;
+            //     RunObject = Page "Calendar Setup";
+            // }
             action("Sanction Data Protocol")
             {
                 Caption = 'Sanction Data Protocol';

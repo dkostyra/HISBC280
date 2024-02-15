@@ -63,7 +63,8 @@ page 50205 "Incoming HR Cockpit Data List"
                 var
                     IncomingHRCockpitDataLoc: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
-                    IncomingHRCockpitDataLoc.TransferData(Rec."Entry No.");
+                    // ToDo : Missing Fuction SAP Incoming HR Data: TransferData
+                    //IncomingHRCockpitDataLoc.TransferData(Rec."Entry No.");
                     CurrPage.Update(false);
                 end;
             }
@@ -80,7 +81,8 @@ page 50205 "Incoming HR Cockpit Data List"
                     SAPIncomingHRCockpitDataLoc: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
                     // Start KVS001.LUDU
-                    SAPIncomingHRCockpitDataLoc.IgnoreErrorLog(Rec);
+                    // ToDo : Missing Fuction SAP Incoming HR Data: IgnoreErrorLog
+                    //SAPIncomingHRCockpitDataLoc.IgnoreErrorLog(Rec);
                     // Stop KVS001.LUDU
                 end;
             }

@@ -1,5 +1,7 @@
 report 50108 "HISCopy Jobs"
 {
+    /*
+    // ToDo : Check if Object still needed
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -108,5 +110,6 @@ report 50108 "HISCopy Jobs"
         NewJob.Validate("Payment Terms Code", Job."Payment Terms Code");
         NewJob.Modify(true);
     end;
+    */
 }
 

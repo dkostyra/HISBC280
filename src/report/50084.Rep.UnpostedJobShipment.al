@@ -1,5 +1,8 @@
 report 50084 "HIS Unposted Job - Shipment"
+
 {
+    // ToDo : Check if Object still needed
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // Module : KUMAVISION project (PSA)
@@ -1550,5 +1553,7 @@ report 50084 "HIS Unposted Job - Shipment"
         TypeOfPrint := TypeOfPrintPar;
         // stop kvs001.nu
     end;
+*/
 }
+
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50035 "HISAudit Codes"
 {
     // ---------------------------------------------------------------
@@ -17,28 +18,28 @@ page 50035 "HISAudit Codes"
         {
             repeater(Group)
             {
-                field("Code"; Code) { }
-                field("Audit Type"; "Audit Type") { }
-                field(Question; Question)
+                field("Code"; Rec.Code) { }
+                field("Audit Type"; Rec."Audit Type") { }
+                field(Question; Rec.Question)
                 {
                     ShowMandatory = true;
                 }
-                field("YesNo Question"; "YesNo Question") { }
-                field("School Rating"; "School Rating") { }
-                field("Min. Value"; "Min. Value") { }
-                field("Max. Value"; "Max. Value") { }
-                field("Average Assesment"; "Average Assesment")
+                field("YesNo Question"; Rec."YesNo Question") { }
+                field("School Rating"; Rec."School Rating") { }
+                field("Min. Value"; Rec."Min. Value") { }
+                field("Max. Value"; Rec."Max. Value") { }
+                field("Average Assesment"; Rec."Average Assesment")
                 {
                     BlankZero = true;
                     NotBlank = true;
                     ShowMandatory = true;
                 }
-                field("Weightning Factor"; "Weightning Factor") { }
-                field("Relevant to Assessment"; "Relevant to Assessment") { }
-                field("Relevance definable"; "Relevance definable") { }
-                field("Treshold Value"; "Treshold Value") { }
-                field("Help Text"; "Help Text") { }
-                field("Default Description"; "Default Description") { }
+                field("Weightning Factor"; Rec."Weightning Factor") { }
+                field("Relevant to Assessment"; Rec."Relevant to Assessment") { }
+                field("Relevance definable"; Rec."Relevance definable") { }
+                field("Treshold Value"; Rec."Treshold Value") { }
+                field("Help Text"; Rec."Help Text") { }
+                field("Default Description"; Rec."Default Description") { }
             }
         }
     }
@@ -49,9 +50,11 @@ page 50035 "HISAudit Codes"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        "Audit Type" := GetFilter("Audit Type");
-        "Max. Value" := 100;
-        "Relevant to Assessment" := true;
+        Rec."Audit Type" := Rec.GetFilter("Audit Type");
+        Rec."Max. Value" := 100;
+        Rec."Relevant to Assessment" := true;
     end;
 }
+
+#pragma implicitwith restore
 

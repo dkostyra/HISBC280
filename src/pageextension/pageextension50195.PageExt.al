@@ -132,7 +132,7 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
                     trigger OnAction()
                     begin
                         // START KVS003.stw
-                        StartPersPlanningT;
+                        Rec.StartPersPlanningT;
                         // STOP KVS003.stw
                     end;
                 }
@@ -235,204 +235,205 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
     local procedure _ECM_()
     begin
     end;
+    // ToDo : ECM Bridge Inztegration
+    /*
+        local procedure EcmAddJobNoToDocs(JobNoPar: Code[20]; TimeSheetNrPar: Code[20]): Boolean
+        var
+            ECMBridgeLoc: Codeunit ECMBridge;
 
-    local procedure EcmAddJobNoToDocs(JobNoPar: Code[20]; TimeSheetNrPar: Code[20]): Boolean
-    var
-        ECMBridgeLoc: Codeunit ECMBridge;
+            QueryLoc: DotNet Query;
+            ParameterBuilderLoc: DotNet ParameterBuilder;
 
-        QueryLoc: DotNet Query;
-        ParameterBuilderLoc: DotNet ParameterBuilder;
+            ECMFieldList: DotNet Array;
 
-        ECMFieldList: DotNet Array;
+            ECMField: DotNet Field;
+            ParamaterLoc: Text;
+            TimeSheetNoText: Text[30];
+            ParameterLoc2: Text;
+            ParameterUpdLoc: Text;
+            ParameterNewLoc: Text;
+            arrayCurrVorgangsNrLoc: array[1000] of Text;
+            QueryCategoryLoc: Text;
+            HitCountLoc: Integer;
+            jLoc: Integer;
+            kLoc: Integer;
+            countMaxLoc: Integer;
+            AnzPlanLfdNrFouncLoc: Boolean;
+            UpdateOkLoc: Boolean;
+            ERROR001: Label 'More then one document found.';
+            ERROR002: Label 'Error while updating the document.';
+            ERROR003: Label 'No connection to ECMBridge';
+            ERROR004: Label 'Missing parameter while calling function EcmAddGuaranteeNoToDocs';
+        begin
+            // Start KVS003.mfe
+            ECMBridgeLoc.InitECMBridge;
+            QueryLoc := QueryLoc.Query(ECMBridgeLoc.GetClientSession);
+            ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
 
-        ECMField: DotNet Field;
-        ParamaterLoc: Text;
-        TimeSheetNoText: Text[30];
-        ParameterLoc2: Text;
-        ParameterUpdLoc: Text;
-        ParameterNewLoc: Text;
-        arrayCurrVorgangsNrLoc: array[1000] of Text;
-        QueryCategoryLoc: Text;
-        HitCountLoc: Integer;
-        jLoc: Integer;
-        kLoc: Integer;
-        countMaxLoc: Integer;
-        AnzPlanLfdNrFouncLoc: Boolean;
-        UpdateOkLoc: Boolean;
-        ERROR001: Label 'More then one document found.';
-        ERROR002: Label 'Error while updating the document.';
-        ERROR003: Label 'No connection to ECMBridge';
-        ERROR004: Label 'Missing parameter while calling function EcmAddGuaranteeNoToDocs';
-    begin
-        // Start KVS003.mfe
-        ECMBridgeLoc.InitECMBridge;
-        QueryLoc := QueryLoc.Query(ECMBridgeLoc.GetClientSession);
-        ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
+            TimeSheetNoText := Format(TimeSheetNrPar);
+            ParameterBuilderLoc.Category := 'PSA/Projekte/Wochenbericht';
+            ParameterBuilderLoc.AddField('ArbeitszeittabellenNr', TimeSheetNoText, true, true, 60000, false, 'String');
+            ParamaterLoc := ParameterBuilderLoc.GetParameterString;
 
-        TimeSheetNoText := Format(TimeSheetNrPar);
-        ParameterBuilderLoc.Category := 'PSA/Projekte/Wochenbericht';
-        ParameterBuilderLoc.AddField('ArbeitszeittabellenNr', TimeSheetNoText, true, true, 60000, false, 'String');
-        ParamaterLoc := ParameterBuilderLoc.GetParameterString;
-
-        QueryLoc.SetFieldValues(ParamaterLoc);
-        HitCountLoc := QueryLoc.Search;
-        if HitCountLoc > 0 then begin
-            repeat
-                QueryCategoryLoc := QueryLoc.GetValue('$Category');
-                if QueryCategoryLoc = 'PSA/Projekte/Wochenbericht' then begin
-                    ParameterLoc2 := QueryLoc.GetIndexValues;
-                    ParameterBuilderLoc.Clear;
-                    countMaxLoc := ParameterBuilderLoc.ParseParameterString(ParameterLoc2);
-                    //Read field list from parameterstring 'ParameterLoc2'
-                    // Start KVS007.mfe
-                    //      ECMFieldList := ParameterBuilderLoc.Fields;
-                    // Stop KVS007.mfe
-                    kLoc := 0;
-                    AnzPlanLfdNrFouncLoc := false;
-                    //Get all fields by name from parameter 'Projektnummer' and build the current array of process numbers
-                    // Start KVS007.mfe
-                    //      FOREACH ECMField IN ECMFieldList DO BEGIN
-                    foreach ECMField in ParameterBuilderLoc.Fields do begin
+            QueryLoc.SetFieldValues(ParamaterLoc);
+            HitCountLoc := QueryLoc.Search;
+            if HitCountLoc > 0 then begin
+                repeat
+                    QueryCategoryLoc := QueryLoc.GetValue('$Category');
+                    if QueryCategoryLoc = 'PSA/Projekte/Wochenbericht' then begin
+                        ParameterLoc2 := QueryLoc.GetIndexValues;
+                        ParameterBuilderLoc.Clear;
+                        countMaxLoc := ParameterBuilderLoc.ParseParameterString(ParameterLoc2);
+                        //Read field list from parameterstring 'ParameterLoc2'
+                        // Start KVS007.mfe
+                        //      ECMFieldList := ParameterBuilderLoc.Fields;
                         // Stop KVS007.mfe
-                        if ECMField.Name = 'Projektnummer' then begin
+                        kLoc := 0;
+                        AnzPlanLfdNrFouncLoc := false;
+                        //Get all fields by name from parameter 'Projektnummer' and build the current array of process numbers
+                        // Start KVS007.mfe
+                        //      FOREACH ECMField IN ECMFieldList DO BEGIN
+                        foreach ECMField in ParameterBuilderLoc.Fields do begin
+                            // Stop KVS007.mfe
+                            if ECMField.Name = 'Projektnummer' then begin
+                                kLoc += 1;
+                                arrayCurrVorgangsNrLoc[kLoc] := Format(ECMField.Value);
+                                if arrayCurrVorgangsNrLoc[kLoc] = JobNoPar then
+                                    AnzPlanLfdNrFouncLoc := true;
+                            end;
+                        end;
+                        // AnzPlanLfdNr already exists, then do not add multiple times
+                        if AnzPlanLfdNrFouncLoc = false then begin
+
+                            // Add AnzPlanLfdNr in value table 'arrayCurrVorgangsNrLoc'
                             kLoc += 1;
-                            arrayCurrVorgangsNrLoc[kLoc] := Format(ECMField.Value);
-                            if arrayCurrVorgangsNrLoc[kLoc] = JobNoPar then
-                                AnzPlanLfdNrFouncLoc := true;
-                        end;
-                    end;
-                    // AnzPlanLfdNr already exists, then do not add multiple times
-                    if AnzPlanLfdNrFouncLoc = false then begin
+                            SetValuetoArray(arrayCurrVorgangsNrLoc, kLoc, JobNoPar);
 
-                        // Add AnzPlanLfdNr in value table 'arrayCurrVorgangsNrLoc'
-                        kLoc += 1;
-                        SetValuetoArray(arrayCurrVorgangsNrLoc, kLoc, JobNoPar);
+                            //Building a new parameter string with all fields in the array of AnzahlPlanLfdNrText
+                            ParameterBuilderLoc.Clear();
+                            for jLoc := 1 to kLoc do begin
+                                ParameterBuilderLoc.AddField('Projektnummer', arrayCurrVorgangsNrLoc[jLoc], true, true, 0, false, 'String');
+                            end;
+                            //Get the new parameter string from the paramBuilder
+                            ParameterUpdLoc := ParameterBuilderLoc.GetParameterString();
+                            //Merge the new parameter string to the parameter string from the found document.
+                            //  Existing fields and field values were ignored.
+                            ParameterNewLoc := ParameterBuilderLoc.Update(ParameterLoc2, ParameterUpdLoc, true);
 
-                        //Building a new parameter string with all fields in the array of AnzahlPlanLfdNrText
-                        ParameterBuilderLoc.Clear();
-                        for jLoc := 1 to kLoc do begin
-                            ParameterBuilderLoc.AddField('Projektnummer', arrayCurrVorgangsNrLoc[jLoc], true, true, 0, false, 'String');
-                        end;
-                        //Get the new parameter string from the paramBuilder
-                        ParameterUpdLoc := ParameterBuilderLoc.GetParameterString();
-                        //Merge the new parameter string to the parameter string from the found document.
-                        //  Existing fields and field values were ignored.
-                        ParameterNewLoc := ParameterBuilderLoc.Update(ParameterLoc2, ParameterUpdLoc, true);
-
-                        //Set the expanded field list and update the document
-                        if QueryLoc.SetIndexValues(ParameterNewLoc) then begin
-                            UpdateOkLoc := QueryLoc.Update;
-                            if not UpdateOkLoc then begin
-                                Error(ERROR002);
-                                exit(false);
+                            //Set the expanded field list and update the document
+                            if QueryLoc.SetIndexValues(ParameterNewLoc) then begin
+                                UpdateOkLoc := QueryLoc.Update;
+                                if not UpdateOkLoc then begin
+                                    Error(ERROR002);
+                                    exit(false);
+                                end;
                             end;
                         end;
                     end;
-                end;
-            until QueryLoc.Next = false;
+                until QueryLoc.Next = false;
 
+            end;
+            // Stop KVS003.mfe
         end;
-        // Stop KVS003.mfe
-    end;
 
-    local procedure EcmRemoveJobNoFromDocs(JobNoPar: Code[20]; TimeSheetNrPar: Code[20]): Boolean
-    var
-        ERROR001: Label 'More then one document found.';
-        ERROR002: Label 'Error while updating the document.';
-        ERROR003: Label 'No connection to ECMBridge';
-        ERROR004: Label 'Missing parameter while calling function EcmAddGuaranteeNoToDocs';
-        ECMBridgeLoc: Codeunit HISECMBridge;
-        [RunOnClient]
-        QueryLoc: DotNet Query;
-        ParameterBuilderLoc: DotNet ParameterBuilder;
-        ParameterBuilderNewLoc: DotNet ParameterBuilder;
-        [RunOnClient]
-        ECMFieldList: DotNet Array;
-        [RunOnClient]
-        ECMField: DotNet Field;
-        MyFieldValueLoc: Variant;
-        ParamaterLoc: Text;
-        TimeSheetNoText: Text[30];
-        ParameterLoc2: Text;
-        ParameterNewLoc: Text;
-        QueryCategoryLoc: Text;
-        MyFieldNameLoc: Text;
-        MyFieldTypeLoc: Text;
-        kLoc: Integer;
-        countMaxLoc: Integer;
-        SequenceNoLoc: Integer;
-        HitCountLoc: Integer;
-        AnzPlanLfdNrFouncLoc: Boolean;
-        UpdateOkLoc: Boolean;
-    begin
-        // Start KVS003.mfe
-        ECMBridgeLoc.InitECMBridge;
-        QueryLoc := QueryLoc.Query(ECMBridgeLoc.GetClientSession);
-        ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
+        local procedure EcmRemoveJobNoFromDocs(JobNoPar: Code[20]; TimeSheetNrPar: Code[20]): Boolean
+        var
+            ERROR001: Label 'More then one document found.';
+            ERROR002: Label 'Error while updating the document.';
+            ERROR003: Label 'No connection to ECMBridge';
+            ERROR004: Label 'Missing parameter while calling function EcmAddGuaranteeNoToDocs';
+            ECMBridgeLoc: Codeunit HISECMBridge;
+            [RunOnClient]
+            QueryLoc: DotNet Query;
+            ParameterBuilderLoc: DotNet ParameterBuilder;
+            ParameterBuilderNewLoc: DotNet ParameterBuilder;
+            [RunOnClient]
+            ECMFieldList: DotNet Array;
+            [RunOnClient]
+            ECMField: DotNet Field;
+            MyFieldValueLoc: Variant;
+            ParamaterLoc: Text;
+            TimeSheetNoText: Text[30];
+            ParameterLoc2: Text;
+            ParameterNewLoc: Text;
+            QueryCategoryLoc: Text;
+            MyFieldNameLoc: Text;
+            MyFieldTypeLoc: Text;
+            kLoc: Integer;
+            countMaxLoc: Integer;
+            SequenceNoLoc: Integer;
+            HitCountLoc: Integer;
+            AnzPlanLfdNrFouncLoc: Boolean;
+            UpdateOkLoc: Boolean;
+        begin
+            // Start KVS003.mfe
+            ECMBridgeLoc.InitECMBridge;
+            QueryLoc := QueryLoc.Query(ECMBridgeLoc.GetClientSession);
+            ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
 
-        TimeSheetNoText := Format(TimeSheetNrPar);
-        ParameterBuilderLoc.Category := 'PSA/Projekte/Wochenbericht';
-        ParameterBuilderLoc.AddField('ArbeitszeittabellenNr', TimeSheetNoText, true, true, 60000, false, 'String');
-        ParamaterLoc := ParameterBuilderLoc.GetParameterString;
+            TimeSheetNoText := Format(TimeSheetNrPar);
+            ParameterBuilderLoc.Category := 'PSA/Projekte/Wochenbericht';
+            ParameterBuilderLoc.AddField('ArbeitszeittabellenNr', TimeSheetNoText, true, true, 60000, false, 'String');
+            ParamaterLoc := ParameterBuilderLoc.GetParameterString;
 
-        QueryLoc.SetFieldValues(ParamaterLoc);
-        HitCountLoc := QueryLoc.Search;
-        if HitCountLoc > 0 then begin
-            repeat
-                QueryCategoryLoc := QueryLoc.GetValue('$Category');
-                if QueryCategoryLoc = 'PSA/Projekte/Wochenbericht' then begin
-                    ParameterLoc2 := QueryLoc.GetIndexValues;
-                    ParameterBuilderLoc.Clear;
-                    countMaxLoc := ParameterBuilderLoc.ParseParameterString(ParameterLoc2);
-                    //Read field list from parameterstring 'ParameterLoc2'
-                    // Start KVS007.mfe
-                    //      ECMFieldList := ParameterBuilderLoc.Fields;
-                    // Stop KVS007.mfe
-                    kLoc := 0;
-                    AnzPlanLfdNrFouncLoc := false;
-                    //Get all fields by name from parameter 'AnzahlPlanLfdNr' and build the current array of process numbers
-                    ParameterBuilderNewLoc := ParameterBuilderNewLoc.ParameterBuilder;
-                    // Start KVS007.mfe
-                    //      FOREACH ECMField IN ECMFieldList DO BEGIN
-                    foreach ECMField in ParameterBuilderLoc.Fields do begin
+            QueryLoc.SetFieldValues(ParamaterLoc);
+            HitCountLoc := QueryLoc.Search;
+            if HitCountLoc > 0 then begin
+                repeat
+                    QueryCategoryLoc := QueryLoc.GetValue('$Category');
+                    if QueryCategoryLoc = 'PSA/Projekte/Wochenbericht' then begin
+                        ParameterLoc2 := QueryLoc.GetIndexValues;
+                        ParameterBuilderLoc.Clear;
+                        countMaxLoc := ParameterBuilderLoc.ParseParameterString(ParameterLoc2);
+                        //Read field list from parameterstring 'ParameterLoc2'
+                        // Start KVS007.mfe
+                        //      ECMFieldList := ParameterBuilderLoc.Fields;
                         // Stop KVS007.mfe
-                        MyFieldValueLoc := ECMField.Value;
-                        MyFieldNameLoc := Format(ECMField.Name);
-                        MyFieldTypeLoc := Format(ECMField.DataType);
-                        if MyFieldNameLoc = 'Projektnummer' then begin
-                            if Format(MyFieldValueLoc) = JobNoPar then begin
-                                AnzPlanLfdNrFouncLoc := true;
+                        kLoc := 0;
+                        AnzPlanLfdNrFouncLoc := false;
+                        //Get all fields by name from parameter 'AnzahlPlanLfdNr' and build the current array of process numbers
+                        ParameterBuilderNewLoc := ParameterBuilderNewLoc.ParameterBuilder;
+                        // Start KVS007.mfe
+                        //      FOREACH ECMField IN ECMFieldList DO BEGIN
+                        foreach ECMField in ParameterBuilderLoc.Fields do begin
+                            // Stop KVS007.mfe
+                            MyFieldValueLoc := ECMField.Value;
+                            MyFieldNameLoc := Format(ECMField.Name);
+                            MyFieldTypeLoc := Format(ECMField.DataType);
+                            if MyFieldNameLoc = 'Projektnummer' then begin
+                                if Format(MyFieldValueLoc) = JobNoPar then begin
+                                    AnzPlanLfdNrFouncLoc := true;
+                                end else begin
+                                    SequenceNoLoc := 10000 + kLoc;
+                                    ParameterBuilderNewLoc.AddField(MyFieldNameLoc, MyFieldValueLoc, true, true, SequenceNoLoc, false, MyFieldTypeLoc);
+                                    kLoc += 1;
+                                end;
                             end else begin
                                 SequenceNoLoc := 10000 + kLoc;
                                 ParameterBuilderNewLoc.AddField(MyFieldNameLoc, MyFieldValueLoc, true, true, SequenceNoLoc, false, MyFieldTypeLoc);
                                 kLoc += 1;
                             end;
-                        end else begin
-                            SequenceNoLoc := 10000 + kLoc;
-                            ParameterBuilderNewLoc.AddField(MyFieldNameLoc, MyFieldValueLoc, true, true, SequenceNoLoc, false, MyFieldTypeLoc);
-                            kLoc += 1;
                         end;
-                    end;
-                    // AnzPlanLfdNr already exists, then update without AnzPlanLfdNr
-                    if AnzPlanLfdNrFouncLoc = true then begin
-                        ParameterNewLoc := ParameterBuilderNewLoc.GetParameterString;
-                        //        MESSAGE(ParameterNewLoc);
-                        //Set the new field list and update the document
-                        if QueryLoc.SetIndexValues(ParameterNewLoc) then begin
-                            UpdateOkLoc := QueryLoc.Update;
-                            if not UpdateOkLoc then begin
-                                Error(ERROR002);
-                                exit(false);
+                        // AnzPlanLfdNr already exists, then update without AnzPlanLfdNr
+                        if AnzPlanLfdNrFouncLoc = true then begin
+                            ParameterNewLoc := ParameterBuilderNewLoc.GetParameterString;
+                            //        MESSAGE(ParameterNewLoc);
+                            //Set the new field list and update the document
+                            if QueryLoc.SetIndexValues(ParameterNewLoc) then begin
+                                UpdateOkLoc := QueryLoc.Update;
+                                if not UpdateOkLoc then begin
+                                    Error(ERROR002);
+                                    exit(false);
+                                end;
                             end;
                         end;
                     end;
-                end;
-            until QueryLoc.Next = false;
+                until QueryLoc.Next = false;
 
+            end;
+            // Stop KVS003.mfe
         end;
-        // Stop KVS003.mfe
-    end;
-
+    */
     local procedure SetValuetoArray(var ReturnValueVar: array[1000] of Text; var iVar: Integer; NewValuePar: Text)
     var
         jLoc: Integer;
@@ -455,19 +456,19 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
         end;
         // Stop KVS003.mfe
     end;
-
-    local procedure UpdateECMDocsOnJobValidate()
-    begin
-        if (xRec."Job No." = '') and ("Job No." <> '') then
-            EcmAddJobNoToDocs("Job No.", "Time Sheet No.");
-        if (xRec."Job No." <> '') and ("Job No." = '') then
-            EcmRemoveJobNoFromDocs(xRec."Job No.", "Time Sheet No.");
-        if (xRec."Job No." <> "Job No.") then begin
-            EcmRemoveJobNoFromDocs(xRec."Job No.", "Time Sheet No.");
-            EcmAddJobNoToDocs("Job No.", "Time Sheet No.");
+    /*
+        local procedure UpdateECMDocsOnJobValidate()
+        begin
+            if (xRec."Job No." = '') and ("Job No." <> '') then
+                EcmAddJobNoToDocs("Job No.", "Time Sheet No.");
+            if (xRec."Job No." <> '') and ("Job No." = '') then
+                EcmRemoveJobNoFromDocs(xRec."Job No.", "Time Sheet No.");
+            if (xRec."Job No." <> "Job No.") then begin
+                EcmRemoveJobNoFromDocs(xRec."Job No.", "Time Sheet No.");
+                EcmAddJobNoToDocs("Job No.", "Time Sheet No.");
+            end;
         end;
-    end;
-
+    */
     local procedure ConvToIndustry()
     var
         TimeSheetDetail: Record "Time Sheet Detail";
@@ -476,12 +477,12 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
         minutes: Decimal;
     begin
 
-        TimeSheetDetail.SetRange("Time Sheet No.", Rec."Time Sheet No.");
+        TimeSheetDetail.SetRange("Time Sheet No.", Rec."No.");
         if TimeSheetDetail.FindSet(true) then
             repeat
                 TimeSheetLine.Get(TimeSheetDetail."Time Sheet No.", TimeSheetDetail."Time Sheet Line No.");
-                TimeSheetLine.CalcFields(Expenses);
-                if not TimeSheetLine.Expenses then begin
+                TimeSheetLine.CalcFields(HISExpenses);
+                if not TimeSheetLine.HISExpenses then begin
                     hours := Round(TimeSheetDetail.Quantity, 1, '<');
                     minutes := (TimeSheetDetail.Quantity - hours) / 60;
                     if Confirm('Ändern zu %1', true, hours + (minutes * 100)) then begin

@@ -1,5 +1,7 @@
 report 50610 "HISJob Reporting"
 {
+    // ToDo : Check if Object still needed
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -651,8 +653,8 @@ report 50610 "HISJob Reporting"
                 EffortTypeTravelCostBuffer.DeleteAll(false);
 
                 // Auftragseingang
-                OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 0 /*Base*/, DateFilter);
-                AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 1/*Addendum*/, DateFilter);
+                OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 0 /Base/, DateFilter);
+                AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 1/Addendum/, DateFilter);
 
                 // Kenngrößen
                 // - Plan
@@ -1695,5 +1697,6 @@ report 50610 "HISJob Reporting"
             CurrReport.Skip;
         end;
     end;
+*/
 }
 

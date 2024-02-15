@@ -259,7 +259,8 @@ report 50510 "Split Budget Line Dir. U. Cost"
             SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange
         end;
         NewBudgetLineLoc."To-Do No." := '';
-        NewBudgetLineLoc.DefBudgetToDoNo;
+        // ToDo : Missing Function DefBudgetToDoNo in Budget Line
+        //NewBudgetLineLoc.DefBudgetToDoNo;
         NewBudgetLineLoc."Progress %" := 0;
         SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
         NewBudgetLineLoc.Modify(false);
@@ -371,7 +372,8 @@ report 50510 "Split Budget Line Dir. U. Cost"
         NewPSPLineTextLoc: Record "KVSPSAPSP Job Text Line";
     begin
         if not SaveExtTxt then begin
-            TransferExtendedText.AutomLineTypeNo2BudgetText(NewPSAJobBudgetLineVar);
+            // ToDo : Missing Fuction in TransferExtendedText
+            //TransferExtendedText.AutomLineTypeNo2BudgetText(NewPSAJobBudgetLineVar);
             exit;
         end;
 

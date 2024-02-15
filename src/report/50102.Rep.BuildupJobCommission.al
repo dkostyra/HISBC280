@@ -1,5 +1,7 @@
 report 50102 "HISBuild up Job Commission"
 {
+    // Check if Object still necessary
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // Modul : KUMAVISION Framework (KFW)
@@ -88,13 +90,13 @@ report 50102 "HISBuild up Job Commission"
                                         end;
                                 end;
 
-                                /*
-                                IF ComLib.CreateNewJnlLineToJob(comJnlLineLoc, ComJnlBatch."Journal Template Name", ComJnlBatch.Name, NextLineNo,Job) THEN BEGIN
-                                  comJnlLineLoc."Salesperson Code" := "Salesperson/Purchaser".Code;
-                                  comJnlLineLoc."Posting Date" := PostDate;
-                                  comJnlLineLoc."Posting Description" := Job.Description;
-                                  comJnlLineLoc."Job Postings Allowed Until" := Job."Postings Allowed Until";
-                                */
+      
+                                // IF ComLib.CreateNewJnlLineToJob(comJnlLineLoc, ComJnlBatch."Journal Template Name", ComJnlBatch.Name, NextLineNo,Job) THEN BEGIN
+                                //   comJnlLineLoc."Salesperson Code" := "Salesperson/Purchaser".Code;
+                                //   comJnlLineLoc."Posting Date" := PostDate;
+                                //   comJnlLineLoc."Posting Description" := Job.Description;
+                                //   comJnlLineLoc."Job Postings Allowed Until" := Job."Postings Allowed Until";
+      
                                 if ComLib.FindJobCommissionRate(
                                   comJnlLineLoc."Calculation For", comJnlLineLoc."Salesperson Code",
                                   comJnlLineLoc."Customer No.", comJnlLineLoc."Customer Commission Group",
@@ -175,14 +177,14 @@ report 50102 "HISBuild up Job Commission"
 
             trigger OnAfterGetRecord()
             begin
-                /*
-                UserSetup.RESET;
-                UserSetup.SETRANGE("Salespers./Purch. Code","Salesperson/Purchaser".Code);
-                IF NOT UserSetup.FINDFIRST THEN
-                  CurrReport.SKIP;
-                IF NOT Resource.GET(UserSetup."KVSPSAResource No.") THEN
-                  CurrReport.SKIP;
-                */
+                
+                // UserSetup.RESET;
+                // UserSetup.SETRANGE("Salespers./Purch. Code","Salesperson/Purchaser".Code);
+                // IF NOT UserSetup.FINDFIRST THEN
+                //   CurrReport.SKIP;
+                // IF NOT Resource.GET(UserSetup."KVSPSAResource No.") THEN
+                //   CurrReport.SKIP;
+                
 
             end;
         }
@@ -340,5 +342,6 @@ report 50102 "HISBuild up Job Commission"
         glAccLoc.SetFilter("Date Filter", dateFilterTextPar);
         DocDateFilter := glAccLoc.GetFilter("Date Filter");
     end;
+    */
 }
 

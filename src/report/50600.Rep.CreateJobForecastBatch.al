@@ -53,7 +53,8 @@ report 50600 "HISCreate Job Forecast Batch"
                 end;
 
                 Clear(JobForecastFunctions);
-                JobForecastFunctions.CreateForecast(JobForecastHeader);
+                // ToDo : Missing Function CreateForecast
+                //JobForecastFunctions.CreateForecast(JobForecastHeader);
 
             end;
 

@@ -21,17 +21,17 @@ pageextension 50635 HISpageextension50635 extends "OPP Payment Proposal Lines"
                 Visible = false;
             }
         }
-        addfirst(FactBoxes)
-        {
-            part(CaptureUI; "DC Client Addin - Post.-Inv.")
-            {
-                Caption = 'Document';
-                Description = 'HIS New';
-                SubPageLink = "No." = FIELD("Applies-to Doc. No.");
-                SubPageView = SORTING("No.");
-                Visible = false;
-            }
-        }
+        // addfirst(FactBoxes)
+        // {
+        //     part(CaptureUI; "DC Client Addin - Post.-Inv.")
+        //     {
+        //         Caption = 'Document';
+        //         Description = 'HIS New';
+        //         SubPageLink = "No." = FIELD("Applies-to Doc. No.");
+        //         SubPageView = SORTING("No.");
+        //         Visible = false;
+        //     }
+        // }
     }
 
 

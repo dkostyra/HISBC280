@@ -24,9 +24,9 @@ tableextension 50030 HIStableextension50030 extends "Purch. Rcpt. Line"
 
             Description = 'HIS: Length increased';
         }
-        field(90000; "HISJob No. Filter"; Code[10])
+        field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Purch. Rcpt. Line"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("Purch. Rcpt. Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

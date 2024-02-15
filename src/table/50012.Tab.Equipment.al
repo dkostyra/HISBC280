@@ -1328,17 +1328,15 @@ table 50012 HISEquipment
         rEq: Record HISEquipment;
         GLSetup: Record "General Ledger Setup";
     begin
-        with rEq do begin
-            rEq := Rec;
+        rEq := Rec;
+        GLSetup.Get;
+        GLSetup.TestField("HISEquipment Nos.");
+        if NoSeriesMgt.SelectSeries(GLSetup."HISEquipment Nos.", OldEq."No. Series", rEq."No. Series") then begin
             GLSetup.Get;
             GLSetup.TestField("HISEquipment Nos.");
-            if NoSeriesMgt.SelectSeries(GLSetup."HISEquipment Nos.", OldEq."No. Series", "No. Series") then begin
-                GLSetup.Get;
-                GLSetup.TestField("HISEquipment Nos.");
-                NoSeriesMgt.SetSeries("Equipment No.");
-                Rec := rEq;
-                exit(true);
-            end;
+            NoSeriesMgt.SetSeries(rEq."Equipment No.");
+            Rec := rEq;
+            exit(true);
         end;
     end;
 

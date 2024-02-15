@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 codeunit 50019 "HISGuarantee - Reopen"
 {
     // ---------------------------------------------------------------
@@ -20,21 +21,21 @@ codeunit 50019 "HISGuarantee - Reopen"
         PurchDocMatch: Record "CDC Purch. Doc. Match";
         PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
     begin
-        case Status of
-            Status::Open:
+        case Rec.Status of
+            Rec.Status::Open:
                 Error(Text004, Rec.TableCaption);
 
-            Status::Rejected:
+            Rec.Status::Rejected:
                 if not Confirm(StrSubstNo(Text003), true) then
                     Error('');
         end;
 
-        DeleteComments(-1);
+        Rec.DeleteComments(-1);
 
-        "Match Status" := "Match Status"::Unmatched;
-        Validate(Status, Status::Open);
-        Validate(OK, false);
-        Modify(true);
+        Rec."Match Status" := Rec."Match Status"::Unmatched;
+        Rec.Validate(Status, Rec.Status::Open);
+        Rec.Validate(OK, false);
+        Rec.Modify(true);
     end;
 
     var
@@ -44,4 +45,6 @@ codeunit 50019 "HISGuarantee - Reopen"
         Text004: Label '%1 is already open.';
         Text005: Label 'This document is already linked to %1 %2.\\Do you want to reopen the document anyway?';
 }
+
+#pragma implicitwith restore
 

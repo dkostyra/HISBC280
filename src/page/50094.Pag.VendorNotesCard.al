@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50094 "HISVendor Notes Card"
 {
     PageType = CardPart;
@@ -7,10 +8,10 @@ page 50094 "HISVendor Notes Card"
     {
         area(content)
         {
-            field("No."; "No.")
+            field("No."; Rec."No.")
             {
             }
-            field(Name; Name)
+            field(Name; Rec.Name)
             {
             }
         }
@@ -20,4 +21,6 @@ page 50094 "HISVendor Notes Card"
     {
     }
 }
+
+#pragma implicitwith restore
 

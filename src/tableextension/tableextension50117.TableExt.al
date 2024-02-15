@@ -8,7 +8,7 @@ tableextension 50117 HIStableextension50117 extends KVSPSAJobAccountSetupNew
     // 001 2021-11-11  stw     1015         new field: 50100 Dim. Code Responsibility Cent. (Code20)
     fields
     {
-        field(50100; "HISDim. Code Responsibility Cent."; Code[20])
+        field(50100; "HISDimCodeResponsibilityCent"; Code[20])
         {
             Caption = 'Dimension Code Responsibility Center';
             DataClassification = CustomerContent;

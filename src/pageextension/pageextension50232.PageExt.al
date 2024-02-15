@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50232 HISpageextension50232 extends "KVSPSAJob Controling List Part"
 {
     // #1..25
@@ -19,7 +20,7 @@ pageextension 50232 HISpageextension50232 extends "KVSPSAJob Controling List Par
             {
                 Description = 'KVS New';
             }
-            field("HISBill-to Name"; "Bill-to Name")
+            field("HISBill-to Name"; Rec."Bill-to Name")
             {
                 Description = 'KVS New';
             }
@@ -34,4 +35,6 @@ pageextension 50232 HISpageextension50232 extends "KVSPSAJob Controling List Par
         }
     }
 }
+
+#pragma implicitwith restore
 

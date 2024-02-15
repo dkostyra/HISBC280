@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
 {
     // #1..32
@@ -30,10 +31,10 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
         }
         addafter(JobDocumentLineNo)
         {
-            field("HISShortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
+            field("HISShortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
             {
             }
-            field("HISShortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
+            field("HISShortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
             {
             }
         }
@@ -53,8 +54,8 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
                     BreakTime: Decimal;
                 begin
                     //Start kvs002.kwe
-                    ZDELineLoc.SetRange("ZDE No.", "ZDE No.");
-                    ZDELineLoc.SetRange(Date, Date);
+                    ZDELineLoc.SetRange("ZDE No.", Rec."ZDE No.");
+                    ZDELineLoc.SetRange(Date, Rec.Date);
                     ZDELineLoc.SetCurrentKey("Start Time");
                     ZDELineLoc.SetAscending("Start Time", true);
 
@@ -162,7 +163,8 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
     begin
         // START KVS001.stw
         JobsSetupLoc.Get;
-        ShowStartEndTime := JobsSetupLoc."KVSPSATempVisionIntegration" <> JobsSetupLoc."KVSPSATempVisionIntegration"::Quantities;
+        // ToDo : ZDE Time Recording TV Integration
+        //ShowStartEndTime := JobsSetupLoc."KVSPSATempVisionIntegration" <> JobsSetupLoc."KVSPSATempVisionIntegration"::Quantities;
         // STOP KVS001.stw
     end;
 
@@ -170,4 +172,6 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
     begin
     end;
 }
+
+#pragma implicitwith restore
 

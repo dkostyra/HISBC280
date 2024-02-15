@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50207 "HISPayroll Data Buffer List"
 {
     // ---------------------------------------------------------------
@@ -19,20 +20,20 @@ page 50207 "HISPayroll Data Buffer List"
         {
             repeater(Group)
             {
-                field("Line No."; "Line No.") { }
-                field("Pay Type"; "Pay Type") { }
-                field("Employee No."; "Employee No.") { }
-                field("Date"; Date) { }
-                field(Value; Value) { }
-                field(Cancelled; Cancelled) { }
-                field("Cancel Date"; "Cancel Date") { }
-                field("Cancel Time"; "Cancel Time") { }
-                field("In Period"; "In Period") { }
-                field("Record Origin"; "Record Origin")
+                field("Line No."; Rec."Line No.") { }
+                field("Pay Type"; Rec."Pay Type") { }
+                field("Employee No."; Rec."Employee No.") { }
+                field("Date"; Rec.Date) { }
+                field(Value; Rec.Value) { }
+                field(Cancelled; Rec.Cancelled) { }
+                field("Cancel Date"; Rec."Cancel Date") { }
+                field("Cancel Time"; Rec."Cancel Time") { }
+                field("In Period"; Rec."In Period") { }
+                field("Record Origin"; Rec."Record Origin")
                 {
                     Editable = false;
                 }
-                field(Comment; Comment) { }
+                field(Comment; Rec.Comment) { }
             }
         }
     }
@@ -41,4 +42,6 @@ page 50207 "HISPayroll Data Buffer List"
     {
     }
 }
+
+#pragma implicitwith restore
 

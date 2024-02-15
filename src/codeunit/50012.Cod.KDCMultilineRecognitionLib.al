@@ -165,7 +165,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
             exit;
         if DocumentValueLoc.Type <> DocumentValueLoc.Type::Line then
             exit;
-        if (not DocumentValueLoc."Is Value") and (not TemplateFieldVar."HISMultiline has separate Caption") then
+        if (not DocumentValueLoc."Is Value") and (not TemplateFieldVar."HISMultilineHasSeparateCaption") then
             exit;
 
         DocumentValueLoc.Find('=');

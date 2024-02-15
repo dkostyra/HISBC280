@@ -37,7 +37,7 @@ pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
                 Description = 'KVS New';
                 DrillDown = false;
             }
-            field("HISJob Person Responsible Subst."; Rec."hisJob Person Responsible Subst.")
+            field("HISJobPersonResponsibleSubst"; Rec."HISJobPersonResponsibleSubst")
             {
                 Description = 'KVS New';
             }

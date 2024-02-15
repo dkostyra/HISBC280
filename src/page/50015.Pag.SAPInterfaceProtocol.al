@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50015 "HISSAP Interface Protocol"
 {
     Editable = false;
@@ -10,15 +11,15 @@ page 50015 "HISSAP Interface Protocol"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.") { }
-                field("Date"; Date) { }
-                field("Time"; Time) { }
-                field("User ID"; "User ID") { }
-                field("Interface"; Interface) { }
-                field(Direction; Direction) { }
-                field(Type; Type) { }
-                field(Description; Description) { }
-                field("Transaction No."; "Transaction No.") { }
+                field("Entry No."; Rec."Entry No.") { }
+                field("Date"; Rec.Date) { }
+                field("Time"; Rec.Time) { }
+                field("User ID"; Rec."User ID") { }
+                field("Interface"; Rec.Interface) { }
+                field(Direction; Rec.Direction) { }
+                field(Type; Rec.Type) { }
+                field(Description; Rec.Description) { }
+                field("Transaction No."; Rec."Transaction No.") { }
             }
         }
     }
@@ -27,4 +28,6 @@ page 50015 "HISSAP Interface Protocol"
     {
     }
 }
+
+#pragma implicitwith restore
 

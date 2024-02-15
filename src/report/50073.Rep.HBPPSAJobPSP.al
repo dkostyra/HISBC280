@@ -1,5 +1,7 @@
 report 50073 "HISHBP PSA Job PSP"
 {
+    // ToDo : Check if Object still needed
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // Module : KUMAVISION project (PSA)
@@ -645,5 +647,6 @@ report 50073 "HISHBP PSA Job PSP"
         EntryTotalCost: Decimal;
         EntryTotalPrice: Decimal;
         ShowLedgerEntries: Boolean;
+        */
 }
 

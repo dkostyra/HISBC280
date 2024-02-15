@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 pageextension 50632 HISpageextension50632 extends "OPP Vendor Ledger Entries"
 {
     // #1..12
@@ -12,7 +13,7 @@ pageextension 50632 HISpageextension50632 extends "OPP Vendor Ledger Entries"
     {
         addafter(SinglePmt)
         {
-            field("HISPurchase (LCY)"; "Purchase (LCY)")
+            field("HISPurchase (LCY)"; Rec."Purchase (LCY)")
             {
                 Caption = 'Purchase (LCY)';
                 Description = 'HIS';
@@ -21,4 +22,6 @@ pageextension 50632 HISpageextension50632 extends "OPP Vendor Ledger Entries"
         }
     }
 }
+
+#pragma implicitwith restore
 

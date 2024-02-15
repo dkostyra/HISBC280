@@ -110,7 +110,7 @@ tableextension 50164 HIStableextension50164 extends "KVSPSAJob Forecast Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50603; "HISJob Person Responsible Subst."; Code[20])
+        field(50603; "HISJobPersonResponsibleSubst"; Code[20])
         {
             Caption = 'Job Person Responsible Substitute';
             DataClassification = CustomerContent;
@@ -120,7 +120,7 @@ tableextension 50164 HIStableextension50164 extends "KVSPSAJob Forecast Header"
         }
         field(50604; "HISJob Responsible Subst. Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISJob Person Responsible Subst.")));
+            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISJobPersonResponsibleSubst")));
             Caption = 'Job Responsible Substitute Name';
             Description = 'KVS001.stw';
             Editable = false;

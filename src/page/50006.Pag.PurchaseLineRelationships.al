@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50006 "HISPurchase Line Relationships"
 {
     // ---------------------------------------------------------------
@@ -18,28 +19,28 @@ page 50006 "HISPurchase Line Relationships"
         {
             repeater(Group)
             {
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     Importance = Promoted;
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     Importance = Promoted;
                 }
-                field("Document Line No."; "Document Line No.")
+                field("Document Line No."; Rec."Document Line No.")
                 {
                     Importance = Standard;
                 }
-                field("Related Document Type"; "Related Document Type")
+                field("Related Document Type"; Rec."Related Document Type")
                 {
                     Importance = Promoted;
                 }
-                field("Related Document No."; "Related Document No.")
+                field("Related Document No."; Rec."Related Document No.")
                 {
                     Importance = Promoted;
                 }
-                field("Related Line No."; "Related Line No.") { }
-                field("Suppress Matched Error"; "Suppress Matched Error")
+                field("Related Line No."; Rec."Related Line No.") { }
+                field("Suppress Matched Error"; Rec."Suppress Matched Error")
                 {
                     Importance = Additional;
                 }
@@ -51,4 +52,6 @@ page 50006 "HISPurchase Line Relationships"
     {
     }
 }
+
+#pragma implicitwith restore
 

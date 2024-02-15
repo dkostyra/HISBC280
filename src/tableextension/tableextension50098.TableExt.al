@@ -23,7 +23,7 @@ tableextension 50098 HIStableextension50098 extends "Inventory Posting Setup"
                 // STOP KVS001.stw
             end;
         }
-        field(50001; "HISAccNo Change f. Semifin. Goods"; Code[20])
+        field(50001; "HISAccNoChangefSemifinGoods"; Code[20])
         {
             Caption = 'Acc. No. Change for Semifin. Goods';
             DataClassification = CustomerContent;
@@ -32,11 +32,11 @@ tableextension 50098 HIStableextension50098 extends "Inventory Posting Setup"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("HISAccNo Change f. Semifin. Goods", false, false);
+                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("HISAccNoChangefSemifinGoods", false, false);
                 // STOP KVS001.stw
             end;
         }
-        field(50002; "HISAccNo Change f. Finished Goods"; Code[20])
+        field(50002; "HISAccNoChangefFinishedGoods"; Code[20])
         {
             Caption = 'Acc. No. Change for Finished Goods';
             DataClassification = CustomerContent;
@@ -45,7 +45,7 @@ tableextension 50098 HIStableextension50098 extends "Inventory Posting Setup"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("HISAccNo Change f. Finished Goods", false, false);
+                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("HISAccNoChangefFinishedGoods", false, false);
                 // STOP KVS001.stw
             end;
         }

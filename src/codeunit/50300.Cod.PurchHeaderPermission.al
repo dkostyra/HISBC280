@@ -28,33 +28,33 @@ codeunit 50300 "HISPurch. Header Permission"
         case Rec."Document Type" of
             Rec."Document Type"::Quote:
                 begin
-                    PermSetLoc := PurchSetupLoc."HISCr. Purch. Quo. Perm. RoleID";
+                    PermSetLoc := PurchSetupLoc."HISCrPurchQuoPermRoleID";
                 end;
             Rec."Document Type"::Order:
                 begin
-                    PermSetLoc := PurchSetupLoc."HISCr. Purch. Ord. Perm. RoleID";
+                    PermSetLoc := PurchSetupLoc."HISCrPurchOrdPermRoleID";
                 end;
             Rec."Document Type"::Invoice:
                 begin
-                    PermSetLoc := PurchSetupLoc."HISCr. Purch. Inv. Perm. RoleID";
+                    PermSetLoc := PurchSetupLoc."HISCrPurchInvPermRoleID";
                 end;
             Rec."Document Type"::"Credit Memo":
                 begin
-                    PermSetLoc := PurchSetupLoc."HISCr. Purch. CrMe. Perm. RoleID";
+                    PermSetLoc := PurchSetupLoc."HISCrPurchCrMePermRoleID";
                 end;
             Rec."Document Type"::"Blanket Order":
                 begin
-                    PermSetLoc := PurchSetupLoc."HISCr. Purch. BlOrd. Perm. RoleID";
+                    PermSetLoc := PurchSetupLoc."HISCrPurchBlOrdPermRoleID";
                 end;
             Rec."Document Type"::"Return Order":
                 begin
-                    PermSetLoc := PurchSetupLoc."HISCr. Purch. RetO. Perm. RoleID";
+                    PermSetLoc := PurchSetupLoc."HISCrPurchRetOPermRoleID";
                 end;
             else
                 Rec.FieldError("Document Type");
         end;
         if not UserHasPermission(PermSetLoc) then begin
-            Error(C_KVS_PurchHeaderCrErr, Rec."Document Type", PurchSetupLoc."HISCr. Purch. Quo. Perm. RoleID");
+            Error(C_KVS_PurchHeaderCrErr, Rec."Document Type", PurchSetupLoc."HISCrPurchQuoPermRoleID");
         end;
     end;
 
@@ -105,23 +105,23 @@ codeunit 50300 "HISPurch. Header Permission"
             PurchasesPayablesSetupLoc.ChangeCompany(CompanyLoc.Name);
             if PurchasesPayablesSetupLoc.Get then begin
                 PurchasesPayablesSetup2Loc := PurchasesPayablesSetupLoc;
-                if PurchasesPayablesSetupLoc."HISCr. Purch. Quo. Perm. RoleID" = xRec."Role ID" then begin
-                    PurchasesPayablesSetupLoc."HISCr. Purch. Quo. Perm. RoleID" := Rec."Role ID";
+                if PurchasesPayablesSetupLoc."HISCrPurchQuoPermRoleID" = xRec."Role ID" then begin
+                    PurchasesPayablesSetupLoc."HISCrPurchQuoPermRoleID" := Rec."Role ID";
                 end;
-                if PurchasesPayablesSetupLoc."HISCr. Purch. Ord. Perm. RoleID" = xRec."Role ID" then begin
-                    PurchasesPayablesSetupLoc."HISCr. Purch. Ord. Perm. RoleID" := Rec."Role ID";
+                if PurchasesPayablesSetupLoc."HISCrPurchOrdPermRoleID" = xRec."Role ID" then begin
+                    PurchasesPayablesSetupLoc."HISCrPurchOrdPermRoleID" := Rec."Role ID";
                 end;
-                if PurchasesPayablesSetupLoc."HISCr. Purch. Inv. Perm. RoleID" = xRec."Role ID" then begin
-                    PurchasesPayablesSetupLoc."HISCr. Purch. Inv. Perm. RoleID" := Rec."Role ID";
+                if PurchasesPayablesSetupLoc."HISCrPurchInvPermRoleID" = xRec."Role ID" then begin
+                    PurchasesPayablesSetupLoc."HISCrPurchInvPermRoleID" := Rec."Role ID";
                 end;
-                if PurchasesPayablesSetupLoc."HISCr. Purch. CrMe. Perm. RoleID" = xRec."Role ID" then begin
-                    PurchasesPayablesSetupLoc."HISCr. Purch. CrMe. Perm. RoleID" := Rec."Role ID";
+                if PurchasesPayablesSetupLoc."HISCrPurchCrMePermRoleID" = xRec."Role ID" then begin
+                    PurchasesPayablesSetupLoc."HISCrPurchCrMePermRoleID" := Rec."Role ID";
                 end;
-                if PurchasesPayablesSetupLoc."HISCr. Purch. BlOrd. Perm. RoleID" = xRec."Role ID" then begin
-                    PurchasesPayablesSetupLoc."HISCr. Purch. BlOrd. Perm. RoleID" := Rec."Role ID";
+                if PurchasesPayablesSetupLoc."HISCrPurchBlOrdPermRoleID" = xRec."Role ID" then begin
+                    PurchasesPayablesSetupLoc."HISCrPurchBlOrdPermRoleID" := Rec."Role ID";
                 end;
-                if PurchasesPayablesSetupLoc."HISCr. Purch. RetO. Perm. RoleID" = xRec."Role ID" then begin
-                    PurchasesPayablesSetupLoc."HISCr. Purch. RetO. Perm. RoleID" := Rec."Role ID";
+                if PurchasesPayablesSetupLoc."HISCrPurchRetOPermRoleID" = xRec."Role ID" then begin
+                    PurchasesPayablesSetupLoc."HISCrPurchRetOPermRoleID" := Rec."Role ID";
                 end;
                 if Format(PurchasesPayablesSetupLoc) <> Format(PurchasesPayablesSetup2Loc) then begin
                     PurchasesPayablesSetupLoc.Modify(false);

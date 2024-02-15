@@ -62,7 +62,7 @@ table 50032 "HISHLG Sales Budget view"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(8; Description; Text[50])
+        field(8; Description; Text[100])
         {
             CalcFormula = Lookup("KVSPSA Job Budget Line".Description WHERE("Job No." = FIELD("Job No."),
                                                                           "Job Budget Name" = FIELD("Job Budget Name"),

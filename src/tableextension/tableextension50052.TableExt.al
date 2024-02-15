@@ -33,14 +33,14 @@ tableextension 50052 HIStableextension50052 extends "Sales & Receivables Setup"
             Description = 'KVS001.stw';
             TableRelation = "Standard Text";
         }
-        field(50001; "HISText Code for Sales Cr. Memo"; Code[20])
+        field(50001; "HISTextCodeforSalesCrMemo"; Code[20])
         {
             Caption = 'Text Code for Sales Cr. Memo';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "Standard Text";
         }
-        field(50002; "HISPrint Paym. Info on Sales Inv."; Boolean)
+        field(50002; "HISPrintPaymInfoonSalesInv"; Boolean)
         {
             Caption = 'Print Payment Infotext on Sales Invoice';
             DataClassification = CustomerContent;
@@ -60,13 +60,13 @@ tableextension 50052 HIStableextension50052 extends "Sales & Receivables Setup"
             DataClassification = ToBeClassified;
             Description = 'HIS103.DAKO';
         }
-        field(50010; "HISNo Document Posting wo Job No."; Boolean)
+        field(50010; "HISNoDocumentPostingwoJobNo"; Boolean)
         {
             Caption = 'No Document Posting without Job No.';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
-        field(50015; "HISAllow not to print Sales Lines"; Boolean)
+        field(50015; "HISAllownottoprintSalesLines"; Boolean)
         {
             Caption = 'Allow not to Print Invoice Lines';
             DataClassification = ToBeClassified;

@@ -70,8 +70,9 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
         then
             exit;
         TodoTemplateLoc.Get(Todo."Reference Type No.", Todo."Template Code");
-        if not TodoTemplateLoc."HISShow in Notes" then
-            exit;
+        // ToDo : Nott allowed by License
+        //if not TodoTemplateLoc."HISShow in Notes" then
+        exit;
 
         CRStringChar[1] := 13;
         LFStringChar[1] := 10;
@@ -80,7 +81,8 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
         CommentLineLoc.SetRange("Reference Type No.", TodoTemplateLoc."Reference Type No.");
         CommentLineLoc.SetRange(Code, TodoTemplateLoc.Code);
         CommentLineLoc.SetRange("Text Type", CommentLineLoc."Text Type"::Comment);
-        CommentLineLoc.SetRange("HISShow in Notes", true);
+        // ToDo : Not in License
+        //CommentLineLoc.SetRange("HISShow in Notes", true);
         if CommentLineLoc.FINDSET(FALSE) then begin
             CommentTextLoc += CRStringChar + LFStringChar;
             repeat
@@ -117,27 +119,25 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
         MyStringChar1: Text[1];
     begin
         // Based on WriteNoteForPublicWorkflowComment in Codeunit 5128027
-        with ToDo do begin
-            if not Workflow.Get("Workflow Code") then
-                exit;
+        if not Workflow.Get(ToDo."Workflow Code") then
+            exit;
 
-            MyStringChar1[1] := 10;
+        MyStringChar1[1] := 10;
 
-            UserLoc.Get(UserSecurityId);
-            MyNoteText :=
-              StrSubstNo(UserNameTextLbl, UserLoc."Full Name") + MyStringChar1 +
-              MyNoteText;
+        UserLoc.Get(UserSecurityId);
+        MyNoteText :=
+          StrSubstNo(UserNameTextLbl, UserLoc."Full Name") + MyStringChar1 +
+          MyNoteText;
 
-            HideDialog := false;
-            Notify := false;
-            AssignRecRef.Get(Workflow."Assigned To RecordID");
-            MyUrl := TargetAssgntURIMgt.PickRecordAndBuildURI(AssignRecRef, HideDialog);
-            AssignRecRef.Get(Workflow."Assigned To RecordID");
-            MyDescription := Format(AssignRecRef.RecordId);
-            if "Copy Comment as Note to User" <> '' then
-                Notify := true;
-            WKFLMiscManagement.AddLinkNote(AssignRecRef, MyUrl, MyDescription, MyNoteText, Notify, "Copy Comment as Note to User");
-        end;
+        HideDialog := false;
+        Notify := false;
+        AssignRecRef.Get(Workflow."Assigned To RecordID");
+        MyUrl := TargetAssgntURIMgt.PickRecordAndBuildURI(AssignRecRef, HideDialog);
+        AssignRecRef.Get(Workflow."Assigned To RecordID");
+        MyDescription := Format(AssignRecRef.RecordId);
+        if ToDo."Copy Comment as Note to User" <> '' then
+            Notify := true;
+        WKFLMiscManagement.AddLinkNote(AssignRecRef, MyUrl, MyDescription, MyNoteText, Notify, ToDo."Copy Comment as Note to User");
     end;
 }
 

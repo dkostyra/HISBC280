@@ -166,7 +166,7 @@ pageextension 50028 HISpageextension50028 extends "Purchase Invoice"
         }
         addafter("Pmt. Discount Date")
         {
-            field("HISRemaining Pmt. Disc. Possible"; Rec.HISRemainingPmtDiscPossible)
+            field("HISRemainingPmt Disc. Possible"; Rec.HISRemainingPmtDiscPossible)
             {
                 ApplicationArea = All;
                 Description = 'HIS New';

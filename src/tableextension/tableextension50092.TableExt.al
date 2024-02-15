@@ -29,12 +29,12 @@ tableextension 50092 HIStableextension50092 extends Insurance
             Caption = 'Period of Notice';
             DataClassification = CustomerContent;
         }
-        field(50002; "HISScope of Coverage Description"; Text[250])
+        field(50002; "HISScopeofCoverageDescription"; Text[250])
         {
             Caption = 'Scope of Coverage Description';
             DataClassification = CustomerContent;
         }
-        field(50003; "HISInsurance Broker Contact No."; Code[20])
+        field(50003; "HISInsuranceBrokerContactNo"; Code[20])
         {
             Caption = 'Insurance Broker Contact No.';
             DataClassification = CustomerContent;
@@ -42,7 +42,7 @@ tableextension 50092 HIStableextension50092 extends Insurance
         }
         field(50004; "HISInsurance Broker Name"; Text[100])
         {
-            CalcFormula = Lookup(Contact.Name WHERE("No." = FIELD("HISInsurance Broker Contact No.")));
+            CalcFormula = Lookup(Contact.Name WHERE("No." = FIELD("HISInsuranceBrokerContactNo")));
             Caption = 'Insurance Broker Name';
             Editable = false;
             FieldClass = FlowField;

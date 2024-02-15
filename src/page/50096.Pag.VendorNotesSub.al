@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50096 "HISVendor Notes Sub"
 {
     PageType = ListPart;
@@ -11,8 +12,8 @@ page 50096 "HISVendor Notes Sub"
             repeater(Group)
             {
                 field(BlobText; BlobText) { }
-                field(Created; Created) { }
-                field("User ID"; "User ID") { }
+                field(Created; Rec.Created) { }
+                field("User ID"; Rec."User ID") { }
             }
         }
     }
@@ -43,7 +44,7 @@ page 50096 "HISVendor Notes Sub"
             VendorRecID := Vendor.RecordId
         else
             Clear(VendorRecID);
-        DeleteAll;
+        Rec.DeleteAll;
         GetNote;
         CurrPage.Update(false);
     end;
@@ -90,4 +91,6 @@ page 50096 "HISVendor Notes Sub"
         end;
     end;
 }
+
+#pragma implicitwith restore
 

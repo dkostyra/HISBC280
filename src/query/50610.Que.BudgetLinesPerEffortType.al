@@ -18,7 +18,7 @@ query 50610 "Budget Lines Per Effort Type"
             column(Job_No; "Job No.")
             {
             }
-            column(Effort_Type_Code; "Effort Type Code")
+            column(Effort_Type_Code; "HISEffort Type Code")
             {
                 ColumnFilter = Effort_Type_Code = FILTER(<> '');
             }
@@ -35,7 +35,7 @@ query 50610 "Budget Lines Per Effort Type"
             {
                 Method = Sum;
             }
-            column(Sum_Budget_Total_Cost_w_Oh_LCY; "Budget Total Cost w. Oh. (LCY)")
+            column(Sum_Budget_Total_Cost_w_Oh_LCY; "HISBudgetTotalCost w Oh (LCY)")
             {
                 Method = Sum;
             }
@@ -43,7 +43,7 @@ query 50610 "Budget Lines Per Effort Type"
             {
                 Method = Sum;
             }
-            column(Sum_Usg_Total_Cost_with_Oh_LCY; "Usg. Total Cost with Oh. (LCY)")
+            column(Sum_Usg_Total_Cost_with_Oh_LCY; "HISUsgTotalCost with Oh. (LCY)")
             {
                 Method = Sum;
             }

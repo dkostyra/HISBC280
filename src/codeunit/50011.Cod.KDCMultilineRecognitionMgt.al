@@ -71,13 +71,13 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
     var
         DocValueMultilineCaptionLoc: Record "CDC Document Value";
     begin
-        if MultilineFieldVar."HISMultiline has separate Caption" then begin
+        if MultilineFieldVar."HISMultilineHasSeparateCaption" then begin
             if not DocValueMultilineCaptionLoc.Get(DocValueMultilineFieldPar."Document No.", false, DocValueMultilineFieldPar.Code, 0) then
                 exit;
-            MultilineFieldVar."HISMultiline Caption Offset Left" := DocValueMultilineFieldPar.Left - DocValueMultilineCaptionLoc.Right; //Calc Offset by the bottom-right corner of the caption
-            MultilineFieldVar."HISMultiline Caption Offset Right" := DocValueMultilineFieldPar.Right - DocValueMultilineCaptionLoc.Right;
-            MultilineFieldVar."HISMultiline Caption Offset Top" := DocValueMultilineFieldPar.Top - DocValueMultilineCaptionLoc.Bottom;
-            MultilineFieldVar."HISMultiline Caption Offset Botm." := DocValueMultilineFieldPar.Bottom - DocValueMultilineCaptionLoc.Bottom;
+            MultilineFieldVar."HISMultilineCaptionOffsetLeft" := DocValueMultilineFieldPar.Left - DocValueMultilineCaptionLoc.Right; //Calc Offset by the bottom-right corner of the caption
+            MultilineFieldVar."HISMultilineCaptionOffsetRight" := DocValueMultilineFieldPar.Right - DocValueMultilineCaptionLoc.Right;
+            MultilineFieldVar."HISMultilineCaptionOffsetTop" := DocValueMultilineFieldPar.Top - DocValueMultilineCaptionLoc.Bottom;
+            MultilineFieldVar."HISMultilineCaptionOffsetBotm" := DocValueMultilineFieldPar.Bottom - DocValueMultilineCaptionLoc.Bottom;
             DocValueMultilineFieldPar := DocValueMultilineCaptionLoc; //Update "regular" offset by the caption
         end;
 
@@ -299,8 +299,9 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
     var
         MultilinevarHeightWizardLoc: Page "HISKDC Multiline Wizard";
     begin
-        MultilinevarHeightWizardLoc.SetParameter(TemplateFieldPar, DocValuePar, BelowMainLinePar);
-        MultilinevarHeightWizardLoc.Run;
+        // ToDo : Missing Fuction SetParameter
+        // MultilinevarHeightWizardLoc.SetParameter(TemplateFieldPar, DocValuePar, BelowMainLinePar);
+        // MultilinevarHeightWizardLoc.Run;
     end;
 
     local procedure UnassignMultiLineField(var TemplateFieldVar: Record "CDC Template Field")

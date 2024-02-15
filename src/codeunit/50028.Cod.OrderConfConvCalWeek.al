@@ -150,27 +150,28 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
         CalendarCodeLoc: Code[20];
         DescriptionLoc: Text[50];
     begin
-        if StartDatePar = 0D then
-            exit(0D);
+        // ToDo : Missing Function in CalendarManagement
+        // if StartDatePar = 0D then
+        //     exit(0D);
 
-        CompanyInfoLoc.Get;
-        CalendarCustomizedLoc := CalendarManagementLoc.CustomizedChangesExist(CalChangeLoc."Source Type"::Company, '', '', CompanyInfoLoc."Base Calendar Code");
+        // CompanyInfoLoc.Get;
+        // CalendarCustomizedLoc := CalendarManagementLoc.CustomizedChangesExist(CalChangeLoc."Source Type"::Company, '', '', CompanyInfoLoc."Base Calendar Code");
 
-        while (true) do begin
-            if CalendarCustomizedLoc then begin
-                if not CalendarManagementLoc.CheckCustomizedDateStatus(CalChangeLoc."Source Type"::Company, '', '', CompanyInfoLoc."Base Calendar Code", StartDatePar, DescriptionLoc) then
-                    exit(StartDatePar);
-            end else begin
-                if not CalendarManagementLoc.CheckDateStatus(CompanyInfoLoc."Base Calendar Code", StartDatePar, DescriptionLoc) then
-                    exit(StartDatePar);
-            end;
+        // while (true) do begin
+        //     if CalendarCustomizedLoc then begin
+        //         if not CalendarManagementLoc.CheckCustomizedDateStatus(CalChangeLoc."Source Type"::Company, '', '', CompanyInfoLoc."Base Calendar Code", StartDatePar, DescriptionLoc) then
+        //             exit(StartDatePar);
+        //     end else begin
+        //         if not CalendarManagementLoc.CheckDateStatus(CompanyInfoLoc."Base Calendar Code", StartDatePar, DescriptionLoc) then
+        //             exit(StartDatePar);
+        //     end;
 
-            if DirectionForwardPar then begin
-                StartDatePar := CalcDate('<+1D>', StartDatePar);
-            end else begin
-                StartDatePar := CalcDate('<-1D>', StartDatePar);
-            end;
-        end;
+        //     if DirectionForwardPar then begin
+        //         StartDatePar := CalcDate('<+1D>', StartDatePar);
+        //     end else begin
+        //         StartDatePar := CalcDate('<-1D>', StartDatePar);
+        //     end;
+        // end;
     end;
 }
 

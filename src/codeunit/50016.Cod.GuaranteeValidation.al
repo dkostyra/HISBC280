@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 codeunit 50016 "HISGuarantee - Validation"
 {
     // ---------------------------------------------------------------
@@ -23,19 +24,19 @@ codeunit 50016 "HISGuarantee - Validation"
     begin
         CODEUNIT.Run(CODEUNIT::"CDC Doc. - Field Validation", Rec);
 
-        Template.Get("Template No.");
+        Template.Get(Rec."Template No.");
 
-        IsValid := OK;
+        IsValid := Rec.OK;
 
         if Template."Source Record Table ID" = DATABASE::Vendor then begin
-            Vendor.Get(GetSourceID);
+            Vendor.Get(Rec.GetSourceID);
             if Vendor.Blocked = Vendor.Blocked::All then begin
                 DocumentComment.Add(Rec, Field, 0, DocumentComment.Area::Validation, DocumentComment."Comment Type"::Error,
                   StrSubstNo(Text007, Vendor.FieldCaption(Blocked), Vendor.Blocked, Vendor.TableCaption, Vendor."No."));
                 IsValid := false;
             end;
         end else begin
-            Customer.Get(GetSourceID);
+            Customer.Get(Rec.GetSourceID);
             if Customer.Blocked = Customer.Blocked::All then begin
                 DocumentComment.Add(Rec, Field, 0, DocumentComment.Area::Validation, DocumentComment."Comment Type"::Error,
                   StrSubstNo(Text007, Customer.FieldCaption(Blocked), Customer.Blocked, Customer.TableCaption, Vendor."No."));
@@ -43,9 +44,9 @@ codeunit 50016 "HISGuarantee - Validation"
             end;
         end;
 
-        if IsValid <> OK then begin
-            OK := IsValid;
-            Modify;
+        if IsValid <> Rec.OK then begin
+            Rec.OK := IsValid;
+            Rec.Modify;
         end;
     end;
 
@@ -63,4 +64,6 @@ codeunit 50016 "HISGuarantee - Validation"
         C_OverdeliveryLbl: Label 'Overdelivery';
         C_UnderdeliveryLbl: Label 'Underdelivery';
 }
+
+#pragma implicitwith restore
 

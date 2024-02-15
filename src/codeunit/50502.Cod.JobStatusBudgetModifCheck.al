@@ -50,8 +50,8 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             exit;
         end;
         UserSetupLoc.Get(UserId);
-        if not UserSetupLoc."HISAllow Job Posting Quote Change" then begin
-            Error(C_KVS_NoAllowancetoChangePostingQuoteErr, UserSetupLoc.FieldCaption("HISAllow Job Posting Quote Change"), Rec.FieldCaption("HISJob Posting in Quote"));
+        if not UserSetupLoc."HISAllowJobPostingQuoteChange" then begin
+            Error(C_KVS_NoAllowancetoChangePostingQuoteErr, UserSetupLoc.FieldCaption("HISAllowJobPostingQuoteChange"), Rec.FieldCaption("HISJob Posting in Quote"));
         end;
     end;
 
@@ -270,23 +270,21 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         // List of relevant Fields Budget Line Fields
         IntegerTMP.Reset;
         IntegerTMP.DeleteAll(false);
-        with Rec do begin
-            AddField(FieldNo(Type));
-            AddField(FieldNo("No."));
-            AddField(FieldNo("Direct Unit Cost (LCY)"));
-            AddField(FieldNo("Unit Cost (LCY)"));
-            AddField(FieldNo("Unit Price (LCY)"));
-            AddField(FieldNo("Line Discount %"));
-            AddField(FieldNo("KVSPSAInvoicing Type"));
-            AddField(FieldNo("Invoicing Qty. per UOM"));
-            AddField(FieldNo("Invoicing Unit Cost (LCY)"));
-            AddField(FieldNo(KVSPSAInvoicUnitOfMeasureCode));
-            AddField(FieldNo("Invoicing Qty. %"));
-            AddField(FieldNo("Sales Price in FCY"));
-            AddField(FieldNo("Unit Price (ICY)"));
-            AddField(FieldNo("Sales Unit Cost"));
-            AddField(FieldNo("Purch. Unit Price"));
-        end;
+        AddField(Rec.FieldNo(Rec.Type));
+        AddField(Rec.FieldNo(Rec."No."));
+        AddField(Rec.FieldNo(Rec."Direct Unit Cost (LCY)"));
+        AddField(Rec.FieldNo(Rec."Unit Cost (LCY)"));
+        AddField(Rec.FieldNo(Rec."Unit Price (LCY)"));
+        AddField(Rec.FieldNo(Rec."Line Discount %"));
+        AddField(Rec.FieldNo(Rec."KVSPSAInvoicing Type"));
+        AddField(Rec.FieldNo(Rec."Invoicing Qty. per UOM"));
+        AddField(Rec.FieldNo(Rec."Invoicing Unit Cost (LCY)"));
+        AddField(Rec.FieldNo(Rec.KVSPSAInvoicUnitOfMeasureCode));
+        AddField(Rec.FieldNo(Rec."Invoicing Qty. %"));
+        AddField(Rec.FieldNo(Rec."Sales Price in FCY"));
+        AddField(Rec.FieldNo(Rec."Unit Price (ICY)"));
+        AddField(Rec.FieldNo(Rec."Sales Unit Cost"));
+        AddField(Rec.FieldNo(Rec."Purch. Unit Price"));
 
         IntegerTMP.FindSet(false);
         repeat
@@ -389,1142 +387,1028 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Quantity (Base)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateQuantityBaseInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Quantity (Base)") then begin
-                exit;
-            end;
-            if Rec."Quantity (Base)" = xRec."Quantity (Base)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Quantity (Base)") then begin
+            exit;
+        end;
+        if Rec."Quantity (Base)" = xRec."Quantity (Base)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Quantity (Base)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."Quantity (Base)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Total Cost (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateTotalCostLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Total Cost (LCY)") then begin
-                exit;
-            end;
-            if Rec."Total Cost (LCY)" = xRec."Total Cost (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Total Cost (LCY)") then begin
+            exit;
+        end;
+        if Rec."Total Cost (LCY)" = xRec."Total Cost (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Total Cost (LCY)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."Total Cost (LCY)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Total Price (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateTotalPriceLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Total Price (LCY)") then begin
-                exit;
-            end;
-            if Rec."Total Price (LCY)" = xRec."Total Price (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Total Price (LCY)") then begin
+            exit;
+        end;
+        if Rec."Total Price (LCY)" = xRec."Total Price (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Total Price (LCY)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."Total Price (LCY)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Line Discount %', false, false)]
     internal procedure CheckUserPermissionBeforeValidateLineDiscountInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Line Discount %") then begin
-                exit;
-            end;
-            if Rec."Line Discount %" = xRec."Line Discount %" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Line Discount %") then begin
+            exit;
+        end;
+        if Rec."Line Discount %" = xRec."Line Discount %" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Line Discount %"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."Line Discount %"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Line Discount Amount (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateLineDiscountAmountLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Line Discount Amount (LCY)") then begin
-                exit;
-            end;
-            if Rec."Line Discount Amount (LCY)" = xRec."Line Discount Amount (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Line Discount Amount (LCY)") then begin
+            exit;
+        end;
+        if Rec."Line Discount Amount (LCY)" = xRec."Line Discount Amount (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Line Discount Amount (LCY)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."Line Discount Amount (LCY)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Quantity', false, false)]
     internal procedure CheckUserPermissionBeforeValidateQuantityInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo(Quantity) then begin
-                exit;
-            end;
-            if Rec.Quantity = xRec.Quantity then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec.Quantity) then begin
+            exit;
+        end;
+        if Rec.Quantity = xRec.Quantity then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption(Quantity));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec.Quantity));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Total Price (ICY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateTotalPriceICYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Total Price (ICY)") then begin
-                exit;
-            end;
-            if Rec."Total Price (ICY)" = xRec."Total Price (ICY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Total Price (ICY)") then begin
+            exit;
+        end;
+        if Rec."Total Price (ICY)" = xRec."Total Price (ICY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Total Price (ICY)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."Total Price (ICY)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'Line Discount Amount (ICY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateLineDiscountAmountICYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Line Discount Amount (ICY)") then begin
-                exit;
-            end;
-            if Rec."Line Discount Amount (ICY)" = xRec."Line Discount Amount (ICY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Line Discount Amount (ICY)") then begin
+            exit;
+        end;
+        if Rec."Line Discount Amount (ICY)" = xRec."Line Discount Amount (ICY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("Line Discount Amount (ICY)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."Line Discount Amount (ICY)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISOverhead Level 1 (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateOverheadLevel1LCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISOverhead Level 1 (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISOverhead Level 1 (LCY)" = xRec."HISOverhead Level 1 (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISOverhead Level 1 (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISOverhead Level 1 (LCY)" = xRec."HISOverhead Level 1 (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISOverhead Level 1 (LCY)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."HISOverhead Level 1 (LCY)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISOverhead Level 2 (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateOverheadLevel2LCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISOverhead Level 2 (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISOverhead Level 2 (LCY)" = xRec."HISOverhead Level 2 (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISOverhead Level 2 (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISOverhead Level 2 (LCY)" = xRec."HISOverhead Level 2 (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISOverhead Level 2 (LCY)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."HISOverhead Level 2 (LCY)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISAdministrationOverhead(LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateAdministrationOverheadLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISAdministrationOverhead(LCY)") then begin
-                exit;
-            end;
-            if Rec."HISAdministrationOverhead(LCY)" = xRec."HISAdministrationOverhead(LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISAdministrationOverhead(LCY)") then begin
+            exit;
+        end;
+        if Rec."HISAdministrationOverhead(LCY)" = xRec."HISAdministrationOverhead(LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISAdministrationOverhead(LCY)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."HISAdministrationOverhead(LCY)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISSales Overhead (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateSalesOverheadLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISSales Overhead (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISSales Overhead (LCY)" = xRec."HISSales Overhead (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISSales Overhead (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISSales Overhead (LCY)" = xRec."HISSales Overhead (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISSales Overhead (LCY)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."HISSales Overhead (LCY)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISRisk Overhead (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateRiskOverheadLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISRisk Overhead (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISRisk Overhead (LCY)" = xRec."HISRisk Overhead (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISRisk Overhead (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISRisk Overhead (LCY)" = xRec."HISRisk Overhead (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISRisk Overhead (LCY)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."HISRisk Overhead (LCY)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISInterest Overhead (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateInterestOverheadLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISInterest Overhead (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISInterest Overhead (LCY)" = xRec."HISInterest Overhead (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISInterest Overhead (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISInterest Overhead (LCY)" = xRec."HISInterest Overhead (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISInterest Overhead (LCY)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."HISInterest Overhead (LCY)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026262, 'OnBeforeValidateEvent', 'HISTotalCostwithOverhead (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateTotalCostwithOverheadLCYInBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISTotalCostwithOverhead (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISTotalCostwithOverhead (LCY)" = xRec."HISTotalCostwithOverhead (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISTotalCostwithOverhead (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISTotalCostwithOverhead (LCY)" = xRec."HISTotalCostwithOverhead (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetEntry(Rec) then begin
-                Error(C_KVS_BudgetEntryFieldError, FieldCaption("HISTotalCostwithOverhead (LCY)"));
-            end;
+        if ModificationIsNotAllowedBudgetEntry(Rec) then begin
+            Error(C_KVS_BudgetEntryFieldError, Rec.FieldCaption(Rec."HISTotalCostwithOverhead (LCY)"));
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Type', false, false)]
     internal procedure CheckUserPermissionBeforeValidateTypeInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo(Type) then begin
-                exit;
-            end;
-            if Rec.Type = xRec.Type then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec.Type) then begin
+            exit;
+        end;
+        if Rec.Type = xRec.Type then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption(Type), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.Type), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'No.', false, false)]
     internal procedure CheckUserPermissionBeforeValidateNoInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("No.") then begin
-                exit;
-            end;
-            if Rec."No." = xRec."No." then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."No.") then begin
+            exit;
+        end;
+        if Rec."No." = xRec."No." then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("No."), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."No."), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Quantity', false, false)]
     internal procedure CheckUserPermissionBeforeValidateQuantityInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo(Quantity) then begin
-                exit;
-            end;
-            if Rec.Quantity = xRec.Quantity then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec.Quantity) then begin
+            exit;
+        end;
+        if Rec.Quantity = xRec.Quantity then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption(Quantity), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.Quantity), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Direct Unit Cost (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateDirectUnitCostLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Direct Unit Cost (LCY)") then begin
-                exit;
-            end;
-            if Rec."Direct Unit Cost (LCY)" = xRec."Direct Unit Cost (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Direct Unit Cost (LCY)") then begin
+            exit;
+        end;
+        if Rec."Direct Unit Cost (LCY)" = xRec."Direct Unit Cost (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Direct Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Direct Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Unit Cost (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateUnitCostLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Unit Cost (LCY)") then begin
-                exit;
-            end;
-            if Rec."Unit Cost (LCY)" = xRec."Unit Cost (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Unit Cost (LCY)") then begin
+            exit;
+        end;
+        if Rec."Unit Cost (LCY)" = xRec."Unit Cost (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Unit Price (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateUnitPriceLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Unit Price (LCY)") then begin
-                exit;
-            end;
-            if Rec."Unit Price (LCY)" = xRec."Unit Price (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Unit Price (LCY)") then begin
+            exit;
+        end;
+        if Rec."Unit Price (LCY)" = xRec."Unit Price (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Unit Price (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Unit Price (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Manual Unit Price', false, false)]
     internal procedure CheckUserPermissionBeforeValidateManualUnitPriceInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Manual Unit Price") then begin
-                exit;
-            end;
-            if Rec."Manual Unit Price" = xRec."Manual Unit Price" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Manual Unit Price") then begin
+            exit;
+        end;
+        if Rec."Manual Unit Price" = xRec."Manual Unit Price" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Manual Unit Price"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Manual Unit Price"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Total Cost (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateTotalCostLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Total Cost (LCY)") then begin
-                exit;
-            end;
-            if Rec."Total Cost (LCY)" = xRec."Total Cost (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Total Cost (LCY)") then begin
+            exit;
+        end;
+        if Rec."Total Cost (LCY)" = xRec."Total Cost (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Total Cost (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Total Cost (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Total Price (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateTotalPriceLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Total Price (LCY)") then begin
-                exit;
-            end;
-            if Rec."Total Price (LCY)" = xRec."Total Price (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Total Price (LCY)") then begin
+            exit;
+        end;
+        if Rec."Total Price (LCY)" = xRec."Total Price (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Total Price (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Total Price (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Invoicing Quantity', false, false)]
     internal procedure CheckUserPermissionBeforeValidateInvoicingQuantityInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Invoicing Quantity") then begin
-                exit;
-            end;
-            if Rec."Invoicing Quantity" = xRec."Invoicing Quantity" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Invoicing Quantity") then begin
+            exit;
+        end;
+        if Rec."Invoicing Quantity" = xRec."Invoicing Quantity" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Invoicing Quantity"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Invoicing Quantity"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Manual Invoicing Quantity', false, false)]
     internal procedure CheckUserPermissionBeforeValidateManualInvoicingQuantityInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Manual Invoicing Quantity") then begin
-                exit;
-            end;
-            if Rec."Manual Invoicing Quantity" = xRec."Manual Invoicing Quantity" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Manual Invoicing Quantity") then begin
+            exit;
+        end;
+        if Rec."Manual Invoicing Quantity" = xRec."Manual Invoicing Quantity" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Manual Invoicing Quantity"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Manual Invoicing Quantity"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'KVSPSAInvoicUnitOfMeasureCode', false, false)]
     internal procedure CheckUserPermissionBeforeValidateInvoicingUnitofMeasureCodeInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo(KVSPSAInvoicUnitOfMeasureCode) then begin
-                exit;
-            end;
-            if Rec.KVSPSAInvoicUnitOfMeasureCode = xRec.KVSPSAInvoicUnitOfMeasureCode then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec.KVSPSAInvoicUnitOfMeasureCode) then begin
+            exit;
+        end;
+        if Rec.KVSPSAInvoicUnitOfMeasureCode = xRec.KVSPSAInvoicUnitOfMeasureCode then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption(KVSPSAInvoicUnitOfMeasureCode), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.KVSPSAInvoicUnitOfMeasureCode), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Unit of Measure Code', false, false)]
     internal procedure CheckUserPermissionBeforeValidateUnitofMeasureCodeInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Unit of Measure Code") then begin
-                exit;
-            end;
-            if Rec."Unit of Measure Code" = xRec."Unit of Measure Code" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Unit of Measure Code") then begin
+            exit;
+        end;
+        if Rec."Unit of Measure Code" = xRec."Unit of Measure Code" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Unit of Measure Code"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Unit of Measure Code"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Line Discount %', false, false)]
     internal procedure CheckUserPermissionBeforeValidateLineDiscountInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Line Discount %") then begin
-                exit;
-            end;
-            if Rec."Line Discount %" = xRec."Line Discount %" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Line Discount %") then begin
+            exit;
+        end;
+        if Rec."Line Discount %" = xRec."Line Discount %" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Line Discount %"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Line Discount %"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Line Discount Amount (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateLineDiscountAmountLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Line Discount Amount (LCY)") then begin
-                exit;
-            end;
-            if Rec."Line Discount Amount (LCY)" = xRec."Line Discount Amount (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Line Discount Amount (LCY)") then begin
+            exit;
+        end;
+        if Rec."Line Discount Amount (LCY)" = xRec."Line Discount Amount (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Line Discount Amount (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Line Discount Amount (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Cost Factor', false, false)]
     internal procedure CheckUserPermissionBeforeValidateCostFactorInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Cost Factor") then begin
-                exit;
-            end;
-            if Rec."Cost Factor" = xRec."Cost Factor" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Cost Factor") then begin
+            exit;
+        end;
+        if Rec."Cost Factor" = xRec."Cost Factor" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Cost Factor"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Cost Factor"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Status', false, false)]
     internal procedure CheckUserPermissionBeforeValidateStatusInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo(PSPStatus) then begin
-                exit;
-            end;
-            if Rec.PSPStatus = xRec.PSPStatus then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec.PSPStatus) then begin
+            exit;
+        end;
+        if Rec.PSPStatus = xRec.PSPStatus then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) or
-               (Rec.PSPStatus <> xRec.PSPStatus)
-            then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption(PSPStatus), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) or
+           (Rec.PSPStatus <> xRec.PSPStatus)
+        then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.PSPStatus), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Unit Price (ICY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateUnitPriceICYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Unit Price (ICY)") then begin
-                exit;
-            end;
-            if Rec."Unit Price (ICY)" = xRec."Unit Price (ICY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Unit Price (ICY)") then begin
+            exit;
+        end;
+        if Rec."Unit Price (ICY)" = xRec."Unit Price (ICY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Unit Price (ICY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Unit Price (ICY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Total Price (ICY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateTotalPriceICYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Total Price (ICY)") then begin
-                exit;
-            end;
-            if Rec."Total Price (ICY)" = xRec."Total Price (ICY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Total Price (ICY)") then begin
+            exit;
+        end;
+        if Rec."Total Price (ICY)" = xRec."Total Price (ICY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Total Price (ICY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Total Price (ICY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'Line Discount Amount (ICY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateLineDiscountAmountICYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Line Discount Amount (ICY)") then begin
-                exit;
-            end;
-            if Rec."Line Discount Amount (ICY)" = xRec."Line Discount Amount (ICY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Line Discount Amount (ICY)") then begin
+            exit;
+        end;
+        if Rec."Line Discount Amount (ICY)" = xRec."Line Discount Amount (ICY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("Line Discount Amount (ICY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Line Discount Amount (ICY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSP Overhead Level 1 (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPOverheadLevel1LCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISPSP Overhead Level 1 (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISPSP Overhead Level 1 (LCY)" = xRec."HISPSP Overhead Level 1 (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSP Overhead Level 1 (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISPSP Overhead Level 1 (LCY)" = xRec."HISPSP Overhead Level 1 (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSP Overhead Level 1 (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSP Overhead Level 1 (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSP Overhead Level 2 (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPOverheadLevel2LCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISPSP Overhead Level 2 (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISPSP Overhead Level 2 (LCY)" = xRec."HISPSP Overhead Level 2 (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSP Overhead Level 2 (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISPSP Overhead Level 2 (LCY)" = xRec."HISPSP Overhead Level 2 (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSP Overhead Level 2 (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSP Overhead Level 2 (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSPAdministration Oh. (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPAdministrationOhLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISPSPAdministration Oh. (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISPSPAdministration Oh. (LCY)" = xRec."HISPSPAdministration Oh. (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSPAdministration Oh. (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISPSPAdministration Oh. (LCY)" = xRec."HISPSPAdministration Oh. (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSPAdministration Oh. (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSPAdministration Oh. (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSP Sales Overhead (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPSalesOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISPSP Sales Overhead (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISPSP Sales Overhead (LCY)" = xRec."HISPSP Sales Overhead (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSP Sales Overhead (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISPSP Sales Overhead (LCY)" = xRec."HISPSP Sales Overhead (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSP Sales Overhead (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSP Sales Overhead (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSP Risk Overhead (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPRiskOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISPSP Risk Overhead (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISPSP Risk Overhead (LCY)" = xRec."HISPSP Risk Overhead (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSP Risk Overhead (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISPSP Risk Overhead (LCY)" = xRec."HISPSP Risk Overhead (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSP Risk Overhead (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSP Risk Overhead (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSP Interest Overhead (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPInterestOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISPSP Interest Overhead (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISPSP Interest Overhead (LCY)" = xRec."HISPSP Interest Overhead (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSP Interest Overhead (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISPSP Interest Overhead (LCY)" = xRec."HISPSP Interest Overhead (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSP Interest Overhead (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSP Interest Overhead (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISPSPTotalCost with Oh (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPTotalCostwithOhLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("HISPSPTotalCost with Oh (LCY)") then begin
-                exit;
-            end;
-            if Rec."HISPSPTotalCost with Oh (LCY)" = xRec."HISPSPTotalCost with Oh (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSPTotalCost with Oh (LCY)") then begin
+            exit;
+        end;
+        if Rec."HISPSPTotalCost with Oh (LCY)" = xRec."HISPSPTotalCost with Oh (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedPSPLine(Rec) then begin
-                Error(C_KVS_PSPLineFieldError, FieldCaption("HISPSPTotalCost with Oh (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedPSPLine(Rec) then begin
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSPTotalCost with Oh (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Type', false, false)]
     internal procedure CheckUserPermissionBeforeValidateTypeInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo(Type) then begin
-                exit;
-            end;
-            if Rec.Type = xRec.Type then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec.Type) then begin
+            exit;
+        end;
+        if Rec.Type = xRec.Type then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption(Type), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec.Type), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'No.', false, false)]
     internal procedure CheckUserPermissionBeforeValidateNoInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("No.") then begin
-                exit;
-            end;
-            if Rec."No." = xRec."No." then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."No.") then begin
+            exit;
+        end;
+        if Rec."No." = xRec."No." then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("No."), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."No."), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Direct Unit Cost (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateDirectUnitCostLCYInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Direct Unit Cost (LCY)") then begin
-                exit;
-            end;
-            if Rec."Direct Unit Cost (LCY)" = xRec."Direct Unit Cost (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Direct Unit Cost (LCY)") then begin
+            exit;
+        end;
+        if Rec."Direct Unit Cost (LCY)" = xRec."Direct Unit Cost (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Direct Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Direct Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Unit Cost (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateUnitCostLCYInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Unit Cost (LCY)") then begin
-                exit;
-            end;
-            if Rec."Unit Cost (LCY)" = xRec."Unit Cost (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Unit Cost (LCY)") then begin
+            exit;
+        end;
+        if Rec."Unit Cost (LCY)" = xRec."Unit Cost (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Unit Price (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateUnitPriceLCYInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Unit Price (LCY)") then begin
-                exit;
-            end;
-            if Rec."Unit Price (LCY)" = xRec."Unit Price (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Unit Price (LCY)") then begin
+            exit;
+        end;
+        if Rec."Unit Price (LCY)" = xRec."Unit Price (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Unit Price (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Unit Price (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Line Discount %', false, false)]
     internal procedure CheckUserPermissionBeforeValidateLineDiscountInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Line Discount %") then begin
-                exit;
-            end;
-            if Rec."Line Discount %" = xRec."Line Discount %" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Line Discount %") then begin
+            exit;
+        end;
+        if Rec."Line Discount %" = xRec."Line Discount %" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Line Discount %"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Line Discount %"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'KVSPSAInvoicing Type', false, false)]
     internal procedure CheckUserPermissionBeforeValidateInvoicingTypeInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("KVSPSAInvoicing Type") then begin
-                exit;
-            end;
-            if Rec."KVSPSAInvoicing Type" = xRec."KVSPSAInvoicing Type" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."KVSPSAInvoicing Type") then begin
+            exit;
+        end;
+        if Rec."KVSPSAInvoicing Type" = xRec."KVSPSAInvoicing Type" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("KVSPSAInvoicing Type"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."KVSPSAInvoicing Type"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Invoicing Qty. per UOM', false, false)]
     internal procedure CheckUserPermissionBeforeValidateInvoicingQtyperUOMInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Invoicing Qty. per UOM") then begin
-                exit;
-            end;
-            if Rec."Invoicing Qty. per UOM" = xRec."Invoicing Qty. per UOM" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Invoicing Qty. per UOM") then begin
+            exit;
+        end;
+        if Rec."Invoicing Qty. per UOM" = xRec."Invoicing Qty. per UOM" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Invoicing Qty. per UOM"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Invoicing Qty. per UOM"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Invoicing Unit Cost (LCY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateInvoicingUnitCostLCYInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Invoicing Unit Cost (LCY)") then begin
-                exit;
-            end;
-            if Rec."Invoicing Unit Cost (LCY)" = xRec."Invoicing Unit Cost (LCY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Invoicing Unit Cost (LCY)") then begin
+            exit;
+        end;
+        if Rec."Invoicing Unit Cost (LCY)" = xRec."Invoicing Unit Cost (LCY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Invoicing Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Invoicing Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'KVSPSAInvoicUnitOfMeasureCode', false, false)]
     internal procedure CheckUserPermissionBeforeValidateInvoicingUnitofMeasureCodeInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo(KVSPSAInvoicUnitOfMeasureCode) then begin
-                exit;
-            end;
-            if Rec.KVSPSAInvoicUnitOfMeasureCode = xRec.KVSPSAInvoicUnitOfMeasureCode then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec.KVSPSAInvoicUnitOfMeasureCode) then begin
+            exit;
+        end;
+        if Rec.KVSPSAInvoicUnitOfMeasureCode = xRec.KVSPSAInvoicUnitOfMeasureCode then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption(KVSPSAInvoicUnitOfMeasureCode), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec.KVSPSAInvoicUnitOfMeasureCode), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Invoicing Qty. %', false, false)]
     internal procedure CheckUserPermissionBeforeValidateInvoicingQtyInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Invoicing Qty. %") then begin
-                exit;
-            end;
-            if Rec."Invoicing Qty. %" = xRec."Invoicing Qty. %" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Invoicing Qty. %") then begin
+            exit;
+        end;
+        if Rec."Invoicing Qty. %" = xRec."Invoicing Qty. %" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Invoicing Qty. %"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Invoicing Qty. %"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Sales Price in FCY', false, false)]
     internal procedure CheckUserPermissionBeforeValidateSalesPriceinFCYInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Sales Price in FCY") then begin
-                exit;
-            end;
-            if Rec."Sales Price in FCY" = xRec."Sales Price in FCY" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Sales Price in FCY") then begin
+            exit;
+        end;
+        if Rec."Sales Price in FCY" = xRec."Sales Price in FCY" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Sales Price in FCY"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Sales Price in FCY"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Unit Price (ICY)', false, false)]
     internal procedure CheckUserPermissionBeforeValidateUnitPriceICYInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Unit Price (ICY)") then begin
-                exit;
-            end;
-            if Rec."Unit Price (ICY)" = xRec."Unit Price (ICY)" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Unit Price (ICY)") then begin
+            exit;
+        end;
+        if Rec."Unit Price (ICY)" = xRec."Unit Price (ICY)" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Unit Price (ICY)"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Unit Price (ICY)"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Sales Unit Cost', false, false)]
     internal procedure CheckUserPermissionBeforeValidateSalesUnitCostInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Sales Unit Cost") then begin
-                exit;
-            end;
-            if Rec."Sales Unit Cost" = xRec."Sales Unit Cost" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Sales Unit Cost") then begin
+            exit;
+        end;
+        if Rec."Sales Unit Cost" = xRec."Sales Unit Cost" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Sales Unit Cost"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Sales Unit Cost"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeValidateEvent', 'Purch. Unit Price', false, false)]
     internal procedure CheckUserPermissionBeforeValidatePurchUnitPriceInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
-        with Rec do begin
-            if CurrFieldNo <> FieldNo("Purch. Unit Price") then begin
-                exit;
-            end;
-            if Rec."Purch. Unit Price" = xRec."Purch. Unit Price" then begin
-                exit;
-            end;
-            if not RecordMustBeChecked then begin
-                exit;
-            end;
+        if CurrFieldNo <> Rec.FieldNo(Rec."Purch. Unit Price") then begin
+            exit;
+        end;
+        if Rec."Purch. Unit Price" = xRec."Purch. Unit Price" then begin
+            exit;
+        end;
+        if not RecordMustBeChecked then begin
+            exit;
+        end;
 
-            if ModificationIsNotAllowedBudgetLine(Rec) then begin
-                Error(C_KVS_BudgetLineFieldError, FieldCaption("Purch. Unit Price"), Rec.GetLineNoAndUniquePos);
-            end;
+        if ModificationIsNotAllowedBudgetLine(Rec) then begin
+            Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Purch. Unit Price"), Rec.GetLineNoAndUniquePos);
         end;
     end;
 
@@ -1628,12 +1512,12 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         LinewithoutJobFoundLoc: Boolean;
     begin
         SalesReceivablesSetupLoc.Get;
-        if not SalesReceivablesSetupLoc."HISNo Document Posting wo Job No." then begin
+        if not SalesReceivablesSetupLoc."HISNoDocumentPostingwoJobNo" then begin
             exit;
         end;
 
         UserSetupLoc.Get(UserId);
-        if UserSetupLoc."HISAllow Sales Posting wo Job No." then begin
+        if UserSetupLoc."HISAllowSalesPostingwoJobNo" then begin
             exit;
         end;
 
@@ -1678,12 +1562,12 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         LinewithoutJobFoundLoc: Boolean;
     begin
         PurchasesPayablesSetupLoc.Get;
-        if not PurchasesPayablesSetupLoc."HISNo Document Posting wo Job No." then begin
+        if not PurchasesPayablesSetupLoc."HISNoDocumentPostingwoJobNo" then begin
             exit;
         end;
 
         UserSetupLoc.Get(UserId);
-        if UserSetupLoc."HISAllow Purch Posting wo Job No." then begin
+        if UserSetupLoc."HISAllowPurchPostingwoJob No." then begin
             exit;
         end;
 

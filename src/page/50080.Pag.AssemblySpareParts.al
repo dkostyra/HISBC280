@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50080 "HISAssembly Spare Parts"
 {
     AutoSplitKey = true;
@@ -13,7 +14,7 @@ page 50080 "HISAssembly Spare Parts"
         {
             repeater(Group)
             {
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
 
                     trigger OnValidate()
@@ -26,20 +27,20 @@ page 50080 "HISAssembly Spare Parts"
 
                     end;
                 }
-                field("Bin Code"; "Bin Code") { }
-                field("Item Description"; "Item Description") { }
-                field("Item Description 2"; "Item Description 2") { }
-                field(Quantity; Quantity)
+                field("Bin Code"; Rec."Bin Code") { }
+                field("Item Description"; Rec."Item Description") { }
+                field("Item Description 2"; Rec."Item Description 2") { }
+                field(Quantity; Rec.Quantity)
                 {
 
                     trigger OnValidate()
                     begin
-                        if Type = Type::"Spare Part" then
-                            if AssHeader.Get(AssHeader."Document Type"::Order, "No.") then
-                                "Total Quantity" := AssHeader."Quantity to Assemble (Base)" * Quantity;
+                        if Rec.Type = Rec.Type::"Spare Part" then
+                            if AssHeader.Get(AssHeader."Document Type"::Order, Rec."No.") then
+                                Rec."Total Quantity" := AssHeader."Quantity to Assemble (Base)" * Rec.Quantity;
                     end;
                 }
-                field("Total Quantity"; "Total Quantity")
+                field("Total Quantity"; Rec."Total Quantity")
                 {
                     Visible = false;
                 }
@@ -54,4 +55,6 @@ page 50080 "HISAssembly Spare Parts"
     var
         AssHeader: Record "Assembly Header";
 }
+
+#pragma implicitwith restore
 

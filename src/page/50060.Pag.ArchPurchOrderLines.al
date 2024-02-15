@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50060 "HISArch. Purch. Order Lines"
 {
     // ---------------------------------------------------------------
@@ -20,19 +21,19 @@ page 50060 "HISArch. Purch. Order Lines"
         {
             repeater(Group)
             {
-                field("Document Type"; "Document Type") { }
-                field("Buy-from Vendor No."; "Buy-from Vendor No.") { }
-                field("Document No."; "Document No.") { }
-                field("Line No."; "Line No.") { }
-                field(Type; Type) { }
-                field("No."; "No.") { }
-                field("Location Code"; "Location Code") { }
-                field("Expected Receipt Date"; "Expected Receipt Date") { }
-                field(Description; Description) { }
-                field("Description 2"; "Description 2") { }
-                field("Unit of Measure"; "Unit of Measure") { }
-                field(Quantity; Quantity) { }
-                field("Outstanding Quantity"; "Outstanding Quantity") { }
+                field("Document Type"; Rec."Document Type") { }
+                field("Buy-from Vendor No."; Rec."Buy-from Vendor No.") { }
+                field("Document No."; Rec."Document No.") { }
+                field("Line No."; Rec."Line No.") { }
+                field(Type; Rec.Type) { }
+                field("No."; Rec."No.") { }
+                field("Location Code"; Rec."Location Code") { }
+                field("Expected Receipt Date"; Rec."Expected Receipt Date") { }
+                field(Description; Rec.Description) { }
+                field("Description 2"; Rec."Description 2") { }
+                field("Unit of Measure"; Rec."Unit of Measure") { }
+                field(Quantity; Rec.Quantity) { }
+                field("Outstanding Quantity"; Rec."Outstanding Quantity") { }
             }
         }
     }
@@ -41,4 +42,6 @@ page 50060 "HISArch. Purch. Order Lines"
     {
     }
 }
+
+#pragma implicitwith restore
 

@@ -23,7 +23,7 @@ query 50500 "Job Account Evaluation Totals"
             {
                 Method = Sum;
             }
-            column(Sum_Amt_Rcd_Not_Inv_LCY; "Amt. Rcd. Not Inv. (LCY)")
+            column(Sum_Amt_Rcd_Not_Inv_LCY; "HISAmt. Rcd. Not Inv. (LCY)")
             {
                 Method = Sum;
             }

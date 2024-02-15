@@ -69,7 +69,7 @@ pageextension 50198 HISpageextension50198 extends "KVSPSAPSP Scheduling"
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Administration Oh. (LCY)"; Rec."HISUsgAdministration Oh (LCY)")
+            field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministration Oh (LCY)")
             {
                 Description = 'KVS New';
             }
@@ -81,11 +81,11 @@ pageextension 50198 HISpageextension50198 extends "KVSPSAPSP Scheduling"
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Interest Overhead (LCY)"; Rec."HISUsgInterest Overhead (LCY)")
+            field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterest Overhead (LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Total Cost with Oh. (LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
+            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
                 Description = 'KVS New';
             }

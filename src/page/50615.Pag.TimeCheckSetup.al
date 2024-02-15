@@ -55,18 +55,19 @@ page 50615 "HISTime Check Setup"
 
     actions
     {
-        area(navigation)
-        {
-            action(PSAWorkHourTemplates)
-            {
-                Caption = 'Work Templates';
-                Image = AbsenceCalendar;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                RunObject = Page "PSA Work-Hour Templates";
-            }
-        }
+        // ToDo : Missing Object Page PSA Work-Hour Templates
+        // area(navigation)
+        // {
+        //     action(PSAWorkHourTemplates)
+        //     {
+        //         Caption = 'Work Templates';
+        //         Image = AbsenceCalendar;
+        //         Promoted = true;
+        //         PromotedCategory = Process;
+        //         PromotedIsBig = true;
+        //         RunObject = Page "PSA Work-Hour Templates";
+        //     }
+        // }
     }
 
     trigger OnOpenPage()

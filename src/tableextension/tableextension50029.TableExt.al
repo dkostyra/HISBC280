@@ -32,7 +32,7 @@ tableextension 50029 HIStableextension50029 extends "Purch. Rcpt. Header"
             DataClassification = ToBeClassified;
             Description = 'HIS166';
         }
-        field(90000; "HISJob No. Filter"; Code[10])
+        field(90000; "HISJob No. Filter"; Code[20])
         {
             CalcFormula = Lookup("Purch. Rcpt. Header"."KVSPSAJob No." WHERE("KVSPSAJob No." = FIELD("KVSPSAJob No.")));
             Caption = 'Job No. Filter';

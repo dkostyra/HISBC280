@@ -13,12 +13,12 @@ pageextension 50080 HISpageextension50080 extends "General Posting Setup Card"
     {
         addafter("Inventory Adjmt. Account")
         {
-            field("HISRevaluation Inv. Adjmt. Acc."; Rec."HISRevaluation Inv. Adjmt. Acc.")
+            field("HISRevaluationInvAdjmtAcc"; Rec."HISRevaluationInvAdjmtAcc")
             {
                 Description = 'KVS New';
                 ApplicationArea = All;
             }
-            field("HISPhys. Inventory Adjmt. Account"; Rec."HISPhys. Inventory Adjmt. Account")
+            field("HISPhysInventoryAdjmtAccount"; Rec."HISPhysInventoryAdjmtAccount")
             {
                 Description = 'KVS New';
                 ApplicationArea = All;
@@ -31,7 +31,7 @@ pageextension 50080 HISpageextension50080 extends "General Posting Setup Card"
                 Caption = 'Manufacturing';
                 Description = 'KVS New';
                 Visible = PostInvAdjmtAccountsVisible;
-                field("HISDirect Cost Capacity Account"; Rec."HISDirect Cost Capacity Account")
+                field("HISDirectCostCapacityAccount"; Rec."HISDirectCostCapacityAccount")
                 {
                     Description = 'KVS New';
                     ApplicationArea = All;

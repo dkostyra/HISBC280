@@ -235,7 +235,8 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
         ExtJobDocumentHeaderLoc.UpdateUnitCostAndWeight(Rec);
         JobDocumentHeaderLoc.SetRange("No.", Rec."No.");
         UnpostedJobShipmentLoc.SetTableView(JobDocumentHeaderLoc);
-        UnpostedJobShipmentLoc.SetTypeOfPrint(TypeOfPrintPar);
+        // ToDo : Missing Function Unposted Job Shipment : "SetTypeOfPrint"
+        //UnpostedJobShipmentLoc.SetTypeOfPrint(TypeOfPrintPar);
         UnpostedJobShipmentLoc.RunModal;
         CurrPage.Update(false);
         // STOP KVS001stw

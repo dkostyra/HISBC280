@@ -43,16 +43,16 @@ pageextension 50234 HISpageextension50234 extends "kvspsaJob Forecast Subform"
             {
                 Description = 'KVS New';
             }
-            field("HISFC Total Cost with Oh. (LCY)"; Rec."HISFC Total Cost with Oh. (LCY)")
+            field("HISFCTotalCostwithOh(LCY)"; Rec."HISFCTotalCostwithOh(LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISFC DL Overhead Level 1 (LCY)"; Rec."HISFC DL Overhead Level 1 (LCY)")
+            field("HISFCDLOverheadLevel1(LCY)"; Rec."HISFCDLOverheadLevel1(LCY)")
             {
                 Description = 'KVS New';
                 DrillDown = false;
             }
-            field("HISFC DL Overhead Level 2 (LCY)"; Rec."HISFC DL Overhead Level 2 (LCY)")
+            field("HISFCDLOverheadLevel2(LCY)"; Rec."HISFCDLOverheadLevel2(LCY)")
             {
                 Description = 'KVS New';
                 DrillDown = false;
@@ -72,12 +72,12 @@ pageextension 50234 HISpageextension50234 extends "kvspsaJob Forecast Subform"
                 Description = 'KVS New';
                 DrillDown = false;
             }
-            field("HISFC DL Interest Overhead (LCY)"; Rec."HISFC DL Interest Overhead (LCY)")
+            field("HISFCDLInterestOverhead(LCY)"; Rec."HISFCDLInterestOverhead(LCY)")
             {
                 Description = 'KVS New';
                 DrillDown = false;
             }
-            field("HISFC DL Total Cost w. Oh. (LCY)"; Rec."HISFC DL Total Cost w. Oh. (LCY)")
+            field("HISFCDLTotalCostwOh(LCY)"; Rec."HISFCDLTotalCostwOh(LCY)")
             {
                 Description = 'KVS New';
                 DrillDown = false;
@@ -90,7 +90,7 @@ pageextension 50234 HISpageextension50234 extends "kvspsaJob Forecast Subform"
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Administration Oh. (LCY)"; Rec."HISUsg. Administration Oh. (LCY)")
+            field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministrationOh(LCY)")
             {
                 Description = 'KVS New';
             }
@@ -102,11 +102,11 @@ pageextension 50234 HISpageextension50234 extends "kvspsaJob Forecast Subform"
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Interest Overhead (LCY)"; Rec."HISUsg. Interest Overhead (LCY)")
+            field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterestOverhead(LCY)")
             {
                 Description = 'KVS New';
             }
-            field("HISUsg. Total Cost with Oh. (LCY)"; Rec."HISUsg. Total Cost with Oh. (LCY)")
+            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCostwithOh(LCY)")
             {
                 Description = 'KVS New';
             }

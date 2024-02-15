@@ -204,7 +204,7 @@ codeunit 50600 "ForeCast Budgetline Management"
         PSAJobPSPLineLoc."HISFC Sales Overhead (LCY)" := JobForecastLinePar."HISFC Sales Overhead (LCY)";
         PSAJobPSPLineLoc."HISFC Risk Overhead (LCY)" := JobForecastLinePar."HISFC Risk Overhead (LCY)";
         PSAJobPSPLineLoc."HISFC Interest Overhead (LCY)" := JobForecastLinePar."HISFC Interest Overhead (LCY)";
-        PSAJobPSPLineLoc."HISFCTotal Cost with Oh. (LCY)" := JobForecastLinePar."HISFC Total Cost with Oh. (LCY)";
+        PSAJobPSPLineLoc."HISFCTotal Cost with Oh. (LCY)" := JobForecastLinePar."HISFCTotalCostwithOh(LCY)";
 
         PSAJobPSPLineLoc.Modify(false);
     end;
@@ -248,19 +248,17 @@ codeunit 50600 "ForeCast Budgetline Management"
     var
         JobLoc: Record Job;
     begin
-        with Rec do begin
-            if "Job No." = '' then begin
-                "HISJob Responsibility Center" := '';
-                "HISJob Person Responsible" := '';
-                "HISJob Person Responsible Subst." := '';
-            end else begin
-                JobLoc.Get("Job No.");
-                "HISJob Responsibility Center" := JobLoc."KVSPSAResponsibility Center";
-                "HISJob Person Responsible" := JobLoc."Person Responsible";
-                "HISJob Person Responsible Subst." := JobLoc.KVSPSAPersonResponsibleSubstit;
-            end;
-            CalcFields("HISJob Responsible Name", "HISJob Responsible Subst. Name");
+        if Rec."Job No." = '' then begin
+            Rec."HISJob Responsibility Center" := '';
+            Rec."HISJob Person Responsible" := '';
+            Rec."HISJobPersonResponsibleSubst" := '';
+        end else begin
+            JobLoc.Get(Rec."Job No.");
+            Rec."HISJob Responsibility Center" := JobLoc."KVSPSAResponsibility Center";
+            Rec."HISJob Person Responsible" := JobLoc."Person Responsible";
+            Rec."HISJobPersonResponsibleSubst" := JobLoc.KVSPSAPersonResponsibleSubstit;
         end;
+        Rec.CalcFields(Rec."HISJob Responsible Name", Rec."HISJob Responsible Subst. Name");
     end;
 
     [EventSubscriber(ObjectType::Table, 50600, 'OnBeforeValidateEvent', 'Sales Profit Forecast', false, false)]

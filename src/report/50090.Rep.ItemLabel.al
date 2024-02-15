@@ -1,5 +1,7 @@
 report 50090 "HISItem Label"
 {
+    // ToDo : Encoding & TempBlob
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -214,5 +216,6 @@ report 50090 "HISItem Label"
         MaxRowPerPage: Integer;
         MaxColumnPerPage: Integer;
         GroupNo: Integer;
+        */
 }
 

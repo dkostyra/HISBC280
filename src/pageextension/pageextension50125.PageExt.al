@@ -46,7 +46,7 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
                 ApplicationArea = All;
                 Description = 'HIS';
             }
-            field("HISInsurance Broker Contact No."; Rec."HISInsurance Broker Contact No.")
+            field("HISInsuranceBrokerContactNo"; Rec."HISInsuranceBrokerContactNo")
             {
                 ApplicationArea = All;
                 Description = 'HIS';
@@ -141,7 +141,7 @@ pageextension 50125 HISpageextension50125 extends "Insurance Card"
                 ApplicationArea = All;
                 Description = 'HIS';
             }
-            field("HISScope of Coverage Description"; Rec."HISScope of Coverage Description")
+            field("HISScopeofCoverageDescription"; Rec."HISScopeofCoverageDescription")
             {
                 ApplicationArea = All;
                 Description = 'HIS';

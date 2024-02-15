@@ -14,7 +14,7 @@ codeunit 50090 "HISExtItemJnlPostLine"
                (ItemLoc."Shelf No." <> ItemJournalLine."New Bin Code") AND
                (ItemJournalLine."New Bin Code" <> '')
             THEN BEGIN
-                IF STRPOS(ItemJournalLine."New Bin Code", InvtSetup."HISLocation Filter Shelf Update") = 0 THEN BEGIN  // 002.HIS066.DAKO
+                IF STRPOS(ItemJournalLine."New Bin Code", InvtSetup."HISLocationFilterShelfUpdate") = 0 THEN BEGIN  // 002.HIS066.DAKO
                     IF CONFIRM(UpdShelfQst, TRUE, ItemLoc."No.", ItemLoc."Shelf No.", ItemJournalLine."New Bin Code") THEN BEGIN
                         ItemLoc."Shelf No." := ItemJournalLine."New Bin Code";
                         ItemLoc.MODIFY(FALSE);

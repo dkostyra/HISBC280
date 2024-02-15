@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50119 HISCreateNewAdvPlanEntry
 {
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // ---------------------------------------------------------------
@@ -135,6 +136,7 @@ page 50119 HISCreateNewAdvPlanEntry
 
         ShowNewEntryRequiredMessage := NewShowNewEntryRequiredMessage;
     end;
+    */
 }
 
 #pragma implicitwith restore

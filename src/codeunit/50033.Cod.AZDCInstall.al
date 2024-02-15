@@ -1,5 +1,6 @@
 codeunit 50033 "HISAZ DC Install"
-{
+{  // ToDo : Check, if Codeunit still necessary
+    /*
     trigger OnRun()
     begin
         InitializeDCTEmplates;
@@ -140,5 +141,6 @@ codeunit 50033 "HISAZ DC Install"
         DCTemplateFieldCaption.Caption := Caption;
         DCTemplateFieldCaption.Insert(true);
     end;
+    */
 }
 

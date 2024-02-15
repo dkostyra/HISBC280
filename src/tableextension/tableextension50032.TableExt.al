@@ -46,7 +46,7 @@ tableextension 50032 HIStableextension50032 extends "Purch. Inv. Line"
             OptionCaption = ' ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged)';
             OptionMembers = " ","not yet applied",requested,"in the house (charged)","Sent via courier","at the customer (charged)",reclaimed,"returned (discharged)";
         }
-        field(90000; "HISJob No. Filter"; Code[10])
+        field(90000; "HISJob No. Filter"; Code[20])
         {
             CalcFormula = Lookup("Purch. Inv. Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';

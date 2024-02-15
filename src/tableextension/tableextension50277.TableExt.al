@@ -236,28 +236,28 @@ tableextension 50277 HIStableextension50277 extends "CRK Setup"
             TableRelation = "CRK Voucher Type";
         }
     }
-
+    // ToDo : GetCaptions from OtherTableHooks
     procedure GetPeriodStartCaption() rCaption: Text
     begin
-        rCaption := OtherTableHooks.GetSetupPeriodStartDateCaption(Rec);
+        //rCaption := OtherTableHooks.GetSetupPeriodStartDateCaption(Rec);
     end;
 
     procedure GetPeriodEndCaption() rCaption: Text
     begin
-        rCaption := OtherTableHooks.GetSetupPeriodEndDateCaption(Rec);
+        //rCaption := OtherTableHooks.GetSetupPeriodEndDateCaption(Rec);
     end;
 
     procedure PayrollNeedPayTypes(): Boolean
     begin
-        exit(OtherTableHooks.PayrollNeedPayTypes());
+        //exit(OtherTableHooks.PayrollNeedPayTypes());
     end;
 
     procedure PayrollNeedReversePayTypes(): Boolean
     begin
-        exit(OtherTableHooks.PayrollNeedReversePayTypes());
+        //exit(OtherTableHooks.PayrollNeedReversePayTypes());
     end;
 
     var
-        OtherTableHooks: Codeunit "CRK Other Table Hooks";
+    //OtherTableHooks: Codeunit "CRK Other Table Hooks";
 }
 

@@ -318,12 +318,12 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         CaptureManagement.GetFieldValue(CurrDCDoc, ReferenceFieldLoc, TempDocLineVar."Line No.", DocValueLoc);
 
         if (TemplateFieldPar."HISMultiline Variable Height" <> TemplateFieldPar."HISMultiline Variable Height"::" ") and
-          TemplateFieldPar."HISMultiline has separate Caption"
+          TemplateFieldPar."HISMultilineHasSeparateCaption"
         then begin
-            DocValueLoc.Top += TemplateFieldPar."HISMultiline Caption Offset Top";
-            DocValueLoc.Bottom += TemplateFieldPar."HISMultiline Caption Offset Botm.";
-            DocValueLoc.Left += TemplateFieldPar."HISMultiline Caption Offset Left";
-            DocValueLoc.Right += TemplateFieldPar."HISMultiline Caption Offset Right";
+            DocValueLoc.Top += TemplateFieldPar."HISMultilineCaptionOffsetTop";
+            DocValueLoc.Bottom += TemplateFieldPar."HISMultilineCaptionOffsetBotm";
+            DocValueLoc.Left += TemplateFieldPar."HISMultilineCaptionOffsetLeft";
+            DocValueLoc.Right += TemplateFieldPar."HISMultilineCaptionOffsetRight";
         end;
 
         exit(CaptureValue(TemplateFieldPar, TempDocLineVar."Line No.",
@@ -339,16 +339,16 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         FoundCaptionStringLoc: Text;
     begin
         //If we use separate captions, then find caption first and take caption-offset from there
-        if MultiLineFieldPar."HISMultiline has separate Caption" then begin
+        if MultiLineFieldPar."HISMultilineHasSeparateCaption" then begin
             FoundCaptionStringLoc := CaptureManagement.CaptureFromPos2(CurrDCPage, MultiLineFieldPar, false, true, true, false,
               TopPar, LeftPar, BottomPar, RightPar);
             if not IsValidCaption(MultiLineFieldPar.Code, FoundCaptionStringLoc) then
                 exit(false);
 
-            TopPar := BottomPar + MultiLineFieldPar."HISMultiline Caption Offset Top"; // Offset is calced by the bottom-right corner of the caption
-            BottomPar := BottomPar + MultiLineFieldPar."HISMultiline Caption Offset Botm.";
-            LeftPar := RightPar + MultiLineFieldPar."HISMultiline Caption Offset Left";
-            RightPar := RightPar + MultiLineFieldPar."HISMultiline Caption Offset Right";
+            TopPar := BottomPar + MultiLineFieldPar."HISMultilineCaptionOffsetTop"; // Offset is calced by the bottom-right corner of the caption
+            BottomPar := BottomPar + MultiLineFieldPar."HISMultilineCaptionOffsetBotm";
+            LeftPar := RightPar + MultiLineFieldPar."HISMultilineCaptionOffsetLeft";
+            RightPar := RightPar + MultiLineFieldPar."HISMultilineCaptionOffsetRight";
         end;
 
         //Try to capture value and check if it is valid

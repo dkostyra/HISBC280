@@ -11,7 +11,7 @@ tableextension 50142 HIStableextension50142 extends "KVSPSAHR Cockpit Setup"
     //                         208          Add "Use No. from Employee" - For Res/ for Vendor
     fields
     {
-        field(50000; "HISUse No. from Employee/Vendor"; Boolean)
+        field(50000; "HISUseNofromEmployeeVendor"; Boolean)
         {
             Caption = 'Use No. from Employee for Vendor';
             DataClassification = ToBeClassified;

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50208 "HISAll Fields For Dev"
 {
     Caption = 'All Fields For Dev';
@@ -11,23 +12,23 @@ page 50208 "HISAll Fields For Dev"
         {
             repeater(Group)
             {
-                field(TableNo; TableNo) { }
-                field("No."; "No.") { }
-                field(TableName; TableName) { }
-                field(FieldName; FieldName) { }
-                field(Type; Type) { }
-                field(Len; Len) { }
-                field(Class; Class) { }
-                field(Enabled; Enabled) { }
-                field("Type Name"; "Type Name") { }
-                field("Field Caption"; "Field Caption") { }
-                field(RelationTableNo; RelationTableNo) { }
-                field(RelationFieldNo; RelationFieldNo) { }
-                field(SQLDataType; SQLDataType) { }
-                field(OptionString; OptionString) { }
-                field(ObsoleteState; ObsoleteState) { }
-                field(ObsoleteReason; ObsoleteReason) { }
-                field(DataClassification; DataClassification) { }
+                field(TableNo; Rec.TableNo) { }
+                field("No."; Rec."No.") { }
+                field(TableName; Rec.TableName) { }
+                field(FieldName; Rec.FieldName) { }
+                field(Type; Rec.Type) { }
+                field(Len; Rec.Len) { }
+                field(Class; Rec.Class) { }
+                field(Enabled; Rec.Enabled) { }
+                field("Type Name"; Rec."Type Name") { }
+                field("Field Caption"; Rec."Field Caption") { }
+                field(RelationTableNo; Rec.RelationTableNo) { }
+                field(RelationFieldNo; Rec.RelationFieldNo) { }
+                field(SQLDataType; Rec.SQLDataType) { }
+                field(OptionString; Rec.OptionString) { }
+                field(ObsoleteState; Rec.ObsoleteState) { }
+                field(ObsoleteReason; Rec.ObsoleteReason) { }
+                field(DataClassification; Rec.DataClassification) { }
             }
         }
     }
@@ -39,18 +40,20 @@ page 50208 "HISAll Fields For Dev"
     trigger OnOpenPage()
     begin
         if Confirm('Nur die eigenen Felder anzeigen?', true) then begin
-            FilterGroup(-1);
-            SetRange(TableNo, 50000, 99999);
-            SetRange("No.", 50000, 99999);
-            FilterGroup(0);
-            if FindSet then begin
+            Rec.FilterGroup(-1);
+            Rec.SetRange(TableNo, 50000, 99999);
+            Rec.SetRange("No.", 50000, 99999);
+            Rec.FilterGroup(0);
+            if Rec.FindSet then begin
                 repeat
-                    Mark := true;
-                until Next = 0;
+                    Rec.Mark := true;
+                until Rec.Next = 0;
             end;
 
-            MarkedOnly := true;
+            Rec.MarkedOnly := true;
         end;
     end;
 }
+
+#pragma implicitwith restore
 

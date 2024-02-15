@@ -1,5 +1,6 @@
 codeunit 50200 "SAP Incoming HR Cockpit Data"
-{
+{// ToDo : Fix CUI SAP Incoming HR Cockpit Data
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -620,5 +621,6 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
             DimMgtLoc.SaveDefaultDim(DATABASE::"KVSPSAHR Cockpit", HRCockpitLoc."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
         end;
     end;
+    */
 }
 

@@ -58,31 +58,34 @@ codeunit 50105 "Ext. Resource/Resource Group"
     [EventSubscriber(ObjectType::Table, 156, 'OnBeforeValidateEvent', 'Use Time Sheet', false, false)]
     local procedure CheckUseTimeSheetBeforeValidateInResource(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
-        if Rec."Use Time Sheet" <> xRec."Use Time Sheet" then begin
-            if Rec.ExistUnprocessedTimeSheets then begin
-                Error(CannotBeChangedErr, Rec.FieldCaption("Use Time Sheet"), Rec."No.");
-            end;
-        end;
+        // ToDo : Missing Function "ExistUnprocessedTimeSheets"
+        // if Rec."Use Time Sheet" <> xRec."Use Time Sheet" then begin
+        //     if Rec.ExistUnprocessedTimeSheets then begin
+        //         Error(CannotBeChangedErr, Rec.FieldCaption("Use Time Sheet"), Rec."No.");
+        //     end;
+        // end;
     end;
 
     [EventSubscriber(ObjectType::Table, 156, 'OnBeforeValidateEvent', 'Time Sheet Owner User ID', false, false)]
     local procedure ImproveErrorMessageBeforeValidateTimeSheetOwnerUser(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
-        if Rec."Time Sheet Owner User ID" <> xRec."Time Sheet Owner User ID" then begin
-            if Rec.ExistUnprocessedTimeSheets then begin
-                Error(CannotBeChangedErr, Rec.FieldCaption("Time Sheet Owner User ID"), Rec."No.");
-            end;
-        end;
+        // ToDo : Missing Function "ExistUnprocessedTimeSheets"
+        // if Rec."Time Sheet Owner User ID" <> xRec."Time Sheet Owner User ID" then begin
+        //     if Rec.ExistUnprocessedTimeSheets then begin
+        //         Error(CannotBeChangedErr, Rec.FieldCaption("Time Sheet Owner User ID"), Rec."No.");
+        //     end;
+        // end;
     end;
 
     [EventSubscriber(ObjectType::Table, 156, 'OnBeforeValidateEvent', 'Time Sheet Approver User ID', false, false)]
     local procedure ImproveErrorMessageBeforeValidateTimeSheetApproverUserID(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
-        if Rec."Time Sheet Approver User ID" <> xRec."Time Sheet Approver User ID" then begin
-            if Rec.ExistUnprocessedTimeSheets then begin
-                Error(CannotBeChangedErr, Rec.FieldCaption("Time Sheet Approver User ID"), Rec."No.");
-            end;
-        end;
+        // ToDo : Missing Function "ExistUnprocessedTimeSheets"
+        // if Rec."Time Sheet Approver User ID" <> xRec."Time Sheet Approver User ID" then begin
+        //     if Rec.ExistUnprocessedTimeSheets then begin
+        //         Error(CannotBeChangedErr, Rec.FieldCaption("Time Sheet Approver User ID"), Rec."No.");
+        //     end;
+        // end;
     end;
 
     local procedure CheckEffortTypeCombination(var ResourceVar: Record Resource; CurrFieldNoPar: Integer)

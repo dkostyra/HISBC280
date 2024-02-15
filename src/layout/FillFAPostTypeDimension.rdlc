@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -11,51 +11,6 @@
       <rd:DataSourceID>ab69ee9d-9225-4c60-b2c7-82de23711166</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="COMPANYNAME">
-          <DataField>COMPANYNAME</DataField>
-        </Field>
-        <Field Name="GLEntryFilters">
-          <DataField>GLEntryFilters</DataField>
-        </Field>
-        <Field Name="FillingTypeText">
-          <DataField>FillingTypeText</DataField>
-        </Field>
-        <Field Name="EntryNo_GLE">
-          <DataField>EntryNo_GLE</DataField>
-        </Field>
-        <Field Name="GLAccNo_GLE">
-          <DataField>GLAccNo_GLE</DataField>
-        </Field>
-        <Field Name="PostingDate_GLE">
-          <DataField>PostingDate_GLE</DataField>
-        </Field>
-        <Field Name="Descr_GLE">
-          <DataField>Descr_GLE</DataField>
-        </Field>
-        <Field Name="NewCode">
-          <DataField>NewCode</DataField>
-        </Field>
-        <Field Name="OldCode">
-          <DataField>OldCode</DataField>
-        </Field>
-        <Field Name="EntryNoFALedg">
-          <DataField>EntryNoFALedg</DataField>
-        </Field>
-      </Fields>
-      <rd:DataSetInfo>
-        <rd:DataSetName>DataSet</rd:DataSetName>
-        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
-        <rd:TableName>Result</rd:TableName>
-      </rd:DataSetInfo>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -759,42 +714,6 @@
     </ReportSection>
   </ReportSections>
   <ReportParameters>
-    <ReportParameter Name="EntryNo_GLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>EntryNo_GLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>EntryNo_GLECaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="GLAccNo_GLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>GLAccNo_GLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>GLAccNo_GLECaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PostingDate_GLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PostingDate_GLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PostingDate_GLECaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="Descr_GLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>Descr_GLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>Descr_GLECaption</Prompt>
-    </ReportParameter>
     <ReportParameter Name="ReportCaptionLbl">
       <DataType>String</DataType>
       <DefaultValue>
@@ -840,6 +759,42 @@
       </DefaultValue>
       <Prompt>EntryNoFAEntryCaptionLbl</Prompt>
     </ReportParameter>
+    <ReportParameter Name="EntryNo_GLECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>EntryNo_GLECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>EntryNo_GLECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="GLAccNo_GLECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>GLAccNo_GLECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>GLAccNo_GLECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PostingDate_GLECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PostingDate_GLECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PostingDate_GLECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Descr_GLECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Descr_GLECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Descr_GLECaption</Prompt>
+    </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
     <GridLayoutDefinition>
@@ -849,47 +804,47 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>0</RowIndex>
-          <ParameterName>EntryNo_GLECaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>1</RowIndex>
-          <ParameterName>GLAccNo_GLECaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>2</RowIndex>
-          <ParameterName>PostingDate_GLECaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>3</RowIndex>
-          <ParameterName>Descr_GLECaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>4</RowIndex>
           <ParameterName>ReportCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>5</RowIndex>
+          <RowIndex>1</RowIndex>
           <ParameterName>PageCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>6</RowIndex>
+          <RowIndex>2</RowIndex>
           <ParameterName>NewFADimCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>7</RowIndex>
+          <RowIndex>3</RowIndex>
           <ParameterName>OldFADimCaptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>8</RowIndex>
+          <RowIndex>4</RowIndex>
           <ParameterName>EntryNoFAEntryCaptionLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>EntryNo_GLECaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>GLAccNo_GLECaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>7</RowIndex>
+          <ParameterName>PostingDate_GLECaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>8</RowIndex>
+          <ParameterName>Descr_GLECaption</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>
@@ -933,4 +888,44 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>72c999dd-9c9f-4fe7-9fd2-d941585efa3d</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="COMPANYNAME">
+          <DataField>COMPANYNAME</DataField>
+        </Field>
+        <Field Name="GLEntryFilters">
+          <DataField>GLEntryFilters</DataField>
+        </Field>
+        <Field Name="FillingTypeText">
+          <DataField>FillingTypeText</DataField>
+        </Field>
+        <Field Name="EntryNo_GLE">
+          <DataField>EntryNo_GLE</DataField>
+        </Field>
+        <Field Name="GLAccNo_GLE">
+          <DataField>GLAccNo_GLE</DataField>
+        </Field>
+        <Field Name="PostingDate_GLE">
+          <DataField>PostingDate_GLE</DataField>
+        </Field>
+        <Field Name="Descr_GLE">
+          <DataField>Descr_GLE</DataField>
+        </Field>
+        <Field Name="NewCode">
+          <DataField>NewCode</DataField>
+        </Field>
+        <Field Name="OldCode">
+          <DataField>OldCode</DataField>
+        </Field>
+        <Field Name="EntryNoFALedg">
+          <DataField>EntryNoFALedg</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

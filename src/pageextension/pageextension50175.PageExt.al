@@ -1,3 +1,5 @@
+/*
+// ToDo : Missing Table Reference Unit Journal
 pageextension 50175 HISpageextension50175 extends "Reference Unit Journal"
 {
     // ---------------------------------------------------------------
@@ -34,3 +36,4 @@ pageextension 50175 HISpageextension50175 extends "Reference Unit Journal"
     }
 }
 
+*/

@@ -59,8 +59,9 @@ table 50204 "Incoming HR Cockpit Data Line"
         {
             Caption = 'County';
             Editable = false;
-            TableRelation = "KVSPSACalendar Code Setup"."SAP Region Code";
-            ValidateTableRelation = false;
+            // ToDo : SAP Region Code
+            //TableRelation = "KVSPSACalendar Code Setup"."SAP Region Code";
+            //ValidateTableRelation = false;
         }
         field(14; Sex; Option)
         {

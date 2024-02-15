@@ -215,7 +215,7 @@ table 50034 "HISGuarantee Statement"
             OptionCaption = 'digital,paper';
             OptionMembers = digital,paper;
         }
-        field(90; "Guarantor Name"; Text[50])
+        field(90; "Guarantor Name"; Text[100])
         {
             CalcFormula = Lookup(HISGuarantor.Name WHERE("No." = FIELD(Guarantor)));
             Caption = 'Guarantor Name';
@@ -279,17 +279,15 @@ table 50034 "HISGuarantee Statement"
     var
         GStatement: Record "HISGuarantee Statement";
     begin
-        with GStatement do begin
-            GStatement := Rec;
+        GStatement := Rec;
+        GLSetup.Get;
+        GLSetup.TestField("HISGuarantee Statement Nos.");
+        if NoSeriesMgt.SelectSeries(GLSetup."HISGuarantee Statement Nos.", OldGStatement."No. Series", GStatement."No. Series") then begin
             GLSetup.Get;
             GLSetup.TestField("HISGuarantee Statement Nos.");
-            if NoSeriesMgt.SelectSeries(GLSetup."HISGuarantee Statement Nos.", OldGStatement."No. Series", "No. Series") then begin
-                GLSetup.Get;
-                GLSetup.TestField("HISGuarantee Statement Nos.");
-                NoSeriesMgt.SetSeries("No.");
-                Rec := GStatement;
-                exit(true);
-            end;
+            NoSeriesMgt.SetSeries(GStatement."No.");
+            Rec := GStatement;
+            exit(true);
         end;
     end;
 

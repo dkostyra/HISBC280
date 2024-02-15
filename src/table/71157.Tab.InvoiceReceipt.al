@@ -512,22 +512,23 @@ table 71157 "HISInvoice Receipt"
         No: array[10] of Code[20];
         DimMgt: Codeunit DimensionManagement;
     begin
-        SourceCodeSetup.Get;
-        TableID[1] := Type1;
-        No[1] := No1;
-        TableID[2] := Type2;
-        No[2] := No2;
-        TableID[3] := Type3;
-        No[3] := No3;
-        TableID[4] := Type4;
-        No[4] := No4;
-        TableID[5] := Type5;
-        No[5] := No5;
+        // ToDo : GetDefaultDimension
+        // SourceCodeSetup.Get;
+        // TableID[1] := Type1;
+        // No[1] := No1;
+        // TableID[2] := Type2;
+        // No[2] := No2;
+        // TableID[3] := Type3;
+        // No[3] := No3;
+        // TableID[4] := Type4;
+        // No[4] := No4;
+        // TableID[5] := Type5;
+        // No[5] := No5;
 
-        "Global Dimension 1 Code" := '';
-        "Global Dimension 2 Code" := '';
-        "Dimension Set ID" :=
-          DimMgt.GetDefaultDimID(TableID, No, SourceCodeSetup.Purchases, "Global Dimension 1 Code", "Global Dimension 2 Code", 0, 0);
+        // "Global Dimension 1 Code" := '';
+        // "Global Dimension 2 Code" := '';
+        // "Dimension Set ID" :=
+        //   DimMgt.GetDefaultDimID(TableID, No, SourceCodeSetup.Purchases, "Global Dimension 1 Code", "Global Dimension 2 Code", 0, 0);
     end;
 
     local procedure CheckExternalDocNo()
@@ -552,14 +553,15 @@ table 71157 "HISInvoice Receipt"
     var
         OldDimSetID: Integer;
     begin
-        OldDimSetID := "Dimension Set ID";
-        "Dimension Set ID" :=
-          DimMgt.EditDimensionSet2(
-            "Dimension Set ID", StrSubstNo('%1 %2', "Document Type"::Invoice, "No."),
-            "Global Dimension 1 Code", "Global Dimension 2 Code");
-        if OldDimSetID <> "Dimension Set ID" then begin
-            Modify;
-        end;
+        // ToDo : ShowDimensions
+        // OldDimSetID := "Dimension Set ID";
+        // "Dimension Set ID" :=
+        //   DimMgt.EditDimensionSet2(
+        //     "Dimension Set ID", StrSubstNo('%1 %2', "Document Type"::Invoice, "No."),
+        //     "Global Dimension 1 Code", "Global Dimension 2 Code");
+        // if OldDimSetID <> "Dimension Set ID" then begin
+        //     Modify;
+        // end;
     end;
 
     local procedure GetNewDocDate(PaymTermsCodePar: Code[20]; DocDatePar: Date; PostingDatePar: Date; ReceiptDatePar: Date): Date

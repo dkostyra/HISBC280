@@ -22,7 +22,7 @@ pageextension 50229 HISpageextension50229 extends KVSPSAJobPSPLineTemplateSub
     {
         addafter(Description2)
         {
-            field("HISOutline Agreement Performance"; Rec."HISOutline Agreement Performance")
+            field("HISOutlineAgreementPerform"; Rec."HISOutlineAgreementPerform")
             {
                 Description = 'KVS New';
             }

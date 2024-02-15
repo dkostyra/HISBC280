@@ -1,5 +1,7 @@
 report 50075 "HISHBP PSA Job PSP Costs"
 {
+    // ToDo : Check if Object still needed
+    /*
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // Module : KUMAVISION project (PSA)
@@ -553,5 +555,6 @@ report 50075 "HISHBP PSA Job PSP Costs"
             EntryTotalFiltered := rJobLEntry."Total Price (LCY)";
         EntryTotalQtyFiltered := rJobLEntry."Quantity (Base)";
     end;
+    */
 }
 

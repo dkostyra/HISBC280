@@ -138,12 +138,12 @@ page 50101 "HISHR Job Time Activities"
                 {
                     DecimalPlaces = 0 : 2;
 
-                    trigger OnDrillDown()
-                    begin
-                        // START PSA007.stw
-                        DrillDownFields(Rec.FieldNo("Time Qty. last Week"));
-                        // STOP PSA007.stw
-                    end;
+                    // trigger OnDrillDown()
+                    // begin
+                    //     // START PSA007.stw
+                    //     DrillDownFields(Rec.FieldNo("Time Qty. last Week"));
+                    //     // STOP PSA007.stw
+                    // end;
                 }
                 field(PercLastWeek; PercLastWeek)
                 {
@@ -156,10 +156,10 @@ page 50101 "HISHR Job Time Activities"
                 {
                     DecimalPlaces = 0 : 2;
 
-                    trigger OnDrillDown()
-                    begin
-                        DrillDownFields(Rec.FieldNo("Time Qty. this Week"));
-                    end;
+                    // trigger OnDrillDown()
+                    // begin
+                    //     DrillDownFields(Rec.FieldNo("Time Qty. this Week"));
+                    // end;
                 }
                 field(PercThisWeek; PercThisWeek)
                 {

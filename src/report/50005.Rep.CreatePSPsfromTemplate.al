@@ -25,7 +25,8 @@ report 50005 "HISCreate PSPs from Template"
                 Window.Update(1, (Counter * 10000 / NoOfRecs) div 1);
 
                 CopyPSPTemplateManagementLoc.SetHideMessage(true);
-                CopyPSPTemplateManagementLoc.SetForceStartingDateFromJob(true);
+                // ToDo : Missing Function in CopyPSPManagement
+                //CopyPSPTemplateManagementLoc.SetForceStartingDateFromJob(true);
                 CopyPSPTemplateManagementLoc.InsertFirstPSPFromTemplate(Job);
             end;
 

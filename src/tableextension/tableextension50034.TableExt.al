@@ -31,9 +31,9 @@ tableextension 50034 HIStableextension50034 extends "Purch. Cr. Memo Line"
 
             Description = 'HIS Length increased';
         }
-        field(90000; "HISJob No. Filter"; Code[10])
+        field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Purch. Cr. Memo Line"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = Lookup("Purch. Cr. Memo Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;

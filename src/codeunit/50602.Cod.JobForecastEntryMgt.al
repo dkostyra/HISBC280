@@ -20,14 +20,12 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
-        with JobForecastEntryLoc do begin
-            Reset;
-            SetRange("Job No.", JobForecastHeaderVar."Job No.");
-            SetFilter("Job Forecast No.", '<>%1', JobForecastHeaderVar."No.");
-            SetRange("Latest Version", true);
-            if not IsEmpty then begin
-                ModifyAll("Latest Version", false);
-            end;
+        JobForecastEntryLoc.Reset;
+        JobForecastEntryLoc.SetRange(JobForecastEntryLoc."Job No.", JobForecastHeaderVar."Job No.");
+        JobForecastEntryLoc.SetFilter(JobForecastEntryLoc."Job Forecast No.", '<>%1', JobForecastHeaderVar."No.");
+        JobForecastEntryLoc.SetRange(JobForecastEntryLoc."Latest Version", true);
+        if not JobForecastEntryLoc.IsEmpty then begin
+            JobForecastEntryLoc.ModifyAll(JobForecastEntryLoc."Latest Version", false);
         end;
     end;
 
@@ -40,13 +38,11 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
-        with JobForecastEntryLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeaderVar."No.");
-            ModifyAll("Latest Version", SetLatestVersionPar);
-            if SetLatestVersionPar then begin
-                ModifyAll("Release Date", JobForecastHeaderVar."Release Date");
-            end;
+        JobForecastEntryLoc.Reset;
+        JobForecastEntryLoc.SetRange(JobForecastEntryLoc."Job Forecast No.", JobForecastHeaderVar."No.");
+        JobForecastEntryLoc.ModifyAll(JobForecastEntryLoc."Latest Version", SetLatestVersionPar);
+        if SetLatestVersionPar then begin
+            JobForecastEntryLoc.ModifyAll(JobForecastEntryLoc."Release Date", JobForecastHeaderVar."Release Date");
         end;
     end;
 
@@ -101,70 +97,66 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
-        with JobForecastEntryLoc do begin
-            Init;
-            "Entry No." := NextEntryNo;
-            NextEntryNo := NextEntryNo + 1;
-            "Job Forecast No." := JobForecastLineVar."Job Forecast No.";
-            "Job No." := JobForecastLineVar."Job No.";
-            Type := Type::"Work Package";
-            "No." := JobForecastLineVar."Work Package Code";
-            "Shortcut Dimension 1 Code" := JobForecastLineVar."HISShortcut Dimension 1 Code";
-            "Shortcut Dimension 2 Code" := JobForecastLineVar."HISShortcut Dimension 2 Code";
-            "Latest Version" := true;
-            Date := JobForecastLineVar."Starting Date";
-            "User ID" := UserId;
-            "Release Date" := JobForecastHeaderVar."Release Date";
-            "Sales Profit EAC" := JobForecastLineVar."Sales Profit EAC";
-            "Total EAC" := JobForecastLineVar."Total EAC";
-            "Sales Profit EAC" := JobForecastLineVar."Sales Profit EAC";
-            "Job Account No." := JobForecastLineVar."HISJob Account No.";
-            "Sales Job Account No." := JobForecastLineVar."HISSales Job Account No.";
-            "Overhead Level 1 (LCY)" := JobForecastLineVar."HISFC Overhead Level 1 (LCY)";
-            "Overhead Level 2 (LCY)" := JobForecastLineVar."HISFC Overhead Level 2 (LCY)";
-            "Administration Overhead (LCY)" := JobForecastLineVar."HISFC Administration Oh. (LCY)";
-            "HISSales Overhead (LCY)" := JobForecastLineVar."HISFC Sales Overhead (LCY)";
-            "Risk Overhead (LCY)" := JobForecastLineVar."HISFC Risk Overhead (LCY)";
-            "Interest Overhead (LCY)" := JobForecastLineVar."HISFC Interest Overhead (LCY)";
-            "Total Cost with Overhead (LCY)" := JobForecastLineVar."HISFC Total Cost with Oh. (LCY)";
-            Insert(false);
-        end;
+        JobForecastEntryLoc.Init;
+        JobForecastEntryLoc."Entry No." := NextEntryNo;
+        NextEntryNo := NextEntryNo + 1;
+        JobForecastEntryLoc."Job Forecast No." := JobForecastLineVar."Job Forecast No.";
+        JobForecastEntryLoc."Job No." := JobForecastLineVar."Job No.";
+        JobForecastEntryLoc.Type := JobForecastEntryLoc.Type::"Work Package";
+        JobForecastEntryLoc."No." := JobForecastLineVar."Work Package Code";
+        JobForecastEntryLoc."Shortcut Dimension 1 Code" := JobForecastLineVar."HISShortcut Dimension 1 Code";
+        JobForecastEntryLoc."Shortcut Dimension 2 Code" := JobForecastLineVar."HISShortcut Dimension 2 Code";
+        JobForecastEntryLoc."Latest Version" := true;
+        JobForecastEntryLoc.Date := JobForecastLineVar."Starting Date";
+        JobForecastEntryLoc."User ID" := UserId;
+        JobForecastEntryLoc."Release Date" := JobForecastHeaderVar."Release Date";
+        JobForecastEntryLoc."Sales Profit EAC" := JobForecastLineVar."Sales Profit EAC";
+        JobForecastEntryLoc."Total EAC" := JobForecastLineVar."Total EAC";
+        JobForecastEntryLoc."Sales Profit EAC" := JobForecastLineVar."Sales Profit EAC";
+        JobForecastEntryLoc."Job Account No." := JobForecastLineVar."HISJob Account No.";
+        JobForecastEntryLoc."Sales Job Account No." := JobForecastLineVar."HISSales Job Account No.";
+        JobForecastEntryLoc."Overhead Level 1 (LCY)" := JobForecastLineVar."HISFC Overhead Level 1 (LCY)";
+        JobForecastEntryLoc."Overhead Level 2 (LCY)" := JobForecastLineVar."HISFC Overhead Level 2 (LCY)";
+        JobForecastEntryLoc."Administration Overhead (LCY)" := JobForecastLineVar."HISFC Administration Oh. (LCY)";
+        JobForecastEntryLoc."HISSales Overhead (LCY)" := JobForecastLineVar."HISFC Sales Overhead (LCY)";
+        JobForecastEntryLoc."Risk Overhead (LCY)" := JobForecastLineVar."HISFC Risk Overhead (LCY)";
+        JobForecastEntryLoc."Interest Overhead (LCY)" := JobForecastLineVar."HISFC Interest Overhead (LCY)";
+        JobForecastEntryLoc."Total Cost with Overhead (LCY)" := JobForecastLineVar."HISFCTotalCostwithOh(LCY)";
+        JobForecastEntryLoc.Insert(false);
     end;
 
     local procedure CreateJobAccEntryFromBudgetEntry(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header"; var JobForecastDetailLineVar: Record "HISJob Forecast Detail Line")
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
-        with JobForecastEntryLoc do begin
-            Init;
-            "Entry No." := NextEntryNo;
-            NextEntryNo := NextEntryNo + 1;
-            "Job Forecast No." := JobForecastDetailLineVar."Job Forecast No.";
-            "Job No." := JobForecastDetailLineVar."Job No.";
-            Type := JobForecastDetailLineVar.Type;
-            "No." := JobForecastDetailLineVar."No.";
-            "Total EAC" := JobForecastDetailLineVar."H EAC";
-            "Shortcut Dimension 1 Code" := JobForecastDetailLineVar."Shortcut Dimension 1 Code";
-            "Shortcut Dimension 2 Code" := JobForecastDetailLineVar."Shortcut Dimension 2 Code";
-            "Dimension Set ID" := JobForecastDetailLineVar."Dimension Set ID";
-            "Latest Version" := true;
-            Date := JobForecastDetailLineVar."Starting Date";
-            "User ID" := UserId;
-            "Release Date" := JobForecastHeaderVar."Release Date";
-            "Sales Profit EAC" := JobForecastDetailLineVar."Sales Profit EAC";
-            "Total EAC" := JobForecastDetailLineVar."Total EAC";
-            "Sales Profit EAC" := JobForecastDetailLineVar."Sales Profit EAC";
-            "Job Account No." := JobForecastDetailLineVar."Job Account No.";
-            "Sales Job Account No." := JobForecastDetailLineVar."Sales Job Account No.";
-            "Overhead Level 1 (LCY)" := JobForecastDetailLineVar."FC Overhead Level 1 (LCY)";
-            "Overhead Level 2 (LCY)" := JobForecastDetailLineVar."HISFC Overhead Level 2 (LCY)";
-            "Administration Overhead (LCY)" := JobForecastDetailLineVar."FC Administration Oh. (LCY)";
-            "HISSales Overhead (LCY)" := JobForecastDetailLineVar."FC Sales Overhead (LCY)";
-            "Risk Overhead (LCY)" := JobForecastDetailLineVar."FC Risk Overhead (LCY)";
-            "Interest Overhead (LCY)" := JobForecastDetailLineVar."FC Interest Overhead (LCY)";
-            "Total Cost with Overhead (LCY)" := JobForecastDetailLineVar."FC Total Cost with Oh. (LCY)";
-            Insert(false);
-        end;
+        JobForecastEntryLoc.Init;
+        JobForecastEntryLoc."Entry No." := NextEntryNo;
+        NextEntryNo := NextEntryNo + 1;
+        JobForecastEntryLoc."Job Forecast No." := JobForecastDetailLineVar."Job Forecast No.";
+        JobForecastEntryLoc."Job No." := JobForecastDetailLineVar."Job No.";
+        JobForecastEntryLoc.Type := JobForecastDetailLineVar.Type;
+        JobForecastEntryLoc."No." := JobForecastDetailLineVar."No.";
+        JobForecastEntryLoc."Total EAC" := JobForecastDetailLineVar."H EAC";
+        JobForecastEntryLoc."Shortcut Dimension 1 Code" := JobForecastDetailLineVar."Shortcut Dimension 1 Code";
+        JobForecastEntryLoc."Shortcut Dimension 2 Code" := JobForecastDetailLineVar."Shortcut Dimension 2 Code";
+        JobForecastEntryLoc."Dimension Set ID" := JobForecastDetailLineVar."Dimension Set ID";
+        JobForecastEntryLoc."Latest Version" := true;
+        JobForecastEntryLoc.Date := JobForecastDetailLineVar."Starting Date";
+        JobForecastEntryLoc."User ID" := UserId;
+        JobForecastEntryLoc."Release Date" := JobForecastHeaderVar."Release Date";
+        JobForecastEntryLoc."Sales Profit EAC" := JobForecastDetailLineVar."Sales Profit EAC";
+        JobForecastEntryLoc."Total EAC" := JobForecastDetailLineVar."Total EAC";
+        JobForecastEntryLoc."Sales Profit EAC" := JobForecastDetailLineVar."Sales Profit EAC";
+        JobForecastEntryLoc."Job Account No." := JobForecastDetailLineVar."Job Account No.";
+        JobForecastEntryLoc."Sales Job Account No." := JobForecastDetailLineVar."Sales Job Account No.";
+        JobForecastEntryLoc."Overhead Level 1 (LCY)" := JobForecastDetailLineVar."FC Overhead Level 1 (LCY)";
+        JobForecastEntryLoc."Overhead Level 2 (LCY)" := JobForecastDetailLineVar."HISFC Overhead Level 2 (LCY)";
+        JobForecastEntryLoc."Administration Overhead (LCY)" := JobForecastDetailLineVar."FC Administration Oh. (LCY)";
+        JobForecastEntryLoc."HISSales Overhead (LCY)" := JobForecastDetailLineVar."FC Sales Overhead (LCY)";
+        JobForecastEntryLoc."Risk Overhead (LCY)" := JobForecastDetailLineVar."FC Risk Overhead (LCY)";
+        JobForecastEntryLoc."Interest Overhead (LCY)" := JobForecastDetailLineVar."FC Interest Overhead (LCY)";
+        JobForecastEntryLoc."Total Cost with Overhead (LCY)" := JobForecastDetailLineVar."FC Total Cost with Oh. (LCY)";
+        JobForecastEntryLoc.Insert(false);
     end;
 
     local procedure GetNextEntyNo(): Integer

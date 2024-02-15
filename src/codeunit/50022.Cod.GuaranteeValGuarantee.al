@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 codeunit 50022 "HISGuarantee - Val. Guarantee"
 {
     TableNo = "CDC Document Value";
@@ -7,7 +8,7 @@ codeunit 50022 "HISGuarantee - Val. Guarantee"
         Document: Record "CDC Document";
         GuaranteeMgt: Codeunit "HISGuarantee Mgt.";
     begin
-        Document.Get("Document No.");
+        Document.Get(Rec."Document No.");
 
         if Rec."Updated By User" then begin
             // Need to get Document again to prevent 'Another user has modified this record' error as CaptureMgt.UpdateFieldValue
@@ -17,4 +18,6 @@ codeunit 50022 "HISGuarantee - Val. Guarantee"
         end;
     end;
 }
+
+#pragma implicitwith restore
 

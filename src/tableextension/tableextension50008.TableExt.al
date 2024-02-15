@@ -93,24 +93,25 @@ tableextension 50008 HIStableextension50008 extends Vendor
             OptionCaption = 'Pending,Failed,Passed,Not Required,Skipped';
             OptionMembers = Pending,Failed,Passed,"Not Required",Skipped;
         }
-        field(91001; "HISSkip Sanction Check"; Boolean)
-        {
-            Caption = 'Skip Sanction Check';
+        // ToDo : Sanction Check
+        // field(91001; "HISSkip Sanction Check"; Boolean)
+        // {
+        //     Caption = 'Skip Sanction Check';
 
-            trigger OnValidate()
-            var
-                SanctionCheckMgtLoc: Codeunit "HISSanction Check Mgt.";
-            begin
-                // START KVS001.stw
-                if "HISSkip Sanction Check" <> xRec."HISSkip Sanction Check" then begin
+        //     trigger OnValidate()
+        //     var
+        //         SanctionCheckMgtLoc: Codeunit "HISSanction Check Mgt.";
+        //     begin
+        //         // START KVS001.stw
+        //         if "HISSkip Sanction Check" <> xRec."HISSkip Sanction Check" then begin
 
-                    if Rec.KVSKBAMaintenance = Rec.KVSKBAmaintenance::"maintenance completed" then
-                        fieldError(KVSKBAMaintenance);
-                    SanctionCheckMgtLoc.InitVendSanctionCheckStatus(Rec);
-                end;
-                // STOP KVS001.stw
-            end;
-        }
+        //             if Rec.KVSKBAMaintenance = Rec.KVSKBAmaintenance::"maintenance completed" then
+        //                 fieldError(KVSKBAMaintenance);
+        //             SanctionCheckMgtLoc.InitVendSanctionCheckStatus(Rec);
+        //         end;
+        //         // STOP KVS001.stw
+        //     end;
+        // }
     }
 }
 

@@ -1,3 +1,4 @@
+#pragma implicitwith disable
 page 50110 "HISaWf To-Do Cockpit"
 {
     PageType = List;
@@ -10,18 +11,18 @@ page 50110 "HISaWf To-Do Cockpit"
         {
             repeater(Group)
             {
-                field("No."; "No.") { }
-                field("Date"; Date) { }
-                field(Status; Status) { }
-                field(Description; Description) { }
-                field("Employee Code"; "Employee Code") { }
-                field(Priority; Priority) { }
-                field(Comment; Comment) { }
-                field("Contact Name"; "Contact Name") { }
-                field("Team Name"; "Team Name") { }
-                field("Employee Name"; "Employee Name") { }
-                field("Contact Company No."; "Contact Company No.") { }
-                field("Contact Company Name"; "Contact Company Name") { }
+                field("No."; Rec."No.") { }
+                field("Date"; Rec.Date) { }
+                field(Status; Rec.Status) { }
+                field(Description; Rec.Description) { }
+                field("Employee Code"; Rec."Employee Code") { }
+                field(Priority; Rec.Priority) { }
+                field(Comment; Rec.Comment) { }
+                field("Contact Name"; Rec."Contact Name") { }
+                field("Team Name"; Rec."Team Name") { }
+                field("Employee Name"; Rec."Employee Name") { }
+                field("Contact Company No."; Rec."Contact Company No.") { }
+                field("Contact Company Name"; Rec."Contact Company Name") { }
             }
         }
     }
@@ -49,8 +50,8 @@ page 50110 "HISaWf To-Do Cockpit"
                     RecRef: RecordRef;
                     ToDoNoEditingAssign: Code[20];
                 begin
-                    ToDoNoEditingAssign := "No.";
-                    if "To-do Type" = "To-do Type"::"Follow-up" then begin
+                    ToDoNoEditingAssign := Rec."No.";
+                    if Rec."To-do Type" = Rec."To-do Type"::"Follow-up" then begin
                         TodoManagement.ShowResubmissionURL2009(Rec);
                     end else begin
                         RecRef.GetTable(Rec);
@@ -73,7 +74,7 @@ page 50110 "HISaWf To-Do Cockpit"
         NextNo: Integer;
     begin
         NextNo := 0;
-        DeleteAll;
+        Rec.DeleteAll;
         if pCompName <> '' then
             Comp.SetFilter(Name, pCompName);
         if Comp.FindSet then
@@ -82,12 +83,14 @@ page 50110 "HISaWf To-Do Cockpit"
                 if lToDo.FindSet then
                     repeat
                         NextNo += 1;
-                        Init;
-                        TransferFields(lToDo);
-                        "No." := Format(NextNo);
-                        Insert;
+                        Rec.Init;
+                        Rec.TransferFields(lToDo);
+                        Rec."No." := Format(NextNo);
+                        Rec.Insert;
                     until lToDo.Next = 0;
             until Comp.Next = 0;
     end;
 }
+
+#pragma implicitwith restore
 

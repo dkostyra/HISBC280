@@ -18,7 +18,7 @@ query 50611 "HISPSP Lines Per Effort Range"
             column(Job_No; "Job No.")
             {
             }
-            column(Effort_Range_Code; "Effort Range Code")
+            column(Effort_Range_Code; "HISEffort Range Code")
             {
                 ColumnFilter = Effort_Range_Code = FILTER(<> '');
             }
@@ -35,7 +35,7 @@ query 50611 "HISPSP Lines Per Effort Range"
             {
                 Method = Sum;
             }
-            column(Sum_PSP_Total_Cost_with_Oh_LCY; "PSP Total Cost with Oh. (LCY)")
+            column(Sum_PSP_Total_Cost_with_Oh_LCY; "HISPSPTotalCost with Oh (LCY)")
             {
                 Method = Sum;
             }
@@ -43,7 +43,7 @@ query 50611 "HISPSP Lines Per Effort Range"
             {
                 Method = Sum;
             }
-            column(Sum_Usg_Total_Cost_with_Oh_LCY; "Usg. Total Cost with Oh. (LCY)")
+            column(Sum_Usg_Total_Cost_with_Oh_LCY; "HISUsgTotal Cost with Oh (LCY)")
             {
                 Method = Sum;
             }

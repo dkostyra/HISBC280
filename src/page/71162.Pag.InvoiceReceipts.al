@@ -160,7 +160,8 @@ page 71162 "HISInvoice Receipts"
                                                 PurchJnl.Run;
                                             end;
                                             if GenJnlTempl."Page ID" = 39 then begin
-                                                GenJnl.SetBatchName(Rec."Journal Batch Name");
+                                                // ToDo : Missing Function GenJnl.SetBatchName
+                                                //GenJnl.SetBatchName(Rec."Journal Batch Name");
                                                 GenJnl.Run;
                                             end;
                                         end;
@@ -203,7 +204,8 @@ page 71162 "HISInvoice Receipts"
                     trigger OnAction()
                     begin
                         InvRec.SetRange("No.", Rec."No.");
-                        REPORT.RunModal(REPORT::"Create Inv. Receipt Document", true, true, InvRec);
+                        // ToDo : Missing Object Report Create Inv. Receipt Document
+                        //REPORT.RunModal(REPORT::"Create Inv. Receipt Document", true, true, InvRec);
                         CurrPage.Update;
                     end;
                 }
@@ -296,24 +298,26 @@ page 71162 "HISInvoice Receipts"
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = false;
-                    RunObject = Report "Invoice Receipt List";
+                    // Missing Object Report  Invoice Receipt List
+                    //RunObject = Report "Invoice Receipt List";
                 }
             }
-            action("&Navigate")
-            {
-                Caption = '&Navigate';
-                Image = Navigate;
-                Promoted = true;
-                PromotedCategory = Process;
+            // ToDo : Navigate
+            // action("&Navigate")
+            // {
+            //     Caption = '&Navigate';
+            //     Image = Navigate;
+            //     Promoted = true;
+            //     PromotedCategory = Process;
 
-                trigger OnAction()
-                begin
-                    if Rec.Status = Rec.Status::"Document posted" then
-                        Navigate
-                    else
-                        Error(C_GL009);
-                end;
-            }
+            //     trigger OnAction()
+            //     begin
+            //         if Rec.Status = Rec.Status::"Document posted" then
+            //             Navigate
+            //         else
+            //             Error(C_GL009);
+            //     end;
+            // }
         }
     }
 

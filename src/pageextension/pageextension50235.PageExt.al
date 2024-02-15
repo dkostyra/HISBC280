@@ -40,7 +40,7 @@ pageextension 50235 HISpageextension50235 extends "kvspsaJob Forecast List"
                 DrillDown = false;
                 Visible = false;
             }
-            field("HISJob Person Responsible Subst."; Rec."HISJob Person Responsible Subst.")
+            field("HISJobPersonResponsibleSubst"; Rec."HISJobPersonResponsibleSubst")
             {
                 Description = 'KVS New';
             }
@@ -122,17 +122,18 @@ pageextension 50235 HISpageextension50235 extends "kvspsaJob Forecast List"
     {
         addfirst(processing)
         {
-            action(HISKVS_CreationBatch)
-            {
-                Caption = 'Create Forecast Batch';
-                Description = 'KVS New';
-                Ellipsis = true;
-                Image = CreateLinesFromJob;
-                Promoted = true;
-                PromotedCategory = New;
-                PromotedIsBig = true;
-                RunObject = Report Report500600;
-            }
+            // ToDo : Missing Report 500600
+            // action(HISKVS_CreationBatch)
+            // {
+            //     Caption = 'Create Forecast Batch';
+            //     Description = 'KVS New';
+            //     Ellipsis = true;
+            //     Image = CreateLinesFromJob;
+            //     Promoted = true;
+            //     PromotedCategory = New;
+            //     PromotedIsBig = true;
+            //     RunObject = Report Report500600;
+            // }
             action(HISKVS_DeleteBatch)
             {
                 Caption = 'Delete Open Forecasts';
@@ -141,55 +142,56 @@ pageextension 50235 HISpageextension50235 extends "kvspsaJob Forecast List"
                 Image = Delete;
                 RunObject = Report "hisDelete Job Forecasts";
             }
-            action(HIS_Release)
-            {
-                Caption = 'Release Status';
-                Description = 'HIS New';
-                Image = ReleaseDoc;
-                Promoted = true;
-                PromotedCategory = Process;
-                ShortCutKey = 'Ctrl+F9';
+            // ToDo : Release / Open Forecasts
+            // action(HIS_Release)
+            // {
+            //     Caption = 'Release Status';
+            //     Description = 'HIS New';
+            //     Image = ReleaseDoc;
+            //     Promoted = true;
+            //     PromotedCategory = Process;
+            //     ShortCutKey = 'Ctrl+F9';
 
-                trigger OnAction()
-                var
-                    JobForecastFunctionsLoc: Codeunit "kvspsaJob Forecast Functions";
-                    rFC: Record "KVSPSAJob Forecast Header";
-                begin
-                    // HIS225.DAKO++
-                    CurrPage.SetSelectionFilter(rFC);
-                    if rFC.FindSet(true) then
-                        repeat
-                            Clear(JobForecastFunctionsLoc);
-                            JobForecastFunctionsLoc.ReleaseForecast(rFC);
-                        until rFC.Next = 0;
-                    CurrPage.Update(false);
-                    // HIS225.DAKO--
-                end;
-            }
-            action(HIS_Reopen)
-            {
-                Caption = 'Reopen Status';
-                Description = 'HIS New';
-                Image = ReOpen;
-                Promoted = true;
-                PromotedCategory = Process;
+            //     trigger OnAction()
+            //     var
+            //         JobForecastFunctionsLoc: Codeunit "kvspsaJob Forecast Functions";
+            //         rFC: Record "KVSPSAJob Forecast Header";
+            //     begin
+            //         // HIS225.DAKO++
+            //         CurrPage.SetSelectionFilter(rFC);
+            //         if rFC.FindSet(true) then
+            //             repeat
+            //                 Clear(JobForecastFunctionsLoc);
+            //                 JobForecastFunctionsLoc.ReleaseForecast(rFC);
+            //             until rFC.Next = 0;
+            //         CurrPage.Update(false);
+            //         // HIS225.DAKO--
+            //     end;
+            // }
+            // action(HIS_Reopen)
+            // {
+            //     Caption = 'Reopen Status';
+            //     Description = 'HIS New';
+            //     Image = ReOpen;
+            //     Promoted = true;
+            //     PromotedCategory = Process;
 
-                trigger OnAction()
-                var
-                    JobForecastFunctionsLoc: Codeunit "kvspsaJob Forecast Functions";
-                    rFC: Record "KVSPSAJob Forecast Header";
-                begin
-                    // HIS225.DAKO++
-                    CurrPage.SetSelectionFilter(rFC);
-                    if rFC.FindSet(true) then
-                        repeat
-                            Clear(JobForecastFunctionsLoc);
-                            JobForecastFunctionsLoc.ReopenForecast(rFC);
-                        until rFC.Next = 0;
-                    CurrPage.Update(false);
-                    // HIS225.DAKO--
-                end;
-            }
+            //     trigger OnAction()
+            //     var
+            //         JobForecastFunctionsLoc: Codeunit "kvspsaJob Forecast Functions";
+            //         rFC: Record "KVSPSAJob Forecast Header";
+            //     begin
+            //         // HIS225.DAKO++
+            //         CurrPage.SetSelectionFilter(rFC);
+            //         if rFC.FindSet(true) then
+            //             repeat
+            //                 Clear(JobForecastFunctionsLoc);
+            //                 JobForecastFunctionsLoc.ReopenForecast(rFC);
+            //             until rFC.Next = 0;
+            //         CurrPage.Update(false);
+            //         // HIS225.DAKO--
+            //     end;
+            // }
         }
         addafter("Print")
         {

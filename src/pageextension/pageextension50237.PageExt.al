@@ -13,7 +13,7 @@ pageextension 50237 HISpageextension50237 extends "KVSPSAHR Cockpit Setup"
     {
         addafter("No. Series Resource")
         {
-            field("HISUse No. from Employee/Vendor"; Rec."hisUse No. from Employee/Vendor")
+            field("HISUseNofromEmployeeVendor"; Rec."HISUseNofromEmployeeVendor")
             {
                 Description = 'KVS New';
             }
