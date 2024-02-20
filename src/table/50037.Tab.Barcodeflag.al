@@ -8,6 +8,7 @@ table 50037 "HISBarcode flag"
     // 000 2021-11-26  stw                  Created for ECM Bridge
 
     Caption = 'Barcode flag';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -40,9 +41,4 @@ table 50037 "HISBarcode flag"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

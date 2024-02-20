@@ -2,7 +2,6 @@ tableextension 50289 HIStableextension50289 extends "CRK Account Relation"
 {
     fields
     {
-
         //Unsupported feature: Code Modification on ""Pay Type"(Field 30).OnLookup".
 
         //trigger OnLookup(var Text: Text): Boolean
@@ -22,7 +21,6 @@ tableextension 50289 HIStableextension50289 extends "CRK Account Relation"
         WagePostingFacade.LookupPayType("Pay Type");
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Pay Type Reverse"(Field 33).OnLookup".
 
@@ -44,8 +42,4 @@ tableextension 50289 HIStableextension50289 extends "CRK Account Relation"
         */
         //end;
     }
-
-    var
-        WagePostingFacade: Codeunit "CRK Wage Posting Facade";
 }
-

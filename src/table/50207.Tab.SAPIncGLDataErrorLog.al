@@ -8,8 +8,9 @@ table 50207 "HISSAP Inc. G/L Data Error Log"
     // 000 2021-11-11  stw     0134         Created
 
     Caption = 'SAP Incoming G/L Data Error Log';
-    DrillDownPageID = "HISSAP Inc. G/L Data Error Log";
-    LookupPageID = "HISSAP Inc. G/L Data Error Log";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISSAP Inc. G/L Data Error Log";
+    LookupPageId = "HISSAP Inc. G/L Data Error Log";
 
     fields
     {
@@ -44,9 +45,4 @@ table 50207 "HISSAP Inc. G/L Data Error Log"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

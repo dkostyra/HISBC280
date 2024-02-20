@@ -2,7 +2,6 @@ pageextension 50104 HISpageextension50104 extends "Posted Assembly Orders"
 {
     actions
     {
-
         //Unsupported feature: Code Modification on "Print(Action 20).OnAction".
 
         //trigger OnAction()
@@ -24,4 +23,3 @@ pageextension 50104 HISpageextension50104 extends "Posted Assembly Orders"
         //end;
     }
 }
-

@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50111 "HISAudit Work Package Filters"
 {
+    ApplicationArea = All;
     Caption = 'Work Package Filter';
     PageType = List;
     SourceTable = "HISAudit Work Package Filter";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -20,11 +21,6 @@ page 50111 "HISAudit Work Package Filters"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

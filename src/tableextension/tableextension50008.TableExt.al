@@ -1,7 +1,7 @@
 tableextension 50008 HIStableextension50008 extends Vendor
 {
     // #1..167
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -16,7 +16,6 @@ tableextension 50008 HIStableextension50008 extends Vendor
     // 007 HIS     2023-10-17  DAKO                 Calc Formula Field "No. of Pstd. Credit Memos Adv." corrected
     fields
     {
-
         //Unsupported feature: Property Modification (CalcFormula) on ""No. of Pstd. Credit Memos Adv."(Field 67427)".
 
         // modify("KVSKBABlockedBy")
@@ -37,8 +36,8 @@ tableextension 50008 HIStableextension50008 extends Vendor
         }
         field(50100; "HISNo. of Attributes"; Integer)
         {
-            CalcFormula = Count("HISAssigned Attribute" WHERE("Table No." = CONST(23),
-                                                            Reference = FIELD("No.")));
+            CalcFormula = count("HISAssigned Attribute" where("Table No." = const(23),
+                                                            Reference = field("No.")));
             Caption = 'No. of Attributes';
             Description = 'HIS';
             Editable = false;
@@ -51,44 +50,45 @@ tableextension 50008 HIStableextension50008 extends Vendor
             begin
                 //HIS027.dako++
                 rAssAttribute.FilterGroup := 2;
-                rAssAttribute.SetRange("Table No.", DATABASE::Vendor);
+                rAssAttribute.SetRange("Table No.", Database::Vendor);
                 rAssAttribute.FilterGroup := 0;
                 rAssAttribute.SetRange(Reference, "No.");
-                pAssAttributes.SetReference(DATABASE::Vendor, "No.", 0);
+                pAssAttributes.SetReference(Database::Vendor, "No.", 0);
                 pAssAttributes.SetTableView(rAssAttribute);
-                pAssAttributes.RunModal;
+                pAssAttributes.RunModal();
                 //HIS027.dako--
             end;
         }
         field(50110; "HISAudit Result"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Average("HISAudit Header".Rating WHERE("Audit Type" = CONST(Vendor),
-                                                               "Audit Reference" = FIELD("No."),
-                                                               "Relevant to Assessment" = CONST(true),
-                                                               Status = CONST(Released),
-                                                               Date = FIELD("Date Filter")));
+            CalcFormula = average("HISAudit Header".Rating where("Audit Type" = const(Vendor),
+                                                               "Audit Reference" = field("No."),
+                                                               "Relevant to Assessment" = const(true),
+                                                               Status = const(Released),
+                                                               Date = field("Date Filter")));
             Caption = 'Audit Result';
             Description = 'HIS';
             Editable = false;
             FieldClass = FlowField;
-
         }
         field(50111; "HISOptional Audit Result"; Decimal)
         {
-            CalcFormula = Average("HISAudit Header".Rating WHERE("Audit Type" = CONST(Vendor),
-                                                               "Audit Reference" = FIELD("No."),
-                                                               "Relevant to Assessment" = CONST(true),
-                                                               Date = FIELD("Date Filter"),
-                                                               Optional = CONST(true),
-                                                               Status = CONST(Released)));
+            CalcFormula = average("HISAudit Header".Rating where("Audit Type" = const(Vendor),
+                                                               "Audit Reference" = field("No."),
+                                                               "Relevant to Assessment" = const(true),
+                                                               Date = field("Date Filter"),
+                                                               Optional = const(true),
+                                                               Status = const(Released)));
             Caption = 'Optional Audit Result';
             Description = 'HIS';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(91000; "HISSanction Check Status"; Option)
         {
             Caption = 'Sanction Check Status';
+            DataClassification = CustomerContent;
             Editable = false;
             OptionCaption = 'Pending,Failed,Passed,Not Required,Skipped';
             OptionMembers = Pending,Failed,Passed,"Not Required",Skipped;
@@ -114,4 +114,3 @@ tableextension 50008 HIStableextension50008 extends Vendor
         // }
     }
 }
-

@@ -1,11 +1,12 @@
 table 50029 "HISAudit Sequence Setup"
 {
     Caption = 'Audit Sequence Setup';
+    DataClassification = CustomerContent;
 
     fields
     {
         //field(1; "Audit Type"; Option)
-        field(1; "Audit Type"; enum HISAuditTypes)
+        field(1; "Audit Type"; Enum HISAuditTypes)
         {
             Caption = 'Audit Type';
             // OptionCaption = ' ,Vendor,Customer,Job,Contact';
@@ -15,24 +16,24 @@ table 50029 "HISAudit Sequence Setup"
         {
             Caption = 'Audit Reference';
             NotBlank = false;
-            TableRelation = IF ("Audit Type" = CONST(Vendor)) Vendor."No."
-            ELSE
-            IF ("Audit Type" = CONST(Job)) Job."No."
-            ELSE
-            IF ("Audit Type" = CONST(Customer)) Customer."No."
-            ELSE
-            IF ("Audit Type" = CONST(Contact)) Contact."No." WHERE(Type = CONST(Company));
+            TableRelation = if ("Audit Type" = const(Vendor)) Vendor."No."
+            else
+            if ("Audit Type" = const(Job)) Job."No."
+            else
+            if ("Audit Type" = const(Customer)) Customer."No."
+            else
+            if ("Audit Type" = const(Contact)) Contact."No." where(Type = const(Company));
 
             trigger OnValidate()
             var
-                rCust: Record Customer;
-                rVend: Record Vendor;
-                rJob: Record Job;
                 rCont: Record Contact;
+                rCust: Record Customer;
+                rJob: Record Job;
+                rVend: Record Vendor;
             begin
                 if "Audit Reference" = '' then
                     "Reference Name" := ''
-                else begin
+                else
                     case "Audit Type" of
                         "Audit Type"::Customer:
                             begin
@@ -55,14 +56,13 @@ table 50029 "HISAudit Sequence Setup"
                                 "Reference Name" := rCont.Name;
                             end;
                     end; //CASE
-                end;
             end;
         }
         field(3; "Reference Name"; Text[100])
         {
             Caption = 'Reference Name';
         }
-        field(10; "Audit Period"; enum HISAuditPeriods)
+        field(10; "Audit Period"; Enum HISAuditPeriods)
         {
             Caption = 'Audit Period';
             // OptionCaption = 'Year,Month,Week,Always,Quarter,Once';
@@ -79,17 +79,15 @@ table 50029 "HISAudit Sequence Setup"
         field(20; "Starting Date"; Date)
         {
             Caption = 'Starting Date';
-            DataClassification = ToBeClassified;
         }
         field(21; "Ending Date"; Date)
         {
             Caption = 'Ending Date';
-            DataClassification = ToBeClassified;
         }
         field(40; "Audit Type Code"; Code[20])
         {
-            DataClassification = ToBeClassified;
-            TableRelation = "HISAudit Type".Code WHERE(Type = FIELD("Audit Type"));
+            Caption = 'Audit Type Code';
+            TableRelation = "HISAudit Type".Code where(Type = field("Audit Type"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -106,9 +104,4 @@ table 50029 "HISAudit Sequence Setup"
         {
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

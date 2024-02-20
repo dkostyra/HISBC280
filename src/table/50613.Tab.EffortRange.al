@@ -8,8 +8,9 @@ table 50613 "HISEffort Range"
     // 000 2021-11-11  stw     51,185       created
 
     Caption = 'Effort Range';
-    DrillDownPageID = "HISEffort Ranges";
-    LookupPageID = "HISEffort Ranges";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISEffort Ranges";
+    LookupPageId = "HISEffort Ranges";
 
     fields
     {
@@ -46,16 +47,14 @@ table 50613 "HISEffort Range"
 
     trigger OnDelete()
     var
-        PSAJobPSPLineLoc: Record "KVSPSAJobPSPLine";
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
-        PSAJobPSPLineLoc.Reset;
+        PSAJobPSPLineLoc.Reset();
         PSAJobPSPLineLoc.SetRange("HISEffort Range Code", Code);
-        if not PSAJobPSPLineLoc.IsEmpty then begin
+        if not PSAJobPSPLineLoc.IsEmpty then
             Error(C_KVS_RecordUsedErr, TableCaption, Code);
-        end;
     end;
 
     var
         C_KVS_RecordUsedErr: Label '%1 %2 is used and must not be deleted.';
 }
-

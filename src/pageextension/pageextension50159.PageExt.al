@@ -1,7 +1,7 @@
 pageextension 50159 HISpageextension50159 extends "Sales Credit Memos"
 {
     // #1..27
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -10,7 +10,7 @@ pageextension 50159 HISpageextension50159 extends "Sales Credit Memos"
     // 001 2021-11-30  stw     270          Insert new action to print Proforma Credit Memo
     actions
     {
-        addfirst(reporting)
+        addfirst(Reporting)
         {
             group(HISPrint)
             {
@@ -20,12 +20,12 @@ pageextension 50159 HISpageextension50159 extends "Sales Credit Memos"
             }
             action("HISProforma-Credit Memo")
             {
+                ApplicationArea = All;
                 Caption = 'Proforma-Credit Memo';
                 Description = 'KVSNew';
                 Image = Print;
                 Promoted = true;
                 PromotedCategory = "Report";
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -40,4 +40,3 @@ pageextension 50159 HISpageextension50159 extends "Sales Credit Memos"
         }
     }
 }
-

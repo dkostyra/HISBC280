@@ -1,7 +1,7 @@
 tableextension 50052 HIStableextension50052 extends "Sales & Receivables Setup"
 {
     // #1..146
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50052 HIStableextension50052 extends "Sales & Receivables Setup"
     //                                       50002 "Print Paym. Info on Sales Inv." (Boolean)
     //                         283          New Field: No Document Posting wo. Job No.
     //                         537          New Field "Performance Date necessary On"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -33,14 +33,14 @@ tableextension 50052 HIStableextension50052 extends "Sales & Receivables Setup"
             Description = 'KVS001.stw';
             TableRelation = "Standard Text";
         }
-        field(50001; "HISTextCodeforSalesCrMemo"; Code[20])
+        field(50001; HISTextCodeforSalesCrMemo; Code[20])
         {
             Caption = 'Text Code for Sales Cr. Memo';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "Standard Text";
         }
-        field(50002; "HISPrintPaymInfoonSalesInv"; Boolean)
+        field(50002; HISPrintPaymInfoonSalesInv; Boolean)
         {
             Caption = 'Print Payment Infotext on Sales Invoice';
             DataClassification = CustomerContent;
@@ -57,41 +57,40 @@ tableextension 50052 HIStableextension50052 extends "Sales & Receivables Setup"
         field(50005; "HISPrint Resp.-Center Addr."; Boolean)
         {
             Caption = 'Print Resp.-Center Addr.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS103.DAKO';
         }
-        field(50010; "HISNoDocumentPostingwoJobNo"; Boolean)
+        field(50010; HISNoDocumentPostingwoJobNo; Boolean)
         {
             Caption = 'No Document Posting without Job No.';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
-        field(50015; "HISAllownottoprintSalesLines"; Boolean)
+        field(50015; HISAllownottoprintSalesLines; Boolean)
         {
             Caption = 'Allow not to Print Invoice Lines';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS110.DAKO';
         }
         field(50020; "HISPrint VAT Registration No."; Option)
         {
             Caption = 'Print VAT Registration No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS165.DAKO';
             OptionCaption = 'Customer,Company,None,Both';
-            OptionMembers = Customer,Company,"None",Both;
+            OptionMembers = Customer,Company,None,Both;
         }
         field(50021; "HISAdvance Entry mandatory"; Boolean)
         {
             Caption = 'Advance Entry mandatory';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50022; "HISUse Job Commission Grp."; Boolean)
         {
             Caption = 'Use Job Commission Grp.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
     }
 }
-

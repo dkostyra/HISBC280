@@ -6,7 +6,7 @@ tableextension 50022 HIStableextension50022 extends "Item Vendor"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-06  stw     1594         New Field Vendor NAme
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,10 +15,7 @@ tableextension 50022 HIStableextension50022 extends "Item Vendor"
     // 002 HIS216  2021-02-26  DAKO    200046442    Fieldlength of "Vendor Item No." = 30
     fields
     {
-
         //Unsupported feature: Property Modification (Data type) on ""Vendor Item No."(Field 7)".
-
-
 
         //Unsupported feature: Code Modification on ""Vendor No."(Field 2).OnValidate".
 
@@ -44,7 +41,7 @@ tableextension 50022 HIStableextension50022 extends "Item Vendor"
         //end;
         field(50000; "HISVendor Name"; Text[100])
         {
-            CalcFormula = Lookup (Vendor.Name WHERE ("No." = FIELD ("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Description = 'KVS NEw';
             Editable = false;
@@ -52,4 +49,3 @@ tableextension 50022 HIStableextension50022 extends "Item Vendor"
         }
     }
 }
-

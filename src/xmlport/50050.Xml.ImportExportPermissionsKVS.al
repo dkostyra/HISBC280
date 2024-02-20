@@ -37,14 +37,8 @@ xmlport 50050 "Import/Export Permissions KVS"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
     }
 }
-

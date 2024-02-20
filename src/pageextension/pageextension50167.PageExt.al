@@ -2,7 +2,7 @@
 pageextension 50167 HISpageextension50167 extends "Released Production Orders"
 {
     // #1..6
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,12 +15,11 @@ pageextension 50167 HISpageextension50167 extends "Released Production Orders"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
-                ApplicationArea = All;
             }
         }
     }
 }
 #pragma implicitwith restore
-

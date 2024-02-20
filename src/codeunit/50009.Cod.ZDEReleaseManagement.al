@@ -9,7 +9,6 @@ codeunit 50009 "HISZDE Release Management"
     // ---------------------------------------------------------------
     // 000 2021-12-10  stw     1573         Created
 
-
     trigger OnRun()
     begin
         Error(PostingNotApprovedErr);

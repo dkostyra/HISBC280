@@ -11,8 +11,6 @@ tableextension 50290 HIStableextension50290 extends "CRK Day Table"
     //                                       - "Lodging fix rate taxed"
     fields
     {
-
-
         //Unsupported feature: Code Modification on ""Cost Hotel"(Field 4).OnValidate".
 
         //trigger OnValidate()
@@ -37,7 +35,6 @@ tableextension 50290 HIStableextension50290 extends "CRK Day Table"
         HotelandMealsHooks.CalculateBetragMW(Rec);
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Cost Breakfast"(Field 5).OnValidate".
 
@@ -64,7 +61,6 @@ tableextension 50290 HIStableextension50290 extends "CRK Day Table"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on "Currency(Field 14).OnValidate".
 
         //trigger OnValidate()
@@ -90,7 +86,6 @@ tableextension 50290 HIStableextension50290 extends "CRK Day Table"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Currency Rate"(Field 15).OnValidate".
 
         //trigger OnValidate()
@@ -108,7 +103,6 @@ tableextension 50290 HIStableextension50290 extends "CRK Day Table"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion on "OtherCosts1(Field 40)".
 
         //trigger OnValidate()
@@ -119,7 +113,6 @@ tableextension 50290 HIStableextension50290 extends "CRK Day Table"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion on "OtherCosts2(Field 41)".
 
         //trigger OnValidate()
@@ -129,7 +122,6 @@ tableextension 50290 HIStableextension50290 extends "CRK Day Table"
         HotelandMealsHooks.CalculateBetragMW(Rec);
         */
         //end;
-
 
         //Unsupported feature: Code Insertion on "OtherCosts3(Field 42)".
 
@@ -165,8 +157,4 @@ tableextension 50290 HIStableextension50290 extends "CRK Day Table"
             Editable = false;
         }
     }
-
-    var
-        HotelandMealsHooks: Codeunit "CRK Hotel and Meals Hooks";
 }
-

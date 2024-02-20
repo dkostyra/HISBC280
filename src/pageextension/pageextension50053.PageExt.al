@@ -2,7 +2,7 @@
 pageextension 50053 HISpageextension50053 extends "Posted Purchase Receipt"
 {
     // #1..47
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -16,10 +16,10 @@ pageextension 50053 HISpageextension50053 extends "Posted Purchase Receipt"
         {
             action("HISNew Audit")
             {
+                ApplicationArea = All;
                 Caption = 'New Audit';
                 Description = 'HIS New';
                 Image = Answers;
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -28,12 +28,10 @@ pageextension 50053 HISpageextension50053 extends "Posted Purchase Receipt"
                     // HIS140.DAKO++
                     HisMgt.CreateAudit(1 /*Vendor*/, Rec."Buy-from Vendor No.", 1 /*Postedn Purchase Receipt*/, Rec."No.", '');
                     // HIS140.DAKO--
-
                 end;
             }
         }
     }
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -63,13 +61,13 @@ pageextension 50053 HISpageextension50053 extends "Posted Purchase Receipt"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -79,4 +77,3 @@ pageextension 50053 HISpageextension50053 extends "Posted Purchase Receipt"
 }
 
 #pragma implicitwith restore
-

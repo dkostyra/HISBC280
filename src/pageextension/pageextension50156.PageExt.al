@@ -13,17 +13,15 @@ pageextension 50156 HISpageextension50156 extends "Item Planning FactBox"
         {
             field(HISBinContent; BinContentTxt)
             {
+                ApplicationArea = All;
                 Caption = 'Bin Content';
                 Description = 'KVS New';
-                ApplicationArea = All;
             }
         }
     }
 
     var
-        _KVS_: Boolean;
         BinContentTxt: Text;
-
 
     //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
@@ -31,9 +29,8 @@ pageextension 50156 HISpageextension50156 extends "Item Planning FactBox"
     begin
 
         // START KVS001.stw
-        BinContentTxt := GetBinContent;
+        BinContentTxt := GetBinContent();
         // STOP KVS00.stw
-
     end;
 
     local procedure _KVSF_()
@@ -42,19 +39,16 @@ pageextension 50156 HISpageextension50156 extends "Item Planning FactBox"
 
     local procedure GetBinContent(): Text
     var
-        _KVS_: Boolean;
         BinContentLoc: Record "Bin Content";
     begin
         // START KVS001.stw
-        BinContentLoc.Reset;
+        BinContentLoc.Reset();
         BinContentLoc.SetRange("Item No.", Rec."No.");
         BinContentLoc.SetFilter("Bin Code", '<>%1', '*WAGEN');
         BinContentLoc.SetAutoCalcFields(Quantity);
-        if not BinContentLoc.FindFirst then begin
+        if not BinContentLoc.FindFirst() then
             exit('');
-        end;
         exit(StrSubstNo('%1 : %2', BinContentLoc."Bin Code", BinContentLoc.Quantity));
         // STOP KVS001.stw
     end;
 }
-

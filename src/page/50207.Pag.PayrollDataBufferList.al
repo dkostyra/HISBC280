@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50207 "HISPayroll Data Buffer List"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -16,7 +17,7 @@ page 50207 "HISPayroll Data Buffer List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -37,11 +38,6 @@ page 50207 "HISPayroll Data Buffer List"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

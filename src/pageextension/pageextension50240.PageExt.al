@@ -1,9 +1,9 @@
 /*
-// ToDo : SAP Missing Page "Calendar Setup Sub" 
+// ToDo : SAP Missing Page "Calendar Setup Sub"
 pageextension 50240 HISpageextension50240 extends "Calendar Setup Sub"
 {
     // #1..11
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -22,4 +22,3 @@ pageextension 50240 HISpageextension50240 extends "Calendar Setup Sub"
     }
 }
 */
-

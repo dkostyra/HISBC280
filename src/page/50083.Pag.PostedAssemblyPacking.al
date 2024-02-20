@@ -1,19 +1,20 @@
 #pragma implicitwith disable
 page 50083 "HISPosted Assembly Packing"
 {
+    ApplicationArea = All;
     Caption = 'Posted Assembly Packing';
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = ListPart;
     SourceTable = "HISPosted Assembly Spare Part";
-    SourceTableView = SORTING("No.", Type, "Line No.")
-                      ORDER(Ascending)
-                      WHERE(Type = CONST(Coverage));
+    SourceTableView = sorting("No.", Type, "Line No.")
+                      order(ascending)
+                      where(Type = const(Coverage));
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -26,11 +27,6 @@ page 50083 "HISPosted Assembly Packing"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

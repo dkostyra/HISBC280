@@ -1,7 +1,7 @@
 tableextension 50391 HIStableextension50391 extends "OPP G/L Entry Buffer"
 {
     // #1..8
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50391 HIStableextension50391 extends "OPP G/L Entry Buffer"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("OPP G/L Entry Buffer"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("OPP G/L Entry Buffer"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50391 HIStableextension50391 extends "OPP G/L Entry Buffer"
         }
     }
 }
-

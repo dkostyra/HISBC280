@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50206 "HISSAP Inc. G/L Data Error Log"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,7 +19,7 @@ page 50206 "HISSAP Inc. G/L Data Error Log"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -29,11 +30,6 @@ page 50206 "HISSAP Inc. G/L Data Error Log"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

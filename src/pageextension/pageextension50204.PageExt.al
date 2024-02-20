@@ -2,7 +2,7 @@
 pageextension 50204 HISpageextension50204 extends "KVSPSAPSP-Line FactBox 3"
 {
     // #1..7
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,30 +15,37 @@ pageextension 50204 HISpageextension50204 extends "KVSPSAPSP-Line FactBox 3"
         {
             field("HISUsg. Overhead Level 1 (LCY)"; Rec."HISUsg. Overhead Level 1 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsg. Overhead Level 2 (LCY)"; Rec."HISUsg. Overhead Level 2 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministration Oh (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsg. Sales Overhead (LCY)"; Rec."HISUsg. Sales Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsg. Risk Overhead (LCY)"; Rec."HISUsg. Risk Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterest Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -46,4 +53,3 @@ pageextension 50204 HISpageextension50204 extends "KVSPSAPSP-Line FactBox 3"
 }
 
 #pragma implicitwith restore
-

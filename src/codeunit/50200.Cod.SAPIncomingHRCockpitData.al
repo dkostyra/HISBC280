@@ -10,7 +10,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
     //                         256          Code added for status ignored
     //                                      Error Handling optimized
     //                         1162         Post Code/City (HIS002)
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -366,7 +366,6 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
                                         FieldRefLoc := RecordRefLoc.Field(2);
                                     end;
                                 else begin
-
                                 end;
                             end;
                             FieldRefLoc.SetRange(FieldRef2Loc.Value);
@@ -623,4 +622,3 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
     end;
     */
 }
-

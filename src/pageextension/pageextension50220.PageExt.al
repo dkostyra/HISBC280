@@ -1,7 +1,7 @@
 pageextension 50220 HISpageextension50220 extends "KVSPSAPosted Job Shipment List"
 {
     // #1..19
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -16,6 +16,7 @@ pageextension 50220 HISpageextension50220 extends "KVSPSAPosted Job Shipment Lis
         {
             field("HISJob Description"; Rec."HISJob Description")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 DrillDown = false;
             }
@@ -23,11 +24,11 @@ pageextension 50220 HISpageextension50220 extends "KVSPSAPosted Job Shipment Lis
     }
     actions
     {
-
-        addafter("Print")
+        addafter(Print)
         {
             action(HISPrintShipment)
             {
+                ApplicationArea = All;
                 Caption = 'Print Shipment';
                 Description = 'KVS New';
                 Ellipsis = true;
@@ -46,6 +47,7 @@ pageextension 50220 HISpageextension50220 extends "KVSPSAPosted Job Shipment Lis
             }
             action(HISPrintFinishingMessage)
             {
+                ApplicationArea = All;
                 Caption = 'Print Finishing Message';
                 Ellipsis = true;
                 Image = Print;
@@ -62,7 +64,6 @@ pageextension 50220 HISpageextension50220 extends "KVSPSAPosted Job Shipment Lis
                 end;
             }
         }
-
     }
 
     local procedure _KVSF_()
@@ -78,9 +79,8 @@ pageextension 50220 HISpageextension50220 extends "KVSPSAPosted Job Shipment Lis
         PostedJobDocumentHeaderLoc.SetRange("No.", Rec."No.");
         PostedJobShipmentLoc.SetTableView(PostedJobDocumentHeaderLoc);
         // PostedJobShipmentLoc.SetTypeOfPrint(ReportTypePar);
-        PostedJobShipmentLoc.RunModal;
+        PostedJobShipmentLoc.RunModal();
         CurrPage.Update(false);
         // STOP KVS001.stw
     end;
 }
-

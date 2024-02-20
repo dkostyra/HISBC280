@@ -12,18 +12,14 @@ codeunit 50503 "HISSingle Instance Mgt"
 
     SingleInstance = true;
 
-    trigger OnRun()
-    begin
-    end;
-
     var
         AllowUserJobStatusBudgetChange: Boolean;
-        AllowUserJobStatusBudgetChangeOn: DateTime;
-        SkipJobChecksForAdditionCalculation: Boolean;
-        SkipJobChecksForAdditionCalculationDateTime: DateTime;
-        SkipDCRecreationPurchLines: Boolean;
-        JobNoSeries: Code[20];
         CheckAdvOnRecreateSalesLines: Boolean;
+        SkipDCRecreationPurchLines: Boolean;
+        SkipJobChecksForAdditionCalculation: Boolean;
+        JobNoSeries: Code[20];
+        AllowUserJobStatusBudgetChangeOn: DateTime;
+        SkipJobChecksForAdditionCalculationDateTime: DateTime;
 
     internal procedure SetAllowUserJobStatusBudgetChange()
     begin
@@ -39,32 +35,27 @@ codeunit 50503 "HISSingle Instance Mgt"
 
     internal procedure GetAllowUserJobStatusBudgetChange(): Boolean
     begin
-        if AllowUserJobStatusBudgetChangeOn <> 0DT then begin
-            if (CurrentDateTime - AllowUserJobStatusBudgetChangeOn) < 2000 then begin
+        if AllowUserJobStatusBudgetChangeOn <> 0DT then
+            if (CurrentDateTime - AllowUserJobStatusBudgetChangeOn) < 2000 then
                 exit(AllowUserJobStatusBudgetChange);
-            end;
-        end;
         exit(false);
     end;
 
     internal procedure SetSkipJobChecksForAdditionCalculation(SkipJobChecksForAdditionCalculationPar: Boolean)
     begin
         SkipJobChecksForAdditionCalculation := SkipJobChecksForAdditionCalculationPar;
-        if SkipJobChecksForAdditionCalculationPar then begin
-            SkipJobChecksForAdditionCalculationDateTime := CurrentDateTime;
-        end else begin
+        if SkipJobChecksForAdditionCalculationPar then
+            SkipJobChecksForAdditionCalculationDateTime := CurrentDateTime
+        else
             SkipJobChecksForAdditionCalculationDateTime := 0DT;
-        end;
     end;
 
     internal procedure GetSkipJobChecksForAdditionCalculation(): Boolean
     begin
-        if SkipJobChecksForAdditionCalculationDateTime = 0DT then begin
+        if SkipJobChecksForAdditionCalculationDateTime = 0DT then
             exit(false);
-        end;
-        if CurrentDateTime - SkipJobChecksForAdditionCalculationDateTime < 2000 then begin // Active for 2 Seconds, if an error stops batch, the user might enter invalid data
+        if CurrentDateTime - SkipJobChecksForAdditionCalculationDateTime < 2000 then  // Active for 2 Seconds, if an error stops batch, the user might enter invalid data
             exit(SkipJobChecksForAdditionCalculation);
-        end;
         exit(false);
     end;
 
@@ -102,4 +93,3 @@ codeunit 50503 "HISSingle Instance Mgt"
         // Stop kvs001.sk
     end;
 }
-

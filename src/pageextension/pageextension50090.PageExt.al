@@ -1,7 +1,7 @@
 pageextension 50090 HISpageextension50090 extends "Requisition Lines"
 {
     // #1..20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -14,16 +14,15 @@ pageextension 50090 HISpageextension50090 extends "Requisition Lines"
         {
             field("HISDirect Unit Cost"; Rec."Direct Unit Cost")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
 
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
-                Visible = false;
                 ApplicationArea = All;
+                Visible = false;
             }
         }
     }
 }
-

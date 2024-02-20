@@ -2,14 +2,14 @@
 pageextension 50229 HISpageextension50229 extends KVSPSAJobPSPLineTemplateSub
 {
     // #1..64
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-26  stw     39           Add "Outline Agreement Performance"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -22,8 +22,9 @@ pageextension 50229 HISpageextension50229 extends KVSPSAJobPSPLineTemplateSub
     {
         addafter(Description2)
         {
-            field("HISOutlineAgreementPerform"; Rec."HISOutlineAgreementPerform")
+            field(HISOutlineAgreementPerform; Rec.HISOutlineAgreementPerform)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -31,6 +32,7 @@ pageextension 50229 HISpageextension50229 extends KVSPSAJobPSPLineTemplateSub
         {
             field("HISPrint Order No. Addition"; Rec."HISPrint Order No. Addition")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -38,9 +40,11 @@ pageextension 50229 HISpageextension50229 extends KVSPSAJobPSPLineTemplateSub
         {
             field("HISSub-Project Manager"; Rec."HISSub-Project Manager")
             {
+                ApplicationArea = All;
             }
             field("HISDiffer. Budget Calculation"; Rec."HISDiffer. Budget Calculation")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -48,4 +52,3 @@ pageextension 50229 HISpageextension50229 extends KVSPSAJobPSPLineTemplateSub
 }
 
 #pragma implicitwith restore
-

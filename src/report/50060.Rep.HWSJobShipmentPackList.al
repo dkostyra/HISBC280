@@ -1,5 +1,7 @@
 report 50060 "HWS - Job Shipment Pack List"
 {
+    ApplicationArea = All;
+    Caption = 'HWS - Job Shipment Pack List';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------
@@ -41,7 +43,7 @@ report 50060 "HWS - Job Shipment Pack List"
     // 012 2015-01-26  TMI  674          Use document texts from new table "Document Text Translation"
     // 013 2015-08-19  stw  868          Delete Name4 Fields and Decrease Addr Array from 11 to 10
     // 014 2016-06-16  stw  1122         Delete Obsolete IS-Service Tier Code
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // ---------------------------------------------------------------
@@ -55,7 +57,7 @@ report 50060 "HWS - Job Shipment Pack List"
     // 005 2020-01-23  nu      932          Move TypeOfPrint from OnPreReport to OnAfterGetRecord because MultiLanguage
     // 006 2020-02-24  nu      1053         Print "Job Description"
     // 007 2020-06-09  stw     1222         HIS 001 KT 1214, Layout Changed 1211
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -1048,7 +1050,7 @@ report 50060 "HWS - Job Shipment Pack List"
             "Job Document Line"."Total Cost (LCY)" := "Job Document Line"."Unit Cost (LCY)" * "Job Document Line"."Quantity (Base)";
         end;
         // HIS079.DAKO++
- 
+
         iUnitCostLong := ROUND("Job Document Line"."Unit Cost (LCY)",0.001);
         iUnitCostShort := ROUND("Job Document Line"."Unit Cost (LCY)",0.01);
         IF iUnitCostLong - iUnitCostShort < 0.005 THEN
@@ -1056,11 +1058,10 @@ report 50060 "HWS - Job Shipment Pack List"
         ELSE
           "Job Document Line"."Unit Cost (LCY)" := ROUND("Job Document Line"."Unit Cost (LCY)",0.01,'>');
         //"Job Document Line"."Total Cost (LCY)" := ROUND("Job Document Line"."Total Cost (LCY)",0.01,'=');
- 
+
         // HIS079.DAKO--
         TotalAmount := TotalAmount + "Job Document Line"."Total Cost (LCY)";
         // stop kvs004.nu
-
     end;
 
     local procedure _HIS_()
@@ -1105,4 +1106,3 @@ report 50060 "HWS - Job Shipment Pack List"
     end;
     */
 }
-

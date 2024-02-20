@@ -1,7 +1,7 @@
 tableextension 50153 HIStableextension50153 extends KVSPSAPostPurchLJobSplitLine
 {
     // #1..20
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50153 HIStableextension50153 extends KVSPSAPostPurchLJobSplitLine
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(KVSPSAPostPurchLJobSplitLine."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAPostPurchLJobSplitLine."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50153 HIStableextension50153 extends KVSPSAPostPurchLJobSplitLine
         }
     }
 }
-

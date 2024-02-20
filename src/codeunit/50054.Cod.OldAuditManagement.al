@@ -3,7 +3,6 @@
 /*
 codeunit 50054 "HISOld Audit Management"
 {
-
     trigger OnRun()
     begin
     end;
@@ -364,7 +363,6 @@ codeunit 50054 "HISOld Audit Management"
                                                       rTempAudit);
                                 end;
                             until rPurchInv.Next = 0;
-
                     end;
                     if pAuditType.Type = pAuditType.Type::Contact then begin
                         // Job Audit Area Purchase Contact
@@ -446,7 +444,6 @@ codeunit 50054 "HISOld Audit Management"
                                     end;
                                 until rPurchInv.Next = 0;
                         end;
-
                     end;
                 end;
                 if pAuditType.Area = pAuditType.Area::Sales then begin

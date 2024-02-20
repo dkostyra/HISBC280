@@ -1,5 +1,6 @@
 page 50068 "HISQuantity Enter"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -11,7 +12,7 @@ page 50068 "HISQuantity Enter"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(InputText; InputText)
             {
@@ -25,14 +26,10 @@ page 50068 "HISQuantity Enter"
         }
     }
 
-    actions
-    {
-    }
-
     var
         QtyToCreate: Decimal;
-        InputText: Text[250];
         txtInputText: Label 'Please enter a Quantity';
+        InputText: Text[250];
 
     internal procedure SetQuantity(pQuantity: Decimal; pInputText: Text[250])
     begin
@@ -47,4 +44,3 @@ page 50068 "HISQuantity Enter"
         exit(QtyToCreate);
     end;
 }
-

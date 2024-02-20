@@ -2,7 +2,7 @@
 pageextension 50136 HISpageextension50136 extends "Inventory Posting Setup"
 {
     // #2..7
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,32 +15,30 @@ pageextension 50136 HISpageextension50136 extends "Inventory Posting Setup"
         {
             field("HISConsumption Account No."; Rec."HISConsumption Account No.")
             {
-                Visible = PostInvAdjmtAccountsVisible;
                 ApplicationArea = All;
+                Visible = PostInvAdjmtAccountsVisible;
             }
-            field("HISAccNoChangefSemifinGoods"; Rec."HISAccNoChangefSemifinGoods")
+            field(HISAccNoChangefSemifinGoods; Rec.HISAccNoChangefSemifinGoods)
             {
-                Visible = PostInvAdjmtAccountsVisible;
                 ApplicationArea = All;
+                Visible = PostInvAdjmtAccountsVisible;
             }
-            field("HISAccNoChangefFinishedGoods"; Rec."HISAccNoChangefFinishedGoods")
+            field(HISAccNoChangefFinishedGoods; Rec.HISAccNoChangefFinishedGoods)
             {
-                Visible = PostInvAdjmtAccountsVisible;
                 ApplicationArea = All;
+                Visible = PostInvAdjmtAccountsVisible;
             }
             field("HISMfg. Overhead Account No."; Rec."HISMfg. Overhead Account No.")
             {
-                Visible = PostInvAdjmtAccountsVisible;
                 ApplicationArea = All;
+                Visible = PostInvAdjmtAccountsVisible;
             }
         }
     }
 
     var
-        _KVS_: Boolean;
 
         PostInvAdjmtAccountsVisible: Boolean;
-
 
     //Unsupported feature: Code Insertion on "OnInit".
 
@@ -53,7 +51,6 @@ pageextension 50136 HISpageextension50136 extends "Inventory Posting Setup"
     // STOP KVS001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnOpenPage".
 
@@ -72,4 +69,3 @@ pageextension 50136 HISpageextension50136 extends "Inventory Posting Setup"
 }
 
 #pragma implicitwith restore
-

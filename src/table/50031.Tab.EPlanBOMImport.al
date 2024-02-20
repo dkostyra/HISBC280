@@ -1,6 +1,7 @@
 table 50031 "HISEPlan BOM Import"
 {
-
+    Caption = 'HISEPlan BOM Import';
+    DataClassification = CustomerContent;
     fields
     {
         field(1; "Entry No."; Integer)
@@ -109,7 +110,7 @@ table 50031 "HISEPlan BOM Import"
             Caption = 'Work Package Code';
         }
         //field(100; Direction; Option)
-        field(100; Direction; enum HISEplanDirections)
+        field(100; Direction; Enum HISEplanDirections)
 
         {
             Caption = 'Direction';
@@ -130,9 +131,9 @@ table 50031 "HISEPlan BOM Import"
         }
         field(152; "No. of Errors"; Integer)
         {
-            CalcFormula = Count("HISEPlan Log" WHERE(Type = CONST(Error),
-                                                   "Import Entry No." = FIELD("Entry No."),
-                                                   "BOM No." = FILTER(<> '')));
+            CalcFormula = count("HISEPlan Log" where(Type = const(Error),
+                                                   "Import Entry No." = field("Entry No."),
+                                                   "BOM No." = filter(<> '')));
             Caption = 'No. of Errors';
             Editable = false;
             FieldClass = FlowField;
@@ -141,13 +142,14 @@ table 50031 "HISEPlan BOM Import"
         {
             Caption = 'Ignore Error';
         }
-        field(154; "PSP RecordID"; RecordID)
+        field(154; "PSP RecordID"; RecordId)
         {
+            Caption = 'PSP RecordID';
         }
         field(155; "No. of Check Entries"; Integer)
         {
-            CalcFormula = Count("HISEPlan Log" WHERE("Import Entry No." = FIELD("Entry No."),
-                                                   "BOM No." = FILTER(<> '')));
+            CalcFormula = count("HISEPlan Log" where("Import Entry No." = field("Entry No."),
+                                                   "BOM No." = filter(<> '')));
             Caption = 'No. of Check Entries';
             Editable = false;
             FieldClass = FlowField;
@@ -159,11 +161,9 @@ table 50031 "HISEPlan BOM Import"
         field(5402; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD(ErpNumber));
+            TableRelation = "Item Variant".Code where("Item No." = field(ErpNumber));
 
             trigger OnValidate()
-            var
-                ItemVariantLoc: Record "Item Variant";
             begin
                 ePlanMgt.CheckBOMforLine(Rec);
             end;
@@ -192,7 +192,7 @@ table 50031 "HISEPlan BOM Import"
         {
             Caption = 'Ship-to Vendor Address';
             Description = 'HIS135.DAKO';
-            TableRelation = "Order Address".Code WHERE("Vendor No." = FIELD("Ship-to Vendor No."));
+            TableRelation = "Order Address".Code where("Vendor No." = field("Ship-to Vendor No."));
 
             trigger OnValidate()
             begin
@@ -224,7 +224,7 @@ table 50031 "HISEPlan BOM Import"
         {
             Caption = 'Ship-to Customer Address';
             Description = 'HIS135.DAKO';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Ship-to Customer No."));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("Ship-to Customer No."));
 
             trigger OnValidate()
             begin
@@ -299,9 +299,9 @@ table 50031 "HISEPlan BOM Import"
         }
         field(50022; "Last Error"; Text[250])
         {
-            CalcFormula = Max("HISEPlan Log".Description WHERE("Import Entry No." = FIELD("Entry No."),
-                                                             Type = CONST(Error),
-                                                             "BOM No." = FILTER(<> '')));
+            CalcFormula = max("HISEPlan Log".Description where("Import Entry No." = field("Entry No."),
+                                                             Type = const(Error),
+                                                             "BOM No." = filter(<> '')));
             Caption = 'Last Error';
             Editable = false;
             FieldClass = FlowField;
@@ -316,14 +316,10 @@ table 50031 "HISEPlan BOM Import"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnInsert()
     begin
         // HIS336.DAKO++
-        JobSetup.Get;
+        JobSetup.Get();
         if JobSetup."HISDefault Ship-to Job Address" then
             Validate("Ship-to Job Address", true);
         if JobSetup."HISDefault Vendor Job Budget" <> '' then begin
@@ -336,8 +332,7 @@ table 50031 "HISEPlan BOM Import"
     end;
 
     var
-        ErrTakeOverQty: Label '%1 must not be negative.';
         JobSetup: Record "Jobs Setup";
         ePlanMgt: Codeunit "HISEPlan Mgt";
+        ErrTakeOverQty: Label '%1 must not be negative.';
 }
-

@@ -1,19 +1,6 @@
 codeunit 50074 "HISExt. Release Sales Document"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS110  2020-08-13  DAKO    KT1281       Check SalesLine Printing
-    // 002 HIS126  2020-10-13  DAKO    KT1296       Check Customer Reference
-
-
-    trigger OnRun()
-    begin
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, 414, 'OnBeforeCheckCustomerCreated', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnBeforeCheckCustomerCreated', '', false, false)]
     local procedure CheckCustomerReferenceBeforeCheckCustomerCreated(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         HISManagementLoc: Codeunit "HIS Management";
@@ -23,7 +10,7 @@ codeunit 50074 "HISExt. Release Sales Document"
         // HIS126.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 414, 'OnCodeOnAfterCheck', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnCodeOnAfterCheck', '', false, false)]
     local procedure CheckSalesLinePrintingCodeOnAfterCheck(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var LinesWereModified: Boolean)
     var
         HISManagementLoc: Codeunit "HIS Management";
@@ -33,7 +20,7 @@ codeunit 50074 "HISExt. Release Sales Document"
         // HIS110.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 414, 'OnBeforeReleaseSalesDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnBeforeReleaseSalesDoc', '', false, false)]
     internal procedure CheckSalesAmountwithPSP(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         HISManagementLoc: Codeunit "HIS Management";
@@ -43,4 +30,3 @@ codeunit 50074 "HISExt. Release Sales Document"
         // HIS.DAKO--
     end;
 }
-

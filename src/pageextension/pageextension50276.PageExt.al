@@ -6,8 +6,8 @@ pageextension 50276 HISpageextension50276 extends KVSKBAValidCommisionRates
         {
             field("HISJob Commission"; Rec."HISJob Commission")
             {
+                ApplicationArea = All;
             }
         }
     }
 }
-

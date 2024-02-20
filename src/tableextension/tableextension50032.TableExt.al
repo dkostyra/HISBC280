@@ -1,15 +1,15 @@
 tableextension 50032 HIStableextension50032 extends "Purch. Inv. Line"
 {
     // #1..148
-    // 
-    // 
+    //
+    //
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // ---------------------------------------------------------------
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-05  stw     195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -21,7 +21,6 @@ tableextension 50032 HIStableextension50032 extends "Purch. Inv. Line"
     {
         modify("Vendor Item No.")
         {
-
             //Unsupported feature: Property Modification (Data type) on ""Vendor Item No."(Field 70)".
 
             Description = 'HIS: Length increased';
@@ -38,7 +37,7 @@ tableextension 50032 HIStableextension50032 extends "Purch. Inv. Line"
         }
         field(50021; "HISGuarantee Statement Status"; Option)
         {
-            CalcFormula = Lookup("HISGuarantee Statement".Status WHERE("No." = FIELD("HISGuarantee Statement No.")));
+            CalcFormula = lookup("HISGuarantee Statement".Status where("No." = field("HISGuarantee Statement No.")));
             Caption = 'Guarantee Statement Status';
             Description = 'HIS317.DAKO';
             Editable = false;
@@ -48,7 +47,7 @@ tableextension 50032 HIStableextension50032 extends "Purch. Inv. Line"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Purch. Inv. Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("Purch. Inv. Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -56,4 +55,3 @@ tableextension 50032 HIStableextension50032 extends "Purch. Inv. Line"
         }
     }
 }
-

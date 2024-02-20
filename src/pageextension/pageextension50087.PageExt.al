@@ -2,7 +2,7 @@
 pageextension 50087 HISpageextension50087 extends "Inventory Setup"
 {
     // #1..11
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -11,7 +11,7 @@ pageextension 50087 HISpageextension50087 extends "Inventory Setup"
     // 001 HIS066  2020-04-02  DAKO    100052905    New Fields "Update Shelf No.", "Location Filter Shelf No. Upd."
     // 002 HIS088  2020-06-15  DAKO    100056093    New Field "Auto-create Item Barcode"
     // 003 HIS     2022-10-13  DAKO                 New Field "Calculate No.2"
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -22,28 +22,28 @@ pageextension 50087 HISpageextension50087 extends "Inventory Setup"
     {
         addafter("Expected Cost Posting to G/L")
         {
-            field("HISPostInvAdjmtwithChanges"; Rec."HISPostInvAdjmtwithChanges")
+            field(HISPostInvAdjmtwithChanges; Rec.HISPostInvAdjmtwithChanges)
             {
-                Description = 'KVS New';
                 ApplicationArea = All;
+                Description = 'KVS New';
             }
         }
         addafter("Location Mandatory")
         {
             field("HISUpdate Shelf No."; Rec."HISUpdate Shelf No.")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
-            field("HISLocationFilterShelfUpdate"; Rec."HISLocationFilterShelfUpdate")
+            field(HISLocationFilterShelfUpdate; Rec.HISLocationFilterShelfUpdate)
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
             field("HISAuto-create Item Barcode"; Rec."HISAuto-create Item Barcode")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
         addafter("Posted Phys. Invt. Order Nos.")
@@ -57,4 +57,3 @@ pageextension 50087 HISpageextension50087 extends "Inventory Setup"
 }
 
 #pragma implicitwith restore
-

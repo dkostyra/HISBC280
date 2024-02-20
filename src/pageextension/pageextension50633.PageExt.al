@@ -2,7 +2,7 @@
 pageextension 50633 HISpageextension50633 extends "OPP Ext. G/L Account"
 {
     // #1..8
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,6 +15,7 @@ pageextension 50633 HISpageextension50633 extends "OPP Ext. G/L Account"
         {
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
@@ -23,4 +24,3 @@ pageextension 50633 HISpageextension50633 extends "OPP Ext. G/L Account"
 }
 
 #pragma implicitwith restore
-

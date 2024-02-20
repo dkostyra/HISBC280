@@ -50,7 +50,7 @@ xmlport 50007 "Excel Mapping Definition ImEx"
                 fieldelement(ImpRefColumnNo; "Excel Mapping Header"."Import Reference Column No.") { }
                 tableelement("Excel Mapping"; "HISExcel Mapping")
                 {
-                    LinkFields = "Report No." = FIELD("Nr.");
+                    LinkFields = "Report No." = field("Nr.");
                     LinkTable = "Excel Mapping Header";
                     XmlName = 'ExMapLine';
                     fieldelement(ReportNo; "Excel Mapping"."Report No.")
@@ -91,7 +91,7 @@ xmlport 50007 "Excel Mapping Definition ImEx"
                     }
                     fieldelement(SourceFieldNo; "Excel Mapping"."Source Field No.")
                     {
-                        FieldValidate = no;
+                        FieldValidate = No;
                     }
                     fieldelement(DestTableNo; "Excel Mapping"."Destination Table No.")
                     {
@@ -163,14 +163,8 @@ xmlport 50007 "Excel Mapping Definition ImEx"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
     }
 }
-

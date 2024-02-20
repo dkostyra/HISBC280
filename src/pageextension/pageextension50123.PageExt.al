@@ -2,7 +2,7 @@
 pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
 {
     // #1..26
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -11,7 +11,7 @@ pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
     // 001 2021-12-02  stw     66           New Field added
     //                                      - Description 2
     //                                      - Global Dimension Code 1/2
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -24,21 +24,21 @@ pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
-                Description = 'KVS New';
                 ApplicationArea = All;
+                Description = 'KVS New';
             }
         }
         addafter("Last Date Modified")
         {
             field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
             {
-                Description = 'KVS New';
                 ApplicationArea = All;
+                Description = 'KVS New';
             }
             field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
-                Description = 'KVS New';
                 ApplicationArea = All;
+                Description = 'KVS New';
                 Visible = false;
             }
         }
@@ -49,9 +49,9 @@ pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
         {
             action("HISEquipment Card")
             {
+                ApplicationArea = All;
                 Caption = 'Equipment Card';
                 Description = 'HIS New';
-                ApplicationArea = All;
                 Image = MaintenanceRegistrations;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -66,12 +66,12 @@ pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
                     // HIS215.DAKO++
                     rEq.SetRange(Type, rEq.Type::Equipment);
                     rEq.SetRange("No.", Rec."No.");
-                    if not rEq.FindFirst then begin
+                    if not rEq.FindFirst() then begin
                         if Confirm(txtConfEqNew, true, rEq.Type::Equipment, Rec."No.") then
                             rEq.InsertFromFixedAsset(Rec);
                     end else begin
                         fEq.SetTableView(rEq);
-                        fEq.RunModal;
+                        fEq.RunModal();
                     end;
                     // HIS215.DAKO--
                 end;
@@ -81,4 +81,3 @@ pageextension 50123 HISpageextension50123 extends "Fixed Asset Card"
 }
 
 #pragma implicitwith restore
-

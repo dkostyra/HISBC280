@@ -1,13 +1,13 @@
 page 50011 HISAttributes
 {
-
+    ApplicationArea = All;
     Caption = 'Attributes';
     PageType = List;
     SourceTable = HISAttribute;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -17,9 +17,4 @@ page 50011 HISAttributes
             }
         }
     }
-
-    actions
-    {
-    }
 }
-

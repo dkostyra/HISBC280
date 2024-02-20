@@ -13,11 +13,11 @@ pageextension 50205 HISpageextension50205 extends "KVSPSAJob FactBox"
         {
             field("HISPurch. Liability w. OH.L1(LCY)"; Rec."HISPurchLiability w OH.L1(LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
     }
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -51,7 +51,6 @@ pageextension 50205 HISpageextension50205 extends "KVSPSAJob FactBox"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "UpdateSums(PROCEDURE 5025852)".
 
     //procedure UpdateSums();
@@ -74,4 +73,3 @@ pageextension 50205 HISpageextension50205 extends "KVSPSAJob FactBox"
     */
     //end;
 }
-

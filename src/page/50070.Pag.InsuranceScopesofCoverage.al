@@ -1,12 +1,13 @@
 #pragma implicitwith disable
 page 50070 "Insurance Scopes of Coverage"
 {
+    ApplicationArea = All;
+    Caption = 'Insurance Scopes of Coverage';
     PageType = List;
     SourceTable = "HISInsurance Scope of Coverage";
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -16,11 +17,6 @@ page 50070 "Insurance Scopes of Coverage"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

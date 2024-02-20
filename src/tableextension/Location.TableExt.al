@@ -1,7 +1,7 @@
 tableextension 50003 HISLocation extends Location
 {
     // #1..40
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -26,7 +26,7 @@ tableextension 50003 HISLocation extends Location
         }
         field(50001; "HISResponsible Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISResponsible No.")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISResponsible No.")));
             Caption = 'Responsible Name';
             Editable = false;
             FieldClass = FlowField;
@@ -46,17 +46,16 @@ tableextension 50003 HISLocation extends Location
                 Equipment.SetRange("Location Code", Rec.Code);
                 Equipment.SetRange(Responsible, xRec."HISWhse. Clerk No.");
                 Equipment.SetRange(Status, Equipment.Status::ready);
-                if Equipment.FindSet(true) then begin
+                if Equipment.FindSet(true) then
                     repeat
                         Equipment.Validate("Location Code", Rec.Code);
-                        Equipment.Modify;
-                    until Equipment.Next = 0;
-                end;
+                        Equipment.Modify();
+                    until Equipment.Next() = 0;
             end;
         }
         field(50003; "HISWhse. Clerk Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISWhse. Clerk No.")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISWhse. Clerk No.")));
             Caption = 'Warehouse Clerk Name';
             Editable = false;
             FieldClass = FlowField;
@@ -64,8 +63,6 @@ tableextension 50003 HISLocation extends Location
     }
 
     //Unsupported feature: Variable Insertion (Variable: lBin) (VariableCollection) on "WMSCheckWarehouse(PROCEDURE 7300)".
-
-
 
     //Unsupported feature: Code Modification on "WMSCheckWarehouse(PROCEDURE 7300)".
 
@@ -99,8 +96,6 @@ tableextension 50003 HISLocation extends Location
     //end;
 
     //Unsupported feature: Variable Insertion (Variable: lText000) (VariableCollection) on "GetRequirementText(PROCEDURE 6)".
-
-
 
     //Unsupported feature: Code Modification on "GetRequirementText(PROCEDURE 6)".
 
@@ -139,8 +134,5 @@ tableextension 50003 HISLocation extends Location
 
     //Unsupported feature: Deletion (VariableCollection) on "WMSCheckWarehouse(PROCEDURE 7300).Bin(Variable 1006)".
 
-
     //Unsupported feature: Deletion (VariableCollection) on "GetRequirementText(PROCEDURE 6).Text000(Variable 1002)".
-
 }
-

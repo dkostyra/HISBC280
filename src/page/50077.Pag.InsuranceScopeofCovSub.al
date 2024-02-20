@@ -1,15 +1,16 @@
 #pragma implicitwith disable
 page 50077 "HISInsurance Scope of Cov. Sub"
 {
+    ApplicationArea = All;
     AutoSplitKey = true;
     Caption = 'Insurance Scope of Cov. Sub';
     PageType = ListPart;
     SourceTable = "HISInsurance Scope of Coverage";
-    SourceTableView = SORTING(Code, "Line No.");
+    SourceTableView = sorting(Code, "Line No.");
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -18,11 +19,6 @@ page 50077 "HISInsurance Scope of Cov. Sub"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

@@ -11,6 +11,7 @@ table 50202 "SAP Payroll Data Exp. Buffer"
     //                                       - "Comment"
 
     Caption = 'SAP Pmt. Relevant Exp. Buffer';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -83,9 +84,4 @@ table 50202 "SAP Payroll Data Exp. Buffer"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

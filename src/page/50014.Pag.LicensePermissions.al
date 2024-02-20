@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50014 "HISLicense Permissions"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,7 +16,7 @@ page 50014 "HISLicense Permissions"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -30,11 +31,6 @@ page 50014 "HISLicense Permissions"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

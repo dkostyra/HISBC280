@@ -1,7 +1,7 @@
-tableextension 50218 HIStableextension50218 extends "kvspsaResource-Job Planning"
+tableextension 50218 HIStableextension50218 extends "KVSPSAResource-Job Planning"
 {
     // #1..31
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50218 HIStableextension50218 extends "kvspsaResource-Job Planning
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("kvspsaResource-Job Planning"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAResource-Job Planning"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50218 HIStableextension50218 extends "kvspsaResource-Job Planning
         }
     }
 }
-

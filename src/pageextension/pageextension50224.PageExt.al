@@ -2,7 +2,7 @@
 pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
 {
     // #1..54
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
     //                         54           Add New Fields for Additions
     //                         61           New Action "Split Lines by Amount"
     //                         1045         Insert field "Qty. in unp. Job Shipment (B)", "Qty. in post. Job Shipment (B)"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -37,32 +37,39 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
         {
             field("HISSupplement Number"; Rec."HISSupplement Number")
             {
+                ApplicationArea = All;
             }
         }
         addafter(CustomerDiscGroup)
         {
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISShip-to Job Address"; Rec."HISShip-to Job Address")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISShip-to Vendor Address"; Rec."HISShip-to Vendor Address")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISShip-to Customer No."; Rec."HISShip-to Customer No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISShip-to Customer Address"; Rec."HISShip-to Customer Address")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -70,15 +77,18 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
         {
             field("HISPurchase By Vendor Name"; Rec."HISPurchase By Vendor Name")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 DrillDown = false;
             }
             field("HISVendor Item No."; Rec."HISVendor Item No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISExpected Rcpt. Date"; Rec."HISExpected Rcpt. Date")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -86,15 +96,18 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
         {
             field("HISPurch. Order No."; Rec."HISPurch. Order No.")
             {
+                ApplicationArea = All;
             }
 
             field("HISPromised Delivery Date"; Rec."HISPromised Delivery Date")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
             field("HISDate Shipped"; Rec."HISDate Shipped")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
@@ -103,35 +116,43 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
         {
             field("HISBudget Calculation"; Rec."HISBudget Calculation")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
             field("HISBudget Overhead Level 1 (LCY)"; Rec."HISBudgetOverheadLevel 1 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Overhead Level 2 (LCY)"; Rec."HISBudgetOverheadLevel 2 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Administr. Oh. (LCY)"; Rec."HISBudget Administr. Oh. (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Sales Overhead (LCY)"; Rec."HISBudget Sales Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Risk Overhead (LCY)"; Rec."HISBudget Risk Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Interest Overhead (LCY)"; Rec."HISBudgetInterestOverhead(LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Total Cost w. Oh. (LCY)"; Rec."HISBudgetTotalCost w Oh (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -139,30 +160,37 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
         {
             field("HISUsg. Overhead Level 1 (LCY)"; Rec."HISUsg. Overhead Level 1 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsg. Overhead Level 2 (LCY)"; Rec."HISUsg. Overhead Level 2 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministration Oh (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsg. Sales Overhead (LCY)"; Rec."HISUsg. Sales Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsg. Risk Overhead (LCY)"; Rec."HISUsg. Risk Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterest Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -170,14 +198,17 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
         {
             field("HISCalc. Unit Cost"; Rec."HISCalc. Unit Cost")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISCalc. Quantity"; Rec."HISCalc. Quantity")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISCalc. Cost Amount"; Rec."HISCalc. Cost Amount")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -185,21 +216,25 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
         {
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
             field("HISQty. in unp. Job Shipment (B)"; Rec."Qty. in unp. Job Shipment (B)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
             field("HISQty. in post. Job Shipment (B)"; Rec."Qty. in post. Job Shipment (B)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
             }
@@ -211,6 +246,7 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
         {
             action(HISKVSSplitLines)
             {
+                ApplicationArea = All;
                 Caption = 'Split Line by Direct Unit Cost';
                 Description = 'KVS New';
                 Image = Splitlines;
@@ -228,7 +264,6 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
         }
     }
 
-
     //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
     //trigger OnAfterGetRecord()
@@ -241,4 +276,3 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
 }
 
 #pragma implicitwith restore
-

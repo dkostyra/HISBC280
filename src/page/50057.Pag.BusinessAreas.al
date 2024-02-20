@@ -1,12 +1,13 @@
 page 50057 "HISBusiness Areas"
 {
+    ApplicationArea = All;
     Caption = 'Business Areas';
     PageType = List;
     SourceTable = "HISBusiness Area";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -15,9 +16,4 @@ page 50057 "HISBusiness Areas"
             }
         }
     }
-
-    actions
-    {
-    }
 }
-

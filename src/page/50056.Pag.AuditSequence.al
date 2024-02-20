@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50056 "HISAudit Sequence"
 {
+    ApplicationArea = All;
     Caption = 'Audit Sequence Setup';
     PageType = List;
     SourceTable = "HISAudit Sequence Setup";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -31,10 +32,6 @@ page 50056 "HISAudit Sequence"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
         Rec."No. of Audits in Period" := 1;
@@ -42,4 +39,3 @@ page 50056 "HISAudit Sequence"
 }
 
 #pragma implicitwith restore
-

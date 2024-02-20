@@ -11,7 +11,7 @@ tableextension 50102 HIStableextension50102 extends "Pstd. Phys. Invt. Record Hd
         field(50002; "HISResponsible Resource No."; Code[20])
         {
             Caption = 'Responsible Resource No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS';
             Editable = false;
             TableRelation = Resource."No.";
@@ -23,7 +23,7 @@ tableextension 50102 HIStableextension50102 extends "Pstd. Phys. Invt. Record Hd
         }
         field(50003; "HISResponsible Resource Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISResponsible Resource No.")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISResponsible Resource No.")));
             Caption = 'Responsible Name';
             Description = 'HIS';
             Editable = false;
@@ -32,7 +32,7 @@ tableextension 50102 HIStableextension50102 extends "Pstd. Phys. Invt. Record Hd
         field(50004; "HISRecording Resource No."; Code[20])
         {
             Caption = 'Recording Resource No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS';
             Editable = false;
             TableRelation = Resource."No.";
@@ -44,7 +44,7 @@ tableextension 50102 HIStableextension50102 extends "Pstd. Phys. Invt. Record Hd
         }
         field(50005; "HISRecording Resource Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISRecording Resource No.")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISRecording Resource No.")));
             Caption = 'Recording Resource Name';
             Description = 'HIS';
             Editable = false;
@@ -52,4 +52,3 @@ tableextension 50102 HIStableextension50102 extends "Pstd. Phys. Invt. Record Hd
         }
     }
 }
-

@@ -26,4 +26,3 @@ tableextension 50405 HIStableextension50405 extends "CDC Purch. Doc. Match"
     //     }
     // }
 }
-

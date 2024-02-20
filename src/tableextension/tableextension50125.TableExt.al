@@ -1,7 +1,7 @@
-tableextension 50125 HIStableextension50125 extends "KVSPSAJobTimeLedgerEntry"
+tableextension 50125 HIStableextension50125 extends KVSPSAJobTimeLedgerEntry
 {
     // #1..129
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50125 HIStableextension50125 extends "KVSPSAJobTimeLedgerEntry"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAJobTimeLedgerEntry"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAJobTimeLedgerEntry."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50125 HIStableextension50125 extends "KVSPSAJobTimeLedgerEntry"
         }
     }
 }
-

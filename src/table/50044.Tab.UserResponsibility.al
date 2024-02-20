@@ -1,6 +1,7 @@
 table 50044 "HISUser Responsibility"
 {
     Caption = 'User Responsibility';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -20,7 +21,7 @@ table 50044 "HISUser Responsibility"
         }
         field(3; "Responsibility Center Name"; Text[100])
         {
-            CalcFormula = Lookup("Responsibility Center".Name WHERE(Code = FIELD("Responsibility Center")));
+            CalcFormula = lookup("Responsibility Center".Name where(Code = field("Responsibility Center")));
             Caption = 'Responsibility Center Name';
             Editable = false;
             FieldClass = FlowField;
@@ -34,9 +35,4 @@ table 50044 "HISUser Responsibility"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

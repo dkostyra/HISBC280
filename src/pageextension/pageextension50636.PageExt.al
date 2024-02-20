@@ -22,14 +22,17 @@ pageextension 50636 HISpageextension50636 extends "CDC Document Capture Setup"
                 Description = 'KVS New';
                 field("HISMulti-Line Recognition Mode"; Rec."HISMulti-Line Recognition Mode")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISFieldmapping Guar. Cust."; Rec."HISFieldmapping Guar. Cust.")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS';
                 }
                 field("HISFieldmapping Guar. Vend."; Rec."HISFieldmapping Guar. Vend.")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS';
                 }
             }
@@ -59,4 +62,3 @@ pageextension 50636 HISpageextension50636 extends "CDC Document Capture Setup"
 }
 
 #pragma implicitwith restore
-

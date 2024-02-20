@@ -6,11 +6,10 @@ pageextension 50114 HISpageextension50114 extends "Contact Profile Answers"
         {
             field("HISAudit mandatory"; Rec."HISAudit mandatory")
             {
+                ApplicationArea = All;
                 Editable = false;
                 Visible = false;
-                ApplicationArea = All;
             }
         }
     }
 }
-

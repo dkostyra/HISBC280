@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50610 "HISJob Reporting Setup"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50610 "HISJob Reporting Setup"
     //                         747          Deleted Job Evaluation Value Fields
     //                         785          New fields for alternative Layout
     //                         1350         Show Fields Internal Accounting Debit/Credit
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -32,7 +33,7 @@ page 50610 "HISJob Reporting Setup"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -40,7 +41,7 @@ page 50610 "HISJob Reporting Setup"
                 field("Reporting Type"; Rec."Reporting Type") { }
                 field("Order Value (LCY) f. Ext."; Rec."Order Value (LCY) f. Ext.")
                 {
-                    Editable = Rec."Reporting Type" = Rec."Reporting Type"::"by amount";
+                    Editable = Rec."Reporting Type" = Rec."Reporting Type"::"By Amount";
                 }
             }
             group("Job Account Schedule")
@@ -77,7 +78,7 @@ page 50610 "HISJob Reporting Setup"
                 field("Internal Accounting Credit"; Rec."Internal Accounting Credit") { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50008; Links)
             {
@@ -90,19 +91,14 @@ page 50610 "HISJob Reporting Setup"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnOpenPage()
     begin
-        Rec.Reset;
-        if not Rec.Get then begin
-            Rec.Init;
-            Rec.Insert;
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
     end;
 }
 
 #pragma implicitwith restore
-

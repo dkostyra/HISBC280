@@ -1,14 +1,14 @@
 tableextension 50201 HIStableextension50201 extends "KVSPSAPost. ZDE-Header"
 {
     // #1..31
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-15  stw     195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSTECHNIK GmbH
     // ---------------------------------------------------------------
@@ -19,7 +19,7 @@ tableextension 50201 HIStableextension50201 extends "KVSPSAPost. ZDE-Header"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAPost. ZDE-Header"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAPost. ZDE-Header"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -29,10 +29,7 @@ tableextension 50201 HIStableextension50201 extends "KVSPSAPost. ZDE-Header"
 
     //Unsupported feature: Variable Insertion (Variable: _KVSV_) (VariableCollection) on "SetCardFilter(PROCEDURE 5025866)".
 
-
     //Unsupported feature: Variable Insertion (Variable: UserSetupLoc) (VariableCollection) on "SetCardFilter(PROCEDURE 5025866)".
-
-
 
     //Unsupported feature: Code Modification on "SetCardFilter(PROCEDURE 5025866)".
 
@@ -70,4 +67,3 @@ tableextension 50201 HIStableextension50201 extends "KVSPSAPost. ZDE-Header"
     */
     //end;
 }
-

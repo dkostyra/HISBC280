@@ -1,7 +1,7 @@
 tableextension 50005 HIStableextension50005 extends "G/L Entry"
 {
     // #1..44
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -19,7 +19,7 @@ tableextension 50005 HIStableextension50005 extends "G/L Entry"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("G/L Entry"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("G/L Entry"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw (for EasySec)';
             Editable = false;
@@ -27,4 +27,3 @@ tableextension 50005 HIStableextension50005 extends "G/L Entry"
         }
     }
 }
-

@@ -1,12 +1,13 @@
 #pragma implicitwith disable
 page 50050 "HISEPlan Item Im-/Export"
 {
+    ApplicationArea = All;
+    Caption = 'HISEPlan Item Im-/Export';
     PageType = List;
     SourceTable = "HISEPlan Item Im-/Export";
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -16,18 +17,16 @@ page 50050 "HISEPlan Item Im-/Export"
                 }
                 field("EPlan No."; Rec."EPlan No.")
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.") { }
@@ -35,10 +34,9 @@ page 50050 "HISEPlan Item Im-/Export"
                 field("Vendor Short"; Rec."Vendor Short") { }
                 field(Vendor; Rec.Vendor)
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("EPlan Description"; Rec."EPlan Description") { }
@@ -48,10 +46,9 @@ page 50050 "HISEPlan Item Im-/Export"
                 field("Spare Part"; Rec."Spare Part") { }
                 field("Unit of Measure"; Rec."Unit of Measure")
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field(Blocked; Rec.Blocked) { }
@@ -65,7 +62,7 @@ page 50050 "HISEPlan Item Im-/Export"
 
     actions
     {
-        area(creation)
+        area(Creation)
         {
             action("Import EPlan Items")
             {
@@ -94,7 +91,7 @@ page 50050 "HISEPlan Item Im-/Export"
 
                 trigger OnAction()
                 begin
-                    EplanMgt.CheckItems;
+                    EplanMgt.CheckItems();
                 end;
             }
             action("Create Eplan Items")
@@ -107,7 +104,7 @@ page 50050 "HISEPlan Item Im-/Export"
 
                 trigger OnAction()
                 begin
-                    EplanMgt.CreateItems;
+                    EplanMgt.CreateItems();
                 end;
             }
             action("Export all EPlan Items")
@@ -119,8 +116,6 @@ page 50050 "HISEPlan Item Im-/Export"
                 PromotedIsBig = true;
 
                 trigger OnAction()
-                var
-                    tFilename: Text[250];
                 begin
                     //tFilename := FileMgt.SaveFileDialog('Save Eplan Item File','','xml Files (*.xml)|*.xml');
                     EplanMgt.CreateEplanItemXMLFile('');
@@ -162,9 +157,9 @@ page 50050 "HISEPlan Item Im-/Export"
                 Image = Log;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Category4;
-                RunObject = Page "HISEPlan Log Entries";
-                RunPageView = SORTING("Entry No.")
-                              ORDER(Ascending);
+                RunObject = page "HISEPlan Log Entries";
+                RunPageView = sorting("Entry No.")
+                              order(ascending);
             }
             action("Eplan Field Mapping")
             {
@@ -182,7 +177,7 @@ page 50050 "HISEPlan Item Im-/Export"
                     rMap.SetRange(Type, rMap.Type::Item);
                     pMap.Set(0);
                     pMap.SetTableView(rMap);
-                    pMap.RunModal;
+                    pMap.RunModal();
                 end;
             }
         }
@@ -190,8 +185,6 @@ page 50050 "HISEPlan Item Im-/Export"
 
     var
         EplanMgt: Codeunit "HISEPlan Mgt";
-        FileMgt: Codeunit "File Management";
 }
 
 #pragma implicitwith restore
-

@@ -2,10 +2,6 @@ codeunit 50029 "HISPurchase Order SI"
 {
     SingleInstance = true;
 
-    trigger OnRun()
-    begin
-    end;
-
     var
         goDescrDecision: Option " ","Keep Description","Overwrite Description";
 
@@ -19,4 +15,3 @@ codeunit 50029 "HISPurchase Order SI"
         exit(goDescrDecision);
     end;
 }
-

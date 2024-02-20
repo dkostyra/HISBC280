@@ -1,7 +1,7 @@
 tableextension 50053 HIStableextension50053 extends "Purchases & Payables Setup"
 {
     // #1..118
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50053 HIStableextension50053 extends "Purchases & Payables Setup"
     //                         105          New Field 50400, Dummy Vendor No. (Code 20)
     //                         284          new fields 50900-50902, Show Workflows Order/Invoice/Credit Memo
     //                         283          New Field: No Document Posting wo. Job No.
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -48,7 +48,7 @@ tableextension 50053 HIStableextension50053 extends "Purchases & Payables Setup"
             Caption = 'Archiving Purchase Invoice';
             DataClassification = CustomerContent;
         }
-        field(50005; "HISSetPurchaserinPurchDoc"; Boolean)
+        field(50005; HISSetPurchaserinPurchDoc; Boolean)
         {
             Caption = 'Set Purchaser in Purch. Doc.';
             DataClassification = CustomerContent;
@@ -61,19 +61,19 @@ tableextension 50053 HIStableextension50053 extends "Purchases & Payables Setup"
             Description = 'HIS013.DAKO';
             TableRelation = KVSKBAPurchaseOrderType;
         }
-        field(50007; "HISInterdictDelofReleasedPO"; Boolean)
+        field(50007; HISInterdictDelofReleasedPO; Boolean)
         {
             Caption = 'Interdict Del. of Released PO';
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
-        field(50008; "HISUseItemDescrforCrossRef"; Boolean)
+        field(50008; HISUseItemDescrforCrossRef; Boolean)
         {
             Caption = 'Item Description for Cross References';
             DataClassification = CustomerContent;
             Description = 'HIS141.DAKO';
         }
-        field(50010; "HISNoDocumentPostingwoJobNo"; Boolean)
+        field(50010; HISNoDocumentPostingwoJobNo; Boolean)
         {
             Caption = 'No Document Posting without Job No.';
             DataClassification = CustomerContent;
@@ -96,7 +96,7 @@ tableextension 50053 HIStableextension50053 extends "Purchases & Payables Setup"
         field(50031; "HISAlways continue Workflow"; Boolean)
         {
             Caption = 'Always continue Workflow';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50040; "HISMail Address Order Conf."; Text[50])
@@ -106,91 +106,91 @@ tableextension 50053 HIStableextension50053 extends "Purchases & Payables Setup"
             Description = 'HIS479.DAKO';
             ExtendedDatatype = EMail;
         }
-        field(50050; "HISPostreleasedDocumentsonly"; Boolean)
+        field(50050; HISPostreleasedDocumentsonly; Boolean)
         {
             Caption = 'Post released Documents only';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50060; "HISVendor Filter"; Text[250])
         {
             Caption = 'Vendor Filter';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
-        field(50061; "HISSkipVATRegNoValidation"; Boolean)
+        field(50061; HISSkipVATRegNoValidation; Boolean)
         {
             Caption = 'Skip VAT Reg.-No. Validation';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
-        field(50070; "HISGetRcptLinesOrderCompare"; Boolean)
+        field(50070; HISGetRcptLinesOrderCompare; Boolean)
         {
             Caption = 'Get Rcpt. Lines Order Compare';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50080; "HISCheck Dimension on Post"; Code[20])
         {
             Caption = 'Check Dimension on Post';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = Dimension.Code;
         }
-        field(50081; "HISCheckDimGenPostGFilter"; Text[100])
+        field(50081; HISCheckDimGenPostGFilter; Text[100])
         {
             Caption = 'Check Dim. Gen. Post. Grp. Filter';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50090; "HISArchive Order on Release"; Boolean)
         {
             Caption = 'Archive Order on Release';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50095; "HISReq. create Order per Job"; Boolean)
         {
             Caption = 'Req. create Order per Job';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
-        field(50300; "HISCrPurchQuoPermRoleID"; Code[20])
+        field(50300; HISCrPurchQuoPermRoleID; Code[20])
         {
             Caption = 'Create Purchase Quote Permission Set Role ID';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "Permission Set";
         }
-        field(50301; "HISCrPurchOrdPermRoleID"; Code[20])
+        field(50301; HISCrPurchOrdPermRoleID; Code[20])
         {
             Caption = 'Create Purchase Order Permission Set Role ID';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "Permission Set";
         }
-        field(50302; "HISCrPurchInvPermRoleID"; Code[20])
+        field(50302; HISCrPurchInvPermRoleID; Code[20])
         {
             Caption = 'Create Purchase Invoice Permission Set Role ID';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "Permission Set";
         }
-        field(50303; "HISCrPurchCrMePermRoleID"; Code[20])
+        field(50303; HISCrPurchCrMePermRoleID; Code[20])
         {
             Caption = 'Create Purchase Credit Memo Permission Set Role ID';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "Permission Set";
         }
-        field(50304; "HISCrPurchBlOrdPermRoleID"; Code[20])
+        field(50304; HISCrPurchBlOrdPermRoleID; Code[20])
         {
             Caption = 'Create Purchase Blanket Order Permission Set Role ID';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "Permission Set";
         }
-        field(50305; "HISCrPurchRetOPermRoleID"; Code[20])
+        field(50305; HISCrPurchRetOPermRoleID; Code[20])
         {
             Caption = 'Create Purchase Return Order Permission Set Role ID';
             DataClassification = CustomerContent;
@@ -224,10 +224,10 @@ tableextension 50053 HIStableextension50053 extends "Purchases & Payables Setup"
         }
         field(71150; "Invoice Receipt Nos."; Code[20])
         {
-            TableRelation = "No. Series";
-            Description = 'GL';
+            Caption = 'Invoice Receipt Nos.';
             DataClassification = CustomerContent;
+            Description = 'GL';
+            TableRelation = "No. Series";
         }
     }
 }
-

@@ -1,7 +1,7 @@
 tableextension 50199 HIStableextension50199 extends "KVSPSAZDE-Header"
 {
     // #1..71
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,27 +15,21 @@ tableextension 50199 HIStableextension50199 extends "KVSPSAZDE-Header"
     //                                      "To Time"(151),"Break Time"(152) from Editable yes => no
     fields
     {
-
         //Unsupported feature: Property Insertion (Editable) on ""From Time"(Field 150)".
 
-
         //Unsupported feature: Property Insertion (Editable) on ""To Time"(Field 151)".
-
 
         //Unsupported feature: Property Insertion (Editable) on ""Break Time"(Field 152)".
 
         // modify("Creation UserID")
         // {
-
         //     //Unsupported feature: Property Modification (Data type) on ""Creation UserID"(Field 251)".
 
         //     TableRelation = User."User Name";
 
         //     //Unsupported feature: Property Insertion (ValidateTableRelation) on ""Creation UserID"(Field 251)".
 
-
         //     //Unsupported feature: Property Insertion (TestTableRelation) on ""Creation UserID"(Field 251)".
-
 
         //     //Unsupported feature: Property Insertion (DataClassification) on ""Creation UserID"(Field 251)".
 
@@ -43,22 +37,18 @@ tableextension 50199 HIStableextension50199 extends "KVSPSAZDE-Header"
         // }
         // modify("Last UserID Modified")
         // {
-
         //     //Unsupported feature: Property Modification (Data type) on ""Last UserID Modified"(Field 252)".
 
         //     TableRelation = User."User Name";
 
         //     //Unsupported feature: Property Insertion (ValidateTableRelation) on ""Last UserID Modified"(Field 252)".
 
-
         //     //Unsupported feature: Property Insertion (TestTableRelation) on ""Last UserID Modified"(Field 252)".
-
 
         //     //Unsupported feature: Property Insertion (DataClassification) on ""Last UserID Modified"(Field 252)".
 
         //     Description = 'KVS: Fix length, TableRelations, Dataclassification';
         // }
-
 
         //Unsupported feature: Code Modification on ""Job No."(Field 4).OnValidate".
 
@@ -94,14 +84,13 @@ tableextension 50199 HIStableextension50199 extends "KVSPSAZDE-Header"
         //end;
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAZDE-Header"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAZDE-Header"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
             FieldClass = FlowField;
         }
     }
-
 
     //Unsupported feature: Code Modification on "TestLines(PROCEDURE 5025856)".
 
@@ -140,4 +129,3 @@ tableextension 50199 HIStableextension50199 extends "KVSPSAZDE-Header"
     */
     //end;
 }
-

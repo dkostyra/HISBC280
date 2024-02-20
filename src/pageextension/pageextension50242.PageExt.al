@@ -1,7 +1,7 @@
 pageextension 50242 HISpageextension50242 extends "KVSPSAZDE-Header Subform"
 {
     // #1..15
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,4 +17,3 @@ pageextension 50242 HISpageextension50242 extends "KVSPSAZDE-Header Subform"
         }
     }
 }
-

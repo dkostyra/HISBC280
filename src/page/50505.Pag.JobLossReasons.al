@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50505 "HISJob Loss Reasons"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50505 "HISJob Loss Reasons"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -22,7 +23,7 @@ page 50505 "HISJob Loss Reasons"
                 field(Description; Rec.Description) { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50005; Links)
             {
@@ -32,11 +33,6 @@ page 50505 "HISJob Loss Reasons"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

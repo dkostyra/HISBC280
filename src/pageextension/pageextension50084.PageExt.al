@@ -19,4 +19,3 @@ pageextension 50084 HISpageextension50084 extends "Reminder Levels"
 }
 
 #pragma implicitwith restore
-

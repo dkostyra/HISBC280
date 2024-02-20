@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50601 "HISJob Forecast Entries"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,7 +16,7 @@ page 50601 "HISJob Forecast Entries"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control50001)
             {
@@ -63,7 +64,7 @@ page 50601 "HISJob Forecast Entries"
                 field("Entry No."; Rec."Entry No.") { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50025; Links)
             {
@@ -75,11 +76,6 @@ page 50601 "HISJob Forecast Entries"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

@@ -212,7 +212,6 @@
 //         CompareLineField: Text[250];
 //         IsOrderConfirmation: Boolean;
 
-
 //         //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
 //         //trigger OnAfterGetRecord()
@@ -241,7 +240,6 @@
 //         */
 //         //end;
 
-
 //         //Unsupported feature: Code Modification on "OnNewRecord".
 
 //         //trigger OnNewRecord(BelowxRec: Boolean)
@@ -269,7 +267,6 @@
 //         */
 //         //end;
 
-
 //         //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
 //         //trigger (Variable: __KVSLoc_)()
@@ -278,7 +275,6 @@
 //         /*
 //         */
 //         //end;
-
 
 //         //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -300,4 +296,3 @@
 //         */
 //         //end;
 // }
-

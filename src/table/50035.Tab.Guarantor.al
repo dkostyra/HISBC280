@@ -1,8 +1,9 @@
 table 50035 HISGuarantor
 {
     Caption = 'Guarantor';
-    DrillDownPageID = HISGuarantors;
-    LookupPageID = HISGuarantors;
+    DataClassification = CustomerContent;
+    DrillDownPageId = HISGuarantors;
+    LookupPageId = HISGuarantors;
 
     fields
     {
@@ -60,32 +61,28 @@ table 50035 HISGuarantor
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnInsert()
     begin
         if "No." = '' then begin
-            GLSetup.Get;
+            GLSetup.Get();
             GLSetup.TestField("HISGuarantor Nos.");
             NoSeriesMgt.InitSeries(GLSetup."HISGuarantor Nos.", xRec."No. Series", 0D, "No.", "No. Series");
         end;
     end;
 
     var
-        NoSeriesMgt: Codeunit NoSeriesManagement;
         GLSetup: Record "General Ledger Setup";
+        NoSeriesMgt: Codeunit NoSeriesManagement;
 
     internal procedure AssistEdit(OldGuarantor: Record HISGuarantor): Boolean
     var
         Guarantor: Record HISGuarantor;
     begin
         Guarantor := Rec;
-        GLSetup.Get;
+        GLSetup.Get();
         GLSetup.TestField("HISGuarantor Nos.");
         if NoSeriesMgt.SelectSeries(GLSetup."HISGuarantor Nos.", OldGuarantor."No. Series", Guarantor."No. Series") then begin
-            GLSetup.Get;
+            GLSetup.Get();
             GLSetup.TestField("HISGuarantor Nos.");
             NoSeriesMgt.SetSeries(Guarantor."No.");
             Rec := Guarantor;
@@ -93,4 +90,3 @@ table 50035 HISGuarantor
         end;
     end;
 }
-

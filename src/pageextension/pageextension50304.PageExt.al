@@ -12,6 +12,4 @@ pageextension 50304 HISpageextension50304 extends "CRK Factual Proof"
             }
         }
     }
-
 }
-

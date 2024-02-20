@@ -1,17 +1,18 @@
 #pragma implicitwith disable
 page 50076 "HISPurch. Order Lines HLG"
 {
+    ApplicationArea = All;
     Caption = 'Purch. Order Lines';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = List;
     SourceTable = "Purchase Line";
-    SourceTableView = SORTING("Document Type", "Document No.", "Line No.")
-                      WHERE("Document Type" = CONST(Order));
+    SourceTableView = sorting("Document Type", "Document No.", "Line No.")
+                      where("Document Type" = const(Order));
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control50058)
             {
@@ -20,7 +21,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 {
                     Caption = 'Document No. Filter';
                     Lookup = true;
-                    TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+                    TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
                     trigger OnValidate()
                     begin
@@ -28,7 +29,7 @@ page 50076 "HISPurch. Order Lines HLG"
                             Rec.SetRange("Document No.")
                         else
                             Rec.SetRange("Document No.", DocNoFilter);
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field(JobNoFilter; JobNoFilter)
@@ -43,7 +44,7 @@ page 50076 "HISPurch. Order Lines HLG"
                             Rec.SetRange("Job No.")
                         else
                             Rec.SetRange("Job No.", JobNoFilter);
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field(VendNoFilter; VendNoFilter)
@@ -58,7 +59,7 @@ page 50076 "HISPurch. Order Lines HLG"
                             Rec.SetRange("Buy-from Vendor No.")
                         else
                             Rec.SetRange("Buy-from Vendor No.", VendNoFilter);
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
             }
@@ -204,8 +205,8 @@ page 50076 "HISPurch. Order Lines HLG"
                 field("Requested Receipt Date"; Rec."Requested Receipt Date") { }
                 field("Promised Receipt Date"; Rec."Promised Receipt Date") { }
                 field("Receipt not later than"; Rec."HISReceipt not later than") { }
-                FIELD("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.") { }
-                FIELD("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
+                field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.") { }
+                field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
                 {
                     Editable = false;
                 }
@@ -240,31 +241,31 @@ page 50076 "HISPurch. Order Lines HLG"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control50057; "Purchase Order Subform")
             {
-                SubPageLink = "Document Type" = FIELD("Document Type"),
-                              "Document No." = FIELD("Document No.");
+                SubPageLink = "Document Type" = field("Document Type"),
+                              "Document No." = field("Document No.");
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Standardsortierung)
             {
                 Caption = 'Standard Sorting';
                 Image = Worksheet;
-                ShortCutKey = 'Ctrl+S';
+                ShortcutKey = 'Ctrl+S';
                 ToolTip = 'Stellt die ursprüngliche Standardsortierung der Daten wieder her.';
 
                 trigger OnAction()
                 begin
                     Rec.SetCurrentKey("Document Type", "Document No.", "Line No.");
-                    CurrPage.Update;
+                    CurrPage.Update();
                 end;
             }
             group("&Line")
@@ -282,7 +283,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByEvent)
+                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByEvent())
                         end;
                     }
                     action(Period)
@@ -292,7 +293,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByPeriod)
+                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByPeriod())
                         end;
                     }
                     action("Variant")
@@ -302,18 +303,18 @@ page 50076 "HISPurch. Order Lines HLG"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByVariant)
+                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByVariant())
                         end;
                     }
                     action(Location)
                     {
-                        AccessByPermission = TableData Location = R;
+                        AccessByPermission = tabledata Location = R;
                         Caption = 'Location';
                         Image = Warehouse;
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByLocation)
+                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByLocation())
                         end;
                     }
                     action("BOM Level")
@@ -323,13 +324,13 @@ page 50076 "HISPurch. Order Lines HLG"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByBOM)
+                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByBOM())
                         end;
                     }
                 }
                 action("Reservation Entries")
                 {
-                    AccessByPermission = TableData Item = R;
+                    AccessByPermission = tabledata Item = R;
                     Caption = 'Reservation Entries';
                     Image = ReservationLedger;
 
@@ -342,23 +343,23 @@ page 50076 "HISPurch. Order Lines HLG"
                 {
                     Caption = 'Item &Tracking Lines';
                     Image = ItemTrackingLines;
-                    ShortCutKey = 'Shift+Ctrl+I';
+                    ShortcutKey = 'Shift+Ctrl+I';
 
                     trigger OnAction()
                     begin
-                        Rec.OpenItemTrackingLines;
+                        Rec.OpenItemTrackingLines();
                     end;
                 }
                 action(Dimensions)
                 {
-                    AccessByPermission = TableData Dimension = R;
+                    AccessByPermission = tabledata Dimension = R;
                     Caption = 'Dimensions';
                     Image = Dimensions;
-                    ShortCutKey = 'Shift+Ctrl+D';
+                    ShortcutKey = 'Shift+Ctrl+D';
 
                     trigger OnAction()
                     begin
-                        Rec.ShowDimensions;
+                        Rec.ShowDimensions();
                     end;
                 }
                 action("Co&mments")
@@ -368,18 +369,18 @@ page 50076 "HISPurch. Order Lines HLG"
 
                     trigger OnAction()
                     begin
-                        Rec.ShowLineComments;
+                        Rec.ShowLineComments();
                     end;
                 }
                 action(ItemChargeAssignment)
                 {
-                    AccessByPermission = TableData "Item Charge" = R;
+                    AccessByPermission = tabledata "Item Charge" = R;
                     Caption = 'Item Charge &Assignment';
                     Image = ItemCosts;
 
                     trigger OnAction()
                     begin
-                        Rec.ShowItemChargeAssgnt;
+                        Rec.ShowItemChargeAssgnt();
                     end;
                 }
                 action(DeferralSchedule)
@@ -425,7 +426,7 @@ page 50076 "HISPurch. Order Lines HLG"
                     trigger OnAction()
                     begin
                         // start KFW14.MS
-                        ShowPurchOrderConfirmations;
+                        ShowPurchOrderConfirmations();
                         // stop KFW14.MS
                     end;
                 }
@@ -461,9 +462,6 @@ page 50076 "HISPurch. Order Lines HLG"
                     trigger OnAction()
                     var
                         rEq: Record HISEquipment;
-                        fEq: Page "HISEquipment Card";
-                        txtConfEqNew: Label 'Do you want to create a new Equipment Card for %1 %2?';
-                        i: Integer;
                     begin
                         // HIS215.DAKO++
                         rEq.InsertFromPurchOrder(Rec);
@@ -540,18 +538,18 @@ page 50076 "HISPurch. Order Lines HLG"
                 // }
                 action("E&xplode BOM")
                 {
-                    AccessByPermission = TableData "BOM Component" = R;
+                    AccessByPermission = tabledata "BOM Component" = R;
                     Caption = 'E&xplode BOM';
                     Image = ExplodeBOM;
 
                     trigger OnAction()
                     begin
-                        ExplodeBOM;
+                        ExplodeBOM();
                     end;
                 }
                 action("Insert Ext. Texts")
                 {
-                    AccessByPermission = TableData "Extended Text Header" = R;
+                    AccessByPermission = tabledata "Extended Text Header" = R;
                     Caption = 'Insert &Ext. Texts';
                     Image = Text;
 
@@ -568,8 +566,8 @@ page 50076 "HISPurch. Order Lines HLG"
 
                     trigger OnAction()
                     begin
-                        Rec.Find;
-                        Rec.ShowReservation;
+                        Rec.Find();
+                        Rec.ShowReservation();
                     end;
                 }
                 action(OrderTracking)
@@ -579,7 +577,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                     trigger OnAction()
                     begin
-                        ShowTracking;
+                        ShowTracking();
                     end;
                 }
                 action("Create Purch. Order C&onfirmations")
@@ -591,7 +589,7 @@ page 50076 "HISPurch. Order Lines HLG"
                     trigger OnAction()
                     begin
                         // start KFW14.MS
-                        CreatePurchOrderConfirmations;
+                        CreatePurchOrderConfirmations();
                         // stop KFW14.MS
                     end;
                 }
@@ -633,13 +631,13 @@ page 50076 "HISPurch. Order Lines HLG"
                     Image = Delivery;
                     action("Sales &Order")
                     {
-                        AccessByPermission = TableData "Sales Shipment Header" = R;
+                        AccessByPermission = tabledata "Sales Shipment Header" = R;
                         Caption = 'Sales &Order';
                         Image = Document;
 
                         trigger OnAction()
                         begin
-                            OpenSalesOrderForm;
+                            OpenSalesOrderForm();
                         end;
                     }
                 }
@@ -649,13 +647,13 @@ page 50076 "HISPurch. Order Lines HLG"
                     Image = SpecialOrder;
                     action(Action50063)
                     {
-                        AccessByPermission = TableData "Sales Shipment Header" = R;
+                        AccessByPermission = tabledata "Sales Shipment Header" = R;
                         Caption = 'Sales &Order';
                         Image = Document;
 
                         trigger OnAction()
                         begin
-                            OpenSpecOrderSalesOrderForm;
+                            OpenSpecOrderSalesOrderForm();
                         end;
                     }
                 }
@@ -665,68 +663,47 @@ page 50076 "HISPurch. Order Lines HLG"
 
     trigger OnAfterGetRecord()
     begin
-        VendorName := GetVendorName;
+        VendorName := GetVendorName();
     end;
 
     trigger OnOpenPage()
     begin
         DocNoFilter := Rec.GetFilter("Document No.");
-
-
     end;
 
     var
+        PurchHeader: Record "Purchase Header";
+        TotalPurchaseLine: Record "Purchase Line";
+        DocumentTotals: Codeunit "Document Totals";
+        ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
+        PurchaseProc: Codeunit KVSKBAPurchaseLib;
+        PurchasePrice: Codeunit KVSKBAPurchasePriceLib;
+        PurchPriceCalcMgt: Codeunit "Purch. Price Calc. Mgt.";
+        TransferExtendedText: Codeunit "Transfer Extended Text";
+        UpdateAllowedVar: Boolean;
+        VATAmount: Decimal;
+        Text000: Label 'Unable to run this function while in View mode.';
+        Text001: Label 'You cannot use the Explode BOM function because a prepayment of the purchase order has been invoiced.';
+        VendorName: Text[100];
         DocNoFilter: Text[250];
         JobNoFilter: Text[250];
         VendNoFilter: Text[250];
-        TotalPurchaseHeader: Record "Purchase Header";
-        TotalPurchaseLine: Record "Purchase Line";
-        PurchHeader: Record "Purchase Header";
-        TransferExtendedText: Codeunit "Transfer Extended Text";
-        ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
-        PurchPriceCalcMgt: Codeunit "Purch. Price Calc. Mgt.";
-        PurchCalcDiscByType: Codeunit "Purch - Calc Disc. By Type";
-        DocumentTotals: Codeunit "Document Totals";
-        ShortcutDimCode: array[8] of Code[20];
-        UpdateAllowedVar: Boolean;
-        VATAmount: Decimal;
-        InvDiscAmountEditable: Boolean;
-        TotalAmountStyle: Text;
-        RefreshMessageEnabled: Boolean;
-        RefreshMessageText: Text;
-        TypeChosen: Boolean;
-        _KFW_: Boolean;
-        PurchaseProc: Codeunit KVSKBAPurchaseLib;
-        PurchasePrice: Codeunit "KVSKBAPurchasePriceLib";
-        SpecialNoteText: Text[50];
-
-        SpecialNoteBtnVisible: Boolean;
-
-        DescriptionIndent: Integer;
-        _PSA_: Boolean;
-        Job: Record Job;
-
-        PrintBold: Boolean;
-        Text000: Label 'Unable to run this function while in View mode.';
-        Text001: Label 'You cannot use the Explode BOM function because a prepayment of the purchase order has been invoiced.';
-        UpdateInvDiscountQst: Label 'One or more lines have been invoiced. The discount distributed to invoiced lines will not be taken into account.\\Do you want to update the invoice discount?';
-        VendorName: Text[100];
 
     internal procedure ApproveCalcInvDisc()
     begin
-        CODEUNIT.Run(CODEUNIT::"Purch.-Disc. (Yes/No)", Rec);
+        Codeunit.Run(Codeunit::"Purch.-Disc. (Yes/No)", Rec);
     end;
 
     local procedure CalcInvDisc()
     begin
-        CODEUNIT.Run(CODEUNIT::"Purch.-Calc.Discount", Rec);
+        Codeunit.Run(Codeunit::"Purch.-Calc.Discount", Rec);
     end;
 
     local procedure ExplodeBOM()
     begin
         if Rec."Prepmt. Amt. Inv." <> 0 then
             Error(Text001);
-        CODEUNIT.Run(CODEUNIT::"Purch.-Explode BOM", Rec);
+        Codeunit.Run(Codeunit::"Purch.-Explode BOM", Rec);
     end;
 
     local procedure OpenSalesOrderForm()
@@ -738,16 +715,16 @@ page 50076 "HISPurch. Order Lines HLG"
         SalesHeader.SetRange("No.", Rec."Sales Order No.");
         SalesOrder.SetTableView(SalesHeader);
         SalesOrder.Editable := false;
-        SalesOrder.Run;
+        SalesOrder.Run();
     end;
 
     local procedure InsertExtendedText(Unconditionally: Boolean)
     begin
         if TransferExtendedText.PurchCheckIfAnyExtText(Rec, Unconditionally) then begin
-            CurrPage.SaveRecord;
+            CurrPage.SaveRecord();
             TransferExtendedText.InsertPurchExtText(Rec);
         end;
-        if TransferExtendedText.MakeUpdate then
+        if TransferExtendedText.MakeUpdate() then
             UpdateForm(true);
     end;
 
@@ -756,7 +733,7 @@ page 50076 "HISPurch. Order Lines HLG"
         TrackingForm: Page "Order Tracking";
     begin
         TrackingForm.SetPurchLine(Rec);
-        TrackingForm.RunModal;
+        TrackingForm.RunModal();
     end;
 
     local procedure OpenSpecOrderSalesOrderForm()
@@ -768,7 +745,7 @@ page 50076 "HISPurch. Order Lines HLG"
         SalesHeader.SetRange("No.", Rec."Special Order Sales No.");
         SalesOrder.SetTableView(SalesHeader);
         SalesOrder.Editable := false;
-        SalesOrder.Run;
+        SalesOrder.Run();
     end;
 
     internal procedure UpdateForm(SetSaveRecord: Boolean)
@@ -810,7 +787,7 @@ page 50076 "HISPurch. Order Lines HLG"
         if (Rec.Type = Rec.Type::"Charge (Item)") and (Rec."No." <> xRec."No.") and
            (xRec."No." <> '')
         then
-            CurrPage.SaveRecord;
+            CurrPage.SaveRecord();
     end;
 
     local procedure CrossReferenceNoOnAfterValidat()
@@ -820,18 +797,18 @@ page 50076 "HISPurch. Order Lines HLG"
 
     local procedure RedistributeTotalsOnAfterValidate()
     begin
-        CurrPage.SaveRecord;
+        CurrPage.SaveRecord();
 
         PurchHeader.Get(Rec."Document Type", Rec."Document No.");
         if DocumentTotals.PurchaseCheckNumberOfLinesLimit(PurchHeader) then
             DocumentTotals.PurchaseRedistributeInvoiceDiscountAmounts(Rec, VATAmount, TotalPurchaseLine);
-        CurrPage.Update;
+        CurrPage.Update();
     end;
 
     local procedure ValidateSaveShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
     begin
         Rec.ValidateShortcutDimCode(FieldNumber, ShortcutDimCode);
-        CurrPage.SaveRecord;
+        CurrPage.SaveRecord();
     end;
 
     internal procedure _KFWF_()
@@ -908,7 +885,7 @@ page 50076 "HISPurch. Order Lines HLG"
     begin
         // start kfw12.sm
         ShowPurchDocText(0);
-        CurrPage.Update;
+        CurrPage.Update();
         // stop kfw12.sm
     end;
 
@@ -916,7 +893,7 @@ page 50076 "HISPurch. Order Lines HLG"
     begin
         // start kfw12.sm
         ShowPurchDocText(1);
-        CurrPage.Update;
+        CurrPage.Update();
         // stop kfw12.sm
     end;
 
@@ -964,4 +941,3 @@ page 50076 "HISPurch. Order Lines HLG"
 }
 
 #pragma implicitwith restore
-

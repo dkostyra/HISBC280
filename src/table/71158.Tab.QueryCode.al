@@ -9,8 +9,9 @@ table 71158 "HISQuery Code"
 
     Caption = 'Query Code';
     DataCaptionFields = "Code";
-    DrillDownPageID = "HISQuery Codes";
-    LookupPageID = "HISQuery Codes";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISQuery Codes";
+    LookupPageId = "HISQuery Codes";
 
     fields
     {
@@ -37,9 +38,4 @@ table 71158 "HISQuery Code"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

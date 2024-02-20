@@ -17,8 +17,9 @@ table 50601 "HISJob Forecast Entry"
     //                         195          New Field 90000 "Job No. Filter" Code20
 
     Caption = 'Job Forecast Entry';
-    DrillDownPageID = "HISJob Forecast Entries";
-    LookupPageID = "HISJob Forecast Entries";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISJob Forecast Entries";
+    LookupPageId = "HISJob Forecast Entries";
 
     fields
     {
@@ -50,15 +51,15 @@ table 50601 "HISJob Forecast Entry"
         {
             Caption = 'No.';
             Editable = false;
-            TableRelation = IF (Type = CONST(Resource)) Resource
-            ELSE
-            IF (Type = CONST(Item)) Item
-            ELSE
-            IF (Type = CONST("Account (G/L)")) "G/L Account"
-            ELSE
-            IF (Type = CONST("Group (Resource)")) "Resource Group"
-            ELSE
-            IF (Type = CONST("Work Package")) "KVSPSAWork Package";
+            TableRelation = if (Type = const(Resource)) Resource
+            else
+            if (Type = const(Item)) Item
+            else
+            if (Type = const("Account (G/L)")) "G/L Account"
+            else
+            if (Type = const("Group (Resource)")) "Resource Group"
+            else
+            if (Type = const("Work Package")) "KVSPSAWork Package";
         }
         field(25; "Date"; Date)
         {
@@ -156,17 +157,17 @@ table 50601 "HISJob Forecast Entry"
         }
         field(80; "Shortcut Dimension 1 Code"; Code[20])
         {
-            CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
+            CaptionClass = '1,2,1';
             Editable = false;
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
         }
         field(81; "Shortcut Dimension 2 Code"; Code[20])
         {
-            CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
+            CaptionClass = '1,2,2';
             Editable = false;
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
         }
         field(82; "Dimension Set ID"; Integer)
         {
@@ -176,7 +177,7 @@ table 50601 "HISJob Forecast Entry"
 
             trigger OnLookup()
             begin
-                ShowDimensions;
+                ShowDimensions();
             end;
         }
         field(90; "Job Account No."; Code[20])
@@ -198,7 +199,7 @@ table 50601 "HISJob Forecast Entry"
         }
         field(90000; "Job No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("HISJob Forecast Entry"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("HISJob Forecast Entry"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Editable = false;
             FieldClass = FlowField;
@@ -213,22 +214,18 @@ table 50601 "HISJob Forecast Entry"
         }
         key(Key2; "Job No.", "Job Account No.", "Latest Version")
         {
-            MaintainSQLIndex = false;
+            MaintainSqlIndex = false;
             SumIndexFields = "Total EAC", "Overhead Level 1 (LCY)", "Overhead Level 2 (LCY)", "Administration Overhead (LCY)", "HISSales Overhead (LCY)", "Risk Overhead (LCY)", "Interest Overhead (LCY)", "Total Cost with Overhead (LCY)";
         }
         key(Key3; "Job No.", "Sales Job Account No.", "Latest Version")
         {
-            MaintainSQLIndex = false;
+            MaintainSqlIndex = false;
             SumIndexFields = "Sales Profit EAC";
         }
         key(Key4; "Job No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
-    }
-
-    fieldgroups
-    {
     }
 
     procedure ShowDimensions()
@@ -241,15 +238,14 @@ table 50601 "HISJob Forecast Entry"
     procedure GetGenProdPostingGrp(): Code[10]
     var
         GLAccountLoc: Record "G/L Account";
-        ResourceGroupLoc: Record "Resource Group";
-        ResourceLoc: Record Resource;
         ItemLoc: Record Item;
         WorkPackageLoc: Record "KVSPSAWork Package";
+        ResourceLoc: Record Resource;
+        ResourceGroupLoc: Record "Resource Group";
         ExtWorkPackageLoc: Codeunit "HISExt. Work Package";
     begin
-        if "No." = '' then begin
+        if "No." = '' then
             exit;
-        end;
         case Type of
             Type::"Account (G/L)":
                 begin
@@ -280,10 +276,8 @@ table 50601 "HISJob Forecast Entry"
                     WorkPackageLoc.Get("No.");
                     exit(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
                 end;
-            else begin
+            else
                 FieldError(Type);
-            end;
         end;
     end;
 }
-

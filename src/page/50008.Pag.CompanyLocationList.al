@@ -1,14 +1,15 @@
 page 50008 "HISCompany Location List"
 {
+    ApplicationArea = All;
     Caption = 'Company Location List';
-    CardPageID = "HISCompany Location Card";
+    CardPageId = "HISCompany Location Card";
     Editable = false;
     PageType = List;
     SourceTable = "HISCompany Location";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control50005)
             {
@@ -29,7 +30,7 @@ page 50008 "HISCompany Location List"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50001; Links)
             {
@@ -41,9 +42,4 @@ page 50008 "HISCompany Location List"
             }
         }
     }
-
-    actions
-    {
-    }
 }
-

@@ -1,7 +1,7 @@
 tableextension 50126 HIStableextension50126 extends KVSPSAMainJobLine
 {
     // #1..27
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,15 +13,14 @@ tableextension 50126 HIStableextension50126 extends KVSPSAMainJobLine
     {
         modify("Job Status")
         {
-            OptionCaption = 'Planning,Quote,Open,Completed,,,,,Lost';
-
             //Unsupported feature: Property Modification (OptionString) on ""Job Status"(Field 11)".
 
             Description = 'KVS Extend Option String with Lost';
+            OptionCaption = 'Planning,Quote,Open,Completed,,,,,Lost';
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAMainJobLine"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAMainJobLine."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -29,4 +28,3 @@ tableextension 50126 HIStableextension50126 extends KVSPSAMainJobLine
         }
     }
 }
-

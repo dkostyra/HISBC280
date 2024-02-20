@@ -8,8 +8,9 @@ table 50041 "HISECM-Sub Document Type"
     // 001         2022-02-09  HHX24   1596       Table created
 
     Caption = 'ECM-Sub Document Type';
+    DataClassification = CustomerContent;
     Description = 'ECM-Sub Document Type';
-    LookupPageID = "HISECM-Sub Document Type";
+    LookupPageId = "HISECM-Sub Document Type";
 
     fields
     {
@@ -34,9 +35,4 @@ table 50041 "HISECM-Sub Document Type"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

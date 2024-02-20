@@ -1,27 +1,35 @@
 report 50057 "HISItem/Value Entry Correction"
 {
-    DefaultLayout = RDLC;
-    RDLCLayout = './src/layout/ItemValueEntryCorrection.rdlc';
+    ApplicationArea = All;
     Caption = 'Item/Value Entry Correction';
-    Permissions = TableData "Item Ledger Entry" = rm,
-                  TableData "Value Entry" = rm;
+    DefaultLayout = RDLC;
+    Permissions = tabledata "Item Ledger Entry" = rm,
+                  tabledata "Value Entry" = rm;
+    RDLCLayout = './src/layout/ItemValueEntryCorrection.rdlc';
 
     dataset
     {
         dataitem("Item Ledger Entry"; "Item Ledger Entry")
         {
-            column(PrintRecord_ItemLedgEntry; PrintRecord)
-            {
-            }
-            column(EntryNo_ItemLedgEntry; "Entry No.")
+            column(ApplEntryToAdjust_ItemLedgEntry; "Applied Entry to Adjust")
             {
                 IncludeCaption = true;
             }
-            column(ItemNo_ItemLedgEntry; "Item No.")
+            column(ApplEntryToAdjust_xItemLedgEntry; "Applied Entry to Adjust")
+            {
+            }
+            column(ComplInvoiced_ItemLedgEntry; "Completely Invoiced")
             {
                 IncludeCaption = true;
+            }
+            column(ComplInvoiced_xItemLedgEntry; "Completely Invoiced")
+            {
             }
             column(DocNo_ItemLedgEntry; "Document No.")
+            {
+                IncludeCaption = true;
+            }
+            column(EntryNo_ItemLedgEntry; "Entry No.")
             {
                 IncludeCaption = true;
             }
@@ -29,68 +37,61 @@ report 50057 "HISItem/Value Entry Correction"
             {
                 IncludeCaption = true;
             }
-            column(ComplInvoiced_ItemLedgEntry; "Completely Invoiced")
+            column(InvQty_xItemLedgEntry; "Invoiced Quantity")
+            {
+            }
+            column(ItemNo_ItemLedgEntry; "Item No.")
             {
                 IncludeCaption = true;
             }
-            column(ApplEntryToAdjust_ItemLedgEntry; "Applied Entry to Adjust")
+            column(PrintRecord_ItemLedgEntry; PrintRecord)
             {
-                IncludeCaption = true;
             }
             column(ShipQtyNotReturned_ItemLedgEntry; "Shipped Qty. Not Returned")
             {
                 IncludeCaption = true;
-            }
-            column(InvQty_xItemLedgEntry; "Invoiced Quantity")
-            {
-            }
-            column(ComplInvoiced_xItemLedgEntry; "Completely Invoiced")
-            {
-            }
-            column(ApplEntryToAdjust_xItemLedgEntry; "Applied Entry to Adjust")
-            {
             }
             column(ShipQtyNotReturned_xItemLedgEntry; "Shipped Qty. Not Returned")
             {
             }
             dataitem("Value Entry"; "Value Entry")
             {
-                DataItemLink = "Item Ledger Entry No." = FIELD("Entry No.");
-                column(EntryNo_ValueEntry; "Entry No.")
-                {
-                    IncludeCaption = true;
-                }
-                column(ItemLedgerEntryNo_ValueEntry; "Item Ledger Entry No.") { }
-                column(InvQty_ValueEntry; "Invoiced Quantity")
-                {
-                    IncludeCaption = true;
-                }
+                DataItemLink = "Item Ledger Entry No." = field("Entry No.");
                 column(CostAmountAct_ValueEntry; "Cost Amount (Actual)")
                 {
                     IncludeCaption = true;
                 }
+                column(CostAmountAct_xValueEntry; xValueEntry."Cost Amount (Actual)") { }
                 column(CostAmountActACY_ValueEntry; "Cost Amount (Actual) (ACY)")
                 {
                     IncludeCaption = true;
                 }
-                column(PurchAmountExp_ValueEntry; "Purchase Amount (Expected)")
-                {
-                    IncludeCaption = true;
-                }
+                column(CostAmountActACY_xValueEntry; xValueEntry."Cost Amount (Actual) (ACY)") { }
                 column(CostAmountExp_ValueEntry; "Cost Amount (Expected)")
                 {
                     IncludeCaption = true;
                 }
+                column(CostAmountExp_xValueEntry; xValueEntry."Cost Amount (Expected)") { }
                 column(CostAmountExpACY_ValueEntry; "Cost Amount (Expected) (ACY)")
                 {
                     IncludeCaption = true;
                 }
-                column(InvQty_xValueEntry; xValueEntry."Invoiced Quantity") { }
-                column(CostAmountAct_xValueEntry; xValueEntry."Cost Amount (Actual)") { }
-                column(CostAmountActACY_xValueEntry; xValueEntry."Cost Amount (Actual) (ACY)") { }
-                column(PurchAmountExp_xValueEntry; xValueEntry."Purchase Amount (Expected)") { }
-                column(CostAmountExp_xValueEntry; xValueEntry."Cost Amount (Expected)") { }
                 column(CostAmountExpACY_xValueEntry; xValueEntry."Cost Amount (Expected) (ACY)") { }
+                column(EntryNo_ValueEntry; "Entry No.")
+                {
+                    IncludeCaption = true;
+                }
+                column(InvQty_ValueEntry; "Invoiced Quantity")
+                {
+                    IncludeCaption = true;
+                }
+                column(InvQty_xValueEntry; xValueEntry."Invoiced Quantity") { }
+                column(ItemLedgerEntryNo_ValueEntry; "Item Ledger Entry No.") { }
+                column(PurchAmountExp_ValueEntry; "Purchase Amount (Expected)")
+                {
+                    IncludeCaption = true;
+                }
+                column(PurchAmountExp_xValueEntry; xValueEntry."Purchase Amount (Expected)") { }
 
                 trigger OnAfterGetRecord()
                 begin
@@ -102,9 +103,8 @@ report 50057 "HISItem/Value Entry Correction"
                         "Cost Amount (Expected) (ACY)" := 0;
                         "Invoiced Quantity" := "Item Ledger Entry Quantity";
                         "Purchase Amount (Expected)" := 0;
-                        if UpdateEntries then begin
+                        if UpdateEntries then
                             Modify(false);
-                        end;
                     end;
                 end;
             }
@@ -112,7 +112,7 @@ report 50057 "HISItem/Value Entry Correction"
             trigger OnAfterGetRecord()
             begin
                 PrintRecord := false;
-                if PurchRcptHeader.Get("Document No.") then begin
+                if PurchRcptHeader.Get("Document No.") then
                     // Keine offene Bestellung mehr vorhanden -> somit keine Faktura mehr möglich.
                     if not PurchHeader.Get(PurchHeader."Document Type"::Order, PurchRcptHeader."Order No.") then begin
                         PrintRecord := true;
@@ -121,28 +121,24 @@ report 50057 "HISItem/Value Entry Correction"
                         "Completely Invoiced" := true;
                         "Applied Entry to Adjust" := true;
                         "Shipped Qty. Not Returned" := 0;
-                        if UpdateEntries then begin
+                        if UpdateEntries then
                             Modify(false);
-                        end;
                         ModRecords += 1;
                     end;
-                end;
                 Counter += 1;
                 Window.Update(1, "Entry No.");
                 Window.Update(2, (Counter * Factor) div 1);
-                if not PrintRecord then begin
-                    CurrReport.Skip;
-                end;
+                if not PrintRecord then
+                    CurrReport.Skip();
             end;
 
             trigger OnPostDataItem()
             begin
-                Window.Close;
-                if UpdateEntries then begin
-                    Message('%1 Artikelposten wurden korrigiert.', ModRecords);
-                end else begin
+                Window.Close();
+                if UpdateEntries then
+                    Message('%1 Artikelposten wurden korrigiert.', ModRecords)
+                else
                     Message('%1 Artikelposten würden korrigiert.', ModRecords);
-                end;
             end;
 
             trigger OnPreDataItem()
@@ -161,26 +157,23 @@ report 50057 "HISItem/Value Entry Correction"
 
     requestpage
     {
-
         layout
         {
-            area(content)
+            area(Content)
             {
                 field(ItemNo; ItemNo)
                 {
+                    ApplicationArea = All;
                     Caption = 'Item No.';
                     Editable = false;
                     Enabled = false;
                 }
                 field(UpdateEntries; UpdateEntries)
                 {
+                    ApplicationArea = All;
                     Caption = 'Update Entries';
                 }
             }
-        }
-
-        actions
-        {
         }
     }
 
@@ -195,16 +188,15 @@ report 50057 "HISItem/Value Entry Correction"
 
     var
         xItemLedgerEntry: Record "Item Ledger Entry";
-        xValueEntry: Record "Value Entry";
         PurchRcptHeader: Record "Purch. Rcpt. Header";
         PurchHeader: Record "Purchase Header";
-        ItemNo: Code[20];
-        Window: Dialog;
-        Factor: Decimal;
-        Counter: Integer;
-        NoOfEntries: Integer;
-        UpdateEntries: Boolean;
+        xValueEntry: Record "Value Entry";
         PrintRecord: Boolean;
+        UpdateEntries: Boolean;
+        ItemNo: Code[20];
+        Factor: Decimal;
+        Window: Dialog;
+        Counter: Integer;
         ModRecords: Integer;
+        NoOfEntries: Integer;
 }
-

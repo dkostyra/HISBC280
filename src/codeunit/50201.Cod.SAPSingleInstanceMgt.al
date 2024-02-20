@@ -9,13 +9,9 @@ codeunit 50201 "HISSAP Single Instance Mgt"
 
     SingleInstance = true;
 
-    trigger OnRun()
-    begin
-    end;
-
     var
-        HideIBANCheckDialog: Boolean;
         HideHRInsertConfirm: Boolean;
+        HideIBANCheckDialog: Boolean;
 
     internal procedure SetHideDialogForIBANCheck(HideDialogPar: Boolean)
     begin
@@ -37,4 +33,3 @@ codeunit 50201 "HISSAP Single Instance Mgt"
         exit(HideHRInsertConfirm);
     end;
 }
-

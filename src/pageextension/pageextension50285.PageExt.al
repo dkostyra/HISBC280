@@ -1,13 +1,10 @@
 pageextension 50285 HISpageextension50285 extends "CRK Voucher Type Chart"
 {
-
     //Unsupported feature: Property Insertion (RefreshOnActivate) on ""CRK Voucher Type Chart"(Page 5050254)".
 
     layout
     {
-
         //Unsupported feature: Property Deletion (Visible) on ""Pay Type Payment"(Control 1113400009)".
-
 
         //Unsupported feature: Property Deletion (Visible) on ""Pay Type Payment Reverse"(Control 1113400007)".
 
@@ -22,4 +19,3 @@ pageextension 50285 HISpageextension50285 extends "CRK Voucher Type Chart"
         }
     }
 }
-

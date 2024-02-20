@@ -2,10 +2,6 @@ codeunit 50053 "HISECM Single Instance"
 {
     SingleInstance = true;
 
-    trigger OnRun()
-    begin
-    end;
-
     var
         SuppressECM: Boolean;
 
@@ -19,4 +15,3 @@ codeunit 50053 "HISECM Single Instance"
         exit(SuppressECM);
     end;
 }
-

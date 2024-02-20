@@ -1,6 +1,7 @@
 table 50043 "HISPosted Assembly Spare Part"
 {
     Caption = 'Posted Assembly Spare Part';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -84,9 +85,4 @@ table 50043 "HISPosted Assembly Spare Part"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

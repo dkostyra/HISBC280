@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50034 "HISAudit Types"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -9,13 +10,13 @@ page 50034 "HISAudit Types"
     // 000 ?       ?           DAKO    ?            ?
 
     Caption = 'Audit Types';
-    CardPageID = "HISAudit Type Card";
+    CardPageId = "HISAudit Type Card";
     PageType = List;
     SourceTable = "HISAudit Type";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -35,7 +36,6 @@ page 50034 "HISAudit Types"
                 }
                 field("Profile Questionnaire Code"; Rec."Profile Questionnaire Code")
                 {
-
                     trigger OnValidate()
                     begin
                         if Rec."Profile Questionnaire Code" <> '' then
@@ -62,7 +62,7 @@ page 50034 "HISAudit Types"
 
     actions
     {
-        area(reporting)
+        area(Reporting)
         {
             action(List)
             {
@@ -71,10 +71,10 @@ page 50034 "HISAudit Types"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "HISAudit List";
-                RunPageLink = "Audit Type" = FIELD(Type);
+                RunObject = page "HISAudit List";
+                RunPageLink = "Audit Type" = field(Type);
                 RunPageOnRec = false;
-                RunPageView = SORTING("Audit Type Code", "Audit Type", "Audit Reference");
+                RunPageView = sorting("Audit Type Code", "Audit Type", "Audit Reference");
             }
             action(Codes)
             {
@@ -83,10 +83,10 @@ page 50034 "HISAudit Types"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "HISAudit Codes";
-                RunPageLink = "Audit Type" = FIELD(Code);
-                RunPageView = SORTING(Code, "Audit Type")
-                              ORDER(Ascending);
+                RunObject = page "HISAudit Codes";
+                RunPageLink = "Audit Type" = field(Code);
+                RunPageView = sorting(Code, "Audit Type")
+                              order(ascending);
             }
             action("Sequenz Setup")
             {
@@ -95,32 +95,32 @@ page 50034 "HISAudit Types"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "HISAudit Sequence";
-                RunPageLink = "Audit Type" = FIELD(Type),
-                              "Audit Type Code" = FIELD(Code);
-                RunPageView = SORTING("Audit Type", "Audit Type Code", "Audit Reference");
+                RunObject = page "HISAudit Sequence";
+                RunPageLink = "Audit Type" = field(Type),
+                              "Audit Type Code" = field(Code);
+                RunPageView = sorting("Audit Type", "Audit Type Code", "Audit Reference");
             }
             action("Work Package Filter Setup")
             {
                 Caption = 'Work Package Filter Setup';
                 Image = FilterLines;
-                RunObject = Page "HISAudit Work Package Filters";
-                RunPageLink = "Audit Code" = FIELD(Code);
-                RunPageView = SORTING("Audit Code", "Work Package Code");
+                RunObject = page "HISAudit Work Package Filters";
+                RunPageLink = "Audit Code" = field(Code);
+                RunPageView = sorting("Audit Code", "Work Package Code");
             }
             action(Refresh)
             {
+                Caption = 'Refresh';
                 Image = AddAction;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
                 trigger OnAction()
                 var
                     pAuditToDo: Page "HISAudit To-Dos";
                 begin
                     pAuditToDo.SetAuditType(Rec.Code);
-                    pAuditToDo.RunModal;
+                    pAuditToDo.RunModal();
                 end;
             }
         }
@@ -134,4 +134,3 @@ page 50034 "HISAudit Types"
 }
 
 #pragma implicitwith restore
-

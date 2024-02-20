@@ -1,5 +1,6 @@
 report 50600 "HISCreate Job Forecast Batch"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ report 50600 "HISCreate Job Forecast Batch"
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = WHERE(Status = CONST(Open));
+            DataItemTableView = where(Status = const(Open));
             RequestFilterFields = "No.", "KVSPSAResponsibility Center", "Person Responsible";
 
             trigger OnAfterGetRecord()
@@ -23,50 +24,42 @@ report 50600 "HISCreate Job Forecast Batch"
                 PSAJobPSPHeaderLoc: Record KVSPSAJobPSPHeader;
             begin
                 if CheckForOpenForecast then begin
-                    JobForecastHeaderLoc.Reset;
+                    JobForecastHeaderLoc.Reset();
                     JobForecastHeaderLoc.SetRange("Job No.", "No.");
-                    if JobForecastHeaderLoc.FindLast then begin
-                        if JobForecastHeaderLoc."Forecast Status" = JobForecastHeaderLoc."Forecast Status"::Open then begin
-                            CurrReport.Skip;
-                        end;
-                    end;
+                    if JobForecastHeaderLoc.FindLast() then
+                        if JobForecastHeaderLoc."Forecast Status" = JobForecastHeaderLoc."Forecast Status"::Open then
+                            CurrReport.Skip();
                 end;
-                if JobStatisticMgt.CalcOrderValueLCY(Job, 2/*Both*/, '') < OrderValueLowerLimit then begin
-                    CurrReport.Skip;
-                end;
+                if JobStatisticMgt.CalcOrderValueLCY(Job, 2/*Both*/, '') < OrderValueLowerLimit then
+                    CurrReport.Skip();
 
-                PSAJobPSPHeaderLoc.Reset;
+                PSAJobPSPHeaderLoc.Reset();
                 PSAJobPSPHeaderLoc.SetRange("Job No.", "No.");
                 PSAJobPSPHeaderLoc.SetRange(Active, true);
-                if PSAJobPSPHeaderLoc.IsEmpty then begin
+                if PSAJobPSPHeaderLoc.IsEmpty then
                     exit;
-                end;
 
-                JobForecastHeader.Init;
+                JobForecastHeader.Init();
                 JobForecastHeader."No." := '';
                 JobForecastHeader.Validate("Job No.", "No.");
                 JobForecastHeader."FC Description" := IndividualFCDescription;
                 JobForecastHeader.Insert(true);
 
-                if FirstNo = '' then begin
+                if FirstNo = '' then
                     FirstNo := JobForecastHeader."No.";
-                end;
 
                 Clear(JobForecastFunctions);
                 // ToDo : Missing Function CreateForecast
                 //JobForecastFunctions.CreateForecast(JobForecastHeader);
-
             end;
 
             trigger OnPostDataItem()
             begin
-                if FirstNo <> '' then begin
-                    if JobForecastHeader."No." <> FirstNo then begin
-                        Message(SucessMsg, FirstNo, JobForecastHeader."No.");
-                    end else begin
+                if FirstNo <> '' then
+                    if JobForecastHeader."No." <> FirstNo then
+                        Message(SucessMsg, FirstNo, JobForecastHeader."No.")
+                    else
                         Message(SucessSingleMsg, FirstNo);
-                    end;
-                end;
             end;
 
             trigger OnPreDataItem()
@@ -82,30 +75,29 @@ report 50600 "HISCreate Job Forecast Batch"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Optionen)
                 {
                     Caption = 'Options';
                     field(OrderValueLowerLimit; OrderValueLowerLimit)
                     {
+                        ApplicationArea = All;
                         Caption = 'Minimum Order Value';
                         MinValue = 0;
                     }
                     field(IndividualFCDescription; IndividualFCDescription)
                     {
+                        ApplicationArea = All;
                         Caption = 'Default forecast description';
                     }
                     field(CheckForOpenForecast; CheckForOpenForecast)
                     {
+                        ApplicationArea = All;
                         Caption = 'Check for Open Forecast';
                     }
                 }
             }
-        }
-
-        actions
-        {
         }
 
         trigger OnOpenPage()
@@ -121,7 +113,7 @@ report 50600 "HISCreate Job Forecast Batch"
 
     trigger OnInitReport()
     begin
-        JobsSetup.Get;
+        JobsSetup.Get();
         OrderValueLowerLimit := JobsSetup."HISDefJobValue Forecast Filter";
     end;
 
@@ -130,11 +122,10 @@ report 50600 "HISCreate Job Forecast Batch"
         JobForecastHeader: Record "KVSPSAJob Forecast Header";
         JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
         JobForecastFunctions: Codeunit "KVSPSAJob Forecast Functions";
-        OrderValueLowerLimit: Decimal;
-        FirstNo: Code[20];
-        SucessMsg: Label 'Forecasts %1 to %2 has been created.';
-        IndividualFCDescription: Text[50];
-        SucessSingleMsg: Label 'Forecast %1 has been created.';
         CheckForOpenForecast: Boolean;
+        FirstNo: Code[20];
+        OrderValueLowerLimit: Decimal;
+        SucessMsg: Label 'Forecasts %1 to %2 has been created.';
+        SucessSingleMsg: Label 'Forecast %1 has been created.';
+        IndividualFCDescription: Text[50];
 }
-

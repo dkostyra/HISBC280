@@ -669,4 +669,3 @@ codeunit 50032 HISAZDCBridgeLib
     end;
     */
 }
-

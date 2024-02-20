@@ -1,14 +1,14 @@
 tableextension 50030 HIStableextension50030 extends "Purch. Rcpt. Line"
 {
     // #1..155
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-05  stw     195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -19,14 +19,13 @@ tableextension 50030 HIStableextension50030 extends "Purch. Rcpt. Line"
     {
         modify("Vendor Item No.")
         {
-
             //Unsupported feature: Property Modification (Data type) on ""Vendor Item No."(Field 70)".
 
             Description = 'HIS: Length increased';
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Purch. Rcpt. Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("Purch. Rcpt. Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -34,4 +33,3 @@ tableextension 50030 HIStableextension50030 extends "Purch. Rcpt. Line"
         }
     }
 }
-

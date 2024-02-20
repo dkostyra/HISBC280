@@ -1,7 +1,7 @@
 tableextension 50385 HIStableextension50385 extends "aWF - Employee"
 {
     // #1..30
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,4 +18,3 @@ tableextension 50385 HIStableextension50385 extends "aWF - Employee"
     //     }
     // }
 }
-

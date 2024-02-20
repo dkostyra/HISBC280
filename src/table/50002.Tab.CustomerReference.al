@@ -4,8 +4,9 @@ table 50002 "HISCustomer Reference"
     // 002 KT1477 DAKO 2021-03-08 Job No. added to Primary Key
 
     Caption = 'Customer Reference';
-    DrillDownPageID = "HISCustomer References";
-    LookupPageID = "HISCustomer References";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISCustomer References";
+    LookupPageId = "HISCustomer References";
 
     fields
     {
@@ -20,8 +21,9 @@ table 50002 "HISCustomer Reference"
         }
         field(4; "Customer Name"; Text[100])
         {
-            CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("Customer No.")));
+            CalcFormula = lookup(Customer.Name where("No." = field("Customer No.")));
             Caption = 'Customer Name';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(5; Treated; Boolean)
@@ -68,13 +70,13 @@ table 50002 "HISCustomer Reference"
 
     trigger OnDelete()
     begin
-        CheckCustomerReferenceExist;
+        CheckCustomerReferenceExist();
     end;
 
     trigger OnInsert()
     begin
         // HIS198.DAKO++
-        OnInsertCustRef;
+        OnInsertCustRef();
         // HIS198.DAKO--
         "User ID last modified" := UserId;
         "Date last modified" := Today;
@@ -83,7 +85,7 @@ table 50002 "HISCustomer Reference"
     trigger OnModify()
     begin
         // HIS198.DAKO++
-        OnInsertCustRef;
+        OnInsertCustRef();
         // HIS198.DAKO--
         "User ID last modified" := UserId;
         "Date last modified" := Today;
@@ -92,9 +94,9 @@ table 50002 "HISCustomer Reference"
     trigger OnRename()
     begin
         // HIS198.DAKO++
-        OnInsertCustRef;
+        OnInsertCustRef();
         // HIS198.DAKO--
-        CheckCustomerReferenceExist;
+        CheckCustomerReferenceExist();
     end;
 
     var
@@ -102,30 +104,29 @@ table 50002 "HISCustomer Reference"
 
     local procedure CheckCustomerReferenceExist() CustRefFound: Boolean
     var
-        SalesHeader: Record "Sales Header";
-        PSPLine: Record "KVSPSAJobPSPLine";
         AdvLine: Record "KVSADVAdvance Planning Entry";
         BudgetLine: Record "KVSPSA Job Budget Line";
+        PSPLine: Record KVSPSAJobPSPLine;
         ErrText001: Label 'Customer Reference is already used in %1 %2.';
     begin
         PSPLine.SetRange("HISCustomer Reference", xRec."Customer Reference No.");
         // HIS198.DAKO++
         PSPLine.SetRange("Job No.", "Job No.");
         // HIS198.DAKO--
-        if PSPLine.FindFirst then
-            Error(ErrText001, PSPLine.TableCaption, PSPLine.GetPosition);
+        if PSPLine.FindFirst() then
+            Error(ErrText001, PSPLine.TableCaption, PSPLine.GetPosition());
         AdvLine.SetRange("Customer Reference No.", xRec."Customer Reference No.");
         // HIS198.DAKO++
         AdvLine.SetRange("Job No.", "Job No.");
         // HIS198.DAKO--
-        if AdvLine.FindFirst then
-            Error(ErrText001, AdvLine.TableCaption, AdvLine.GetPosition);
+        if AdvLine.FindFirst() then
+            Error(ErrText001, AdvLine.TableCaption, AdvLine.GetPosition());
         BudgetLine.SetRange("HISCustomer Reference", xRec."Customer Reference No.");
         // HIS198.DAKO++
         BudgetLine.SetRange("Job No.", "Job No.");
         // HIS198.DAKO
-        if BudgetLine.FindFirst then
-            Error(ErrText001, BudgetLine.TableCaption, BudgetLine.GetPosition);
+        if BudgetLine.FindFirst() then
+            Error(ErrText001, BudgetLine.TableCaption, BudgetLine.GetPosition());
         CustRefFound := false;
     end;
 
@@ -138,9 +139,8 @@ table 50002 "HISCustomer Reference"
         irCustRef.SetRange("Customer Reference No.", "Customer Reference No.");
         irCustRef.SetRange("Job No.", "Job No.");
         irCustRef.SetFilter("Customer No.", '<>%1', "Customer No.");
-        if irCustRef.FindFirst then
+        if irCustRef.FindFirst() then
             Error(Text001, "Customer Reference No.", "Job No.", FieldCaption("Customer No."), "Customer No.");
         // HIS198.DAKO--
     end;
 }
-

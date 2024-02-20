@@ -2,7 +2,7 @@
 pageextension 50041 HISpageextension50041 extends "Sales Quote Subform"
 {
     // #1..98
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -21,12 +21,11 @@ pageextension 50041 HISpageextension50041 extends "Sales Quote Subform"
 
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
-                Description = 'HIS NEw';
                 ApplicationArea = All;
+                Description = 'HIS NEw';
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

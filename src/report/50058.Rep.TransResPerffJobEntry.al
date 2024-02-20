@@ -1,5 +1,7 @@
 report 50058 "Trans. Res. Perf. f. Job Entry"
 {
+    ApplicationArea = All;
+    Caption = 'Trans. Res. Perf. f. Job Entry';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------
@@ -9,7 +11,7 @@ report 50058 "Trans. Res. Perf. f. Job Entry"
     // ---------------------------------------------------------------
     // 001 2021-11-18  stw     1487         Copy report 5000231 "Transfer Res.Perf. to ProjAcc." inkl. KVS001
     //                                      Changed from Resource Entry to Job Ledger Entry
-    // 
+    //
     // HIS.DAKO  2022-10-26  Save Values for Request Page
 
     Caption = 'Transfer Resource Performance from Job Ledger Entry to Proj. Acc.';
@@ -314,7 +316,6 @@ report 50058 "Trans. Res. Perf. f. Job Entry"
                     Validate("Project Account No.");
                 end;
 
-
                 // Start KVS001.job
                 Quantity := 1;
                 // Stop KVS001.job
@@ -501,4 +502,3 @@ report 50058 "Trans. Res. Perf. f. Job Entry"
     end;
     */
 }
-

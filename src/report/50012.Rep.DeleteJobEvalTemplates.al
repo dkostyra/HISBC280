@@ -1,5 +1,6 @@
 report 50012 "HISDelete Job Eval. Templates"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,36 +13,22 @@ report 50012 "HISDelete Job Eval. Templates"
 
     dataset
     {
-        dataitem("Job Evaluation Template Header"; "KVSPSAJobEvaluationTemplateHdr")
+        dataitem("Job Evaluation Template Header"; KVSPSAJobEvaluationTemplateHdr)
         {
-            DataItemTableView = SORTING("Job No.", "Evaluation Book Code", "Posting Period");
+            DataItemTableView = sorting("Job No.", "Evaluation Book Code", "Posting Period");
             RequestFilterFields = "Job No.", "Evaluation Book Code", "Posting Period";
 
             trigger OnAfterGetRecord()
             begin
-                CurrReport.Break;
+                CurrReport.Break();
             end;
 
             trigger OnPreDataItem()
             begin
-                if Confirm(DeleteTemplatesQst, false) then begin
-                    if not IsEmpty then begin
+                if Confirm(DeleteTemplatesQst, false) then
+                    if not IsEmpty then
                         DeleteAll(true);
-                    end;
-                end;
             end;
-        }
-    }
-
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
         }
     }
 
@@ -52,4 +39,3 @@ report 50012 "HISDelete Job Eval. Templates"
     var
         DeleteTemplatesQst: Label 'Do you want to delete the Job Evaluation Templates?';
 }
-

@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50047 "HISaWF - Time of Absence Edit"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -16,7 +17,7 @@ page 50047 "HISaWF - Time of Absence Edit"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -32,13 +33,9 @@ page 50047 "HISaWF - Time of Absence Edit"
                 {
                     Editable = false;
                 }
-                field("Replacement by"; Rec."hisReplacement by") { }
+                field("Replacement by"; Rec."HISReplacement by") { }
             }
         }
-    }
-
-    actions
-    {
     }
 
     trigger OnClosePage()
@@ -57,8 +54,6 @@ page 50047 "HISaWF - Time of Absence Edit"
 
     var
         UserSetup: Record "User Setup";
-        aWFTimeChange: Codeunit "aWF - Check Time of Absence";
 }
 
 #pragma implicitwith restore
-

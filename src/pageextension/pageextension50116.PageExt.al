@@ -2,7 +2,7 @@
 pageextension 50116 HISpageextension50116 extends "Purchase Quote Archive"
 {
     // #1..44
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -16,27 +16,26 @@ pageextension 50116 HISpageextension50116 extends "Purchase Quote Archive"
         {
             field("HISCreated by"; Rec."HISCreated by")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
             field("HISCreated on"; Rec."HISCreated on")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
             field("HISChanged by"; Rec."HISChanged by")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
             field("HISChanged on"; Rec."HISChanged on")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
     }
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -59,17 +58,15 @@ pageextension 50116 HISpageextension50116 extends "Purchase Quote Archive"
     */
     //end;
 
-
-
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -79,4 +76,3 @@ pageextension 50116 HISpageextension50116 extends "Purchase Quote Archive"
 }
 
 #pragma implicitwith restore
-

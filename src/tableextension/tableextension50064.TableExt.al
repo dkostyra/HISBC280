@@ -1,7 +1,7 @@
 tableextension 50064 HIStableextension50064 extends "Time Sheet Detail"
 {
     // #1..28
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,25 +13,20 @@ tableextension 50064 HIStableextension50064 extends "Time Sheet Detail"
         field(50000; "HISWork Package Code"; Code[20])
         {
             Caption = 'Work Package Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "KVSPSAWork Package";
-
-            trigger OnValidate()
-            var
-                WorkPackageLoc: Record "KVSPSAWork Package";
-            begin
-            end;
         }
         field(50001; HISExpenses; Boolean)
         {
-            CalcFormula = Exist("KVSPSAWork Package" WHERE(Code = FIELD("HISWork Package Code"),
-                                                      "HISGen. Prod. Posting Group" = FILTER(<> '')));
+            CalcFormula = exist("KVSPSAWork Package" where(Code = field("HISWork Package Code"),
+                                                      "HISGen. Prod. Posting Group" = filter(<> '')));
             Caption = 'Expenses';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Time Sheet Detail"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("Time Sheet Detail"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -39,4 +34,3 @@ tableextension 50064 HIStableextension50064 extends "Time Sheet Detail"
         }
     }
 }
-

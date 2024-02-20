@@ -1,7 +1,7 @@
 tableextension 50076 HIStableextension50076 extends "Job G/L Account Price"
 {
     // #1..17
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50076 HIStableextension50076 extends "Job G/L Account Price"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Job G/L Account Price"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("Job G/L Account Price"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50076 HIStableextension50076 extends "Job G/L Account Price"
         }
     }
 }
-

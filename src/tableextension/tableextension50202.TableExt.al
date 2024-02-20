@@ -1,7 +1,7 @@
 tableextension 50202 HIStableextension50202 extends "KVSPSAPSP Job Text Line"
 {
     // #1..39
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50202 HIStableextension50202 extends "KVSPSAPSP Job Text Line"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAPSP Job Text Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAPSP Job Text Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50202 HIStableextension50202 extends "KVSPSAPSP Job Text Line"
         }
     }
 }
-

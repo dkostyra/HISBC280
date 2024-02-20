@@ -1,7 +1,7 @@
-tableextension 50214 HIStableextension50214 extends "kvspsaJob Contact"
+tableextension 50214 HIStableextension50214 extends "KVSPSAJob Contact"
 {
     // #1..25
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50214 HIStableextension50214 extends "kvspsaJob Contact"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("kvspsaJob Contact"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAJob Contact"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50214 HIStableextension50214 extends "kvspsaJob Contact"
         }
     }
 }
-

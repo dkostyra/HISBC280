@@ -1,7 +1,7 @@
-pageextension 50257 HISpageextension50257 extends "KVSPSAJobPSPHeader"
+pageextension 50257 HISpageextension50257 extends KVSPSAJobPSPHeader
 {
     // #1..28
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,21 +15,23 @@ pageextension 50257 HISpageextension50257 extends "KVSPSAJobPSPHeader"
         {
             action(HISKVS_ForecastEntries)
             {
+                ApplicationArea = All;
                 Caption = 'Job Forecast Entries';
                 Description = 'KVS New';
                 Image = Entries;
-                RunObject = Page "HISJob Forecast Entries";
-                RunPageLink = "Job No." = FIELD("Job No.");
-                RunPageView = SORTING("Job No.");
+                RunObject = page "HISJob Forecast Entries";
+                RunPageLink = "Job No." = field("Job No.");
+                RunPageView = sorting("Job No.");
             }
         }
-        addafter("Print")
+        addafter(Print)
         {
             group("Hörmann")
             {
                 Caption = 'Hörmann';
                 action(HISJobReporting)
                 {
+                    ApplicationArea = All;
                     Caption = 'Job Reporting';
                     Description = 'KVS New';
                     Image = "Report";
@@ -41,4 +43,3 @@ pageextension 50257 HISpageextension50257 extends "KVSPSAJobPSPHeader"
         }
     }
 }
-

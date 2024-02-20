@@ -1,14 +1,15 @@
 page 50019 "HISDimension Mapping Card"
 {
+    ApplicationArea = All;
     Caption = 'Dimensionsmapping Karte';
     PageType = Card;
     SourceTable = "HISDimension Mapping";
-    SourceTableView = SORTING("Dimension Code", "Dimension Value Code")
-                      ORDER(Ascending);
+    SourceTableView = sorting("Dimension Code", "Dimension Value Code")
+                      order(ascending);
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
@@ -47,12 +48,12 @@ page 50019 "HISDimension Mapping Card"
 
     actions
     {
-        area(creation)
+        area(Creation)
         {
             action(List)
             {
                 Caption = 'Übersicht';
-                RunObject = Page "HISDimension Mapping List";
+                RunObject = page "HISDimension Mapping List";
             }
         }
     }
@@ -63,4 +64,3 @@ page 50019 "HISDimension Mapping Card"
         Rec."Dimension Value Code" := Rec.GetFilter("Dimension Value Code");
     end;
 }
-

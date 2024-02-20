@@ -1,7 +1,7 @@
 tableextension 50154 HIStableextension50154 extends "KVSPSAJob Analysis View Entry"
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50154 HIStableextension50154 extends "KVSPSAJob Analysis View Ent
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAJob Analysis View Entry"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAJob Analysis View Entry"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50154 HIStableextension50154 extends "KVSPSAJob Analysis View Ent
         }
     }
 }
-

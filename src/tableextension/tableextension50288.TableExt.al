@@ -2,7 +2,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
 {
     fields
     {
-
         //Unsupported feature: Code Modification on ""Job No./Customer"(Field 10).OnValidate".
 
         //trigger /Customer"(Field 10)()
@@ -34,7 +33,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion (VariableCollection) on ""Job Task"(Field 33).OnValidate".
 
         //trigger (Variable: lDimTable)()
@@ -43,7 +41,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
         /*
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Job Task"(Field 33).OnValidate".
 
@@ -70,7 +67,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Travel-Purpose"(Field 50).OnLookup".
 
         //trigger OnLookup(var Text: Text): Boolean
@@ -90,7 +86,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
         SplittingHooks.LookupTravelPurpose(Rec);
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Travel-Purpose"(Field 50).OnValidate".
 
@@ -121,7 +116,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on "Description(Field 57).OnLookup".
 
         //trigger OnLookup(var Text: Text): Boolean
@@ -146,7 +140,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Pay Type Payment"(Field 59).OnLookup".
 
         //trigger OnLookup(var Text: Text): Boolean
@@ -167,7 +160,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion on ""Pay Type Payment"(Field 59)".
 
         //trigger OnValidate()
@@ -177,7 +169,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
         WagePostingFacade.CheckPayType("Pay Type Payment");
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Pay Type Payment Reverse"(Field 64).OnLookup".
 
@@ -199,7 +190,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion on ""Pay Type Payment Reverse"(Field 64)".
 
         //trigger OnValidate()
@@ -209,7 +199,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
         WagePostingFacade.CheckPayType("Pay Type Payment Reverse");
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Purpose Code"(Field 66).OnValidate".
 
@@ -247,7 +236,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
         //end;
     }
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnInsert".
 
     //trigger (Variable: lDimTable)()
@@ -256,7 +244,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnInsert".
 
@@ -304,7 +291,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "GetDimInformation(PROCEDURE 1113400030)".
 
     //procedure GetDimInformation();
@@ -328,7 +314,6 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
     OnAfterGetDimInformation(Rec, CurrFieldNo, pDimTableNo, pDimCode);
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "CreateDim(PROCEDURE 26)".
 
@@ -390,58 +375,4 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
     local procedure OnAfterFoundDim(var CRKSplitting: Record "CRK Splitting"; var FieldNo: Integer; var DimTableNo: array[12] of Integer; var DimCode: array[12] of Code[20])
     begin
     end;
-
-
-
-
-    //Unsupported feature: Property Modification (Dimensions) on ""Travel-Purpose"(Field 50).OnValidate.lDimTable(Variable 1113400002)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //"Travel-Purpose" : 2;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //"Travel-Purpose" : 12;
-    //Variable type has not been exported.
-
-
-    //Unsupported feature: Property Modification (Dimensions) on ""Travel-Purpose"(Field 50).OnValidate.lDimCode(Variable 1113400001)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //"Travel-Purpose" : 2;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //"Travel-Purpose" : 12;
-    //Variable type has not been exported.
-
-
-    //Unsupported feature: Property Modification (Dimensions) on ""Purpose Code"(Field 66).OnValidate.lDimTable(Variable 1113400004)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //"Purpose Code" : 2;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //"Purpose Code" : 12;
-    //Variable type has not been exported.
-
-
-    //Unsupported feature: Property Modification (Dimensions) on ""Purpose Code"(Field 66).OnValidate.lDimCode(Variable 1113400003)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //"Purpose Code" : 2;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //"Purpose Code" : 12;
-    //Variable type has not been exported.
-
-    var
-        lDimTable: array[12] of Integer;
-        lDimCode: array[12] of Code[20];
-
-    var
-        WagePostingFacade: Codeunit "CRK Wage Posting Facade";
 }
-

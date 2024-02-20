@@ -10,7 +10,7 @@ tableextension 50069 HIStableextension50069 extends "Job Task Dimension"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Job Task Dimension"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("Job Task Dimension"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -18,4 +18,3 @@ tableextension 50069 HIStableextension50069 extends "Job Task Dimension"
         }
     }
 }
-

@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50201 "HISIncoming SAP G/L Data List"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,7 +19,7 @@ page 50201 "HISIncoming SAP G/L Data List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -51,7 +52,7 @@ page 50201 "HISIncoming SAP G/L Data List"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("SAP Incoming G/L Data Error Log")
             {
@@ -60,15 +61,14 @@ page 50201 "HISIncoming SAP G/L Data List"
                 Promoted = true;
                 PromotedCategory = Category4;
                 PromotedIsBig = true;
-                RunObject = Page "HISSAP Inc. G/L Data Error Log";
-                RunPageLink = "G/L Data Transaction No." = FIELD("Transaction No.");
+                RunObject = page "HISSAP Inc. G/L Data Error Log";
+                RunPageLink = "G/L Data Transaction No." = field("Transaction No.");
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("Transfer G/L Data")
             {
-                ApplicationArea = All;
                 Caption = 'Transfer G/L Data';
                 Image = TransferToLines;
                 Promoted = true;
@@ -138,4 +138,3 @@ page 50201 "HISIncoming SAP G/L Data List"
 }
 
 #pragma implicitwith restore
-

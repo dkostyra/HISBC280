@@ -1,7 +1,7 @@
 pageextension 50103 HISpageextension50103 extends "Posted Assembly Order"
 {
     // #1..12
-    // 
+    //
     // 001 2022-05-17  DAKO  HIS Merge   New PartPages Assembly Spare Parts, Assembly Package
     layout
     {
@@ -9,30 +9,28 @@ pageextension 50103 HISpageextension50103 extends "Posted Assembly Order"
         {
             part("Assembly Spare Parts"; "HISPosted Assembly Spare Parts")
             {
-                Caption = 'Assembly Spare Parts';
                 ApplicationArea = All;
+                Caption = 'Assembly Spare Parts';
                 ShowFilter = false;
-                SubPageLink = "No." = FIELD("No.");
-                SubPageView = SORTING("No.", Type, "Line No.")
-                              ORDER(Ascending)
-                              WHERE(Type = CONST("Spare Part"));
+                SubPageLink = "No." = field("No.");
+                SubPageView = sorting("No.", Type, "Line No.")
+                              order(ascending)
+                              where(Type = const("Spare Part"));
             }
             part("Assembly Package"; "HISPosted Assembly Packing")
             {
-                Caption = 'Assembly Package';
                 ApplicationArea = All;
+                Caption = 'Assembly Package';
                 ShowFilter = false;
-                SubPageLink = "No." = FIELD("No.");
-                SubPageView = SORTING("No.", Type, "Line No.")
-                              ORDER(Ascending)
-                              WHERE(Type = CONST(Coverage));
+                SubPageLink = "No." = field("No.");
+                SubPageView = sorting("No.", Type, "Line No.")
+                              order(ascending)
+                              where(Type = const(Coverage));
             }
         }
     }
     actions
     {
-
-
         //Unsupported feature: Code Modification on "Print(Action 28).OnAction".
 
         //trigger OnAction()
@@ -54,4 +52,3 @@ pageextension 50103 HISpageextension50103 extends "Posted Assembly Order"
         //end;
     }
 }
-

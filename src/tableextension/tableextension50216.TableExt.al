@@ -2,7 +2,7 @@ tableextension 50216 HIStableextension50216 extends KVSPSAPostPurchInvLedgerEntr
 
 {
     // #1..23
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,7 +13,7 @@ tableextension 50216 HIStableextension50216 extends KVSPSAPostPurchInvLedgerEntr
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(KVSPSAPostPurchInvLedgerEntry."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAPostPurchInvLedgerEntry."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -21,4 +21,3 @@ tableextension 50216 HIStableextension50216 extends KVSPSAPostPurchInvLedgerEntr
         }
     }
 }
-

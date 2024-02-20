@@ -1,12 +1,14 @@
 report 50501 "HISUpdate Job Prices"
 {
+    ApplicationArea = All;
+    Caption = 'Update Job Prices';
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 000 2021-11-18  stw     1306         created
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSTECHNIK GmbH
     // ---------------------------------------------------------------
@@ -14,32 +16,22 @@ report 50501 "HISUpdate Job Prices"
     // ---------------------------------------------------------------
     // 001 HIS219  2021-03-03  DAKO    200046106    Assign new Field "Price Source Document No."
     DefaultLayout = RDLC;
+    Permissions = tabledata "Job Ledger Entry" = rm,
+                  tabledata "Res. Ledger Entry" = rm;
     RDLCLayout = './src/layout/UpdateJobPrices.rdlc';
-
-    Caption = 'Update Job Prices';
-    Permissions = TableData "Job Ledger Entry" = rm,
-                  TableData "Res. Ledger Entry" = rm;
 
     dataset
     {
         dataitem(Job; Job)
         {
             PrintOnlyIfDetail = true;
-            RequestFilterFields = "No.", Status, "kvspsaJob Type";
+            RequestFilterFields = "No.", Status, "KVSPSAJob Type";
             dataitem("Job Ledger Entry"; "Job Ledger Entry")
             {
-                DataItemLink = "Job No." = FIELD("No.");
-                DataItemTableView = SORTING("Job No.", "Posting Date") WHERE("Entry Type" = CONST(Usage));
+                DataItemLink = "Job No." = field("No.");
+                DataItemTableView = sorting("Job No.", "Posting Date") where("Entry Type" = const(Usage));
                 RequestFilterFields = "Posting Date", "Job No.", Type, "No.";
-                column(JobNo_Job; "Job No.")
-                {
-                    IncludeCaption = true;
-                }
-                column(EntryNo_JLE; "Entry No.")
-                {
-                    IncludeCaption = true;
-                }
-                column(PostingDate_JLE; "Posting Date")
+                column(DirectUnitCost_JLE; "Direct Unit Cost (LCY)")
                 {
                     IncludeCaption = true;
                 }
@@ -47,19 +39,32 @@ report 50501 "HISUpdate Job Prices"
                 {
                     IncludeCaption = true;
                 }
-                column(Type_JLE; Type)
+                column(EntryNo_JLE; "Entry No.")
                 {
                     IncludeCaption = true;
                 }
+                column(JobNo_Job; "Job No.")
+                {
+                    IncludeCaption = true;
+                }
+                column(NewDirectUnitCost_JLE; NewDirectUnitCost) { }
+                column(NewTotalCost_JLE; NewTotalCost) { }
+                column(NewUnitCost_JLE; NewUnitCost) { }
                 column(No_JLE; "No.")
                 {
                     IncludeCaption = true;
                 }
-                column(WorkPackage_JLE; "KVSPSAWork Package Code")
+                column(PostingDate_JLE; "Posting Date")
                 {
                     IncludeCaption = true;
                 }
-                column(DirectUnitCost_JLE; "Direct Unit Cost (LCY)")
+                column(PriceChanged_JLE; "Total Cost" <> NewTotalCost) { }
+                column(StatusTxt_JLE; TestTxt) { }
+                column(TotalCost_JLE; "Total Cost")
+                {
+                    IncludeCaption = true;
+                }
+                column(Type_JLE; Type)
                 {
                     IncludeCaption = true;
                 }
@@ -67,31 +72,24 @@ report 50501 "HISUpdate Job Prices"
                 {
                     IncludeCaption = true;
                 }
-                column(TotalCost_JLE; "Total Cost")
+                column(WorkPackage_JLE; "KVSPSAWork Package Code")
                 {
                     IncludeCaption = true;
                 }
-                column(NewDirectUnitCost_JLE; NewDirectUnitCost) { }
-                column(NewUnitCost_JLE; NewUnitCost) { }
-                column(NewTotalCost_JLE; NewTotalCost) { }
-                column(StatusTxt_JLE; TestTxt) { }
-                column(PriceChanged_JLE; "Total Cost" <> NewTotalCost) { }
 
                 trigger OnAfterGetRecord()
                 var
                     NewUnitCostLCYLoc: Decimal;
                 begin
                     ProgressCounter := ProgressCounter + 1;
-                    UpdateProgressDlg;
-                    if CommitAfterNoOfRecord <> 0 then begin
+                    UpdateProgressDlg();
+                    if CommitAfterNoOfRecord <> 0 then
                         CommitCounter := CommitCounter + 1;
-                    end;
 
                     if ("Entry Type" <> "Entry Type"::Usage) or
                        ("Document No." <> '')
-                    then begin
-                        CurrReport.Skip;
-                    end;
+                    then
+                        CurrReport.Skip();
 
                     OldDirectUnitCost := "Direct Unit Cost (LCY)";
                     OldUnitCost := "Unit Cost";
@@ -105,49 +103,40 @@ report 50501 "HISUpdate Job Prices"
                        (NewUnitCostLCYLoc = "Unit Cost (LCY)") and
                        (NewDirectUnitCost = "Direct Unit Cost (LCY)") and
                        (TestTxt = '')
-                    then begin
-                        CurrReport.Skip;
-                    end;
+                    then
+                        CurrReport.Skip();
 
                     // Test old Entry Consistency
-                    if Quantity <> 0 then begin
-                        if Round(Quantity * "Unit Cost", 0.01) <> "Total Cost" then begin
+                    if Quantity <> 0 then
+                        if Round(Quantity * "Unit Cost", 0.01) <> "Total Cost" then
                             AddTestTxt(StrSubstNo(C_TotalCostDifferTxt, "Total Cost", Round(Quantity * "Unit Cost"), 0.01));
-                        end;
-                    end;
                     if not AllowedPostingDate("Posting Date") then begin
                         AddTestTxt(StrSubstNo(C_PostingDateTxt, "Posting Date"));
-                        if DoUpdate then begin
+                        if DoUpdate then
                             Error(C_PostingDateTxt, "Posting Date");
-                        end;
                     end;
 
-                    if Job.Blocked <> Job.Blocked::" " then begin
+                    if Job.Blocked <> Job.Blocked::" " then
                         AddTestTxt(StrSubstNo(C_JobBlockedTxt, "Job No."));
-                    end;
 
-                    if Job.Status = Job.Status::Completed then begin
+                    if Job.Status = Job.Status::Completed then
                         AddTestTxt(StrSubstNo(C_JobStatusTxt, "Job No.", Job.Status));
-                    end;
 
-                    if "Currency Code" <> '' then begin
+                    if "Currency Code" <> '' then
                         AddTestTxt(C_CurrencyNotSupportedTxt);
-                    end;
 
                     if DoUpdate then begin
                         TestField("Currency Code", '');
                         UpdateLedgerEntryPrices("Job Ledger Entry");
-                        if CommitAfterNoOfRecord <> 0 then begin
+                        if CommitAfterNoOfRecord <> 0 then
                             if CommitCounter >= CommitAfterNoOfRecord then begin
-                                Commit;
+                                Commit();
                                 CommitCounter := 0;
                             end;
-                        end;
                     end;
 
-                    if NoCorrectionDocumentNeeded then begin
-                        CurrReport.Skip;
-                    end;
+                    if NoCorrectionDocumentNeeded then
+                        CurrReport.Skip();
                 end;
 
                 trigger OnPostDataItem()
@@ -159,18 +148,18 @@ report 50501 "HISUpdate Job Prices"
                 begin
                     TotalNoOfRecords := Count;
                     ProgressCounter := 0;
-                    UpdateProgressDlgJLECount;
+                    UpdateProgressDlgJLECount();
                 end;
             }
 
             trigger OnAfterGetRecord()
             begin
-                UpdateProgressDlgJob;
+                UpdateProgressDlgJob();
             end;
         }
         dataitem(StaticData; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             MaxIteration = 1;
             column(CompanyName; CompanyName)
             {
@@ -186,16 +175,16 @@ report 50501 "HISUpdate Job Prices"
 
     requestpage
     {
-
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Optionen)
                 {
                     Caption = 'Options';
                     field(DoUpdate; DoUpdate)
                     {
+                        ApplicationArea = All;
                         Caption = 'Save Update';
 
                         trigger OnValidate()
@@ -208,21 +197,19 @@ report 50501 "HISUpdate Job Prices"
                     }
                     field(NoCorrectionDocumentNeeded; NoCorrectionDocumentNeeded)
                     {
+                        ApplicationArea = All;
                         Caption = 'No Correction Document Needed (No View of Changes)';
                         Editable = DoUpdate;
                     }
                     field(CommitAfterNoOfRecord; CommitAfterNoOfRecord)
                     {
+                        ApplicationArea = All;
                         Caption = 'Commit after every nth record';
                         Editable = DoUpdate;
                         MinValue = 0;
                     }
                 }
             }
-        }
-
-        actions
-        {
         }
 
         trigger OnOpenPage()
@@ -243,17 +230,16 @@ report 50501 "HISUpdate Job Prices"
 
     trigger OnPostReport()
     begin
-        CloseProgressDlg;
+        CloseProgressDlg();
     end;
 
     trigger OnPreReport()
     begin
-        OpenProgressDlg;
+        OpenProgressDlg();
         UserSetup.Get(UserId);
-        if DoUpdate then begin
+        if DoUpdate then
             UserSetup.TestField("HISUpdate Prices In Entries", true);
-        end;
-        GLSetup.Get;
+        GLSetup.Get();
 
         AllowPostingFrom := UserSetup."Allow Posting From";
         AllowPostingTo := UserSetup."Allow Posting To";
@@ -263,46 +249,44 @@ report 50501 "HISUpdate Job Prices"
             AllowPostingFrom := GLSetup."Allow Posting From";
             AllowPostingTo := GLSetup."Allow Posting To";
         end;
-        if AllowPostingTo = 0D then begin
+        if AllowPostingTo = 0D then
             AllowPostingTo := 99991231D;
-        end;
     end;
 
     var
-        UserSetup: Record "User Setup";
         GLSetup: Record "General Ledger Setup";
+        UserSetup: Record "User Setup";
         SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
-        ProgressWindow: Dialog;
-        TestTxt: Text;
-        OldDirectUnitCost: Decimal;
-        OldUnitCost: Decimal;
-        OldTotalCost: Decimal;
-        C_TotalCostDifferTxt: Label 'Quantity * price should correspond to %1, but corresponds to %2. Check case.';
-        NewDirectUnitCost: Decimal;
-        NewUnitCost: Decimal;
-        NewTotalCost: Decimal;
-        C_PostingDateTxt: Label 'Posting Date %1 is not allowed.';
+        DoUpdate: Boolean;
+        NoCorrectionDocumentNeeded: Boolean;
         AllowPostingFrom: Date;
         AllowPostingTo: Date;
-        DoUpdate: Boolean;
-        C_JobStatusTxt: Label 'Job %1 has Status %2.';
-        C_JobBlockedTxt: Label 'Job %1 is blocked.';
-        C_CurrencyNotSupportedTxt: Label 'Entries with Currency are not supported actually.';
-        NoCorrectionDocumentNeeded: Boolean;
-        CommitAfterNoOfRecord: Integer;
-        TotalNoOfRecords: Integer;
-        ProgressCounter: Integer;
-        CommitCounter: Integer;
-        C_ProgressTxt: Label 'Check and update Job Ledger entries:\#################1\@@@@@@@@@@@@@@@@@2 von\#################3';
         LastUpdate: DateTime;
+        NewDirectUnitCost: Decimal;
+        NewTotalCost: Decimal;
+        NewUnitCost: Decimal;
+        OldDirectUnitCost: Decimal;
+        OldTotalCost: Decimal;
+        OldUnitCost: Decimal;
+        ProgressWindow: Dialog;
+        CommitAfterNoOfRecord: Integer;
+        CommitCounter: Integer;
+        ProgressCounter: Integer;
+        TotalNoOfRecords: Integer;
+        C_CurrencyNotSupportedTxt: Label 'Entries with Currency are not supported actually.';
+        C_JobBlockedTxt: Label 'Job %1 is blocked.';
+        C_JobStatusTxt: Label 'Job %1 has Status %2.';
+        C_PostingDateTxt: Label 'Posting Date %1 is not allowed.';
+        C_ProgressTxt: Label 'Check and update Job Ledger entries:\#################1\@@@@@@@@@@@@@@@@@2 von\#################3';
+        C_TotalCostDifferTxt: Label 'Quantity * price should correspond to %1, but corresponds to %2. Check case.';
+        TestTxt: Text;
 
     local procedure AddTestTxt(NewTxtPar: Text)
     begin
-        if TestTxt <> '' then begin
-            TestTxt := TestTxt + ', ' + NewTxtPar;
-        end else begin
+        if TestTxt <> '' then
+            TestTxt := TestTxt + ', ' + NewTxtPar
+        else
             TestTxt := NewTxtPar;
-        end;
     end;
 
     local procedure AllowedPostingDate(PostingDatePar: Date): Boolean
@@ -317,7 +301,7 @@ report 50501 "HISUpdate Job Prices"
         JobJournalLineLoc: Record "Job Journal Line";
     begin
         SingleInstanceMgt.SetSkipJobChecksForAdditionCalculation(true);
-        JobJournalLineLoc.Init;
+        JobJournalLineLoc.Init();
         JobJournalLineLoc.Validate("Posting Date", JobLedgerEntryVar."Posting Date");
         JobJournalLineLoc.Validate("Job No.", JobLedgerEntryVar."Job No.");
         JobJournalLineLoc."KVSPSAWork Package Code" := JobLedgerEntryVar."KVSPSAWork Package Code";
@@ -373,49 +357,41 @@ report 50501 "HISUpdate Job Prices"
 
     local procedure OpenProgressDlg()
     begin
-        if not GuiAllowed then begin
+        if not GuiAllowed then
             exit;
-        end;
         ProgressWindow.Open(C_ProgressTxt);
     end;
 
     local procedure UpdateProgressDlgJob()
     begin
-        if not GuiAllowed then begin
+        if not GuiAllowed then
             exit;
-        end;
         ProgressWindow.Update(1, Job."No.");
     end;
 
     local procedure UpdateProgressDlgJLECount()
     begin
-        if not GuiAllowed then begin
+        if not GuiAllowed then
             exit;
-        end;
         ProgressWindow.Update(3, TotalNoOfRecords);
     end;
 
     local procedure UpdateProgressDlg()
     begin
-        if not GuiAllowed then begin
+        if not GuiAllowed then
             exit;
-        end;
         // Update twice a second
-        if LastUpdate <> 0DT then begin
-            if CurrentDateTime - LastUpdate < 500 then begin
+        if LastUpdate <> 0DT then
+            if CurrentDateTime - LastUpdate < 500 then
                 exit;
-            end;
-        end;
         ProgressWindow.Update(2, Round((ProgressCounter / TotalNoOfRecords) * 10000, 1));
         LastUpdate := CurrentDateTime;
     end;
 
     local procedure CloseProgressDlg()
     begin
-        if not GuiAllowed then begin
+        if not GuiAllowed then
             exit;
-        end;
-        ProgressWindow.Close;
+        ProgressWindow.Close();
     end;
 }
-

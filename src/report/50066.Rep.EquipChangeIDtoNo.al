@@ -1,26 +1,27 @@
-report 50066 "HISEquip_Change_IDtoNo"
+report 50066 HISEquip_Change_IDtoNo
 {
+    ApplicationArea = All;
+    Caption = 'HISEquip_Change_IDtoNo';
     ProcessingOnly = true;
-
     dataset
     {
         dataitem(Equipment; HISEquipment)
         {
-            DataItemTableView = SORTING(ID);
+            DataItemTableView = sorting(ID);
             RequestFilterFields = ID;
             dataitem("Equipment Check Entry"; "HISEquipment Check Entry")
             {
-                DataItemLink = ID = FIELD(ID);
+                DataItemLink = ID = field(ID);
 
                 trigger OnAfterGetRecord()
                 begin
                     "Equipment Check Entry"."Equipment No." := Format("Equipment Check Entry".ID);
-                    "Equipment Check Entry".Modify;
+                    "Equipment Check Entry".Modify();
                 end;
             }
             dataitem("Equipment Spare Part"; "HISEquipment Spare Part")
             {
-                DataItemLink = "Equipment No." = FIELD(ID);
+                DataItemLink = "Equipment No." = field(ID);
 
                 trigger OnAfterGetRecord()
                 begin
@@ -32,20 +33,8 @@ report 50066 "HISEquip_Change_IDtoNo"
             begin
                 Equipment."Equipment No." := Format(Equipment.ID);
                 Equipment."Belongs to Equipment No." := Format(Equipment."Main Equipment No.");
-                Equipment.Modify;
+                Equipment.Modify();
             end;
-        }
-    }
-
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
         }
     }
 
@@ -53,4 +42,3 @@ report 50066 "HISEquip_Change_IDtoNo"
     {
     }
 }
-

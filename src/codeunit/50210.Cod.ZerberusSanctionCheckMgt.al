@@ -9,7 +9,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     // 000 2021-12-10  stw     209          Created
     //                         1344         Added Code in RunCheck
     //                                      Set Zerberus transaction flag to SOAP Codeunit
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -232,7 +232,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                 ;
                 BlockCounterLoc += 1;
             end;     //HIS043.dako++
-
         until CustomerPar.Next = 0;
     end;
 
@@ -340,7 +339,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         TempBlob.Blob.CreateInStream(XMLInStream);
 
         // Save File from XML DotNet - only for tests TODO
-        
+
         // IF (STRPOS(USERID,'KVD') = 1) OR (STRPOS(USERID,'HIADK') <> 0) THEN BEGIN
         //   IF CONFIRM('Save xml Request?',TRUE) THEN BEGIN
         //     XMLFileNameLoc := FileMgtLoc.ServerTempFileName('xml');
@@ -349,8 +348,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         //     XMLFileNameLoc := FileMgtLoc.MoveAndRenameClientFile(FileMgtLoc.DownloadTempFile(XMLFileNameLoc),'Request.xml',FolderLoc);
         //   END;
         // END;
-        
-
     end;
 
     local procedure BuildRequestBody(var TempBlobVar: Record TempBlob; var SanctionDataProtocolVar: Record "HISSanction Data Protocol")
@@ -1085,4 +1082,3 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     end;
     */
 }
-

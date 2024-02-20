@@ -8,68 +8,59 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
     // 000 2021-12-10  stw     134         Created
     //                         134         added functionality for status = ignored
 
-
     trigger OnRun()
     var
         SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
     begin
-        SAPGLDataBufferLoc.Reset;
+        SAPGLDataBufferLoc.Reset();
         SAPGLDataBufferLoc.SetRange(Status, SAPGLDataBufferLoc.Status::Imported);
         SAPGLDataBufferLoc.SetRange("Line No.", 10000);
-        if SAPGLDataBufferLoc.FINDSET(FALSE) then begin
+        if SAPGLDataBufferLoc.FindSet(false) then
             repeat
                 TransferData(SAPGLDataBufferLoc."Transaction No.");
-            until SAPGLDataBufferLoc.Next = 0;
-        end;
+            until SAPGLDataBufferLoc.Next() = 0;
     end;
 
     var
-        C_ValuenotExistsErr: Label 'The value%1 of field %2 does not exist in table%3!';
-        C_ValueExistErr: Label 'The value%1 of field %2 already exist in table%3!';
         C_AccUnitErr: Label 'The imported accounting unit %1 does not equal the value in %2.';
-        C_PostingErr: Label 'Posting Error: %1';
-        C_GenJnlLineFillErr: Label 'Error when filling the booklet sheet Line: %1';
         C_DeleteErrorLogConfirm: Label 'Should the existing errors be deleted? The data records cannot be transferred afterwards.';
-        C_DataAlreadyTransferedErr: Label 'The record ist already transfered.';
         C_ErrorsFoundMsg: Label 'At least one incorrect data record was found for transaction %1. Transactions can only be transferred completely without errors.';
+        C_GenJnlLineFillErr: Label 'Error when filling the booklet sheet Line: %1';
+        C_PostingErr: Label 'Posting Error: %1';
+        C_ValuenotExistsErr: Label 'The value%1 of field %2 does not exist in table%3!';
 
     internal procedure TransferData(IncGLDataNoPar: Code[10])
     var
+        GenJournalLineLoc: Record "Gen. Journal Line";
         SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
         SAPGLDataBufferLoc2: Record "HISSAP G/L Data Buffer";
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         UserSetupLoc: Record "User Setup";
-        GenJournalLineLoc: Record "Gen. Journal Line";
     begin
-        if IncGLDataNoPar = '' then begin
+        if IncGLDataNoPar = '' then
             exit;
-        end;
-        SAPInterfaceSetupLoc.Get;
-        if not SAPInterfaceSetupLoc."SAP Interface active" then begin
+        SAPInterfaceSetupLoc.Get();
+        if not SAPInterfaceSetupLoc."SAP Interface active" then
             exit;
-        end;
 
         UserSetupLoc.Get(UserId);
         UserSetupLoc.TestField("HISSAP Interface Administrator", true);
 
         SAPGLDataBufferLoc.SetRange("Transaction No.", IncGLDataNoPar);
-        if SAPGLDataBufferLoc.IsEmpty then begin
+        if SAPGLDataBufferLoc.IsEmpty then
             exit;
-        end;
 
-        if not CheckGLData(IncGLDataNoPar) then begin
+        if not CheckGLData(IncGLDataNoPar) then
             exit;
-        end;
-        if SAPGLDataBufferLoc.FINDSET(FALSE) then begin
+        if SAPGLDataBufferLoc.FindSet(false) then begin
             SAPGLDataBufferLoc2.SetRange("Transaction No.", SAPGLDataBufferLoc."Transaction No.");
             SAPGLDataBufferLoc2.SetRange(Status, SAPGLDataBufferLoc2.Status::Error);
             if not SAPGLDataBufferLoc2.IsEmpty then begin
                 Message(C_ErrorsFoundMsg, SAPGLDataBufferLoc."Transaction No.");
                 exit;
             end;
-            if SAPGLDataBufferLoc.Status = SAPGLDataBufferLoc.Status::Imported then begin
+            if SAPGLDataBufferLoc.Status = SAPGLDataBufferLoc.Status::Imported then
                 FillGenJnlLine(SAPGLDataBufferLoc, GenJournalLineLoc);
-            end;
         end;
     end;
 
@@ -80,49 +71,45 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
     begin
         if IncGLDataNoPar <> '' then begin
             SAPGLDataBufferLoc.SetRange("Transaction No.", IncGLDataNoPar);
-            if SAPGLDataBufferLoc.IsEmpty then begin
+            if SAPGLDataBufferLoc.IsEmpty then
                 exit;
-            end;
             SAPIncGLDataErrorLogLoc.SetRange("G/L Data Transaction No.", IncGLDataNoPar);
         end;
-        if not SAPIncGLDataErrorLogLoc.IsEmpty then begin
+        if not SAPIncGLDataErrorLogLoc.IsEmpty then
             SAPIncGLDataErrorLogLoc.DeleteAll(false);
-        end;
         SAPGLDataBufferLoc.SetFilter(Status, '%1|%2|%3', SAPGLDataBufferLoc.Status::Imported, SAPGLDataBufferLoc.Status::Error, SAPGLDataBufferLoc.Status::"Error in Transfer");
-        if SAPGLDataBufferLoc.FINDSET(FALSE) then begin
+        if SAPGLDataBufferLoc.FindSet(false) then
             CheckGLDataTableRel(IncGLDataNoPar, SAPGLDataBufferLoc);
-        end;
         exit(SAPGLDataBufferLoc.Status = SAPGLDataBufferLoc.Status::Imported);
     end;
 
     local procedure CheckGLDataTableRel(IncGLDataNoPar: Code[10]; var SAPGLDataBufferVar: Record "HISSAP G/L Data Buffer")
     var
-        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        GLAccountLoc: Record "G/L Account";
         DimensionValueLoc: Record "Dimension Value";
+        GLAccountLoc: Record "G/L Account";
         GLSetupLoc: Record "General Ledger Setup";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         ErrorsFound: Boolean;
     begin
-        SAPInterfaceSetupLoc.Get;
-        GLSetupLoc.Get;
+        SAPInterfaceSetupLoc.Get();
+        GLSetupLoc.Get();
         repeat
-            GLAccountLoc.Reset;
-            DimensionValueLoc.Reset;
+            GLAccountLoc.Reset();
+            DimensionValueLoc.Reset();
             ErrorsFound := false;
             if SAPGLDataBufferVar."Accounting Unit" <> SAPInterfaceSetupLoc."Accounting Unit" then begin
                 SetErrorMessage(SAPGLDataBufferVar, 0, SAPInterfaceSetupLoc.TableCaption);
                 ErrorsFound := true;
             end;
-            if not GLAccountLoc.Get(SAPGLDataBufferVar."G/L Account") then begin
+            if not GLAccountLoc.Get(SAPGLDataBufferVar."G/L Account") then
                 if SAPGLDataBufferVar."G/L Account" <> SAPInterfaceSetupLoc."Inc. G/L Acc. for TE Postings" then begin
                     SetErrorMessage(SAPGLDataBufferVar, 1, GLAccountLoc.TableCaption);
                     ErrorsFound := true;
                 end;
-            end;
-            GLSetupLoc.Get;
+            GLSetupLoc.Get();
             DimensionValueLoc.SetRange("Dimension Code", GLSetupLoc."Shortcut Dimension 1 Code");
             DimensionValueLoc.SetRange(Code, SAPGLDataBufferVar."Cost Center");
-            if not DimensionValueLoc.FindFirst then;
+            if not DimensionValueLoc.FindFirst() then;
             if ErrorsFound then begin
                 SAPGLDataBufferVar.Status := SAPGLDataBufferVar.Status::Error;
                 SAPGLDataBufferVar.Modify(false);
@@ -130,7 +117,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
                 SAPGLDataBufferVar.Status := SAPGLDataBufferVar.Status::Imported;
                 SAPGLDataBufferVar.Modify(false);
             end;
-        until SAPGLDataBufferVar.Next = 0;
+        until SAPGLDataBufferVar.Next() = 0;
     end;
 
     local procedure SetErrorMessage(var SAPGLDataBufferVar: Record "HISSAP G/L Data Buffer"; ErrorTypePar: Option "0","1","2","3"; TableNamePar: Text)
@@ -140,75 +127,67 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
     begin
         SAPIncGLDataErrorLogLoc.SetRange("G/L Data Transaction No.", SAPGLDataBufferVar."Transaction No.");
         SAPIncGLDataErrorLogLoc.SetRange("G/L Data Line No.", SAPGLDataBufferVar."Line No.");
-        if SAPIncGLDataErrorLogLoc.FindLast then begin
-            LineNoLoc := SAPIncGLDataErrorLogLoc."Line No." + 10000;
-        end else begin
+        if SAPIncGLDataErrorLogLoc.FindLast() then
+            LineNoLoc := SAPIncGLDataErrorLogLoc."Line No." + 10000
+        else
             LineNoLoc := 10000;
-        end;
-        SAPIncGLDataErrorLogLoc.Reset;
-        SAPIncGLDataErrorLogLoc.Init;
+        SAPIncGLDataErrorLogLoc.Reset();
+        SAPIncGLDataErrorLogLoc.Init();
         SAPIncGLDataErrorLogLoc."G/L Data Transaction No." := SAPGLDataBufferVar."Transaction No.";
         SAPIncGLDataErrorLogLoc."G/L Data Line No." := SAPGLDataBufferVar."Line No.";
         SAPIncGLDataErrorLogLoc."Line No." := LineNoLoc;
         case ErrorTypePar of
             0:
-                begin
-                    SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_AccUnitErr, SAPGLDataBufferVar."Accounting Unit", TableNamePar);
-                end;
+
+                SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_AccUnitErr, SAPGLDataBufferVar."Accounting Unit", TableNamePar);
             1:
-                begin
-                    SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_ValuenotExistsErr, SAPGLDataBufferVar."G/L Account", SAPGLDataBufferVar.FieldCaption("G/L Account"), TableNamePar);
-                end;
+
+                SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_ValuenotExistsErr, SAPGLDataBufferVar."G/L Account", SAPGLDataBufferVar.FieldCaption("G/L Account"), TableNamePar);
             2:
-                begin
-                    SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_ValuenotExistsErr, SAPGLDataBufferVar."Cost Center", SAPGLDataBufferVar.FieldCaption("Cost Center"), TableNamePar);
-                end;
+
+                SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_ValuenotExistsErr, SAPGLDataBufferVar."Cost Center", SAPGLDataBufferVar.FieldCaption("Cost Center"), TableNamePar);
             3: // Error from function FillGenJnlLine
-                begin
-                    SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_GenJnlLineFillErr, TableNamePar);
-                end;
+
+                SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_GenJnlLineFillErr, TableNamePar);
             4: // Error from function PostGenJnlLine
-                begin
-                    SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_PostingErr, TableNamePar);
-                end;
+
+                SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_PostingErr, TableNamePar);
         end;
         SAPIncGLDataErrorLogLoc.Insert(false);
     end;
 
     local procedure FillGenJnlLine(var SAPGLDataBufferVar: Record "HISSAP G/L Data Buffer"; var GenJournalLineVar: Record "Gen. Journal Line")
     var
-        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        GenJournalLineLoc: Record "Gen. Journal Line";
         DimensionValueLoc: Record "Dimension Value";
+        GenJournalLineLoc: Record "Gen. Journal Line";
         GLSetupLoc: Record "General Ledger Setup";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         LineNoLoc: Integer;
     begin
-        SAPInterfaceSetupLoc.Get;
+        SAPInterfaceSetupLoc.Get();
         SAPInterfaceSetupLoc.TestField("G/L Data Import Jnl. Tmp. Name");
         SAPInterfaceSetupLoc.TestField("G/L Data Import Jnl. Batch");
         SAPInterfaceSetupLoc.TestField("Inc. G/L Acc. for TE Postings");
         SAPInterfaceSetupLoc.TestField("Clearing account for TE Post.");
-        GLSetupLoc.Get;
+        GLSetupLoc.Get();
 
-        GenJournalLineLoc.Reset;
+        GenJournalLineLoc.Reset();
         GenJournalLineLoc.SetRange("Journal Template Name", SAPInterfaceSetupLoc."G/L Data Import Jnl. Tmp. Name");
         GenJournalLineLoc.SetRange("Journal Batch Name", SAPInterfaceSetupLoc."G/L Data Import Jnl. Batch");
-        if GenJournalLineLoc.FindLast then begin
-            LineNoLoc := GenJournalLineLoc."Line No." + 10000;
-        end else begin
+        if GenJournalLineLoc.FindLast() then
+            LineNoLoc := GenJournalLineLoc."Line No." + 10000
+        else
             LineNoLoc := 10000;
-        end;
         repeat
-            GenJournalLineVar.Init;
+            GenJournalLineVar.Init();
             GenJournalLineVar."Journal Template Name" := SAPInterfaceSetupLoc."G/L Data Import Jnl. Tmp. Name";
             GenJournalLineVar."Journal Batch Name" := SAPInterfaceSetupLoc."G/L Data Import Jnl. Batch";
             GenJournalLineVar."Line No." := LineNoLoc;
             GenJournalLineVar."Account Type" := GenJournalLineVar."Account Type"::"G/L Account";
-            if SAPGLDataBufferVar."G/L Account" = SAPInterfaceSetupLoc."Inc. G/L Acc. for TE Postings" then begin
-                GenJournalLineVar.Validate("Account No.", SAPInterfaceSetupLoc."Clearing account for TE Post.");
-            end else begin
+            if SAPGLDataBufferVar."G/L Account" = SAPInterfaceSetupLoc."Inc. G/L Acc. for TE Postings" then
+                GenJournalLineVar.Validate("Account No.", SAPInterfaceSetupLoc."Clearing account for TE Post.")
+            else
                 GenJournalLineVar.Validate("Account No.", SAPGLDataBufferVar."G/L Account");
-            end;
             GenJournalLineVar."Posting Date" := SAPGLDataBufferVar."Posting Date";
             GenJournalLineVar."Document Date" := SAPGLDataBufferVar."Document Date";
             GenJournalLineVar."Document No." := SAPGLDataBufferVar."Transaction No.";
@@ -218,45 +197,40 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
             GenJournalLineVar."Source Code" := SAPInterfaceSetupLoc."SAP Source Code";
             DimensionValueLoc.SetRange("Dimension Code", GLSetupLoc."Shortcut Dimension 1 Code");
             DimensionValueLoc.SetRange(Code, SAPGLDataBufferVar."Cost Center");
-            if DimensionValueLoc.FindFirst then begin
+            if DimensionValueLoc.FindFirst() then
                 GenJournalLineVar.Validate("Shortcut Dimension 1 Code", SAPGLDataBufferVar."Cost Center");
-            end;
-            if GenJournalLineVar.Insert(true) then begin
-                SAPGLDataBufferVar.Status := SAPGLDataBufferVar.Status::"Transferred in General Journal";
-            end else begin
+            if GenJournalLineVar.Insert(true) then
+                SAPGLDataBufferVar.Status := SAPGLDataBufferVar.Status::"Transferred in General Journal"
+            else begin
                 SetErrorMessage(SAPGLDataBufferVar, 3, GetLastErrorText);
                 SAPGLDataBufferVar.Status := SAPGLDataBufferVar.Status::"Error in Transfer";
             end;
             SAPGLDataBufferVar.Modify(false);
             LineNoLoc += 10000;
-        until SAPGLDataBufferVar.Next = 0;
+        until SAPGLDataBufferVar.Next() = 0;
     end;
 
     local procedure PostGenJnlLine(var GenJournalLineVar: Record "Gen. Journal Line"): Boolean
-    var
-        TempSAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer" temporary;
     begin
-        exit(CODEUNIT.Run(CODEUNIT::"Gen. Jnl.-Post Batch", GenJournalLineVar))
+        exit(Codeunit.Run(Codeunit::"Gen. Jnl.-Post Batch", GenJournalLineVar))
     end;
 
     internal procedure IgnoreErrorLog(var SAPGLDataBufferVar: Record "HISSAP G/L Data Buffer")
     var
-        GLDataErrorLogLoc: Record "HISSAP Inc. G/L Data Error Log";
         SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
+        GLDataErrorLogLoc: Record "HISSAP Inc. G/L Data Error Log";
     begin
         if SAPGLDataBufferVar.Status = SAPGLDataBufferVar.Status::Error then begin
             GLDataErrorLogLoc.SetRange("G/L Data Transaction No.", SAPGLDataBufferVar."Transaction No.");
-            if not GLDataErrorLogLoc.IsEmpty then begin
+            if not GLDataErrorLogLoc.IsEmpty then
                 if Confirm(C_DeleteErrorLogConfirm, false) then begin
                     GLDataErrorLogLoc.DeleteAll(false);
                     SAPGLDataBufferLoc.SetRange("Transaction No.", SAPGLDataBufferVar."Transaction No.");
                     SAPGLDataBufferLoc.SetRange("Line No.");
-                    SAPGLDataBufferLoc.FINDSET(FALSE);
+                    SAPGLDataBufferLoc.FindSet(false);
                     SAPGLDataBufferLoc.Status := SAPGLDataBufferLoc.Status::Ignored;
                     SAPGLDataBufferLoc.ModifyAll(Status, SAPGLDataBufferLoc.Status::Ignored, true);
                 end;
-            end;
         end;
     end;
 }
-

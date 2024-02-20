@@ -2,7 +2,7 @@
 pageextension 50232 HISpageextension50232 extends "KVSPSAJob Controling List Part"
 {
     // #1..25
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,10 +18,12 @@ pageextension 50232 HISpageextension50232 extends "KVSPSAJob Controling List Par
         {
             field("HISSell-to Name"; Rec."Sell-to Customer Name")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBill-to Name"; Rec."Bill-to Name")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -29,6 +31,7 @@ pageextension 50232 HISpageextension50232 extends "KVSPSAJob Controling List Par
         {
             field("HISResponsible Name"; Rec."KVSPSAResponsible Name")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 DrillDown = false;
             }
@@ -37,4 +40,3 @@ pageextension 50232 HISpageextension50232 extends "KVSPSAJob Controling List Par
 }
 
 #pragma implicitwith restore
-

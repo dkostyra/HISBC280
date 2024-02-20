@@ -12,14 +12,13 @@ pageextension 50154 HISpageextension50154 extends "Job Project Manager RC"
         {
             action(HISJobsLost)
             {
+                ApplicationArea = All;
                 Caption = 'Lost';
                 Description = 'KVS New';
-                RunObject = Page "Job List";
-                ApplicationArea = All;
+                RunObject = page "Job List";
                 // ToDo : Job Status Filter
                 //RunPageView = WHERE (Status = FILTER (Lost));
             }
         }
     }
 }
-

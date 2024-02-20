@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50074 "HISContact Industry Group Sub"
 {
+    ApplicationArea = All;
     Caption = 'Contact Industry Group Sub';
     PageType = ListPart;
     SourceTable = "Contact Industry Group";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -21,11 +22,6 @@ page 50074 "HISContact Industry Group Sub"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

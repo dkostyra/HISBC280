@@ -1,7 +1,7 @@
 tableextension 50219 HIStableextension50219 extends KVSPSAResourceJobPlanningArch
 {
     // #1..21
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50219 HIStableextension50219 extends KVSPSAResourceJobPlanningArc
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(KVSPSAResourceJobPlanningArch."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAResourceJobPlanningArch."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50219 HIStableextension50219 extends KVSPSAResourceJobPlanningArc
         }
     }
 }
-

@@ -2,26 +2,26 @@ enum 50008 HISEquipmentEntryTypes
 {
     value(0; "")
     {
-        caption = '';
+        Caption = '';
     }
-    value(1; "Handover")
+    value(1; Handover)
     {
-        caption = 'Handover';
+        Caption = 'Handover';
     }
-    value(2; "Test")
+    value(2; Test)
     {
-        caption = 'Test';
+        Caption = 'Test';
     }
-    value(3; "Return")
+    value(3; Return)
     {
-        caption = 'Return';
+        Caption = 'Return';
     }
-    value(4; "Repair")
+    value(4; Repair)
     {
-        caption = 'Repair';
+        Caption = 'Repair';
     }
-    value(5; "Scrapped")
+    value(5; Scrapped)
     {
-        caption = 'Scrapped';
+        Caption = 'Scrapped';
     }
 }

@@ -2,7 +2,7 @@
 pageextension 50196 HISpageextension50196 extends "KVSPSATime Sheet List PSA"
 {
     // #1..23
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,6 +17,7 @@ pageextension 50196 HISpageextension50196 extends "KVSPSATime Sheet List PSA"
         {
             field("HISResource Name"; Rec."Resource Name")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 DrillDown = false;
             }
@@ -32,6 +33,7 @@ pageextension 50196 HISpageextension50196 extends "KVSPSATime Sheet List PSA"
                 Description = 'KVS New';
                 action(HISKVS_CreateTEAccount)
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Travel Account';
                     Description = 'KVS New';
                     Image = Travel;
@@ -41,6 +43,7 @@ pageextension 50196 HISpageextension50196 extends "KVSPSATime Sheet List PSA"
                 }
                 action(HISKVS_StartEmpPlanning)
                 {
+                    ApplicationArea = All;
                     Caption = 'Personal Planning';
                     Image = AbsenceCalendar;
                     Promoted = true;
@@ -50,7 +53,7 @@ pageextension 50196 HISpageextension50196 extends "KVSPSATime Sheet List PSA"
                     trigger OnAction()
                     begin
                         // START KVS003.stw
-                        Rec.StartPersPlanningT;
+                        Rec.StartPersPlanningT();
                         // STOP KVS003.stw
                     end;
                 }
@@ -60,4 +63,3 @@ pageextension 50196 HISpageextension50196 extends "KVSPSATime Sheet List PSA"
 }
 
 #pragma implicitwith restore
-

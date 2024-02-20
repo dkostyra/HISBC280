@@ -1,14 +1,14 @@
 tableextension 50021 HIStableextension50021 extends "General Ledger Setup"
 {
     // #1..14
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-05  stw     712          new Field "Don't Update Doc. Date Auto."
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -47,4 +47,3 @@ tableextension 50021 HIStableextension50021 extends "General Ledger Setup"
         }
     }
 }
-

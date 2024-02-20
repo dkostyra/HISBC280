@@ -2,7 +2,6 @@
 // ToDo : Advance
 codeunit 50111 "HISExt. Advance Planning Entry"
 {
-
     trigger OnRun()
     begin
     end;

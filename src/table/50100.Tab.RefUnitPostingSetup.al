@@ -9,71 +9,62 @@ table 50100 "HISRef. Unit Posting Setup"
 
     Caption = 'Ref. Unit Posting Setup';
     DataCaptionFields = "Reference Unit Code";
-    DrillDownPageID = "HISRef. Unit Posting Setup";
-    LookupPageID = "HISRef. Unit Posting Setup";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISRef. Unit Posting Setup";
+    LookupPageId = "HISRef. Unit Posting Setup";
 
     fields
     {
         field(1; "Reference Unit Code"; Code[10])
         {
             Caption = 'Reference Unit Code';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = KVSPSAResGroupUnitOfMeasure;
         }
         field(2; "Starting Date"; Date)
         {
             Caption = 'Starting Date';
-            DataClassification = CustomerContent;
             NotBlank = true;
         }
         field(3; "Resource Group No."; Code[20])
         {
             Caption = 'Resource Group No.';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = "Resource Group";
         }
         field(4; "Resp. Center identical"; Boolean)
         {
             Caption = 'Responsibilty Center identical';
-            DataClassification = CustomerContent;
         }
         field(5; "Admin. Project Code"; Boolean)
         {
             Caption = 'Administration Project Code';
-            DataClassification = CustomerContent;
         }
         field(6; "Proj. Acc. Direct Cost"; Code[20])
         {
             Caption = 'Proj. Acc. Direct Cost';
-            DataClassification = CustomerContent;
             TableRelation = "KVSPSAJob Account";
         }
         field(7; "Proj. Acc. Overhead Cost"; Code[20])
         {
             Caption = 'Proj. Acc. Overhead Cost';
-            DataClassification = CustomerContent;
             TableRelation = "KVSPSAJob Account";
         }
         field(8; "Car Share"; Decimal)
         {
             BlankZero = true;
             Caption = 'Car Share';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             MinValue = 0;
         }
         field(9; "Proj. Acc. Car Share"; Code[20])
         {
             Caption = 'Proj. Acc. Car Share';
-            DataClassification = CustomerContent;
             TableRelation = "KVSPSAJob Account";
         }
         field(10; "Cost Type Direct Cost"; Option)
         {
             Caption = 'Cost Type Direct Cost';
-            DataClassification = CustomerContent;
             InitValue = Variable;
             OptionCaption = 'Fix,Variable,Mixed %';
             OptionMembers = Fix,Variable,"Mixed %";
@@ -87,7 +78,6 @@ table 50100 "HISRef. Unit Posting Setup"
         field(11; "Fix % Direct Cost"; Integer)
         {
             Caption = 'Fix % Direct Cost';
-            DataClassification = CustomerContent;
             MaxValue = 100;
             MinValue = 0;
 
@@ -102,7 +92,6 @@ table 50100 "HISRef. Unit Posting Setup"
         field(12; "Cost Type Overhead Cost"; Option)
         {
             Caption = 'Cost Type Overhead Cost';
-            DataClassification = CustomerContent;
             OptionCaption = 'Fix,Variable,Mixed %';
             OptionMembers = Fix,Variable,"Mixed %";
 
@@ -115,7 +104,6 @@ table 50100 "HISRef. Unit Posting Setup"
         field(13; "Fix % Overhead Cost"; Integer)
         {
             Caption = 'Fix % Overhead Cost';
-            DataClassification = CustomerContent;
             MaxValue = 100;
             MinValue = 0;
 
@@ -130,7 +118,6 @@ table 50100 "HISRef. Unit Posting Setup"
         field(14; "Cost Type Car Share"; Option)
         {
             Caption = 'Cost Type Car Share';
-            DataClassification = CustomerContent;
             OptionCaption = 'Fix,Variable,Mixed %';
             OptionMembers = Fix,Variable,"Mixed %";
 
@@ -143,7 +130,6 @@ table 50100 "HISRef. Unit Posting Setup"
         field(15; "Fix % Car Share"; Integer)
         {
             Caption = 'Fix % Car Share';
-            DataClassification = CustomerContent;
             MaxValue = 100;
             MinValue = 0;
 
@@ -163,10 +149,6 @@ table 50100 "HISRef. Unit Posting Setup"
         {
             Clustered = true;
         }
-    }
-
-    fieldgroups
-    {
     }
 
     var
@@ -209,4 +191,3 @@ table 50100 "HISRef. Unit Posting Setup"
 
     // end;
 }
-

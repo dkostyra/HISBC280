@@ -1,8 +1,9 @@
 table 50030 "HISBusiness Area"
 {
     Caption = 'Business Area';
-    DrillDownPageID = "HISBusiness Areas";
-    LookupPageID = "HISBusiness Areas";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISBusiness Areas";
+    LookupPageId = "HISBusiness Areas";
 
     fields
     {
@@ -24,9 +25,4 @@ table 50030 "HISBusiness Area"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

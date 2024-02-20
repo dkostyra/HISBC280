@@ -2,21 +2,21 @@
 pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
 {
     // #1..35
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 000 2021-11-30  stw     286          New Field HISFinishEntry
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION ECM
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-30  stw     600,956      Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -31,16 +31,16 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
         {
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
         addafter("Job Queue Status")
         {
             field("HISFinish Entry"; Rec.HISFinishEntry)
             {
-                Description = 'KVS New';
                 ApplicationArea = All;
+                Description = 'KVS New';
             }
         }
         // ToDo : ECM File Plan Integration
@@ -53,15 +53,6 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
         //     }
         // }
     }
-
-    var
-        _ECMLoc_: Boolean;
-    //ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Boolean;
-        FilePlanActive: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
@@ -88,7 +79,6 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -97,7 +87,6 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -134,13 +123,13 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -150,4 +139,3 @@ pageextension 50164 HISpageextension50164 extends "Purchase Credit Memos"
 }
 
 #pragma implicitwith restore
-

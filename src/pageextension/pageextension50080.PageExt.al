@@ -2,7 +2,7 @@
 pageextension 50080 HISpageextension50080 extends "General Posting Setup Card"
 {
     // #1..7
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,15 +13,15 @@ pageextension 50080 HISpageextension50080 extends "General Posting Setup Card"
     {
         addafter("Inventory Adjmt. Account")
         {
-            field("HISRevaluationInvAdjmtAcc"; Rec."HISRevaluationInvAdjmtAcc")
+            field(HISRevaluationInvAdjmtAcc; Rec.HISRevaluationInvAdjmtAcc)
             {
-                Description = 'KVS New';
                 ApplicationArea = All;
+                Description = 'KVS New';
             }
-            field("HISPhysInventoryAdjmtAccount"; Rec."HISPhysInventoryAdjmtAccount")
+            field(HISPhysInventoryAdjmtAccount; Rec.HISPhysInventoryAdjmtAccount)
             {
-                Description = 'KVS New';
                 ApplicationArea = All;
+                Description = 'KVS New';
             }
         }
         addafter(Inventory)
@@ -31,29 +31,23 @@ pageextension 50080 HISpageextension50080 extends "General Posting Setup Card"
                 Caption = 'Manufacturing';
                 Description = 'KVS New';
                 Visible = PostInvAdjmtAccountsVisible;
-                field("HISDirectCostCapacityAccount"; Rec."HISDirectCostCapacityAccount")
+                field(HISDirectCostCapacityAccount; Rec.HISDirectCostCapacityAccount)
                 {
-                    Description = 'KVS New';
                     ApplicationArea = All;
+                    Description = 'KVS New';
                 }
                 field("HISOverhead Capacity Account"; Rec."HISOverhead Capacity Account")
                 {
-                    Description = 'KVS New';
                     ApplicationArea = All;
+                    Description = 'KVS New';
                 }
             }
         }
     }
 
     var
-        _KVSLoc_: Boolean;
-        InventorySetupLoc: Record "Inventory Setup";
-
-    var
-        _KVS_: Boolean;
 
         PostInvAdjmtAccountsVisible: Boolean;
-
 
     //Unsupported feature: Code Insertion on "OnInit".
 
@@ -67,7 +61,6 @@ pageextension 50080 HISpageextension50080 extends "General Posting Setup Card"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _KVSLoc_)()
@@ -76,7 +69,6 @@ pageextension 50080 HISpageextension50080 extends "General Posting Setup Card"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -103,4 +95,3 @@ pageextension 50080 HISpageextension50080 extends "General Posting Setup Card"
 }
 
 #pragma implicitwith restore
-

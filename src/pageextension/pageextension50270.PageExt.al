@@ -2,7 +2,7 @@
 pageextension 50270 HISpageextension50270 extends KVSKBADocumentTextTranslation
 {
     // #1..11
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,15 +15,11 @@ pageextension 50270 HISpageextension50270 extends KVSKBADocumentTextTranslation
     //                                      Group Visible FALSE: Center Left, Center Right
     layout
     {
-
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Left 1"(Control 5048762)".
-
 
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Left 2"(Control 5048763)".
 
-
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Left 3"(Control 5048764)".
-
 
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Left 4"(Control 5048765)".
 
@@ -39,12 +35,9 @@ pageextension 50270 HISpageextension50270 extends KVSKBADocumentTextTranslation
 
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Right 1"(Control 5048777)".
 
-
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Right 2"(Control 5048778)".
 
-
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Right 3"(Control 5048779)".
-
 
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Right 4"(Control 5048780)".
 
@@ -52,20 +45,22 @@ pageextension 50270 HISpageextension50270 extends KVSKBADocumentTextTranslation
         {
             field("HISFooter Text Left 5"; Rec."HISFooter Text Left 5")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISFooter Text Left 6"; Rec."HISFooter Text Left 6")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISFooter Text Left 7"; Rec."HISFooter Text Left 7")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
         addafter("Footer Text Center-Left 4")
         {
-
             // field("HISFooter Text Center 1"; Rec."HISFooter Text Center 1")
             // {
             //     Description = 'KVS New';
@@ -84,30 +79,35 @@ pageextension 50270 HISpageextension50270 extends KVSKBADocumentTextTranslation
             // }
             field("HISFooter Text Center 5"; Rec."HISFooter Text Center 5")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISFooter Text Center 6"; Rec."HISFooter Text Center 6")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISFooter Text Center 7"; Rec."HISFooter Text Center 7")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
-
         }
         addafter("Footer Text Right 4")
         {
             field("HISFooter Text Right 5"; Rec."HISFooter Text Right 5")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISFooter Text Right 6"; Rec."HISFooter Text Right 6")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISFooter Text Right 7"; Rec."HISFooter Text Right 7")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -115,4 +115,3 @@ pageextension 50270 HISpageextension50270 extends KVSKBADocumentTextTranslation
 }
 
 #pragma implicitwith restore
-

@@ -1,5 +1,6 @@
 report 50052 "HISSalary Import"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,59 +16,39 @@ report 50052 "HISSalary Import"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
-
-            trigger OnAfterGetRecord()
-            var
-                RecRef: RecordRef;
-                FieldRef1: FieldRef;
-                FieldRef2: FieldRef;
-                FieldRef3: FieldRef;
-                FieldRef4: FieldRef;
-                FieldRefText1: Text[50];
-                FieldRefText2: Text[50];
-                FieldRefText3: Text[50];
-                FieldRefText4: Text[50];
-                f: Dialog;
-                CurrFieldRefText1: Text[50];
-                CurrFieldRefTextOld: Text[50];
-                MainRow: Integer;
-
-            begin
-            end;
+            DataItemTableView = sorting(Number) where(Number = const(1));
 
             trigger OnPreDataItem()
             var
-                ImportReportNo: Integer;
                 InS: InStream;
+                ImportReportNo: Integer;
             begin
                 MyFileName := ExcelBuf.OpenBookStream(InS, TempNameValueBuffer.Value); //OpenFile('Excel Import', '', 2, '*.*', 0);
                 //GetSheetsNames(MyFileName);
                 ExcelBuf.GetSheetsNameListFromStream(InS, TempNameValueBuffer);
-                if TempNameValueBuffer.FindSet then
+                if TempNameValueBuffer.FindSet() then
                     repeat
                         Clear(ExcelBuf);
-                        ExcelBuf.DeleteAll;
+                        ExcelBuf.DeleteAll();
                         //ExcelBuf.OpenBook(MyFileName, TempNameValueBuffer.Value);
-                        ExcelBuf.ReadSheetContinous(TempNameValueBuffer.Value, FALSE);
+                        ExcelBuf.ReadSheetContinous(TempNameValueBuffer.Value, false);
                         //ExcelBuf.ReadSheet();
                         ExcelBuf.Get(1, 2);
                         Evaluate(ImportReportNo, ExcelBuf."Cell Value as Text");
                         if ImportReportNo <> ReportNo then
                             Error(TextErr03, ImportReportNo, ReportNo);
-                        ImportOnlyFields;
-                        ExcelBuf.CloseBook;
-                    until TempNameValueBuffer.Next = 0;
+                        ImportOnlyFields();
+                        ExcelBuf.CloseBook();
+                    until TempNameValueBuffer.Next() = 0;
             end;
         }
     }
 
     requestpage
     {
-
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Parameters)
                 {
@@ -75,20 +56,21 @@ report 50052 "HISSalary Import"
                     Visible = true;
                     field("Parameter Value"; ParameterValue)
                     {
-                        CaptionClass = '1,5,,' + ParameterValueCaption;
+                        ApplicationArea = All;
                         Caption = 'Parameter Value';
+                        CaptionClass = '1,5,,' + ParameterValueCaption;
                         Visible = bShowParameter;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
                             RecRef: RecordRef;
-                            VarRecRef: Variant;
                             FldRef: FieldRef;
+                            VarRecRef: Variant;
                         begin
                             RecRef.Open(ExMapHeader."Main Table No.");
                             VarRecRef := RecRef;
 
-                            if PAGE.RunModal(0, VarRecRef) = ACTION::LookupOK then begin
+                            if Page.RunModal(0, VarRecRef) = Action::LookupOK then begin
                                 GlobalLanguage(1033);
                                 RecRef := VarRecRef;
                                 FldRef := RecRef.Field(ExMapHeader."Parameter Field No.");
@@ -99,16 +81,13 @@ report 50052 "HISSalary Import"
                     }
                     field("Date Filter Text"; DateFilterText)
                     {
-                        CaptionClass = '1,5,,' + DateFilterValueCaption;
+                        ApplicationArea = All;
                         Caption = 'Date Filter Text';
+                        CaptionClass = '1,5,,' + DateFilterValueCaption;
                         Visible = bShowDateFilter;
                     }
                 }
             }
-        }
-
-        actions
-        {
         }
 
         trigger OnOpenPage()
@@ -127,37 +106,18 @@ report 50052 "HISSalary Import"
     {
     }
 
-    trigger OnPostReport()
     var
-        ExMap: Record "HISExcel Mapping";
-    begin
-    end;
-
-    var
-        TemplateName: Code[20];
-        TemplateBatch: Code[20];
-        NextLineNo: Integer;
-        ColumnValuesDisplayed: array[10, 10] of Decimal;
-        ColumnTextDisplayed: array[10, 10] of Text;
-        EvalTemplateCode: Code[20];
-        i: Integer;
-        j: Integer;
-        EvalTemplate: Record "KVSPSAEvaluation Template";
         ExcelBuf: Record "Excel Buffer" temporary;
-        Row: Integer;
-        NextColumn: Integer;
-        C_KVS_ValuePercTxt: Label '%1%';
-        tNumFormat: Label '#,##0.00';
-        bHeadline: Boolean;
-        MainTableNo: Integer;
-        MainFieldNo: Integer;
-        ReportNo: Integer;
         ExMapHeader: Record "HISExcel Mapping Header";
-        RowRangeSTart: Integer;
-        RowRangeEnd: Integer;
-        bImport: Boolean;
-        MyFileName: Text[250];
-        tIntFormat: Label '#0';
+        TempNameValueBuffer: Record "Name/Value Buffer" temporary;
+        bShowDateFilter: Boolean;
+
+        bShowParameter: Boolean;
+        TemplateBatch: Code[20];
+        TemplateName: Code[20];
+        NextLineNo: Integer;
+        NoOfChangedFields: Integer;
+        ReportNo: Integer;
         Text003: Label 'Text Files (*.txt)|*.txt|All Files (*.*)|*.*';
         Text004: Label 'Microsoft Excel Files (*.xl*)|*.xl*|All Files (*.*)|*.*';
         Text005: Label 'Word Documents (*.doc)|*.doc|All Files (*.*)|*.*';
@@ -165,24 +125,14 @@ report 50052 "HISSalary Import"
         Text007: Label 'HTM files (*.htm)|*.htm|All Files (*.*)|*.*';
         Text008: Label 'XML Schema Files (*.xsd)|*.xsd|All Files (*.*)|*.*';
         Text009: Label 'XSL Transform Files(*.xslt)|*.xslt|All Files (*.*)|*.*';
-        TextErr01: Label 'Main Field %1 was not found in Excel Sheet.';
-        ParameterValue: Text[50];
-        ParameterValueCaption: Text[100];
-        DateFilterText: Text[50];
-        DateFilterValueCaption: Text[100];
-        TextErr02: Label 'Import Reference Error: There are multiple records found in view %1 of Table %2';
-        PeriodFilterText: Text[30];
-
-        bShowParameter: Boolean;
-        bShowDateFilter: Boolean;
-        TextMes01: Label 'Warning: There are multiple Records for Input Field of Table %2 in View %1';
-        TempNameValueBuffer: Record "Name/Value Buffer" temporary;
-        TextErr03: Label 'The File you want to import is assigned to Report %1. It is not possible to import with Report %2';
-        NoOfChangedFields: Integer;
-        TextErr04: Label 'No records found in Filter %1';
         Text010: Label '%1 imported Values changed.';
-        RecIDCol: Integer;
+        TextErr03: Label 'The File you want to import is assigned to Report %1. It is not possible to import with Report %2';
         txtDateFilter: Label 'Date Filter';
+        DateFilterText: Text[50];
+        ParameterValue: Text[50];
+        DateFilterValueCaption: Text[100];
+        ParameterValueCaption: Text[100];
+        MyFileName: Text[250];
 
     local procedure SetPrimaryKeys(pTemplateName: Code[20]; pTemplateBatch: Code[20])
     begin
@@ -192,41 +142,31 @@ report 50052 "HISSalary Import"
 
     local procedure ImportOnlyFields()
     var
-        bSoll: Boolean;
         RecRef: RecordRef;
         FieldRef: FieldRef;
-        FieldType: Text[30];
-        OldPos: Integer;
-        Dif: Integer;
-        tKey: Text[250];
-        ValueVariant: Variant;
+        bSoll: Boolean;
+        Validation: Boolean;
         DateValue: Date;
         OldDateValue: Date;
-        tKey1: Text[50];
-        tKey2: Text[50];
-        tKey3: Text[50];
-        tKey4: Text[50];
-        tKey5: Text[50];
+        lDec: Decimal;
+        lOldDec: Decimal;
         f: Dialog;
         lInt: Integer;
         lOldInt: Integer;
-        lDec: Decimal;
-        lOldDec: Decimal;
+        FieldType: Text[30];
         lOldTxt: Text[250];
-        lRecID: RecordID;
-        IsRelatedToMainTable: Boolean;
-        Validation: Boolean;
+        ValueVariant: Variant;
     begin
-        NextLineNo := GetNextLineNo;
+        NextLineNo := GetNextLineNo();
         ExcelBuf.SetFilter("Row No.", '>%1', 3);
         f.Open('Daten werden importiert: Zeile #######1# Spalte #######2#');
-        if ExcelBuf.FindSet then
+        if ExcelBuf.FindSet() then
             repeat
                 f.Update(1, ExcelBuf."Row No.");
                 f.Update(2, ExcelBuf."Column No.");
                 RecRef.Open(81);
                 if ExcelBuf."Column No." = 1 then begin
-                    RecRef.Init;
+                    RecRef.Init();
                     FieldRef := RecRef.Field(1);
                     if Validation then
                         FieldRef.Validate(TemplateName)
@@ -321,10 +261,10 @@ report 50052 "HISSalary Import"
                         end;
                     end;
                 end;//CASE
-                RecRef.Modify;
-                RecRef.Close;
-            until ExcelBuf.Next = 0;
-        f.Close;
+                RecRef.Modify();
+                RecRef.Close();
+            until ExcelBuf.Next() = 0;
+        f.Close();
         Message(Text010, NoOfChangedFields);
     end;
 
@@ -334,7 +274,7 @@ report 50052 "HISSalary Import"
     begin
         GLLine.SetRange("Journal Template Name", TemplateName);
         GLLine.SetRange("Journal Batch Name", TemplateBatch);
-        if GLLine.FindLast then
+        if GLLine.FindLast() then
             exit(GLLine."Line No." + 10000)
         else
             exit(10000);
@@ -484,4 +424,3 @@ report 50052 "HISSalary Import"
     //     end;
     // end;
 }
-

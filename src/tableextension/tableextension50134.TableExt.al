@@ -1,14 +1,14 @@
 tableextension 50134 HIStableextension50134 extends "KVSPSA Job PSP Line Template"
 {
     // #1..89
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-11  stw     39           New Field 50800 "Outline Agreement Performance" Boolean
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -33,11 +33,11 @@ tableextension 50134 HIStableextension50134 extends "KVSPSA Job PSP Line Templat
         field(50025; "HISSub-Project Manager"; Code[20])
         {
             Caption = 'Sub-Project Manager';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = Resource."No.";
         }
-        field(50800; "HISOutlineAgreementPerform"; Boolean)
+        field(50800; HISOutlineAgreementPerform; Boolean)
         {
             Caption = 'Outline Agreement Performance';
             DataClassification = CustomerContent;
@@ -45,4 +45,3 @@ tableextension 50134 HIStableextension50134 extends "KVSPSA Job PSP Line Templat
         }
     }
 }
-

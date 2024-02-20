@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50035 "HISAudit Codes"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50035 "HISAudit Codes"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -44,10 +45,6 @@ page 50035 "HISAudit Codes"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
         Rec."Audit Type" := Rec.GetFilter("Audit Type");
@@ -57,4 +54,3 @@ page 50035 "HISAudit Codes"
 }
 
 #pragma implicitwith restore
-

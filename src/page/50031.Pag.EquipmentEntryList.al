@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50031 "HISEquipment Entry List"
 {
+    ApplicationArea = All;
     // New Fields "Manufacturer","Model",Manufacturer Serial No."
 
     Caption = 'Equipment Entry List';
@@ -11,7 +12,7 @@ page 50031 "HISEquipment Entry List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -60,13 +61,9 @@ page 50031 "HISEquipment Entry List"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnAfterGetRecord()
     begin
-        if (Rec."Entry Type" = Rec."Entry Type"::test) and Rec.Open then begin
+        if (Rec."Entry Type" = Rec."Entry Type"::Test) and Rec.Open then begin
             if Rec.Date <= Today then
                 bAttention := true
             else
@@ -80,4 +77,3 @@ page 50031 "HISEquipment Entry List"
 }
 
 #pragma implicitwith restore
-

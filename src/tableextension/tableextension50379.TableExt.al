@@ -349,21 +349,25 @@ tableextension 50379 HIStableextension50379 extends TempVisionSetupVol3TVX
         field(50000; "HÖR/DATEVConsultantNo"; Code[20])
         {
             Caption = 'HÖR/DATEV Consultant No.';
+            DataClassification = CustomerContent;
             Description = 'DS03';
         }
         field(50001; "HÖR/DATEVCompanyNo"; Code[20])
         {
             Caption = 'HÖR/DATEV Company No.';
+            DataClassification = CustomerContent;
             Description = 'DS03';
         }
         field(50010; "HÖR/PubHolApproval"; Boolean)
         {
             Caption = 'HÖR/Pub. Hol. Approval';
+            DataClassification = CustomerContent;
             Description = 'DS03';
         }
         field(50011; "HÖR/TAClassIndividual"; Option)
         {
             Caption = 'HÖR/TA Class (Individual)';
+            DataClassification = CustomerContent;
             Description = 'DS03';
             OptionCaption = ' ,Time Account 1,Time Account 2,Time Account 3,Time Account 4,Time Account 5,Time Account 6,Time Account 7,Time Account 8,Time Account 9,Time Account 10';
             OptionMembers = " ","Time Account 1","Time Account 2","Time Account 3","Time Account 4","Time Account 5","Time Account 6","Time Account 7","Time Account 8","Time Account 9","Time Account 10";
@@ -371,18 +375,14 @@ tableextension 50379 HIStableextension50379 extends TempVisionSetupVol3TVX
         field(50020; "HISGE/Export Agiles"; Boolean)
         {
             Caption = 'GE/Export Agiles';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'DS01';
         }
         field(50021; "HISGE/Agiles Superior"; Boolean)
         {
             Caption = 'GE/Agiles Superior';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'DS02';
         }
     }
-
-    var
-        GrUserLine2: Record UserLineVol2TVX;
 }
-

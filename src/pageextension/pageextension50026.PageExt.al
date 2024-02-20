@@ -2,7 +2,7 @@
 pageextension 50026 HISpageextension50026 extends "Purchase Quote"
 {
     // #1..111
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -11,7 +11,7 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
     // 002 2022-11-09  mfe     hoer46-38    move ECM-Init from OnNewRecord to OnAfterGetRecord.
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -32,27 +32,32 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
         {
             field("HISBid Deadline"; Rec."HISBid Deadline")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Requested Receipt Date")
         {
             field("HISVendor Authorization No."; Rec."Vendor Authorization No.")
             {
+                ApplicationArea = All;
             }
             field("HISVendor Quote No."; Rec."HISVendor Quote No.")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Assigned User ID")
         {
             field("HISFinish Entry"; Rec.HISFinishEntry)
             {
+                ApplicationArea = All;
             }
         }
         addafter("Payment Reference")
         {
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -64,32 +69,39 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
                 Description = 'HIS New';
                 field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                     Editable = false;
                 }
                 field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                     Editable = false;
                 }
                 field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
             }
@@ -102,10 +114,12 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
                 Visible = ShipToOptions = ShipToOptions::"Custom Address";
                 field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
                 field("HISShip-to Vendor Address Code"; Rec."HISShip-to Vendor Address Code")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
             }
@@ -118,9 +132,13 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
                 Visible = ShipToOptions = ShipToOptions::"Custom Address";
                 field("HISSell-to Customer No."; Rec."Sell-to Customer No.")
                 {
+                    ApplicationArea = All;
                     Caption = 'Customer';
                 }
-                field("HISShip-to Code"; Rec."Ship-to Code") { }
+                field("HISShip-to Code"; Rec."Ship-to Code")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
         // addafter("Foreign Trade")
@@ -143,12 +161,8 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
         // }
         // moveafter("Ship-to Address 2"; "Ship-to City")
     }
-
-    var
-        _ECMLoc_: Boolean;
     //ECMManagementLoc: Codeunit "ECM Management";
     // ToDo : ECM File Plan Integration, HitListByPart
-
 
     //Unsupported feature: Property Modification (OptionString) on "ShipToOptions(Variable 1014)".
 
@@ -161,12 +175,7 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
     //Variable type has not been exported.
 
     var
-        _ECM_: Boolean;
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
         txtConfDelShippingAddress: Label 'Do you want to keep then existing Shipping Address?';
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -191,7 +200,6 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -205,7 +213,6 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnNewRecord".
 
@@ -236,7 +243,6 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
     //trigger OnNextRecord()
@@ -258,7 +264,6 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -267,7 +272,6 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -299,7 +303,6 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "ValidateShippingOption(PROCEDURE 8)".
 
     //procedure ValidateShippingOption();
@@ -329,16 +332,15 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
     */
     //end;
 
-
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -350,7 +352,7 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
     begin
         if (Rec."Ship-to Name" <> '') or
            (Rec."Ship-to Address" <> '') or
-           (Rec."Ship-to Contact" <> '') then begin
+           (Rec."Ship-to Contact" <> '') then
             if not Confirm(txtConfDelShippingAddress, true) then begin
                 Rec."Ship-to Name" := '';
                 Rec."Ship-to Name 2" := '';
@@ -363,9 +365,7 @@ pageextension 50026 HISpageextension50026 extends "Purchase Quote"
                 Rec."Ship-to County" := '';
                 Rec."Ship-to Contact" := '';
             end;
-        end;
     end;
 }
 
 #pragma implicitwith restore
-

@@ -1,8 +1,9 @@
 table 50036 "HISGuarantee Type"
 {
     Caption = 'Guarantee Type';
-    DrillDownPageID = "HISGuarantee Types";
-    LookupPageID = "HISGuarantee Types";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISGuarantee Types";
+    LookupPageId = "HISGuarantee Types";
 
     fields
     {
@@ -24,9 +25,4 @@ table 50036 "HISGuarantee Type"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

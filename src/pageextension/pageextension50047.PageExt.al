@@ -54,7 +54,7 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
                 ApplicationArea = All;
                 Description = 'HIS NEw';
             }
-            field("HISAllowPurchInvoiceRelease"; Rec."HISAllowPurchInvoiceRelease")
+            field(HISAllowPurchInvoiceRelease; Rec.HISAllowPurchInvoiceRelease)
             {
                 ApplicationArea = All;
                 Description = 'HIS New';
@@ -67,7 +67,7 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
         }
         addafter("Service Resp. Ctr. Filter")
         {
-            field("HISResponsibilityCenterFilter"; Rec."HISResponsibilityCenterFilter")
+            field(HISResponsibilityCenterFilter; Rec.HISResponsibilityCenterFilter)
             {
                 ApplicationArea = All;
             }
@@ -85,7 +85,7 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
                 ApplicationArea = All;
                 Description = 'KVS New';
             }
-            field("HISAllowJobPostingQuoteChange"; Rec."HISAllowJobPostingQuoteChange")
+            field(HISAllowJobPostingQuoteChange; Rec.HISAllowJobPostingQuoteChange)
             {
                 ApplicationArea = All;
                 Description = 'KVS New';
@@ -95,7 +95,7 @@ pageextension 50047 HISpageextension50047 extends "User Setup"
                 ApplicationArea = All;
                 Description = 'KVS New';
             }
-            field("HISAllowSalesPostingwoJobNo"; Rec."HISAllowSalesPostingwoJobNo")
+            field(HISAllowSalesPostingwoJobNo; Rec.HISAllowSalesPostingwoJobNo)
             {
                 ApplicationArea = All;
                 Description = 'KVS New';

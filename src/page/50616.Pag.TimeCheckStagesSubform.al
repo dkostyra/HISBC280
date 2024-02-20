@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50616 "HISTime Check Stages Subform"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,7 +16,7 @@ page 50616 "HISTime Check Stages Subform"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control50001)
             {
@@ -26,11 +27,6 @@ page 50616 "HISTime Check Stages Subform"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

@@ -1,7 +1,7 @@
 tableextension 50012 HIStableextension50012 extends "Sales Line"
 {
     // #1..331
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -9,7 +9,7 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
     // ---------------------------------------------------------------
     // 001 2021-11-04  stw     153          Do not Allow Status Lost in Job No. Tablerelation
     //                         195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -30,7 +30,6 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
         // {
         //     Description = 'Nr. des Planposten HIS: Lookup instead of Tablerelation';
         // }
-
 
         //Unsupported feature: Code Modification on ""Job No."(Field 45).OnValidate".
 
@@ -71,7 +70,6 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion on ""Entry No. Planning Entry"(Field 67424)".
 
         //trigger OnLookup(var Text: Text): Boolean
@@ -107,7 +105,6 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""To-Do No."(Field 5025865).OnValidate".
 
         //trigger "(Field 5025865)()
@@ -142,7 +139,6 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Print Line"(Field 5048790).OnValidate".
 
         //trigger OnValidate()
@@ -170,14 +166,14 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
         field(50000; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS126.DAKO';
             TableRelation = "HISCustomer Reference"."Customer Reference No.";
 
             trigger OnLookup()
             var
-                rJob: Record Job;
                 rCustRef: Record "HISCustomer Reference";
+                rJob: Record Job;
                 fCustRef: Page "HISCustomer References";
             begin
                 // HIS126.DAKO++
@@ -187,7 +183,7 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
                 rCustRef.SetRange(Treated, false);
                 fCustRef.LookupMode(true);
                 fCustRef.SetTableView(rCustRef);
-                if fCustRef.RunModal = ACTION::LookupOK then begin
+                if fCustRef.RunModal() = Action::LookupOK then begin
                     fCustRef.GetRecord(rCustRef);
                     "HISCustomer Reference" := rCustRef."Customer Reference No.";
                 end;
@@ -196,13 +192,12 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Sales Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("Sales Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Editable = false;
             FieldClass = FlowField;
         }
     }
-
 
     //Unsupported feature: Code Modification on "GetActivitySingleLine(PROCEDURE 5025852)".
 
@@ -234,4 +229,3 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
     */
     //end;
 }
-

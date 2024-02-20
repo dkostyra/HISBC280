@@ -1,5 +1,7 @@
 report 50610 "HISJob Reporting"
 {
+    ApplicationArea = All;
+    Caption = 'HISJob Reporting';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------
@@ -29,7 +31,7 @@ report 50610 "HISJob Reporting"
     //                         785          Feature for Alternative Job Acc Schedule implemented
     //                         1359         New Procedure SetOptions
     //                         1350         Internal Accounting-Values
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -707,7 +709,6 @@ report 50610 "HISJob Reporting"
                             LastReportingType := ReportingType;
                         end;
                 end;
-
             end;
 
             trigger OnPreDataItem()
@@ -1699,4 +1700,3 @@ report 50610 "HISJob Reporting"
     end;
 */
 }
-

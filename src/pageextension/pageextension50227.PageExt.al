@@ -2,7 +2,7 @@
 pageextension 50227 HISpageextension50227 extends "KVSPSAJob Template List"
 {
     // #1..33
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,6 +15,7 @@ pageextension 50227 HISpageextension50227 extends "KVSPSAJob Template List"
         {
             field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
@@ -23,4 +24,3 @@ pageextension 50227 HISpageextension50227 extends "KVSPSAJob Template List"
 }
 
 #pragma implicitwith restore
-

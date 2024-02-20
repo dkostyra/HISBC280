@@ -5,15 +5,11 @@ pageextension 50591 HISpageextension50591 extends TimeGridListSelectTVX
 
     //Unsupported feature: Property Insertion (ApplicationArea) on ""Time Grid List Select/T"(Page 5056820)".
 
-
     //Unsupported feature: Property Insertion (InsertAllowed) on ""Time Grid List Select/T"(Page 5056820)".
-
 
     //Unsupported feature: Property Insertion (DeleteAllowed) on ""Time Grid List Select/T"(Page 5056820)".
 
-
     //Unsupported feature: Property Insertion (ModifyAllowed) on ""Time Grid List Select/T"(Page 5056820)".
-
 
     //Unsupported feature: Property Insertion (UsageCategory) on ""Time Grid List Select/T"(Page 5056820)".
 
@@ -45,13 +41,6 @@ pageextension 50591 HISpageextension50591 extends TimeGridListSelectTVX
         }
     }
 
-    var
-        GrTimeGrid: Record TimeGridTVX;
-        GoPermissionType: Option "read/write",read,blocked;
-        GbPermissionEnabled: Boolean;
-        TgError999: Label 'Modifying not allowed for this user';
-
-
     //Unsupported feature: Code Insertion on "OnDeleteRecord".
 
     //trigger OnDeleteRecord(): Boolean
@@ -63,7 +52,6 @@ pageextension 50591 HISpageextension50591 extends TimeGridListSelectTVX
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -74,7 +62,6 @@ pageextension 50591 HISpageextension50591 extends TimeGridListSelectTVX
     end;
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -110,4 +97,3 @@ pageextension 50591 HISpageextension50591 extends TimeGridListSelectTVX
 }
 
 #pragma implicitwith restore
-

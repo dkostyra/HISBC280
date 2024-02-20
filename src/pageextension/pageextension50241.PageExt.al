@@ -1,7 +1,7 @@
 pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
 {
     // #1..27
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -10,7 +10,7 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
     // 001 2021-11-25  stw     79           New Report-Printing Action
     //                         234          Action added: KVS_CopyFromLastZDE
     //                         KT1508       Check "Cost Center Filter ZDE"
-    // 
+    //
     // HIS.DAKO  Caption for "Zeilen" ZDE Lines and Posted ZDE Lines changed.
     // layout
     // {
@@ -27,8 +27,8 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
     {
         modify("Absence Registration")
         {
-            Enabled = true;
             Description = 'KVS Show Always - Enabled True';
+            Enabled = true;
         }
         addafter(BatchPosting)
         {
@@ -59,6 +59,7 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
             // }
             action("HISTime Card")
             {
+                ApplicationArea = All;
                 Caption = 'Time Card';
                 Description = 'KVS New';
                 Image = "Report";
@@ -69,12 +70,13 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
                 trigger OnAction()
                 begin
                     // START KVS001.stw
-                    PrintTVCard;
+                    PrintTVCard();
                     // STOP KVS001.stw
                 end;
             }
             action("HISJob Ledger Entries")
             {
+                ApplicationArea = All;
                 Caption = 'Job Ledger Entries';
                 Description = 'KVS New';
                 Image = "Report";
@@ -85,12 +87,13 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
                 trigger OnAction()
                 begin
                     // START KVS001.stw
-                    PrintJobEntryPerEmployee;
+                    PrintJobEntryPerEmployee();
                     // STOP KVS001.stw
                 end;
             }
             action("HISJob Time Entries")
             {
+                ApplicationArea = All;
                 Caption = 'Job Time Entries';
                 Description = 'KVS New';
                 Image = "Report";
@@ -101,13 +104,12 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
                 trigger OnAction()
                 begin
                     // START KVS001.stw
-                    PrintJobTimeEntryPerEmployee;
+                    PrintJobTimeEntryPerEmployee();
                     // STOP KVS001.stw
                 end;
             }
         }
     }
-
 
     //Unsupported feature: Code Modification on "SetResNo(PROCEDURE 5025854)".
 
@@ -156,9 +158,6 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
     end;
 
     local procedure PrintTVCard()
-    var
-        EmployeeTLoc: Record "EmployeeTVX";
-        ResourceLoc: Record Resource;
     //TimeCardTLoc: Report "Time Card/T";
     begin
         // ToDo : ZDE Time Recording
@@ -195,8 +194,6 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
     end;
 
     local procedure PrintJobEntryPerEmployee()
-    var
-        JobLedgerEntryLoc: Record "Job Ledger Entry";
     begin
         // ToDo : ZDE Time Recording
         // // START KVS001.stw
@@ -213,4 +210,3 @@ pageextension 50241 HISpageextension50241 extends "KVSPSAZDE Time Recording"
         // STOP KVS001.stw
     end;
 }
-

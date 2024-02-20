@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50021 "HISExcel Mapping Subpage"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,7 +16,7 @@ page 50021 "HISExcel Mapping Subpage"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -45,7 +46,7 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Source Table Name"; Rec."Source Table Name")
@@ -55,15 +56,15 @@ page 50021 "HISExcel Mapping Subpage"
                 }
                 field("Source Field No."; Rec."Source Field No.")
                 {
-                    DrillDownPageID = "Fields Lookup";
+                    DrillDownPageId = "Fields Lookup";
                     Lookup = true;
-                    LookupPageID = "Fields Lookup";
+                    LookupPageId = "Fields Lookup";
                     Style = StandardAccent;
                     StyleExpr = bStyle;
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Source Field Name"; Rec."Source Field Name")
@@ -83,7 +84,7 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        Rec."View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula();
                     end;
                 }
                 field("Related to Field No."; Rec."Related to Field No.")
@@ -94,7 +95,7 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        Rec."View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula();
                     end;
                 }
                 field("Related Field Name"; Rec."Related Field Name")
@@ -109,7 +110,7 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        Rec."View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula();
                     end;
                 }
                 field("Related Field 2 Name"; Rec."Related Field 2 Name")
@@ -124,7 +125,7 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        Rec."View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula();
                     end;
                 }
                 field("Related Field 3 Name"; Rec."Related Field 3 Name")
@@ -139,7 +140,7 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        Rec."View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula();
                     end;
                 }
                 field("Related Field 4 Name"; Rec."Related Field 4 Name")
@@ -154,7 +155,7 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        Rec."View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula();
                     end;
                 }
                 field("Related Field 5 Name"; Rec."Related Field 5 Name")
@@ -167,7 +168,7 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        Rec."View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula();
                     end;
                 }
                 field("Related Field 6 Name"; Rec."Related Field 6 Name")
@@ -180,7 +181,7 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnValidate()
                     begin
-                        Rec."View Formula" := CalcViewFormula;
+                        Rec."View Formula" := CalcViewFormula();
                     end;
                 }
                 field("Related Field 7 Name"; Rec."Related Field 7 Name")
@@ -212,25 +213,23 @@ page 50021 "HISExcel Mapping Subpage"
                 field("Import No. Series Code"; Rec."Import No. Series Code") { }
                 field("Destination Table No."; Rec."Destination Table No.")
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Destination Table Name"; Rec."Destination Table Name")
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Destination Field No."; Rec."Destination Field No.")
                 {
-                    DrillDownPageID = "Fields Lookup";
+                    DrillDownPageId = "Fields Lookup";
                     Lookup = true;
-                    LookupPageID = "Fields Lookup";
+                    LookupPageId = "Fields Lookup";
                 }
                 field("Destination Field Name"; Rec."Destination Field Name") { }
                 field("Import Deletion"; Rec."Import Deletion") { }
@@ -240,10 +239,11 @@ page 50021 "HISExcel Mapping Subpage"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(Position)
             {
+                Caption = 'Position';
                 action("Increase Position")
                 {
                     Caption = 'Increase Position';
@@ -251,7 +251,7 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnAction()
                     begin
-                        IncreasePos;
+                        IncreasePos();
                     end;
                 }
                 action("Decrease Position")
@@ -261,7 +261,7 @@ page 50021 "HISExcel Mapping Subpage"
 
                     trigger OnAction()
                     begin
-                        DecreasePos;
+                        DecreasePos();
                     end;
                 }
             }
@@ -286,7 +286,6 @@ page 50021 "HISExcel Mapping Subpage"
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     var
         ExHeader: Record "HISExcel Mapping Header";
-        ExLine: Record "HISExcel Mapping";
     begin
         ExHeader.Get(Rec."Report No.");
         if Rec."Source Table No." = ExHeader."Main Table No." then begin
@@ -309,12 +308,11 @@ page 50021 "HISExcel Mapping Subpage"
                     Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 7 Name") + '%7)';
                 Rec."View Formula" := Rec."View Formula" + ')';
             end;
-        end else begin
+        end else
             if BelowxRec then
                 if Rec."Source Table No." = xRec."Source Table No." then
                     if Rec."View Formula" = '' then
                         Rec."View Formula" := xRec."View Formula";
-        end;
     end;
 
     trigger OnModifyRecord(): Boolean
@@ -335,23 +333,20 @@ page 50021 "HISExcel Mapping Subpage"
     end;
 
     var
-        ColID: Code[10];
         ExHeader: Record "HISExcel Mapping Header";
-        ErrText001: Label 'You cannot decrease Position 1.';
-        Errtext002: Label 'It is not possible to edit released documents';
-        bStyle: Boolean;
         bInputStype: Boolean;
         bRelatedStyle: Boolean;
-        tOptionCaptionImportOnly: Label 'Konstante,Import,Variable';
-        tOptionCaptionExport: Label 'Export,Eingabe,Formel';
-        tOptioncaption: Text[100];
+        bStyle: Boolean;
+        ColID: Code[10];
+        ErrText001: Label 'You cannot decrease Position 1.';
+        Errtext002: Label 'It is not possible to edit released documents';
 
     local procedure GetxColID(pColumn: Integer) pXColID: Text[10]
     var
-        x: Integer;
-        i: Integer;
-        y: Integer;
         c: Char;
+        i: Integer;
+        x: Integer;
+        y: Integer;
         t: Text[30];
     begin
         pXColID := '';
@@ -377,16 +372,16 @@ page 50021 "HISExcel Mapping Subpage"
     local procedure IncreasePos()
     var
         lExMap: Record "HISExcel Mapping";
-        lReportNo: Integer;
         lNewPos: Integer;
+        lReportNo: Integer;
         OldPos: Integer;
     begin
         lReportNo := Rec."Report No.";
         lExMap.SetCurrentKey("Report No.", Position);
         lExMap.SetRange("Report No.", Rec."Report No.");
         lExMap.SetFilter(Position, '%1..', Rec.Position);
-        if lExMap.FINDSET(TRUE) then begin
-            lExMap.FindLast;
+        if lExMap.FindSet(true) then begin
+            lExMap.FindLast();
             repeat
                 OldPos := lExMap.Position;
                 lNewPos := lExMap.Position + 1;
@@ -399,16 +394,16 @@ page 50021 "HISExcel Mapping Subpage"
     local procedure DecreasePos()
     var
         lExMap: Record "HISExcel Mapping";
-        lReportNo: Integer;
         lNewPos: Integer;
+        lReportNo: Integer;
         OldPos: Integer;
     begin
         lReportNo := Rec."Report No.";
         lExMap.SetCurrentKey("Report No.", Position);
         lExMap.SetRange("Report No.", Rec."Report No.");
         lExMap.SetFilter(Position, '%1..', Rec.Position);
-        if lExMap.FINDSET(TRUE) then begin
-            lExMap.FindFirst;
+        if lExMap.FindSet(true) then begin
+            lExMap.FindFirst();
             if lExMap.Position = 1 then
                 Error(ErrText001);
             repeat
@@ -416,7 +411,7 @@ page 50021 "HISExcel Mapping Subpage"
                 lNewPos := lExMap.Position - 1;
                 lExMap.Rename(lReportNo, lNewPos);
                 ChangeRelation(OldPos, lNewPos);
-            until lExMap.Next = 0;
+            until lExMap.Next() = 0;
         end;
     end;
 
@@ -426,24 +421,24 @@ page 50021 "HISExcel Mapping Subpage"
     begin
         lExMap.SetRange("Report No.", Rec."Report No.");
         lExMap.SetRange("Related to Position", pOldPos);
-        if lExMap.FINDSET(TRUE) then
+        if lExMap.FindSet(true) then
             repeat
                 lExMap."Related to Position" := pNewPos;
-                lExMap.Modify;
-            until lExMap.Next = 0;
+                lExMap.Modify();
+            until lExMap.Next() = 0;
     end;
 
     local procedure CalcViewFormula(): Text[250]
     var
-        FieldRef: FieldRef;
         RecRef: RecordRef;
+        FieldRef: FieldRef;
         ViewFormula: Text[250];
     begin
         if Rec."Related to Table No." = 0 then
             exit('');
 
         RecRef.Open(Rec."Source Table No.");
-        if RecRef.FindLast then;
+        if RecRef.FindLast() then;
         Clear(FieldRef);
 
         if Rec."Related to Field No." <> 0 then begin
@@ -489,4 +484,3 @@ page 50021 "HISExcel Mapping Subpage"
 }
 
 #pragma implicitwith restore
-

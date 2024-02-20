@@ -2,7 +2,7 @@
 pageextension 50184 HISpageextension50184 extends "KVSPSAChart of Job Accounts"
 {
     // #1..15
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,6 +15,7 @@ pageextension 50184 HISpageextension50184 extends "KVSPSAChart of Job Accounts"
         {
             field("HISAmt. Rcd. Not Inv. (LCY)"; Rec."HISAmt. Rcd. Not Inv. (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -22,4 +23,3 @@ pageextension 50184 HISpageextension50184 extends "KVSPSAChart of Job Accounts"
 }
 
 #pragma implicitwith restore
-

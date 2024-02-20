@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50600 "HISJob Forecast Detail Subform"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -8,7 +9,7 @@ page 50600 "HISJob Forecast Detail Subform"
     // ---------------------------------------------------------------
     // 000 2021-11-29  stw     50           Forecast Budget Ebene
     //                         652          Field added: "Work Type Code"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -27,7 +28,7 @@ page 50600 "HISJob Forecast Detail Subform"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control50060)
             {
@@ -98,11 +99,11 @@ page 50600 "HISJob Forecast Detail Subform"
                     Editable = EditableForUnreleasedFC;
                     ShowMandatory = EditableForUnreleasedFC;
                     Style = StrongAccent;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
 
                     trigger OnValidate()
                     begin
-                        UpdatePage;
+                        UpdatePage();
                     end;
                 }
                 field("H Forecast %"; Rec."H Forecast %")
@@ -150,7 +151,7 @@ page 50600 "HISJob Forecast Detail Subform"
 
                     trigger OnValidate()
                     begin
-                        UpdatePage;
+                        UpdatePage();
                     end;
                 }
                 field("PC EAC"; Rec."PC EAC")
@@ -199,11 +200,11 @@ page 50600 "HISJob Forecast Detail Subform"
                     Editable = EditableForUnreleasedFC;
                     ShowMandatory = EditableForUnreleasedFC;
                     Style = StrongAccent;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
 
                     trigger OnValidate()
                     begin
-                        UpdatePage;
+                        UpdatePage();
                     end;
                 }
                 field("MC EAC"; Rec."MC EAC")
@@ -244,7 +245,7 @@ page 50600 "HISJob Forecast Detail Subform"
 
                     trigger OnValidate()
                     begin
-                        UpdatePage;
+                        UpdatePage();
                     end;
                 }
                 field("Total EAC"; Rec."Total EAC")
@@ -277,11 +278,11 @@ page 50600 "HISJob Forecast Detail Subform"
                     Editable = EditableForUnreleasedFC;
                     ShowMandatory = EditableForUnreleasedFC;
                     Style = StrongAccent;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
 
                     trigger OnValidate()
                     begin
-                        UpdatePage;
+                        UpdatePage();
                     end;
                 }
                 field("Sales Profit EAC"; Rec."Sales Profit EAC")
@@ -294,11 +295,10 @@ page 50600 "HISJob Forecast Detail Subform"
                 }
                 field(Comment; Rec.Comment)
                 {
-
                     trigger OnDrillDown()
                     begin
-                        UpdatePage;
-                        ShowCommentLines;
+                        UpdatePage();
+                        ShowCommentLines();
                         CurrPage.Update(false);
                     end;
                 }
@@ -328,7 +328,7 @@ page 50600 "HISJob Forecast Detail Subform"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("&Line")
             {
@@ -341,7 +341,7 @@ page 50600 "HISJob Forecast Detail Subform"
 
                     trigger OnAction()
                     begin
-                        ShowCommentLines;
+                        ShowCommentLines();
                     end;
                 }
                 group(Entries)
@@ -352,11 +352,11 @@ page 50600 "HISJob Forecast Detail Subform"
                     {
                         Caption = 'Job ledger Entry';
                         Image = JobLedger;
-                        ShortCutKey = 'Ctrl+F7';
+                        ShortcutKey = 'Ctrl+F7';
 
                         trigger OnAction()
                         begin
-                            ActJobLedgEntrPSA;
+                            ActJobLedgEntrPSA();
                         end;
                     }
                 }
@@ -366,14 +366,14 @@ page 50600 "HISJob Forecast Detail Subform"
 
     trigger OnAfterGetCurrRecord()
     begin
-        GetForecastHdr;
+        GetForecastHdr();
         EditableForUnreleasedFC := JobForecastHeader."Forecast Status" <> JobForecastHeader."Forecast Status"::Released;
     end;
 
     trigger OnAfterGetRecord()
     begin
         // START HIS001.dako
-        UsgTotalCostwoOh := Rec.CalcUsgTotalCostwoOH;
+        UsgTotalCostwoOh := Rec.CalcUsgTotalCostwoOH();
         // STOP HIS001.dako
     end;
 
@@ -399,14 +399,13 @@ page 50600 "HISJob Forecast Detail Subform"
         JobForecastHeaderLoc.Get(Rec."Job Forecast No.");
         JobLedgerEntryLoc.SetRange("Entry No.", 0, JobForecastHeaderLoc."Last Job L.Entry No. Ref. Date");
 
-        PAGE.RunModal(0, JobLedgerEntryLoc);
+        Page.RunModal(0, JobLedgerEntryLoc);
     end;
 
     local procedure GetForecastHdr()
     begin
-        if Rec."Job Forecast No." <> '' then begin
+        if Rec."Job Forecast No." <> '' then
             JobForecastHeader.Get(Rec."Job Forecast No.");
-        end;
     end;
 
     local procedure ShowCommentLines()
@@ -423,15 +422,14 @@ page 50600 "HISJob Forecast Detail Subform"
         PSPJobCommentLineTextLoc.FilterGroup(0);
 
         PSPCommentSheetLoc.SetTableView(PSPJobCommentLineTextLoc);
-        PSPCommentSheetLoc.RunModal;
+        PSPCommentSheetLoc.RunModal();
     end;
 
     local procedure UpdatePage()
     begin
-        GetForecastHdr;
+        GetForecastHdr();
         CurrPage.Update(JobForecastHeader."Forecast Status" = JobForecastHeader."Forecast Status"::Open);
     end;
 }
 
 #pragma implicitwith restore
-

@@ -1,5 +1,6 @@
 xmlport 50013 "HISEquipment Import 2 TempTab"
 {
+    Caption = 'HISEquipment Import 2 TempTab';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -11,7 +12,6 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
     FieldSeparator = ';';
     Format = VariableText;
     TextEncoding = WINDOWS;
-
     schema
     {
         textelement(Root)
@@ -72,11 +72,6 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
@@ -84,7 +79,7 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
 
     trigger OnPostXmlPort()
     begin
-        CreateEquipment;
+        CreateEquipment();
     end;
 
     local procedure CreateEquipment()
@@ -92,14 +87,14 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
         rEq: Record HISEquipment;
         rEqEntry: Record "HISEquipment Check Entry";
         rImport: Record "HISEquipment Import";
-        tTestType: Text[20];
-        tDate: Text[20];
         irResource: Record Resource;
+        tDate: Text[20];
+        tTestType: Text[20];
         SearchStr: Text[50];
     begin
-        if rImport.FindSet then
+        if rImport.FindSet() then
             repeat
-                rEq.Init;
+                rEq.Init();
                 Evaluate(rEq.ID, rImport.ID);
                 rEq.Type := rEq.Type::Equipment;
                 rEq.Description := CopyStr(rImport.WerkzeugTyp, 1, 50);
@@ -112,7 +107,7 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
                 if rImport.NurInterneMessung <> 'FALSCH' then
                     rEq."Only internal use" := true;
                 irResource.SetRange(Name, rImport.Verantwortlich);
-                if irResource.FindFirst then
+                if irResource.FindFirst() then
                     rEq.Validate(Responsible, irResource."No.")
                 else
                     rEq."Responsible Name" := CopyStr(rImport.Verantwortlich, 1, 50);
@@ -136,7 +131,7 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
                     Evaluate(rEq."Purchase Price", SearchStr);
 
                 rEq."Path to Picture" := rImport."Bild Pfad" + rImport."Bild Datei";
-                rEq.Insert;
+                rEq.Insert();
                 tTestType := 'KALIB';
                 tDate := rImport."Nächste Kalib";
                 if rImport.Kalibmodus <> '' then begin
@@ -174,15 +169,14 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
                     end;
                 end;
                 if (tTestType <> '') and (tDate <> '') then begin
-                    rEqEntry.Init;
+                    rEqEntry.Init();
                     rEqEntry.ID := rEq.ID;
-                    rEqEntry."Entry Type" := rEqEntry."Entry Type"::test;
+                    rEqEntry."Entry Type" := rEqEntry."Entry Type"::Test;
                     rEqEntry.Validate("Test Type", tTestType);
                     Evaluate(rEqEntry.Date, tDate);
                     rEqEntry.Open := true;
                     rEqEntry.Insert(true);
                 end;
-            until rImport.Next = 0;
+            until rImport.Next() = 0;
     end;
 }
-

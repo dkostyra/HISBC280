@@ -1,7 +1,7 @@
 tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
 {
     // #1..52
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -10,7 +10,7 @@ tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
     // 001 2021-11-11  stw     38           IndividualFields
     //                         39           New Field "Outline Agreement No."
     //                         1420         New field "Administration Job"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -43,8 +43,8 @@ tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
         }
         field(50501; "HISIndividual Field Value 1"; Text[50])
         {
-            CaptionClass = GetIndividualFieldCaption(1);
             Caption = 'Individual Field Value 1';
+            CaptionClass = GetIndividualFieldCaption(1);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
@@ -56,8 +56,8 @@ tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
         }
         field(50503; "HISIndividual Field Value 2"; Text[50])
         {
-            CaptionClass = GetIndividualFieldCaption(2);
             Caption = 'Individual Field Value 2';
+            CaptionClass = GetIndividualFieldCaption(2);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
@@ -69,8 +69,8 @@ tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
         }
         field(50505; "HISIndividual Field Value 3"; Text[50])
         {
-            CaptionClass = GetIndividualFieldCaption(3);
             Caption = 'Individual Field Value 3';
+            CaptionClass = GetIndividualFieldCaption(3);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
@@ -82,8 +82,8 @@ tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
         }
         field(50507; "HISIndividual Field Value 4"; Text[50])
         {
-            CaptionClass = GetIndividualFieldCaption(4);
             Caption = 'Individual Field Value 4';
+            CaptionClass = GetIndividualFieldCaption(4);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
@@ -95,8 +95,8 @@ tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
         }
         field(50509; "HISIndividual Field Value 5"; Text[50])
         {
-            CaptionClass = GetIndividualFieldCaption(5);
             Caption = 'Individual Field Value 5';
+            CaptionClass = GetIndividualFieldCaption(5);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
@@ -108,8 +108,8 @@ tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
         }
         field(50512; "HISIndividual Field Value 6"; Text[50])
         {
-            CaptionClass = GetIndividualFieldCaption(6);
             Caption = 'Individual Field Value 6';
+            CaptionClass = GetIndividualFieldCaption(6);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
@@ -135,9 +135,8 @@ tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
     local procedure GetIndividualFieldCaption(FieldNoPar: Integer): Text
     begin
         // START KVS001.stw
-        if not (FieldNoPar in [1 .. 6]) then begin
+        if not (FieldNoPar in [1 .. 6]) then
             Error(C_KVS_InternalErrorErr);
-        end;
         case FieldNoPar of
             1:
                 exit("HISIndividual Field Caption 1");
@@ -158,4 +157,3 @@ tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
     var
         C_KVS_InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
 }
-

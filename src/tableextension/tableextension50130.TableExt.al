@@ -1,7 +1,7 @@
 tableextension 50130 HIStableextension50130 extends "KVSPSAJob Account"
 {
     // #1..31
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,16 +14,13 @@ tableextension 50130 HIStableextension50130 extends "KVSPSAJob Account"
     {
         // modify("Creation UserID")
         // {
-
         //     //Unsupported feature: Property Modification (Data type) on ""Creation UserID"(Field 72)".
 
         //     TableRelation = User."User Name";
 
         //     //Unsupported feature: Property Insertion (ValidateTableRelation) on ""Creation UserID"(Field 72)".
 
-
         //     //Unsupported feature: Property Insertion (TestTableRelation) on ""Creation UserID"(Field 72)".
-
 
         //     //Unsupported feature: Property Insertion (DataClassification) on ""Creation UserID"(Field 72)".
 
@@ -39,16 +36,13 @@ tableextension 50130 HIStableextension50130 extends "KVSPSAJob Account"
         // }
         // modify("Last UserID Modified")
         // {
-
         //     //Unsupported feature: Property Modification (Data type) on ""Last UserID Modified"(Field 76)".
 
         //     TableRelation = User."User Name";
 
         //     //Unsupported feature: Property Insertion (ValidateTableRelation) on ""Last UserID Modified"(Field 76)".
 
-
         //     //Unsupported feature: Property Insertion (TestTableRelation) on ""Last UserID Modified"(Field 76)".
-
 
         //     //Unsupported feature: Property Insertion (DataClassification) on ""Last UserID Modified"(Field 76)".
 
@@ -56,13 +50,13 @@ tableextension 50130 HIStableextension50130 extends "KVSPSAJob Account"
         // }
         field(50000; "HISAmt. Rcd. Not Inv. (LCY)"; Decimal)
         {
-            CalcFormula = Sum("Purchase Line"."A. Rcd. Not Inv. Ex. VAT (LCY)" WHERE("Document Type" = CONST(Order),
-                                                                                      "KVSPSAJob Account No." = FIELD("No."),
-                                                                                      "KVSPSAJob Account No." = FIELD(FILTER(Totaling)),
-                                                                                      "Job No." = FIELD("Job Filter"),
-                                                                                      "Shortcut Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
-                                                                                      "Shortcut Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
-                                                                                      "Planned Receipt Date" = FIELD("Date Filter")));
+            CalcFormula = sum("Purchase Line"."A. Rcd. Not Inv. Ex. VAT (LCY)" where("Document Type" = const(Order),
+                                                                                      "KVSPSAJob Account No." = field("No."),
+                                                                                      "KVSPSAJob Account No." = field(filter(Totaling)),
+                                                                                      "Job No." = field("Job Filter"),
+                                                                                      "Shortcut Dimension 1 Code" = field("Global Dimension 1 Filter"),
+                                                                                      "Shortcut Dimension 2 Code" = field("Global Dimension 2 Filter"),
+                                                                                      "Planned Receipt Date" = field("Date Filter")));
             Caption = 'Amount Received Not Invoiced (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -70,4 +64,3 @@ tableextension 50130 HIStableextension50130 extends "KVSPSAJob Account"
         }
     }
 }
-

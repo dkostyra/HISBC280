@@ -26,4 +26,3 @@ tableextension 50061 HIStableextension50061 extends "Assembly Line"
         }
     }
 }
-

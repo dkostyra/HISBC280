@@ -11,4 +11,3 @@ tableextension 50057 HIStableextension50057 extends "Default Dimension"
 
     Description = 'KVS Added Permission to T15';
 }
-

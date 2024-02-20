@@ -8,6 +8,7 @@ table 50401 "Post. Job Shipment Pallet Line"
     // 000 2021-11-11  stw     932          Created
 
     Caption = 'Post. Job Shipment Pallet Line';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -65,9 +66,4 @@ table 50401 "Post. Job Shipment Pallet Line"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

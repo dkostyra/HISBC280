@@ -11,46 +11,39 @@ codeunit 50202 "HISSAP Payroll Data Management"
     //                         534          Bugfix
     // 001 2022-03-31  stw     HOER46-15    SuppressCommit in GenJnlLine
 
-    Permissions = TableData "Vendor Ledger Entry" = rimd;
-
-    trigger OnRun()
-    begin
-    end;
+    Permissions = tabledata "Vendor Ledger Entry" = rimd;
 
     var
         C_CRKPeriodError: Label 'A Travel already exists within the period in TE-Account %1.';
 
     internal procedure FillPayrollDataBuffer(AccountNoPar: Code[20]; PartAccNoPar: Integer; ReversePar: Boolean)
     var
-        PayrollExpBufferLoc: Record "SAP Payroll Data Exp. Buffer";
-        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         TEPstdPartAccountLineLoc: Record "CRK Posted Part Account Line";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
+        PayrollExpBufferLoc: Record "SAP Payroll Data Exp. Buffer";
+        PayrollExpBufferLoc2: Record "SAP Payroll Data Exp. Buffer";
         TVSetupVol1TLoc: Record TempVisionSetupVol1TVX;
         LineNoLoc: Integer;
-        PayrollExpBufferLoc2: Record "SAP Payroll Data Exp. Buffer";
     begin
-        SAPInterfaceSetupLoc.Get;
-        if not SAPInterfaceSetupLoc."SAP Interface active" then begin
+        SAPInterfaceSetupLoc.Get();
+        if not SAPInterfaceSetupLoc."SAP Interface active" then
             exit;
-        end;
         TVSetupVol1TLoc.Get('1');
         TEPstdPartAccountLineLoc.SetRange(TEPstdPartAccountLineLoc."Account No.", AccountNoPar);
-        if not ReversePar then begin
+        if not ReversePar then
             TEPstdPartAccountLineLoc.SetRange(TEPstdPartAccountLineLoc."Part Account No.", PartAccNoPar);
-        end;
-        if TEPstdPartAccountLineLoc.FINDSET(FALSE) then begin
+        if TEPstdPartAccountLineLoc.FindSet(false) then begin
             repeat
                 PayrollExpBufferLoc.SetRange("Pay Type", TEPstdPartAccountLineLoc."Pay Type");
                 PayrollExpBufferLoc.SetRange("Employee No.", TEPstdPartAccountLineLoc."Employee No.");
                 PayrollExpBufferLoc.SetRange(Date, TEPstdPartAccountLineLoc.Date);
-                if not PayrollExpBufferLoc.FindLast then begin
-                    PayrollExpBufferLoc.Reset;
-                    if PayrollExpBufferLoc.FindLast then begin
-                        LineNoLoc := PayrollExpBufferLoc."Line No." + 1;
-                    end else begin
+                if not PayrollExpBufferLoc.FindLast() then begin
+                    PayrollExpBufferLoc.Reset();
+                    if PayrollExpBufferLoc.FindLast() then
+                        LineNoLoc := PayrollExpBufferLoc."Line No." + 1
+                    else
                         LineNoLoc := 1;
-                    end;
-                    PayrollExpBufferLoc.Init;
+                    PayrollExpBufferLoc.Init();
                     PayrollExpBufferLoc."Line No." := LineNoLoc;
                     PayrollExpBufferLoc."Pay Type" := TEPstdPartAccountLineLoc."Pay Type";
                     PayrollExpBufferLoc.Date := TEPstdPartAccountLineLoc.Date;
@@ -60,21 +53,19 @@ codeunit 50202 "HISSAP Payroll Data Management"
                     PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
                     PayrollExpBufferLoc.Insert(false);
                 end else begin
-                    PayrollExpBufferLoc2.Reset;
-                    if PayrollExpBufferLoc2.FindLast then begin
-                        LineNoLoc := PayrollExpBufferLoc2."Line No." + 1;
-                    end else begin
+                    PayrollExpBufferLoc2.Reset();
+                    if PayrollExpBufferLoc2.FindLast() then
+                        LineNoLoc := PayrollExpBufferLoc2."Line No." + 1
+                    else
                         LineNoLoc := 1;
-                    end;
                     if ReversePar then begin
                         if TVSetupVol1TLoc."GE/Begin of Current Period" = PayrollExpBufferLoc."In Period" then begin
-                            if PayrollExpBufferLoc.Cancelled then begin
-                                PayrollExpBufferLoc.Value += TEPstdPartAccountLineLoc."Total Payed Amount (LCY)";
-                            end else begin
+                            if PayrollExpBufferLoc.Cancelled then
+                                PayrollExpBufferLoc.Value += TEPstdPartAccountLineLoc."Total Payed Amount (LCY)"
+                            else
                                 PayrollExpBufferLoc.Value -= TEPstdPartAccountLineLoc."Total Payed Amount (LCY)";
-                            end;
                         end else begin
-                            PayrollExpBufferLoc.Init;
+                            PayrollExpBufferLoc.Init();
                             PayrollExpBufferLoc."Line No." := LineNoLoc;
                             PayrollExpBufferLoc."Pay Type" := TEPstdPartAccountLineLoc."Pay Type";
                             PayrollExpBufferLoc.Date := TEPstdPartAccountLineLoc.Date;
@@ -87,9 +78,9 @@ codeunit 50202 "HISSAP Payroll Data Management"
                             PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
                             PayrollExpBufferLoc.Insert(false);
                         end;
-                    end else begin
+                    end else
                         if PayrollExpBufferLoc.Cancelled then begin
-                            PayrollExpBufferLoc.Init;
+                            PayrollExpBufferLoc.Init();
                             PayrollExpBufferLoc."Line No." := LineNoLoc;
                             PayrollExpBufferLoc."Pay Type" := TEPstdPartAccountLineLoc."Pay Type";
                             PayrollExpBufferLoc.Date := TEPstdPartAccountLineLoc.Date;
@@ -98,51 +89,45 @@ codeunit 50202 "HISSAP Payroll Data Management"
                             PayrollExpBufferLoc."In Period" := TVSetupVol1TLoc."GE/Begin of Current Period";
                             PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
                             PayrollExpBufferLoc.Insert(false);
-                        end else begin
+                        end else
                             PayrollExpBufferLoc.Value += TEPstdPartAccountLineLoc."Total Payed Amount (LCY)";
-                        end;
-                    end;
                     PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
                     PayrollExpBufferLoc.Modify(false);
                 end;
-            until TEPstdPartAccountLineLoc.Next = 0;
+            until TEPstdPartAccountLineLoc.Next() = 0;
             FillAndPostGenJnlLine(AccountNoPar, ReversePar);
         end;
     end;
 
     internal procedure FillAndPostGenJnlLine(DocumentNoPar: Code[20]; ReversePar: Boolean)
     var
-        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        VendorLedgerEntryLoc: Record "Vendor Ledger Entry";
-        GenJournalLineLoc: Record "Gen. Journal Line";
-        OPplusPmtSetupLoc: Record "OPP Payment Export Setup";
-        C_PmtFrom: Label 'Payment from:';
-        PaymentMethodLoc: Record "Payment Method";
         GenJournalBatchLoc: Record "Gen. Journal Batch";
-        NoSeriesManagementLoc: Codeunit NoSeriesManagement;
-        C_JnlTemplName: Label 'TE-Lines';
+        GenJournalLineLoc: Record "Gen. Journal Line";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
+        OPplusPmtSetupLoc: Record "OPP Payment Export Setup";
+        VendorLedgerEntryLoc: Record "Vendor Ledger Entry";
         LineNoLoc: Integer;
+        C_PmtFrom: Label 'Payment from:';
         C_RefundFrom: Label 'Refund from: ';
     begin
-        OPplusPmtSetupLoc.Get;
-        SAPInterfaceSetupLoc.Get;
+        OPplusPmtSetupLoc.Get();
+        SAPInterfaceSetupLoc.Get();
         SAPInterfaceSetupLoc.TestField("Jnl. Tmp. Name f. bal. Vend.");
         SAPInterfaceSetupLoc.TestField("Jnl. Batch f. bal. Vend");
         GenJournalBatchLoc.Get(SAPInterfaceSetupLoc."Jnl. Tmp. Name f. bal. Vend.", SAPInterfaceSetupLoc."Jnl. Batch f. bal. Vend");
         GenJournalLineLoc.SetRange("Journal Batch Name", SAPInterfaceSetupLoc."Jnl. Batch f. bal. Vend");
         GenJournalLineLoc.SetRange("Journal Template Name", SAPInterfaceSetupLoc."Jnl. Tmp. Name f. bal. Vend.");
-        if GenJournalLineLoc.FindLast then begin
-            LineNoLoc := GenJournalLineLoc."Line No." + 10000;
-        end else begin
+        if GenJournalLineLoc.FindLast() then
+            LineNoLoc := GenJournalLineLoc."Line No." + 10000
+        else
             LineNoLoc := 10000;
-        end;
 
-        GenJournalLineLoc.Reset;
+        GenJournalLineLoc.Reset();
         VendorLedgerEntryLoc.SetRange("Document No.", DocumentNoPar);
         VendorLedgerEntryLoc.SetRange(Open, true);
         VendorLedgerEntryLoc.SetAutoCalcFields(Amount, "Amount (LCY)");
-        if VendorLedgerEntryLoc.FindFirst then begin
-            GenJournalLineLoc.Init;
+        if VendorLedgerEntryLoc.FindFirst() then begin
+            GenJournalLineLoc.Init();
             // START KVS001.stw
             GenJournalLineLoc.SetSuppressCommit := true;
             // STOP KVS001.stw
@@ -164,7 +149,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
                 GenJournalLineLoc.Description := C_PmtFrom + Format(VendorLedgerEntryLoc."Posting Date");
             end;
             GenJournalLineLoc.Validate("Applies-to Doc. No.", VendorLedgerEntryLoc."Document No.");
-            GenJournalLineLoc."Due Date" := CalcDate(OPplusPmtSetupLoc."Pmt. Interval Due Date", WorkDate);
+            GenJournalLineLoc."Due Date" := CalcDate(OPplusPmtSetupLoc."Pmt. Interval Due Date", WorkDate());
             GenJournalLineLoc."External Document No." := VendorLedgerEntryLoc."Document No.";
             GenJournalLineLoc.Validate("Currency Code", VendorLedgerEntryLoc."Currency Code");
             GenJournalLineLoc."Reason Code" := VendorLedgerEntryLoc."Reason Code";
@@ -191,105 +176,90 @@ codeunit 50202 "HISSAP Payroll Data Management"
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         GenJnlPostLineLoc: Codeunit "Gen. Jnl.-Post Line";
     begin
-        SAPInterfaceSetupLoc.Get;
-        if not SAPInterfaceSetupLoc."SAP Interface active" then begin
+        SAPInterfaceSetupLoc.Get();
+        if not SAPInterfaceSetupLoc."SAP Interface active" then
             exit;
-        end;
         SAPInterfaceSetupLoc.TestField("Jnl. Tmp. Name f. bal. Vend.");
         SAPInterfaceSetupLoc.TestField("Jnl. Batch f. bal. Vend");
-        GenJournalLineLoc.Reset;
+        GenJournalLineLoc.Reset();
         GenJournalLineLoc.SetRange("Journal Batch Name", SAPInterfaceSetupLoc."Jnl. Batch f. bal. Vend");
         GenJournalLineLoc.SetRange("Journal Template Name", SAPInterfaceSetupLoc."Jnl. Tmp. Name f. bal. Vend.");
         GenJournalLineLoc.SetRange("Document No.", DocumentNoPar);
-        if GenJournalLineLoc.FINDSET(FALSE) then begin
-            if SAPInterfaceSetupLoc."Auto close Vend. Ledg. Entry" then begin
+        if GenJournalLineLoc.FindSet(false) then
+            if SAPInterfaceSetupLoc."Auto close Vend. Ledg. Entry" then
                 repeat
                     Clear(GenJnlPostLineLoc);
                     GenJnlPostLineLoc.RunWithCheck(GenJournalLineLoc);
-                    if GenJournalLineLoc2.Get(GenJournalLineLoc."Journal Template Name", GenJournalLineLoc."Journal Batch Name", GenJournalLineLoc."Line No.") then begin
+                    if GenJournalLineLoc2.Get(GenJournalLineLoc."Journal Template Name", GenJournalLineLoc."Journal Batch Name", GenJournalLineLoc."Line No.") then
                         GenJournalLineLoc2.Delete(false);
-                    end;
-                until GenJournalLineLoc.Next = 0;
-            end;
-        end;
+                until GenJournalLineLoc.Next() = 0;
     end;
 
     local procedure _Subscriber_()
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5050255, 'OnAfterValidateEvent', 'Departure Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", 'OnAfterValidateEvent', 'Departure Date', false, false)]
     local procedure CheckStartPeriodOnCRKAccount(var Rec: Record "CRK Part Account"; var xRec: Record "CRK Part Account"; CurrFieldNo: Integer)
     var
-        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         CRKAccountLoc: Record "CRK Part Account";
         CRKPostedPartAccountLoc: Record "CRK Posted Part Account";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
     begin
-        SAPInterfaceSetupLoc.Get;
-        if not SAPInterfaceSetupLoc."SAP Interface active" or Rec.IsTemporary then begin
+        SAPInterfaceSetupLoc.Get();
+        if not SAPInterfaceSetupLoc."SAP Interface active" or Rec.IsTemporary then
             exit;
-        end;
 
         CRKAccountLoc.SetRange("Employee No.", Rec."Employee No.");
         CRKAccountLoc.SetFilter("Account No.", '<>%1', Rec."Account No.");
-        if CRKAccountLoc.FINDSET(FALSE) then begin
+        if CRKAccountLoc.FindSet(false) then
             repeat
                 if (CRKAccountLoc."Arrival Date" >= Rec."Departure Date") and
                    (CRKAccountLoc."Departure Date" <= Rec."Departure Date")
-                then begin
+                then
                     Error(C_CRKPeriodError, CRKAccountLoc."Account No.");
-                end;
-            until CRKAccountLoc.Next = 0;
-        end;
+            until CRKAccountLoc.Next() = 0;
         CRKPostedPartAccountLoc.SetRange("Employee No.", Rec."Employee No.");
         CRKPostedPartAccountLoc.SetRange("Account State", CRKPostedPartAccountLoc."Account State"::Posted);
         CRKPostedPartAccountLoc.SetFilter("Account No.", '<>%1', CRKPostedPartAccountLoc."Account No.");
-        if CRKPostedPartAccountLoc.FINDSET(FALSE) then begin
+        if CRKPostedPartAccountLoc.FindSet(false) then
             repeat
                 if (CRKPostedPartAccountLoc."Arrival Date" >= Rec."Departure Date") and
                    (CRKPostedPartAccountLoc."Departure Date" <= Rec."Departure Date")
-                then begin
+                then
                     Error(C_CRKPeriodError, CRKPostedPartAccountLoc."Account No.");
-                end;
-            until CRKAccountLoc.Next = 0;
-        end;
+            until CRKAccountLoc.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5050255, 'OnAfterValidateEvent', 'Arrival Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", 'OnAfterValidateEvent', 'Arrival Date', false, false)]
     local procedure CheckEndPeriodOnCRKAccount(var Rec: Record "CRK Part Account"; var xRec: Record "CRK Part Account"; CurrFieldNo: Integer)
     var
-        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         CRKAccountLoc: Record "CRK Part Account";
         CRKPostedPartAccountLoc: Record "CRK Posted Part Account";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
     begin
-        SAPInterfaceSetupLoc.Get;
-        if not SAPInterfaceSetupLoc."SAP Interface active" or Rec.IsTemporary then begin
+        SAPInterfaceSetupLoc.Get();
+        if not SAPInterfaceSetupLoc."SAP Interface active" or Rec.IsTemporary then
             exit;
-        end;
 
         CRKAccountLoc.SetRange("Employee No.", Rec."Employee No.");
         CRKAccountLoc.SetFilter("Account No.", '<>%1', Rec."Account No.");
-        if CRKAccountLoc.FINDSET(FALSE) then begin
+        if CRKAccountLoc.FindSet(false) then
             repeat
                 if (CRKAccountLoc."Departure Date" <= Rec."Arrival Date") and
                    (CRKAccountLoc."Arrival Date" >= Rec."Arrival Date")
-                then begin
+                then
                     Error(C_CRKPeriodError, CRKAccountLoc."Account No.");
-                end;
-            until CRKAccountLoc.Next = 0;
-        end;
+            until CRKAccountLoc.Next() = 0;
         CRKPostedPartAccountLoc.SetRange("Employee No.", Rec."Employee No.");
         CRKPostedPartAccountLoc.SetRange("Account State", CRKPostedPartAccountLoc."Account State"::Posted);
         CRKPostedPartAccountLoc.SetFilter("Account No.", '<>%1', CRKPostedPartAccountLoc."Account No.");
-        if CRKPostedPartAccountLoc.FINDSET(FALSE) then begin
+        if CRKPostedPartAccountLoc.FindSet(false) then
             repeat
                 if (CRKPostedPartAccountLoc."Arrival Date" >= Rec."Departure Date") and
                    (CRKPostedPartAccountLoc."Departure Date" <= Rec."Departure Date")
-                then begin
+                then
                     Error(C_CRKPeriodError, CRKPostedPartAccountLoc."Account No.");
-                end;
-            until CRKAccountLoc.Next = 0;
-        end;
+            until CRKAccountLoc.Next() = 0;
     end;
 }
-

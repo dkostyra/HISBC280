@@ -1,29 +1,10 @@
 codeunit 50011 "KDC Multiline Recognition Mgt"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw                  MultiLine Recognition:
-    //                                      Object created
-    // 
-    // ### WARNING ###
-    // Within the function "UpdateTemplateForMultilineRecognition" the Codeunit "Default&Multiline - Line Capt." is referenced by a CODEUNIT:: call twice.
-    // If you renumber that codeunit within the database (renumberbing within text files does not cause this issue)
-    // you might need to change it manually here, as NAV/BC addresses the codeunit internally by ID and not by name.
-    // Therefore it does neither change the reference to the codeunit by itself nor does the compiler give a warning.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     internal procedure ComfortModeIsActive(): Boolean
     var
         DocumentCaptureSetupLoc: Record "CDC Document Capture Setup";
     begin
-        DocumentCaptureSetupLoc.Get;
+        DocumentCaptureSetupLoc.Get();
         exit(DocumentCaptureSetupLoc."HISMulti-Line Recognition Mode" = DocumentCaptureSetupLoc."HISMulti-Line Recognition Mode"::Comfort);
     end;
 
@@ -33,8 +14,8 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
         ModifyTemplateLoc: Boolean;
     begin
         TemplateLoc.Get(TemplateCodePar);
-        if TemplateLoc."Codeunit ID: Line Capture" <> CODEUNIT::"KDC Def.&Multiline - Line Cap." then begin
-            TemplateLoc.Validate("Codeunit ID: Line Capture", CODEUNIT::"KDC Def.&Multiline - Line Cap.");
+        if TemplateLoc."Codeunit ID: Line Capture" <> Codeunit::"KDC Def.&Multiline - Line Cap." then begin
+            TemplateLoc.Validate("Codeunit ID: Line Capture", Codeunit::"KDC Def.&Multiline - Line Cap.");
             ModifyTemplateLoc := true;
         end;
 
@@ -43,14 +24,12 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
             ModifyTemplateLoc := true;
         end;
 
-        if ModifyTemplateLoc then begin
+        if ModifyTemplateLoc then
             TemplateLoc.Modify(false);
-        end;
     end;
 
     local procedure FindDCDocWithDocValueForTemplateField(TemplateCodePar: Code[20]; FieldCodePar: Code[20]; var DCDocCodeVar: Code[20]): Boolean
     var
-        DCDocLoc: Record "CDC Document";
         DocValueLoc: Record "CDC Document Value";
     begin
         DocValueLoc.SetCurrentKey("Template No.", "Is Value", Type, Code);
@@ -59,7 +38,7 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
         DocValueLoc.SetRange(Code, FieldCodePar);
         DocValueLoc.SetFilter("Line No.", '>%1', 0);
 
-        if DocValueLoc.FindLast then begin
+        if DocValueLoc.FindLast() then begin
             DCDocCodeVar := DocValueLoc."Document No.";
             exit(true);
         end;
@@ -71,13 +50,13 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
     var
         DocValueMultilineCaptionLoc: Record "CDC Document Value";
     begin
-        if MultilineFieldVar."HISMultilineHasSeparateCaption" then begin
+        if MultilineFieldVar.HISMultilineHasSeparateCaption then begin
             if not DocValueMultilineCaptionLoc.Get(DocValueMultilineFieldPar."Document No.", false, DocValueMultilineFieldPar.Code, 0) then
                 exit;
-            MultilineFieldVar."HISMultilineCaptionOffsetLeft" := DocValueMultilineFieldPar.Left - DocValueMultilineCaptionLoc.Right; //Calc Offset by the bottom-right corner of the caption
-            MultilineFieldVar."HISMultilineCaptionOffsetRight" := DocValueMultilineFieldPar.Right - DocValueMultilineCaptionLoc.Right;
-            MultilineFieldVar."HISMultilineCaptionOffsetTop" := DocValueMultilineFieldPar.Top - DocValueMultilineCaptionLoc.Bottom;
-            MultilineFieldVar."HISMultilineCaptionOffsetBotm" := DocValueMultilineFieldPar.Bottom - DocValueMultilineCaptionLoc.Bottom;
+            MultilineFieldVar.HISMultilineCaptionOffsetLeft := DocValueMultilineFieldPar.Left - DocValueMultilineCaptionLoc.Right; //Calc Offset by the bottom-right corner of the caption
+            MultilineFieldVar.HISMultilineCaptionOffsetRight := DocValueMultilineFieldPar.Right - DocValueMultilineCaptionLoc.Right;
+            MultilineFieldVar.HISMultilineCaptionOffsetTop := DocValueMultilineFieldPar.Top - DocValueMultilineCaptionLoc.Bottom;
+            MultilineFieldVar.HISMultilineCaptionOffsetBotm := DocValueMultilineFieldPar.Bottom - DocValueMultilineCaptionLoc.Bottom;
             DocValueMultilineFieldPar := DocValueMultilineCaptionLoc; //Update "regular" offset by the caption
         end;
 
@@ -90,54 +69,46 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
 
     internal procedure UpdateOffsetByReferenceField(var MultilineFieldVar: Record "CDC Template Field"; DCDocNoPar: Code[20])
     var
-        DocValueReferenceFieldLoc: Record "CDC Document Value";
         DocValueMultilineFieldLoc: Record "CDC Document Value";
+        DocValueReferenceFieldLoc: Record "CDC Document Value";
     begin
         MultilineFieldVar.TestField("HISMultiline Field");
         MultilineFieldVar.TestField("HISMultiline Reference Field");
 
-        if DCDocNoPar = '' then begin
+        if DCDocNoPar = '' then
             if not FindDCDocWithDocValueForTemplateField(MultilineFieldVar."Template No.", MultilineFieldVar.Code, DCDocNoPar) then
                 exit;
-        end;
 
         DocValueMultilineFieldLoc.SetRange("Document No.", DCDocNoPar);
         DocValueMultilineFieldLoc.SetRange("Is Value", true);
         DocValueMultilineFieldLoc.SetFilter("Line No.", '>%1', 0);
         DocValueMultilineFieldLoc.SetRange(Code, MultilineFieldVar.Code);
 
-        if DocValueMultilineFieldLoc.FINDSET(FALSE) then begin
+        if DocValueMultilineFieldLoc.FindSet(false) then
             repeat
-                if not ((DocValueMultilineFieldLoc.Top = 0) and (DocValueMultilineFieldLoc.Bottom = 0) and (DocValueMultilineFieldLoc.Left = 0) and (DocValueMultilineFieldLoc.Right = 0)) then begin
+                if not ((DocValueMultilineFieldLoc.Top = 0) and (DocValueMultilineFieldLoc.Bottom = 0) and (DocValueMultilineFieldLoc.Left = 0) and (DocValueMultilineFieldLoc.Right = 0)) then
                     if DocValueReferenceFieldLoc.Get(DCDocNoPar, true, MultilineFieldVar."HISMultiline Reference Field", DocValueMultilineFieldLoc."Line No.") then begin
                         CalculateOffsetByReferenceField(DocValueReferenceFieldLoc, DocValueMultilineFieldLoc, MultilineFieldVar);
                         exit;
                     end;
-                end;
-            until DocValueMultilineFieldLoc.Next = 0;
-        end;
+            until DocValueMultilineFieldLoc.Next() = 0;
     end;
 
     internal procedure ComfortMultilineRecognition(DocValuePar: Record "CDC Document Value"; var TemplateFieldVar: Record "CDC Template Field")
     var
+        HeightDifferenceLoc: Integer;
         C_AskIsMultiLineLoc: Label 'The captured field seems to be on a different height than the other fields of the line. Does is belong to a multi line position?';
         C_AskIsNotMultiLineLoc: Label 'The captured field seems to be on the same height as the other fields of the line yet it is marked as a multiline position. Should the marker for mulitline position be removed?';
-        HeightDifferenceLoc: Integer;
     begin
         HeightDifferenceLoc := JudgeIsMultilineFieldByHeight(DocValuePar, TemplateFieldVar."Template No.");
         if HeightDifferenceLoc <> 0 then begin
-            if not TemplateFieldVar."HISMultiline Field" then begin
-                if Confirm(C_AskIsMultiLineLoc, true) then begin
+            if not TemplateFieldVar."HISMultiline Field" then
+                if Confirm(C_AskIsMultiLineLoc, true) then
                     ShowMultiLineWizard(TemplateFieldVar, DocValuePar, HeightDifferenceLoc > 0);
-                end;
-            end;
-        end else begin
-            if TemplateFieldVar."HISMultiline Field" then begin
-                if Confirm(C_AskIsNotMultiLineLoc, true) then begin
+        end else
+            if TemplateFieldVar."HISMultiline Field" then
+                if Confirm(C_AskIsNotMultiLineLoc, true) then
                     UnassignMultiLineField(TemplateFieldVar);
-                end;
-            end;
-        end;
     end;
 
     local procedure JudgeIsMultilineFieldByHeight(DocValuePar: Record "CDC Document Value"; TemplateCodePar: Code[20]): Integer
@@ -152,9 +123,8 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
         OtherDocValueLoc.FilterGroup(0);
         OtherDocValueLoc.SetRange("Line No.", DocValuePar."Line No.");
         OtherDocValueLoc.SetFilter(Top, '<>%1', 0);
-        if OtherDocValueLoc.FindFirst then begin
+        if OtherDocValueLoc.FindFirst() then
             exit(IsSignificantHeightDifference(DocValuePar, OtherDocValueLoc));
-        end;
         exit(0);
     end;
 
@@ -165,10 +135,10 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
         TemplateFieldLoc.SetRange("Template No.", TemplateCodePar);
         TemplateFieldLoc.SetRange(Type, TemplateFieldLoc.Type::Line);
         TemplateFieldLoc.SetRange("HISMultiline Field", false);
-        if TemplateFieldLoc.FINDSET(FALSE) then begin
+        if TemplateFieldLoc.FindSet(false) then begin
             repeat
                 FilterStringRet += TemplateFieldLoc.Code + '|';
-            until TemplateFieldLoc.Next = 0;
+            until TemplateFieldLoc.Next() = 0;
             exit(CopyStr(FilterStringRet, 1, StrLen(FilterStringRet) - 1));
         end;
         exit(FilterStringRet);
@@ -194,23 +164,19 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
         DocValueLoc.SetRange("Is Value", true);
         DocValueLoc.SetRange(Type, TemplateFieldVar.Type);
         DocValueLoc.SetRange(Code, TemplateFieldVar.Code);
-        if PrioritizedDocNoFilterPar <> '' then begin
+        if PrioritizedDocNoFilterPar <> '' then
             DocValueLoc.SetFilter("Document No.", PrioritizedDocNoFilterPar);
-        end;
 
-        if DocValueLoc.Find('+') then begin
+        if DocValueLoc.Find('+') then
             repeat
                 if AutoAssignReferenceFieldByDocValue(TemplateFieldVar, DocValueLoc, true, false) then
                     exit;
                 CounterLoc += 1; // We wouldn't want to go through all old documents so we'll limit it to 50 tries. Should never be relevant but hey, safety doesn't hurt.
             until (CounterLoc > 50) or (DocValueLoc.Next(-1) = 0);
-        end;
 
-        if PrioritizedDocNoFilterPar <> '' then begin
-            if StrPos(PrioritizedDocNoFilterPar, '<>') = 0 then begin
+        if PrioritizedDocNoFilterPar <> '' then
+            if StrPos(PrioritizedDocNoFilterPar, '<>') = 0 then
                 AutoAssignReferenceFieldWithUnkownDocValue(TemplateFieldVar, StrSubstNo('<>%1', PrioritizedDocNoFilterPar));
-            end;
-        end;
 
         //No fitting doc value found?
         AutoAssignReferenceFieldByDocValue(TemplateFieldVar, DocValueLoc, false, true);
@@ -242,11 +208,10 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
                     if not ShowErrorPar then
                         exit(false);
 
-                    if ReferenceFieldLoc.Code = '' then begin //Could'nt find a reference field at all
-                        Error(C_NoNonMultiLineFieldExistsErrLoc, TemplateFieldVar."Template No.", TemplateFieldVar.Type::Line, TemplateFieldVar.FieldCaption("HISMultiline Field"));
-                    end else begin //found reference field but without a valid
+                    if ReferenceFieldLoc.Code = '' then  //Could'nt find a reference field at all
+                        Error(C_NoNonMultiLineFieldExistsErrLoc, TemplateFieldVar."Template No.", TemplateFieldVar.Type::Line, TemplateFieldVar.FieldCaption("HISMultiline Field"))
+                    else  //found reference field but without a valid
                         Error(C_NoNonMultilineFieldHasValueErrLoc, DocValuePar."Document No.");
-                    end;
                 end;
             end;
         end;
@@ -260,13 +225,11 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
         ReferenceTemplateFieldLoc: Record "CDC Template Field";
     begin
         // Check if Reference Field is valid
-        if TemplateFieldVar."HISMultiline Reference Field" <> '' then begin
-            if ReferenceTemplateFieldLoc.Get(TemplateFieldVar."Template No.", TemplateFieldVar.Type, TemplateFieldVar."HISMultiline Reference Field") then begin
+        if TemplateFieldVar."HISMultiline Reference Field" <> '' then
+            if ReferenceTemplateFieldLoc.Get(TemplateFieldVar."Template No.", TemplateFieldVar.Type, TemplateFieldVar."HISMultiline Reference Field") then
                 if (ReferenceTemplateFieldLoc.Formula = '') and (ReferenceTemplateFieldLoc."Search for Value") and (not ReferenceTemplateFieldLoc."HISMultiline Field") then
                     exit;
-                // Reference Field is still valid
-            end;
-        end;
+        // Reference Field is still valid
 
         AutoAssignReferenceFieldWithUnkownDocValue(TemplateFieldVar, DocNoPar);
     end;
@@ -276,12 +239,11 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
         DocValueLoc: Record "CDC Document Value";
     begin
         // No Document Value necessary? Take first template field within filters
-        if not DocValueMustExistPar then begin
-            exit(TemplateFieldVar.FindFirst);
-        end;
+        if not DocValueMustExistPar then
+            exit(TemplateFieldVar.FindFirst());
 
         // Document Value necessary? Take first template field within filters which has a doc value in the wanted document line
-        if not TemplateFieldVar.FINDSET(FALSE) then
+        if not TemplateFieldVar.FindSet(false) then
             exit(false);
 
         repeat
@@ -289,15 +251,12 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
             DocValueLoc.SetRange("Is Value", true);
             DocValueLoc.SetRange(Code, TemplateFieldVar.Code);
             DocValueLoc.SetRange("Line No.", DocLineNoPar);
-            if not DocValueLoc.IsEmpty then begin
+            if not DocValueLoc.IsEmpty then
                 exit(true);
-            end;
-        until TemplateFieldVar.Next = 0;
+        until TemplateFieldVar.Next() = 0;
     end;
 
     internal procedure ShowMultiLineWizard(TemplateFieldPar: Record "CDC Template Field"; DocValuePar: Record "CDC Document Value"; BelowMainLinePar: Boolean)
-    var
-        MultilinevarHeightWizardLoc: Page "HISKDC Multiline Wizard";
     begin
         // ToDo : Missing Fuction SetParameter
         // MultilinevarHeightWizardLoc.SetParameter(TemplateFieldPar, DocValuePar, BelowMainLinePar);
@@ -310,20 +269,18 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
     end;
 
     internal procedure TryGetSeparateCaptionDocValueForMultilineField(DocValuePar: Record "CDC Document Value"; var CaptionDocValueVar: Record "CDC Document Value"): Boolean
-    var
-        IsHorizontalIntersectLoc: Boolean;
     begin
         if (DocValuePar.Type <> DocValuePar.Type::Line) or (not DocValuePar."Is Value") then
             exit(false);
 
-        CaptionDocValueVar.Reset;
+        CaptionDocValueVar.Reset();
         CaptionDocValueVar.SetCurrentKey("Document No.", "Is Value", Type, "Page No.", "Line No.", Code);
         CaptionDocValueVar.SetRange("Document No.", DocValuePar."Document No.");
         CaptionDocValueVar.SetRange("Is Value", false);
         CaptionDocValueVar.SetRange(Type, CaptionDocValueVar.Type::Line);
         CaptionDocValueVar.SetRange("Line No.", 0);
         CaptionDocValueVar.SetRange(Code, DocValuePar.Code);
-        if not CaptionDocValueVar.FindFirst then
+        if not CaptionDocValueVar.FindFirst() then
             exit(false);
 
         if CaptionDocValueVar.Top + CaptionDocValueVar.Left = 0 then
@@ -332,4 +289,3 @@ codeunit 50011 "KDC Multiline Recognition Mgt"
         exit(true);
     end;
 }
-

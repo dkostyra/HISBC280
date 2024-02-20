@@ -65,32 +65,32 @@ pageextension 50086 HISpageextension50086 extends "Purchases & Payables Setup"
                 {
                     ApplicationArea = All;
                 }
-                field("HISCrPurchQuoPermRoleID"; Rec."HISCrPurchQuoPermRoleID")
+                field(HISCrPurchQuoPermRoleID; Rec.HISCrPurchQuoPermRoleID)
                 {
                     ApplicationArea = All;
                     Description = 'KVS New';
                 }
-                field("HISCrPurchOrdPermRoleID"; Rec."HISCrPurchOrdPermRoleID")
+                field(HISCrPurchOrdPermRoleID; Rec.HISCrPurchOrdPermRoleID)
                 {
                     ApplicationArea = All;
                     Description = 'KVS New';
                 }
-                field("HISCrPurchInvPermRoleID"; Rec."HISCrPurchInvPermRoleID")
+                field(HISCrPurchInvPermRoleID; Rec.HISCrPurchInvPermRoleID)
                 {
                     ApplicationArea = All;
                     Description = 'KVS New';
                 }
-                field("HISCrPurchCrMePermRoleID"; Rec."HISCrPurchCrMePermRoleID")
+                field(HISCrPurchCrMePermRoleID; Rec.HISCrPurchCrMePermRoleID)
                 {
                     ApplicationArea = All;
                     Description = 'KVS New';
                 }
-                field("HISCrPurchBlOrdPermRoleID"; Rec."HISCrPurchBlOrdPermRoleID")
+                field(HISCrPurchBlOrdPermRoleID; Rec.HISCrPurchBlOrdPermRoleID)
                 {
                     ApplicationArea = All;
                     Description = 'KVS New';
                 }
-                field("HISCrPurchRetOPermRoleID"; Rec."HISCrPurchRetOPermRoleID")
+                field(HISCrPurchRetOPermRoleID; Rec.HISCrPurchRetOPermRoleID)
                 {
                     ApplicationArea = All;
                     Description = 'KVS New';
@@ -115,12 +115,12 @@ pageextension 50086 HISpageextension50086 extends "Purchases & Payables Setup"
                     ApplicationArea = All;
                     Description = 'KVS New';
                 }
-                field("HISNoDocumentPostingwoJobNo"; Rec."HISNoDocumentPostingwoJobNo")
+                field(HISNoDocumentPostingwoJobNo; Rec.HISNoDocumentPostingwoJobNo)
                 {
                     ApplicationArea = All;
                     Description = 'KVS NEw';
                 }
-                field("HISSetPurchaserinPurchDoc"; Rec."HISSetPurchaserinPurchDoc")
+                field(HISSetPurchaserinPurchDoc; Rec.HISSetPurchaserinPurchDoc)
                 {
                     ApplicationArea = All;
                     Description = 'HIS NEw';
@@ -130,12 +130,12 @@ pageextension 50086 HISpageextension50086 extends "Purchases & Payables Setup"
                     ApplicationArea = All;
                     Description = 'HIS New';
                 }
-                field("HISInterdictDelofReleasedPO"; Rec."HISInterdictDelofReleasedPO")
+                field(HISInterdictDelofReleasedPO; Rec.HISInterdictDelofReleasedPO)
                 {
                     ApplicationArea = All;
                     Description = 'HIS New';
                 }
-                field("HISUseItemDescrforCrossRef"; Rec."HISUseItemDescrforCrossRef")
+                field(HISUseItemDescrforCrossRef; Rec.HISUseItemDescrforCrossRef)
                 {
                     ApplicationArea = All;
                     Description = 'HIS New';
@@ -155,11 +155,11 @@ pageextension 50086 HISpageextension50086 extends "Purchases & Payables Setup"
                     ApplicationArea = All;
                     Description = 'HIS';
                 }
-                field("HISPostreleasedDocumentsonly"; Rec."HISPostreleasedDocumentsonly")
+                field(HISPostreleasedDocumentsonly; Rec.HISPostreleasedDocumentsonly)
                 {
                     ApplicationArea = All;
                 }
-                field("HISGetRcptLinesOrderCompare"; Rec."HISGetRcptLinesOrderCompare")
+                field(HISGetRcptLinesOrderCompare; Rec.HISGetRcptLinesOrderCompare)
                 {
                     ApplicationArea = All;
                 }
@@ -167,7 +167,7 @@ pageextension 50086 HISpageextension50086 extends "Purchases & Payables Setup"
                 {
                     ApplicationArea = All;
                 }
-                field("HISCheckDimGenPostGFilter"; Rec."HISCheckDimGenPostGFilter")
+                field(HISCheckDimGenPostGFilter; Rec.HISCheckDimGenPostGFilter)
                 {
                     ApplicationArea = All;
                 }
@@ -175,7 +175,7 @@ pageextension 50086 HISpageextension50086 extends "Purchases & Payables Setup"
                 {
                     ApplicationArea = All;
                 }
-                field("HISSkipVATRegNoValidation"; Rec."HISSkipVATRegNoValidation")
+                field(HISSkipVATRegNoValidation; Rec.HISSkipVATRegNoValidation)
                 {
                     ApplicationArea = All;
                 }

@@ -1,8 +1,8 @@
 #pragma implicitwith disable
-pageextension 50216 HISpageextension50216 extends "kvspsaJob Shipment Subform"
+pageextension 50216 HISpageextension50216 extends "KVSPSAJob Shipment Subform"
 {
     // #1..39
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -16,26 +16,32 @@ pageextension 50216 HISpageextension50216 extends "kvspsaJob Shipment Subform"
         {
             field("HISNet Weight"; Rec."Net Weight")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISGross Weight"; Rec."Gross Weight")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUnit Cost (LCY)"; Rec."Unit Cost (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISTotal Cost (LCY)"; Rec."Total Cost (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISDirect Unit Cost (LCY)"; Rec."Direct Unit Cost (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -43,4 +49,3 @@ pageextension 50216 HISpageextension50216 extends "kvspsaJob Shipment Subform"
 }
 
 #pragma implicitwith restore
-

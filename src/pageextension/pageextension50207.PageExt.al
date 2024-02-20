@@ -1,7 +1,7 @@
 pageextension 50207 HISpageextension50207 extends "KVSPSAJob Documents FB"
 {
     // #1..39
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -14,9 +14,9 @@ pageextension 50207 HISpageextension50207 extends "KVSPSAJob Documents FB"
         {
             field("HISNo. of archived Purch. Orders"; Rec.HISNoOfArchivedPurchOrders)
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
     }
 }
-

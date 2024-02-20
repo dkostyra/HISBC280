@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50501 HISAdditions
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50501 HISAdditions
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control50001)
             {
@@ -24,7 +25,7 @@ page 50501 HISAdditions
                 field(Level; Rec.Level) { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50006; Links)
             {
@@ -37,7 +38,7 @@ page 50501 HISAdditions
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(Rates)
             {
@@ -45,12 +46,12 @@ page 50501 HISAdditions
                 Image = SetupLines;
                 Promoted = true;
                 PromotedIsBig = true;
-                RunObject = Page "HISAddition Rates";
-                RunPageLink = "Addition Code" = FIELD(Code);
-                RunPageView = SORTING("Addition Code", "Gen. Product Posting Group", "Starting Date");
+                RunObject = page "HISAddition Rates";
+                RunPageLink = "Addition Code" = field(Code);
+                RunPageView = sorting("Addition Code", "Gen. Product Posting Group", "Starting Date");
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("Update Additions")
             {
@@ -58,11 +59,10 @@ page 50501 HISAdditions
                 Image = ExecuteBatch;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Report "HISUpdate Addition";
+                RunObject = report "HISUpdate Addition";
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

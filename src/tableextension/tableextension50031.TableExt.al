@@ -1,7 +1,7 @@
 tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
 {
     // #1..148
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -9,7 +9,7 @@ tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-20  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,7 +17,7 @@ tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
     // ---------------------------------------------------------------
     // 001 2021-11-05  stw                  Field "Document Archived" added
     //                         195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -81,7 +81,7 @@ tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
         field(50016; "HISaWF Part Project Leader"; Code[20])
         {
             Caption = 'aWF Part Project Leader';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS145';
             Editable = false;
         }
@@ -94,16 +94,17 @@ tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
         field(50064; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS146';
             TableRelation = "HISCustomer Reference"."Customer Reference No.";
         }
         field(50065; "HISOrder No. Calculated"; Code[20])
         {
-            CalcFormula = Lookup("Purch. Inv. Line"."Order No." WHERE("Document No." = FIELD("No."),
-                                                                       "Order No." = FILTER(<> '')));
+            CalcFormula = lookup("Purch. Inv. Line"."Order No." where("Document No." = field("No."),
+                                                                       "Order No." = filter(<> '')));
             Caption = 'Order No. Calculated';
             Description = 'HIS';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(50077; "HISAudit Mandatory"; Boolean)
@@ -121,20 +122,20 @@ tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
         field(50100; "HISOrigin E-Mail Date"; DateTime)
         {
             Caption = 'Origin E-Mail Date';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS058';
             Editable = false;
         }
         field(50101; "HISOrigin E-Mail Subject"; Text[50])
         {
             Caption = 'Origin E-Mail Subject';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS058';
             Editable = false;
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Purch. Inv. Header"."KVSPSAJob No." WHERE("KVSPSAJob No." = FIELD("KVSPSAJob No.")));
+            CalcFormula = lookup("Purch. Inv. Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -149,6 +150,7 @@ tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
         field(95002; HISBarcode; Text[30])
         {
             Caption = 'Bar Code';
+            DataClassification = CustomerContent;
         }
     }
     // keys
@@ -158,4 +160,3 @@ tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
     //     }
     // }
 }
-

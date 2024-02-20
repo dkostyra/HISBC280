@@ -1,7 +1,7 @@
 tableextension 50142 HIStableextension50142 extends "KVSPSAHR Cockpit Setup"
 {
     // #1..17
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -11,25 +11,24 @@ tableextension 50142 HIStableextension50142 extends "KVSPSAHR Cockpit Setup"
     //                         208          Add "Use No. from Employee" - For Res/ for Vendor
     fields
     {
-        field(50000; "HISUseNofromEmployeeVendor"; Boolean)
+        field(50000; HISUseNofromEmployeeVendor; Boolean)
         {
             Caption = 'Use No. from Employee for Vendor';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
         field(50001; "HISUse No. from Employee/Res."; Boolean)
         {
             Caption = 'Use No. from Employee for Resource';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
         field(50610; "HISDefault Effort Type Code"; Code[20])
         {
             Caption = 'Default Effort Type Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "HISEffort Type";
         }
     }
 }
-

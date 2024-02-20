@@ -1,7 +1,7 @@
 tableextension 50062 HIStableextension50062 extends "Time Sheet Header"
 {
     // #1..12
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,10 +13,7 @@ tableextension 50062 HIStableextension50062 extends "Time Sheet Header"
     //                         Tel. AH      Allow Creating of Time Sheets for External Users without access.
     fields
     {
-
         //Unsupported feature: Property Modification (CalcFormula) on "Quantity(Field 20)".
-
-
 
         //Unsupported feature: Code Modification on ""Resource No."(Field 5).OnValidate".
 
@@ -65,21 +62,22 @@ tableextension 50062 HIStableextension50062 extends "Time Sheet Header"
         // }
         field(50001; "HISExpense Amount"; Decimal)
         {
-            CalcFormula = Sum("Time Sheet Detail".Quantity WHERE("Time Sheet No." = FIELD("No."),
-                                                                  Status = FIELD("Status Filter"),
-                                                                  "Job No." = FIELD("Job No. Filter"),
-                                                                  "Job Task No." = FIELD("Job Task No. Filter"),
-                                                                  Date = FIELD("Date Filter"),
-                                                                  Posted = FIELD("Posted Filter"),
-                                                                  Type = FIELD("Type Filter"),
-                                                                  HISExpenses = CONST(true)));
+            CalcFormula = sum("Time Sheet Detail".Quantity where("Time Sheet No." = field("No."),
+                                                                  Status = field("Status Filter"),
+                                                                  "Job No." = field("Job No. Filter"),
+                                                                  "Job Task No." = field("Job Task No. Filter"),
+                                                                  Date = field("Date Filter"),
+                                                                  Posted = field("Posted Filter"),
+                                                                  Type = field("Type Filter"),
+                                                                  HISExpenses = const(true)));
             Caption = 'Expense Amount';
             Description = 'HIS.DAKO';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(90000; "HISJob No. Filter2"; Code[20])
         {
-            CalcFormula = Lookup("Time Sheet Header"."No." WHERE("No." = FIELD("No.")));
+            CalcFormula = lookup("Time Sheet Header"."No." where("No." = field("No.")));
             Caption = 'Job No. Filter (ES)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -93,16 +91,15 @@ tableextension 50062 HIStableextension50062 extends "Time Sheet Header"
 
     procedure StartPersPlanningT()
     var
-        EmployeeTLoc: Record "EmployeeTVX";
+        EmployeeTLoc: Record EmployeeTVX;
         EmployeePlanningTNETLoc: Page EmployeePlanningTVX;
     begin
         // START KVS001.stw
         EmployeeTLoc.SetRange("Employee No. - Resource", Rec."Resource No.");
-        if EmployeeTLoc.FindFirst then begin
+        if EmployeeTLoc.FindFirst() then begin
             EmployeePlanningTNETLoc.Def(EmployeeTLoc."No.", EmployeeTLoc."ID No.", EmployeeTLoc.Name, 0D, false);
-            EmployeePlanningTNETLoc.Run;
+            EmployeePlanningTNETLoc.Run();
         end;
         // STOP KVS001.stw
     end;
 }
-

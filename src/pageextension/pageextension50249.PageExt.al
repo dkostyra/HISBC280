@@ -2,7 +2,7 @@
 pageextension 50249 HISpageextension50249 extends KVSPSACreateJobShipmentFromPSP
 {
     // #1..36
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -22,66 +22,65 @@ pageextension 50249 HISpageextension50249 extends KVSPSACreateJobShipmentFromPSP
         {
             field(HISNumberFilter; NumberFilter)
             {
+                ApplicationArea = All;
                 Caption = 'No. Filter';
                 Description = 'KVS New';
 
                 trigger OnLookup(var Text: Text): Boolean
                 var
-                    _KVSLoc_: Boolean;
-                    ResourceLoc: Record Resource;
-                    ItemLoc: Record Item;
                     GLAccountLoc: Record "G/L Account";
+                    ItemLoc: Record Item;
+                    ResourceLoc: Record Resource;
                 begin
                     // START KVS001.stw
-                    case rec.type of  //TypeFilter of
+                    case Rec.Type of  //TypeFilter of
                         1:
-                            begin
-                                if PAGE.RunModal(PAGE::"Resource List", ResourceLoc) = ACTION::LookupOK then
-                                    NumberFilter := Text + ResourceLoc."No.";
-                            end;
+
+                            if Page.RunModal(Page::"Resource List", ResourceLoc) = Action::LookupOK then
+                                NumberFilter := Text + ResourceLoc."No.";
                         2:
-                            begin
-                                if PAGE.RunModal(PAGE::"Item List", ItemLoc) = ACTION::LookupOK then
-                                    NumberFilter := Text + ItemLoc."No.";
-                            end;
+
+                            if Page.RunModal(Page::"Item List", ItemLoc) = Action::LookupOK then
+                                NumberFilter := Text + ItemLoc."No.";
                         3:
-                            begin
-                                if PAGE.RunModal(PAGE::"G/L Account List", GLAccountLoc) = ACTION::LookupOK then
-                                    NumberFilter := Text + GLAccountLoc."No.";
-                            end;
+
+                            if Page.RunModal(Page::"G/L Account List", GLAccountLoc) = Action::LookupOK then
+                                NumberFilter := Text + GLAccountLoc."No.";
                     end;
-                    SetNumberFilter;
+                    SetNumberFilter();
                     // STOP KVS001.stw
                 end;
 
                 trigger OnValidate()
                 begin
                     // START KVS001.stw
-                    SetNumberFilter;
+                    SetNumberFilter();
                     // STOP KVS001.stw
                 end;
             }
             field(HISQtyInUnpJobShptFilter; QtyInUnpJobShptFilter)
             {
+                ApplicationArea = All;
                 Caption = 'Qty. in unp. Job Shipment Filter';
                 Description = 'KVS New';
 
                 trigger OnValidate()
                 begin
                     // START KVS001.stw
-                    SetQtyInUnpJobShptFilter;
+                    SetQtyInUnpJobShptFilter();
                     // STOP KVS001.stw
                 end;
             }
             field(HISQtyInPostJobShptFilter; QtyInPostJobShptFilter)
             {
+                ApplicationArea = All;
                 Caption = 'Qty. in post. Job Shipment Filter';
                 Description = 'KVS New';
 
                 trigger OnValidate()
                 begin
                     // START KVS001.stw
-                    SetQtyInPostJobShptFilter;
+                    SetQtyInPostJobShptFilter();
                     // STOP KVS001.stw
                 end;
             }
@@ -90,58 +89,72 @@ pageextension 50249 HISpageextension50249 extends KVSPSACreateJobShipmentFromPSP
         {
             field("HISBudget Overhead Level 1 (LCY)"; Rec."HISBudgetOverheadLevel 1 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Overhead Level 2 (LCY)"; Rec."HISBudgetOverheadLevel 2 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Administr. Oh. (LCY)"; Rec."HISBudget Administr. Oh. (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Sales Overhead (LCY)"; Rec."HISBudget Sales Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Risk Overhead (LCY)"; Rec."HISBudget Risk Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Interest Overhead (LCY)"; Rec."HISBudgetInterestOverhead(LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Total Cost w. Oh. (LCY)"; Rec."HISBudgetTotalCost w Oh (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsg. Overhead Level 1 (LCY)"; Rec."HISUsg. Overhead Level 1 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsg. Overhead Level 2 (LCY)"; Rec."HISUsg. Overhead Level 2 (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministration Oh (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsg. Sales Overhead (LCY)"; Rec."HISUsg. Sales Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsg. Risk Overhead (LCY)"; Rec."HISUsg. Risk Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterest Overhead (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -149,6 +162,7 @@ pageextension 50249 HISpageextension50249 extends KVSPSACreateJobShipmentFromPSP
         {
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
@@ -156,11 +170,9 @@ pageextension 50249 HISpageextension50249 extends KVSPSACreateJobShipmentFromPSP
     }
 
     var
-        _KVS_: Boolean;
         NumberFilter: Text;
-        QtyInUnpJobShptFilter: Text[30];
         QtyInPostJobShptFilter: Text[30];
-
+        QtyInUnpJobShptFilter: Text[30];
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -209,7 +221,7 @@ pageextension 50249 HISpageextension50249 extends KVSPSACreateJobShipmentFromPSP
     begin
         // start kvs003.nu
         Rec.SetFilter("No.", NumberFilter);
-        CurrPage.Update;
+        CurrPage.Update();
         // stop kvs003.nu
     end;
 
@@ -217,7 +229,7 @@ pageextension 50249 HISpageextension50249 extends KVSPSACreateJobShipmentFromPSP
     begin
         // start kvs004.nu
         Rec.SetFilter("Qty. in unp. Job Shipment (B)", QtyInUnpJobShptFilter);
-        CurrPage.Update;
+        CurrPage.Update();
         // stop kvs004.nu
     end;
 
@@ -225,10 +237,9 @@ pageextension 50249 HISpageextension50249 extends KVSPSACreateJobShipmentFromPSP
     begin
         // start kvs004.nu
         Rec.SetFilter("Qty. in post. Job Shipment (B)", QtyInPostJobShptFilter);
-        CurrPage.Update;
+        CurrPage.Update();
         // stop kvs004.nu
     end;
 }
 
 #pragma implicitwith restore
-

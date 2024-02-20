@@ -1,7 +1,7 @@
 tableextension 50011 HIStableextension50011 extends "Sales Header"
 {
     // #1..257
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,7 +10,7 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
     // ---------------------------------------------------------------
     // 001 2021-12-20  stw     1594         Implemented ECM Back Again
     //                                      (Field Unp. Document to Archive ECM, Key)
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -19,7 +19,7 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
     // 001 2021-11-04  stw     153          Extend TableRelation "Job" with Status Lost
     //                         195          New Field 90000 "Job No. Filter" Code20
     // 002 2023-04-27  sk      HOER46-76    RecalculateSalesLines: SetCheckAdvOnRecreateSalesLines, GetCheckAdvOnRecreateSalesLines for Adv.Cr.Memo
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -34,21 +34,21 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
     // 010 HIS     2023-11-07  DAKO                 New Field "Company Location Code"
     fields
     {
-        modify("KVSPSAJob No.")
-        {
-            // ToDo : Job Status Filter
-            TableRelation = Job."No."; // WHERE(Blocked = FILTER(" " | Times),
-                                       //      Status = FILTER(<> Completed & <> Lost));
-            Description = 'KVS: Do Not Allow Status Lost';
-        }
         modify("KVSPSAEfficiency Period")
         {
             Caption = 'Efficiency Period';
         }
+        modify("KVSPSAJob No.")
+        {
+            //      Status = FILTER(<> Completed & <> Lost));
+            Description = 'KVS: Do Not Allow Status Lost';
+            // ToDo : Job Status Filter
+            TableRelation = Job."No."; // WHERE(Blocked = FILTER(" " | Times),
+        }
         field(50000; "HISFinish Entry"; Boolean)
         {
             Caption = 'Finish Entry';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS182.DAKO';
         }
         field(50010; "HISCompany Contact No."; Code[20])
@@ -59,13 +59,13 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
         field(50011; "HISCompany Location Code"; Code[20])
         {
             Caption = 'Company Location Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = "HISCompany Location".Code;
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Sales Header"."KVSPSAJob No." WHERE("KVSPSAJob No." = FIELD("KVSPSAJob No.")));
+            CalcFormula = lookup("Sales Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
             Caption = 'Job No. Filter';
             Editable = false;
             FieldClass = FlowField;
@@ -73,6 +73,7 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
         field(95000; "HISUnpDocument to archive ECM"; Boolean)
         {
             Caption = 'Unp. Document to archive in ECM';
+            DataClassification = CustomerContent;
             Description = 'KVS For ECM - only for Printed Quote/Orders';
         }
     }
@@ -85,10 +86,7 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
 
     //Unsupported feature: Variable Insertion (Variable: _KVSLoc_) (VariableCollection) on "RecreateSalesLines(PROCEDURE 4)".
 
-
     //Unsupported feature: Variable Insertion (Variable: SingleInstanceMgt) (VariableCollection) on "RecreateSalesLines(PROCEDURE 4)".
-
-
 
     //Unsupported feature: Code Modification on "RecreateSalesLines(PROCEDURE 4)".
 
@@ -128,7 +126,6 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "UpdateSellToCust(PROCEDURE 25)".
 
     //procedure UpdateSellToCust();
@@ -158,7 +155,6 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
     #7..88
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "CreateSalesLine(PROCEDURE 78)".
 
@@ -192,4 +188,3 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
     */
     //end;
 }
-

@@ -1,5 +1,6 @@
 report 50051 "HISSet Audit Mandatory"
 {
+    ApplicationArea = All;
     // HIS
 
     Caption = 'Set Audit Mandatory';
@@ -11,7 +12,7 @@ report 50051 "HISSet Audit Mandatory"
     {
         dataitem("Purchase Header"; "Purchase Header")
         {
-            DataItemTableView = SORTING("Document Type", "No.") ORDER(Ascending) WHERE("Document Type" = CONST(Invoice), HISFinishEntry = CONST(true), "HISAudit mandatory" = CONST(false), "HISaWF - Project No." = FILTER(<> ''));
+            DataItemTableView = sorting("Document Type", "No.") order(ascending) where("Document Type" = const(Invoice), HISFinishEntry = const(true), "HISAudit mandatory" = const(false), "HISaWF - Project No." = filter(<> ''));
 
             trigger OnAfterGetRecord()
             var
@@ -23,10 +24,10 @@ report 50051 "HISSet Audit Mandatory"
                 AuditSeq.SetRange("Audit Reference", "Buy-from Vendor No.");
                 AuditSeq.SetFilter("Starting Date", '<=%1|%2', "Purchase Header"."Document Date", 0D);
                 AuditSeq.SetFilter("Ending Date", '>=%1|%2', "Purchase Header"."Document Date", 0D);
-                if not AuditSeq.FindLast then
+                if not AuditSeq.FindLast() then
                     AuditSeq.SetRange("Audit Reference");
-                if not AuditSeq.FindLast then
-                    CurrReport.Skip;
+                if not AuditSeq.FindLast() then
+                    CurrReport.Skip();
 
                 dDateBegin := CalculateBeginDate(AuditSeq);
 
@@ -39,38 +40,24 @@ report 50051 "HISSet Audit Mandatory"
                             if rJob."Person Responsible" <> '' then
                                 AuditHeader.SetRange("Responsible Resource No.", rJob."Person Responsible");
                     AuditHeader.SetFilter(Date, '%1..', dDateBegin);
-                    if not AuditHeader.FindFirst then begin
+                    if not AuditHeader.FindFirst() then
                         if Amount >= AuditSeq."Min. Net Amount" then begin
                             Validate("HISAudit mandatory", true);
-                            Modify;
+                            Modify();
                             HISMgt.CreateAudit(1, "Buy-from Vendor No.", 2, "No.", AuditSeq."Audit Type Code");
                         end;
-                    end;
-                end else begin
+                end else
                     if Amount >= AuditSeq."Min. Net Amount" then begin
                         Validate("HISAudit mandatory", true);
-                        Modify;
+                        Modify();
                         HISMgt.CreateAudit(1, "Buy-from Vendor No.", 2, "No.", AuditSeq."Audit Type Code");
                     end;
-                end;
             end;
 
             trigger OnPreDataItem()
             begin
-                SetRange("Document Date", WorkDate);
+                SetRange("Document Date", WorkDate());
             end;
-        }
-    }
-
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
         }
     }
 
@@ -79,44 +66,40 @@ report 50051 "HISSet Audit Mandatory"
     }
 
     var
-        AuditSeq: Record "HISAudit Sequence Setup";
         AuditHeader: Record "HISAudit Header";
+        AuditSeq: Record "HISAudit Sequence Setup";
         HISMgt: Codeunit "HIS Management";
 
     local procedure CalculateBeginDate(prAuditSeq: Record "HISAudit Sequence Setup"): Date
     var
-        dDateBegin: Date;
         rCalendar: Record Date;
+        dDateBegin: Date;
     begin
         case AuditSeq."Audit Period" of
             AuditSeq."Audit Period"::Year:
-                begin
-                    dDateBegin := DMY2Date(1, 1, Date2DMY(WorkDate, 3));
-                end;
+
+                dDateBegin := DMY2Date(1, 1, Date2DMY(WorkDate(), 3));
             AuditSeq."Audit Period"::Month:
-                begin
-                    dDateBegin := DMY2Date(1, Date2DMY(WorkDate, 2), Date2DMY(WorkDate, 3));
-                end;
+
+                dDateBegin := DMY2Date(1, Date2DMY(WorkDate(), 2), Date2DMY(WorkDate(), 3));
             AuditSeq."Audit Period"::Week:
                 begin
                     rCalendar.SetRange("Period Type", rCalendar."Period Type"::Week);
-                    rCalendar.SetFilter("Period Start", '<=%1', WorkDate);
-                    rCalendar.FindLast;
+                    rCalendar.SetFilter("Period Start", '<=%1', WorkDate());
+                    rCalendar.FindLast();
                     dDateBegin := rCalendar."Period Start";
                 end;
             AuditSeq."Audit Period"::Always:
-                begin
-                    dDateBegin := 0D;
-                end;
+
+                dDateBegin := 0D;
             AuditSeq."Audit Period"::Quarter:
                 begin
                     rCalendar.SetRange("Period Type", rCalendar."Period Type"::Quarter);
-                    rCalendar.SetFilter("Period Start", '<=%1', WorkDate);
-                    rCalendar.FindLast;
+                    rCalendar.SetFilter("Period Start", '<=%1', WorkDate());
+                    rCalendar.FindLast();
                     dDateBegin := rCalendar."Period Start";
                 end;
         end; //CASE
         exit(dDateBegin);
     end;
 }
-

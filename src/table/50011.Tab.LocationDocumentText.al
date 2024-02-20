@@ -8,6 +8,7 @@ table 50011 "HISLocation Document Text"
     // 001 HIS109  2020-08-12  DAKO    100057653    New Object.
 
     Caption = 'Location Document Text';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -161,9 +162,4 @@ table 50011 "HISLocation Document Text"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

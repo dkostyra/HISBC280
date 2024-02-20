@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50015 "HISSAP Interface Protocol"
 {
+    ApplicationArea = All;
+    Caption = 'HISSAP Interface Protocol';
     Editable = false;
     PageType = List;
     SourceTable = "HISSAP Interface Protocol";
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -23,11 +24,6 @@ page 50015 "HISSAP Interface Protocol"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

@@ -57,7 +57,6 @@ report 50097 "HISRelease Vendor Customer"
 
     requestpage
     {
-
         layout
         {
             area(content)

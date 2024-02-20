@@ -1,7 +1,7 @@
 tableextension 50055 HIStableextension50055 extends "Jobs Setup"
 {
     // #1..54
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -16,7 +16,7 @@ tableextension 50055 HIStableextension50055 extends "Jobs Setup"
     //                         653          New Field "Allow Neg. Values in Forecast"
     //                         932          New field 50010 "Overhead surcharge %" (Decimal)
     // 014 2022-05-12  LUDU    1698         added Field "Absence repl. from last abs." ( (Inserted by DAKO)
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -84,13 +84,13 @@ tableextension 50055 HIStableextension50055 extends "Jobs Setup"
         field(50060; "HISAdv. Payment Term from Job"; Boolean)
         {
             Caption = 'Adv. Payment Term from Job';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS';
         }
         field(50070; "HISNo Quote Check Job finish"; Boolean)
         {
             Caption = 'No Quote Check Job finish';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS';
         }
         field(50100; "HISDefault Vendor Job Budget"; Code[20])
@@ -148,4 +148,3 @@ tableextension 50055 HIStableextension50055 extends "Jobs Setup"
         }
     }
 }
-

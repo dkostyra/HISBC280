@@ -12,10 +12,9 @@ pageextension 50152 HISpageextension50152 extends "Bookkeeper Role Center"
         {
             part(Control50000; "aWF - To-do Activities")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
     }
 }
-

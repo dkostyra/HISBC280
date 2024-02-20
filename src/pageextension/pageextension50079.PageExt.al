@@ -2,7 +2,7 @@
 pageextension 50079 HISpageextension50079 extends "Item Reclass. Journal"
 {
     // #1..21
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,30 +15,30 @@ pageextension 50079 HISpageextension50079 extends "Item Reclass. Journal"
         {
             action(HIS_SetStandardBin)
             {
+                ApplicationArea = All;
                 Caption = 'Set Standard Bin';
                 Description = 'HIS New';
                 Image = Bin;
-                ApplicationArea = All;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Process;
 
                 trigger OnAction()
                 var
-                    rItemJnlLine: Record "Item Journal Line";
                     rItem: Record Item;
+                    rItemJnlLine: Record "Item Journal Line";
                 begin
                     // HIS136.DAKO++
                     if not Confirm(HIS_UpdateBinCodeQst, true) then
                         exit;
                     rItemJnlLine.SetRange("Journal Template Name", Rec."Journal Template Name");
                     rItemJnlLine.SetRange("Journal Batch Name", Rec."Journal Batch Name");
-                    if rItemJnlLine.FINDSET(TRUE) then
+                    if rItemJnlLine.FindSet(true) then
                         repeat
                             if rItem.Get(rItemJnlLine."Item No.") then begin
                                 rItemJnlLine."New Bin Code" := rItem."Shelf No.";
-                                rItemJnlLine.Modify;
+                                rItemJnlLine.Modify();
                             end;
-                        until rItemJnlLine.Next = 0;
+                        until rItemJnlLine.Next() = 0;
                     // HIS136.DAKO--
                 end;
             }
@@ -50,4 +50,3 @@ pageextension 50079 HISpageextension50079 extends "Item Reclass. Journal"
 }
 
 #pragma implicitwith restore
-

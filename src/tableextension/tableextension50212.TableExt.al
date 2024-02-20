@@ -1,7 +1,7 @@
 tableextension 50212 HIStableextension50212 extends "KVSPSAInvoice Ledger Entry"
 {
     // #1..110
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50212 HIStableextension50212 extends "KVSPSAInvoice Ledger Entry"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAInvoice Ledger Entry"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAInvoice Ledger Entry"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50212 HIStableextension50212 extends "KVSPSAInvoice Ledger Entry"
         }
     }
 }
-

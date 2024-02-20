@@ -8,8 +8,9 @@ table 50211 "HISRelease Reason"
     // 000 2021-11-11  stw     209         Created
 
     Caption = 'Release Reason';
-    DrillDownPageID = "HISRelease Reasons";
-    LookupPageID = "HISRelease Reasons";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISRelease Reasons";
+    LookupPageId = "HISRelease Reasons";
 
     fields
     {
@@ -31,9 +32,4 @@ table 50211 "HISRelease Reason"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

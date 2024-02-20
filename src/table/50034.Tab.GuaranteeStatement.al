@@ -8,8 +8,9 @@ table 50034 "HISGuarantee Statement"
     // 001         2022-02-28  HHX24   1596_03     Field 201 DC Description added
 
     Caption = 'Guarantee Statement';
-    DrillDownPageID = "HISGuarantee Statement List";
-    LookupPageID = "HISGuarantee Statement List";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISGuarantee Statement List";
+    LookupPageId = "HISGuarantee Statement List";
 
     fields
     {
@@ -33,9 +34,9 @@ table 50034 "HISGuarantee Statement"
         field(3; "Cust. Vend. No."; Code[20])
         {
             Caption = 'Cust./Vend. No.';
-            TableRelation = IF (Type = CONST(Customer)) Customer."No."
-            ELSE
-            IF (Type = CONST(Vendor)) Vendor."No.";
+            TableRelation = if (Type = const(Customer)) Customer."No."
+            else
+            if (Type = const(Vendor)) Vendor."No.";
 
             trigger OnValidate()
             var
@@ -44,7 +45,7 @@ table 50034 "HISGuarantee Statement"
             begin
                 if "Cust. Vend. No." = '' then
                     "Cust. Vend. Name" := ''
-                else begin
+                else
                     if Type = Type::Customer then begin
                         rCust.Get("Cust. Vend. No.");
                         "Cust. Vend. Name" := rCust.Name;
@@ -52,7 +53,6 @@ table 50034 "HISGuarantee Statement"
                         rVend.Get("Cust. Vend. No.");
                         "Cust. Vend. Name" := rVend.Name;
                     end;
-                end;
             end;
         }
         field(4; "Guarantee Number"; Text[80])
@@ -75,7 +75,7 @@ table 50034 "HISGuarantee Statement"
 
             trigger OnValidate()
             begin
-                CalcPercentofOrderValue;
+                CalcPercentofOrderValue();
             end;
         }
         field(8; "Guarantee Value"; Decimal)
@@ -84,7 +84,7 @@ table 50034 "HISGuarantee Statement"
 
             trigger OnValidate()
             begin
-                CalcPercentofOrderValue;
+                CalcPercentofOrderValue();
             end;
         }
         field(9; "Percent of Order Value"; Decimal)
@@ -184,7 +184,7 @@ table 50034 "HISGuarantee Statement"
         field(50; "Order No."; Code[20])
         {
             Caption = 'Order No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(55; "Work Package Code"; Code[20])
         {
@@ -194,17 +194,17 @@ table 50034 "HISGuarantee Statement"
         field(56; "To-Do No."; Code[10])
         {
             Caption = 'To-Do No.';
-            TableRelation = "KVSPSA Job Budget Line"."To-Do No." WHERE("Job No." = FIELD("Job No."),
-                                                                     "Work Package Code" = FIELD("Work Package Code"));
+            TableRelation = "KVSPSA Job Budget Line"."To-Do No." where("Job No." = field("Job No."),
+                                                                     "Work Package Code" = field("Work Package Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(60; Consumption; Decimal)
         {
-            CalcFormula = Sum("Purch. Inv. Line".Amount WHERE("Job No." = FIELD("Job No."),
-                                                               "KVSPSAWork Package Code" = FIELD("Work Package Code"),
-                                                               "KVSPSATo-Do No." = FIELD("To-Do No.")));
+            CalcFormula = sum("Purch. Inv. Line".Amount where("Job No." = field("Job No."),
+                                                               "KVSPSAWork Package Code" = field("Work Package Code"),
+                                                               "KVSPSATo-Do No." = field("To-Do No.")));
             Caption = 'Consumption';
             Editable = false;
             FieldClass = FlowField;
@@ -217,7 +217,7 @@ table 50034 "HISGuarantee Statement"
         }
         field(90; "Guarantor Name"; Text[100])
         {
-            CalcFormula = Lookup(HISGuarantor.Name WHERE("No." = FIELD(Guarantor)));
+            CalcFormula = lookup(HISGuarantor.Name where("No." = field(Guarantor)));
             Caption = 'Guarantor Name';
             Editable = false;
             FieldClass = FlowField;
@@ -265,25 +265,25 @@ table 50034 "HISGuarantee Statement"
     trigger OnInsert()
     begin
         if "No." = '' then begin
-            GLSetup.Get;
+            GLSetup.Get();
             GLSetup.TestField("HISGuarantee Statement Nos.");
             NoSeriesMgt.InitSeries(GLSetup."HISGuarantee Statement Nos.", xRec."No. Series", 0D, "No.", "No. Series");
         end;
     end;
 
     var
-        NoSeriesMgt: Codeunit NoSeriesManagement;
         GLSetup: Record "General Ledger Setup";
+        NoSeriesMgt: Codeunit NoSeriesManagement;
 
     internal procedure AssistEdit(OldGStatement: Record "HISGuarantee Statement"): Boolean
     var
         GStatement: Record "HISGuarantee Statement";
     begin
         GStatement := Rec;
-        GLSetup.Get;
+        GLSetup.Get();
         GLSetup.TestField("HISGuarantee Statement Nos.");
         if NoSeriesMgt.SelectSeries(GLSetup."HISGuarantee Statement Nos.", OldGStatement."No. Series", GStatement."No. Series") then begin
-            GLSetup.Get;
+            GLSetup.Get();
             GLSetup.TestField("HISGuarantee Statement Nos.");
             NoSeriesMgt.SetSeries(GStatement."No.");
             Rec := GStatement;
@@ -297,4 +297,3 @@ table 50034 "HISGuarantee Statement"
             "Percent of Order Value" := (1 / ("Order Value" / "Guarantee Value")) * 100;
     end;
 }
-

@@ -1,7 +1,7 @@
 pageextension 50147 HISpageextension50147 extends "Service Quote"
 {
     // #1..48
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -32,18 +32,6 @@ pageextension 50147 HISpageextension50147 extends "Service Quote"
         // }
     }
 
-    var
-        _ECMLoc_: Boolean;
-    //ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Boolean;
-
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
-
-
     //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
     //trigger OnAfterGetRecord()
@@ -58,7 +46,6 @@ pageextension 50147 HISpageextension50147 extends "Service Quote"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -72,7 +59,6 @@ pageextension 50147 HISpageextension50147 extends "Service Quote"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
@@ -95,7 +81,6 @@ pageextension 50147 HISpageextension50147 extends "Service Quote"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -104,7 +89,6 @@ pageextension 50147 HISpageextension50147 extends "Service Quote"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -143,4 +127,3 @@ pageextension 50147 HISpageextension50147 extends "Service Quote"
     */
     //end;
 }
-

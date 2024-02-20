@@ -2,7 +2,7 @@
 pageextension 50179 HISpageextension50179 extends "KVSPSAJob-Time Journal"
 {
     // #1..117
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -16,10 +16,12 @@ pageextension 50179 HISpageextension50179 extends "KVSPSAJob-Time Journal"
         {
             field("HISShortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISShortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -30,16 +32,17 @@ pageextension 50179 HISpageextension50179 extends "KVSPSAJob-Time Journal"
         {
             action("HIS&KWP Import")
             {
+                ApplicationArea = All;
                 Caption = '&KWP Import';
                 Description = 'HIS NEw';
                 Image = Import;
 
                 trigger OnAction()
                 var
-                    xmlKWPImport: XMLport "HISDatev Job Time Import";
+                    xmlKWPImport: XmlPort "HISDatev Job Time Import";
                 begin
                     xmlKWPImport.SetJournal(Rec."Journal Template Name", Rec."Journal Batch Name");
-                    xmlKWPImport.Run;
+                    xmlKWPImport.Run();
                 end;
             }
         }
@@ -47,4 +50,3 @@ pageextension 50179 HISpageextension50179 extends "KVSPSAJob-Time Journal"
 }
 
 #pragma implicitwith restore
-

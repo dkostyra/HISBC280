@@ -1,7 +1,7 @@
 tableextension 50168 HIStableextension50168 extends KVSPSAPSPJobBudgetToDoOverview
 {
     // #1..20
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50168 HIStableextension50168 extends KVSPSAPSPJobBudgetToDoOvervi
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(KVSPSAPSPJobBudgetToDoOverview."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAPSPJobBudgetToDoOverview."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50168 HIStableextension50168 extends KVSPSAPSPJobBudgetToDoOvervi
         }
     }
 }
-

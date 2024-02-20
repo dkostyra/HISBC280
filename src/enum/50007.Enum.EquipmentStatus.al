@@ -1,20 +1,20 @@
 enum 50007 HISEquipmentStatus
 {
     // 'ready,loaned out,under repair,blocked'
-    value(0; "ready")
+    value(0; ready)
     {
-        caption = 'ready';
+        Caption = 'ready';
     }
     value(1; "loaned out")
     {
-        caption = 'loaned out';
+        Caption = 'loaned out';
     }
     value(2; "under repair")
     {
-        caption = 'under repair';
+        Caption = 'under repair';
     }
-    value(3; "blocked")
+    value(3; blocked)
     {
-        caption = 'blocked';
+        Caption = 'blocked';
     }
 }

@@ -1,7 +1,7 @@
 tableextension 50074 HIStableextension50074 extends "Job Resource Price"
 {
     // #1..30
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50074 HIStableextension50074 extends "Job Resource Price"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Job Resource Price"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("Job Resource Price"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50074 HIStableextension50074 extends "Job Resource Price"
         }
     }
 }
-

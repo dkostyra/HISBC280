@@ -8,6 +8,4 @@ pageextension 50094 HISpageextension50094 extends "Default Dimensions"
     // 001 2021-12-02  stw     109          change Page Property ShowFilter => No ( no change of Filter posible)
 
     //Unsupported feature: Property Insertion (ShowFilter) on ""Default Dimensions"(Page 540)".
-
 }
-

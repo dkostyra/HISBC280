@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50029 "HISEquipment Test Types"
 {
+    ApplicationArea = All;
     Caption = 'Equipment Test Types';
     PageType = List;
     SourceTable = "HISEquipment Test Type";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -27,10 +28,6 @@ page 50029 "HISEquipment Test Types"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnOpenPage()
     begin
         Rec.SetRange(Blocked, false);
@@ -38,4 +35,3 @@ page 50029 "HISEquipment Test Types"
 }
 
 #pragma implicitwith restore
-

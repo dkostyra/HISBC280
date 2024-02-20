@@ -1,7 +1,7 @@
 tableextension 50129 HIStableextension50129 extends "KVSPSAJob Acc. Schedule Line"
 {
     // #1..15
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -9,7 +9,7 @@ tableextension 50129 HIStableextension50129 extends "KVSPSAJob Acc. Schedule Lin
     // ---------------------------------------------------------------
     // 001 2021-11-11  stw     54           New Field Addition Type
     //                                      Make Caption unique
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -35,4 +35,3 @@ tableextension 50129 HIStableextension50129 extends "KVSPSAJob Acc. Schedule Lin
         }
     }
 }
-

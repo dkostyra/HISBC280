@@ -26,4 +26,3 @@ tableextension 50396 HIStableextension50396 extends "CDC Document Category"
         }
     }
 }
-

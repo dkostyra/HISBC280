@@ -1,4 +1,4 @@
-tableextension 50217 HIStableextension50217 extends "kvspsaTime Sheet Posting Log"
+tableextension 50217 HIStableextension50217 extends "KVSPSATime Sheet Posting Log"
 {
     // #1..17
     // ---------------------------------------------------------------
@@ -11,7 +11,7 @@ tableextension 50217 HIStableextension50217 extends "kvspsaTime Sheet Posting Lo
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("kvspsaTime Sheet Posting Log"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSATime Sheet Posting Log"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -19,4 +19,3 @@ tableextension 50217 HIStableextension50217 extends "kvspsaTime Sheet Posting Lo
         }
     }
 }
-

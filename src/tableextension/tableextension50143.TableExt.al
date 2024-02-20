@@ -1,7 +1,7 @@
 tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
 {
     // #1..55
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -29,7 +29,7 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
     //                         711          Fill Shortcutdim. on upsert resource
     //                         906          New Field: "Company Location Code"; upsert to user setup
     //                         1400         Update Vendor Always, not only on creation
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -44,10 +44,10 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
     {
         modify("Employee No.")
         {
-            TableRelation = IF ("HISEmployee Type" = CONST(Internal)) Employee
-            ELSE
-            IF ("HISEmployee Type" = CONST(External)) Resource;
             Description = 'KVS: Changed Tablerelation';
+            TableRelation = if ("HISEmployee Type" = const(Internal)) Employee
+            else
+            if ("HISEmployee Type" = const(External)) Resource;
         }
         // modify("Organization Value from 1")
         // {
@@ -59,12 +59,11 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
         // }
         modify("Resource No.")
         {
-            TableRelation = IF ("HISEmployee Type" = CONST(Internal)) Resource WHERE(Type = FILTER(Person))
-            ELSE
-            IF ("HISEmployee Type" = CONST(External)) Resource WHERE(Type = FILTER(External));
             Description = 'KVS: Changed Tablerelation';
+            TableRelation = if ("HISEmployee Type" = const(Internal)) Resource where(Type = filter(Person))
+            else
+            if ("HISEmployee Type" = const(External)) Resource where(Type = filter(External));
         }
-
 
         //Unsupported feature: Code Modification on ""Employee No."(Field 1).OnValidate".
 
@@ -136,7 +135,6 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Create Resource"(Field 90).OnValidate".
 
         //trigger OnValidate()
@@ -164,7 +162,6 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion on ""Vacation Expired Days"(Field 806)".
 
         //trigger OnValidate()
@@ -180,33 +177,33 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
         field(50000; "HISCreate aWF Employee"; Boolean)
         {
             Caption = 'Create aWF Employee';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
         field(50001; "HISaWF Employee No."; Code[50])
         {
             Caption = 'aWF Employee No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "aWF - Employee";
         }
         field(50002; "HISCompany Location Code"; Code[20])
         {
             Caption = 'Company Location Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "HISCompany Location";
         }
         field(50010; "HISVendor Background Release"; Boolean)
         {
             Caption = 'Vendor Background Release';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS011.DAKO';
         }
         field(50100; "HISEmployee Type"; Option)
         {
             Caption = 'Employee Type';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS240.DAKO';
             OptionCaption = 'Internal,External';
             OptionMembers = Internal,External;
@@ -214,7 +211,7 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
         field(50110; "HISAdministration Project No."; Code[20])
         {
             Caption = 'Administration Project No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = Job."No.";
 
@@ -222,13 +219,13 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
             var
                 rJob: Record Job;
                 rRespCenter: Record "Responsibility Center";
-                DimMgt: codeunit DimensionManagement;
+                DimMgt: Codeunit DimensionManagement;
             begin
                 // HIS.DAKO++
-                if rJob.Get("hisAdministration Project No.") then
-                    if rRespCenter.Get(rJob."kvspsaResponsibility Center") then begin
+                if rJob.Get("HISAdministration Project No.") then
+                    if rRespCenter.Get(rJob."KVSPSAResponsibility Center") then begin
                         DimMgt.ValidateDimValueCode(1, rRespCenter."Global Dimension 1 Code");
-                        DimMgt.SaveDefaultDim(DATABASE::"KVSPSAHR Cockpit", "Employee No.", 1, rRespCenter."Global Dimension 1 Code");
+                        DimMgt.SaveDefaultDim(Database::"KVSPSAHR Cockpit", "Employee No.", 1, rRespCenter."Global Dimension 1 Code");
                         Rec.Modify();
                         //Rec.ValidateShortcutDimCode(1, rRespCenter."Global Dimension 1 Code");
                     end;
@@ -238,18 +235,17 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
         field(50111; "HISE-Mail Purchaser/Salespers."; Text[100])
         {
             Caption = 'E-Mail Purchaser/Salespers.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50610; "HISEffort Type Code"; Code[20])
         {
             Caption = 'Effort Type Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "HISEffort Type";
         }
     }
-
 
     //Unsupported feature: Code Modification on "OnInsert".
 
@@ -316,7 +312,6 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "AssistEdit(PROCEDURE 5025850)".
 
     //procedure AssistEdit();
@@ -374,8 +369,6 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
     //end;
 
     //Unsupported feature: Variable Insertion (Variable: SalesPurchPersLoc) (VariableCollection) on "InitExistingEmployee(PROCEDURE 5025857)".
-
-
 
     //Unsupported feature: Code Modification on "InitExistingEmployee(PROCEDURE 5025857)".
 
@@ -567,7 +560,6 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "CheckEmptyField(PROCEDURE 5025872)".
 
     //procedure CheckEmptyField();
@@ -599,7 +591,6 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
     // STOP KVS001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "CheckNecessaryFields(PROCEDURE 5025873)".
 
@@ -706,7 +697,6 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "UpsertTables(PROCEDURE 5025879)".
 
     //procedure UpsertTables();
@@ -772,7 +762,6 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "HandleConfirm(PROCEDURE 5025853)".
 
     //procedure HandleConfirm();
@@ -804,7 +793,6 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
     // STOP PSA031.stw
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "UpsertResource(PROCEDURE 5025889)".
 
@@ -895,7 +883,7 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
         SAPSingleInstaceMgtLoc: Codeunit "HISSAP Single Instance Mgt";
     begin
         // Start KVS008.LUDU
-        exit(SAPSingleInstaceMgtLoc.GetHideHRCockpitInsertConfirm);
+        exit(SAPSingleInstaceMgtLoc.GetHideHRCockpitInsertConfirm());
         // Stop KVS008.LUDU
     end;
 
@@ -914,21 +902,14 @@ tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
     begin
         // Start KVS008.LUDU
-        if not HideInsertConfirm then begin
-            SAPInterfaceSetupLoc.Get;
-            if SAPInterfaceSetupLoc."SAP Interface active" then begin
+        if not HideInsertConfirm() then begin
+            SAPInterfaceSetupLoc.Get();
+            if SAPInterfaceSetupLoc."SAP Interface active" then
                 Error(C_KVS_NotAllowedToInsertRec);
-            end;
         end;
         // Stop KVS008.LUDU
     end;
 
     var
-        _KVSV_: Boolean;
-        ResourceLoc: Record Resource;
-
-    var
-        _KVS_: Boolean;
         C_KVS_NotAllowedToInsertRec: Label 'You cannot insert records because the SAP interface is active.';
 }
-

@@ -11,4 +11,3 @@ pageextension 50113 HISpageextension50113 extends "Profile Questionnaire Setup"
         }
     }
 }
-

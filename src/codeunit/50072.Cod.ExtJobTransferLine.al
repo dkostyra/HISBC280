@@ -1,19 +1,5 @@
 codeunit 50072 "HISExt. Job Transfer Line"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-13  stw     39           Add "Outline Agreement No."
-    // 
-    // 
-    // HIS.DAKO  2023-03-20   Get Gen. Prod. Posting Group from Work Package
-
-
-    trigger OnRun()
-    begin
-    end;
     // ToDo : Missing Events
 
     // [EventSubscriber(ObjectType::Codeunit, 1004, 'OnAfterFoundActivePsplineInCopyFieldsFromJnlLineToLedgEntry', '', false, false)]
@@ -43,4 +29,3 @@ codeunit 50072 "HISExt. Job Transfer Line"
     //     // HIS.DAKO--
     // end;
 }
-

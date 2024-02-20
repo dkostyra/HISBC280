@@ -1,5 +1,6 @@
 report 50070 "HISCreate BudgetViewLines"
 {
+    ApplicationArea = All;
     // HIS?
 
     Caption = 'Create BudgetViewLines';
@@ -10,13 +11,12 @@ report 50070 "HISCreate BudgetViewLines"
     {
         dataitem("PSA Job Budget Line"; "KVSPSA Job Budget Line")
         {
-
             trigger OnAfterGetRecord()
             var
                 BudgetSalesView: Record "HISHLG Sales Budget view";
             begin
                 if not BudgetSalesView.Get("PSA Job Budget Line"."Job No.", "Job Budget Name", "Version No.", "PSP Line No.", "Line No.") then begin
-                    BudgetSalesView.Init;
+                    BudgetSalesView.Init();
                     BudgetSalesView."Job No." := "PSA Job Budget Line"."Job No.";
                     BudgetSalesView."Job Budget Name" := "PSA Job Budget Line"."Job Budget Name";
                     BudgetSalesView."Version No." := "PSA Job Budget Line"."Version No.";
@@ -28,20 +28,7 @@ report 50070 "HISCreate BudgetViewLines"
         }
     }
 
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
-        }
-    }
-
     labels
     {
     }
 }
-

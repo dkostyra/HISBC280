@@ -1,15 +1,16 @@
 #pragma implicitwith disable
 page 50028 "HISEquipment Entry SubPage"
 {
+    ApplicationArea = All;
     Caption = 'Equipment Entry SubPage';
     PageType = ListPart;
     SourceTable = "HISEquipment Check Entry";
-    SourceTableView = SORTING("Entry Date")
-                      ORDER(Ascending);
+    SourceTableView = sorting("Entry Date")
+                      order(ascending);
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -25,27 +26,24 @@ page 50028 "HISEquipment Entry SubPage"
                 }
                 field("Date"; Rec.Date)
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Test Type"; Rec."Test Type") { }
                 field(Control50008; Rec."Test Result")
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field(Open; Rec.Open)
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Promised Test Date"; Rec."Promised Test Date") { }
@@ -74,7 +72,7 @@ page 50028 "HISEquipment Entry SubPage"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(Test)
             {
@@ -86,7 +84,7 @@ page 50028 "HISEquipment Entry SubPage"
 
                     trigger OnAction()
                     begin
-                        Rec.CreateNewTestEntry;
+                        Rec.CreateNewTestEntry();
                     end;
                 }
             }
@@ -102,7 +100,7 @@ page 50028 "HISEquipment Entry SubPage"
                     trigger OnAction()
                     begin
                         Rec.Validate("Test Result", Rec."Test Result"::okay);
-                        Rec.Modify;
+                        Rec.Modify();
                     end;
                 }
                 action("not passed")
@@ -113,7 +111,7 @@ page 50028 "HISEquipment Entry SubPage"
                     trigger OnAction()
                     begin
                         Rec.Validate("Test Result", Rec."Test Result"::"not okay");
-                        Rec.Modify;
+                        Rec.Modify();
                     end;
                 }
                 action(omitted)
@@ -124,7 +122,7 @@ page 50028 "HISEquipment Entry SubPage"
                     trigger OnAction()
                     begin
                         Rec.Validate("Test Result", Rec."Test Result"::"not applicable");
-                        Rec.Modify;
+                        Rec.Modify();
                     end;
                 }
             }
@@ -139,4 +137,3 @@ page 50028 "HISEquipment Entry SubPage"
 }
 
 #pragma implicitwith restore
-

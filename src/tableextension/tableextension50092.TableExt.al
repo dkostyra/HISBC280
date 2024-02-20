@@ -29,12 +29,12 @@ tableextension 50092 HIStableextension50092 extends Insurance
             Caption = 'Period of Notice';
             DataClassification = CustomerContent;
         }
-        field(50002; "HISScopeofCoverageDescription"; Text[250])
+        field(50002; HISScopeofCoverageDescription; Text[250])
         {
             Caption = 'Scope of Coverage Description';
             DataClassification = CustomerContent;
         }
-        field(50003; "HISInsuranceBrokerContactNo"; Code[20])
+        field(50003; HISInsuranceBrokerContactNo; Code[20])
         {
             Caption = 'Insurance Broker Contact No.';
             DataClassification = CustomerContent;
@@ -42,7 +42,7 @@ tableextension 50092 HIStableextension50092 extends Insurance
         }
         field(50004; "HISInsurance Broker Name"; Text[100])
         {
-            CalcFormula = Lookup(Contact.Name WHERE("No." = FIELD("HISInsuranceBrokerContactNo")));
+            CalcFormula = lookup(Contact.Name where("No." = field(HISInsuranceBrokerContactNo)));
             Caption = 'Insurance Broker Name';
             Editable = false;
             FieldClass = FlowField;
@@ -65,14 +65,14 @@ tableextension 50092 HIStableextension50092 extends Insurance
         }
         field(50008; "HISInsurance Vendor Name"; Text[100])
         {
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Insurance Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Insurance Vendor No.")));
             Caption = 'Insurance Vendor Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50009; "HISResponsible Resource Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISResponsible Resource No.")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISResponsible Resource No.")));
             Caption = 'Responsible Resource Name';
             Editable = false;
             FieldClass = FlowField;
@@ -97,7 +97,7 @@ tableextension 50092 HIStableextension50092 extends Insurance
         }
         field(50013; "HISPolicyholder Name"; Text[100])
         {
-            CalcFormula = Lookup(Contact.Name WHERE("No." = FIELD(HISPolicyholder)));
+            CalcFormula = lookup(Contact.Name where("No." = field(HISPolicyholder)));
             Caption = 'Policyholder Name';
             Editable = false;
             FieldClass = FlowField;
@@ -109,4 +109,3 @@ tableextension 50092 HIStableextension50092 extends Insurance
         }
     }
 }
-

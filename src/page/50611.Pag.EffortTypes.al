@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50611 "HISEffort Types"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -16,7 +17,7 @@ page 50611 "HISEffort Types"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control50001)
             {
@@ -32,7 +33,7 @@ page 50611 "HISEffort Types"
                 field("Use Diff. in Rem Budget"; Rec."Use Diff. in Rem Budget") { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50008; Links)
             {
@@ -42,11 +43,6 @@ page 50611 "HISEffort Types"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

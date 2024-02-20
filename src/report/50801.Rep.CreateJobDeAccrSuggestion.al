@@ -1,5 +1,6 @@
 report 50801 "Create Job DeAccr. Suggestion"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,22 +19,19 @@ report 50801 "Create Job DeAccr. Suggestion"
 
             trigger OnAfterGetRecord()
             begin
-                if OutlineAgreementAccrualMgt.DeAccrualForJob("No.") then begin
+                if OutlineAgreementAccrualMgt.DeAccrualForJob("No.") then
                     NumberOfProcessedJobs := NumberOfProcessedJobs + 1;
-                end;
             end;
 
             trigger OnPostDataItem()
             begin
                 if NumberOfProcessedJobs <> 0 then begin
                     Message(C_KVS_SuccessMsg, NumberOfProcessedJobs);
-                    Commit;
-                    if Confirm(C_KVS_OpenJnlQst) then begin
-                        OutlineAgreementAccrualMgt.OpenJobJnl;
-                    end;
-                end else begin
+                    Commit();
+                    if Confirm(C_KVS_OpenJnlQst) then
+                        OutlineAgreementAccrualMgt.OpenJobJnl();
+                end else
                     Message(C_KVS_AlreadyFinishedMsg);
-                end;
             end;
 
             trigger OnPreDataItem()
@@ -43,27 +41,14 @@ report 50801 "Create Job DeAccr. Suggestion"
         }
     }
 
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
-        }
-    }
-
     labels
     {
     }
 
     var
         OutlineAgreementAccrualMgt: Codeunit "Outline Agreement Accrual Mgt.";
-        C_KVS_SuccessMsg: Label '%1 Line(s) had been created.';
-        C_KVS_AlreadyFinishedMsg: Label 'No Accruals had been found. All work is already done.';
         NumberOfProcessedJobs: Integer;
+        C_KVS_AlreadyFinishedMsg: Label 'No Accruals had been found. All work is already done.';
         C_KVS_OpenJnlQst: Label 'Do you want to open the journal?';
+        C_KVS_SuccessMsg: Label '%1 Line(s) had been created.';
 }
-

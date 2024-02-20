@@ -1,7 +1,7 @@
 tableextension 50127 HIStableextension50127 extends KVSPSAStep
 {
     // #1..11
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50127 HIStableextension50127 extends KVSPSAStep
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(KVSPSAStep."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAStep."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50127 HIStableextension50127 extends KVSPSAStep
         }
     }
 }
-

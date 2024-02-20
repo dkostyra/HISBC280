@@ -10,7 +10,7 @@ tableextension 50072 HIStableextension50072 extends "Job WIP G/L Entry"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Job WIP G/L Entry"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("Job WIP G/L Entry"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -18,4 +18,3 @@ tableextension 50072 HIStableextension50072 extends "Job WIP G/L Entry"
         }
     }
 }
-

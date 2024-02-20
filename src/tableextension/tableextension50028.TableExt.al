@@ -1,7 +1,7 @@
 tableextension 50028 HIStableextension50028 extends "Sales Cr.Memo Line"
 {
     // #1..162
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50028 HIStableextension50028 extends "Sales Cr.Memo Line"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Sales Cr.Memo Line"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("Sales Cr.Memo Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50028 HIStableextension50028 extends "Sales Cr.Memo Line"
         }
     }
 }
-

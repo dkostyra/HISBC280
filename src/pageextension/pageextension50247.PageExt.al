@@ -2,7 +2,7 @@
 pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
 {
     // #1..32
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -33,9 +33,11 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
         {
             field("HISShortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
             {
+                ApplicationArea = All;
             }
             field("HISShortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -45,6 +47,7 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
         {
             action("HISImport Lines")
             {
+                ApplicationArea = All;
                 Caption = 'Import Lines';
                 ToolTip = 'The ZDE lines are summed up and imported into the ZDE header';
 
@@ -59,22 +62,17 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
                     ZDELineLoc.SetCurrentKey("Start Time");
                     ZDELineLoc.SetAscending("Start Time", true);
 
-
-                    if ZDELineLoc.FindSet then begin
+                    if ZDELineLoc.FindSet() then
                         repeat
-                            if ZDELineLoc."Start Time" < xRec."End Time" then begin
+                            if ZDELineLoc."Start Time" < xRec."End Time" then
                                 BreakTime += (ZDELineLoc."Start Time" - xRec."End Time");
-                            end;
-                        until ZDELineLoc.Next = 0;
-                    end;
+                        until ZDELineLoc.Next() = 0;
                     Message(Format(BreakTime));
-                    if ZDELineLoc.FindFirst then begin
+                    if ZDELineLoc.FindFirst() then
                         FromTime := ZDELineLoc."Start Time";
-                    end;
                     Message(Format(ToTime));
-                    if ZDELineLoc.FindLast then begin
+                    if ZDELineLoc.FindLast() then
                         ToTime := ZDELineLoc."End Time";
-                    end;
                     Message(Format(FromTime));
                     //Stop kvs002.kwe
                 end;
@@ -83,15 +81,10 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
     }
 
     var
-        _KVSV_: Boolean;
 
         ShowStartEndTime: Boolean;
-        ZDELine: Record "KVSPSAZDE-Line" temporary;
-        ZDEHeader: Record "KVSPSAZDE-Header";
         FromTime: Time;
         ToTime: Time;
-        BreakTime: Integer;
-
 
     //Unsupported feature: Code Modification on "OnNewRecord".
 
@@ -125,7 +118,6 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "OnOpenPage".
 
     //trigger OnOpenPage()
@@ -158,11 +150,10 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
 
     local procedure SetShowStartEndTime()
     var
-        _KVS_: Boolean;
         JobsSetupLoc: Record "Jobs Setup";
     begin
         // START KVS001.stw
-        JobsSetupLoc.Get;
+        JobsSetupLoc.Get();
         // ToDo : ZDE Time Recording TV Integration
         //ShowStartEndTime := JobsSetupLoc."KVSPSATempVisionIntegration" <> JobsSetupLoc."KVSPSATempVisionIntegration"::Quantities;
         // STOP KVS001.stw
@@ -174,4 +165,3 @@ pageextension 50247 HISpageextension50247 extends "KVSPSAZDE-Lines Subform"
 }
 
 #pragma implicitwith restore
-

@@ -2,7 +2,7 @@
 pageextension 50115 HISpageextension50115 extends "Salesperson/Purchaser Card"
 {
     // #1..23
-    // 
+    //
     // HIS
     // ---
     // 001 2022-05-17  DAKO  Merge New Fields "ReleaseLimit Code", "HISRelease Limit Amount"
@@ -12,17 +12,16 @@ pageextension 50115 HISpageextension50115 extends "Salesperson/Purchaser Card"
         {
             field("HISRelease Limit Code"; Rec."HISRelease Limit Code")
             {
-                Description = 'HIS';
                 ApplicationArea = All;
+                Description = 'HIS';
             }
             field("HISRelease Limit Amount"; Rec."HISRelease Limit Amount")
             {
-                Description = 'HIS';
                 ApplicationArea = All;
+                Description = 'HIS';
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

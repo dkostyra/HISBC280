@@ -2,7 +2,7 @@
 pageextension 50208 HISpageextension50208 extends "KVSPSAEvaluation Template"
 {
     // #1..14
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -10,7 +10,7 @@ pageextension 50208 HISpageextension50208 extends "KVSPSAEvaluation Template"
     // ---------------------------------------------------------------
     // 001 2021-11-26  stw     74           Field "Totaling": lookup for new options Commitment, RcvdNotInv, NotInvRess
     //                         1210         new field: 50610 Addition Type (Option)
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -19,8 +19,6 @@ pageextension 50208 HISpageextension50208 extends "KVSPSAEvaluation Template"
     // 001 HIS086  2020-05-27  DAKO                 New Field "Show in Job Evaluation"
     layout
     {
-
-
         //Unsupported feature: Code Modification on "Totaling(Control 5025862).OnLookup".
 
         //trigger OnLookup(var Text: Text): Boolean
@@ -59,6 +57,7 @@ pageextension 50208 HISpageextension50208 extends "KVSPSAEvaluation Template"
         {
             field("HISAddition Type"; Rec."HISAddition Type")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -66,6 +65,7 @@ pageextension 50208 HISpageextension50208 extends "KVSPSAEvaluation Template"
         {
             field("HISShow in Job Evaluation"; Rec."HISShow in Job Evaluation")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -73,4 +73,3 @@ pageextension 50208 HISpageextension50208 extends "KVSPSAEvaluation Template"
 }
 
 #pragma implicitwith restore
-

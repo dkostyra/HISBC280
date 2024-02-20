@@ -2,7 +2,7 @@
 pageextension 50061 HISpageextension50061 extends "Posted Purchase Receipts"
 {
     // #1..14
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -17,20 +17,19 @@ pageextension 50061 HISpageextension50061 extends "Posted Purchase Receipts"
         {
             field("HISPosting Description"; Rec."Posting Description")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
         addafter("Shipment Method Code")
         {
             field("HISVendor Shipment No."; Rec."Vendor Shipment No.")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
     }
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -57,13 +56,13 @@ pageextension 50061 HISpageextension50061 extends "Posted Purchase Receipts"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -73,4 +72,3 @@ pageextension 50061 HISpageextension50061 extends "Posted Purchase Receipts"
 }
 
 #pragma implicitwith restore
-

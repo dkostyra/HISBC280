@@ -1,12 +1,13 @@
 #pragma implicitwith disable
 page 50048 "HISHLG Budget View"
 {
+    ApplicationArea = All;
+    Caption = 'HISHLG Budget View';
     PageType = List;
     SourceTable = "HISHLG Sales Budget view";
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -102,11 +103,6 @@ page 50048 "HISHLG Budget View"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

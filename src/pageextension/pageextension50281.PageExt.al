@@ -2,7 +2,7 @@
 // pageextension 50281 HISpageextension50281 extends "Person in Charge Cockpit List"
 // {
 //     // #1..56
-//     // 
+//     //
 //     // ---------------------------------------------------------------
 //     // KUMAVISION
 //     // ECMModule
@@ -32,7 +32,6 @@
 //         [InDataSet]
 //         FilePlanActive: Boolean;
 
-
 //     //Unsupported feature: Code Insertion on "OnAfterGetCurrRecord".
 
 //     //trigger OnAfterGetCurrRecord()
@@ -47,7 +46,6 @@
 //     */
 //     //end;
 
-
 //     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
 //     //trigger (Variable: _ECMLoc_)()
@@ -56,7 +54,6 @@
 //     /*
 //     */
 //     //end;
-
 
 //     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -84,4 +81,3 @@
 //     */
 //     //end;
 // }
-

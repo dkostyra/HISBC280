@@ -8,7 +8,6 @@ codeunit 50049 "HISGen. Consistency Checks"
     // ---------------------------------------------------------------
     // 000 2021-09-27  stw     1593         Check for Erros in Merges, Dimensiosn!
 
-
     trigger OnRun()
     begin
     end;
@@ -223,4 +222,3 @@ codeunit 50049 "HISGen. Consistency Checks"
     end;
     */
 }
-

@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50116 "HISSupplement Numbers"
 {
+    ApplicationArea = All;
     Caption = 'Supplement Numbers';
     PageType = List;
     SourceTable = "HISSupplement Number";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -16,11 +17,6 @@ page 50116 "HISSupplement Numbers"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

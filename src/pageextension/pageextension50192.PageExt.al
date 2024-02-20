@@ -1,7 +1,7 @@
 pageextension 50192 HISpageextension50192 extends "KVSPSAJob Statistics PSA"
 {
     // #1..38
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,6 @@ pageextension 50192 HISpageextension50192 extends "KVSPSAJob Statistics PSA"
     {
         // modify(JobProgressCtrlrogress)
         // {
-
         //     //Unsupported feature: Property Insertion (DecimalPlaces) on "JobProgress(Control 5025961)".
 
         //     Description = 'KVS Add Decimalplaces';
@@ -21,6 +20,7 @@ pageextension 50192 HISpageextension50192 extends "KVSPSAJob Statistics PSA"
         {
             field(HISForecastTotalCostLCY; ForecastTotalCostLCY)
             {
+                ApplicationArea = All;
                 AutoFormatType = 1;
                 Caption = 'Forecast Total Cost (LCY)';
                 Description = 'KVS New';
@@ -31,6 +31,7 @@ pageextension 50192 HISpageextension50192 extends "KVSPSAJob Statistics PSA"
         {
             field(HISControl50002; Text000)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
@@ -39,6 +40,7 @@ pageextension 50192 HISpageextension50192 extends "KVSPSAJob Statistics PSA"
         {
             field(HISControl50001; Text000)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
@@ -47,6 +49,7 @@ pageextension 50192 HISpageextension50192 extends "KVSPSAJob Statistics PSA"
         {
             field(HISControl50003; Text000)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
@@ -54,10 +57,8 @@ pageextension 50192 HISpageextension50192 extends "KVSPSAJob Statistics PSA"
     }
 
     var
-        _KVSV_: Boolean;
         ForecastTotalCostLCY: Decimal;
         Text000: Label '--------------';
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -114,4 +115,3 @@ pageextension 50192 HISpageextension50192 extends "KVSPSAJob Statistics PSA"
     //     // STOP KVS001.stw
     // end;
 }
-

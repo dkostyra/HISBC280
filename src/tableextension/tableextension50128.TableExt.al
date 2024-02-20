@@ -1,7 +1,7 @@
 tableextension 50128 HIStableextension50128 extends "KVSPSAJob Column Layout"
 {
     // #1..16
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -9,7 +9,7 @@ tableextension 50128 HIStableextension50128 extends "KVSPSAJob Column Layout"
     // ---------------------------------------------------------------
     // 001 2021-11-11  stw     54           Extend Field 6 with Forecast
     //                         785          Add DropDown-FieldGroup
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -20,21 +20,18 @@ tableextension 50128 HIStableextension50128 extends "KVSPSAJob Column Layout"
     {
         modify("Ledger Entry Type")
         {
-            OptionCaption = 'Job Entries,Job Account Entries,Commitment,Time Commitment,,,,,Job Forecast Entries';
-
             //Unsupported feature: Property Modification (OptionString) on ""Ledger Entry Type"(Field 6)".
 
             Description = 'KVS: Extended with ForeCast';
+            OptionCaption = 'Job Entries,Job Account Entries,Commitment,Time Commitment,,,,,Job Forecast Entries';
         }
         field(50000; "HISInclude in Project Control"; Boolean)
         {
             Caption = 'Include in Project Control';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.dako';
         }
     }
 
     //Unsupported feature: Insertion (FieldGroupCollection) on "(FieldGroup: DropDown)".
-
 }
-

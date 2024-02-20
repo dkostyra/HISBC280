@@ -1,5 +1,6 @@
 page 50010 "HISAssigned Attributes"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,12 +16,12 @@ page 50010 "HISAssigned Attributes"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(Reference; Rec.Reference) { }
-                field(Name; GetName)
+                field(Name; GetName())
                 {
                     Caption = 'Name';
                 }
@@ -33,10 +34,6 @@ page 50010 "HISAssigned Attributes"
                 field("Department Name 2"; Rec."Department Name 2") { }
             }
         }
-    }
-
-    actions
-    {
     }
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -56,9 +53,9 @@ page 50010 "HISAssigned Attributes"
     end;
 
     var
-        gTableNo: Integer;
         gReference: Code[20];
         gSubReference: Integer;
+        gTableNo: Integer;
 
     procedure SetReference(pTableNo: Integer; pReference: Code[20]; pSubReference: Integer)
     begin
@@ -69,28 +66,28 @@ page 50010 "HISAssigned Attributes"
 
     local procedure GetName(): Text[80]
     var
+        AssAtt: Record "HISAssigned Attribute";
+        Item: Record Item;
+        Job: Record Job;
+        Vendor: Record Vendor;
         RecRef: RecordRef;
         FieldRef: FieldRef;
         i: Integer;
         NameFieldNo: Integer;
-        Vendor: Record Vendor;
-        Item: Record Item;
-        AssAtt: Record "HISAssigned Attribute";
-        Job: Record Job;
     begin
         // HIS.DAKO++
         AssAtt.SetRange("Table No.", gTableNo);
         AssAtt.SetRange(Reference, gReference);
         AssAtt.SetRange("Sub Reference", gSubReference);
-        if not AssAtt.FindFirst then
+        if not AssAtt.FindFirst() then
             exit('');
         // HIS.DAKO--
 
         // HIS169.DAKO++
-        if Rec."Table No." = DATABASE::Vendor then begin
+        if Rec."Table No." = Database::Vendor then begin
             Vendor.Get(Rec.Reference);
 
-            RecRef.Open(DATABASE::Vendor);
+            RecRef.Open(Database::Vendor);
             RecRef.Get(Vendor.RecordId);
 
             NameFieldNo := 0;
@@ -104,10 +101,10 @@ page 50010 "HISAssigned Attributes"
                 exit(FieldRef.Value);
             end;
         end;
-        if Rec."Table No." = DATABASE::Item then begin
+        if Rec."Table No." = Database::Item then begin
             Item.Get(Rec.Reference);
 
-            RecRef.Open(DATABASE::Item);
+            RecRef.Open(Database::Item);
             RecRef.Get(Item.RecordId);
             NameFieldNo := 0;
             for i := 1 to RecRef.FieldCount do begin
@@ -120,10 +117,10 @@ page 50010 "HISAssigned Attributes"
                 exit(FieldRef.Value);
             end;
         end;
-        if rec."Table No." = DATABASE::Job then begin
+        if Rec."Table No." = Database::Job then begin
             Job.Get(Rec.Reference);
 
-            RecRef.Open(DATABASE::Job);
+            RecRef.Open(Database::Job);
             RecRef.Get(Job.RecordId);
 
             NameFieldNo := 0;
@@ -141,4 +138,3 @@ page 50010 "HISAssigned Attributes"
         // HIS169.DAKO--
     end;
 }
-

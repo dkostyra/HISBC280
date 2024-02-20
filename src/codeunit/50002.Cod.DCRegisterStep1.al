@@ -14,7 +14,7 @@ codeunit 59999 "HISDC Register Step1"
     //                                       setting documenttype is not necessary because it is an ECMBridge-standard-feature
     //     2022-05-23  PSC     HOER46-5     Code changed
     // 001 2023-02-16  KHA     HOER46-61    add archiving invoice as Leistungsnachweis
-    // 
+    //
 
     TableNo = "CDC Document";
 
@@ -198,8 +198,6 @@ codeunit 59999 "HISDC Register Step1"
         if EmailFileName <> '' then
             IndexArchivingLoc.AddFile(EmailFileName);
         DmsIdLoc := IndexArchivingLoc.SaveAndGetId;
-
     end;
     */
 }
-

@@ -2,67 +2,49 @@ tableextension 50343 HIStableextension50343 extends EmployeeApplicationLine9TVX
 {
     fields
     {
-
         //Unsupported feature: Property Modification (Data type) on "EmployeeGroupDescrSender(Field 5101)".
-
 
         //Unsupported feature: Property Modification (Data type) on "EmployeeGroupDescrRecipient(Field 5201)".
 
-
         //Unsupported feature: Property Insertion (FieldClass) on "ActionDescr(Field 6003)".
-
 
         //Unsupported feature: Property Insertion (CalcFormula) on "ActionDescr(Field 6003)".
 
-
         //Unsupported feature: Property Insertion (Editable) on "ActionDescr(Field 6003)".
-
 
         //Unsupported feature: Property Insertion (FieldClass) on "TechnicalCommunicationDescr(Field 6103)".
 
-
         //Unsupported feature: Property Insertion (CalcFormula) on "TechnicalCommunicationDescr(Field 6103)".
-
 
         //Unsupported feature: Property Insertion (Editable) on "TechnicalCommunicationDescr(Field 6103)".
 
-
         //Unsupported feature: Deletion (FieldCollection) on "AssessmentScale1(Field 6600)".
-
 
         //Unsupported feature: Deletion (FieldCollection) on "AssessmentScale2(Field 6610)".
 
-
         //Unsupported feature: Deletion (FieldCollection) on "AssessmentScale3(Field 6620)".
-
 
         //Unsupported feature: Deletion (FieldCollection) on "AssessmentScale4(Field 6630)".
 
-
         //Unsupported feature: Deletion (FieldCollection) on "AssessmentScale5(Field 6640)".
-
 
         //Unsupported feature: Deletion (FieldCollection) on "AssessmentScale6(Field 6650)".
 
-
         //Unsupported feature: Deletion (FieldCollection) on "AssessmentScale7(Field 6660)".
-
 
         //Unsupported feature: Deletion (FieldCollection) on "AssessmentScale8(Field 6670)".
 
-
         //Unsupported feature: Deletion (FieldCollection) on "AssessmentScale9(Field 6680)".
-
 
         //Unsupported feature: Deletion (FieldCollection) on "AssessmentScale10(Field 6690)".
 
         field(5212; HISRecipientEmplFilter; Text[250])
         {
             Caption = 'RecipientEmplFilter';
+            DataClassification = CustomerContent;
             TableRelation = "EmployeeTVX"."No.";
         }
     }
-
 
     //Unsupported feature: Code Modification on "OnInsert".
 
@@ -100,7 +82,6 @@ tableextension 50343 HIStableextension50343 extends EmployeeApplicationLine9TVX
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "OnModify".
 
     //trigger OnModify()
@@ -134,7 +115,6 @@ tableextension 50343 HIStableextension50343 extends EmployeeApplicationLine9TVX
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "OnRename".
 
     //trigger OnRename()
@@ -164,7 +144,6 @@ tableextension 50343 HIStableextension50343 extends EmployeeApplicationLine9TVX
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "NewLineNumber(PROCEDURE 1)".
 
     //procedure NewLineNumber();
@@ -191,4 +170,3 @@ tableextension 50343 HIStableextension50343 extends EmployeeApplicationLine9TVX
     */
     //end;
 }
-

@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50401 "Post. Job Shipment Pallet Line"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -19,7 +20,7 @@ page 50401 "Post. Job Shipment Pallet Line"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -33,11 +34,6 @@ page 50401 "Post. Job Shipment Pallet Line"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

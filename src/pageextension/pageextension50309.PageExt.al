@@ -2,7 +2,7 @@
 pageextension 50309 HISpageextension50309 extends "CRK Entry Part-Acc Lines Subf"
 {
     // #1..16
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -44,8 +44,6 @@ pageextension 50309 HISpageextension50309 extends "CRK Entry Part-Acc Lines Subf
             }
         }
     }
-
 }
 
 #pragma implicitwith restore
-

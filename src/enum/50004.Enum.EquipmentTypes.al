@@ -1,31 +1,31 @@
 enum 50004 HISEquipmentTypes
 {
     // ' ,Equipment,Resource,Dimension,Document,License,Occupational safety'
-    Value(0; "Empty")
+    value(0; Empty)
     {
         Caption = '';
     }
-    Value(1; "Equipment")
+    value(1; Equipment)
     {
         Caption = 'Equipment';
     }
-    Value(2; "Resource")
+    value(2; Resource)
     {
         Caption = 'Resource';
     }
-    Value(3; "Dimension")
+    value(3; Dimension)
     {
         Caption = 'Dimension';
     }
-    Value(4; "Document")
+    value(4; Document)
     {
         Caption = 'Document';
     }
-    Value(5; "License")
+    value(5; License)
     {
         Caption = 'License';
     }
-    Value(6; "Occupational Safety")
+    value(6; "Occupational Safety")
     {
         Caption = 'Occupational Safety';
     }

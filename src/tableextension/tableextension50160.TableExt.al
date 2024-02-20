@@ -1,7 +1,7 @@
 tableextension 50160 HIStableextension50160 extends KVSPSAPostedJobEvalTemplateLi
 {
     // #1..17
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,13 +13,12 @@ tableextension 50160 HIStableextension50160 extends KVSPSAPostedJobEvalTemplateL
     //                         1210         new field: 50610 Addition Type (Option)
     fields
     {
-        modify("SourceTable")
+        modify(SourceTable)
         {
-            OptionCaption = 'G/L Entry,Job Entry,Job Account Entry,Advances,Evaluation Template,Order Amount,Evaluation Entry,Remaining Cost,AdvanceInvoice,Progress,Forecast,Commitment,Received Not Inv., Not Inv. Resource';
-
             //Unsupported feature: Property Modification (OptionString) on ""Source Table"(Field 5)".
 
             Description = 'KVS Extended Option String with 4 new values';
+            OptionCaption = 'G/L Entry,Job Entry,Job Account Entry,Advances,Evaluation Template,Order Amount,Evaluation Entry,Remaining Cost,AdvanceInvoice,Progress,Forecast,Commitment,Received Not Inv., Not Inv. Resource';
         }
         field(50610; "HISAddition Type"; Option)
         {
@@ -31,7 +30,7 @@ tableextension 50160 HIStableextension50160 extends KVSPSAPostedJobEvalTemplateL
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(KVSPSAPostedJobEvalTemplateLi."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAPostedJobEvalTemplateLi."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -39,4 +38,3 @@ tableextension 50160 HIStableextension50160 extends KVSPSAPostedJobEvalTemplateL
         }
     }
 }
-

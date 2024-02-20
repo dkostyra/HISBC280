@@ -1,5 +1,7 @@
 page 50109 "HISFilePlan Line"
 {
+    ApplicationArea = All;
+    Caption = 'HISFilePlan Line';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------
@@ -10,13 +12,13 @@ page 50109 "HISFilePlan Line"
     // Code  Code(HIS) Name
     // ---------------------------------------------------------------
     // MFE   HHX24     Michael Feise
-    // 
+    //
     // ---------------------------------------------------------------
     // No.         Date        Dev       ToDo         Description
     // ---------------------------------------------------------------
     // 000         2022-02-10  MFE       KT1587       Create Page
     // 001         2022-04-12  MFE/HHX24              Check, if defaultmapping for table is configured.
-    // 
+    //
     // 000         2022-07-14  MFE/HHX24              Merged from NAV2016
 
     Caption = 'Fileplan Line';
@@ -30,7 +32,6 @@ page 50109 "HISFilePlan Line"
         {
             usercontrol(DocAddin; "EcmBridge4Nav.AddIn.RecordTree")
             {
-
                 trigger AddInReady(sender: Variant; e: DotNet EventArgs)
                 begin
                     EcmBridgeAddinInitialized := true;
@@ -284,4 +285,3 @@ page 50109 "HISFilePlan Line"
     end;
     */
 }
-

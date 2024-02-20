@@ -1,7 +1,7 @@
 tableextension 50283 HIStableextension50283 extends "CRK Posted Account"
 {
     // #1..16
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -19,9 +19,8 @@ tableextension 50283 HIStableextension50283 extends "CRK Posted Account"
         field(95000; HISBarcode; Text[30])
         {
             Caption = 'Bar Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Editable = false;
         }
     }
 }
-

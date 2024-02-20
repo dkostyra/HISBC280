@@ -1,43 +1,26 @@
 codeunit 50069 "Ext. JobEvaluationJnlPost Line"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-09  stw     1055         set "Deactivated with Cl. Invoice" on Job
-
-
-    trigger OnRun()
-    begin
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, 5026215, KVSPSAOnAfterJobEvaluationJnlLinePost, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobEvaluationJnlPostLine, KVSPSAOnAfterJobEvaluationJnlLinePost, '', false, false)]
     local procedure UpdateJobDeactiviatedAfterJobEvaluationJnlLinePost(JobEvaluationJnlLine: Record "KVSPSAJob Evaluation Jnl Line"; JobEvaluationEntry: Record "KVSPSAJob Evaluation Entry")
     var
-        GLIntegrationCodeLoc: Record "KVSPSAG/L Integration Code";
         JobLoc: Record Job;
+        GLIntegrationCodeLoc: Record "KVSPSAG/L Integration Code";
     begin
-        if JobEvaluationEntry."Evaluation Type" <> JobEvaluationEntry."Evaluation Type"::Deactivation then begin
+        if JobEvaluationEntry."Evaluation Type" <> JobEvaluationEntry."Evaluation Type"::Deactivation then
             exit;
-        end;
 
-        if not GLIntegrationCodeLoc.Get(JobEvaluationEntry."G/L Integration") then begin
+        if not GLIntegrationCodeLoc.Get(JobEvaluationEntry."G/L Integration") then
             exit;
-        end;
 
-        if GLIntegrationCodeLoc."HISEvaluationafterClInvoice" then begin
+        if GLIntegrationCodeLoc.HISEvaluationafterClInvoice then
             exit;
-        end;
 
         JobEvaluationEntry.TestField("Job No.");
         JobLoc.Get(JobEvaluationEntry."Job No.");
-        if JobLoc."HISDeactivated with Cl Invoice" then begin
+        if JobLoc."HISDeactivated with Cl Invoice" then
             exit;
-        end;
 
         JobLoc."HISDeactivated with Cl Invoice" := true;
         JobLoc.Modify(false);
     end;
 }
-

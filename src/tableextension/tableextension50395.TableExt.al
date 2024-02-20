@@ -40,25 +40,25 @@ tableextension 50395 HIStableextension50395 extends "CDC Document Capture Setup"
             OptionCaption = ' ,Manually,Comfort';
             OptionMembers = " ",Manually,Comfort;
         }
-        field(75010; "HISMulti-Line Wizard Example 1"; BLOB)
+        field(75010; "HISMulti-Line Wizard Example 1"; Blob)
         {
             Caption = 'Multi-Line Wizard Example 1';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75011; "HISMulti-Line Wizard Example 2"; BLOB)
+        field(75011; "HISMulti-Line Wizard Example 2"; Blob)
         {
             Caption = 'Multi-Line Wizard Example 2';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75012; "HISMulti-Line Wizard Example 3"; BLOB)
+        field(75012; "HISMulti-Line Wizard Example 3"; Blob)
         {
             Caption = 'Multi-Line Wizard Example 3';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75013; "HISMulti-Line Wizard Example 4"; BLOB)
+        field(75013; "HISMulti-Line Wizard Example 4"; Blob)
         {
             Caption = 'Multi-Line Wizard Example 4';
             DataClassification = CustomerContent;
@@ -66,4 +66,3 @@ tableextension 50395 HIStableextension50395 extends "CDC Document Capture Setup"
         }
     }
 }
-

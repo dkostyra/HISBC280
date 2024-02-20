@@ -2,9 +2,6 @@ pageextension 50624 HISpageextension50624 extends "aWF - Workflow Comment Archiv
 {
     layout
     {
-
         //Unsupported feature: Property Modification (ImplicitType) on "Text(Control 5128008)".
-
     }
 }
-

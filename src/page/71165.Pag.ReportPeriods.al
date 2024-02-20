@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 71165 "HISReport Periods"
 {
+    ApplicationArea = All;
     // ---------------------------------------------
     // KUMAvision AG: G/L PRO-Module (GL)
     // ---------------------------------------------
@@ -16,7 +17,7 @@ page 71165 "HISReport Periods"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Options)
             {
@@ -47,14 +48,6 @@ page 71165 "HISReport Periods"
         }
     }
 
-    actions
-    {
-    }
-
-    var
-       // ObjectTab: Record "Object";
-        C_GL001: Label '%1 not exists.';
-
     local procedure CodeSelectSortOnPush()
     begin
     end;
@@ -69,4 +62,3 @@ page 71165 "HISReport Periods"
 }
 
 #pragma implicitwith restore
-

@@ -1,28 +1,15 @@
 codeunit 50123 "HISExt. Work Package"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-15  stw     54           Get Product Group By Invoicing Type/No.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     internal procedure GetProductPostingGrp(var WorkPackageVar: Record "KVSPSAWork Package"): Code[20]
     var
+        GLAccountLoc: Record "G/L Account";
         ItemLoc: Record Item;
         ResourceLoc: Record Resource;
-        GLAccountLoc: Record "G/L Account";
     begin
         if (WorkPackageVar."Invoice Type" = WorkPackageVar."Invoice Type"::" ") or
            (WorkPackageVar."Invoice No." = '')
-        then begin
+        then
             exit('');
-        end;
 
         case WorkPackageVar."Invoice Type" of
             WorkPackageVar."Invoice Type"::Item:
@@ -43,4 +30,3 @@ codeunit 50123 "HISExt. Work Package"
         end;
     end;
 }
-

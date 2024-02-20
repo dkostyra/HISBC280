@@ -1,6 +1,5 @@
 pageextension 50095 HISpageextension50095 extends "Analysis by Dimensions"
 {
-
     //Unsupported feature: Code Modification on "ValidateLineDimCode(PROCEDURE 19)".
 
     //procedure ValidateLineDimCode();
@@ -35,7 +34,6 @@ pageextension 50095 HISpageextension50095 extends "Analysis by Dimensions"
     // HIS.DAKO-- del
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "ValidateColumnDimCode(PROCEDURE 20)".
 
@@ -72,4 +70,3 @@ pageextension 50095 HISpageextension50095 extends "Analysis by Dimensions"
     */
     //end;
 }
-

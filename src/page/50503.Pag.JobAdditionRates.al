@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50503 "HISJob Addition Rates"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,11 +13,11 @@ page 50503 "HISJob Addition Rates"
     Caption = 'Job Addition Rates';
     PageType = List;
     SourceTable = "HISAddition Rate";
-    SourceTableView = WHERE("Job No." = FILTER(<> ''));
+    SourceTableView = where("Job No." = filter(<> ''));
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control50001)
             {
@@ -38,7 +39,7 @@ page 50503 "HISJob Addition Rates"
                 field("Default Addition %"; Rec."Default Addition %") { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50008; Links)
             {
@@ -51,7 +52,7 @@ page 50503 "HISJob Addition Rates"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(CreateJobSpecLines)
             {
@@ -72,7 +73,7 @@ page 50503 "HISJob Addition Rates"
                 Image = ExecuteBatch;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Report "HISUpdate Addition";
+                RunObject = report "HISUpdate Addition";
             }
         }
     }
@@ -92,4 +93,3 @@ page 50503 "HISJob Addition Rates"
 }
 
 #pragma implicitwith restore
-

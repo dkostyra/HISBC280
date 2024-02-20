@@ -2,7 +2,7 @@
 pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
 {
     // #1..18
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -11,7 +11,7 @@ pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
     // 001 2021-11-26  stw     50           Added Budget Line Subpage
     //                         100          New Action to Print Job Report from Forecast
     //                         154          Add Creation Batch, Add Delete Forecast-Action, Add New Fields with Job Infos
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSTECHNIK GmbH
     // ---------------------------------------------------------------
@@ -24,25 +24,30 @@ pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
     {
         addafter(FCDescription)
         {
-            field("HISJob Responsibility Center"; Rec."hisJob Responsibility Center")
+            field("HISJob Responsibility Center"; Rec."HISJob Responsibility Center")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
-            field("HISJob Person Responsible"; Rec."hisJob Person Responsible")
+            field("HISJob Person Responsible"; Rec."HISJob Person Responsible")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
-            field("HISJob Responsible Name"; Rec."hisJob Responsible Name")
+            field("HISJob Responsible Name"; Rec."HISJob Responsible Name")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 DrillDown = false;
             }
-            field("HISJobPersonResponsibleSubst"; Rec."HISJobPersonResponsibleSubst")
+            field(HISJobPersonResponsibleSubst; Rec.HISJobPersonResponsibleSubst)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
-            field("HISJob Responsible Subst. Name"; Rec."hisJob Responsible Subst. Name")
+            field("HISJob Responsible Subst. Name"; Rec."HISJob Responsible Subst. Name")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 DrillDown = false;
             }
@@ -53,73 +58,82 @@ pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
             {
                 Caption = 'Status';
                 Description = 'HIS New';
-                field("HISDegree of Completion"; Rec."hisDegree of Completion")
+                field("HISDegree of Completion"; Rec."HISDegree of Completion")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
-                field("HISProject Phase"; Rec."hisProject Phase")
+                field("HISProject Phase"; Rec."HISProject Phase")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
-                field("HISStatus Summary"; Rec."hisStatus Summary")
+                field("HISStatus Summary"; Rec."HISStatus Summary")
                 {
+                    ApplicationArea = All;
                     ColumnSpan = 2;
                     Description = 'HIS New';
                     MultiLine = true;
                     RowSpan = 2;
                 }
-                field("HISAcceptance Date"; Rec."hisAcceptance Date")
+                field("HISAcceptance Date"; Rec."HISAcceptance Date")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                 }
-                field("HISBudget Status"; Rec."hisBudget Status")
+                field("HISBudget Status"; Rec."HISBudget Status")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                     StyleExpr = StyleBudget;
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
-                field("HISAppointment Status"; Rec."hisAppointment Status")
+                field("HISAppointment Status"; Rec."HISAppointment Status")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                     StyleExpr = StyleAppointment;
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
-                field("HISQuality Status"; Rec."hisQuality Status")
+                field("HISQuality Status"; Rec."HISQuality Status")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                     StyleExpr = StyleQuality;
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
-                field("HISResource Status"; Rec."hisResource Status")
+                field("HISResource Status"; Rec."HISResource Status")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                     StyleExpr = StyleResource;
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
-                field("HISRisk Status"; Rec."hisRisk Status")
+                field("HISRisk Status"; Rec."HISRisk Status")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS New';
                     StyleExpr = StyleRisk;
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
             }
@@ -128,11 +142,12 @@ pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
         {
             part(KVS_BudgetLines; "HISJob Forecast Detail Subform")
             {
+                ApplicationArea = All;
                 Caption = 'Budget Lines';
                 Provider = JobForecastLines;
-                SubPageLink = "Job Forecast No." = FIELD("Job Forecast No."),
-                              "Job Forecast Line No." = FIELD("Line No.");
-                SubPageView = SORTING("Job Forecast No.", "Job Forecast Line No.", "Detail Line No.");
+                SubPageLink = "Job Forecast No." = field("Job Forecast No."),
+                              "Job Forecast Line No." = field("Line No.");
+                SubPageView = sorting("Job Forecast No.", "Job Forecast Line No.", "Detail Line No.");
             }
         }
     }
@@ -142,25 +157,28 @@ pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
         {
             action(HISKVS_CreationBatch)
             {
+                ApplicationArea = All;
                 Caption = 'Create Forecast Batch';
                 Description = 'KVS New';
                 Ellipsis = true;
                 Image = CreateLinesFromJob;
-                RunObject = Report "hisCreate Job Forecast Batch";
+                RunObject = report "HISCreate Job Forecast Batch";
             }
             action("KVS_DeleteBatch#")
             {
+                ApplicationArea = All;
                 Caption = 'Delete Open Forecasts';
                 Description = 'KVS New';
                 Ellipsis = true;
                 Image = Delete;
-                RunObject = Report "hisDelete Job Forecasts";
+                RunObject = report "HISDelete Job Forecasts";
             }
         }
-        addafter("Print")
+        addafter(Print)
         {
             action("HISExcel Export/Import")
             {
+                ApplicationArea = All;
                 Caption = 'Excel Export/Import';
                 Description = 'HIS New';
                 Image = Excel;
@@ -172,13 +190,13 @@ pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
                 begin
                     // HIS105.DAKO++
                     irExcelMapHeader.FilterGroup(0);
-                    irExcelMapHeader.SetRange("Page ID", PAGE::"kvspsaJob Forecast Card");
+                    irExcelMapHeader.SetRange("Page ID", Page::"KVSPSAJob Forecast Card");
                     irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
                     irExcelMapHeader.FilterGroup(2);
-                    if not irExcelMapHeader.FindFirst then
+                    if not irExcelMapHeader.FindFirst() then
                         Error(C_HIS_NoExcelMappingErr);
                     iExcelMapList.SetTableView(irExcelMapHeader);
-                    iExcelMapList.RunModal;
+                    iExcelMapList.RunModal();
                     // HIS105.DAKO--
                 end;
             }
@@ -188,6 +206,7 @@ pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
                 Description = 'KVS New';
                 action(HISJobReporting)
                 {
+                    ApplicationArea = All;
                     Caption = 'Job Reporting';
                     Description = 'KVS New';
                     Image = "Report";
@@ -200,19 +219,17 @@ pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
     }
 
     var
-        _KVS_: Boolean;
 
-        StyleBudget: Text[50];
+        C_HIS_NoExcelMappingErr: Label 'No Excel Mapping Definitions found.';
 
         StyleAppointment: Text[50];
+        StyleBudget: Text[50];
 
         StyleQuality: Text[50];
 
         StyleResource: Text[50];
 
         StyleRisk: Text[50];
-        C_HIS_NoExcelMappingErr: Label 'No Excel Mapping Definitions found.';
-
 
     //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
@@ -243,4 +260,3 @@ pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
 }
 
 #pragma implicitwith restore
-

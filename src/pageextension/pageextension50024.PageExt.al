@@ -2,7 +2,7 @@
 pageextension 50024 HISpageextension50024 extends "Sales Order Subform"
 {
     // #1..105
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -23,13 +23,12 @@ pageextension 50024 HISpageextension50024 extends "Sales Order Subform"
         {
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
-                ApplicationArea = All;
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

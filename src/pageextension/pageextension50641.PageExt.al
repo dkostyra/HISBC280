@@ -8,13 +8,14 @@ pageextension 50641 HISpageextension50641 extends "CDC Document Split and Merge"
         {
             field("HISE-Mail Date"; Rec."HISE-Mail Date")
             {
+                ApplicationArea = All;
             }
             field("HISE-Mail Subject"; Rec."HISE-Mail Subject")
             {
+                ApplicationArea = All;
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

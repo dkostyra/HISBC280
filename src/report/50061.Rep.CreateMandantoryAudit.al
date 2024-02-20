@@ -1,12 +1,13 @@
 report 50061 "HISCreate Mandantory Audit"
 {
+    ApplicationArea = All;
+    Caption = 'HISCreate Mandantory Audit';
     ProcessingOnly = true;
-
     dataset
     {
         dataitem("Audit Type"; "HISAudit Type")
         {
-            DataItemTableView = SORTING(Code) WHERE(Mandatory = CONST(true), "Job Queue Processing" = CONST(true));
+            DataItemTableView = sorting(Code) where(Mandatory = const(true), "Job Queue Processing" = const(true));
 
             trigger OnAfterGetRecord()
             var
@@ -17,20 +18,7 @@ report 50061 "HISCreate Mandantory Audit"
         }
     }
 
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
-        }
-    }
-
     labels
     {
     }
 }
-

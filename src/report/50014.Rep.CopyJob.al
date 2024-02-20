@@ -1,5 +1,6 @@
 report 50014 "HISCopy Job"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ report 50014 "HISCopy Job"
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
 
             trigger OnAfterGetRecord()
             begin
@@ -49,25 +50,21 @@ report 50014 "HISCopy Job"
 
     requestpage
     {
-
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
                     Caption = 'Options';
                     field(SourceJobNo; SourceJobNo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Source Job No.';
                         TableRelation = Job;
                     }
                 }
             }
-        }
-
-        actions
-        {
         }
     }
 
@@ -77,14 +74,12 @@ report 50014 "HISCopy Job"
 
     trigger OnPreReport()
     begin
-        if SourceJobNo = '' then begin
+        if SourceJobNo = '' then
             Error(C_SourceJobNoErr);
-        end;
     end;
 
     var
+        SourceJob: Record Job;
         SourceJobNo: Code[20];
         C_SourceJobNoErr: Label 'The source project must be specified from which the copy is to be made.';
-        SourceJob: Record Job;
 }
-

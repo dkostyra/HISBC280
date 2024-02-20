@@ -8,8 +8,9 @@ table 50501 HISAddition
     // 000 2021-11-11  stw     54, 156      created
 
     Caption = 'Addition';
-    DrillDownPageID = HISAdditions;
-    LookupPageID = HISAdditions;
+    DataClassification = CustomerContent;
+    DrillDownPageId = HISAdditions;
+    LookupPageId = HISAdditions;
 
     fields
     {
@@ -49,17 +50,16 @@ table 50501 HISAddition
     var
         AdditionRateLoc: Record "HISAddition Rate";
     begin
-        AdditionSetup.Get;
+        AdditionSetup.Get();
         if Code in
            [AdditionSetup."HISSales Overhead Addition",
             AdditionSetup."Administr. Overhead Addition",
             AdditionSetup."Risk Overhead Addition",
             AdditionSetup."Interest Overhead Addition"]
-        then begin
+        then
             Error(C_KVS_RecordInUseErr, TableCaption, Code);
-        end;
 
-        AdditionRateLoc.Reset;
+        AdditionRateLoc.Reset();
         AdditionRateLoc.SetRange("Addition Code", Code);
         AdditionRateLoc.DeleteAll(true);
     end;
@@ -68,4 +68,3 @@ table 50501 HISAddition
         AdditionSetup: Record "HISAddition Setup";
         C_KVS_RecordInUseErr: Label '%1 %2 is been used in Setup and must not be deleted.';
 }
-

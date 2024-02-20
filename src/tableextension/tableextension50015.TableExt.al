@@ -1,14 +1,13 @@
 tableextension 50015 HIStableextension50015 extends "Invt. Posting Buffer"
 {
     // #1..25
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2023-05-12  stw     HOER46-95    Implement Inventory Change Posting
-
 
     //Unsupported feature: Code Modification on "UseInvtPostSetup(PROCEDURE 9)".
 
@@ -50,4 +49,3 @@ tableextension 50015 HIStableextension50015 extends "Invt. Posting Buffer"
     */
     //end;
 }
-

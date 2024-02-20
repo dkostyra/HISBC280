@@ -1,7 +1,7 @@
 tableextension 50104 HIStableextension50104 extends "Return Shipment Line"
 {
     // #1..97
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,14 +13,13 @@ tableextension 50104 HIStableextension50104 extends "Return Shipment Line"
     {
         modify("Vendor Item No.")
         {
-
             //Unsupported feature: Property Modification (Data type) on ""Vendor Item No."(Field 70)".
 
             Description = 'HIS: Extend to 30';
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Return Shipment Line"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("Return Shipment Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -28,4 +27,3 @@ tableextension 50104 HIStableextension50104 extends "Return Shipment Line"
         }
     }
 }
-

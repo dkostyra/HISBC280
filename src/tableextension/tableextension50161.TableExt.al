@@ -1,7 +1,7 @@
 tableextension 50161 HIStableextension50161 extends "KVSPSAG/L Integration Code"
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -10,8 +10,8 @@ tableextension 50161 HIStableextension50161 extends "KVSPSAG/L Integration Code"
     // 001 2021-11-15  stw     187          new field: 50600 Show in Evaluation Template (Boolean)
     //                         747          Add new Fields to print in Job Reporting
     //                         922          new field: 50601 Evaluation after Cl. Invoice (Boolean)
-    // 
-    // 
+    //
+    //
     // HIS.DAKO: 2022-10-27  Key "Job Reporting Order" added for Report 50619
     fields
     {
@@ -35,7 +35,7 @@ tableextension 50161 HIStableextension50161 extends "KVSPSAG/L Integration Code"
                 // STOP KVS001.stw
             end;
         }
-        field(50601; "HISEvaluationafterClInvoice"; Boolean)
+        field(50601; HISEvaluationafterClInvoice; Boolean)
         {
             Caption = 'Evaluation after Closing Invoice';
             DataClassification = CustomerContent;
@@ -52,9 +52,8 @@ tableextension 50161 HIStableextension50161 extends "KVSPSAG/L Integration Code"
                 // START KVS001.stw
                 if "HISPrint in Job Reporting" and
                    ("HISText for Job Reporting" = '')
-                then begin
+                then
                     "HISText for Job Reporting" := Description;
-                end;
                 // STOP KVS001.stw
             end;
         }
@@ -81,4 +80,3 @@ tableextension 50161 HIStableextension50161 extends "KVSPSAG/L Integration Code"
     var
         C_KVS_MaxNumberofCodesErr: Label 'You can only mark 10 codes for display.';
 }
-

@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50081 "HISPosted Assembly Spare Parts"
 {
+    ApplicationArea = All;
     Caption = 'Posted Assembly Spare Parts';
     DeleteAllowed = false;
     Editable = false;
@@ -8,13 +9,13 @@ page 50081 "HISPosted Assembly Spare Parts"
     ModifyAllowed = false;
     PageType = ListPart;
     SourceTable = "HISPosted Assembly Spare Part";
-    SourceTableView = SORTING("No.", Type, "Line No.")
-                      ORDER(Ascending)
-                      WHERE(Type = CONST("Spare Part"));
+    SourceTableView = sorting("No.", Type, "Line No.")
+                      order(ascending)
+                      where(Type = const("Spare Part"));
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -24,7 +25,6 @@ page 50081 "HISPosted Assembly Spare Parts"
                 field("Item Description 2"; Rec."Item Description 2") { }
                 field(Quantity; Rec.Quantity)
                 {
-
                     trigger OnValidate()
                     begin
                         if Rec.Type = Rec.Type::"Spare Part" then
@@ -36,13 +36,8 @@ page 50081 "HISPosted Assembly Spare Parts"
         }
     }
 
-    actions
-    {
-    }
-
     var
         AssHeader: Record "Assembly Header";
 }
 
 #pragma implicitwith restore
-

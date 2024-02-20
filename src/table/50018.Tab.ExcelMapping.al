@@ -8,6 +8,7 @@ table 50018 "HISExcel Mapping"
     // 001 HIS105  2020-07-01  DAKO                 New Object.
 
     Caption = 'Excel Mapping';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -25,7 +26,7 @@ table 50018 "HISExcel Mapping"
             Caption = 'Headline';
         }
         //field(4; "Field Type"; Option)
-        field(4; "Field Type"; enum HISExcelMappingFieldTypes)
+        field(4; "Field Type"; Enum HISExcelMappingFieldTypes)
         {
             Caption = 'Field Type';
             // OptionCaption = 'Export,Input,Formula';
@@ -78,8 +79,8 @@ table 50018 "HISExcel Mapping"
 
             trigger OnValidate()
             var
-                ExHeader: Record "HISExcel Mapping Header";
                 lExMap: Record "HISExcel Mapping";
+                ExHeader: Record "HISExcel Mapping Header";
             begin
                 ExHeader.Get("Report No.");
                 if "Source Table No." = ExHeader."Main Table No." then begin
@@ -101,7 +102,7 @@ table 50018 "HISExcel Mapping"
                     lExMap.SetRange("Source Table No.", "Source Table No.");
                     lExMap.SetFilter("View Formula", '<>%1', '');
                     lExMap.SetFilter(Position, '<>%1', Position);
-                    if lExMap.FindLast then begin
+                    if lExMap.FindLast() then begin
                         "View Formula" := lExMap."View Formula";
                         "Related to Position" := lExMap."Related to Position";
                         "Related to Field No." := lExMap."Related to Field No.";
@@ -115,17 +116,16 @@ table 50018 "HISExcel Mapping"
         }
         field(101; "Source Table Name"; Text[30])
         {
-            CalcFormula = Lookup(AllObjWithCaption."Object Name" WHERE("Object Type" = CONST(Table),
-                                                      "Object ID" = FIELD("Source Table No.")));
+            CalcFormula = lookup(AllObjWithCaption."Object Name" where("Object Type" = const(Table),
+                                                      "Object ID" = field("Source Table No.")));
             Caption = 'Source Table Name';
             Editable = false;
             FieldClass = FlowField;
-
         }
         field(102; "Source Field No."; Integer)
         {
             Caption = 'Source Field No.';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Source Table No."));
+            TableRelation = Field."No." where(TableNo = field("Source Table No."));
 
             trigger OnValidate()
             var
@@ -142,8 +142,8 @@ table 50018 "HISExcel Mapping"
         }
         field(103; "Source Field Name"; Text[80])
         {
-            CalcFormula = Lookup(Field."Field Caption" WHERE(TableNo = FIELD("Source Table No."),
-                                                              "No." = FIELD("Source Field No.")));
+            CalcFormula = lookup(Field."Field Caption" where(TableNo = field("Source Table No."),
+                                                              "No." = field("Source Field No.")));
             Caption = 'Source Field Name';
             Editable = false;
             FieldClass = FlowField;
@@ -151,14 +151,14 @@ table 50018 "HISExcel Mapping"
         field(104; "Destination Table No."; Integer)
         {
             Caption = 'Destination Table No.';
-            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Table));
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Table));
             //This property is currently not supported
             //TestTableRelation = false;
             // ValidateTableRelation = false;
         }
         field(105; "Destination Table Name"; Text[30])
         {
-            CalcFormula = Lookup(AllObjWithCaption."Object Name" WHERE("Object Type" = CONST(Table), "Object ID" = FIELD("Destination Table No.")));
+            CalcFormula = lookup(AllObjWithCaption."Object Name" where("Object Type" = const(Table), "Object ID" = field("Destination Table No.")));
             Caption = 'Destination Table Name';
             Editable = false;
             FieldClass = FlowField;
@@ -166,12 +166,12 @@ table 50018 "HISExcel Mapping"
         field(106; "Destination Field No."; Integer)
         {
             Caption = 'Destination Field No.';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Destination Table No."));
+            TableRelation = Field."No." where(TableNo = field("Destination Table No."));
         }
         field(107; "Destination Field Name"; Text[80])
         {
-            CalcFormula = Lookup(Field."Field Caption" WHERE(TableNo = FIELD("Destination Table No."),
-                                                              "No." = FIELD("Destination Field No.")));
+            CalcFormula = lookup(Field."Field Caption" where(TableNo = field("Destination Table No."),
+                                                              "No." = field("Destination Field No.")));
             Caption = 'Destination Field Name';
             Editable = false;
             FieldClass = FlowField;
@@ -209,14 +209,13 @@ table 50018 "HISExcel Mapping"
         field(115; "Skip Record when empty"; Boolean)
         {
             Caption = 'Skip Record when empty';
-            DataClassification = ToBeClassified;
         }
         field(120; "Import Order"; Integer)
         {
             Caption = 'Import Order';
         }
         //field(130; "Import Deletion"; Option)
-        field(130; "Import Deletion"; enum HISExcelMappingDeleteOptions)
+        field(130; "Import Deletion"; Enum HISExcelMappingDeleteOptions)
         {
             Caption = 'Import Deletion';
             // OptionMembers = No,"Field Value","Record";
@@ -238,7 +237,7 @@ table 50018 "HISExcel Mapping"
                     Indent := 0;
                 lExMap.SetRange("Report No.", "Report No.");
                 lExMap.SetRange(Position, "Related to Position");
-                if lExMap.FindFirst then begin
+                if lExMap.FindFirst() then begin
                     Indent := lExMap.Indent + 1;
                     "Related to Table No." := lExMap."Source Table No.";
                 end else begin
@@ -255,7 +254,7 @@ table 50018 "HISExcel Mapping"
             var
                 lFieldNo: Integer;
             begin
-                lFieldNo := LookUpRelated;
+                lFieldNo := LookUpRelated();
                 if lFieldNo <> 0 then
                     "Related to Field No." := lFieldNo;
             end;
@@ -268,7 +267,7 @@ table 50018 "HISExcel Mapping"
             var
                 lFieldNo: Integer;
             begin
-                lFieldNo := LookUpRelated;
+                lFieldNo := LookUpRelated();
                 if lFieldNo <> 0 then
                     "Related to Field No. 2" := lFieldNo;
             end;
@@ -281,7 +280,7 @@ table 50018 "HISExcel Mapping"
             var
                 lFieldNo: Integer;
             begin
-                lFieldNo := LookUpRelated;
+                lFieldNo := LookUpRelated();
                 if lFieldNo <> 0 then
                     "Related to Field No. 3" := lFieldNo;
             end;
@@ -294,7 +293,7 @@ table 50018 "HISExcel Mapping"
             var
                 lFieldNo: Integer;
             begin
-                lFieldNo := LookUpRelated;
+                lFieldNo := LookUpRelated();
                 if lFieldNo <> 0 then
                     "Related to Field No. 4" := lFieldNo;
             end;
@@ -307,78 +306,82 @@ table 50018 "HISExcel Mapping"
             var
                 lFieldNo: Integer;
             begin
-                lFieldNo := LookUpRelated;
+                lFieldNo := LookUpRelated();
                 if lFieldNo <> 0 then
                     "Related to Field No. 5" := lFieldNo;
             end;
         }
         field(206; "Related to Field No. 6"; Integer)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Related to Field No. 6';
         }
         field(207; "Related to Field No. 7"; Integer)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Related to Field No. 7';
         }
         field(211; "Related Field Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Related to Table No."),
-                                                        "No." = FIELD("Related to Field No.")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Related to Table No."),
+                                                        "No." = field("Related to Field No.")));
             Caption = 'Main Field Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(212; "Related Field 2 Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Related to Table No."),
-                                                        "No." = FIELD("Related to Field No. 2")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Related to Table No."),
+                                                        "No." = field("Related to Field No. 2")));
             Caption = 'Main Field 2 Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(213; "Related Field 3 Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Related to Table No."),
-                                                        "No." = FIELD("Related to Field No. 3")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Related to Table No."),
+                                                        "No." = field("Related to Field No. 3")));
             Caption = 'Main Field 3 Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(214; "Related Field 4 Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Related to Table No."),
-                                                        "No." = FIELD("Related to Field No. 4")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Related to Table No."),
+                                                        "No." = field("Related to Field No. 4")));
             Caption = 'Main Field 4 Name';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(215; "Related Field 5 Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Related to Table No."),
-                                                        "No." = FIELD("Related to Field No. 5")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Related to Table No."),
+                                                        "No." = field("Related to Field No. 5")));
             Caption = 'Main Field 5 Name';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(216; "Related Field 6 Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Related to Table No."),
-                                                        "No." = FIELD("Related to Field No. 6")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Related to Table No."),
+                                                        "No." = field("Related to Field No. 6")));
             Caption = 'Main Field 6 Name';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(217; "Related Field 7 Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Related to Table No."),
-                                                        "No." = FIELD("Related to Field No. 7")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Related to Table No."),
+                                                        "No." = field("Related to Field No. 7")));
             Caption = 'Main Field 7 Name';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(220; "Related to Table No."; Integer)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Related to Table No.';
         }
         field(300; Indent; Integer)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Indent';
         }
     }
 
@@ -393,17 +396,10 @@ table 50018 "HISExcel Mapping"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     local procedure LookUpRelated(): Integer
     var
-        lExMap: Record "HISExcel Mapping";
-        lRecRef: RecordRef;
-        lFieldRef: FieldRef;
-        VarRecRef: Variant;
         rField: Record "Field";
+        lExMap: Record "HISExcel Mapping";
         lFieldPage: Page "Fields Lookup";
     begin
         if "Related to Position" <> 0 then begin
@@ -412,7 +408,7 @@ table 50018 "HISExcel Mapping"
                 rField.SetRange(TableNo, lExMap."Source Table No.");
                 lFieldPage.LookupMode(true);
                 lFieldPage.SetTableView(rField);
-                if lFieldPage.RunModal = ACTION::LookupOK then begin
+                if lFieldPage.RunModal() = Action::LookupOK then begin
                     lFieldPage.GetRecord(rField);
                     exit(rField."No.")
                 end else
@@ -421,4 +417,3 @@ table 50018 "HISExcel Mapping"
         end;
     end;
 }
-

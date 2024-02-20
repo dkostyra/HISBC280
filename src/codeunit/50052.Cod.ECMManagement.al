@@ -11,7 +11,7 @@ codeunit 50052 "HISECM Management"
     // 001 2021-12-09  stw     1594         Implemented ECM Back Again
     //                                      (From: General Lib)
     //                         1509         Subscriber OnAfterPostSalesDocAssignCertificateOfAchievement
-    // 
+    //
     //       HIS.DAKO:  2014-09-25  mr   579          new function ECMActive
     //       HIS.DAKO:  2015-03-02  mr   682          new function ECMIsLicensed
     //       HIS.DAKO:  2015-03-16  mr   682          new function CreateBarcodeFlag

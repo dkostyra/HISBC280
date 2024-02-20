@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50114 "HISEquipment Missing Resources"
 {
+    ApplicationArea = All;
     Caption = 'Equipment missing Occ. Safety';
     DeleteAllowed = false;
     Editable = false;
@@ -12,7 +13,7 @@ page 50114 "HISEquipment Missing Resources"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -29,7 +30,7 @@ page 50114 "HISEquipment Missing Resources"
 
     actions
     {
-        area(creation)
+        area(Creation)
         {
             action("Create Equipment")
             {
@@ -42,22 +43,22 @@ page 50114 "HISEquipment Missing Resources"
 
                 trigger OnAction()
                 var
-                    rRes: Record Resource;
                     rEq: Record HISEquipment;
+                    rRes: Record Resource;
                     i: Integer;
                 begin
                     CurrPage.SetSelectionFilter(rRes);
-                    if rRes.FindSet then
+                    if rRes.FindSet() then
                         repeat
-                            rEq.Init;
-                            rEq.Type := rEq.Type::"Occupational safety";
+                            rEq.Init();
+                            rEq.Type := rEq.Type::"Occupational Safety";
                             rEq.Validate("No.", rRes."No.");
                             rEq."Equipment No." := '';
                             rEq.Insert(true);
                             i += 1;
                             Rec.Get(rRes."No.");
-                            Rec.Delete;
-                        until rRes.Next = 0;
+                            Rec.Delete();
+                        until rRes.Next() = 0;
                     Message(Text001, i);
                 end;
             }
@@ -66,7 +67,7 @@ page 50114 "HISEquipment Missing Resources"
 
     trigger OnOpenPage()
     begin
-        SearchMissingResources;
+        SearchMissingResources();
     end;
 
     var
@@ -77,21 +78,20 @@ page 50114 "HISEquipment Missing Resources"
         rEq: Record HISEquipment;
         rRes: Record Resource;
     begin
-        Rec.DeleteAll;
+        Rec.DeleteAll();
         rRes.SetRange(Blocked, false);
         rRes.SetFilter("Resource Group No.", '<>%1', '');
-        if rRes.FindSet then
+        if rRes.FindSet() then
             repeat
-                rEq.SetRange(Type, rEq.Type::"Occupational safety");
+                rEq.SetRange(Type, rEq.Type::"Occupational Safety");
                 rEq.SetRange("No.", rRes."No.");
-                if not rEq.FindFirst then begin
-                    Rec.Init;
+                if not rEq.FindFirst() then begin
+                    Rec.Init();
                     Rec.TransferFields(rRes);
-                    Rec.Insert;
+                    Rec.Insert();
                 end;
-            until rRes.Next = 0;
+            until rRes.Next() = 0;
     end;
 }
 
 #pragma implicitwith restore
-

@@ -1,5 +1,6 @@
 xmlport 50011 HISEPLAN
 {
+    Caption = 'HISEPLAN';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -11,7 +12,6 @@ xmlport 50011 HISEPLAN
     Encoding = UTF8;
     FormatEvaluate = Xml;
     Namespaces = xa = 'No', xb = 'Name';
-
     schema
     {
         textelement(Parts)
@@ -39,11 +39,6 @@ xmlport 50011 HISEPLAN
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
@@ -57,4 +52,3 @@ xmlport 50011 HISEPLAN
     var
         tPropIndex: Text[4];
 }
-

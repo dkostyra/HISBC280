@@ -1,6 +1,8 @@
 #pragma implicitwith disable
 page 50022 "HISExcel Mapping List"
 {
+    ApplicationArea = All;
+    Caption = 'HISExcel Mapping List';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -12,13 +14,12 @@ page 50022 "HISExcel Mapping List"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "HISExcel Mapping Header";
-    SourceTableView = SORTING("Nr.")
-                      ORDER(Ascending)
-                      WHERE(Status = CONST(Released));
-
+    SourceTableView = sorting("Nr.")
+                      order(ascending)
+                      where(Status = const(Released));
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -51,7 +52,7 @@ page 50022 "HISExcel Mapping List"
 
     actions
     {
-        area(creation)
+        area(Creation)
         {
             action(Export)
             {
@@ -63,11 +64,11 @@ page 50022 "HISExcel Mapping List"
 
                 trigger OnAction()
                 var
-                    rp50053: Report "X2Excel";
+                    rp50053: Report X2Excel;
                 begin
                     Rec.CalcFields("Parameter Field Name");
                     rp50053.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", false, Rec."Parameter Field Value", Rec."Parameter Field Name");
-                    rp50053.RunModal;
+                    rp50053.RunModal();
                 end;
             }
             action(Import)
@@ -78,19 +79,15 @@ page 50022 "HISExcel Mapping List"
 
                 trigger OnAction()
                 var
-                    rp50053: Report "X2Excel";
+                    rp50053: Report X2Excel;
                 begin
                     Rec.CalcFields("Parameter Field Name");
                     rp50053.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", true, Rec."Parameter Field Value", Rec."Parameter Field Name");
-                    rp50053.RunModal;
+                    rp50053.RunModal();
                 end;
             }
         }
     }
-
-    var
-        Parameter: Text[50];
 }
 
 #pragma implicitwith restore
-

@@ -1,8 +1,9 @@
 table 50019 "HISDimension Mapping"
 {
     Caption = 'Dimensionsmapping';
-    DrillDownPageID = "HISDimension Mapping List";
-    LookupPageID = "HISDimension Mapping List";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISDimension Mapping List";
+    LookupPageId = "HISDimension Mapping List";
 
     fields
     {
@@ -39,7 +40,7 @@ table 50019 "HISDimension Mapping"
         field(14; "Job Cost Center"; Code[20])
         {
             Caption = 'Kostenstelle';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
         }
         field(15; "Dimension Code"; Code[20])
         {
@@ -51,12 +52,12 @@ table 50019 "HISDimension Mapping"
         {
             Caption = 'Dimensionswertcode';
             NotBlank = true;
-            TableRelation = "Dimension Value".Code WHERE("Dimension Code" = FIELD("Dimension Code"));
+            TableRelation = "Dimension Value".Code where("Dimension Code" = field("Dimension Code"));
         }
         field(17; "Dimension Value Name"; Text[50])
         {
-            CalcFormula = Lookup("Dimension Value".Name WHERE("Dimension Code" = FIELD("Dimension Code"),
-                                                               Code = FIELD("Dimension Value Code")));
+            CalcFormula = lookup("Dimension Value".Name where("Dimension Code" = field("Dimension Code"),
+                                                               Code = field("Dimension Value Code")));
             Caption = 'Dimensionswert Name';
             Editable = false;
             FieldClass = FlowField;
@@ -70,20 +71,20 @@ table 50019 "HISDimension Mapping"
         field(21; "Responsible Code"; Code[20])
         {
             Caption = 'Verantwortlicher Code';
-            TableRelation = IF ("Responsible Type" = CONST(Vendor)) Vendor."No."
-            ELSE
-            IF ("Responsible Type" = CONST(Customer)) Customer."No."
-            ELSE
-            IF ("Responsible Type" = CONST(Resource)) Resource."No."
-            ELSE
-            IF ("Responsible Type" = CONST(Contact)) Contact."No.";
+            TableRelation = if ("Responsible Type" = const(Vendor)) Vendor."No."
+            else
+            if ("Responsible Type" = const(Customer)) Customer."No."
+            else
+            if ("Responsible Type" = const(Resource)) Resource."No."
+            else
+            if ("Responsible Type" = const(Contact)) Contact."No.";
 
             trigger OnValidate()
             var
-                rVendor: Record Vendor;
-                rCustomer: Record Customer;
                 rContact: Record Contact;
+                rCustomer: Record Customer;
                 rResource: Record Resource;
+                rVendor: Record Vendor;
             begin
                 case "Responsible Type" of
                     "Responsible Type"::Vendor:
@@ -122,9 +123,4 @@ table 50019 "HISDimension Mapping"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50204 "HISIncoming HR Data Error List"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -19,17 +20,17 @@ page 50204 "HISIncoming HR Data Error List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
-                field(GetErrorMessage; Rec.GetErrorMessage)
+                field(GetErrorMessage; Rec.GetErrorMessage())
                 {
                     Caption = 'Error Message';
 
                     trigger OnAssistEdit()
                     begin
-                        Rec.ShowErrorMessage;
+                        Rec.ShowErrorMessage();
                     end;
                 }
                 field("Inc. HR Data Header Entry No."; Rec."Inc. HR Data Header Entry No.")
@@ -41,11 +42,6 @@ page 50204 "HISIncoming HR Data Error List"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

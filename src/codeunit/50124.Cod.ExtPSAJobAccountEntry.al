@@ -1,29 +1,16 @@
 codeunit 50124 "HISExt. PSA Job Account Entry"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-15  stw     54           Get Product Group By Invoicing Type/No.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     internal procedure GetGenProdPostingGrp(var PSAJobAccountEntryVar: Record "KVSPSA Job Account Entry"): Code[20]
     var
         GLAccountLoc: Record "G/L Account";
-        ResourceGroupLoc: Record "Resource Group";
-        ResourceLoc: Record Resource;
         ItemLoc: Record Item;
         WorkPackageLoc: Record "KVSPSAWork Package";
+        ResourceLoc: Record Resource;
+        ResourceGroupLoc: Record "Resource Group";
         ExtWorkPackageLoc: Codeunit "HISExt. Work Package";
     begin
-        if PSAJobAccountEntryVar."No." = '' then begin
+        if PSAJobAccountEntryVar."No." = '' then
             exit;
-        end;
         case PSAJobAccountEntryVar.Type of
             PSAJobAccountEntryVar.Type::"G/L Account":
                 begin
@@ -54,10 +41,8 @@ codeunit 50124 "HISExt. PSA Job Account Entry"
                     WorkPackageLoc.Get(PSAJobAccountEntryVar."No.");
                     exit(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
                 end;
-            else begin
+            else
                 PSAJobAccountEntryVar.FieldError(Type);
-            end;
         end;
     end;
 }
-

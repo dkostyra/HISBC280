@@ -1,5 +1,7 @@
 report 50102 "HISBuild up Job Commission"
 {
+    ApplicationArea = All;
+    Caption = 'HISBuild up Job Commission';
     // Check if Object still necessary
     /*
     // ---------------------------------------------------------------
@@ -18,7 +20,7 @@ report 50102 "HISBuild up Job Commission"
     //                                   - Dont use variable InvoiceStatusOnly, but use the own variable CreditMemoStatusOnly
     // 02  2010-04-30  MS   00-02.02     Changes on RequestForm for RTC-Transformation
     // 003 2017-09-21  DM   1707         OMA Tool suggestions applied
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION ZPE
     // ---------------------------------------------------------------
@@ -90,13 +92,12 @@ report 50102 "HISBuild up Job Commission"
                                         end;
                                 end;
 
-      
                                 // IF ComLib.CreateNewJnlLineToJob(comJnlLineLoc, ComJnlBatch."Journal Template Name", ComJnlBatch.Name, NextLineNo,Job) THEN BEGIN
                                 //   comJnlLineLoc."Salesperson Code" := "Salesperson/Purchaser".Code;
                                 //   comJnlLineLoc."Posting Date" := PostDate;
                                 //   comJnlLineLoc."Posting Description" := Job.Description;
                                 //   comJnlLineLoc."Job Postings Allowed Until" := Job."Postings Allowed Until";
-      
+
                                 if ComLib.FindJobCommissionRate(
                                   comJnlLineLoc."Calculation For", comJnlLineLoc."Salesperson Code",
                                   comJnlLineLoc."Customer No.", comJnlLineLoc."Customer Commission Group",
@@ -118,7 +119,6 @@ report 50102 "HISBuild up Job Commission"
                                     comJnlLineLoc.Insert(true);
                                     NextLineNo := NextLineNo + 10000;
                                 end;
-
                             end;
 
                             trigger OnPreDataItem()
@@ -177,15 +177,13 @@ report 50102 "HISBuild up Job Commission"
 
             trigger OnAfterGetRecord()
             begin
-                
+
                 // UserSetup.RESET;
                 // UserSetup.SETRANGE("Salespers./Purch. Code","Salesperson/Purchaser".Code);
                 // IF NOT UserSetup.FINDFIRST THEN
                 //   CurrReport.SKIP;
                 // IF NOT Resource.GET(UserSetup."KVSPSAResource No.") THEN
                 //   CurrReport.SKIP;
-                
-
             end;
         }
     }
@@ -344,4 +342,3 @@ report 50102 "HISBuild up Job Commission"
     end;
     */
 }
-

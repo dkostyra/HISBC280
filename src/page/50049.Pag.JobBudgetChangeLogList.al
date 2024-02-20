@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50049 "HISJob Budget Change Log List"
 {
+    ApplicationArea = All;
+    Caption = 'HISJob Budget Change Log List';
     Editable = false;
     PageType = List;
     SourceTable = "HISJob Budget Change Log";
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -30,11 +31,6 @@ page 50049 "HISJob Budget Change Log List"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

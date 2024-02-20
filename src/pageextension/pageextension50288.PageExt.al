@@ -1,16 +1,16 @@
 #pragma implicitwith disable
 pageextension 50288 HISpageextension50288 extends "CRK Account"
 {
-    // ToDo : Check if Object still needed 
+    // ToDo : Check if Object still needed
     // #1..15
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION AG  KVS
     // ---------------------------------------------------------------
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001         2021-12-10  HHX24   1425         Add ECMBridge
-    // 
+    //
     // 000         2022-07-14  HHX24/MFE            Merge from NAV2016
     Caption = 'TE-Account professional examination';
     layout
@@ -117,7 +117,6 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
             ApplicationArea = ALL;
 
             //Unsupported feature: Property Insertion (PartType) on "SubformControllTETravel(Control 8)".
-
         }
         modify("Voucher Type Lodging")
         {
@@ -256,7 +255,6 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
 
         //Unsupported feature: Property Modification (SubPageLink) on "Control1113400031(Control 1113400031)".
 
-
         //Unsupported feature: Property Modification (PagePartID) on "Control1113400031(Control 1113400031)".
 
         modify(Control1113400005)
@@ -270,144 +268,97 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""No."(Control 2)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Employee-No."(Control 4)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on "Name(Control 47)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on "Description(Control 51)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Description 2"(Control 30)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Period Start Date"(Control 32)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Period Final Date"(Control 42)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Account Date"(Control 14)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Search Name"(Control 6)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Shortcut Dimension 1 Code"(Control 56)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Shortcut Dimension 2 Code"(Control 58)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Job No./ Customer"(Control 60)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Job-Integration"(Control 1113400001)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Currency Code"(Control 34)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Country Code"(Control 74)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Account State"(Control 18)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Examination State"(Control 1000000000)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Voucher Type Lodging"(Control 36)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Voucher Type Boarding"(Control 38)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Voucher Type Driving"(Control 40)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Voucher Type Lodging Dep."(Control 81)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Voucher Type Boarding Dep."(Control 76)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Voucher Type Driving Dep."(Control 83)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Travel-Type"(Control 1113400013)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Expenses Group"(Control 62)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Resource No."(Control 48)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Reason Code"(Control 78)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Job Task"(Control 1140000)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""External Document-No."(Control 64)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Post Description"(Control 66)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Posting Date"(Control 68)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Counter Balance Type"(Control 28)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Counter Balance No."(Control 44)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Pay Date"(Control 1113400025)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Total Amount (LCY)"(Control 20)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Total Payed (LCY)"(Control 22)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Total Charged Job (LCY)"(Control 24)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Modified By"(Control 72)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Last Date Modified"(Control 70)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Examined By"(Control 1113400021)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Date Examined"(Control 1113400023)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Examined By 2"(Control 1113400035)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Date Examined 2"(Control 1113400037)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Account Reset"(Control 1113400017)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Examined By 3"(Control 1113400041)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Date Examined 3"(Control 1113400043)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Examined By 4"(Control 1113400047)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Date Examined 4"(Control 1113400049)".
 
@@ -447,20 +398,15 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
 
         //Unsupported feature: Property Modification (Name) on ""&Print"(Action 13)".
 
-
         //Unsupported feature: Property Modification (Name) on ""F&unction"(Action 1113400016)".
-
 
         //Unsupported feature: Property Modification (Name) on ""&Copy TE-Account"(Action 1113400015)".
 
         modify(Documents)
         {
-
             //Unsupported feature: Property Modification (Level) on "Documents(Action 1113400024)".
 
-
             //Unsupported feature: Property Modification (ActionType) on "Documents(Action 1113400024)".
-
 
             //Unsupported feature: Property Modification (Name) on "Documents(Action 1113400024)".
 
@@ -479,12 +425,9 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
         }
         modify("Manage Documents")
         {
-
             //Unsupported feature: Property Modification (Level) on ""Manage Documents"(Action 1113400026)".
 
-
             //Unsupported feature: Property Modification (ActionType) on ""Manage Documents"(Action 1113400026)".
-
 
             //Unsupported feature: Property Modification (Name) on ""Manage Documents"(Action 1113400026)".
 
@@ -493,40 +436,27 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
 
         //Unsupported feature: Property Modification (Name) on ""P&osting"(Action 1113400014)".
 
-
         //Unsupported feature: Property Modification (Name) on ""&Check and Correct"(Action 1113400011)".
-
 
         //Unsupported feature: Property Modification (Name) on ""&Test Report"(Action 1113400010)".
 
-
         //Unsupported feature: Property Modification (Name) on ""&Post Batch"(Action 1113400006)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Ac&count"(Action 1113400000)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""&Statistic"(Action 1113400003)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Co&mments"(Action 1113400007)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""&Dimensions"(Action 1113400004)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""&Splitting"(Action 1113400012)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""&Print"(Action 13)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""F&unction"(Action 1113400016)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""&Copy TE-Account"(Action 1113400015)".
-
-
 
         //Unsupported feature: Code Insertion on ""Manage Documents"(Action 1113400024)".
 
@@ -540,48 +470,34 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
 
         //Unsupported feature: Property Deletion (AccessByPermission) on ""Manage Documents"(Action 1113400026)".
 
-
         //Unsupported feature: Property Deletion (ApplicationArea) on ""Manage Documents"(Action 1113400026)".
-
 
         //Unsupported feature: Property Deletion (RunObject) on ""Manage Documents"(Action 1113400026)".
 
-
         //Unsupported feature: Property Deletion (RunPageLink) on ""Manage Documents"(Action 1113400026)".
-
 
         //Unsupported feature: Property Deletion (Promoted) on ""Manage Documents"(Action 1113400026)".
 
-
         //Unsupported feature: Property Deletion (PromotedIsBig) on ""Manage Documents"(Action 1113400026)".
-
 
         //Unsupported feature: Property Deletion (Image) on ""Manage Documents"(Action 1113400026)".
 
-
         //Unsupported feature: Property Deletion (PromotedCategory) on ""Manage Documents"(Action 1113400026)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""P&osting"(Action 1113400014)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""&Check and Correct"(Action 1113400011)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""&Test Report"(Action 1113400010)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on "PostAction(Action 1113400009)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on "PostAndPrintAction(Action 1113400008)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""&Post Batch"(Action 1113400006)".
 
         //moveafter("<Action86>"; "Manage Documents")
     }
-
 
     //Unsupported feature: Property Modification (Id) on "DocScanHook(Variable 1113400002)".
 
@@ -594,59 +510,49 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
     //Variable type has not been exported.
 
     var
-        Text010: Label 'Wollen Sie das Dokument überschreiben?';
-        Text012: Label 'Wollen Sie das Dokument löschen?';
-
-        ShortcutDimension1CodeVisible: Boolean;
-
-        ShortcutDimension2CodeVisible: Boolean;
-
-        PeriodStartDateVisible: Boolean;
-
-        PeriodFinalDateVisible: Boolean;
-
-        AccountDateVisible: Boolean;
-
-        CountryCodeVisible: Boolean;
-
-        CurrencyCodeVisible: Boolean;
-
-        ShortcutDimension1CodeEditable: Boolean;
-
-        ShortcutDimension2CodeEditable: Boolean;
-
-        PeriodStartDateEditable: Boolean;
-
-        PeriodFinalDateEditable: Boolean;
 
         AccountDateEditable: Boolean;
 
+        AccountDateVisible: Boolean;
+
         CountryCodeEditable: Boolean;
 
+        CountryCodeVisible: Boolean;
+
         CurrencyCodeEditable: Boolean;
-        ReasonCodeVisible: Boolean;
-        ReasonCodeEditable: Boolean;
-        ExpensesGroupVisible: Boolean;
-        ExpensesGroupEditable: Boolean;
-        ResourceVisible: Boolean;
-        ResourceEditable: Boolean;
-        TravelTypeVisible: Boolean;
-        TravelTypeEditable: Boolean;
+
+        CurrencyCodeVisible: Boolean;
         DocumentUnvisible: Boolean;
+        ExpensesGroupEditable: Boolean;
+        ExpensesGroupVisible: Boolean;
+
+        JobEditable: Boolean;
+        JobTaskEditable: Boolean;
+        JobTaskVisible: Boolean;
 
         JobVisible: Boolean;
 
-        JobEditable: Boolean;
-        JobTaskVisible: Boolean;
-        JobTaskEditable: Boolean;
-        _ECMGlobal_: Boolean;
-        //GeneralLib: Codeunit "ECM Management";
+        PeriodFinalDateEditable: Boolean;
 
-        FilePlanActive: Boolean;
+        PeriodFinalDateVisible: Boolean;
 
-        QueryActive: Boolean;
+        PeriodStartDateEditable: Boolean;
+
+        PeriodStartDateVisible: Boolean;
+        ReasonCodeEditable: Boolean;
+        ReasonCodeVisible: Boolean;
+        ResourceEditable: Boolean;
+        ResourceVisible: Boolean;
+
+        ShortcutDimension1CodeEditable: Boolean;
+        ShortcutDimension1CodeVisible: Boolean;
+
+        ShortcutDimension2CodeEditable: Boolean;
+
+        ShortcutDimension2CodeVisible: Boolean;
+        TravelTypeEditable: Boolean;
+        TravelTypeVisible: Boolean;
     //ECMBridge: Codeunit ECMBridge;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -671,7 +577,6 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
     //trigger OnNextRecord()
@@ -688,7 +593,6 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
     // Stop KVS001
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -731,22 +635,22 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
         lSetup: Record "CRK Setup";
         lPageManagement: Codeunit "CRK Page Management";
     begin
-        lSetup.Get;
+        lSetup.Get();
         DocumentUnvisible := lSetup."Scan Document Unvisible";
 
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Shortcut Dimension 1 Code"), ShortcutDimension1CodeVisible, ShortcutDimension1CodeEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Shortcut Dimension 2 Code"), ShortcutDimension2CodeVisible, ShortcutDimension2CodeEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Period Start Date"), PeriodStartDateVisible, PeriodStartDateEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Period Final Date"), PeriodFinalDateVisible, PeriodFinalDateEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Account Date"), AccountDateVisible, AccountDateEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Country Code"), CountryCodeVisible, CountryCodeEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Currency Code"), CurrencyCodeVisible, CurrencyCodeEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Job No./ Customer"), JobVisible, JobEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Job Task"), JobTaskVisible, JobTaskEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Reason Code"), ReasonCodeVisible, ReasonCodeEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Expenses Group"), ExpensesGroupVisible, ExpensesGroupEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Resource No."), ResourceVisible, ResourceEditable);
-        lPageManagement.SetFieldVisibilities(DATABASE::"CRK Account", Rec.FieldNo("Travel-Type"), TravelTypeVisible, TravelTypeEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Shortcut Dimension 1 Code"), ShortcutDimension1CodeVisible, ShortcutDimension1CodeEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Shortcut Dimension 2 Code"), ShortcutDimension2CodeVisible, ShortcutDimension2CodeEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Period Start Date"), PeriodStartDateVisible, PeriodStartDateEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Period Final Date"), PeriodFinalDateVisible, PeriodFinalDateEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Account Date"), AccountDateVisible, AccountDateEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Country Code"), CountryCodeVisible, CountryCodeEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Currency Code"), CurrencyCodeVisible, CurrencyCodeEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Job No./ Customer"), JobVisible, JobEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Job Task"), JobTaskVisible, JobTaskEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Reason Code"), ReasonCodeVisible, ReasonCodeEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Expenses Group"), ExpensesGroupVisible, ExpensesGroupEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Resource No."), ResourceVisible, ResourceEditable);
+        lPageManagement.SetFieldVisibilities(Database::"CRK Account", Rec.FieldNo("Travel-Type"), TravelTypeVisible, TravelTypeEditable);
 
         //in dieser Page soll der Schreibschutz ignoriert werden...
         ShortcutDimension1CodeEditable := true;
@@ -766,4 +670,3 @@ pageextension 50288 HISpageextension50288 extends "CRK Account"
 }
 
 #pragma implicitwith restore
-

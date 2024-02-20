@@ -1,7 +1,7 @@
 tableextension 50042 HIStableextension50042 extends "Res. Ledger Entry"
 {
     // #1..26
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50042 HIStableextension50042 extends "Res. Ledger Entry"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Res. Ledger Entry"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("Res. Ledger Entry"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50042 HIStableextension50042 extends "Res. Ledger Entry"
         }
     }
 }
-

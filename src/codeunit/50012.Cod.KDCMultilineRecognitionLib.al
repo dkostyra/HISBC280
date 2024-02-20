@@ -1,47 +1,28 @@
 codeunit 50012 "KDC Multiline Recognition Lib"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw                  MultiLine Recognition:
-    //                                      Object created
-    // 
-    // 
-    // Hint when importing this object into a customer database:
-    // This codeunit contains several subscriber to DocumentCapture Event Publishers, based on DC-Version 6.50.01. These Publishers may not exist in older DC Versions.
-    // So if you use a DC-Version < 6.50.01, please check if all subscriber of this codeunit are active.
-    // You may use the event subsriber list found via Tools\Debugger\"Event Subsribtions" to do so.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     local procedure __SUBSCRIBER__()
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 6085580, 'OnAfterValidateEvent', 'Required', true, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CDC Template Field", 'OnAfterValidateEvent', 'Required', true, false)]
     local procedure UpdateReferencingMultilineFieldsTemplateFieldOnAfterValidateRequired(var Rec: Record "CDC Template Field"; var xRec: Record "CDC Template Field"; CurrFieldNo: Integer)
     begin
         UpdateReferencingMultiLineFields(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 6085580, 'OnAfterValidateEvent', 'Search for Value', true, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CDC Template Field", 'OnAfterValidateEvent', 'Search for Value', true, false)]
     local procedure UpdateReferencingMultilineFieldsTemplateFieldOnAfterValidateSearchForValue(var Rec: Record "CDC Template Field"; var xRec: Record "CDC Template Field"; CurrFieldNo: Integer)
     begin
         UpdateReferencingMultiLineFields(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 6085580, 'OnAfterDeleteEvent', '', true, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CDC Template Field", 'OnAfterDeleteEvent', '', true, false)]
     local procedure UpdateReferencingMultilineFieldsTemplateFieldOnAfterDelete(var Rec: Record "CDC Template Field"; RunTrigger: Boolean)
     begin
         UpdateReferencingMultiLineFields(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6085576, 'OnAfterUpdateFieldValue', '', true, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Capture Management", 'OnAfterUpdateFieldValue', '', true, false)]
     local procedure UpdateMultiLineDataCaptureMgtOnAfterUpdateFieldValue(DocumentNo: Code[20]; PageNo: Integer; LineNo: Integer; var "Field": Record "CDC Template Field"; Word: Text[1024]; Manual: Boolean; UpdatedByUser: Boolean)
     begin
         UpdateMultilineDataAfterCapture(Field, DocumentNo, LineNo, Manual, UpdatedByUser);
@@ -55,7 +36,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
     var
         DocumentCaptureSetupLoc: Record "CDC Document Capture Setup";
     begin
-        DocumentCaptureSetupLoc.Get;
+        DocumentCaptureSetupLoc.Get();
 
         exit(DocumentCaptureSetupLoc."HISMulti-Line Recognition Mode" > DocumentCaptureSetupLoc."HISMulti-Line Recognition Mode"::" ");
     end;
@@ -68,7 +49,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
             exit;
         if not Rec."HISMultiline Field" then
             exit;
-        if not MultilineRecognitionIsActive then
+        if not MultilineRecognitionIsActive() then
             exit;
 
         Rec.TestField(Type, Rec.Type::Line);
@@ -94,7 +75,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
     begin
         if Rec.IsTemporary then
             exit;
-        if not MultilineRecognitionIsActive then
+        if not MultilineRecognitionIsActive() then
             exit;
         if Rec.Type <> Rec.Type::Line then
             exit;
@@ -103,12 +84,11 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         TemplateFieldLoc.SetRange(Type, Rec.Type::Line);
         TemplateFieldLoc.SetRange("HISMultiline Field", true);
         TemplateFieldLoc.SetRange("HISMultiline Reference Field", Rec.Code);
-        if TemplateFieldLoc.FINDSET(TRUE) then begin
+        if TemplateFieldLoc.FindSet(true) then
             repeat
                 MultilineRecognitionMgtLoc.AutoAssignReferenceFieldWithUnkownDocValue(TemplateFieldLoc, '');
                 TemplateFieldLoc.Modify(false);
-            until TemplateFieldLoc.Next = 0;
-        end;
+            until TemplateFieldLoc.Next() = 0;
     end;
 
     internal procedure UpdateOffsetByReferenceField(var TemplateFieldVar: Record "CDC Template Field")
@@ -126,8 +106,8 @@ codeunit 50012 "KDC Multiline Recognition Lib"
     internal procedure ShowVariableHeightWizardIfManuallyAssigned(var Rec: Record "CDC Template Field"; var xRec: Record "CDC Template Field"; CurrFieldNo: Integer)
     var
         DocValueLoc: Record "CDC Document Value";
-        C_NoDocValueExistsErrLoc: Label 'No Value has been captured for the template field %1. The definition of a multiline field can only be done if at least a single value has been captured on a document. ';
         MultilineRecognitionMgtLoc: Codeunit "KDC Multiline Recognition Mgt";
+        C_NoDocValueExistsErrLoc: Label 'No Value has been captured for the template field %1. The definition of a multiline field can only be done if at least a single value has been captured on a document. ';
     begin
         if Rec.IsTemporary then
             exit;
@@ -143,7 +123,7 @@ codeunit 50012 "KDC Multiline Recognition Lib"
         DocValueLoc.SetRange("Is Value", true);
         DocValueLoc.SetRange(Type, Rec.Type);
         DocValueLoc.SetRange(Code, Rec.Code);
-        if not DocValueLoc.FindLast then
+        if not DocValueLoc.FindLast() then
             Error(C_NoDocValueExistsErrLoc, Rec."Field Name");
 
         MultilineRecognitionMgtLoc.ShowMultiLineWizard(Rec, DocValueLoc, true);
@@ -159,13 +139,13 @@ codeunit 50012 "KDC Multiline Recognition Lib"
     begin
         if (ManualPar or (not UpdatedByUserPar)) then
             exit;
-        if not MultilineRecognitionIsActive then
+        if not MultilineRecognitionIsActive() then
             exit;
         if not DocumentValueLoc.Get(DocumentNoPar, true, TemplateFieldVar.Code, LineNoPar) then
             exit;
         if DocumentValueLoc.Type <> DocumentValueLoc.Type::Line then
             exit;
-        if (not DocumentValueLoc."Is Value") and (not TemplateFieldVar."HISMultilineHasSeparateCaption") then
+        if (not DocumentValueLoc."Is Value") and (not TemplateFieldVar.HISMultilineHasSeparateCaption) then
             exit;
 
         DocumentValueLoc.Find('=');
@@ -173,11 +153,9 @@ codeunit 50012 "KDC Multiline Recognition Lib"
             exit;
 
         //May this field be a multiline field?
-        if DocumentValueLoc."Is Value" then begin
-            if MultilineRecognitionMgtLoc.ComfortModeIsActive then begin
+        if DocumentValueLoc."Is Value" then
+            if MultilineRecognitionMgtLoc.ComfortModeIsActive() then
                 MultilineRecognitionMgtLoc.ComfortMultilineRecognition(DocumentValueLoc, TemplateFieldVar);
-            end;
-        end;
 
         //Is the field a multiline field? Then update it's reference field & offset
         if (TemplateFieldVar."HISMultiline Field") and (TemplateFieldVar."HISMultiline Reference Field" <> '') then begin
@@ -191,11 +169,10 @@ codeunit 50012 "KDC Multiline Recognition Lib"
             TemplateFieldLoc.SetRange(Type, TemplateFieldVar.Type::Line);
             TemplateFieldLoc.SetRange("HISMultiline Field", true);
             TemplateFieldLoc.SetRange("HISMultiline Reference Field", DocumentValueLoc.Code);
-            if TemplateFieldLoc.FINDSET(TRUE) then begin
+            if TemplateFieldLoc.FindSet(true) then
                 repeat
                     MultilineRecognitionMgtLoc.UpdateOffsetByReferenceField(TemplateFieldLoc, DocumentValueLoc."Document No.");
-                until TemplateFieldLoc.Next = 0;
-            end;
+                until TemplateFieldLoc.Next() = 0;
         end;
     end;
     // ToDo : Import Wizard For DCSetup
@@ -288,4 +265,3 @@ codeunit 50012 "KDC Multiline Recognition Lib"
     //     DownloadFromStream(InStreamLoc, C_MulitlineExampleLblLoc, '', C_PDFFilesLblLoc, TempFileNameLoc);
     // end;
 }
-

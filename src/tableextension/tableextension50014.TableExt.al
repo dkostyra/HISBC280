@@ -1,7 +1,7 @@
 tableextension 50014 HIStableextension50014 extends "Purchase Line"
 {
     // #1..302
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,7 +13,7 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
     //                         153          Extend Job No. Tablerelation,
     //                         195          New Field 90000 "Job No. Filter" Code20
     //                         682          New Field "Actual Quantity"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -33,16 +33,6 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
     // 011 HIS     2023-05-24  DAKO                 Keep Job Info when No. changes of Type G/L Acc
     fields
     {
-
-        //Unsupported feature: Property Modification (MinValue) on ""Line Discount %"(Field 27)".
-
-        modify("Unit Price (LCY)")
-        {
-            Description = 'KVS Editable No';
-
-            //Unsupported feature: Property Insertion (Editable) on ""Unit Price (LCY)"(Field 31)".
-
-        }
         // ToDo : Job Status enum
         // modify("Job No.")
         // {
@@ -55,12 +45,17 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
             Description = 'KVS Editable No';
 
             //Unsupported feature: Property Insertion (Editable) on ""Indirect Cost %"(Field 54)".
+        }
+        //Unsupported feature: Property Modification (MinValue) on ""Line Discount %"(Field 27)".
 
+        modify("Unit Price (LCY)")
+        {
+            Description = 'KVS Editable No';
+
+            //Unsupported feature: Property Insertion (Editable) on ""Unit Price (LCY)"(Field 31)".
         }
 
         //Unsupported feature: Property Modification (Data type) on ""Vendor Item No."(Field 70)".
-
-
 
         //Unsupported feature: Code Modification on ""No."(Field 6).OnValidate".
 
@@ -97,7 +92,6 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
         #72..208
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Requested Receipt Date"(Field 5790).OnValidate".
 
@@ -139,7 +133,6 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Planned Receipt Date"(Field 5794).OnValidate".
 
         //trigger OnValidate()
@@ -172,7 +165,6 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
         #6..31
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Budget Line No."(Field 5025864).OnValidate".
 
@@ -216,45 +208,44 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
 
             trigger OnValidate()
             var
-                Text039: label 'cannot be more than %1.';
+                Text039: Label 'cannot be more than %1.';
             begin
                 // START KVS001.stw
-                if "HISActual Quantity" > xRec."HISActual Quantity" then begin
+                if "HISActual Quantity" > xRec."HISActual Quantity" then
                     Error('%1 ' + StrSubstNo(Text039, xRec."HISActual Quantity"), FieldCaption("HISActual Quantity"));
-                end;
                 // STOP KVS001.stw
             end;
         }
         field(50001; "HISOrder Line Relationship"; Integer)
         {
-            CalcFormula = Count("CDC Purchase Line Relationship" WHERE("Related Document Type" = FIELD("Document Type"),
-                                                                        "Related Document No." = FIELD("Document No."),
-                                                                        "Related Line No." = FIELD("Line No.")));
+            CalcFormula = count("CDC Purchase Line Relationship" where("Related Document Type" = field("Document Type"),
+                                                                        "Related Document No." = field("Document No."),
+                                                                        "Related Line No." = field("Line No.")));
             Caption = 'Related Document Lines';
             Description = 'HIS012.DAKO';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = "CDC Purchase Line Relationship" WHERE("Related Document Type" = FIELD("Document Type"),
-                                                                    "Related Document No." = FIELD("Document No."),
-                                                                    "Related Line No." = FIELD("Line No."));
+            TableRelation = "CDC Purchase Line Relationship" where("Related Document Type" = field("Document Type"),
+                                                                    "Related Document No." = field("Document No."),
+                                                                    "Related Line No." = field("Line No."));
         }
         field(50002; "HISInvoice Line Relationship"; Integer)
         {
-            CalcFormula = Count("CDC Purchase Line Relationship" WHERE("Document Type" = FIELD("Document Type"),
-                                                                        "Document No." = FIELD("Document No."),
-                                                                        "Document Line No." = FIELD("Line No.")));
+            CalcFormula = count("CDC Purchase Line Relationship" where("Document Type" = field("Document Type"),
+                                                                        "Document No." = field("Document No."),
+                                                                        "Document Line No." = field("Line No.")));
             Caption = 'Related Document Lines';
             Description = 'HIS012.DAKO';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = "CDC Purchase Line Relationship" WHERE("Document Type" = FIELD("Document Type"),
-                                                                    "Document No." = FIELD("Document No."),
-                                                                    "Document Line No." = FIELD("Line No."));
+            TableRelation = "CDC Purchase Line Relationship" where("Document Type" = field("Document Type"),
+                                                                    "Document No." = field("Document No."),
+                                                                    "Document Line No." = field("Line No."));
         }
         field(50005; "HISPurch. Account"; Code[20])
         {
-            CalcFormula = Lookup("General Posting Setup"."Purch. Account" WHERE("Gen. Bus. Posting Group" = FIELD("Gen. Bus. Posting Group"),
-                                                                                 "Gen. Prod. Posting Group" = FIELD("Gen. Prod. Posting Group")));
+            CalcFormula = lookup("General Posting Setup"."Purch. Account" where("Gen. Bus. Posting Group" = field("Gen. Bus. Posting Group"),
+                                                                                 "Gen. Prod. Posting Group" = field("Gen. Prod. Posting Group")));
             Caption = 'Purch. Account';
             Description = 'HIS226.DAKO';
             Editable = false;
@@ -276,7 +267,7 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
             begin
                 if "HISNo. 2" <> '' then begin
                     rItem.SetRange("No. 2", "HISNo. 2");
-                    if rItem.FindFirst then
+                    if rItem.FindFirst() then
                         Validate("No.", rItem."No.");
                 end;
             end;
@@ -284,16 +275,16 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
         field(50020; "HISGuarantee Statement No."; Code[20])
         {
             Caption = 'Guarantee Statement No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS317.DAKO';
-            TableRelation = "HISGuarantee Statement"."No." WHERE(Type = CONST(Vendor),
-                                                               "Cust. Vend. No." = FIELD("Buy-from Vendor No."),
-                                                               "Job No." = FIELD("Job No."),
-                                                               "Order No." = FIELD("Document No."));
+            TableRelation = "HISGuarantee Statement"."No." where(Type = const(Vendor),
+                                                               "Cust. Vend. No." = field("Buy-from Vendor No."),
+                                                               "Job No." = field("Job No."),
+                                                               "Order No." = field("Document No."));
         }
         field(50021; "HISGuarantee Statement Status"; Option)
         {
-            CalcFormula = Lookup("HISGuarantee Statement".Status WHERE("No." = FIELD("HISGuarantee Statement No.")));
+            CalcFormula = lookup("HISGuarantee Statement".Status where("No." = field("HISGuarantee Statement No.")));
             Caption = 'Guarantee Statement Status';
             Description = 'HIS317.DAKO';
             Editable = false;
@@ -313,7 +304,7 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
         }
         field(50031; "HISCauser of Demand Name"; Text[80])
         {
-            CalcFormula = Lookup(User."Full Name" WHERE("User Name" = FIELD("HISCauser of Demand")));
+            CalcFormula = lookup(User."Full Name" where("User Name" = field("HISCauser of Demand")));
             Caption = 'Causer of Demand Name';
             Description = 'HIS259.DAKO';
             Editable = false;
@@ -328,8 +319,8 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
 
             trigger OnLookup()
             var
-                rJob: Record Job;
                 rCustRef: Record "HISCustomer Reference";
+                rJob: Record Job;
                 fCustRef: Page "HISCustomer References";
             begin
                 // HIS126.DAKO++
@@ -340,7 +331,7 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
                 rCustRef.SetRange(Treated, false);
                 fCustRef.LookupMode(true);
                 fCustRef.SetTableView(rCustRef);
-                if fCustRef.RunModal = ACTION::LookupOK then begin
+                if fCustRef.RunModal() = Action::LookupOK then begin
                     fCustRef.GetRecord(rCustRef);
                     "HISCustomer Reference" := rCustRef."Customer Reference No.";
                 end;
@@ -370,14 +361,13 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Purchase Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("Purchase Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
             FieldClass = FlowField;
         }
     }
-
 
     //Unsupported feature: Code Modification on "UpdateUnitCost(PROCEDURE 5)".
 
@@ -406,7 +396,6 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "UpdateUOMQtyPerStockQty(PROCEDURE 9)".
 
     //procedure UpdateUOMQtyPerStockQty();
@@ -434,7 +423,6 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "ValidateShortcutDimCode(PROCEDURE 29)".
 
     //procedure ValidateShortcutDimCode();
@@ -456,7 +444,6 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
     // HIS.DAKO--
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "TestStatusOpen(PROCEDURE 37)".
 
@@ -494,8 +481,6 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
     //end;
 
     //Unsupported feature: Variable Insertion (Variable: PurchInvLedEntry) (VariableCollection) on "ShowPurchInvLederEntries(PROCEDURE 5025850)".
-
-
 
     //Unsupported feature: Code Modification on "ShowPurchInvLederEntries(PROCEDURE 5025850)".
 
@@ -549,7 +534,6 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "SetGetTempJobJnlLine(PROCEDURE 5025855)".
 
     //procedure SetGetTempJobJnlLine();
@@ -574,4 +558,3 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
     */
     //end;
 }
-

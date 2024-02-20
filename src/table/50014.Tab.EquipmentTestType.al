@@ -1,8 +1,9 @@
 table 50014 "HISEquipment Test Type"
 {
     Caption = 'Test Type';
-    DrillDownPageID = "HISEquipment Test Types";
-    LookupPageID = "HISEquipment Test Types";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISEquipment Test Types";
+    LookupPageId = "HISEquipment Test Types";
 
     fields
     {
@@ -33,7 +34,7 @@ table 50014 "HISEquipment Test Type"
         field(21; "Substitute Test Type"; Code[10])
         {
             Caption = 'Substitute Test Type Code';
-            TableRelation = "HISEquipment Test Type".Code WHERE(Blocked = CONST(false));
+            TableRelation = "HISEquipment Test Type".Code where(Blocked = const(false));
         }
         field(22; Blocked; Boolean)
         {
@@ -50,9 +51,9 @@ table 50014 "HISEquipment Test Type"
                 if "Document Test" then begin
                     irTestType.SetRange("Document Test", true);
                     irTestType.SetFilter(Code, '<>%1', Code);
-                    if irTestType.FindFirst then begin
+                    if irTestType.FindFirst() then begin
                         irTestType."Document Test" := false;
-                        irTestType.Modify;
+                        irTestType.Modify();
                     end;
                 end;
             end;
@@ -64,15 +65,14 @@ table 50014 "HISEquipment Test Type"
         field(61; "Test Responsibility"; Code[20])
         {
             Caption = 'Test Responsibility';
-            TableRelation = IF ("Internal Test" = CONST(false)) Vendor."No."
-            ELSE
-            IF ("Internal Test" = CONST(true)) Resource."No.";
+            TableRelation = if ("Internal Test" = const(false)) Vendor."No."
+            else
+            if ("Internal Test" = const(true)) Resource."No.";
         }
         //field(70; Type; Option)
-        field(70; Type; enum HISEquipmentTypes)
+        field(70; Type; Enum HISEquipmentTypes)
         {
             Caption = 'Type';
-            DataClassification = CustomerContent;
             // OptionCaption = ' ,Equipment,Resource,Dimension,Document,License,Occupational safety';
             // OptionMembers = " ",Equipment,Resource,Dimension,Document,License,"Occupational safety";
         }
@@ -85,9 +85,4 @@ table 50014 "HISEquipment Test Type"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

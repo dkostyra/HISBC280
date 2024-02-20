@@ -13,8 +13,8 @@
 //     //                         552          Add FilePlan
 //     //                         613          New Field: "Purchase Order Type"
 //     //                         991          Refresh fileplan after change "Buy-from Vendor No."
-//     // 
-//     // 
+//     //
+//     //
 //     // ---------------------------------------------------------------
 //     // KUMAVISION
 //     // (ECMModule)
@@ -24,7 +24,7 @@
 //     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
 //     // 002 2023-10-13  stw     HOER99-1763  Add some Advance Fields and "Get Entry"Function
 //     // 003 2023-10-19  stw     HOER99-1763  Open Posted Page based on (adv.) Doc Type
-//     // 
+//     //
 //     // ---------------------------------------------------------------
 //     // HÖRMANN INFORMATIONSSYSTEME GmbH
 //     // ---------------------------------------------------------------
@@ -43,7 +43,6 @@
 //             Visible = true;
 //             Description = 'KVS Visible TRUE';
 //         }
-
 
 //         //Unsupported feature: Code Modification on ""Buy-from Vendor No."(Control 22).OnValidate".
 
@@ -149,7 +148,6 @@
 //         ToDoGrpEnabled: Boolean;
 //         LastEntryNoBuffer: Integer;
 
-
 //     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
 //     //trigger OnAfterGetRecord()
@@ -180,7 +178,6 @@
 //     */
 //     //end;
 
-
 //     //Unsupported feature: Code Insertion on "OnNextRecord".
 
 //     //trigger OnNextRecord()
@@ -198,7 +195,6 @@
 //     */
 //     //end;
 
-
 //     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
 //     //trigger (Variable: _ECMLoc_)()
@@ -207,7 +203,6 @@
 //     /*
 //     */
 //     //end;
-
 
 //     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -240,7 +235,6 @@
 //     */
 //     //end;
 
-
 //     //Unsupported feature: Code Modification on "Post(PROCEDURE 4)".
 
 //     //procedure Post();
@@ -272,7 +266,6 @@
 //     #20..22
 //     */
 //     //end;
-
 
 //     //Unsupported feature: Code Modification on "ShowPostedConfirmationMessage(PROCEDURE 13)".
 
@@ -353,4 +346,3 @@
 //         // STOP KVS003.stw
 //     end;
 // }
-

@@ -96,7 +96,7 @@ page 50095 "HISSales Order with Image"
     // 041 2017-11-14  dm   123          Extraction of KFW from TRD
     //                                   - Trade Price adjustments adopted
     // 042 2018-01-10  dm   256          Minimum Profit transfer
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION ZPE
     // ---------------------------------------------------------------
@@ -110,7 +110,7 @@ page 50095 "HISSales Order with Image"
     // 006 2018-10-04  stw       Small Bugfixes (Variables Resorted, Missing Properties from Standard added)
     // 007 2018-12-10  gte 0513  Delete Sanction Checks no longer needed
     // 008 2019-09-24  tme 0668  Delete unused Variable SanctionCheckOKLoc
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // Module : KUMAVISION Advance (AZ)
@@ -124,16 +124,16 @@ page 50095 "HISSales Order with Image"
     // 01  03.04.03    mf                Under Button 'Order' 'Advance Plan' inserted
     // 02  18.07.07    mz                Under button 'order' 'Adv. Cust. Ledger Entries'
     // 03  14.08.07    mz                Under button 'Order' 'Adv. Statistic'
-    // 
+    //
     // -----------------------------------------------------
     // (c) gbedv, OPplus, All rights reserved
-    // 
+    //
     // No.  Date       changed
     // -----------------------------------------------------
     // OPP  01.11.16   OPplus Modules
     //                 - New Action added
     // -----------------------------------------------------
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION project
     // ---------------------------------------------------------------
@@ -143,7 +143,7 @@ page 50095 "HISSales Order with Image"
     //                           - "Release for Inv."
     //                           - "Rec. released for Inv."
     // 002 2019-10-07  mr  2264  missing Application Area
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -151,7 +151,7 @@ page 50095 "HISSales Order with Image"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------

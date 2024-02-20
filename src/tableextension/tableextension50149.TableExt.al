@@ -1,7 +1,7 @@
 tableextension 50149 HIStableextension50149 extends "KVSPSAJob Document Line"
 {
     // #1..38
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,8 +12,6 @@ tableextension 50149 HIStableextension50149 extends "KVSPSAJob Document Line"
     //                         1049         Insert new field 50003 "Total Gross Weight" (Decimal)
     fields
     {
-
-
         //Unsupported feature: Code Modification on ""No."(Field 8).OnValidate".
 
         //trigger "(Field 8)()
@@ -49,7 +47,6 @@ tableextension 50149 HIStableextension50149 extends "KVSPSAJob Document Line"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on "Quantity(Field 10).OnValidate".
 
         //trigger OnValidate()
@@ -81,7 +78,6 @@ tableextension 50149 HIStableextension50149 extends "KVSPSAJob Document Line"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Unit Cost (LCY)"(Field 13).OnValidate".
 
         //trigger OnValidate()
@@ -108,7 +104,6 @@ tableextension 50149 HIStableextension50149 extends "KVSPSAJob Document Line"
         // STOP KVS001.stw
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Unit of Measure Code"(Field 18).OnValidate".
 
@@ -159,7 +154,7 @@ tableextension 50149 HIStableextension50149 extends "KVSPSAJob Document Line"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAJob Document Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAJob Document Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -167,4 +162,3 @@ tableextension 50149 HIStableextension50149 extends "KVSPSAJob Document Line"
         }
     }
 }
-

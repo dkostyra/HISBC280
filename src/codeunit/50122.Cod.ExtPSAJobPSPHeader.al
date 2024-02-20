@@ -1,11 +1,6 @@
 codeunit 50122 "HISExt. PSA Job PSP-Header"
 {
-
-    trigger OnRun()
-    begin
-    end;
-
-    [EventSubscriber(ObjectType::Table, 5026266, 'OnAfterValidateEvent', 'Blocked', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPHeader, 'OnAfterValidateEvent', 'Blocked', false, false)]
     local procedure CheckUserPermissionOnAfterValidateBlocked(var Rec: Record KVSPSAJobPSPHeader; var xRec: Record KVSPSAJobPSPHeader; CurrFieldNo: Integer)
     var
         JobLoc: Record Job;
@@ -17,4 +12,3 @@ codeunit 50122 "HISExt. PSA Job PSP-Header"
         end;
     end;
 }
-

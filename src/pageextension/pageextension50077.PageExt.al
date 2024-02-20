@@ -12,10 +12,9 @@ pageextension 50077 HISpageextension50077 extends "Gen. Product Posting Groups"
         {
             field("HISUse Indirect Cost %"; Rec."HISUse Indirect Cost %")
             {
-                Description = 'KVS New';
                 ApplicationArea = All;
+                Description = 'KVS New';
             }
         }
     }
 }
-

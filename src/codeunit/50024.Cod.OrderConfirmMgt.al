@@ -6,27 +6,23 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     // No. Date        Dev  ToDo         Description
     // ---------------------------------------------------------------
     // 000 2022-02-16  PSC   HOER46-5    Object created
-    // 
+    //
     // HINT: Codeunit is SingleInstanceStorage!
 
     SingleInstance = true;
 
-    trigger OnRun()
-    begin
-    end;
-
     var
-        LastDocNo: Code[20];
-        LastDocIsOrderConfirmation: Boolean;
-        ManualPurchDocMatchLineNo: Integer;
         PurchLineForManuallMatch: Record "Purchase Line";
         IsAutoMatchForOrderConfirmation: Boolean;
+        LastDocIsOrderConfirmation: Boolean;
+        LastDocNo: Code[20];
+        ManualPurchDocMatchLineNo: Integer;
 
     local procedure ___Subscriber___()
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 6085700, 'OnBeforeInsertEvent', '', true, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CDC Purch. Doc. Match", 'OnBeforeInsertEvent', '', true, false)]
     local procedure CheckAndUpdatePurchDocMatchForOrderConfirmationPurchDocMatchOnInsert(var Rec: Record "CDC Purch. Doc. Match"; RunTrigger: Boolean)
     var
         DocumentLoc: Record "CDC Document";
@@ -44,9 +40,8 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
             Rec.TestField("Purch. Doc. Type", Rec."Purch. Doc. Type"::Order); // Enforce error
 
         // Update Document Type
-        if IsOrderConfirmationLoc then begin
+        if IsOrderConfirmationLoc then
             Rec."HISDocument Type" := Rec."HISDocument Type"::"Order Confirmation";
-        end;
 
         // Update Line No. for manual matches
         if ManualPurchDocMatchLineNo = 0 then
@@ -64,10 +59,10 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
             Rec.Quantity := PurchDocMgtLoc.GetLineQuantity(DocumentLoc, ManualPurchDocMatchLineNo);
         end;
 
-        ClearManualMatchVariables;
+        ClearManualMatchVariables();
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6085709, 'OnAfterSetPurchLineFilters', '', true, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", 'OnAfterSetPurchLineFilters', '', true, false)]
     local procedure AllowMatchForReceivedPurchLinesPurchDocMgtOnAfterSetPurchLineFilters(Document: Record "CDC Document"; var PurchLine: Record "Purchase Line"; PurchDocType: Option Receipt,"Return Shipment","Order","Return Order")
     begin
         IsAutoMatchForOrderConfirmation := false;
@@ -75,7 +70,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
             exit;
 
         PurchLine.SetRange("Outstanding Quantity");
-        ClearManualMatchVariables;
+        ClearManualMatchVariables();
         IsAutoMatchForOrderConfirmation := true;
     end;
     // ToDo : Missing Event
@@ -169,23 +164,21 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     //     ShowPOFullyReceivedAndInvoiMsg := false;
     // end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6085709, 'OnCalculateMatchedQtyOnAfterSetFilter', '', true, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", 'OnCalculateMatchedQtyOnAfterSetFilter', '', true, false)]
     local procedure AddDocumentTypeFilterPurchDocManagementOnCalculateMatchedQtyOnAfterSetFilter(DCDocumentNo: Code[20]; MatchedToDocType: Option Receipt,"Return Shipment","Order","Return Order"; MatchedToDocNo: Code[20]; MatchedToLineNo: Integer; ForDCDocOnly: Boolean; var PurchDocMatch: Record "CDC Purch. Doc. Match")
     begin
         if DCDocumentNo <> '' then begin
-            if IsDocumentOrderConfirmation(DCDocumentNo) then begin
-                PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::"Order Confirmation");
-            end else begin
+            if IsDocumentOrderConfirmation(DCDocumentNo) then
+                PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::"Order Confirmation")
+            else
                 PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::Default);
-            end;
             exit;
         end;
 
-        if IsAutoMatchForOrderConfirmation then begin
-            PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::"Order Confirmation");
-        end else begin
+        if IsAutoMatchForOrderConfirmation then
+            PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::"Order Confirmation")
+        else
             PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::Default);
-        end;
     end;
     // ToDo : Missing Event Parameter
     // [EventSubscriber(ObjectType::Codeunit, 6085705, 'OnBeforeValidateAmtAccounts', '', true, false)]
@@ -198,7 +191,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     //     IsHandled := true;
     // end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6085709, 'OnAfterAutoMatch', '', true, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", 'OnAfterAutoMatch', '', true, false)]
     local procedure UpdateSingleInstanceVariablesPurchDocManagementOnAfterAutoMatch(var Document: Record "CDC Document")
     begin
         IsAutoMatchForOrderConfirmation := false;
@@ -217,7 +210,6 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     local procedure IsDocumentOrderConfirmation(DocNoPar: Code[20]): Boolean
     var
         DocumentLoc: Record "CDC Document";
-        DCDocumentCategoryLoc: Record "CDC Document Category";
     begin
         if DocNoPar = LastDocNo then
             exit(LastDocIsOrderConfirmation);
@@ -247,11 +239,6 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     end;
 
     local procedure SelectLineNoForManualOrderMatch(var Document: Record "CDC Document"; PurchLine: Record "Purchase Line")
-    var
-        TempDocumentLineLoc: Record "CDC Temp. Document Line" temporary;
-        PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
-        SelectDocCaptLineLoc: Page "HISSelect Doc. Capt. Line";
-        MatchingLineNoLoc: Integer;
     begin
 
         // ToDo : Order Conf Management SelectLineNoForManualOrderMatch
@@ -327,7 +314,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
         PurchDocMatchLoc.SetRange("Document No.", DocumentNoPar);
         DocLineNoVar := 0;
 
-        if not TempDocumentLineVar.FINDSET(FALSE) then
+        if not TempDocumentLineVar.FindSet(false) then
             exit(false);
 
         repeat
@@ -338,29 +325,29 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
 
                 DocLineNoVar := TempDocumentLineVar."Line No.";
             end;
-        until TempDocumentLineVar.Next = 0;
+        until TempDocumentLineVar.Next() = 0;
 
         exit(DocLineNoVar <> 0);
     end;
 
     internal procedure GetOrderNoFilter(var DocumentVar: Record "CDC Document"; var IsValidVar: Boolean; AddErrorAsCommentPar: Boolean) Result: Text
     var
-        PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
         DocumentCommentLoc: Record "CDC Document Comment";
+        PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
         TemplateFieldLoc: Record "CDC Template Field";
         PurchDocMgtLoc: Codeunit "CDC Purch. Doc. - Management";
         NoOrderCouldBeenFoundErrLoc: Label 'Neither could a Order No. be captured from the OC nor could a fitting Order No. be identified through Order Match.';
     begin
         // By order match
         PurchDocMatchLoc.SetRange("Document No.", DocumentVar."No.");
-        if PurchDocMatchLoc.FINDSET(FALSE) then begin
+        if PurchDocMatchLoc.FindSet(false) then begin
             repeat
                 if StrPos(Result, PurchDocMatchLoc."Purch. Doc. No.") = 0 then begin
                     if Result <> '' then
                         Result += '|';
                     Result += PurchDocMatchLoc."Purch. Doc. No.";
                 end;
-            until PurchDocMatchLoc.Next = 0;
+            until PurchDocMatchLoc.Next() = 0;
 
             exit(Result);
         end;
@@ -375,9 +362,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
             DocumentCommentLoc.Add(DocumentVar, TemplateFieldLoc, 0, DocumentCommentLoc.Area::Validation, DocumentCommentLoc."Comment Type"::Error, NoOrderCouldBeenFoundErrLoc);
             IsValidVar := false;
             exit('');
-        end else begin
+        end else
             Error(NoOrderCouldBeenFoundErrLoc);
-        end;
     end;
 }
-

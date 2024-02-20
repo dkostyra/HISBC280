@@ -1,6 +1,5 @@
 tableextension 50291 HIStableextension50291 extends "CRK Cue"
 {
-
     //Unsupported feature: Code Modification on "CountTEAccount(PROCEDURE 1113400002)".
 
     //procedure CountTEAccount();
@@ -34,7 +33,6 @@ tableextension 50291 HIStableextension50291 extends "CRK Cue"
     #8..21
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "CountTEAccountFinishEntry(PROCEDURE 1113400003)".
 
@@ -70,7 +68,6 @@ tableextension 50291 HIStableextension50291 extends "CRK Cue"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "CountTEAccountPosted(PROCEDURE 1113400005)".
 
     //procedure CountTEAccountPosted();
@@ -105,4 +102,3 @@ tableextension 50291 HIStableextension50291 extends "CRK Cue"
     */
     //end;
 }
-

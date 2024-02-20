@@ -1,12 +1,13 @@
 #pragma implicitwith disable
 page 50115 "HIS Fields"
 {
+    ApplicationArea = All;
+    Caption = 'HIS Fields';
     PageType = List;
     SourceTable = "Field";
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -30,11 +31,6 @@ page 50115 "HIS Fields"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

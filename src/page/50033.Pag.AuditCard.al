@@ -1,5 +1,6 @@
 page 50033 "HISAudit Card"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -7,7 +8,7 @@ page 50033 "HISAudit Card"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -21,7 +22,7 @@ page 50033 "HISAudit Card"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -36,29 +37,29 @@ page 50033 "HISAudit Card"
                 field("Job Description"; Rec."Job Description") { }
                 field("Document Type"; Rec."Document Type") { }
                 field("Document No."; Rec."Document No.") { }
-                field(GetPostedDocNo; Rec.GetPostedDocNo)
+                field(GetPostedDocNo; Rec.GetPostedDocNo())
                 {
                     Caption = 'Posted Invoice No.';
 
                     trigger OnAssistEdit()
                     var
-                        DocNo: Code[20];
-                        pSalesInv: Page "Posted Sales Invoice";
-                        pPurchInv: Page "Posted Purchase Invoice";
                         rPurchInvHeader: Record "Purch. Inv. Header";
                         rSalesInvHeader: Record "Sales Invoice Header";
+                        pPurchInv: Page "Posted Purchase Invoice";
+                        pSalesInv: Page "Posted Sales Invoice";
+                        DocNo: Code[20];
                     begin
-                        DocNo := Rec.GetPostedDocNo;
+                        DocNo := Rec.GetPostedDocNo();
                         if Rec."Document Type" in [Rec."Document Type"::"Posted Purch. Invoice", Rec."Document Type"::"Purchase Invoice", Rec."Document Type"::"Purchase Rcpt."] then begin
                             rPurchInvHeader.Get(DocNo);
-                            rPurchInvHeader.SetRecFilter;
+                            rPurchInvHeader.SetRecFilter();
                             pPurchInv.SetTableView(rPurchInvHeader);
-                            pPurchInv.RunModal;
+                            pPurchInv.RunModal();
                         end else begin
                             rSalesInvHeader.Get(DocNo);
-                            rSalesInvHeader.SetRecFilter;
+                            rSalesInvHeader.SetRecFilter();
                             pSalesInv.SetTableView(rSalesInvHeader);
-                            pSalesInv.RunModal;
+                            pSalesInv.RunModal();
                         end;
                     end;
                 }
@@ -72,7 +73,7 @@ page 50033 "HISAudit Card"
             }
             part(AuditSubpage; "HISAudit Subpage")
             {
-                SubPageLink = "Audit No." = FIELD("No.");
+                SubPageLink = "Audit No." = field("No.");
             }
             group(Control50032)
             {
@@ -128,7 +129,7 @@ page 50033 "HISAudit Card"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Excel Export/Import")
             {
@@ -145,13 +146,13 @@ page 50033 "HISAudit Card"
                 begin
                     // HIS114.DAKO++
                     Rec.FilterGroup(0);
-                    irExcelMapHeader.SetRange("Page ID", PAGE::"HISAudit Card");
+                    irExcelMapHeader.SetRange("Page ID", Page::"HISAudit Card");
                     irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
                     Rec.FilterGroup(2);
-                    if not irExcelMapHeader.FindFirst then
-                        Error(TextErrExcelMap, CurrPage.ObjectId);
+                    if not irExcelMapHeader.FindFirst() then
+                        Error(TextErrExcelMap, CurrPage.ObjectId());
                     iExcelMapList.SetTableView(irExcelMapHeader);
-                    iExcelMapList.RunModal;
+                    iExcelMapList.RunModal();
                     // HIS114.DAKO--
                 end;
             }
@@ -188,9 +189,9 @@ page 50033 "HISAudit Card"
                 Promoted = true;
                 PromotedCategory = "Report";
                 PromotedIsBig = true;
-                RunObject = Page "HISAudit List";
+                RunObject = page "HISAudit List";
                 RunPageOnRec = true;
-                RunPageView = SORTING("Audit Type Code", "Audit Type", "Audit Reference");
+                RunPageView = sorting("Audit Type Code", "Audit Type", "Audit Reference");
             }
             action("Change Relenance")
             {
@@ -200,7 +201,7 @@ page 50033 "HISAudit Card"
                 begin
                     if Confirm(TxtChangeRelevance, true, not Rec."Relevant to Assessment") then begin
                         Rec."Relevant to Assessment" := not Rec."Relevant to Assessment";
-                        Rec.Modify;
+                        Rec.Modify();
                     end;
                 end;
             }
@@ -220,7 +221,7 @@ page 50033 "HISAudit Card"
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
         Rec."User ID" := UserId;
-        Rec.Date := WorkDate;
+        Rec.Date := WorkDate();
     end;
 
     // trigger OnNextRecord(Steps: Integer): Integer
@@ -252,18 +253,14 @@ page 50033 "HISAudit Card"
     begin
         if AuditHeader.Get(Rec."No.") then
             if Rec.Status = Rec.Status::Open then
-                if not Confirm(TextConfirmRelease, true) then begin
+                if not Confirm(TextConfirmRelease, true) then
                     exit(false);
-                end;
     end;
 
     var
-        TextErrExcelMap: Label 'No Released Excel Mapping for Page %1 found.';
         TextConfirmRelease: Label 'Do you want to close this Audit with Status open?';
-        FilePlanActive: Boolean;
-        QueryActive: Boolean;
+        TextErrExcelMap: Label 'No Released Excel Mapping for Page %1 found.';
         TxtChangeRelevance: Label 'Do you realy want to change the Field Relevant to Assesment to %1?';
-        IsBool: Boolean;
 
     local procedure IsOnlyBoolean(): Boolean
     var
@@ -271,10 +268,9 @@ page 50033 "HISAudit Card"
     begin
         AuditCode.SetRange("Audit Type", Rec."Audit Type Code");
         AuditCode.SetRange("YesNo Question", false);
-        if AuditCode.FindFirst then
+        if AuditCode.FindFirst() then
             exit(false)
         else
             exit(true);
     end;
 }
-

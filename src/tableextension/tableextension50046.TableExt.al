@@ -2,7 +2,6 @@ tableextension 50046 HIStableextension50046 extends "VAT Registration Log"
 {
     // HIS.DAKO: LogDetail IF THEN ELSE Logic changed
 
-
     //Unsupported feature: Code Modification on "LogDetail(PROCEDURE 8)".
 
     //procedure LogDetail();
@@ -47,4 +46,3 @@ tableextension 50046 HIStableextension50046 extends "VAT Registration Log"
     */
     //end;
 }
-

@@ -9,7 +9,7 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
     // 001 2021-11-26  stw     Tel          Show Name/Description
     //                                      Add Description 2
     //                         940          Insert new Page Action "CSVImport"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -19,8 +19,6 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
     //                                              New Action HISCodeunit BOM-Explode Job Journal
     layout
     {
-
-
         //Unsupported feature: Code Insertion on ""No."(Control 10)".
 
         //trigger OnAssistEdit()
@@ -48,19 +46,19 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
         //end;
         addafter("No.")
         {
-            field(HISGetObjectName; Rec.GetObjectName)
+            field(HISGetObjectName; Rec.GetObjectName())
             {
+                ApplicationArea = All;
                 Caption = 'Name/Description';
                 Description = 'KVS New';
-                ApplicationArea = All;
             }
         }
         addafter(Description)
         {
             field("HISDescription 2"; Rec."Description 2")
             {
-                Description = 'KVS NEw';
                 ApplicationArea = All;
+                Description = 'KVS NEw';
             }
         }
     }
@@ -70,21 +68,21 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
         {
             action("HISCodeunit BOM-Explode Job Journal")
             {
+                ApplicationArea = All;
                 Caption = 'E&xplode BOM';
                 Image = ExplodeBOM;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Codeunit "HISBOM-Explode Job Journal";
-                ApplicationArea = All;
+                RunObject = codeunit "HISBOM-Explode Job Journal";
             }
         }
         addafter(SuggestLinesFromTimeSheets)
         {
             action(HISCSVImport)
             {
+                ApplicationArea = All;
                 Caption = 'CSV Import';
                 Image = Import;
-                ApplicationArea = All;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Process;
 
@@ -94,16 +92,12 @@ pageextension 50069 HISpageextension50069 extends "Job Journal"
                 begin
                     // START KVS001.stw
                     OPPCSVPortLoc.SetRange("Table Caption", Rec.TableCaption);
-                    PAGE.Run(PAGE::"OPP CSV Port List", OPPCSVPortLoc);
+                    Page.Run(Page::"OPP CSV Port List", OPPCSVPortLoc);
                     // STOP KVS001.stw
                 end;
             }
         }
     }
-
-    var
-        C_HIS_NoInventoryMsg: Label 'Location %1 has no inventory.';
 }
 
 #pragma implicitwith restore
-

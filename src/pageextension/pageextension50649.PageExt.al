@@ -15,10 +15,12 @@ pageextension 50649 HISpageextension50649 extends "CDC Purchase Cr. Memo Archive
         {
             field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -26,4 +28,3 @@ pageextension 50649 HISpageextension50649 extends "CDC Purchase Cr. Memo Archive
 }
 
 #pragma implicitwith restore
-

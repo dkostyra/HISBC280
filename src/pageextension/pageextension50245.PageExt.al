@@ -1,7 +1,7 @@
 pageextension 50245 HISpageextension50245 extends "KVSPSATime Statistics"
 {
     // #1..15
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -9,7 +9,7 @@ pageextension 50245 HISpageextension50245 extends "KVSPSATime Statistics"
     // ---------------------------------------------------------------
     // 001 2021-11-25  stw     79           Show Planned Value / Month
     //                         1087         Document Customer Changes
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -22,6 +22,7 @@ pageextension 50245 HISpageextension50245 extends "KVSPSATime Statistics"
         {
             field(HISMonthBalance; MonthBalance)
             {
+                ApplicationArea = All;
                 Caption = 'Month Balance';
                 DecimalPlaces = 2 : 2;
                 Description = 'HIS NEw';
@@ -31,12 +32,14 @@ pageextension 50245 HISpageextension50245 extends "KVSPSATime Statistics"
         {
             field(HISPlanMonth; PlanMonth)
             {
+                ApplicationArea = All;
                 Caption = 'Planned Month';
                 Description = 'KVS New';
                 Editable = false;
             }
             field(HISHolidayBalance; HolidayBalance)
             {
+                ApplicationArea = All;
                 Caption = 'Vacation Balance';
                 Description = 'KVS New';
                 Editable = false;
@@ -45,12 +48,9 @@ pageextension 50245 HISpageextension50245 extends "KVSPSATime Statistics"
     }
 
     var
-        _KVS_: Boolean;
-        PlanMonth: Decimal;
         HolidayBalance: Decimal;
-        _HIS_: Boolean;
         MonthBalance: Decimal;
-
+        PlanMonth: Decimal;
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -82,4 +82,3 @@ pageextension 50245 HISpageextension50245 extends "KVSPSATime Statistics"
     */
     //end;
 }
-

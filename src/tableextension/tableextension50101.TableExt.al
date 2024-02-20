@@ -11,7 +11,7 @@ tableextension 50101 HIStableextension50101 extends "Pstd. Phys. Invt. Order Hdr
         field(50002; "HISResponsible Resource No."; Code[20])
         {
             Caption = 'Responsible Resource No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS';
             TableRelation = Resource."No.";
 
@@ -22,7 +22,7 @@ tableextension 50101 HIStableextension50101 extends "Pstd. Phys. Invt. Order Hdr
         }
         field(50003; "HISResponsible Resource Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISResponsible Resource No.")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISResponsible Resource No.")));
             Caption = 'Responsible Name';
             Description = 'HIS';
             Editable = false;
@@ -30,4 +30,3 @@ tableextension 50101 HIStableextension50101 extends "Pstd. Phys. Invt. Order Hdr
         }
     }
 }
-

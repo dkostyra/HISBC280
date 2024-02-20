@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50112 "CashPool G/L Account Mapping"
 {
+    ApplicationArea = All;
     Caption = 'CashPool G/L Account Mapping';
     PageType = List;
     SourceTable = "HISG/L Account Mapping CshPool";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control50006)
             {
@@ -23,24 +24,20 @@ page 50112 "CashPool G/L Account Mapping"
                 field("G/L Account Request Name"; Rec."G/L Account Request Name") { }
                 field("G/L Account Liability"; Rec."G/L Account Liability") { }
                 field("G/L Account Liability Name"; Rec."G/L Account Liability Name") { }
-                field("Request Balance"; CalcRequestBalance)
+                field("Request Balance"; CalcRequestBalance())
                 {
                     Caption = 'Request Balance';
                 }
-                field("Liability Balance"; CalcLiabilityBalance)
+                field("Liability Balance"; CalcLiabilityBalance())
                 {
                     Caption = 'Liability Balance';
                 }
-                field(Balance; CalcBalance)
+                field(Balance; CalcBalance())
                 {
                     Caption = 'Balance';
                 }
             }
         }
-    }
-
-    actions
-    {
     }
 
     var
@@ -74,9 +71,8 @@ page 50112 "CashPool G/L Account Mapping"
 
     local procedure CalcBalance(): Decimal
     begin
-        exit(CalcRequestBalance + CalcLiabilityBalance);
+        exit(CalcRequestBalance() + CalcLiabilityBalance());
     end;
 }
 
 #pragma implicitwith restore
-

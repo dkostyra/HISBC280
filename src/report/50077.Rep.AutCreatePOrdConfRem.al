@@ -1,5 +1,7 @@
 report 50077 "Aut. Create P.Ord. Conf. Rem."
 {
+    ApplicationArea = All;
+    Caption = 'Aut. Create P.Ord. Conf. Rem.';
     // ToDo : Check if Object still needed
     /*
     // HIS: Created (Probably Copy of 5048830)
@@ -59,7 +61,6 @@ report 50077 "Aut. Create P.Ord. Conf. Rem."
 
     requestpage
     {
-
         layout
         {
         }
@@ -117,4 +118,3 @@ report 50077 "Aut. Create P.Ord. Conf. Rem."
 
         */
 }
-

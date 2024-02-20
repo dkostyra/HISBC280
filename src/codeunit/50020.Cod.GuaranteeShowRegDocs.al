@@ -16,9 +16,8 @@ codeunit 50020 "HISGuarantee - Show Reg. Docs."
     begin
         Rec.TestField(Status, Rec.Status::Registered);
         if GuaranteeStatement.Get(Rec."Created Doc. No.") then
-            PAGE.Run(PAGE::"HISGuarantee Statement Card", GuaranteeStatement)
+            Page.Run(Page::"HISGuarantee Statement Card", GuaranteeStatement)
     end;
 }
 
 #pragma implicitwith restore
-

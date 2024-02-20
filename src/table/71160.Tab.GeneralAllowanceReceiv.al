@@ -6,7 +6,7 @@ table 71160 "HISGeneral Allowance Receiv."
     // Nr. Update Date     SS     Description
     // ---------------------------------------------
     // 00         10.02.12 sk     created
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,6 +15,7 @@ table 71160 "HISGeneral Allowance Receiv."
     // 001 2021-10-26  stw     1593         Fixes for BC14 (Posting Group Length)
 
     Caption = 'General Allowance Receiv.';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -31,7 +32,7 @@ table 71160 "HISGeneral Allowance Receiv."
         field(3; "Use for report"; Integer)
         {
             Caption = 'Use for report';
-            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Report));
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Report));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -51,9 +52,4 @@ table 71160 "HISGeneral Allowance Receiv."
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

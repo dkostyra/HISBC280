@@ -8,6 +8,7 @@ table 50204 "Incoming HR Cockpit Data Line"
     // 000 2021-11-11  stw     0131         Created
 
     Caption = 'Incoming HR Cockpit Data Line';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -37,23 +38,11 @@ table 50204 "Incoming HR Cockpit Data Line"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
-
-            trigger OnValidate()
-            var
-                EmployeeLoc: Record Employee;
-            begin
-            end;
         }
         field(12; Abbreviation; Code[10])
         {
             Caption = 'Abbreviation';
             Editable = false;
-
-            trigger OnValidate()
-            var
-                EmployeeLoc: Record Employee;
-            begin
-            end;
         }
         field(13; County; Text[30])
         {
@@ -93,23 +82,11 @@ table 50204 "Incoming HR Cockpit Data Line"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
-
-            trigger OnValidate()
-            var
-                PostCodeLoc: Record "Post Code";
-            begin
-            end;
         }
         field(19; City; Text[30])
         {
             Caption = 'City';
             Editable = false;
-
-            trigger OnValidate()
-            var
-                PostCodeLoc: Record "Post Code";
-            begin
-            end;
         }
         field(21; "Country/Region Code"; Code[10])
         {
@@ -139,17 +116,6 @@ table 50204 "Incoming HR Cockpit Data Line"
         {
             Caption = 'IBAN';
             Editable = false;
-
-            trigger OnValidate()
-            var
-                CompanyInfo: Record "Company Information";
-                TempVendorBankAccountLoc: Record "Vendor Bank Account";
-                RecIBANHash: Code[50];
-                xRecIBANHash: Code[50];
-                OPplusClearing: Codeunit "OPP Clearing";
-                PmtTools: Codeunit "OPP Pmt. Export Tools";
-            begin
-            end;
         }
         field(28; "Inactive Date"; Date)
         {
@@ -179,13 +145,13 @@ table 50204 "Incoming HR Cockpit Data Line"
             begin
                 if HRCockpit.Get("Employee No.") then begin
                     DimMgt.ValidateDimValueCode(1, ShortcutDimCode[1]);
-                    DimMgt.SaveDefaultDim(DATABASE::"KVSPSAHR Cockpit", "Employee No.", 1, ShortcutDimCode[1]);
-                    MODIFY(TRUE);
+                    DimMgt.SaveDefaultDim(Database::"KVSPSAHR Cockpit", "Employee No.", 1, ShortcutDimCode[1]);
+                    Modify(true);
                     //HRCockpit.ValidateShortcutDimCode(1, ShortcutDimCode[1]);
                 end;
             end;
         }
-        field(30; "Record ID"; RecordID)
+        field(30; "Record ID"; RecordId)
         {
             Caption = 'Record ID';
             Editable = false;
@@ -210,18 +176,7 @@ table 50204 "Incoming HR Cockpit Data Line"
         }
     }
 
-    fieldgroups
-    {
-    }
-
-    trigger OnInsert()
-    var
-        IncomingHRCockpitDataLineLoc: Record "Incoming HR Cockpit Data Line";
-    begin
-    end;
-
     var
         HRCockpit: Record "KVSPSAHR Cockpit";
         ShortcutDimCode: array[1] of Code[10];
 }
-

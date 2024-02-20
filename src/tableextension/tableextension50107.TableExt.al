@@ -10,9 +10,9 @@ tableextension 50107 HIStableextension50107 extends "Purchase Cue"
     {
         field(50000; "HISPurchase Quotes"; Integer)
         {
-            AccessByPermission = TableData "Purchase Header" = R;
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = CONST(Quote),
-                                                         "Responsibility Center" = FIELD("Responsibility Center Filter")));
+            AccessByPermission = tabledata "Purchase Header" = R;
+            CalcFormula = count("Purchase Header" where("Document Type" = const(Quote),
+                                                         "Responsibility Center" = field("Responsibility Center Filter")));
             Caption = 'Purchase Quotes';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50107 HIStableextension50107 extends "Purchase Cue"
         }
     }
 }
-

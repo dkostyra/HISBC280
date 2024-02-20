@@ -1,5 +1,6 @@
 xmlport 50012 "HISEPLAN BOM"
 {
+    Caption = 'HISEPLAN BOM';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -10,7 +11,6 @@ xmlport 50012 "HISEPLAN BOM"
     Direction = Export;
     Encoding = UTF8;
     FormatEvaluate = Xml;
-
     schema
     {
         textelement(Bom)
@@ -87,14 +87,8 @@ xmlport 50012 "HISEPLAN BOM"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
     }
 }
-

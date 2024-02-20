@@ -1,16 +1,16 @@
 enum 50009 HISExcelMappingFieldTypes
 {
     //'Export,Input,Formula'
-    value(0; "Export")
+    value(0; Export)
     {
-        caption = 'Export';
+        Caption = 'Export';
     }
-    value(1; "Input")
+    value(1; Input)
     {
-        caption = 'Input';
+        Caption = 'Input';
     }
-    value(2; "Formula")
+    value(2; Formula)
     {
-        caption = 'Formula';
+        Caption = 'Formula';
     }
 }

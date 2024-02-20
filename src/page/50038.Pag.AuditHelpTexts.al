@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50038 "HISAudit Help Texts"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,7 +16,7 @@ page 50038 "HISAudit Help Texts"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -24,11 +25,6 @@ page 50038 "HISAudit Help Texts"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

@@ -175,7 +175,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
                end;
              end;
              IfIsPIKSetPercentageToZero(Date,"Account No.","Voucher Type","Percentage Substraction");
-
           end;
         //ChangeLog ID CRK6.12.140.17 -- START
         end;
@@ -187,7 +186,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
           if TETravel.Get("Account No.","Part Account No.") then
             GetHeaderdata(TETravel,Rec,true);
             VouchTypeMatrix(Rec,TETravel."Travel-Type");
-
         end;
 
         // START KVS001.stw
@@ -272,7 +270,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Currency Code"(Field 15).OnValidate".
 
         //trigger OnValidate()
@@ -317,7 +314,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
         PartAccountLineHooks.UpdateCurrencyInConnectedLines(Rec);
         */
         //end;
-
 
         //Unsupported feature: Code Modification on "Amount(Field 17).OnValidate".
 
@@ -376,7 +372,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Pay Type"(Field 21).OnLookup".
 
         //trigger OnLookup(var Text: Text): Boolean
@@ -397,7 +392,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion on ""Pay Type"(Field 21)".
 
         //trigger OnValidate()
@@ -407,7 +401,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
         WagePostingFacade.CheckPayType("Pay Type");
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Pay Type Reverse"(Field 22).OnLookup".
 
@@ -429,7 +422,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion on ""Pay Type Reverse"(Field 22)".
 
         //trigger OnValidate()
@@ -439,7 +431,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
         WagePostingFacade.CheckPayType("Pay Type Reverse");
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Paid By"(Field 38).OnValidate".
 
@@ -481,7 +472,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
         #17..43
         */
         //end;
-
 
         //Unsupported feature: Code Modification on "Quantity(Field 39).OnValidate".
 
@@ -530,7 +520,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Paid Amount (LCY)"(Field 41).OnValidate".
 
         //trigger OnValidate()
@@ -549,7 +538,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
           PartAccountLineHooks.RecalculateAmounts(Rec,true);
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Tax Free Amount (LCY)"(Field 42).OnValidate".
 
@@ -571,7 +559,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
           PartAccountLineHooks.RecalculateAmounts(Rec,true);
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Liable To Tax"(Field 43).OnValidate".
 
@@ -610,7 +597,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
         //     FieldClass = FlowField;
         // }
     }
-
 
     //Unsupported feature: Code Modification on "OnDelete".
 
@@ -727,7 +713,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "OnModify".
 
     //trigger OnModify()
@@ -788,7 +773,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
               TETravel.PIKRecalculation;
               TETravel.PIKTaxRecalculation(Rec);
            end;
-
         end;
       end;
     end;
@@ -850,8 +834,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
 
     //Unsupported feature: Variable Insertion (Variable: lIsDifferentLine) (VariableCollection) on "CalculatePeriod(PROCEDURE 8)".
 
-
-
     //Unsupported feature: Code Modification on "CalculatePeriod(PROCEDURE 8)".
 
     //procedure CalculatePeriod();
@@ -910,8 +892,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
             TELinePar.Duration := 0;
             if TELinePar."Time Until" <> 0T then
               TELinePar.Duration := (TELinePar."Time Until" - TELinePar."Time From") / 3600000;
-
-
 
             Timeuntilcomp := 0T;
             TEMPTELine.SetCurrentKey("Employee No.",Date,"Time From","Staff Car");
@@ -1018,7 +998,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
                 TELinePar.Duration := (TELinePar."Time Until" - "Time From") / 3600000;
                 Roundduration(TELinePar);
               end;
-
           end;
         TESetup."Duration Calculation"::Addition:
           begin    //According to law
@@ -1106,9 +1085,7 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
               if not TECountry.Abroad then
                 if (CountryCode <> '') and (Source = Source::Automatic)  then;
                   //TELinePar."Country Code" := CountryCode;
-
           end;
-
 
         TESetup."Duration Calculation"::Single:
           begin
@@ -1222,8 +1199,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
 
     //Unsupported feature: Variable Insertion (Variable: lCalculation) (VariableCollection) on "NewCalculation(PROCEDURE 9)".
 
-
-
     //Unsupported feature: Code Modification on "NewCalculation(PROCEDURE 9)".
 
     //procedure NewCalculation();
@@ -1250,7 +1225,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
     UpdateSplitting;
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "InsertSplitting(PROCEDURE 1113400005)".
 
@@ -1283,7 +1257,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "GetHeaderdata(PROCEDURE 14)".
 
     //procedure GetHeaderdata();
@@ -1296,7 +1269,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
     if aTELine."Voucher Type" <> '' then
     #4..139
       // STOP PSA001.stw
-
     end;
     if TEVouchType."Chargable To Job" = false then
       aTELine."Job No./Customer" := '';
@@ -1325,7 +1297,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "JobAmountCalculation(PROCEDURE 1113400009)".
 
     //procedure JobAmountCalculation();
@@ -1350,7 +1321,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
     PartAccountLineHooks.RecalculateAmounts(Rec,true);
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "InsertTrigger(PROCEDURE 1113400002)".
 
@@ -1408,7 +1378,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "CallTravel(PROCEDURE 3)".
 
     //procedure CallTravel();
@@ -1431,10 +1400,7 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
 
     //Unsupported feature: Property Deletion (Local) on "CheckSingleday(PROCEDURE 1113400025)".
 
-
     //Unsupported feature: Property Modification (Name) on "CheckSingleday(PROCEDURE 1113400025)".
-
-
 
     //Unsupported feature: Code Modification on "CheckSingleday(PROCEDURE 1113400025)".
 
@@ -1459,8 +1425,6 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
     //end;
 
     //Unsupported feature: Variable Insertion (Variable: lPartAccountLine) (VariableCollection) on "CalculateDayLength(PROCEDURE 1113400015)".
-
-
 
     //Unsupported feature: Code Modification on "CalculateDayLength(PROCEDURE 1113400015)".
 
@@ -1553,26 +1517,4 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
     local procedure OnAutoCreateSplittingLine(var NewPartAccountLineSplitting: Record "CRK Splitting"; PartAccountSplitting: Record "CRK Splitting"; var PartAccountLine: Record "CRK Part Account Line")
     begin
     end;
-
-    //Unsupported feature: Deletion (VariableCollection) on "CalculatePeriod(PROCEDURE 8).RecalculatePeriod(Variable 1003)".
-
-
-    //Unsupported feature: Deletion (VariableCollection) on "NewCalculation(PROCEDURE 9).Calculation(Variable 1000)".
-
-
-    //Unsupported feature: Deletion (ParameterCollection) on "CheckSingleday(PROCEDURE 1113400025).pTETravel(Parameter 1113400000)".
-
-
-    //Unsupported feature: Property Modification (Name) on "CalculateDayLength(PROCEDURE 1113400015).Parline(Parameter 1113400002)".
-
-
-    //Unsupported feature: Deletion (VariableCollection) on "CalculateDayLength(PROCEDURE 1113400015).Vouchbuffer(Variable 1113400003)".
-
-
-    var
-        VoucherTypeBlockedErr: Label 'Vouch-type blocked!';
-
-    var
-        WagePostingFacade: Codeunit "CRK Wage Posting Facade";
 }
-

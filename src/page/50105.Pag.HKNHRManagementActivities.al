@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50105 "HKN HR Management Activities"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,7 +16,7 @@ page 50105 "HKN HR Management Activities"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             cuegroup(JobTimeRecording)
             {
@@ -24,8 +25,6 @@ page 50105 "HKN HR Management Activities"
                 // field(TimeSheetCount; TimeSheetCount)
                 // {
                 //     Caption = 'Arbeitszeittabellen';
-
-
 
                 //     trigger OnDrillDown()
                 //     begin
@@ -40,29 +39,29 @@ page 50105 "HKN HR Management Activities"
                     action("Time Sheet List")
                     {
                         Caption = 'Time Sheet List';
-                        RunObject = Page "KVSPSATime Sheet List PSA";
+                        RunObject = page "KVSPSATime Sheet List PSA";
                     }
                     action("Create Time Sheets")
                     {
                         Caption = 'Create Time Sheets';
-                        RunObject = Report "Create Time Sheets";
+                        RunObject = report "Create Time Sheets";
                     }
                     action("Post Time Sheets")
                     {
                         Caption = 'Post Time Sheets';
-                        RunObject = Codeunit "KVSPSATime Sheet Line-Post";
+                        RunObject = codeunit "KVSPSATime Sheet Line-Post";
                     }
                     action("ZDE Card")
                     {
                         Caption = 'ZDE Card';
                         Image = TileYellow;
-                        RunObject = Page "KVSPSAZDE-Card";
+                        RunObject = page "KVSPSAZDE-Card";
                     }
                     action("ZDE Time Recording")
                     {
                         Caption = 'ZDE Time Recording';
                         Image = TilePeople;
-                        RunObject = Page "KVSPSAZDE Time Recording";
+                        RunObject = page "KVSPSAZDE Time Recording";
                     }
                 }
             }
@@ -76,7 +75,7 @@ page 50105 "HKN HR Management Activities"
                     trigger OnDrillDown()
                     begin
                         // Start KVS001.LUDU
-                        PAGE.Run(PAGE::"CRK List");
+                        Page.Run(Page::"CRK List");
                         // Stop KVS001.LUDU
                     end;
                 }
@@ -87,7 +86,7 @@ page 50105 "HKN HR Management Activities"
                     trigger OnDrillDown()
                     begin
                         // Start KVS001.LUDU
-                        PAGE.Run(PAGE::"CRK Account List");
+                        Page.Run(Page::"CRK Account List");
                         // Stop KVS001.LUDU
                     end;
                 }
@@ -98,7 +97,7 @@ page 50105 "HKN HR Management Activities"
                     trigger OnDrillDown()
                     begin
                         // Start KVS001.LUDU
-                        PAGE.Run(PAGE::"CRK Posted Account List");
+                        Page.Run(Page::"CRK Posted Account List");
                         // Stop KVS001.LUDU
                     end;
                 }
@@ -107,16 +106,16 @@ page 50105 "HKN HR Management Activities"
                 {
                     action("<Action5025852>")
                     {
-                        AccessByPermission = TableData "CRK Account" = R;
+                        AccessByPermission = tabledata "CRK Account" = R;
                         Caption = 'Travel Recording';
                         Image = TileCurrency;
-                        RunObject = Page "CRK List";
+                        RunObject = page "CRK List";
                     }
                     action("TE New Account")
                     {
                         Caption = 'TE New Account';
                         Image = Travel;
-                        RunObject = Page "CRK Entry Account Card";
+                        RunObject = page "CRK Entry Account Card";
                         RunPageMode = Create;
                     }
                 }
@@ -150,12 +149,12 @@ page 50105 "HKN HR Management Activities"
                 {
                     Caption = 'Incoming HR Data Error Log';
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
 
                     trigger OnDrillDown()
                     begin
                         // Start KVS001.LUDU
-                        PAGE.Run(PAGE::"HISIncoming HR Data Error List");
+                        Page.Run(Page::"HISIncoming HR Data Error List");
                         // Stop KVS001.LUDU
                     end;
                 }
@@ -165,12 +164,12 @@ page 50105 "HKN HR Management Activities"
                     action("HR Cockpit")
                     {
                         Caption = 'HR Cockpit';
-                        RunObject = Page "KVSPSAHR Cockpit";
+                        RunObject = page "KVSPSAHR Cockpit";
                     }
                     action("Eingehende HR-Daten Übersicht")
                     {
                         Caption = 'Eingehende HR-Daten Übersicht';
-                        RunObject = Page "Incoming HR Cockpit Data List";
+                        RunObject = page "Incoming HR Cockpit Data List";
                     }
                 }
             }
@@ -188,7 +187,7 @@ page 50105 "HKN HR Management Activities"
                     trigger OnDrillDown()
                     begin
                         // Start KVS001.LUDU
-                        PAGE.Run(PAGE::"EmployeeListTVX", EmployeeT);
+                        Page.Run(Page::EmployeeListTVX, EmployeeT);
                         // Stop KVS001.LUDU
                     end;
                 }
@@ -206,27 +205,27 @@ page 50105 "HKN HR Management Activities"
                     action("Open Entries")
                     {
                         Caption = 'Open Entries';
-                        RunObject = Page "OpenEntriesTVX";
+                        RunObject = page OpenEntriesTVX;
                     }
                     action(Employees)
                     {
                         Caption = 'Employees';
-                        RunObject = Page "EmployeeListTVX";
+                        RunObject = page EmployeeListTVX;
                     }
                     action("Time Processing")
                     {
                         Caption = 'Time Processing';
-                        RunObject = Page "TimeProcessingTVX";
+                        RunObject = page TimeProcessingTVX;
                     }
                     action("Employee Planning")
                     {
                         Caption = 'Employee Planning';
-                        RunObject = Page "EmployeePlanningTVX";
+                        RunObject = page EmployeePlanningTVX;
                     }
                     action(Periodenbewertung)
                     {
                         Caption = 'Periodenbewertung';
-                        RunObject = Page "PeriodEvaluateTVX";
+                        RunObject = page PeriodEvaluateTVX;
                     }
                 }
             }
@@ -240,7 +239,7 @@ page 50105 "HKN HR Management Activities"
                     trigger OnDrillDown()
                     begin
                         // Start KVS001.LUDU
-                        PAGE.Run(PAGE::"HISIncoming SAP G/L Data List");
+                        Page.Run(Page::"HISIncoming SAP G/L Data List");
                         // Stop KVS001.LUDU
                     end;
                 }
@@ -251,7 +250,7 @@ page 50105 "HKN HR Management Activities"
                     trigger OnDrillDown()
                     begin
                         // Start KVS001.LUDU
-                        PAGE.Run(PAGE::"HISSAP Inc. G/L Data Error Log");
+                        Page.Run(Page::"HISSAP Inc. G/L Data Error Log");
                         // Stop KVS001.LUDU
                     end;
                 }
@@ -261,15 +260,11 @@ page 50105 "HKN HR Management Activities"
                     action("Incoming SAP G/L Data")
                     {
                         Caption = 'Incoming SAP G/L Data';
-                        RunObject = Page "HISIncoming SAP G/L Data List";
+                        RunObject = page "HISIncoming SAP G/L Data List";
                     }
                 }
             }
         }
-    }
-
-    actions
-    {
     }
 
     trigger OnAfterGetRecord()
@@ -277,27 +272,25 @@ page 50105 "HKN HR Management Activities"
         if UserHasReadPermission then begin
             Rec.CalcFields("Res. Capacity t. Week", "Res. Capacity l. Week");
 
-            if Rec."Res. Capacity t. Week" > 0 then begin
+            if Rec."Res. Capacity t. Week" > 0 then
                 PercThisWeek := Rec."Time Qty. this Week" / Rec."Res. Capacity t. Week";
-            end;
 
-            if Rec."Res. Capacity l. Week" > 0 then begin
+            if Rec."Res. Capacity l. Week" > 0 then
                 PercLastWeek := Rec."Time Qty. last Week" / Rec."Res. Capacity l. Week";
-            end;
         end;
 
-        SetCounter;
+        SetCounter();
     end;
 
     trigger OnOpenPage()
     var
+        JobTimeLedgerEntryLoc: Record KVSPSAJobTimeLedgerEntry;
         ResCapacityEntryLoc: Record "Res. Capacity Entry";
-        JobTimeLedgerEntryLoc: Record "KVSPSAJobTimeLedgerEntry";
     begin
-        Rec.Reset;
-        if not Rec.Get then begin
-            Rec.Init;
-            Rec.Insert;
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
 
         Rec.SetFilter("Date Filter this Week", '%1..%2', CalcDate('<-WD1>'), Today);
@@ -312,32 +305,31 @@ page 50105 "HKN HR Management Activities"
     end;
 
     var
-        UserSetup: Record "User Setup";
-        PercThisWeek: Decimal;
-        PercLastWeek: Decimal;
-        C_PSA001: Label 'Please choose a month.';
-        UserHasReadPermission: Boolean;
-        TimeSheetCount: Integer;
+        EmployeeT: Record EmployeeTVX;
         HRCockpit: Record "KVSPSAHR Cockpit";
-        TECollection: Integer;
-        TEPostedAccount: Integer;
-        NewHRCockpitCount: Integer;
-        ModifyHRCockpitCount: Integer;
-        ImportHRDataErrorCount: Integer;
+        TimeSheetHeader: Record "Time Sheet Header";
+        UserSetup: Record "User Setup";
+        UserHasReadPermission: Boolean;
+        PercLastWeek: Decimal;
+        PercThisWeek: Decimal;
         EmployeeCount: Integer;
         GLImportCount: Integer;
         GLImportErrorCount: Integer;
+        ImportHRDataErrorCount: Integer;
+        ModifyHRCockpitCount: Integer;
+        NewHRCockpitCount: Integer;
         TEAccToApprove: Integer;
-        EmployeeT: Record "EmployeeTVX";
-        TimeSheetHeader: Record "Time Sheet Header";
+        TECollection: Integer;
+        TEPostedAccount: Integer;
+        TimeSheetCount: Integer;
+        C_PSA001: Label 'Please choose a month.';
 
     local procedure selectMonth(var startDateVar: Date; var endDateVar: Date): Boolean
     var
         dateLoc: Record Date;
-        currDateLoc: Date;
-        selectedLoc: Integer;
         iLoc: Integer;
         numberOfMonthsLoc: Integer;
+        selectedLoc: Integer;
         monthStrLoc: Text;
     begin
         numberOfMonthsLoc := 6;
@@ -347,16 +339,14 @@ page 50105 "HKN HR Management Activities"
 
         for iLoc := 1 to numberOfMonthsLoc do begin
             monthStrLoc := monthStrLoc + dateLoc."Period Name" + ' ' + Format(Date2DMY(dateLoc."Period Start", 3));
-            if iLoc <> numberOfMonthsLoc then begin
+            if iLoc <> numberOfMonthsLoc then
                 monthStrLoc := monthStrLoc + ',';
-            end;
             dateLoc.Next(-1);
         end;
 
         selectedLoc := StrMenu(monthStrLoc, 1, C_PSA001);
-        if selectedLoc = 0 then begin
+        if selectedLoc = 0 then
             exit(false);
-        end;
         dateLoc.Next(numberOfMonthsLoc - selectedLoc + 1);
 
         startDateVar := dateLoc."Period Start";
@@ -377,8 +367,8 @@ page 50105 "HKN HR Management Activities"
         TimeSheetHeader.SetFilter("Starting Date", '>=%1', CalcDate('<-7D>', TVSetupV1Loc."GE/Begin of Current Period"));
         TimeSheetHeader.SetFilter("Ending Date", '<=%1', CalcDate('<+7D>', TVSetupV1Loc."GE/End of Current Period"));
         TimeSheetCount := TimeSheetHeader.Count;
-        TECollection := TECueDevicesLoc.CountTEAccount;
-        TEPostedAccount := TECueDevicesLoc.CountTEAccountPosted;
+        TECollection := TECueDevicesLoc.CountTEAccount();
+        TEPostedAccount := TECueDevicesLoc.CountTEAccountPosted();
         HRCockpit.SetRange(Type, HRCockpit.Type::New);
         NewHRCockpitCount := HRCockpit.Count;
         HRCockpit.SetRange(Type, HRCockpit.Type::Update);
@@ -388,22 +378,20 @@ page 50105 "HKN HR Management Activities"
         EmployeeCount := EmployeeT.Count;
         GLImportCount := SAPGLDataBufferLoc.Count;
         GLImportErrorCount := SAPIncGLDataErrorLogLoc.Count;
-        TEAccToApprove := TECueDevicesLoc.CountTEAccountFinishEntry;
+        TEAccToApprove := TECueDevicesLoc.CountTEAccountFinishEntry();
     end;
 
     local procedure OpenHRCockpit(TypePar: Option New,Update)
     var
         HRCockpitLoc: Page "KVSPSAHR Cockpit";
     begin
-        if TypePar = TypePar::New then begin
-            HRCockpit.SetRange(Type, HRCockpit.Type::New);
-        end else begin
+        if TypePar = TypePar::New then
+            HRCockpit.SetRange(Type, HRCockpit.Type::New)
+        else
             HRCockpit.SetRange(Type, HRCockpit.Type::Update);
-        end;
         HRCockpitLoc.SetTableView(HRCockpit);
-        HRCockpitLoc.Run;
+        HRCockpitLoc.Run();
     end;
 }
 
 #pragma implicitwith restore
-

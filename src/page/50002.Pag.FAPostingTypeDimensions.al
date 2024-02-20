@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50002 "HISFA Posting Type Dimensions"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50002 "HISFA Posting Type Dimensions"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1119300000)
             {
@@ -28,11 +29,6 @@ page 50002 "HISFA Posting Type Dimensions"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

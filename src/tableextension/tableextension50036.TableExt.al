@@ -1,7 +1,7 @@
 tableextension 50036 HIStableextension50036 extends "Resource Group"
 {
     // #1..26
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,4 +18,3 @@ tableextension 50036 HIStableextension50036 extends "Resource Group"
         }
     }
 }
-

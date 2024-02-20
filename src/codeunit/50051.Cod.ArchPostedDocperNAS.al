@@ -11,7 +11,7 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
     // 001 2021-12-09  stw     1594         Implemented ECM Back Again
     //                         252          ArchiveSalesCreditMemoHeaderDirectECM: use correct setup-flag
     //                         991_1        new function: ReIndexEcmDocs
-    // 
+    //
 
     Permissions = TableData "Sales Shipment Header" = rm,
                   TableData "Sales Invoice Header" = rm,
@@ -208,7 +208,6 @@ codeunit 50051 "HISArch. Posted Doc. per NAS"
                                 SameDocumentLoc.SetRecFilter;
                                 SameDocumentLoc.PrintRecords(false);
                             end;
-
                         end;
                     end;
                 until Next = 0;

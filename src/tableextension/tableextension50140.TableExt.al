@@ -1,7 +1,7 @@
 tableextension 50140 HIStableextension50140 extends "KVSPSAResource Purch. Price"
 {
     // #1..19
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -11,4 +11,3 @@ tableextension 50140 HIStableextension50140 extends "KVSPSAResource Purch. Price
     Caption = 'Resource Cost PSA';
     Description = 'KVS Make Caption Unique';
 }
-

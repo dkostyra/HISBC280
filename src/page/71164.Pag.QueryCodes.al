@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 71164 "HISQuery Codes"
 {
+    ApplicationArea = All;
     // ---------------------------------------------
     // KUMAvision AG: G/L PRO-Module (GL)
     // ---------------------------------------------
@@ -15,7 +16,7 @@ page 71164 "HISQuery Codes"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -25,11 +26,6 @@ page 71164 "HISQuery Codes"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

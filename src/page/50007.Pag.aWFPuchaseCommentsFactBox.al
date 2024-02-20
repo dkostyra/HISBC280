@@ -1,6 +1,8 @@
 #pragma implicitwith disable
 page 50007 "aWF Puchase Comments FactBox"
 {
+    ApplicationArea = All;
+    Caption = 'aWF Puchase Comments FactBox';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -13,10 +15,9 @@ page 50007 "aWF Puchase Comments FactBox"
     PageType = ListPart;
     SourceTable = "aWF - Workflow Comment Line";
     SourceTableTemporary = true;
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -27,10 +28,6 @@ page 50007 "aWF Puchase Comments FactBox"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnOpenPage()
     begin
         Loadrec(gPurchHeader);
@@ -38,23 +35,22 @@ page 50007 "aWF Puchase Comments FactBox"
 
     var
         gPurchHeader: Record "Purchase Header";
-        Text001: Label 'No Comments found for open Workflow To-Do''s.';
         NoteText: Text[250];
 
     internal procedure Loadrec(pPurchHeader: Record "Purchase Header")
     var
         AssignedtoRecordIDRelation: Record "aWF - Assigned to RecordID Rel";
-        Workflow: Record "aWF - Workflow";
-        FilterString: Text[80];
-        TableIDLoc: Integer;
-        EntryNoLoc: Integer;
-        RecRefLoc: RecordRef;
         aWFTodo: Record "aWF - To-do";
+        Workflow: Record "aWF - Workflow";
         lRecordLink: Record "Record Link";
+        RecRefLoc: RecordRef;
         iStream: InStream;
+        EntryNoLoc: Integer;
         iiNextLineNo: Integer;
+        TableIDLoc: Integer;
+        FilterString: Text[80];
     begin
-        Rec.DeleteAll;
+        Rec.DeleteAll();
         TableIDLoc := 0;
         EntryNoLoc := 0;
         RecRefLoc.GetTable(pPurchHeader);
@@ -62,25 +58,25 @@ page 50007 "aWF Puchase Comments FactBox"
             TableIDLoc := AssignedtoRecordIDRelation."Table ID";
             EntryNoLoc := AssignedtoRecordIDRelation."Entry No.";
         end;
-        RecRefLoc.Close;
+        RecRefLoc.Close();
         if (EntryNoLoc <> 0) then begin
-            AssignedtoRecordIDRelation.Reset;
+            AssignedtoRecordIDRelation.Reset();
             AssignedtoRecordIDRelation.SetCurrentKey("Table ID", "Entry No.");
             AssignedtoRecordIDRelation.SetRange("Table ID", TableIDLoc);// RecordIDRelationTableNo);
             AssignedtoRecordIDRelation.SetRange("Entry No.", EntryNoLoc);
-            if AssignedtoRecordIDRelation.FindFirst then begin
-                Workflow.Reset;
+            if AssignedtoRecordIDRelation.FindFirst() then begin
+                Workflow.Reset();
                 Workflow.SetCurrentKey("Reference Type No.", "Assigned To Entry No.");
                 Workflow.SetRange("Reference Type No.", AssignedtoRecordIDRelation."Table ID");
                 Workflow.SetRange("Assigned To Entry No.", AssignedtoRecordIDRelation."Entry No.");
                 //Workflow.SETRANGE(Open,TRUE);
-                if Workflow.FindSet then
+                if Workflow.FindSet() then
                     repeat
                         //IF TodoGroup.GET(Workflow."Main To-do Group") THEN
                         //  MESSAGE('%1',Workflow."Main To-Do Group");
                         aWFTodo.SetRange("Workflow Code", Workflow.Code);
                         aWFTodo.SetRange(Open, true);
-                        if aWFTodo.FindSet then
+                        if aWFTodo.FindSet() then
                             repeat
                                 if FilterString = '' then
                                     FilterString := aWFTodo."No."
@@ -89,24 +85,24 @@ page 50007 "aWF Puchase Comments FactBox"
                                         FilterString += StrSubstNo('|%1', aWFTodo."No.");
                                 RecRefLoc.GetTable(aWFTodo);
                                 lRecordLink.SetRange(lRecordLink."Record ID", RecRefLoc.RecordId);
-                                if lRecordLink.FindSet then
+                                if lRecordLink.FindSet() then
                                     repeat
                                         lRecordLink.CalcFields(Note);
                                         lRecordLink.Note.CreateInStream(iStream);
                                         while not iStream.EOS do begin
                                             iStream.Read(NoteText, 80);
                                             //MESSAGE('%1',NoteText);
-                                            Rec.Init;
+                                            Rec.Init();
                                             Rec."Line No." := iiNextLineNo;
                                             Rec.Date := DT2Date(lRecordLink.Created);
                                             Rec.Text := NoteText;
                                             Rec."Workflow Code" := aWFTodo."No.";
-                                            Rec.Insert;
+                                            Rec.Insert();
                                             iiNextLineNo += 10000;
                                         end;
-                                    until lRecordLink.Next = 0;
-                            until (aWFTodo.Next = 0) or (StrLen(FilterString) > 240);
-                    until Workflow.Next = 0;
+                                    until lRecordLink.Next() = 0;
+                            until (aWFTodo.Next() = 0) or (StrLen(FilterString) > 240);
+                    until Workflow.Next() = 0;
             end;
         end;
         /*
@@ -116,7 +112,6 @@ page 50007 "aWF Puchase Comments FactBox"
         END ELSE
           ERROR(Text001);
         */
-
     end;
 
     internal procedure SetPurchHeader(pPurchHeader: Record "Purchase Header")
@@ -126,4 +121,3 @@ page 50007 "aWF Puchase Comments FactBox"
 }
 
 #pragma implicitwith restore
-

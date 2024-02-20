@@ -1,14 +1,14 @@
 tableextension 50056 HIStableextension50056 extends "Dimension Value"
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-09  stw     1015         new field: 50100 Admin. Project Code (Boolean)
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -22,64 +22,64 @@ tableextension 50056 HIStableextension50056 extends "Dimension Value"
     {
         field(50000; HISDescription; Text[50])
         {
-            CalcFormula = Lookup("HISDimension Mapping".Description WHERE("Dimension Code" = FIELD("Dimension Code"),
-                                                                        "Dimension Value Code" = FIELD(Code)));
+            CalcFormula = lookup("HISDimension Mapping".Description where("Dimension Code" = field("Dimension Code"),
+                                                                        "Dimension Value Code" = field(Code)));
             Caption = 'Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50001; "HISJob No."; Code[20])
         {
-            CalcFormula = Lookup("HISDimension Mapping"."Job No." WHERE("Dimension Code" = FIELD("Dimension Code"),
-                                                                      "Dimension Value Code" = FIELD(Code)));
+            CalcFormula = lookup("HISDimension Mapping"."Job No." where("Dimension Code" = field("Dimension Code"),
+                                                                      "Dimension Value Code" = field(Code)));
             Caption = 'Job No.';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50002; "HISResponsible Name"; Text[100])
         {
-            CalcFormula = Lookup("HISDimension Mapping"."Responsible Name" WHERE("Dimension Code" = FIELD("Dimension Code"),
-                                                                               "Dimension Value Code" = FIELD(Code)));
+            CalcFormula = lookup("HISDimension Mapping"."Responsible Name" where("Dimension Code" = field("Dimension Code"),
+                                                                               "Dimension Value Code" = field(Code)));
             Caption = 'Responsible Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50003; "HISJob Cost center"; Code[20])
         {
-            CalcFormula = Lookup("HISDimension Mapping"."Job Cost Center" WHERE("Dimension Code" = FIELD("Dimension Code"),
-                                                                              "Dimension Value Code" = FIELD(Code)));
+            CalcFormula = lookup("HISDimension Mapping"."Job Cost Center" where("Dimension Code" = field("Dimension Code"),
+                                                                              "Dimension Value Code" = field(Code)));
             Caption = 'Job Cost center';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50004; "HISJob Description"; Text[100])
         {
-            CalcFormula = Lookup("HISDimension Mapping"."Job Description" WHERE("Dimension Code" = FIELD("Dimension Code"),
-                                                                              "Dimension Value Code" = FIELD(Code)));
+            CalcFormula = lookup("HISDimension Mapping"."Job Description" where("Dimension Code" = field("Dimension Code"),
+                                                                              "Dimension Value Code" = field(Code)));
             Caption = 'Job Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50005; "HISResponsible Code"; Code[20])
         {
-            CalcFormula = Lookup("HISDimension Mapping"."Responsible Code" WHERE("Dimension Code" = FIELD("Dimension Code"),
-                                                                               "Dimension Value Code" = FIELD(Code)));
+            CalcFormula = lookup("HISDimension Mapping"."Responsible Code" where("Dimension Code" = field("Dimension Code"),
+                                                                               "Dimension Value Code" = field(Code)));
             Caption = 'Responsible Code';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50006; "HISIdentification Code"; Code[20])
         {
-            CalcFormula = Lookup("HISDimension Mapping".Number WHERE("Dimension Code" = FIELD("Dimension Code"),
-                                                                   "Dimension Value Code" = FIELD(Code)));
+            CalcFormula = lookup("HISDimension Mapping".Number where("Dimension Code" = field("Dimension Code"),
+                                                                   "Dimension Value Code" = field(Code)));
             Caption = 'Identification Code';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50010; "HISNo. of Sets Used"; Integer)
         {
-            CalcFormula = Count("Dimension Set Entry" WHERE("Dimension Code" = FIELD("Dimension Code"),
-                                                             "Dimension Value Code" = FIELD(Code)));
+            CalcFormula = count("Dimension Set Entry" where("Dimension Code" = field("Dimension Code"),
+                                                             "Dimension Value Code" = field(Code)));
             Caption = 'No. of Sets Used';
             Description = 'KVS001.stw';
             Editable = false;
@@ -94,9 +94,8 @@ tableextension 50056 HIStableextension50056 extends "Dimension Value"
             trigger OnValidate()
             begin
                 // START KVS001.stw
-                if "Global Dimension No." <> 2 then begin
+                if "Global Dimension No." <> 2 then
                     Error(AdminProjCodeErr, FieldCaption("HISAdmin. Project Code"));
-                end;
                 // STOP KVS001.stw
             end;
         }
@@ -104,8 +103,6 @@ tableextension 50056 HIStableextension50056 extends "Dimension Value"
 
     //Unsupported feature: Property Modification (Fields) on "DropDown(FieldGroup 1)".
 
-
     var
         AdminProjCodeErr: Label '%1 can only be set for Global Dimension 2.';
 }
-

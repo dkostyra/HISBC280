@@ -1,62 +1,36 @@
 codeunit 50103 "HISExt. Purchase Line"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-05  stw     112          Job Specific Addition Rates
-    //                         182          Indirect REsource Cost %
-    //                         272          new function GetFAPostingDim
-    //                         1523         keep price origin on recreate purchase line
-    // 
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS375  2022-01-12  DAKO    HIS375       TestStatusOpen - test Finish Entry, too
-    // 002 HIS399  2022-02-23  DAKO    200067400    New Field "Receipt not later than"
-    // 003 HIS426  2022-03-30  DAKO    200070067    Prevent Change of Description when DC Document exists.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     var
         AdditionMgt: Codeunit "HISAddition Mgt.";
-        goDescrDecision: Option " ","Keep Description","Overwrite Description";
         DCConnectionQst: Label 'Line %1  is related to a Document Capture process. Do you want to keep original Description of the Line?';
         KeepDescrAnswerQst: Label 'Do you want to keep your decision for further Document Lines? You will not be asked again until you restart BC.';
+        goDescrDecision: Option " ","Keep Description","Overwrite Description";
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnBeforeInsertEvent', '', false, false)]
     local procedure GetFAPostingDimBeforeInsertPurchaseLine(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     begin
-        if not RunTrigger then begin
+        if not RunTrigger then
             exit;
-        end;
 
         GetFAPostingDim(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnAfterValidateEvent', 'No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'No.', false, false)]
     local procedure GetFAPostingDimAfterValidateNoinPurchaseLine(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
-        if Rec."No." = '' then begin
+        if Rec."No." = '' then
             exit;
-        end;
 
         GetFAPostingDim(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnValidateNoOnCopyFromTempPurchLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnValidateNoOnCopyFromTempPurchLine', '', false, false)]
     local procedure KeepPriceOriginValidateNoOnCopyFromTempPurchLine(var PurchLine: Record "Purchase Line"; TempPurchaseLine: Record "Purchase Line" temporary)
     begin
         PurchLine.KVSKBAPriceOrigin := TempPurchaseLine.KVSKBAPriceOrigin;
     end;
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnAfterAssignHeaderValues', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterAssignHeaderValues', '', false, false)]
     local procedure FillReceiptNotLasterThanAfterAssignHeaderValues(var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
     begin
         // HIS399.DAKO++
@@ -64,18 +38,18 @@ codeunit 50103 "HISExt. Purchase Line"
         // HIS399.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnAfterAssignGLAccountValues', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterAssignGLAccountValues', '', false, false)]
     local procedure FillIndirectCostAfterAssignGLAccountValues(var PurchLine: Record "Purchase Line"; GLAccount: Record "G/L Account")
     begin
-        PurchLine."Indirect Cost %" := AdditionMgt.GetAdditionLevel1(PurchLine."Job No.", GLAccount."Gen. Prod. Posting Group", PurchLine.GetDate, false);
+        PurchLine."Indirect Cost %" := AdditionMgt.GetAdditionLevel1(PurchLine."Job No.", GLAccount."Gen. Prod. Posting Group", PurchLine.GetDate(), false);
     end;
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnAfterAssignItemValues', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterAssignItemValues', '', false, false)]
     local procedure FillIndirectCostAfterAssignItemValues(var PurchLine: Record "Purchase Line"; Item: Record Item)
     var
         AdditionMgt: Codeunit "HISAddition Mgt.";
     begin
-        PurchLine."Indirect Cost %" := Item."Indirect Cost %" + AdditionMgt.GetAdditionLevel1(PurchLine."Job No.", Item."Gen. Prod. Posting Group", PurchLine.GetDate, false);
+        PurchLine."Indirect Cost %" := Item."Indirect Cost %" + AdditionMgt.GetAdditionLevel1(PurchLine."Job No.", Item."Gen. Prod. Posting Group", PurchLine.GetDate(), false);
         PurchLine."HISNo. 2" := Item."No. 2";
     end;
 
@@ -87,27 +61,27 @@ codeunit 50103 "HISExt. Purchase Line"
     //     PurchaseLineVar."Indirect Cost %" := AdditionMgt.GetAdditionLevel1(PurchaseLineVar."Job No.", Resource."Gen. Prod. Posting Group", PurchaseLineVar.GetDate, false);
     // end;
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnBeforeValidateEvent', 'Job No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnBeforeValidateEvent', 'Job No.', false, false)]
     local procedure TestStatusBeforeValidateJobNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
         // HIS375.DAKO++
-        Rec.TestStatusOpen;
+        Rec.TestStatusOpen();
         // HIS375.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnAfterValidateEvent', 'Unit Cost (LCY)', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Unit Cost (LCY)', false, false)]
     local procedure InitOutStandingAmountAfterValidateUnitCostLCY(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
-        Rec.InitOutstandingAmount;
+        Rec.InitOutstandingAmount();
     end;
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnAfterValidateEvent', 'Job No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Job No.', false, false)]
     local procedure UpdateIndirectUnitCostAfterValidateJobNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
         UpdateIndirectUnitCost(Rec, false);
     end;
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnAfterInitOutstandingAmount', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterInitOutstandingAmount', '', false, false)]
     local procedure InitOutStdAmtWithGKAfterInitOutStandingAmount(var PurchLine: Record "Purchase Line"; xPurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header"; Currency: Record Currency)
     begin
         if PurchLine.Quantity = 0 then begin
@@ -117,7 +91,7 @@ codeunit 50103 "HISExt. Purchase Line"
             PurchLine."HISOutstAmt w. OH Lvl 1 (LCY)" := Round(PurchLine."Outstanding Quantity" * PurchLine."Unit Cost (LCY)");
             // BAse Value:
             PurchLine."HISOutstAmt w. OH Lvl 2 (LCY)" :=
-              PurchLine."HISOutstAmt w. OH Lvl 1 (LCY)" * (1 + AdditionMgt.GetAdditionLevel2(PurchLine."Job No.", PurchLine."Gen. Prod. Posting Group", PurchLine.GetDate) / 100);
+              PurchLine."HISOutstAmt w. OH Lvl 1 (LCY)" * (1 + AdditionMgt.GetAdditionLevel2(PurchLine."Job No.", PurchLine."Gen. Prod. Posting Group", PurchLine.GetDate()) / 100);
         end;
     end;
 
@@ -125,30 +99,29 @@ codeunit 50103 "HISExt. Purchase Line"
     var
         GLAccountLoc: Record "G/L Account";
         ItemLoc: Record Item;
-        ResourceLoc: Record Resource;
-        PurchaseHeaderOldLoc: Record "Purchase Header";
         PurchaseHeaderLoc: Record "Purchase Header";
+        PurchaseHeaderOldLoc: Record "Purchase Header";
+        ResourceLoc: Record Resource;
         ReleasePurchaseDocument: Codeunit "Release Purchase Document";
         NewIndCostLoc: Decimal;
     begin
-        if PurchaseLineVar."No." = '' then begin
+        if PurchaseLineVar."No." = '' then
             exit;
-        end;
         case PurchaseLineVar.Type of
             PurchaseLineVar.Type::"G/L Account":
                 begin
                     GLAccountLoc.Get(PurchaseLineVar."No.");
-                    NewIndCostLoc := AdditionMgt.GetAdditionLevel1(PurchaseLineVar."Job No.", GLAccountLoc."Gen. Prod. Posting Group", PurchaseLineVar.GetDate, false);
+                    NewIndCostLoc := AdditionMgt.GetAdditionLevel1(PurchaseLineVar."Job No.", GLAccountLoc."Gen. Prod. Posting Group", PurchaseLineVar.GetDate(), false);
                 end;
             PurchaseLineVar.Type::Item:
                 begin
                     ItemLoc.Get(PurchaseLineVar."No.");
-                    NewIndCostLoc := ItemLoc."Indirect Cost %" + AdditionMgt.GetAdditionLevel1(PurchaseLineVar."Job No.", ItemLoc."Gen. Prod. Posting Group", PurchaseLineVar.GetDate, false);
+                    NewIndCostLoc := ItemLoc."Indirect Cost %" + AdditionMgt.GetAdditionLevel1(PurchaseLineVar."Job No.", ItemLoc."Gen. Prod. Posting Group", PurchaseLineVar.GetDate(), false);
                 end;
             PurchaseLineVar.Type::Resource:
                 begin
                     ResourceLoc.Get(PurchaseLineVar."No.");
-                    NewIndCostLoc := AdditionMgt.GetAdditionLevel1(PurchaseLineVar."Job No.", ResourceLoc."Gen. Prod. Posting Group", PurchaseLineVar.GetDate, false);
+                    NewIndCostLoc := AdditionMgt.GetAdditionLevel1(PurchaseLineVar."Job No.", ResourceLoc."Gen. Prod. Posting Group", PurchaseLineVar.GetDate(), false);
                 end;
             else
                 exit;
@@ -157,18 +130,15 @@ codeunit 50103 "HISExt. Purchase Line"
         if NewIndCostLoc <> PurchaseLineVar."Indirect Cost %" then begin
             PurchaseHeaderLoc.Get(PurchaseLineVar."Document Type", PurchaseLineVar."Document No.");
             PurchaseHeaderOldLoc := PurchaseHeaderLoc;
-            if PurchaseHeaderLoc.Status <> PurchaseHeaderLoc.Status::Open then begin
+            if PurchaseHeaderLoc.Status <> PurchaseHeaderLoc.Status::Open then
                 ReleasePurchaseDocument.Reopen(PurchaseHeaderLoc);
-            end;
 
             PurchaseLineVar.Validate("Indirect Cost %", NewIndCostLoc);
-            if WithModifyPar then begin
+            if WithModifyPar then
                 PurchaseLineVar.Modify(true);
-            end;
 
-            if PurchaseHeaderOldLoc.Status <> PurchaseHeaderOldLoc.Status::Open then begin
+            if PurchaseHeaderOldLoc.Status <> PurchaseHeaderOldLoc.Status::Open then
                 ReleasePurchaseDocument.Run(PurchaseHeaderLoc);
-            end;
         end;
     end;
 
@@ -177,33 +147,32 @@ codeunit 50103 "HISExt. Purchase Line"
         FaPostingDimLoc: Record "HISFA Posting Type Dimensions";
         DimensionManagement: Codeunit DimensionManagement;
     begin
-        if PurchaseLineVar.Type = PurchaseLineVar.Type::"Fixed Asset" then begin
+        if PurchaseLineVar.Type = PurchaseLineVar.Type::"Fixed Asset" then
             FaPostingDimLoc.AssignFAPostingDim(FaPostingDimLoc."FA Posting Type"::"Acquisition Cost",
               false, PurchaseLineVar."Dimension Set ID");
-        end;
         DimensionManagement.UpdateGlobalDimFromDimSetID(PurchaseLineVar."Dimension Set ID", PurchaseLineVar."Shortcut Dimension 1 Code", PurchaseLineVar."Shortcut Dimension 2 Code");
     end;
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterModifyEvent', '', false, false)]
     local procedure KeepDescriptionOnModifyPurchLine(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; RunTrigger: Boolean)
     var
-        PurchHeader: Record "Purchase Header";
-        PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
         DmyDoc: Record "CDC Document";
-        PurchSI: Codeunit "HISPurchase Order SI";
+        PurchHeader: Record "Purchase Header";
         PurchSetup: Record "Purchases & Payables Setup";
+        PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
+        PurchSI: Codeunit "HISPurchase Order SI";
     begin
         // HIS426.DAKO++
         if not GuiAllowed then
             exit;
         // HIS.DAKO++
-        PurchSetup.Get;
+        PurchSetup.Get();
 
         if Rec.Description <> xRec.Description then begin
             PurchHeader.Get(Rec."Document Type", Rec."Document No.");
             if PurchDocMgt.GetPurchaseDocument(PurchHeader, DmyDoc) then begin
                 if not PurchSetup."HISAlways continue Workflow" then
-                    goDescrDecision := PurchSI.GetDecision
+                    goDescrDecision := PurchSI.GetDecision()
                 // HIS.DAKO++
                 else
                     goDescrDecision := goDescrDecision::"Keep Description";
@@ -212,7 +181,7 @@ codeunit 50103 "HISExt. Purchase Line"
                     if Confirm(DCConnectionQst, true, Rec."Line No.") then begin  // if it does not work (subscribers are always active on a fresh instance, save godescdecision in a single instance cu) -
                         Rec.Description := xRec.Description;                       // and delete it, on closing the pages (or by a timer?), maybe per document no. (also saved in single instance)
                         Rec."Description 2" := xRec."Description 2";
-                        Rec.Modify;
+                        Rec.Modify();
                         goDescrDecision := goDescrDecision::"Keep Description";
                         PurchSI.SetDecision(goDescrDecision);
                     end else
@@ -226,14 +195,14 @@ codeunit 50103 "HISExt. Purchase Line"
                     if goDescrDecision = goDescrDecision::"Keep Description" then begin
                         Rec.Description := xRec.Description;
                         Rec."Description 2" := xRec."Description 2";
-                        Rec.Modify;
+                        Rec.Modify();
                     end;
             end;
         end;
         // HIS426.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnBeforeTestStatusOpen', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnBeforeTestStatusOpen', '', false, false)]
     local procedure TestFinishEntry(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header")
     var
         PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
@@ -245,36 +214,36 @@ codeunit 50103 "HISExt. Purchase Line"
             exit;
 
         PurchaseHeader.TestField(Status, PurchaseHeader.Status::Open);
-        PurchasesPayablesSetupLoc.Get;
+        PurchasesPayablesSetupLoc.Get();
         if PurchasesPayablesSetupLoc."HISUse Finish Entry" then
             PurchaseHeader.TestField(HISFinishEntry, false);
         // HIS375.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, 39, 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterModifyEvent', '', false, false)]
     internal procedure SendPromisedReceiptMail(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; RunTrigger: Boolean)
     var
-        cMail: Codeunit "EMail";
-        MailMessage: codeunit "Email Message";
-        MessageText: Text;
-        Databasename: Text;
         ActiveSession: Record "Active Session";
         PurchHeader: Record "Purchase Header";
         UserSetup: Record "User Setup";
+        cMail: Codeunit Email;
+        MailMessage: Codeunit "Email Message";
         Confirmed: Boolean;
         txtSendMail: Label 'Do you want to send an Info - E-Mail to %1?';
+        Databasename: Text;
+        MessageText: Text;
     begin
         if Rec."Promised Receipt Date" = xRec."Promised Receipt Date" then
             exit;
         if Rec."Document Type" <> Rec."Document Type"::Order then
             exit;
 
-        ActiveSession.SetRange("Server Instance ID", ServiceInstanceId);
-        ActiveSession.SetRange("Session ID", SessionId);
-        ActiveSession.FindFirst;
+        ActiveSession.SetRange("Server Instance ID", ServiceInstanceId());
+        ActiveSession.SetRange("Session ID", SessionId());
+        ActiveSession.FindFirst();
 
-        if PurchHeader.Get(Rec."Document Type", Rec."Document No.") then begin
-            if UserSetup.Get(Rec."HISCauser of Demand") then begin
+        if PurchHeader.Get(Rec."Document Type", Rec."Document No.") then
+            if UserSetup.Get(Rec."HISCauser of Demand") then
                 if UserSetup."E-Mail" <> '' then begin
 
                     MessageText := ActiveSession."Server Computer Name" + ' ' + ActiveSession."Database Name" + ' ' + CompanyName + ' Bestellung ' +
@@ -295,8 +264,5 @@ codeunit 50103 "HISExt. Purchase Line"
                         cMail.Send(MailMessage);
                     end;
                 end;
-            end;
-        end;
     end;
 }
-

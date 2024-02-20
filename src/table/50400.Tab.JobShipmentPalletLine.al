@@ -8,6 +8,7 @@ table 50400 "HISJob Shipment Pallet Line"
     // 000 2021-11-11  stw     932          Created
 
     Caption = 'Job Shipment Pallet Line';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -45,12 +46,12 @@ table 50400 "HISJob Shipment Pallet Line"
                     "Unit of Measure" := ''
                 else begin
                     if not UnitofMeasure.Get("Unit of Measure Code") then
-                        UnitofMeasure.Init;
+                        UnitofMeasure.Init();
                     "Unit of Measure" := UnitofMeasure.Description;
                     if JobDocumentHeader."Language Code" <> '' then begin
                         UnitOfMeasureTranslation.SetRange(Code, "Unit of Measure Code");
                         UnitOfMeasureTranslation.SetRange("Language Code", JobDocumentHeader."Language Code");
-                        if UnitOfMeasureTranslation.FindFirst then
+                        if UnitOfMeasureTranslation.FindFirst() then
                             "Unit of Measure" := UnitOfMeasureTranslation.Description;
                     end;
                 end;
@@ -84,18 +85,14 @@ table 50400 "HISJob Shipment Pallet Line"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnInsert()
     begin
-        GetJobDocumentHeader;
+        GetJobDocumentHeader();
     end;
 
     var
-        UnitofMeasure: Record "Unit of Measure";
         JobDocumentHeader: Record "KVSPSAJob Document Header";
+        UnitofMeasure: Record "Unit of Measure";
         UnitOfMeasureTranslation: Record "Unit of Measure Translation";
 
     local procedure GetJobDocumentHeader()
@@ -104,4 +101,3 @@ table 50400 "HISJob Shipment Pallet Line"
         JobDocumentHeader.Get("Document Type", "Document No.");
     end;
 }
-

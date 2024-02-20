@@ -1,7 +1,7 @@
 tableextension 50099 HIStableextension50099 extends "Phys. Invt. Order Header"
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -24,7 +24,7 @@ tableextension 50099 HIStableextension50099 extends "Phys. Invt. Order Header"
         }
         field(50003; "HISResponsible Resource Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISResponsible Resource No.")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISResponsible Resource No.")));
             Caption = 'Responsible Name';
             Description = 'HIS';
             Editable = false;
@@ -32,4 +32,3 @@ tableextension 50099 HIStableextension50099 extends "Phys. Invt. Order Header"
         }
     }
 }
-

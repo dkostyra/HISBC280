@@ -1,7 +1,7 @@
-tableextension 50162 HIStableextension50162 extends "KVSPSAJobDimValueReportBuffer"
+tableextension 50162 HIStableextension50162 extends KVSPSAJobDimValueReportBuffer
 {
     // #1..19
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,12 +12,10 @@ tableextension 50162 HIStableextension50162 extends "KVSPSAJobDimValueReportBuff
     {
         modify("Job Status")
         {
-            OptionCaption = 'Planning,Quote,Order,Completed,,,,,Lost';
-
             //Unsupported feature: Property Modification (OptionString) on ""Job Status"(Field 12)".
 
             Description = 'KVS: Extend with StatusLost';
+            OptionCaption = 'Planning,Quote,Order,Completed,,,,,Lost';
         }
     }
 }
-

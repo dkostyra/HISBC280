@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50090 "HISAudit Type Card"
 {
+    ApplicationArea = All;
     Caption = 'Audit Type Card';
     PageType = Card;
     SourceTable = "HISAudit Type";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -48,14 +49,14 @@ page 50090 "HISAudit Type Card"
             part("Audit Type Sequences"; "HISAudit Type Sequence  Sub")
             {
                 Caption = 'Audit Type Sequences';
-                SubPageLink = "Audit Type Code" = FIELD(Code), "Audit Type" = FIELD(Type);
+                SubPageLink = "Audit Type Code" = field(Code), "Audit Type" = field(Type);
             }
         }
     }
 
     actions
     {
-        area(reporting)
+        area(Reporting)
         {
             action(List)
             {
@@ -64,10 +65,10 @@ page 50090 "HISAudit Type Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "HISAudit List";
-                RunPageLink = "Audit Type" = FIELD(Type);
+                RunObject = page "HISAudit List";
+                RunPageLink = "Audit Type" = field(Type);
                 RunPageOnRec = false;
-                RunPageView = SORTING("Audit Type Code", "Audit Type", "Audit Reference");
+                RunPageView = sorting("Audit Type Code", "Audit Type", "Audit Reference");
             }
             action(Codes)
             {
@@ -76,10 +77,10 @@ page 50090 "HISAudit Type Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "HISAudit Codes";
-                RunPageLink = "Audit Type" = FIELD(Code);
-                RunPageView = SORTING(Code, "Audit Type")
-                              ORDER(Ascending);
+                RunObject = page "HISAudit Codes";
+                RunPageLink = "Audit Type" = field(Code);
+                RunPageView = sorting(Code, "Audit Type")
+                              order(ascending);
             }
             action("Sequenz Setup")
             {
@@ -88,32 +89,32 @@ page 50090 "HISAudit Type Card"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "HISAudit Sequence";
-                RunPageLink = "Audit Type" = FIELD(Type),
-                              "Audit Type Code" = FIELD(Code);
-                RunPageView = SORTING("Audit Type", "Audit Type Code", "Audit Reference");
+                RunObject = page "HISAudit Sequence";
+                RunPageLink = "Audit Type" = field(Type),
+                              "Audit Type Code" = field(Code);
+                RunPageView = sorting("Audit Type", "Audit Type Code", "Audit Reference");
             }
             action("Work Package Filter Setup")
             {
                 Caption = 'Work Package Filter Setup';
                 Image = FilterLines;
-                RunObject = Page "HISAudit Work Package Filters";
-                RunPageLink = "Audit Code" = FIELD(Code);
-                RunPageView = SORTING("Audit Code", "Work Package Code");
+                RunObject = page "HISAudit Work Package Filters";
+                RunPageLink = "Audit Code" = field(Code);
+                RunPageView = sorting("Audit Code", "Work Package Code");
             }
             action(Refresh)
             {
+                Caption = 'Refresh';
                 Image = AddAction;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
                 trigger OnAction()
                 var
                     pAuditToDo: Page "HISAudit To-Dos";
                 begin
                     pAuditToDo.SetAuditType(Rec.Code);
-                    pAuditToDo.RunModal;
+                    pAuditToDo.RunModal();
                 end;
             }
         }
@@ -121,4 +122,3 @@ page 50090 "HISAudit Type Card"
 }
 
 #pragma implicitwith restore
-

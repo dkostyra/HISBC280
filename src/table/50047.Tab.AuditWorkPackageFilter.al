@@ -1,23 +1,21 @@
 table 50047 "HISAudit Work Package Filter"
 {
-
+    Caption = 'HISAudit Work Package Filter';
+    DataClassification = CustomerContent;
     fields
     {
         field(1; "Audit Code"; Code[20])
         {
             Caption = 'Audit Code';
-            DataClassification = ToBeClassified;
         }
         field(2; "Work Package Code"; Code[20])
         {
             Caption = 'Work Package Code';
-            DataClassification = ToBeClassified;
             TableRelation = "KVSPSAWork Package".Code;
         }
         field(3; "Min. Net Amount"; Decimal)
         {
             Caption = 'Min. Net Amount';
-            DataClassification = ToBeClassified;
         }
     }
 
@@ -28,9 +26,4 @@ table 50047 "HISAudit Work Package Filter"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

@@ -11,13 +11,13 @@ tableextension 50123 HIStableextension50123 extends "Posted Phys. Invt. Rec. Hea
         field(50002; "HISResponsible Resource No."; Code[20])
         {
             Caption = 'Responsible Resource No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = Resource."No.";
         }
         field(50003; "HISResponsible Resource Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISResponsible Resource No.")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISResponsible Resource No.")));
             Caption = 'Responsible Name';
             Editable = false;
             FieldClass = FlowField;
@@ -25,17 +25,16 @@ tableextension 50123 HIStableextension50123 extends "Posted Phys. Invt. Rec. Hea
         field(50004; "HISRecording Resource No."; Code[20])
         {
             Caption = 'Recording Resource No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = Resource."No.";
         }
         field(50005; "HISRecording Resource Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISRecording Resource No.")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISRecording Resource No.")));
             Caption = 'Recording Resource Name';
             Editable = false;
             FieldClass = FlowField;
         }
     }
 }
-

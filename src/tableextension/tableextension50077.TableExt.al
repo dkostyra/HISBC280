@@ -10,7 +10,7 @@ tableextension 50077 HIStableextension50077 extends "Job WIP Total"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Job WIP Total"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("Job WIP Total"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -18,4 +18,3 @@ tableextension 50077 HIStableextension50077 extends "Job WIP Total"
         }
     }
 }
-

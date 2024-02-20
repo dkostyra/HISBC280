@@ -1,13 +1,14 @@
 page 50053 "HISEquipment Spare Parts"
 {
+    ApplicationArea = All;
+    Caption = 'HISEquipment Spare Parts';
     PageType = List;
     SourceTable = "HISEquipment Spare Part";
-    SourceTableView = SORTING("Equipment No.", Code)
-                      WHERE("Equipment No." = CONST(0));
-
+    SourceTableView = sorting("Equipment No.", Code)
+                      where("Equipment No." = const(0));
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -16,9 +17,4 @@ page 50053 "HISEquipment Spare Parts"
             }
         }
     }
-
-    actions
-    {
-    }
 }
-

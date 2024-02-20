@@ -1,7 +1,7 @@
 tableextension 50164 HIStableextension50164 extends "KVSPSAJob Forecast Header"
 {
     // #1..27
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -9,7 +9,7 @@ tableextension 50164 HIStableextension50164 extends "KVSPSAJob Forecast Header"
     // ---------------------------------------------------------------
     // 001 2021-11-15  stw     154          New Fields 50600 -  50604
     //                         195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSTECHNIK GmbH
     // ---------------------------------------------------------------
@@ -104,13 +104,13 @@ tableextension 50164 HIStableextension50164 extends "KVSPSAJob Forecast Header"
         }
         field(50602; "HISJob Responsible Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISJob Person Responsible")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISJob Person Responsible")));
             Caption = 'Job Responsible Name';
             Description = 'KVS001.stw';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50603; "HISJobPersonResponsibleSubst"; Code[20])
+        field(50603; HISJobPersonResponsibleSubst; Code[20])
         {
             Caption = 'Job Person Responsible Substitute';
             DataClassification = CustomerContent;
@@ -120,7 +120,7 @@ tableextension 50164 HIStableextension50164 extends "KVSPSAJob Forecast Header"
         }
         field(50604; "HISJob Responsible Subst. Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISJobPersonResponsibleSubst")));
+            CalcFormula = lookup(Resource.Name where("No." = field(HISJobPersonResponsibleSubst)));
             Caption = 'Job Responsible Substitute Name';
             Description = 'KVS001.stw';
             Editable = false;
@@ -128,7 +128,7 @@ tableextension 50164 HIStableextension50164 extends "KVSPSAJob Forecast Header"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAJob Forecast Header"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAJob Forecast Header"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -136,4 +136,3 @@ tableextension 50164 HIStableextension50164 extends "KVSPSAJob Forecast Header"
         }
     }
 }
-

@@ -11,8 +11,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
     // 004 2023-10-06  stw  HOER99-1763  New Fields for Advance Integration ("Update Adv. Plan on Register", "Allow Create Adv. Entry")
     fields
     {
-
-
         //Unsupported feature: Code Modification on ""Purch. Inv. Reg. Step 2"(Field 105).OnValidate".
 
         //trigger  Inv()
@@ -38,7 +36,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Purch. Cr.Memo Reg. Step 2"(Field 113).OnValidate".
 
         //trigger  Cr()
@@ -63,7 +60,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
         #2..8
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Purch. Auto App. within Var."(Field 118).OnValidate".
 
@@ -108,7 +104,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
                 // Stop KVS001.psc
             end;
         }
-        field(50001; "HISHintForUnmatchedOrderLines"; Option)
+        field(50001; HISHintForUnmatchedOrderLines; Option)
         {
             Caption = 'Hint for Order lines without matched OC Line';
             DataClassification = CustomerContent;
@@ -119,7 +115,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
             trigger OnValidate()
             begin
                 // Start KVS001.psc
-                ModifyAllTemplatesOptions("HISHintForUnmatchedOrderLines", FieldNo("HISHintForUnmatchedOrderLines"));
+                ModifyAllTemplatesOptions(HISHintForUnmatchedOrderLines, FieldNo(HISHintForUnmatchedOrderLines));
                 // Stop KVS001.psc
             end;
         }
@@ -136,7 +132,7 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
                 // Stop KVS001.psc
             end;
         }
-        field(50003; "HISTransferPricestoOrderLines"; Boolean)
+        field(50003; HISTransferPricestoOrderLines; Boolean)
         {
             Caption = 'Transfer Prices to Order Lines';
             DataClassification = CustomerContent;
@@ -146,13 +142,14 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
             trigger OnValidate()
             begin
                 // Start KVS001.psc
-                ModifyAllTemplates(Format("HISTransferPricestoOrderLines", 0, 9), FieldNo("HISTransferPricestoOrderLines"));
+                ModifyAllTemplates(Format(HISTransferPricestoOrderLines, 0, 9), FieldNo(HISTransferPricestoOrderLines));
                 // Stop KVS001.psc
             end;
         }
-        field(50004; "HISTransferQtyfromOrderConf"; Boolean)
+        field(50004; HISTransferQtyfromOrderConf; Boolean)
         {
             Caption = 'Transfer Qty. from Order Conf.';
+            DataClassification = CustomerContent;
             Description = 'KVS003.psc';
         }
         // ToDo : Advance Plan Fields
@@ -184,7 +181,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
         // }
     }
 
-
     //Unsupported feature: Code Modification on "CreateNew(PROCEDURE 1000000008)".
 
     //procedure CreateNew();
@@ -213,7 +209,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
     #4..104
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "MakeUniqueNames(PROCEDURE 161024015)".
 
@@ -253,7 +248,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "Clone(PROCEDURE 1000000000)".
 
     //procedure Clone();
@@ -289,7 +283,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "ManuallyAddTemplField(PROCEDURE 161024013)".
 
     //procedure ManuallyAddTemplField();
@@ -322,7 +315,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
     #65..96
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "CreateMissingDiscChargeField(PROCEDURE 6086200)".
 
@@ -370,7 +362,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "CreateHiddenLineTempFields(PROCEDURE 6085618)".
 
     //procedure CreateHiddenLineTempFields();
@@ -401,7 +392,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
     #24..28
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "ManuallyRemoveTemplField(PROCEDURE 1160040002)".
 
@@ -435,7 +425,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
     #25..43
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "ModifyAllTemplates(PROCEDURE 1)".
 
@@ -485,7 +474,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "DrillDownSearchTexts(PROCEDURE 1160040003)".
 
     //procedure DrillDownSearchTexts();
@@ -514,7 +502,6 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
     end;
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "ImportStylesheet(PROCEDURE 6085579)".
 
@@ -549,4 +536,3 @@ tableextension 50397 HIStableextension50397 extends "CDC Template"
     */
     //end;
 }
-

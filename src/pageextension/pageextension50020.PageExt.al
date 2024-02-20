@@ -1,7 +1,7 @@
 pageextension 50020 HISpageextension50020 extends "Sales Quote"
 {
     // #1..116
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -30,16 +30,6 @@ pageextension 50020 HISpageextension50020 extends "Sales Quote"
         // }
     }
 
-    var
-        _ECMLoc_: Boolean;
-    // ECMManagementLoc: Codeunit "ECM Management";
-
-    var
-        _ECM_: Boolean;
-        FilePlanActive: Boolean;
-        QueryActive: Boolean;
-
-
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
     //trigger OnAfterGetRecord()
@@ -66,7 +56,6 @@ pageextension 50020 HISpageextension50020 extends "Sales Quote"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -80,7 +69,6 @@ pageextension 50020 HISpageextension50020 extends "Sales Quote"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
@@ -103,7 +91,6 @@ pageextension 50020 HISpageextension50020 extends "Sales Quote"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -112,7 +99,6 @@ pageextension 50020 HISpageextension50020 extends "Sales Quote"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -141,4 +127,3 @@ pageextension 50020 HISpageextension50020 extends "Sales Quote"
     */
     //end;
 }
-

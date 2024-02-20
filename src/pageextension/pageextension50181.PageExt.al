@@ -1,7 +1,7 @@
 pageextension 50181 HISpageextension50181 extends "KVSPSAJob Column Layout"
 {
     // #1..16
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -14,9 +14,9 @@ pageextension 50181 HISpageextension50181 extends "KVSPSAJob Column Layout"
         {
             field("HISInclude in Project Control"; Rec."HISInclude in Project Control")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
     }
 }
-

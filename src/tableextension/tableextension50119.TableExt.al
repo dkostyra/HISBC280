@@ -10,11 +10,9 @@ tableextension 50119 HIStableextension50119 extends "Issued Deliv. Reminder Line
     {
         modify("Vendor Item No.")
         {
-
             //Unsupported feature: Property Modification (Data type) on ""Vendor Item No."(Field 18)".
 
             Description = 'HIS Increased Length from 20 to 30';
         }
     }
 }
-

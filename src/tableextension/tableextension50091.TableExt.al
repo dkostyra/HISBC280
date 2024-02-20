@@ -1,7 +1,7 @@
 tableextension 50091 HIStableextension50091 extends "FA Ledger Entry"
 {
     // #1..20
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,4 +18,3 @@ tableextension 50091 HIStableextension50091 extends "FA Ledger Entry"
         }
     }
 }
-

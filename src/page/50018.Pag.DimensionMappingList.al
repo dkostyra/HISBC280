@@ -1,13 +1,14 @@
 page 50018 "HISDimension Mapping List"
 {
+    ApplicationArea = All;
     Caption = 'Dimension Mapping List';
-    CardPageID = "HISDimension Mapping Card";
+    CardPageId = "HISDimension Mapping Card";
     PageType = List;
     SourceTable = "HISDimension Mapping";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -37,9 +38,4 @@ page 50018 "HISDimension Mapping List"
             }
         }
     }
-
-    actions
-    {
-    }
 }
-

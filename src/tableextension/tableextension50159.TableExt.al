@@ -1,7 +1,7 @@
 tableextension 50159 HIStableextension50159 extends KVSPSAPostedJobEvalTemplHdr
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50159 HIStableextension50159 extends KVSPSAPostedJobEvalTemplHdr
     //                                       50601 - 50610 Value 1 - Value 10 (Decimal)
     //                                       50611 - 50620 Value Type 1 - Value Type 10 (Code20)
     //                         195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -23,15 +23,16 @@ tableextension 50159 HIStableextension50159 extends KVSPSAPostedJobEvalTemplHdr
     {
         field(50000; "HISResponsibility Center"; Code[10])
         {
-            CalcFormula = Lookup(Job."KVSPSAResponsibility Center" WHERE("No." = FIELD("Job No.")));
+            CalcFormula = lookup(Job."KVSPSAResponsibility Center" where("No." = field("Job No.")));
             Caption = 'Responsibility Center';
             Description = 'HIS104.dako';
+            Editable = false;
             FieldClass = FlowField;
             TableRelation = "Responsibility Center";
         }
         field(50600; "HISJob Description"; Text[100])
         {
-            CalcFormula = Lookup(Job.Description WHERE("No." = FIELD("Job No.")));
+            CalcFormula = lookup(Job.Description where("No." = field("Job No.")));
             Caption = 'Job Description';
             Description = 'KVS001.stw';
             Editable = false;
@@ -199,7 +200,7 @@ tableextension 50159 HIStableextension50159 extends KVSPSAPostedJobEvalTemplHdr
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(KVSPSAPostedJobEvalTemplHdr."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAPostedJobEvalTemplHdr."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -207,4 +208,3 @@ tableextension 50159 HIStableextension50159 extends KVSPSAPostedJobEvalTemplHdr
         }
     }
 }
-

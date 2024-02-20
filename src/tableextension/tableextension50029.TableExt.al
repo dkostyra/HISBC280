@@ -1,7 +1,7 @@
 tableextension 50029 HIStableextension50029 extends "Purch. Rcpt. Header"
 {
     // #1..104
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -9,7 +9,7 @@ tableextension 50029 HIStableextension50029 extends "Purch. Rcpt. Header"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-20  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,7 +17,7 @@ tableextension 50029 HIStableextension50029 extends "Purch. Rcpt. Header"
     // ---------------------------------------------------------------
     // 001 2021-11-05  stw                  Field "Document Archived" added
     //                         195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -29,12 +29,12 @@ tableextension 50029 HIStableextension50029 extends "Purch. Rcpt. Header"
         field(50077; "HISAudit mandatory"; Boolean)
         {
             Caption = 'Audit mandatory';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS166';
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Purch. Rcpt. Header"."KVSPSAJob No." WHERE("KVSPSAJob No." = FIELD("KVSPSAJob No.")));
+            CalcFormula = lookup("Purch. Rcpt. Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -54,4 +54,3 @@ tableextension 50029 HIStableextension50029 extends "Purch. Rcpt. Header"
     //     }
     // }
 }
-

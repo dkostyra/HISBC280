@@ -1,7 +1,7 @@
 pageextension 50264 HISpageextension50264 extends "KVSPSAZDE-Cards List"
 {
     // #1..23
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -10,10 +10,11 @@ pageextension 50264 HISpageextension50264 extends "KVSPSAZDE-Cards List"
     // 001 2021-11-23  stw     79           New Report-Printing Action
     actions
     {
-        addfirst(reporting)
+        addfirst(Reporting)
         {
             action("HISTime Card")
             {
+                ApplicationArea = All;
                 Caption = 'Time Card';
                 Image = "Report";
                 Promoted = true;
@@ -67,4 +68,3 @@ pageextension 50264 HISpageextension50264 extends "KVSPSAZDE-Cards List"
         }
     }
 }
-

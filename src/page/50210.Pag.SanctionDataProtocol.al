@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50210 "HISSanction Data Protocol"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50210 "HISSanction Data Protocol"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -117,7 +118,7 @@ page 50210 "HISSanction Data Protocol"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(SendCurrTransPerMail)
             {
@@ -128,8 +129,6 @@ page 50210 "HISSanction Data Protocol"
                 PromotedIsBig = true;
 
                 trigger OnAction()
-                var
-                    ZerberusSanctionCheckMgtLoc: Codeunit "Zerberus Sanction Check Mgt.";
                 begin
                     // ToDo : Zerberus Send Mail
                     //ZerberusSanctionCheckMgtLoc.SendMailToSCheckOfficer(Rec."Transaction No.");
@@ -144,8 +143,6 @@ page 50210 "HISSanction Data Protocol"
                 PromotedIsBig = true;
 
                 trigger OnAction()
-                var
-                    ZerberusSanctionCheckMgtLoc: Codeunit "Zerberus Sanction Check Mgt.";
                 begin
                     // ToDo : Zerberus Single Check
                     //ZerberusSanctionCheckMgtLoc.RunSingleCheckFromLog(Rec."Transaction No.");
@@ -156,17 +153,17 @@ page 50210 "HISSanction Data Protocol"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CheckStatus;
+        CheckStatus();
     end;
 
     trigger OnAfterGetRecord()
     begin
-        CheckStatus;
+        CheckStatus();
     end;
 
     trigger OnModifyRecord(): Boolean
     begin
-        CheckStatus;
+        CheckStatus();
     end;
 
     var
@@ -179,21 +176,18 @@ page 50210 "HISSanction Data Protocol"
     begin
         case Rec.Type of
             Rec.Type::Customer:
-                begin
-                    RecRefLoc.Open(DATABASE::Customer);
-                end;
+
+                RecRefLoc.Open(Database::Customer);
             Rec.Type::Vendor:
-                begin
-                    RecRefLoc.Open(DATABASE::Vendor);
-                end;
-            else begin
+
+                RecRefLoc.Open(Database::Vendor);
+            else
                 exit;
-            end;
         end;
         FieldRefLoc := RecRefLoc.Field(1);
 
         FieldRefLoc.SetRange(Rec."No.");
-        if RecRefLoc.FindFirst then begin
+        if RecRefLoc.FindFirst() then begin
             FieldRefLoc := RecRefLoc.Field(91000); // Sanction Check Status
             SanctionStatus := FieldRefLoc.Value;
         end;
@@ -201,4 +195,3 @@ page 50210 "HISSanction Data Protocol"
 }
 
 #pragma implicitwith restore
-

@@ -2,7 +2,7 @@
 pageextension 50197 HISpageextension50197 extends KVSPSAPSPJobBudgetLineTemplate
 {
     // #1..20
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,6 +17,7 @@ pageextension 50197 HISpageextension50197 extends KVSPSAPSPJobBudgetLineTemplate
         {
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -24,14 +25,17 @@ pageextension 50197 HISpageextension50197 extends KVSPSAPSPJobBudgetLineTemplate
         {
             field("HISDirect Unit Cost (LCY)"; Rec."HISDirect Unit Cost (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISBudget Calculation"; Rec."HISBudget Calculation")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISPurchase By Vendor"; Rec."HISPurchase By Vendor")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -39,4 +43,3 @@ pageextension 50197 HISpageextension50197 extends KVSPSAPSPJobBudgetLineTemplate
 }
 
 #pragma implicitwith restore
-

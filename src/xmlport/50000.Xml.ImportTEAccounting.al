@@ -29,11 +29,10 @@ xmlport 50000 "HISImport TE Accounting"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        case DocTypeInput of
+                        case doctypeinput of
                             'Rechnung':
-                                begin
-                                    "Gen. Journal Line"."Document Type" := "Gen. Journal Line"."Document Type"::Invoice;
-                                end;
+
+                                "Gen. Journal Line"."Document Type" := "Gen. Journal Line"."Document Type"::Invoice;
                         end;
                     end;
                 }
@@ -49,11 +48,10 @@ xmlport 50000 "HISImport TE Accounting"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        case AccountTypeInput of
+                        case accounttypeinput of
                             'Kreditor':
-                                begin
-                                    "Gen. Journal Line"."Account Type" := "Gen. Journal Line"."Account Type"::Vendor;
-                                end;
+
+                                "Gen. Journal Line"."Account Type" := "Gen. Journal Line"."Account Type"::Vendor;
                         end;
                     end;
                 }
@@ -103,7 +101,7 @@ xmlport 50000 "HISImport TE Accounting"
 
                     trigger OnBeforePassVariable()
                     begin
-                        "Gen. Journal Line".Correction := CorrectionInput = 'Ja';
+                        "Gen. Journal Line".Correction := correctioninput = 'Ja';
                     end;
                 }
 
@@ -120,11 +118,6 @@ xmlport 50000 "HISImport TE Accounting"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
@@ -134,18 +127,17 @@ xmlport 50000 "HISImport TE Accounting"
     begin
         GenJournalLine2.SetRange("Journal Template Name", GenJnlTemplName);
         GenJournalLine2.SetRange("Journal Batch Name", GenJnlBatchName);
-        if GenJournalLine2.FindLast then begin
-            LineNo := GenJournalLine2."Line No.";
-        end else begin
+        if GenJournalLine2.FindLast() then
+            LineNo := GenJournalLine2."Line No."
+        else
             LineNo := 0;
-        end;
     end;
 
     var
         GenJournalLine2: Record "Gen. Journal Line";
-        LineNo: Integer;
-        GenJnlTemplName: Code[10];
         GenJnlBatchName: Code[10];
+        GenJnlTemplName: Code[10];
+        LineNo: Integer;
 
     internal procedure SetGenJnlLineInfo(GenJnlTemplNamePar: Code[10]; GenJnlBatchNamePar: Code[10])
     begin
@@ -153,4 +145,3 @@ xmlport 50000 "HISImport TE Accounting"
         GenJnlBatchName := GenJnlBatchNamePar;
     end;
 }
-

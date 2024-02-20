@@ -1,7 +1,7 @@
 tableextension 50017 HIStableextension50017 extends "Company Information"
 {
     // #1..68
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -11,20 +11,17 @@ tableextension 50017 HIStableextension50017 extends "Company Information"
     //                         251          new field 50000 "Certificate Picture" (BLOB)
     fields
     {
-        field(50000; "HISCertificate Picture"; BLOB)
+        field(50000; "HISCertificate Picture"; Blob)
         {
             Caption = 'Certificate Picture';
             DataClassification = CustomerContent;
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
     }
 
     //Unsupported feature: Variable Insertion (Variable: _KVS_) (VariableCollection) on "IBANError(PROCEDURE 12)".
 
-
     //Unsupported feature: Variable Insertion (Variable: SAPSingleInstaceMgtLoc) (VariableCollection) on "IBANError(PROCEDURE 12)".
-
-
 
     //Unsupported feature: Code Modification on "IBANError(PROCEDURE 12)".
 
@@ -51,4 +48,3 @@ tableextension 50017 HIStableextension50017 extends "Company Information"
     */
     //end;
 }
-

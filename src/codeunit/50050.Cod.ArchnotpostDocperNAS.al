@@ -345,7 +345,6 @@ codeunit 50050 "HISArch. not post. Doc per NAS"
                                     end;
                                 end;
                             end;
-
                         until ReportSelection.Next = 0;
                     end;
                     if ArchivingOK then begin

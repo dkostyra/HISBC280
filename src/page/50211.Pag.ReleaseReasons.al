@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50211 "HISRelease Reasons"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50211 "HISRelease Reasons"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -23,11 +24,6 @@ page 50211 "HISRelease Reasons"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

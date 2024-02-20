@@ -11,6 +11,7 @@ table 50615 "HISTime Check Setup"
     //                         1573         New Field "Auto Release on Posting"
 
     Caption = 'Time Check Setup';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -40,7 +41,7 @@ table 50615 "HISTime Check Setup"
         {
             Caption = 'Default Time Source';
             OptionCaption = 'None,Setup,Work Template,TempVision';
-            OptionMembers = "None",Setup,"Work Template",TempVision;
+            OptionMembers = None,Setup,"Work Template",TempVision;
         }
         field(24; "Warning On Days Without Cap."; Boolean)
         {
@@ -59,9 +60,4 @@ table 50615 "HISTime Check Setup"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

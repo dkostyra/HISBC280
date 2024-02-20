@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50052 "HISEPlan Log Entries"
 {
+    ApplicationArea = All;
+    Caption = 'HISEPlan Log Entries';
     Editable = false;
     PageType = List;
     SourceTable = "HISEPlan Log";
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -25,11 +26,6 @@ page 50052 "HISEPlan Log Entries"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

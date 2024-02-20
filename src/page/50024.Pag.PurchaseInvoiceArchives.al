@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50024 "HISPurchase Invoice Archives"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -8,7 +9,7 @@ page 50024 "HISPurchase Invoice Archives"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -16,7 +17,7 @@ page 50024 "HISPurchase Invoice Archives"
     // ---------------------------------------------------------------
     // 000 2021-11-30  stw     774          Added FilePlan
     //                         956          Correct FilePlan-Trigger
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -26,15 +27,15 @@ page 50024 "HISPurchase Invoice Archives"
     // 002 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
 
     Caption = 'Purchase Invoice Archives';
-    CardPageID = "CDC Purchase Invoice Archive";
+    CardPageId = "CDC Purchase Invoice Archive";
     Editable = false;
     PageType = List;
     SourceTable = "Purchase Header Archive";
-    SourceTableView = WHERE("Document Type" = CONST(Invoice));
+    SourceTableView = where("Document Type" = const(Invoice));
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
@@ -154,7 +155,7 @@ page 50024 "HISPurchase Invoice Archives"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
@@ -175,7 +176,7 @@ page 50024 "HISPurchase Invoice Archives"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("Ver&sion")
             {
@@ -183,26 +184,26 @@ page 50024 "HISPurchase Invoice Archives"
                 Image = Versions;
                 action(Dimensions)
                 {
-                    AccessByPermission = TableData Dimension = R;
+                    AccessByPermission = tabledata Dimension = R;
                     Caption = 'Dimensions';
                     Image = Dimensions;
-                    ShortCutKey = 'Shift+Ctrl+D';
+                    ShortcutKey = 'Shift+Ctrl+D';
 
                     trigger OnAction()
                     begin
-                        Rec.ShowDimensions;
+                        Rec.ShowDimensions();
                     end;
                 }
                 action("Co&mments")
                 {
                     Caption = 'Co&mments';
                     Image = ViewComments;
-                    RunObject = Page "Purch. Archive Comment Sheet";
-                    RunPageLink = "Document Type" = FIELD("Document Type"),
-                                  "No." = FIELD("No."),
-                                  "Document Line No." = CONST(0),
-                                  "Doc. No. Occurrence" = FIELD("Doc. No. Occurrence"),
-                                  "Version No." = FIELD("Version No.");
+                    RunObject = page "Purch. Archive Comment Sheet";
+                    RunPageLink = "Document Type" = field("Document Type"),
+                                  "No." = field("No."),
+                                  "Document Line No." = const(0),
+                                  "Doc. No. Occurrence" = field("Doc. No. Occurrence"),
+                                  "Version No." = field("Version No.");
                 }
             }
         }
@@ -222,18 +223,15 @@ page 50024 "HISPurchase Invoice Archives"
     var
     //ECMManagementLoc: Codeunit "ECM Management";
     begin
-        Rec.SetSecurityFilterOnRespCenter;
+        Rec.SetSecurityFilterOnRespCenter();
         // ToDo : ECM File Plan Integration
         // START ECM001.stw
         //FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header Archive", 2);
         // STOP ECM001.stw
         // HIS.DAKO++
-        SetVendorFilter;
+        SetVendorFilter();
         // HIS.DAKO--
     end;
-
-    var
-        FilePlanActive: Boolean;
 
     local procedure _HISFct_()
     begin
@@ -241,13 +239,13 @@ page 50024 "HISPurchase Invoice Archives"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -257,4 +255,3 @@ page 50024 "HISPurchase Invoice Archives"
 }
 
 #pragma implicitwith restore
-

@@ -1,5 +1,6 @@
 report 50005 "HISCreate PSPs from Template"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ report 50005 "HISCreate PSPs from Template"
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING("No.") ORDER(Ascending) WHERE("KVSPSACopy PSP from Template" = FILTER(<> ''));
+            DataItemTableView = sorting("No.") order(ascending) where("KVSPSACopy PSP from Template" = filter(<> ''));
             RequestFilterFields = "No.", Status, "Bill-to Customer No.";
 
             trigger OnAfterGetRecord()
@@ -32,7 +33,7 @@ report 50005 "HISCreate PSPs from Template"
 
             trigger OnPostDataItem()
             begin
-                Window.Close;
+                Window.Close();
             end;
 
             trigger OnPreDataItem()
@@ -43,25 +44,12 @@ report 50005 "HISCreate PSPs from Template"
         }
     }
 
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
-        }
-    }
-
     labels
     {
     }
 
     var
         Window: Dialog;
-        NoOfRecs: Integer;
         Counter: Integer;
+        NoOfRecs: Integer;
 }
-

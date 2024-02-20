@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50110 "HISaWf To-Do Cockpit"
 {
+    ApplicationArea = All;
+    Caption = 'HISaWf To-Do Cockpit';
     PageType = List;
     SourceTable = "aWF - To-do";
     SourceTableTemporary = true;
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -29,7 +30,7 @@ page 50110 "HISaWf To-Do Cockpit"
 
     actions
     {
-        area(creation)
+        area(Creation)
         {
             action(ControlAssignto)
             {
@@ -45,15 +46,14 @@ page 50110 "HISaWf To-Do Cockpit"
                 trigger OnAction()
                 var
                     WorkflowReferenceType: Record "aWF - Reference Type";
-                    Workflow: Record "aWF - Workflow";
                     TodoManagement: Codeunit "aWF - To-do Management";
                     RecRef: RecordRef;
                     ToDoNoEditingAssign: Code[20];
                 begin
                     ToDoNoEditingAssign := Rec."No.";
-                    if Rec."To-do Type" = Rec."To-do Type"::"Follow-up" then begin
-                        TodoManagement.ShowResubmissionURL2009(Rec);
-                    end else begin
+                    if Rec."To-do Type" = Rec."To-do Type"::"Follow-up" then
+                        TodoManagement.ShowResubmissionURL2009(Rec)
+                    else begin
                         RecRef.GetTable(Rec);
                         WorkflowReferenceType.EditingAssignTo(RecRef);
                     end;
@@ -74,23 +74,22 @@ page 50110 "HISaWf To-Do Cockpit"
         NextNo: Integer;
     begin
         NextNo := 0;
-        Rec.DeleteAll;
+        Rec.DeleteAll();
         if pCompName <> '' then
             Comp.SetFilter(Name, pCompName);
-        if Comp.FindSet then
+        if Comp.FindSet() then
             repeat
                 lToDo.ChangeCompany(Comp.Name);
-                if lToDo.FindSet then
+                if lToDo.FindSet() then
                     repeat
                         NextNo += 1;
-                        Rec.Init;
+                        Rec.Init();
                         Rec.TransferFields(lToDo);
                         Rec."No." := Format(NextNo);
-                        Rec.Insert;
-                    until lToDo.Next = 0;
-            until Comp.Next = 0;
+                        Rec.Insert();
+                    until lToDo.Next() = 0;
+            until Comp.Next() = 0;
     end;
 }
 
 #pragma implicitwith restore
-

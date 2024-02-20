@@ -1,7 +1,7 @@
 tableextension 50038 HIStableextension50038 extends Job
 {
     // #1..233
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -31,7 +31,7 @@ tableextension 50038 HIStableextension50038 extends Job
     //                         1093         Correct Captions, Editable False for HIS002
     //                         1306         Skip Block Check
     //                         1420         Transfer Administration Job from Job Template to new integrated Dimension Value
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -68,18 +68,15 @@ tableextension 50038 HIStableextension50038 extends Job
 
         //     Description = 'KVS Extend Status with Lost';
         // }
-        modify("kvspsaExt. Job No.")
+        modify("KVSPSAExt. Job No.")
         {
-            TableRelation = Job;
-
             //Unsupported feature: Property Insertion (ValidateTableRelation) on ""Ext. Job No."(Field 5025983)".
-
 
             //Unsupported feature: Property Insertion (TestTableRelation) on ""Ext. Job No."(Field 5025983)".
 
             Description = 'KVS TableRelation without Validation';
+            TableRelation = Job;
         }
-
 
         //Unsupported feature: Code Modification on "Status(Field 19).OnValidate".
 
@@ -117,7 +114,6 @@ tableextension 50038 HIStableextension50038 extends Job
         #5..20
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Sell-to Customer No."(Field 5026060).OnValidate".
 
@@ -200,13 +196,12 @@ tableextension 50038 HIStableextension50038 extends Job
             trigger OnValidate()
             begin
                 // HIS102.DAKO++
-                if "HISWarranty Duration" <> ZeroDateFormula then begin
+                if "HISWarranty Duration" <> ZeroDateFormula then
                     if "HISWarranty Begin Date" <> 0D then
                         "HISWarranty End Date" := CalcDate("HISWarranty Duration", "HISWarranty Begin Date")
                     else
                         if "HISPlanned Warranty Begin Date" <> 0D then
                             "HISWarranty End Date" := CalcDate("HISWarranty Duration", "HISPlanned Warranty Begin Date");
-                end;
                 // HIS102.DAKO--
             end;
         }
@@ -220,10 +215,9 @@ tableextension 50038 HIStableextension50038 extends Job
             begin
                 // HIS102.DAKO++
                 if "HISWarranty Begin Date" = 0D then
-                    if "HISWarranty Duration" <> ZeroDateFormula then begin
+                    if "HISWarranty Duration" <> ZeroDateFormula then
                         if "HISPlanned Warranty Begin Date" <> 0D then
                             "HISWarranty End Date" := CalcDate("HISWarranty Duration", "HISPlanned Warranty Begin Date");
-                    end;
                 // HIS102.DAKO--
             end;
         }
@@ -243,10 +237,10 @@ tableextension 50038 HIStableextension50038 extends Job
             MaxValue = 100;
             MinValue = 0;
         }
-        field(50010; "HISPostSalesInvAmountAdv"; Decimal)
+        field(50010; HISPostSalesInvAmountAdv; Decimal)
         {
-            CalcFormula = Sum("Sales Invoice Line".Amount WHERE("Job No." = FIELD("No."),
-                                                                 "Prepayment Line" = CONST(true)));
+            CalcFormula = sum("Sales Invoice Line".Amount where("Job No." = field("No."),
+                                                                 "Prepayment Line" = const(true)));
             Caption = 'Post. Sales Inv. Amount Adv.';
             Description = 'HIS009.DKO';
             Editable = false;
@@ -254,9 +248,9 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50011; "HISJob Proceeds"; Decimal)
         {
-            CalcFormula = Sum("KVSPSAJobPSPLine"."Total Price (ICY)" WHERE(Type = CONST("Work Package"),
-                                                                            "Job No." = FIELD("No."),
-                                                                            Active = CONST(true)));
+            CalcFormula = sum(KVSPSAJobPSPLine."Total Price (ICY)" where(Type = const("Work Package"),
+                                                                            "Job No." = field("No."),
+                                                                            Active = const(true)));
             Caption = 'Job Proceeds';
             Description = 'HIS009.DKO';
             Editable = false;
@@ -274,19 +268,19 @@ tableextension 50038 HIStableextension50038 extends Job
             DataClassification = CustomerContent;
             Description = 'HIS108.DKO';
         }
-        field(50014; "HISPostSalesCrMAmountAdv"; Decimal)
+        field(50014; HISPostSalesCrMAmountAdv; Decimal)
         {
-            CalcFormula = Sum("Sales Cr.Memo Line".Amount WHERE("Job No." = FIELD("No."),
-                                                                 "Prepayment Line" = CONST(true)));
+            CalcFormula = sum("Sales Cr.Memo Line".Amount where("Job No." = field("No."),
+                                                                 "Prepayment Line" = const(true)));
             Caption = 'Post. Sales CrM. Amount Adv.';
             Description = 'HIS121.DAKO';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50015; "HISNoOfArchivedPurchOrders"; Integer)
+        field(50015; HISNoOfArchivedPurchOrders; Integer)
         {
-            CalcFormula = Count("Purchase Header Archive" WHERE("Document Type" = CONST(Order),
-                                                                 "KVSPSAJob No." = FIELD("No.")));
+            CalcFormula = count("Purchase Header Archive" where("Document Type" = const(Order),
+                                                                 "KVSPSAJob No." = field("No.")));
             Caption = 'No. of archived Purch. Orders';
             Description = 'HIS122.DAKO';
             Editable = false;
@@ -300,7 +294,7 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50020; "HISNo. of Sub Jobs"; Integer)
         {
-            CalcFormula = Count(Job WHERE("KVSPSAExt. Job No." = FIELD("No.")));
+            CalcFormula = count(Job where("KVSPSAExt. Job No." = field("No.")));
             Caption = 'No. of Sub Jobs';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -342,7 +336,7 @@ tableextension 50038 HIStableextension50038 extends Job
             Caption = 'Job Phase';
             DataClassification = CustomerContent;
             Description = 'HIS416.DAKO';
-            TableRelation = HISAttribute.Code WHERE("Table No." = CONST(167));
+            TableRelation = HISAttribute.Code where("Table No." = const(167));
         }
         field(50052; HISStrategy; Text[250])
         {
@@ -408,7 +402,7 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50062; "HISBranch of Contact"; Code[10])
         {
-            CalcFormula = Max("Contact Industry Group"."Industry Group Code" WHERE("Contact No." = FIELD("Sell-to Contact No.")));
+            CalcFormula = max("Contact Industry Group"."Industry Group Code" where("Contact No." = field("Sell-to Contact No.")));
             Caption = 'Branch of Contact';
             Description = 'HIS416.DAKO';
             Editable = false;
@@ -440,7 +434,7 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50067; "HISBranch Description"; Text[100])
         {
-            CalcFormula = Lookup("Industry Group".Description WHERE(Code = FIELD("HISBranch of Contact")));
+            CalcFormula = lookup("Industry Group".Description where(Code = field("HISBranch of Contact")));
             Caption = 'Branch Description';
             Description = 'HIS416.DAKO';
             Editable = false;
@@ -456,14 +450,14 @@ tableextension 50038 HIStableextension50038 extends Job
         field(50070; "HISVT Job No."; Code[20])
         {
             Caption = 'VT Job No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = Job."No.";
         }
         field(50071; "HISJob Classification"; Option)
         {
             Caption = 'Job Classification';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             OptionCaption = ' ,A,B,C';
             OptionMembers = " ",A,B,C;
@@ -471,48 +465,48 @@ tableextension 50038 HIStableextension50038 extends Job
         field(50075; "HISProduct Comm. Grp. Code"; Code[10])
         {
             Caption = 'Product Comm. Grp. Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = KVSKBAProductCommissionGroup;
         }
         field(50080; "HISNo. of Ports"; Decimal)
         {
             Caption = 'No. of Ports';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50081; "HISBin Size"; Option)
         {
             Caption = 'Bin Size';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             OptionCaption = ' ,220mm,330mm,425mm';
             OptionMembers = " ","220mm","330mm","425mm";
         }
         field(50082; "HISERP System Customer"; Text[50])
         {
             Caption = 'ERP System Customer';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(50083; "HISGoods in /h"; Decimal)
         {
             Caption = 'Goods in /h';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(50084; "HISPicks /h"; Decimal)
         {
             Caption = 'Picks /h';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(50085; "HISPL AT"; Code[20])
         {
             Caption = 'PL AT';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = Resource."No.";
         }
         field(50086; "HISPL AT Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISPL AT")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISPL AT")));
             Caption = 'PL AT Name';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -521,13 +515,13 @@ tableextension 50038 HIStableextension50038 extends Job
         field(50087; "HISPL IT"; Code[20])
         {
             Caption = 'PL IT';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = Resource."No.";
         }
         field(50088; "HISPL IT Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISPL IT")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISPL IT")));
             Caption = 'PL IT Name';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -535,12 +529,12 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50090; "HISAudit Result"; Decimal)
         {
-            CalcFormula = Average("HISAudit Header".Rating WHERE("Audit Type" = CONST(Job),
-                                                               "Audit Reference" = FIELD("No."),
-                                                               "Relevant to Assessment" = CONST(true),
-                                                               Date = FIELD("Posting Date Filter"),
-                                                               Optional = CONST(false),
-                                                               Status = CONST(Released)));
+            CalcFormula = average("HISAudit Header".Rating where("Audit Type" = const(Job),
+                                                               "Audit Reference" = field("No."),
+                                                               "Relevant to Assessment" = const(true),
+                                                               Date = field("Posting Date Filter"),
+                                                               Optional = const(false),
+                                                               Status = const(Released)));
             Caption = 'Audit Result';
             Description = 'HIS468';
             Editable = false;
@@ -548,27 +542,28 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50091; "HISOptional Audit Result"; Decimal)
         {
-            CalcFormula = Average("HISAudit Header".Rating WHERE("Audit Type" = CONST(Job),
-                                                               "Audit Reference" = FIELD("No."),
-                                                               "Relevant to Assessment" = CONST(true),
-                                                               Date = FIELD("Posting Date Filter"),
-                                                               Optional = CONST(true),
-                                                               Status = CONST(Released)));
+            CalcFormula = average("HISAudit Header".Rating where("Audit Type" = const(Job),
+                                                               "Audit Reference" = field("No."),
+                                                               "Relevant to Assessment" = const(true),
+                                                               Date = field("Posting Date Filter"),
+                                                               Optional = const(true),
+                                                               Status = const(Released)));
             Caption = 'Optional Audit Result';
             Description = 'HIS';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(50099; "HISCommission Posted (SP2)"; Boolean)
         {
             Caption = 'Commission Posted (SP2)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             Editable = false;
         }
         field(50100; "HISCommission Posted (SP)"; Boolean)
         {
             Caption = 'Commission Posted (SP)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             Editable = false;
         }
@@ -580,8 +575,8 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50501; "HISIndividual Field Value 1"; Text[50])
         {
-            CaptionClass = GetIndividualFieldCaption(1);
             Caption = 'Individual Field Value 1';
+            CaptionClass = GetIndividualFieldCaption(1);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
@@ -593,8 +588,8 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50503; "HISIndividual Field Value 2"; Text[50])
         {
-            CaptionClass = GetIndividualFieldCaption(2);
             Caption = 'Individual Field Value 2';
+            CaptionClass = GetIndividualFieldCaption(2);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
@@ -606,8 +601,8 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50505; "HISIndividual Field Value 3"; Text[50])
         {
-            CaptionClass = GetIndividualFieldCaption(3);
             Caption = 'Individual Field Value 3';
+            CaptionClass = GetIndividualFieldCaption(3);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
@@ -619,8 +614,8 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50507; "HISIndividual Field Value 4"; Text[50])
         {
-            CaptionClass = GetIndividualFieldCaption(4);
             Caption = 'Individual Field Value 4';
+            CaptionClass = GetIndividualFieldCaption(4);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
@@ -632,8 +627,8 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50509; "HISIndividual Field Value 5"; Text[50])
         {
-            CaptionClass = GetIndividualFieldCaption(5);
             Caption = 'Individual Field Value 5';
+            CaptionClass = GetIndividualFieldCaption(5);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
@@ -645,8 +640,8 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50512; "HISIndividual Field Value 6"; Text[50])
         {
-            CaptionClass = GetIndividualFieldCaption(6);
             Caption = 'Individual Field Value 6';
+            CaptionClass = GetIndividualFieldCaption(6);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
@@ -660,8 +655,8 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50521; "HISJob Loss Reason Description"; Text[50])
         {
-            AccessByPermission = TableData "HISJob Loss Reason" = R;
-            CalcFormula = Lookup("HISJob Loss Reason".Description WHERE(Code = FIELD("HISJob Loss Reason Code")));
+            AccessByPermission = tabledata "HISJob Loss Reason" = R;
+            CalcFormula = lookup("HISJob Loss Reason".Description where(Code = field("HISJob Loss Reason Code")));
             Caption = 'Job Loss Reason Description';
             Description = 'KVS001.stw';
             Editable = false;
@@ -676,9 +671,8 @@ tableextension 50038 HIStableextension50038 extends Job
             trigger OnValidate()
             begin
                 // START KVS013.stw
-                if "HISFinal Invoice Created" then begin
-                    CheckOpenPurchaseOrders;
-                end;
+                if "HISFinal Invoice Created" then
+                    CheckOpenPurchaseOrders();
                 // STOP KVS013.stw
             end;
         }
@@ -705,8 +699,8 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50611; "HISPurchLiability w OH.L1(LCY)"; Decimal)
         {
-            CalcFormula = Sum("Purchase Line"."HISOutstAmt w. OH Lvl 1 (LCY)" WHERE("Document Type" = CONST(Order),
-                                                                                     "Job No." = FIELD("No.")));
+            CalcFormula = sum("Purchase Line"."HISOutstAmt w. OH Lvl 1 (LCY)" where("Document Type" = const(Order),
+                                                                                     "Job No." = field("No.")));
             Caption = 'Purchase Liability with Overhead Level 1 (LCY)';
             Description = 'KVS: Like Field 5026058, but with Overhead Level 1 (New Field in PurchLine)';
             Editable = false;
@@ -714,8 +708,8 @@ tableextension 50038 HIStableextension50038 extends Job
         }
         field(50612; "HISPurchLiability w OH.L2(LCY)"; Decimal)
         {
-            CalcFormula = Sum("Purchase Line"."HISOutstAmt w. OH Lvl 2 (LCY)" WHERE("Document Type" = CONST(Order),
-                                                                                     "Job No." = FIELD("No.")));
+            CalcFormula = sum("Purchase Line"."HISOutstAmt w. OH Lvl 2 (LCY)" where("Document Type" = const(Order),
+                                                                                     "Job No." = field("No.")));
             Caption = 'Purchase Liability with Overhead Level 2 (LCY)';
             Description = 'KVS: Like Field 5026058, but with Overhead  Level 2 (New Field in PurchLine)';
             Editable = false;
@@ -724,12 +718,13 @@ tableextension 50038 HIStableextension50038 extends Job
         field(50800; "HISOutline Agreement No."; Code[20])
         {
             Caption = 'Outline Agreement No.';
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "HISOutline Agreement";
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(Job."No." WHERE("No." = FIELD("No.")));
+            CalcFormula = lookup(Job."No." where("No." = field("No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -744,8 +739,6 @@ tableextension 50038 HIStableextension50038 extends Job
     // }
 
     //Unsupported feature: Property Deletion (Local) on "JobLedgEntryExist(PROCEDURE 5)".
-
-
 
     //Unsupported feature: Code Modification on "JobLedgEntryExist(PROCEDURE 5)".
 
@@ -770,7 +763,6 @@ tableextension 50038 HIStableextension50038 extends Job
     #1..18
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "UpdateCust(PROCEDURE 4)".
 
@@ -808,13 +800,9 @@ tableextension 50038 HIStableextension50038 extends Job
 
     //Unsupported feature: Variable Insertion (Variable: _KVSLoc_) (VariableCollection) on "TestBlocked(PROCEDURE 6)".
 
-
     //Unsupported feature: Variable Insertion (Variable: UserSetupLoc) (VariableCollection) on "TestBlocked(PROCEDURE 6)".
 
-
     //Unsupported feature: Variable Insertion (Variable: SingleInstanceMgt) (VariableCollection) on "TestBlocked(PROCEDURE 6)".
-
-
 
     //Unsupported feature: Code Modification on "TestBlocked(PROCEDURE 6)".
 
@@ -859,8 +847,6 @@ tableextension 50038 HIStableextension50038 extends Job
 
     //Unsupported feature: Variable Insertion (Variable: HISMgt) (VariableCollection) on "UpdateDimIntoPSP(PROCEDURE 5025903)".
 
-
-
     //Unsupported feature: Code Modification on "UpdateDimIntoPSP(PROCEDURE 5025903)".
 
     //procedure UpdateDimIntoPSP();
@@ -882,7 +868,6 @@ tableextension 50038 HIStableextension50038 extends Job
     // HIS253.DAKO--
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "CalcBudgetIndicators(PROCEDURE 5025862)".
 
@@ -933,8 +918,6 @@ tableextension 50038 HIStableextension50038 extends Job
 
     //Unsupported feature: Property Deletion (Local) on "OpenEvalEntriesExisting(PROCEDURE 5025867)".
 
-
-
     //Unsupported feature: Code Modification on "OpenEvalEntriesExisting(PROCEDURE 5025867)".
 
     //procedure OpenEvalEntriesExisting();
@@ -958,7 +941,6 @@ tableextension 50038 HIStableextension50038 extends Job
     #1..14
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "CheckToFinish(PROCEDURE 5025851)".
 
@@ -1007,9 +989,8 @@ tableextension 50038 HIStableextension50038 extends Job
     local procedure GetIndividualFieldCaption(FieldNoPar: Integer): Text
     begin
         // START KVS001.stw
-        if not (FieldNoPar in [1 .. 6]) then begin
+        if not (FieldNoPar in [1 .. 6]) then
             Error(C_KVS_InternalErrorErr);
-        end;
         case FieldNoPar of
             1:
                 exit("HISIndividual Field Caption 1");
@@ -1030,53 +1011,51 @@ tableextension 50038 HIStableextension50038 extends Job
     procedure GetIndividualFieldCaption2(FieldNoPar: Integer): Text
     begin
         // START KVS001.stw
-        if not (FieldNoPar in [1 .. 6]) then begin
+        if not (FieldNoPar in [1 .. 6]) then
             Error(C_KVS_InternalErrorErr);
-        end;
         exit(StrSubstNo(C_KVS_IndFieldCaptionTxt, FieldNoPar));
         // STOP KVS001.stw
     end;
 
     procedure AssistEditWithoutWriting(JobVar: Record Job): Boolean
     var
+        JobsSetup: Record "Jobs Setup";
         SingleInstanceMgtLoc: Codeunit "HISSingle Instance Mgt";
         SelectedLoc: Boolean;
-        JobsSetup: Record "Jobs Setup";
     begin
         // START KVS001.stw
         //GetJobSetup;
-        JobsSetup.GET();
+        JobsSetup.Get();
         JobsSetup.TestField("Job Nos.");
         SelectedLoc := NoSeriesMgt.SelectSeries(JobsSetup."Job Nos.", JobVar."No. Series", "No. Series");
-        if SelectedLoc then begin
-            SingleInstanceMgtLoc.SetJobNoSeries("No. Series");
-        end else begin
+        if SelectedLoc then
+            SingleInstanceMgtLoc.SetJobNoSeries("No. Series")
+        else
             SingleInstanceMgtLoc.SetJobNoSeries('');
-        end;
         exit(SelectedLoc);
         // STOP KVS001.stw
     end;
 
     procedure CreateJobShipment(JobPar: Record Job)
     var
+        JobsSetup: Record "Jobs Setup";
         JobShipment: Record "KVSPSAJob Document Header";
         JobShipmentHeader: Record "KVSPSAJob Document Header";
         JobShipmentLine: Record "KVSPSAJob Document Line";
         JobShipmentPage: Page "KVSPSAJob Shipment";
-        JobsSetup: Record "Jobs Setup";
     begin
         // START KVS001.stw
         //GetJobSetup;
-        JobsSetup.GET();
-        JobShipmentHeader.Init;
+        JobsSetup.Get();
+        JobShipmentHeader.Init();
         JobShipmentHeader."Document Type" := JobShipmentHeader."Document Type"::"Job Shipment";
         JobShipmentHeader."No." := '';
         JobShipmentHeader.Insert(true);
         JobShipmentHeader.Validate("Job No.", JobPar."No.");
         JobShipmentHeader."Posting Date" := Today;
-        JobShipmentHeader.Modify;
+        JobShipmentHeader.Modify();
 
-        JobShipmentLine.Init;
+        JobShipmentLine.Init();
         JobShipmentLine."Document Type" := JobShipmentLine."Document Type"::"Job Shipment";
         JobShipmentLine."Document No." := JobShipmentHeader."No.";
         JobShipmentLine."Line No." := 10000;
@@ -1089,14 +1068,14 @@ tableextension 50038 HIStableextension50038 extends Job
         JobShipmentLine."No Usage Posting" := true;
         JobShipmentLine.Validate(Quantity, 1);
 
-        JobShipmentLine.Insert;
+        JobShipmentLine.Insert();
 
         if Confirm(C_KVS_ConfirmJobShipmentCreated, true, JobShipmentHeader."No.") then begin
-            Commit;
+            Commit();
             JobShipment.SetRange("Document Type", JobShipmentHeader."Document Type");
             JobShipment.SetRange("No.", JobShipmentHeader."No.");
             JobShipmentPage.SetTableView(JobShipment);
-            JobShipmentPage.RunModal;
+            JobShipmentPage.RunModal();
         end;
         // STOP KVS001.stw
     end;
@@ -1108,17 +1087,15 @@ tableextension 50038 HIStableextension50038 extends Job
     begin
         // START KVS001.stw
         OnBeforeCheckOpenPurchaseOrders(Rec, HandledLoc);
-        if HandledLoc then begin
+        if HandledLoc then
             exit;
-        end;
 
-        PurchaseLineLoc.Reset;
+        PurchaseLineLoc.Reset();
         PurchaseLineLoc.SetRange("Job No.", "No.");
         PurchaseLineLoc.SetRange("Document Type", PurchaseLineLoc."Document Type"::Order);
         PurchaseLineLoc.SetFilter("Outstanding Quantity", '<>0');
-        if not PurchaseLineLoc.IsEmpty then begin
+        if not PurchaseLineLoc.IsEmpty then
             Message(C_KVS_PurchOrdersExistMsg);
-        end;
         // STOP KVS001.stw
     end;
 
@@ -1140,28 +1117,26 @@ tableextension 50038 HIStableextension50038 extends Job
         CalcFields("KVSPSAActive Job Budget Name", "KVSPSAActive Version No.");
         if "KVSPSAActive Version No." = '' then begin
             PSPHeaderLoc.SetRange("Job No.", "No.");
-            if not PSPHeaderLoc.FindLast then begin
-                PSPHeaderLoc.Init;
+            if not PSPHeaderLoc.FindLast() then begin
+                PSPHeaderLoc.Init();
                 PSPHeaderLoc."Job No." := "No.";
-                PSPHeaderLoc."Job Budget Name" := PSPHeaderLoc.FindStandardBudget;
-                PSPHeaderLoc.CreateNew;  //Version No.
+                PSPHeaderLoc."Job Budget Name" := PSPHeaderLoc.FindStandardBudget();
+                PSPHeaderLoc.CreateNew();  //Version No.
                 PSPHeaderLoc.Active := true;
                 PSPHeaderLoc.Insert(true);
-                Commit;
+                Commit();
             end;
-        end else begin
+        end else
             PSPHeaderLoc.Get("No.", "KVSPSAActive Job Budget Name", "KVSPSAActive Version No.");
-        end;
-        PSAJobPSPLineLoc.Reset;
+        PSAJobPSPLineLoc.Reset();
         PSAJobPSPLineLoc.FilterGroup(2);
         PSAJobPSPLineLoc.SetRange("Job No.", "No.");
         PSAJobPSPLineLoc.SetRange("Job Budget Name", PSPHeaderLoc."Job Budget Name");
         PSAJobPSPLineLoc.SetRange("Version No.", PSPHeaderLoc."Version No.");
         PSAJobPSPLineLoc.FilterGroup(0);
-        if OnlyOpenPSPLinesPar then begin
+        if OnlyOpenPSPLinesPar then
             PSAJobPSPLineLoc.SetRange("Work Status", PSAJobPSPLineLoc."Work Status"::open, PSAJobPSPLineLoc."Work Status"::"in progress");
-        end;
-        PAGE.Run(PAGE::"HISJob Budget Change Log List", PSAJobPSPLineLoc);
+        Page.Run(Page::"HISJob Budget Change Log List", PSAJobPSPLineLoc);
         // DAKO--
     end;
 
@@ -1173,28 +1148,25 @@ tableextension 50038 HIStableextension50038 extends Job
         // DAKO++
         CalcFields("KVSPSAActive Job Budget Name", "KVSPSAActive Version No.");
         if PSPHeaderLoc.Get("No.", "KVSPSAActive Job Budget Name", "KVSPSAActive Version No.") then begin
-            PSAJobPSPLineLoc.Reset;
+            PSAJobPSPLineLoc.Reset();
             PSAJobPSPLineLoc.FilterGroup(2);
             PSAJobPSPLineLoc.SetRange("Job No.", "No.");
             PSAJobPSPLineLoc.SetRange("Job Budget Name", PSPHeaderLoc."Job Budget Name");
             PSAJobPSPLineLoc.SetRange("Version No.", PSPHeaderLoc."Version No.");
             PSAJobPSPLineLoc.FilterGroup(0);
-            PAGE.Run(PAGE::"HISHLG PSP Lines with Budget", PSAJobPSPLineLoc);
+            Page.Run(Page::"HISHLG PSP Lines with Budget", PSAJobPSPLineLoc);
         end;
         // DAKO--
     end;
 
     //Unsupported feature: Property Modification (Fields) on "DropDown(FieldGroup 1)".
 
-
     var
         ZeroDateFormula: DateFormula;
-        HISMgt: Codeunit "HIS Management";
         C_HIS_CheckWarrantyDate1Err: Label '%1 is not allowed to be before %2.';
         C_HIS_CheckWarrantyDate2Err: Label '%1 is not allowed to be after %2.';
-        C_KVS_InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
-        C_KVS_IndFieldCaptionTxt: Label 'Individual Field %1';
         C_KVS_ConfirmJobShipmentCreated: Label 'Job Shipment %1 created, do you want to modify the document?';
+        C_KVS_IndFieldCaptionTxt: Label 'Individual Field %1';
+        C_KVS_InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
         C_KVS_PurchOrdersExistMsg: Label 'There exists purchase orders which still have to be shipped.';
 }
-

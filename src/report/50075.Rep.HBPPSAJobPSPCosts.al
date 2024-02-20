@@ -1,5 +1,7 @@
 report 50075 "HISHBP PSA Job PSP Costs"
 {
+    ApplicationArea = All;
+    Caption = 'HISHBP PSA Job PSP Costs';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------
@@ -430,7 +432,6 @@ report 50075 "HISHBP PSA Job PSP Costs"
 
     requestpage
     {
-
         layout
         {
             area(content)
@@ -557,4 +558,3 @@ report 50075 "HISHBP PSA Job PSP Costs"
     end;
     */
 }
-

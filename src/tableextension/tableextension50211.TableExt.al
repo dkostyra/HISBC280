@@ -1,7 +1,7 @@
-tableextension 50211 HIStableextension50211 extends "kvsPSA Work-Hour Template"
+tableextension 50211 HIStableextension50211 extends "KVSPSA Work-Hour Template"
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -24,4 +24,3 @@ tableextension 50211 HIStableextension50211 extends "kvsPSA Work-Hour Template"
         }
     }
 }
-

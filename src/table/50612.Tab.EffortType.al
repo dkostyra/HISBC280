@@ -12,8 +12,9 @@ table 50612 "HISEffort Type"
     //                         517          New field Use Diff. in Rem Budget Boolean
 
     Caption = 'Effort Type';
-    DrillDownPageID = "HISEffort Types";
-    LookupPageID = "HISEffort Types";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISEffort Types";
+    LookupPageId = "HISEffort Types";
 
     fields
     {
@@ -41,16 +42,13 @@ table 50612 "HISEffort Type"
                             "Use Diff. in Rem Budget" := false;
                         end;
                     "Effort Source"::External:
-                        begin
-                            "Print Amount Only" := true;
-                        end;
+
+                        "Print Amount Only" := true;
                     "Effort Source"::"Travel Costs":
-                        begin
-                            "Use Diff. in Rem Budget" := false;
-                        end;
-                    else begin
+
+                        "Use Diff. in Rem Budget" := false;
+                    else
                         FieldError("Effort Source");
-                    end;
                 end;
             end;
         }
@@ -66,14 +64,11 @@ table 50612 "HISEffort Type"
             trigger OnValidate()
             begin
                 if "Print Amount Only" then begin
-                    if not ("Effort Source" in ["Effort Source"::External, "Effort Source"::"Travel Costs"]) then begin
+                    if not ("Effort Source" in ["Effort Source"::External, "Effort Source"::"Travel Costs"]) then
                         FieldError("Effort Source");
-                    end;
-                end else begin
-                    if not ("Effort Source" in ["Effort Source"::Internal, "Effort Source"::"Travel Costs"]) then begin
+                end else
+                    if not ("Effort Source" in ["Effort Source"::Internal, "Effort Source"::"Travel Costs"]) then
                         FieldError("Effort Source");
-                    end;
-                end;
             end;
         }
         field(21; "Use Diff. in Rem Budget"; Boolean)
@@ -82,9 +77,8 @@ table 50612 "HISEffort Type"
 
             trigger OnValidate()
             begin
-                if "Use Diff. in Rem Budget" then begin
+                if "Use Diff. in Rem Budget" then
                     TestField("Effort Source", "Effort Source"::External);
-                end;
             end;
         }
     }
@@ -109,20 +103,17 @@ table 50612 "HISEffort Type"
         PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
         PSAJobBudgetLineTemplateLoc: Record "KVSPSA Job BudgetLine Template";
     begin
-        PSAJobBudgetLineLoc.Reset;
+        PSAJobBudgetLineLoc.Reset();
         PSAJobBudgetLineLoc.SetRange("HISEffort Type Code", Code);
-        if not PSAJobBudgetLineLoc.IsEmpty then begin
+        if not PSAJobBudgetLineLoc.IsEmpty then
             Error(C_KVS_RecordUsedErr, TableCaption, Code);
-        end;
 
-        PSAJobBudgetLineTemplateLoc.Reset;
+        PSAJobBudgetLineTemplateLoc.Reset();
         PSAJobBudgetLineTemplateLoc.SetRange("HISEffort Type Code", Code);
-        if not PSAJobBudgetLineTemplateLoc.IsEmpty then begin
+        if not PSAJobBudgetLineTemplateLoc.IsEmpty then
             Error(C_KVS_RecordUsedErr, TableCaption, Code);
-        end;
     end;
 
     var
         C_KVS_RecordUsedErr: Label '%1 %2 is used and must not be deleted.';
 }
-

@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50036 "HISAudit List"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -9,14 +10,14 @@ page 50036 "HISAudit List"
     // 000 ?       ?           DAKO    ?            ?
 
     Caption = 'Audit List';
-    CardPageID = "HISAudit Card";
+    CardPageId = "HISAudit Card";
     Editable = false;
     PageType = List;
     SourceTable = "HISAudit Header";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -43,11 +44,6 @@ page 50036 "HISAudit List"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

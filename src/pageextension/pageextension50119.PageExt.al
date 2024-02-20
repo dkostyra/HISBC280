@@ -1,7 +1,7 @@
 pageextension 50119 HISpageextension50119 extends "Purchase Order Archive Subform"
 {
     // #1..48
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -14,10 +14,10 @@ pageextension 50119 HISpageextension50119 extends "Purchase Order Archive Subfor
         {
             action("HISEquipment Card")
             {
+                ApplicationArea = All;
                 Caption = 'Equipment Card';
                 Description = 'HIS New';
                 Image = MaintenanceRegistrations;
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -31,4 +31,3 @@ pageextension 50119 HISpageextension50119 extends "Purchase Order Archive Subfor
         }
     }
 }
-

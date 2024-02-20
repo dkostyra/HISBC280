@@ -12,6 +12,7 @@ tableextension 50383 HIStableextension50383 extends "aWF - Time of Absence"
         field(50000; "HISReplacement by"; Code[20])
         {
             Caption = 'Replacement by';
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "aWF - Employee".Code;
 
@@ -20,9 +21,8 @@ tableextension 50383 HIStableextension50383 extends "aWF - Time of Absence"
                 // START KVS001.stw
                 if ("HISReplacement by" <> xRec."HISReplacement by") and
                    (CurrFieldNo = FieldNo("HISReplacement by"))
-                then begin
+                then
                     "HISManually Changed" := true;
-                end;
                 // STOP KVS001.stw
             end;
         }
@@ -35,4 +35,3 @@ tableextension 50383 HIStableextension50383 extends "aWF - Time of Absence"
         }
     }
 }
-

@@ -1,6 +1,7 @@
 table 50039 "HISInsurance Text Line"
 {
-
+    Caption = 'HISInsurance Text Line';
+    DataClassification = CustomerContent;
     fields
     {
         field(1; "Table No."; Integer)
@@ -35,10 +36,6 @@ table 50039 "HISInsurance Text Line"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     internal procedure EditText()
     var
         OneEditorMgtLoc: Codeunit KVSKBAEditorMgt;
@@ -46,4 +43,3 @@ table 50039 "HISInsurance Text Line"
         OneEditorMgtLoc.RunEditor(Rec.Text) //   TextEditInsurance(Rec);
     end;
 }
-

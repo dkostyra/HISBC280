@@ -5,22 +5,24 @@ tableextension 50358 HIStableextension50358 extends MailEntryLine9TVX
         field(9990; HISRecordDateModify; Date)
         {
             Caption = 'RecordDateModify';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(9991; HISRecordTimeModify; Time)
         {
             Caption = 'RecordTimeModify';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(9992; HISRecordUserNoModify; Code[50])
         {
             Caption = 'RecordUserNoModify';
+            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "User Setup"."User ID";
             ValidateTableRelation = false;
         }
     }
-
 
     //Unsupported feature: Code Modification on "OnInsert".
 
@@ -49,7 +51,6 @@ tableextension 50358 HIStableextension50358 extends MailEntryLine9TVX
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "OnModify".
 
     //trigger OnModify()
@@ -76,7 +77,6 @@ tableextension 50358 HIStableextension50358 extends MailEntryLine9TVX
     Rec.RecordUserNoModify := UpperCase(UserId);
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnRename".
 
@@ -105,4 +105,3 @@ tableextension 50358 HIStableextension50358 extends MailEntryLine9TVX
     */
     //end;
 }
-

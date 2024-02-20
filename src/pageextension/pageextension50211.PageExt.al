@@ -2,7 +2,7 @@
 pageextension 50211 HISpageextension50211 extends KVSPSAPostedJobEvalTemplate
 {
     // #1..15
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,6 +15,7 @@ pageextension 50211 HISpageextension50211 extends KVSPSAPostedJobEvalTemplate
         {
             field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -22,4 +23,3 @@ pageextension 50211 HISpageextension50211 extends KVSPSAPostedJobEvalTemplate
 }
 
 #pragma implicitwith restore
-

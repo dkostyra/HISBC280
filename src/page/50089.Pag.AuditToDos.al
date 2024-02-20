@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50089 "HISAudit To-Dos"
 {
+    ApplicationArea = All;
     Caption = 'Audit To-Dos';
     Editable = false;
     PageType = List;
@@ -9,7 +10,7 @@ page 50089 "HISAudit To-Dos"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -69,9 +70,9 @@ page 50089 "HISAudit To-Dos"
                 field("Existing Audit"; AuditNo)
                 {
                     Caption = 'Existing Audit';
-                    DrillDownPageID = "HISAudit List";
+                    DrillDownPageId = "HISAudit List";
                     Editable = false;
-                    LookupPageID = "HISAudit List";
+                    LookupPageId = "HISAudit List";
                     TableRelation = "HISAudit Header"."No.";
                     Visible = false;
                 }
@@ -85,15 +86,15 @@ page 50089 "HISAudit To-Dos"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Refresh)
             {
+                Caption = 'Refresh';
                 Image = AddAction;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
                 trigger OnAction()
                 begin
                     AuditMgt.CreateTempAudit(Rec, AuditTypeCode);
@@ -101,15 +102,14 @@ page 50089 "HISAudit To-Dos"
             }
             action("Create Audit")
             {
+                Caption = 'Create Audit';
                 Image = Confirm;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
                 trigger OnAction()
                 var
                     AuditMgt: Codeunit "HISNew Audit Management";
-                    cDocNo: Code[20];
                 begin
 
                     //IF "Document Type" = 0 THEN
@@ -147,8 +147,8 @@ page 50089 "HISAudit To-Dos"
 
     var
         AuditMgt: Codeunit "HISNew Audit Management";
-        AuditNo: Integer;
         AuditTypeCode: Code[20];
+        AuditNo: Integer;
 
     internal procedure SetAuditType(pAuditTypeCode: Code[20])
     begin
@@ -157,4 +157,3 @@ page 50089 "HISAudit To-Dos"
 }
 
 #pragma implicitwith restore
-

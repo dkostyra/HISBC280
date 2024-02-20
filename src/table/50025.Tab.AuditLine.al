@@ -1,6 +1,7 @@
 table 50025 "HISAudit Line"
 {
     Caption = 'Audit Line';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -26,7 +27,6 @@ table 50025 "HISAudit Line"
             trigger OnValidate()
             var
                 AuditCode: Record "HISAudit Code";
-                dFactor: Decimal;
                 msgPercent: Decimal;
             begin
                 AuditCode.Get("Audit Code", "Audit Type");
@@ -34,9 +34,9 @@ table 50025 "HISAudit Line"
                 if (Rating < AuditCode."Min. Value") or (Rating > AuditCode."Max. Value") then
                     Error(Text001, AuditCode."Min. Value", AuditCode."Max. Value");
 
-                if not AuditCode."School Rating" then begin
-                    Percent := (Rating / AuditCode."Max. Value") * 100;
-                end else begin
+                if not AuditCode."School Rating" then
+                    Percent := (Rating / AuditCode."Max. Value") * 100
+                else begin
                     Percent := 100 - ((Rating / (AuditCode."Max. Value" + 1)) * 100);
                     if Rating = AuditCode."Min. Value" then
                         Percent := 100;
@@ -54,11 +54,9 @@ table 50025 "HISAudit Line"
                 if Percent > 80 then
                     Indicator := '*****';
 
-                if AuditCode."Default Description" <> '' then begin
-                    if (Comment = '') or (StrPos(AuditCode."Default Description", Comment) <> 0) then begin
+                if AuditCode."Default Description" <> '' then
+                    if (Comment = '') or (StrPos(AuditCode."Default Description", Comment) <> 0) then
                         Comment := SelectStr(Rating, AuditCode."Default Description");
-                    end;
-                end;
 
                 "Weightning Value" := ((Percent * "Weightning Factor") / 100);
                 if Percent <= 40 then begin
@@ -107,8 +105,8 @@ table 50025 "HISAudit Line"
         }
         field(11; "Min. Value"; Decimal)
         {
-            CalcFormula = Lookup("HISAudit Code"."Min. Value" WHERE(Code = FIELD("Audit Code"),
-                                                                  "Audit Type" = FIELD("Audit Type")));
+            CalcFormula = lookup("HISAudit Code"."Min. Value" where(Code = field("Audit Code"),
+                                                                  "Audit Type" = field("Audit Type")));
             Caption = 'Min. Value';
             DecimalPlaces = 0 : 2;
             Editable = false;
@@ -116,8 +114,8 @@ table 50025 "HISAudit Line"
         }
         field(12; "Max. Value"; Decimal)
         {
-            CalcFormula = Lookup("HISAudit Code"."Max. Value" WHERE("Audit Type" = FIELD("Audit Type"),
-                                                                  Code = FIELD("Audit Code")));
+            CalcFormula = lookup("HISAudit Code"."Max. Value" where("Audit Type" = field("Audit Type"),
+                                                                  Code = field("Audit Code")));
             Caption = 'Max. Value';
             DecimalPlaces = 0 : 2;
             Editable = false;
@@ -126,7 +124,6 @@ table 50025 "HISAudit Line"
         field(15; "Full Points"; Boolean)
         {
             Caption = 'Full Points';
-            DataClassification = ToBeClassified;
 
             trigger OnValidate()
             var
@@ -138,31 +135,28 @@ table 50025 "HISAudit Line"
                         Validate(Rating, AuditCode."Min. Value")
                     else
                         Validate(Rating, AuditCode."Max. Value");
-                end else begin
+                end else
                     if AuditCode."School Rating" then
                         Validate(Rating, AuditCode."Max. Value")
                     else
                         Validate(Rating, AuditCode."Min. Value");
-                end;
             end;
         }
         field(16; "Yes-No"; Option)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Yes-No';
             OptionCaption = ' ,Yes,No';
             OptionMembers = " ",Yes,No;
-
             trigger OnValidate()
             var
                 AuditCode: Record "HISAudit Code";
             begin
                 AuditCode.Get("Audit Code", "Audit Type");
-                if AuditCode."YesNo Question" then begin
+                if AuditCode."YesNo Question" then
                     if "Yes-No" = "Yes-No"::Yes then
                         Validate("Full Points", true)
                     else
                         Validate("Full Points", false);
-                end;
             end;
         }
         field(20; Indicator; Text[5])
@@ -170,15 +164,14 @@ table 50025 "HISAudit Line"
             Caption = 'Indicator';
             Editable = false;
         }
-        field(30; "Progress Bar"; BLOB)
+        field(30; "Progress Bar"; Blob)
         {
             Caption = 'Indicator';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
         field(31; "Relevance definable"; Boolean)
         {
             Caption = 'Relevance definable';
-            DataClassification = ToBeClassified;
         }
     }
 
@@ -190,18 +183,7 @@ table 50025 "HISAudit Line"
         }
     }
 
-    fieldgroups
-    {
-    }
-
-    trigger OnModify()
-    var
-        rAuditHeader: Record "HISAudit Header";
-    begin
-    end;
-
     var
         Text001: Label 'Please enter values between %1 and %2.';
         txtBadConf: Label 'Are you sure to give only %1 Percent (Stars %2 from *****)?';
 }
-

@@ -1,14 +1,18 @@
 report 50106 "HISAbgleich Rueckstellungen"
 {
+    ApplicationArea = All;
+    Caption = 'HISAbgleich Rueckstellungen';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/AbgleichRueckstellungen.rdlc';
-
     dataset
     {
         dataitem(Job; Job)
         {
             RequestFilterFields = "No.", "HISFinal Invoice Created", "HISPostings Allowed Until";
-            column(Job_No; Job."No.")
+            column(GlobalActAmt; GlobalActAmt)
+            {
+            }
+            column(GlobalDeActAmt; GlobalDeActAmt)
             {
             }
             column(Job_Description; Job.Description)
@@ -20,29 +24,26 @@ report 50106 "HISAbgleich Rueckstellungen"
             column(Job_FinalInv; Job."HISFinal Invoice Created")
             {
             }
-            column(TotalDiff; TotalDiff)
-            {
-            }
-            column(GlobalActAmt; GlobalActAmt)
-            {
-            }
-            column(GlobalDeActAmt; GlobalDeActAmt)
-            {
-            }
-            column(TotalAmt; TotalAmt)
+            column(Job_No; Job."No.")
             {
             }
             column(JobFilterText; JobFilter)
             {
             }
+            column(TotalAmt; TotalAmt)
+            {
+            }
+            column(TotalDiff; TotalDiff)
+            {
+            }
             dataitem("Purchase Line"; "Purchase Line")
             {
-                DataItemLink = "Job No." = FIELD("No.");
-                DataItemTableView = SORTING("Document Type", "Document No.", "Line No.") ORDER(Ascending) WHERE("Amt. Rcd. Not Invoiced" = FILTER(<> 0), "Document Type" = CONST(Order));
-                column(PLine_DocNo; "Purchase Line"."Document No.") { }
+                DataItemLink = "Job No." = field("No.");
+                DataItemTableView = sorting("Document Type", "Document No.", "Line No.") order(ascending) where("Amt. Rcd. Not Invoiced" = filter(<> 0), "Document Type" = const(Order));
+                column(PHeader_DcoDate; DocDate) { }
                 column(PLine_Amount; "Purchase Line"."Amt. Rcd. Not Invoiced (LCY)") { }
                 column(PLine_Descr; "Purchase Line".Description) { }
-                column(PHeader_DcoDate; DocDate) { }
+                column(PLine_DocNo; "Purchase Line"."Document No.") { }
                 column(PLine_Total; TotalLineAmt) { }
 
                 trigger OnAfterGetRecord()
@@ -55,16 +56,16 @@ report 50106 "HISAbgleich Rueckstellungen"
             }
             dataitem("Job Ledger Entry"; "Job Ledger Entry")
             {
-                DataItemLink = "Job No." = FIELD("No.");
-                DataItemTableView = SORTING("Job No.", "Job Task No.", "Entry Type", "Posting Date") WHERE(Type = CONST(Resource), "Entry Type" = CONST(Usage), "KVSPSAPostPurchInvLedgEntry" = CONST(0));
-                column(JobEntry_JobNo; "Job Ledger Entry"."Job No.") { }
+                DataItemLink = "Job No." = field("No.");
+                DataItemTableView = sorting("Job No.", "Job Task No.", "Entry Type", "Posting Date") where(Type = const(Resource), "Entry Type" = const(Usage), KVSPSAPostPurchInvLedgEntry = const(0));
+                column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)") { }
+                column(JobEntry_Description; "Job Ledger Entry".Description) { }
                 column(JobEntry_EntryNo; "Job Ledger Entry"."Entry No.") { }
+                column(JobEntry_JobNo; "Job Ledger Entry"."Job No.") { }
+                column(JobEntry_No; "Job Ledger Entry"."No.") { }
                 column(JobEntry_PostingDate; "Job Ledger Entry"."Posting Date") { }
                 column(JobEntry_ToDoNo; "Job Ledger Entry"."KVSPSATo-Do No.19") { }
                 column(JobEntry_Type; "Job Ledger Entry".Type) { }
-                column(JobEntry_No; "Job Ledger Entry"."No.") { }
-                column(JobEntry_Description; "Job Ledger Entry".Description) { }
-                column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)") { }
                 column(TotalResAmt; TotalResAmt) { }
 
                 trigger OnAfterGetRecord()
@@ -75,7 +76,7 @@ report 50106 "HISAbgleich Rueckstellungen"
                     //IF rResource.Type <> rResource.Type::Extern THEN
                     //  CurrReport.SKIP;
                     if not rResource."KVSPSAUse Purch. Inv. Ledger" then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
                 end;
             }
 
@@ -91,7 +92,7 @@ report 50106 "HISAbgleich Rueckstellungen"
                 CalcAmtRcpt(Job."No.");
                 CalcAmtResource(Job."No.");
                 if (TotalDiff = 0) and (TotalLineAmt = 0) and (TotalResAmt = 0) then
-                    CurrReport.Skip;
+                    CurrReport.Skip();
                 TotalAmt := TotalLineAmt + TotalResAmt;
                 MatchBuffer.SetRange("Document No.", Job."No.");
                 //IF MatchBuffer.FINDFIRST THEN REPEAT
@@ -106,57 +107,43 @@ report 50106 "HISAbgleich Rueckstellungen"
         }
     }
 
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
-        }
-    }
-
     labels
     {
     }
 
     var
+        MatchBuffer: Record "Ledger Entry Matching Buffer" temporary;
+        DocDate: Date;
+        DiffAmt: Decimal;
         GlobalActAmt: Decimal;
         GlobalDeActAmt: Decimal;
-        DiffAmt: Decimal;
+        TotalAmt: Decimal;
         TotalDiff: Decimal;
         TotalLineAmt: Decimal;
         TotalResAmt: Decimal;
-        TotalAmt: Decimal;
-        DocDate: Date;
-        GLAccountNo: Code[20];
-        MatchBuffer: Record "Ledger Entry Matching Buffer" temporary;
         NextEntryNo: Integer;
         JobFilter: Text[250];
 
     local procedure CalcTotalDiff(JobNo: Code[20]; var ActAmt: Decimal; var DeActAmt: Decimal): Decimal
     var
-        JobEvalEntry: Record "KVSPSAJob Evaluation Entry";
         GLIntegration: Record "KVSPSAG/L Integration Code";
-        Amt: Decimal;
+        JobEvalEntry: Record "KVSPSAJob Evaluation Entry";
     begin
         if NextEntryNo = 0 then
             NextEntryNo := 1;
         GLIntegration.SetRange("Eval. After Closing Invoice", true);
-        if GLIntegration.FindSet then
+        if GLIntegration.FindSet() then
             repeat
-                JobEvalEntry.Reset;
+                JobEvalEntry.Reset();
                 JobEvalEntry.SetRange("Job No.", JobNo);
                 JobEvalEntry.SetRange("G/L Integration", GLIntegration.Code);
                 JobEvalEntry.SetRange("Evaluation Type", JobEvalEntry."Evaluation Type"::Activation);
-                if JobEvalEntry.FindSet then begin
+                if JobEvalEntry.FindSet() then begin
                     repeat
                         ActAmt += JobEvalEntry."Post. Evaluation Amount";
-                    until JobEvalEntry.Next = 0;
+                    until JobEvalEntry.Next() = 0;
                     if ActAmt <> 0 then begin
-                        MatchBuffer.Init;
+                        MatchBuffer.Init();
                         MatchBuffer."Entry No." := NextEntryNo;
                         NextEntryNo += 1;
                         MatchBuffer."Bal. Account No." := GLIntegration.Code;
@@ -167,20 +154,20 @@ report 50106 "HISAbgleich Rueckstellungen"
                         else
                             MatchBuffer."Account No." := GLIntegration."Credit Account Activation";
                         MatchBuffer."Remaining Amount" := ActAmt;
-                        MatchBuffer.Insert;
+                        MatchBuffer.Insert();
                     end;
                 end;
 
-                JobEvalEntry.Reset;
+                JobEvalEntry.Reset();
                 JobEvalEntry.SetRange("Job No.", JobNo);
                 JobEvalEntry.SetRange("G/L Integration", GLIntegration.Code);
                 JobEvalEntry.SetRange("Evaluation Type", JobEvalEntry."Evaluation Type"::Deactivation);
-                if JobEvalEntry.FindSet then begin
+                if JobEvalEntry.FindSet() then begin
                     repeat
                         DeActAmt += JobEvalEntry."Post. Evaluation Amount";
-                    until JobEvalEntry.Next = 0;
+                    until JobEvalEntry.Next() = 0;
                     if DeActAmt <> 0 then begin
-                        MatchBuffer.Init;
+                        MatchBuffer.Init();
                         MatchBuffer."Entry No." := NextEntryNo;
                         NextEntryNo += 1;
                         MatchBuffer."Bal. Account No." := GLIntegration.Code;
@@ -191,13 +178,13 @@ report 50106 "HISAbgleich Rueckstellungen"
                         else
                             MatchBuffer."Account No." := GLIntegration."Credit Account Deactivation";
                         MatchBuffer."Remaining Amount" := DeActAmt;
-                        MatchBuffer.Insert;
+                        MatchBuffer.Insert();
                     end;
                 end;
-            until GLIntegration.Next = 0;
+            until GLIntegration.Next() = 0;
         if ActAmt - DeActAmt = 0 then begin
             MatchBuffer.SetRange("Document No.", JobNo);
-            MatchBuffer.DeleteAll;
+            MatchBuffer.DeleteAll();
             MatchBuffer.SetRange("Document No.");
         end;
         exit(ActAmt - DeActAmt);
@@ -211,10 +198,10 @@ report 50106 "HISAbgleich Rueckstellungen"
         PurchLine.SetRange("Job No.", JobNo);
         PurchLine.SetFilter("Amt. Rcd. Not Invoiced (LCY)", '<>0');
         PurchLine.SetFilter("Qty. Received (Base)", '>0');
-        if PurchLine.FindSet then
+        if PurchLine.FindSet() then
             repeat
                 TotalLineAmt += PurchLine."Amt. Rcd. Not Invoiced (LCY)";
-            until PurchLine.Next = 0;
+            until PurchLine.Next() = 0;
         exit(TotalLineAmt);
     end;
 
@@ -226,13 +213,12 @@ report 50106 "HISAbgleich Rueckstellungen"
         JobLEntry.SetRange("Job No.", JobNo);
         JobLEntry.SetRange(Type, JobLEntry.Type::Resource);
         //JobLEntry.SETFILTER("Document No.",'%1','');
-        JobLEntry.SetRange(JobLEntry."KVSPSAPostPurchInvLedgEntry", 0);
-        if JobLEntry.FindSet then
+        JobLEntry.SetRange(JobLEntry.KVSPSAPostPurchInvLedgEntry, 0);
+        if JobLEntry.FindSet() then
             repeat
                 rRes.Get(JobLEntry."No.");
                 if rRes."KVSPSAUse Purch. Inv. Ledger" then
                     TotalResAmt += JobLEntry."Total Cost (LCY)" - JobLEntry."HISOverhead Level 1 (LCY)";
-            until JobLEntry.Next = 0;
+            until JobLEntry.Next() = 0;
     end;
 }
-

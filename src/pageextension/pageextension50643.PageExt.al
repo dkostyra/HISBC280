@@ -13,6 +13,7 @@ pageextension 50643 HISpageextension50643 extends "CDC Purch. Invoice Match Subp
         {
             field("HISVendor Item No."; Rec."Vendor Item No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
         }
@@ -20,4 +21,3 @@ pageextension 50643 HISpageextension50643 extends "CDC Purch. Invoice Match Subp
 }
 
 #pragma implicitwith restore
-

@@ -3,7 +3,7 @@
 // pageextension 50619 HISpageextension50619 extends "aWF - To-do Template Card"
 // {
 //     // #1..18
-//     // 
+//     //
 //     // ---------------------------------------------------------------
 //     // KUMAVISION
 //     // ---------------------------------------------------------------
@@ -53,7 +53,6 @@
 //         _KVSV_: Boolean;
 //         ShowManualCompletionFields: Boolean;
 
-
 //     //Unsupported feature: Code Modification on "SetVisibleElements(PROCEDURE 1118100002)".
 
 //     //procedure SetVisibleElements();
@@ -83,4 +82,3 @@
 // }
 
 #pragma implicitwith restore
-

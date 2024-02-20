@@ -1,7 +1,7 @@
 pageextension 50146 HISpageextension50146 extends "Service Order"
 {
     // #1..51
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -32,20 +32,6 @@ pageextension 50146 HISpageextension50146 extends "Service Order"
         // }
     }
 
-    var
-        _ECMLoc_: Boolean;
-    // ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        // ToDo : ECM Integration
-        // _ECM_: Integer;
-        // GeneralLib: ."HISUse Agiles WorkfloCodeunit KVSKBAGeneralLibw";
-
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
-
-
     //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
     //trigger OnAfterGetRecord()
@@ -60,7 +46,6 @@ pageextension 50146 HISpageextension50146 extends "Service Order"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -74,7 +59,6 @@ pageextension 50146 HISpageextension50146 extends "Service Order"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
@@ -97,7 +81,6 @@ pageextension 50146 HISpageextension50146 extends "Service Order"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -106,7 +89,6 @@ pageextension 50146 HISpageextension50146 extends "Service Order"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -135,4 +117,3 @@ pageextension 50146 HISpageextension50146 extends "Service Order"
     */
     //end;
 }
-

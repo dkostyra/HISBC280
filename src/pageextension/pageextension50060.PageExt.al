@@ -2,7 +2,7 @@
 pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
 {
     // #1..42
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -17,14 +17,14 @@ pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
         {
             field("HISPosting Description"; Rec."Posting Description")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
-                ApplicationArea = All;
             }
             field("HISYour Reference"; Rec."Your Reference")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
     }
@@ -34,10 +34,10 @@ pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
         {
             action("HISNew Audit")
             {
+                ApplicationArea = All;
                 Caption = 'New Audit';
                 Description = 'HIS New';
                 Image = Answers;
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -46,7 +46,6 @@ pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
                     // HIS140.DAKO++
                     HisMgt.CreateAudit(2 /*Customer*/, Rec."Sell-to Customer No.", 6 /*Posted Sales Invoice*/, Rec."No.", '');
                     // HIS140.DAKO--
-
                 end;
             }
         }
@@ -54,4 +53,3 @@ pageextension 50060 HISpageextension50060 extends "Posted Sales Invoices"
 }
 
 #pragma implicitwith restore
-

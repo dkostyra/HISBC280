@@ -1,12 +1,13 @@
 report 50602 "HISSet Job Status to Completed"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 000 2021-11-18  stw     922         created
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,15 +16,15 @@ report 50602 "HISSet Job Status to Completed"
     // 001 HIS071  2020-04-08  DAKO    100053525    Check for open Customer Ledger Entries
 
     Caption = 'Set Job Status to Completed';
-    Permissions = TableData Job = rm,
-                  TableData "KVSPSAJob Evaluation Entry" = r;
+    Permissions = tabledata Job = rm,
+                  tabledata "KVSPSAJob Evaluation Entry" = r;
     ProcessingOnly = true;
 
     dataset
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING(Status) WHERE(Status = FILTER(Open), "KVSPSAClosing Invoice created" = CONST(true));
+            DataItemTableView = sorting(Status) where(Status = filter(Open), "KVSPSAClosing Invoice created" = const(true));
             RequestFilterFields = "No.";
 
             trigger OnAfterGetRecord()
@@ -32,12 +33,12 @@ report 50602 "HISSet Job Status to Completed"
                 Window.Update(2, "No.");
                 Window.Update(3, (Counter * Factor) div 1);
                 if CheckForOpenCustLedgEntries("Bill-to Customer No.", "No.") then
-                    CurrReport.Skip;
+                    CurrReport.Skip();
 
                 EvalAmt := 0;
                 PostEvalAmt := 0;
 
-                JobEvalEntry.Reset;
+                JobEvalEntry.Reset();
                 JobEvalEntry.SetCurrentKey("Evaluation Type", "Job No.", "Evaluation Book Code", "Integration GL", "Date Progress Line");
                 JobEvalEntry.SetRange("Job No.", "No.");
                 JobEvalEntry.SetRange("Evaluation Type", JobEvalEntry."Evaluation Type"::Activation);
@@ -52,46 +53,41 @@ report 50602 "HISSet Job Status to Completed"
 
                 if EvalAmt + PostEvalAmt = 0 then begin
                     Validate(Status, Status::Completed);
-                    Modify;
+                    Modify();
                 end;
             end;
 
             trigger OnPostDataItem()
             begin
-                Window.Close;
+                Window.Close();
             end;
 
             trigger OnPreDataItem()
             begin
                 SetFilter("HISPostings Allowed Until", '<=%1', EndDate);
 
-                if Count > 0 then begin
+                if Count > 0 then
                     Factor := Round(9999 / Count, 1);
-                end;
             end;
         }
     }
 
     requestpage
     {
-
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Optionen)
                 {
                     Caption = 'Options';
                     field(EndDate; EndDate)
                     {
+                        ApplicationArea = All;
                         Caption = 'Set Job Status to Completed until';
                     }
                 }
             }
-        }
-
-        actions
-        {
         }
     }
 
@@ -102,16 +98,14 @@ report 50602 "HISSet Job Status to Completed"
     trigger OnInitReport()
     begin
         UserSetup.Get(UserId);
-        if not UserSetup."HISSet Job Status to Completed" then begin
+        if not UserSetup."HISSet Job Status to Completed" then
             Error(C_ErrorUserSetupErr);
-        end;
     end;
 
     trigger OnPreReport()
     begin
-        if EndDate = 0D then begin
+        if EndDate = 0D then
             Error(C_ErrorEndDateErr);
-        end;
 
         Window.Open(C_ProgessBarDialogDlg);
         Window.Update(1, C_ProgessBarUpdateTxt);
@@ -120,16 +114,16 @@ report 50602 "HISSet Job Status to Completed"
     var
         JobEvalEntry: Record "KVSPSAJob Evaluation Entry";
         UserSetup: Record "User Setup";
-        Factor: Integer;
-        Counter: Integer;
-        Window: Dialog;
+        EndDate: Date;
         EvalAmt: Decimal;
         PostEvalAmt: Decimal;
+        Window: Dialog;
+        Counter: Integer;
+        Factor: Integer;
+        C_ErrorEndDateErr: Label 'You have to define a date.';
+        C_ErrorUserSetupErr: Label 'You don''t have permission to set Job Status = Completed.';
         C_ProgessBarDialogDlg: Label '#1#################################\\Job  #2###### @3@@@@@@@@';
         C_ProgessBarUpdateTxt: Label 'Jobs will be checked. Please wait!';
-        C_ErrorUserSetupErr: Label 'You don''t have permission to set Job Status = Completed.';
-        EndDate: Date;
-        C_ErrorEndDateErr: Label 'You have to define a date.';
 
     local procedure CheckForOpenCustLedgEntries(pCustNo: Code[20]; pJobNo: Code[20]): Boolean
     var
@@ -141,4 +135,3 @@ report 50602 "HISSet Job Status to Completed"
         exit(not irCustLEntry.IsEmpty);
     end;
 }
-

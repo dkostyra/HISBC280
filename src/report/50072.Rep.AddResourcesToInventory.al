@@ -1,17 +1,18 @@
 report 50072 "HISAdd Resources To Inventory"
 {
+    ApplicationArea = All;
+    Caption = 'HISAdd Resources To Inventory';
     ProcessingOnly = true;
     UseRequestPage = false;
-
     dataset
     {
         dataitem(Equipment; HISEquipment)
         {
-            DataItemTableView = WHERE(Type = CONST(Document));
+            DataItemTableView = where(Type = const(Document));
             RequestFilterFields = "Equipment No.";
             dataitem(Resource; Resource)
             {
-                DataItemTableView = WHERE(Blocked = CONST(false), Type = CONST(Person));
+                DataItemTableView = where(Blocked = const(false), Type = const(Person));
                 RequestFilterFields = "No.";
 
                 trigger OnAfterGetRecord()
@@ -20,10 +21,10 @@ report 50072 "HISAdd Resources To Inventory"
                 begin
                     irEqEntry.SetRange("Equipment No.", Equipment."Equipment No.");
                     irEqEntry.SetRange("Test Responsibility", Resource."No.");
-                    if not irEqEntry.FindFirst then begin
-                        irEqEntry.Init;
+                    if not irEqEntry.FindFirst() then begin
+                        irEqEntry.Init();
                         irEqEntry."Equipment No." := Equipment."Equipment No.";
-                        irEqEntry.Validate("Entry Type", irEqEntry."Entry Type"::test);
+                        irEqEntry.Validate("Entry Type", irEqEntry."Entry Type"::Test);
                         irEqEntry."Internal Test" := true;
                         irEqEntry."Entry Date" := Today;
                         irEqEntry.Date := Today;
@@ -39,20 +40,8 @@ report 50072 "HISAdd Resources To Inventory"
             begin
                 if not ManualMode then
                     if not Equipment."Auto Resource Insert" then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
             end;
-        }
-    }
-
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
         }
     }
 
@@ -63,7 +52,7 @@ report 50072 "HISAdd Resources To Inventory"
     trigger OnPreReport()
     begin
         TestType.SetRange("Document Test", true);
-        if not TestType.FindFirst then
+        if not TestType.FindFirst() then
             Error('Sie müssen eine Prüfungsart als Dokumentenprüfung markieren!');
         if not ManualMode then
             Equipment.SetRange(Equipment."Auto Resource Insert", true);
@@ -78,4 +67,3 @@ report 50072 "HISAdd Resources To Inventory"
         ManualMode := true;
     end;
 }
-

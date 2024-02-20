@@ -1,7 +1,7 @@
 pageextension 50129 HISpageextension50129 extends "Responsibility Center Card"
 {
     // #1..17
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -19,18 +19,17 @@ pageextension 50129 HISpageextension50129 extends "Responsibility Center Card"
 
                 action(HISJobAdditionRates)
                 {
+                    ApplicationArea = All;
                     Caption = 'Job Addition Rates';
                     Description = 'KVS New';
                     Image = LineDiscount;
-                    ApplicationArea = All;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
-                    RunObject = Page "HISAddition Rates";
-                    RunPageLink = "Responsibility Center" = FIELD(Code);
-                    RunPageView = SORTING("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
+                    RunObject = page "HISAddition Rates";
+                    RunPageLink = "Responsibility Center" = field(Code);
+                    RunPageView = sorting("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
                 }
             }
         }
     }
 }
-

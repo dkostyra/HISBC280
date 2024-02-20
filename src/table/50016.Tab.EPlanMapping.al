@@ -1,6 +1,7 @@
 table 50016 "HISEPlan Mapping"
 {
-
+    Caption = 'HISEPlan Mapping';
+    DataClassification = CustomerContent;
     fields
     {
         field(1; "Entry No."; Integer)
@@ -17,15 +18,15 @@ table 50016 "HISEPlan Mapping"
             trigger OnValidate()
             begin
                 if Type = Type::Item then
-                    "Source Table No." := DATABASE::"HISEPlan Item Im-/Export";
+                    "Source Table No." := Database::"HISEPlan Item Im-/Export";
                 if Type = Type::BOM then
-                    "Source Table No." := DATABASE::"HISEPlan BOM Import";
+                    "Source Table No." := Database::"HISEPlan BOM Import";
             end;
         }
         field(3; "Field Index"; Integer)
         {
             Caption = 'Field Index';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Source Table No."));
+            TableRelation = Field."No." where(TableNo = field("Source Table No."));
         }
         field(4; "Field Value"; Text[250])
         {
@@ -37,33 +38,32 @@ table 50016 "HISEPlan Mapping"
 
             trigger OnLookup()
             var
-                pWorkPackList: Page "KVSPSAWork Packages";
                 rWorkPack: Record "KVSPSAWork Package";
-                pVendor: Page "Vendor List";
-                rVendor: Record Vendor;
-                pUOM: Page "Units of Measure";
                 rUoM: Record "Unit of Measure";
+                rVendor: Record Vendor;
+                pWorkPackList: Page "KVSPSAWork Packages";
+                pUOM: Page "Units of Measure";
+                pVendor: Page "Vendor List";
             begin
-                if Type = Type::BOM then begin
+                if Type = Type::BOM then
                     if "Field Index" = 20 then begin
                         pWorkPackList.LookupMode(true);
-                        if pWorkPackList.RunModal = ACTION::LookupOK then begin
+                        if pWorkPackList.RunModal() = Action::LookupOK then begin
                             pWorkPackList.GetRecord(rWorkPack);
                             "New Field Value" := rWorkPack.Code;
                         end;
                     end;
-                end;
                 if Type = Type::Item then begin
                     if "Field Index" = 6 then begin
                         pVendor.LookupMode(true);
-                        if pVendor.RunModal = ACTION::LookupOK then begin
+                        if pVendor.RunModal() = Action::LookupOK then begin
                             pVendor.GetRecord(rVendor);
                             "New Field Value" := rVendor."No.";
                         end;
                     end;
                     if "Field Index" = 13 then begin
                         pUOM.LookupMode(true);
-                        if pUOM.RunModal = ACTION::LookupOK then begin
+                        if pUOM.RunModal() = Action::LookupOK then begin
                             pUOM.GetRecord(rUoM);
                             "New Field Value" := rUoM.Code;
                         end;
@@ -84,9 +84,4 @@ table 50016 "HISEPlan Mapping"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-
