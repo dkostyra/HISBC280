@@ -13,10 +13,12 @@ pageextension 50640 HISpageextension50640 extends "CDC Document List With Image"
         {
             field("HISE-Mail Date"; Rec."E-Mail Date")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISE-Mail Subject"; Rec."E-Mail Subject")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -24,4 +26,3 @@ pageextension 50640 HISpageextension50640 extends "CDC Document List With Image"
 }
 
 #pragma implicitwith restore
-

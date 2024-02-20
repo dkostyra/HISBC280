@@ -2,7 +2,7 @@
 pageextension 50180 HISpageextension50180 extends "KVSPSAJob-Time Ledger Entries"
 {
     // #1..45
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,10 +15,12 @@ pageextension 50180 HISpageextension50180 extends "KVSPSAJob-Time Ledger Entries
         {
             field("HISShortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
             field("HISShortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
             }
@@ -27,4 +29,3 @@ pageextension 50180 HISpageextension50180 extends "KVSPSAJob-Time Ledger Entries
 }
 
 #pragma implicitwith restore
-

@@ -1,30 +1,30 @@
 xmlport 50026 "Export KWP Cust. Ledg. Entries"
 {
+    Caption = 'Export KWP Cust. Ledg. Entries';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 000 ?       ?           DAKO    ?            ?
-    // 
+    //
     // DAKO: Lenght of "" considered
 
     Direction = Export;
     FieldDelimiter = '<None>';
     FieldSeparator = ';';
     Format = VariableText;
-    Permissions = TableData "HISExport KWP" = rm;
+    Permissions = tabledata "HISExport KWP" = rm;
     TextEncoding = WINDOWS;
     UseRequestPage = false;
-
     schema
     {
         textelement(Root)
         {
             tableelement("Export KWP"; "HISExport KWP")
             {
+                SourceTableView = sorting("Export No.", "Invoice No.") order(ascending) where(Exported = const(false));
                 XmlName = 'ExportKWP';
-                SourceTableView = SORTING("Export No.", "Invoice No.") ORDER(Ascending) WHERE(Exported = CONST(false));
                 fieldelement(Kontonummer; "Export KWP"."Account No.") { }
                 textelement(invno)
                 {
@@ -32,9 +32,9 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        InvNo := TextFormat(Format("Export KWP"."Invoice No."));
-                        if InvNo = '' then
-                            InvNo := EmptyText;
+                        invno := TextFormat(Format("Export KWP"."Invoice No."));
+                        if invno = '' then
+                            invno := EmptyText;
                     end;
                 }
                 textelement(invdate)
@@ -43,7 +43,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        InvDate := DateFormat("Export KWP"."Invoice Date");
+                        invdate := DateFormat("Export KWP"."Invoice Date");
                     end;
                 }
                 textelement(duedate)
@@ -52,7 +52,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        DueDate := DateFormat("Export KWP"."Due Date");
+                        duedate := DateFormat("Export KWP"."Due Date");
                     end;
                 }
                 fieldelement(Gegenkonto; "Export KWP"."Bal. Account No.") { }
@@ -65,9 +65,9 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        SHSaldo := TextFormat(Format("Export KWP"."Deb./Kred. Rem. Amount"));
-                        if SHSaldo = '' then
-                            SHSaldo := EmptyText;
+                        shsaldo := TextFormat(Format("Export KWP"."Deb./Kred. Rem. Amount"));
+                        if shsaldo = '' then
+                            shsaldo := EmptyText;
                     end;
                 }
                 textelement(txtdummy1)
@@ -76,9 +76,9 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        txtDummy1 := TextFormat(txtDummy1);
-                        if txtDummy1 = '' then
-                            txtDummy1 := EmptyText;
+                        txtdummy1 := TextFormat(txtdummy1);
+                        if txtdummy1 = '' then
+                            txtdummy1 := EmptyText;
                     end;
                 }
                 textelement(txtdummy2)
@@ -87,7 +87,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        txtDummy2 := '0,00';
+                        txtdummy2 := '0,00';
                     end;
                 }
                 textelement(txtdummy3)
@@ -96,9 +96,9 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        txtDummy3 := TextFormat(txtDummy3);
-                        if txtDummy3 = '' then
-                            txtDummy3 := EmptyText;
+                        txtdummy3 := TextFormat(txtdummy3);
+                        if txtdummy3 = '' then
+                            txtdummy3 := EmptyText;
                     end;
                 }
                 textelement(txtdummy4)
@@ -107,7 +107,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        txtDummy4 := '0,000000';
+                        txtdummy4 := '0,000000';
                     end;
                 }
                 textelement(txtdummy5)
@@ -116,8 +116,8 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        txtDummy5 := ' ';
-                        txtDummy5 := TextFormat(txtDummy5);
+                        txtdummy5 := ' ';
+                        txtdummy5 := TextFormat(txtdummy5);
                     end;
                 }
                 fieldelement(Faellig; "Export KWP"."Days Overdue") { }
@@ -127,7 +127,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        DocNo := TextFormat("Export KWP"."Document No.");
+                        docno := TextFormat("Export KWP"."Document No.");
                     end;
                 }
                 textelement(txtdummy6)
@@ -136,9 +136,9 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        txtDummy6 := TextFormat(txtDummy6);
-                        if txtDummy6 = '' then
-                            txtDummy6 := EmptyText;
+                        txtdummy6 := TextFormat(txtdummy6);
+                        if txtdummy6 = '' then
+                            txtdummy6 := EmptyText;
                     end;
                 }
                 textelement(descr)
@@ -147,9 +147,9 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        Descr := TextFormat("Export KWP".Description);
-                        if Descr = '' then
-                            Descr := EmptyText;
+                        descr := TextFormat("Export KWP".Description);
+                        if descr = '' then
+                            descr := EmptyText;
                     end;
                 }
                 fieldelement(UstSatz; "Export KWP"."VAT Percent") { }
@@ -159,9 +159,9 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
-                        txtDummy7 := TextFormat(txtDummy7);
-                        if txtDummy7 = '' then
-                            txtDummy7 := EmptyText;
+                        txtdummy7 := TextFormat(txtdummy7);
+                        if txtdummy7 = '' then
+                            txtdummy7 := EmptyText;
                     end;
                 }
                 textelement(txtdummy8)
@@ -172,9 +172,9 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                 trigger OnAfterGetRecord()
                 begin
-                    ClearDummies;
+                    ClearDummies();
                     "Export KWP".Exported := true;
-                    "Export KWP".Modify;
+                    "Export KWP".Modify();
                 end;
             }
         }
@@ -182,19 +182,14 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
     }
 
     var
-        EmptyText: Label '""';
         GlobalExportID: Integer;
+        EmptyText: Label '""';
 
     local procedure DateFormat(pDate: Date): Text[10]
     begin
@@ -216,14 +211,14 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
     local procedure ClearDummies()
     begin
-        txtDummy1 := '';
-        txtDummy2 := '';
-        txtDummy3 := '';
-        txtDummy4 := '';
-        txtDummy5 := '';
-        txtDummy6 := '';
-        txtDummy7 := '';
-        txtDummy8 := '';
+        txtdummy1 := '';
+        txtdummy2 := '';
+        txtdummy3 := '';
+        txtdummy4 := '';
+        txtdummy5 := '';
+        txtdummy6 := '';
+        txtdummy7 := '';
+        txtdummy8 := '';
     end;
 
     internal procedure SetExportID(ExportID: Integer)
@@ -231,4 +226,3 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
         GlobalExportID := ExportID;
     end;
 }
-

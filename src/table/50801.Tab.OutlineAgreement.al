@@ -9,8 +9,9 @@ table 50801 "HISOutline Agreement"
 
     Caption = 'Outline Agreement';
     DataCaptionFields = "No.", "Customer Name";
-    DrillDownPageID = "HISOutline Agreements";
-    LookupPageID = "HISOutline Agreements";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISOutline Agreements";
+    LookupPageId = "HISOutline Agreements";
 
     fields
     {
@@ -21,7 +22,7 @@ table 50801 "HISOutline Agreement"
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
-                    OutlineAgreementSetup.Get;
+                    OutlineAgreementSetup.Get();
                     NoSeriesMgt.TestManual(OutlineAgreementSetup."Outline Agreement Nos.");
                     "No. Series" := '';
                 end;
@@ -30,22 +31,19 @@ table 50801 "HISOutline Agreement"
         field(10; "Customer No."; Code[20])
         {
             Caption = 'Partner No.';
-            TableRelation = IF ("Agreement Partner Type" = CONST(Customer)) Customer
-            ELSE
-            IF ("Agreement Partner Type" = CONST(Vendor)) Vendor;
+            TableRelation = if ("Agreement Partner Type" = const(Customer)) Customer
+            else
+            if ("Agreement Partner Type" = const(Vendor)) Vendor;
 
             trigger OnValidate()
             var
                 CustomerLoc: Record Customer;
                 VendorLoc: Record Vendor;
             begin
-                if "Customer No." <> xRec."Customer No." then begin
-                    if CheckIfUsed then begin
-                        if not Confirm(C_KVS_ConfirmCustomerChangeIfUsedQst, false, TableCaption, "No.") then begin
+                if "Customer No." <> xRec."Customer No." then
+                    if CheckIfUsed() then
+                        if not Confirm(C_KVS_ConfirmCustomerChangeIfUsedQst, false, TableCaption, "No.") then
                             "Customer No." := xRec."Customer No.";
-                        end;
-                    end;
-                end;
                 if "Customer No." = '' then begin
                     "Customer Name" := '';
                     exit;
@@ -101,17 +99,17 @@ table 50801 "HISOutline Agreement"
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
-            CalcFormula = Sum("KVSPSAJobPSPLine"."Total Price (LCY)" WHERE("HISOutline Agreement No." = FIELD("No."),
-                                                                            Active = CONST(true)));
+            CalcFormula = sum(KVSPSAJobPSPLine."Total Price (LCY)" where("HISOutline Agreement No." = field("No."),
+                                                                            Active = const(true)));
             Caption = 'Total Stock (LCY)';
             Editable = false;
             FieldClass = FlowField;
         }
         field(101; "Accruals (LCY)"; Decimal)
         {
-            CalcFormula = Sum("Job Ledger Entry"."Total Cost (LCY)" WHERE("HISOutline Agreement No." = FIELD("No."),
-                                                                           "KVSPSAWork Package Code" = FIELD("Work Package Filter"),
-                                                                           "Entry Type" = CONST(Usage)));
+            CalcFormula = sum("Job Ledger Entry"."Total Cost (LCY)" where("HISOutline Agreement No." = field("No."),
+                                                                           "KVSPSAWork Package Code" = field("Work Package Filter"),
+                                                                           "Entry Type" = const(Usage)));
             Caption = 'Accrual Postings (LCY)';
             Description = 'Work Package Filter MUST be set!';
             Editable = false;
@@ -121,8 +119,8 @@ table 50801 "HISOutline Agreement"
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
-            CalcFormula = - Sum("Job Ledger Entry"."Total Price (LCY)" WHERE("HISOutline Agreement No." = FIELD("No."),
-                                                                             "Entry Type" = CONST(Sale)));
+            CalcFormula = - sum("Job Ledger Entry"."Total Price (LCY)" where("HISOutline Agreement No." = field("No."),
+                                                                             "Entry Type" = const(Sale)));
             Caption = 'Invoiced (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -135,7 +133,6 @@ table 50801 "HISOutline Agreement"
         field(50000; "Agreement Partner Type"; Option)
         {
             Caption = 'Agreement Partner Type';
-            DataClassification = ToBeClassified;
             Description = 'HIS.DAKO';
             OptionCaption = 'Customer,Vendor';
             OptionMembers = Customer,Vendor;
@@ -143,7 +140,6 @@ table 50801 "HISOutline Agreement"
         field(50001; "Ending Date"; Date)
         {
             Caption = 'Ending Date';
-            DataClassification = ToBeClassified;
             Description = 'HIS.DAKO';
         }
     }
@@ -174,15 +170,14 @@ table 50801 "HISOutline Agreement"
 
     trigger OnDelete()
     begin
-        if CheckIfUsed then begin
+        if CheckIfUsed() then
             Error(C_KVS_UsedDeleteErr, TableCaption, "No.");
-        end;
     end;
 
     trigger OnInsert()
     begin
         if "No." = '' then begin
-            OutlineAgreementSetup.Get;
+            OutlineAgreementSetup.Get();
             OutlineAgreementSetup.TestField("Outline Agreement Nos.");
             NoSeriesMgt.InitSeries(OutlineAgreementSetup."Outline Agreement Nos.", xRec."No. Series", 0D, "No.", "No. Series");
         end;
@@ -191,19 +186,19 @@ table 50801 "HISOutline Agreement"
     var
         OutlineAgreementSetup: Record "HISOutline Agreement Setup";
         NoSeriesMgt: Codeunit NoSeriesManagement;
-        C_KVS_UsedDeleteErr: Label 'You cannot delete %1 %2 because the record is used.', Comment = 'You cannot delete Outline Agreement ABC001 because the record is used.';
-        C_KVS_ConfirmCustomerChangeIfUsedQst: Label '%1 %2 has been used in job planning or posting, do you want to change the customer anyway?';
         HasGotOutlineAgreementSetup: Boolean;
+        C_KVS_ConfirmCustomerChangeIfUsedQst: Label '%1 %2 has been used in job planning or posting, do you want to change the customer anyway?';
+        C_KVS_UsedDeleteErr: Label 'You cannot delete %1 %2 because the record is used.', Comment = 'You cannot delete Outline Agreement ABC001 because the record is used.';
 
     procedure AssistEdit(OldOutlineAgreementPar: Record "HISOutline Agreement"): Boolean
     var
         OutlineAgreementLoc: Record "HISOutline Agreement";
     begin
         OutlineAgreementLoc := Rec;
-        OutlineAgreementSetup.Get;
+        OutlineAgreementSetup.Get();
         OutlineAgreementSetup.TestField("Outline Agreement Nos.");
         if NoSeriesMgt.SelectSeries(OutlineAgreementSetup."Outline Agreement Nos.", OldOutlineAgreementPar."No. Series", OutlineAgreementLoc."No. Series") then begin
-            OutlineAgreementSetup.Get;
+            OutlineAgreementSetup.Get();
             OutlineAgreementSetup.TestField("Outline Agreement Nos.");
             NoSeriesMgt.SetSeries(OutlineAgreementLoc."No.");
             Rec := OutlineAgreementLoc;
@@ -213,7 +208,7 @@ table 50801 "HISOutline Agreement"
 
     local procedure CheckIfUsed() IsUsedRetVal: Boolean
     begin
-        SetWorkPackageFilter;
+        SetWorkPackageFilter();
         CalcFields("Total Stock (LCY)", "Invoiced (LCY)", "Accruals (LCY)");
         IsUsedRetVal :=
           ("Total Stock (LCY)" <> 0) or
@@ -223,19 +218,16 @@ table 50801 "HISOutline Agreement"
 
     procedure SetWorkPackageFilter()
     begin
-        GetOutlineAgreementSetup;
-        if OutlineAgreementSetup."Work Package Accruals" <> '' then begin
+        GetOutlineAgreementSetup();
+        if OutlineAgreementSetup."Work Package Accruals" <> '' then
             SetFilter("Work Package Filter", OutlineAgreementSetup."Work Package Accruals");
-        end;
     end;
 
     local procedure GetOutlineAgreementSetup()
     begin
-        if HasGotOutlineAgreementSetup then begin
+        if HasGotOutlineAgreementSetup then
             exit;
-        end;
-        OutlineAgreementSetup.Get;
+        OutlineAgreementSetup.Get();
         HasGotOutlineAgreementSetup := true;
     end;
 }
-

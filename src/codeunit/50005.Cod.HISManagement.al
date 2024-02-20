@@ -31,33 +31,27 @@ codeunit 50005 "HIS Management"
     // 023 HIS446  2022-06-13  DAKO  200073650      New Function SetResponsibilityCenter
     // 024 HIS     2023-08-04  DAKO                 SetJobNoPurch only for Receipt No. = ''
 
-    Permissions = TableData "User Setup" = rm;
-
-    trigger OnRun()
-    begin
-    end;
+    Permissions = tabledata "User Setup" = rm;
 
     var
-        ConfirmWorkflowQst: Label 'Do you want to continue the Workflow with Job No.?';
-        NoOrderFoundMsg: Label 'No Purchase Order found for %1 Line %2.';
         DimensionManagement: Codeunit DimensionManagement;
+        ConfChangeDimPurch: Label 'Do you want to update Dimensions in Purchase Documents ?';
+        ConfChangeDimSales: Label 'Do you want to update Dimensions in Sales Documents ?';
+        ConfirmWorkflowQst: Label 'Do you want to continue the Workflow with Job No.?';
+        ConfUpdateBudget: Label 'Do you want to create new Job Budget Lines for unassigned Job Document Lines?';
         ErrPrintLine: Label 'The total Amount of not printed Document Lines must be zero!';
         ErrPrintLine2: Label 'The total Amount of printed Document Lines must be %1!';
-        ErrAuditMandatory: Label 'Please create an Audit for this Document first.';
-        ConfChangeDimSales: Label 'Do you want to update Dimensions in Sales Documents ?';
-        ConfChangeDimPurch: Label 'Do you want to update Dimensions in Purchase Documents ?';
-        ConfUpdateBudget: Label 'Do you want to create new Job Budget Lines for unassigned Job Document Lines?';
-        C_PSA001: Label 'PSP-Line Amounts are different to the detailed planning (=budget lines).\Do you want to update the PSP-Lines? ';
+        NoOrderFoundMsg: Label 'No Purchase Order found for %1 Line %2.';
 
     procedure SetJobNoPurch(var prPurchHeader: Record "Purchase Header")
     var
-        lJobNo: Code[20];
-        lMultiple: Boolean;
-        lPurchLine: Record "Purchase Line";
-        lTempPurchLine: Record "Purchase Line" temporary;
         lPurchLineRel: Record "CDC Purchase Line Relationship";
         lTempPurchLineRel: Record "CDC Purchase Line Relationship" temporary;
+        lPurchLine: Record "Purchase Line";
+        lTempPurchLine: Record "Purchase Line" temporary;
         PurchSetup: Record "Purchases & Payables Setup";
+        lMultiple: Boolean;
+        lJobNo: Code[20];
     begin
         // HIS060.dako++
         prPurchHeader.CalcFields(Amount);
@@ -65,37 +59,37 @@ codeunit 50005 "HIS Management"
         // HIS145.dako++
         prPurchHeader.Validate("HISaWF Work Package Code", GetWorkPackage(prPurchHeader));
         // HIS145.dako--
-        prPurchHeader.Modify;
+        prPurchHeader.Modify();
         // HIS060.dako--
 
         //HIS034.dako++
-        if not IsaWFProjectNoActive then begin
-            Commit;  // HIS060.dako++
+        if not IsaWFProjectNoActive() then begin
+            Commit();  // HIS060.dako++
             exit;
         end;
         //HIS034.dako--
         lJobNo := GetJobNo(prPurchHeader, lMultiple);
 
         if (lJobNo = '') and (prPurchHeader."HISaWF - Project No." = '') then begin
-            Commit;
+            Commit();
             exit;
         end;
         // HIS.DAKO++
-        PurchSetup.Get;
+        PurchSetup.Get();
         if not PurchSetup."HISAlways continue Workflow" then
             //HIS029.dako++
             if GuiAllowed then
                 if not Confirm(ConfirmWorkflowQst, true) then begin
                     prPurchHeader."HISaWF - Project No." := '';
                     prPurchHeader."HISaWF - Responsibility Center" := '';
-                    prPurchHeader.Modify;
-                    Commit;
+                    prPurchHeader.Modify();
+                    Commit();
                     exit;
                 end;
         //HIS029.dako--
 
         if lJobNo = '' then begin
-            Commit;
+            Commit();
             exit;
         end;
 
@@ -105,50 +99,50 @@ codeunit 50005 "HIS Management"
                 prPurchHeader.Validate("KVSPSAJob No.", lJobNo);
                 prPurchHeader."HISaWF - Project No." := lJobNo;
                 prPurchHeader."HISaWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
-                prPurchHeader.Modify;
+                prPurchHeader.Modify();
             end else begin
                 prPurchHeader."HISaWF - Project No." := lJobNo;
                 prPurchHeader."HISaWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
-                prPurchHeader.Modify;
+                prPurchHeader.Modify();
             end;
-            Commit;
+            Commit();
         end else begin
-            lPurchLine.Reset;
+            lPurchLine.Reset();
             lPurchLine.SetRange("Document Type", prPurchHeader."Document Type");
             lPurchLine.SetRange("Document No.", prPurchHeader."No.");
             lPurchLine.SetRange(lPurchLine."Receipt No.", '');  // HIS.DAKO++
             Clear(lTempPurchLine);
-            if lPurchLine.FindSet then
+            if lPurchLine.FindSet() then
                 repeat
-                    lTempPurchLine.Init;
+                    lTempPurchLine.Init();
                     lTempPurchLine.TransferFields(lPurchLine);
                     lTempPurchLine."Document Type" := lPurchLine."Document Type";
                     lTempPurchLine."Document No." := lPurchLine."Document No.";
                     lTempPurchLine."Line No." := lPurchLine."Line No.";
-                    lTempPurchLine.Insert;
+                    lTempPurchLine.Insert();
                     lPurchLineRel.SetRange("Document Type", lPurchLine."Document Type");
                     lPurchLineRel.SetRange("Document No.", lPurchLine."Document No.");
                     lPurchLineRel.SetRange("Document Line No.", lPurchLine."Line No.");
-                    if lPurchLineRel.FindSet then
+                    if lPurchLineRel.FindSet() then
                         repeat
-                            lTempPurchLineRel.Init;
+                            lTempPurchLineRel.Init();
                             lTempPurchLineRel.TransferFields(lPurchLineRel);
                             lTempPurchLineRel."Document Type" := lPurchLineRel."Document Type";
                             lTempPurchLineRel."Document No." := lPurchLineRel."Document No.";
                             lTempPurchLineRel."Document Line No." := lPurchLineRel."Document Line No.";
-                            lTempPurchLineRel.Insert;
+                            lTempPurchLineRel.Insert();
                             lPurchLineRel."Suppress Matched Error" := true;
-                            lPurchLineRel.Modify;
-                        until lPurchLineRel.Next = 0;
-                until lPurchLine.Next = 0;
+                            lPurchLineRel.Modify();
+                        until lPurchLineRel.Next() = 0;
+                until lPurchLine.Next() = 0;
             //prPurchHeader.VALIDATE("Job No.",'');   //HIS032.dako-d
             prPurchHeader."KVSPSAJob No." := '';            //HIS032.dako-i
             prPurchHeader."HISaWF - Project No." := lJobNo;
             prPurchHeader."HISaWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
-            prPurchHeader.Modify;
-            lPurchLine.Reset;
+            prPurchHeader.Modify();
+            lPurchLine.Reset();
             lTempPurchLine.SetRange("Qty. Received (Base)", 0);       //HIS032.dako-i
-            if lTempPurchLine.FINDSET(FALSE) then
+            if lTempPurchLine.FindSet(false) then
                 repeat
                     lPurchLine.Get(lTempPurchLine."Document Type", lTempPurchLine."Document No.", lTempPurchLine."Line No.");
                     lPurchLine.Validate("Job No.", lTempPurchLine."Job No.");
@@ -163,18 +157,18 @@ codeunit 50005 "HIS Management"
                     lTempPurchLineRel.SetRange("Document Type", lPurchLine."Document Type");
                     lTempPurchLineRel.SetRange("Document No.", lPurchLine."Document No.");
                     lTempPurchLineRel.SetRange("Document Line No.", lPurchLine."Line No.");
-                    if lTempPurchLineRel.FindSet then
+                    if lTempPurchLineRel.FindSet() then
                         repeat
-                            lPurchLineRel.Init;
+                            lPurchLineRel.Init();
                             lPurchLineRel.TransferFields(lTempPurchLineRel);
                             lPurchLineRel."Document Type" := lTempPurchLineRel."Document Type";
                             lPurchLineRel."Document No." := lTempPurchLineRel."Document No.";
                             lPurchLineRel."Document Line No." := lTempPurchLineRel."Document Line No.";
                             lPurchLineRel."Suppress Matched Error" := false;
-                            if not lPurchLineRel.Insert then;
-                        until lTempPurchLineRel.Next = 0;
-                until lTempPurchLine.Next = 0;
-            Commit;
+                            if not lPurchLineRel.Insert() then;
+                        until lTempPurchLineRel.Next() = 0;
+                until lTempPurchLine.Next() = 0;
+            Commit();
         end;
     end;
 
@@ -182,8 +176,8 @@ codeunit 50005 "HIS Management"
     var
         PurchLine: Record "Purchase Line";
         TempPurchLine: Record "Purchase Line" temporary;
-        lAmount: Decimal;
         lWorkPackage: Code[20];
+        lAmount: Decimal;
     begin
         // HIS145.dako++
         PurchLine.SetCurrentKey("KVSPSAWork Package Code");
@@ -193,28 +187,28 @@ codeunit 50005 "HIS Management"
         if PurchLine.FindSet(false) then
             repeat
                 TempPurchLine.SetRange("KVSPSAWork Package Code", PurchLine."KVSPSAWork Package Code");
-                if not TempPurchLine.FindFirst then begin
-                    TempPurchLine.Init;
+                if not TempPurchLine.FindFirst() then begin
+                    TempPurchLine.Init();
                     TempPurchLine."Document Type" := PurchLine."Document Type";
                     TempPurchLine."Document No." := PurchLine."Document No.";
                     TempPurchLine."Line No." := PurchLine."Line No.";
                     TempPurchLine.Amount := PurchLine.Amount;
                     TempPurchLine."KVSPSAWork Package Code" := PurchLine."KVSPSAWork Package Code";
-                    TempPurchLine.Insert;
+                    TempPurchLine.Insert();
                 end else begin
                     TempPurchLine.Amount += PurchLine.Amount;
-                    TempPurchLine.Modify;
+                    TempPurchLine.Modify();
                 end;
-            until PurchLine.Next = 0;
+            until PurchLine.Next() = 0;
         lAmount := 0;
-        TempPurchLine.Reset;  //DAKO;
-        if TempPurchLine.FindSet then
+        TempPurchLine.Reset();  //DAKO;
+        if TempPurchLine.FindSet() then
             repeat
                 if lAmount < TempPurchLine.Amount then begin
                     lAmount := TempPurchLine.Amount;
                     lWorkPackage := TempPurchLine."KVSPSAWork Package Code";
                 end;
-            until TempPurchLine.Next = 0;
+            until TempPurchLine.Next() = 0;
         exit(lWorkPackage);
         // HIS145.dako--
     end;
@@ -227,7 +221,7 @@ codeunit 50005 "HIS Management"
         rPurchLine.SetRange("Document Type", pPurchHeader."Document Type");
         rPurchLine.SetRange("Document No.", pPurchHeader."No.");
         rPurchLine.SetFilter("Job No.", '<>%1', '');
-        if rPurchLine.FindSet then
+        if rPurchLine.FindSet() then
             repeat
                 if cJobNo = '' then begin
                     cJobNo := rPurchLine."Job No.";
@@ -240,8 +234,7 @@ codeunit 50005 "HIS Management"
                         iUnitCost := rPurchLine."Unit Cost" * rPurchLine.Quantity;
                     end;
                 end;
-
-            until rPurchLine.Next = 0;
+            until rPurchLine.Next() = 0;
         exit(cJobNo);
     end;
 
@@ -271,7 +264,7 @@ codeunit 50005 "HIS Management"
     begin
         if CompanyName = '' then
             exit;
-        rSAPProtocol.Init;
+        rSAPProtocol.Init();
         rSAPProtocol.Date := Today;
         rSAPProtocol.Time := Time;
         rSAPProtocol."User ID" := UserId;
@@ -290,7 +283,7 @@ codeunit 50005 "HIS Management"
         if CompanyName = '' then
             exit;
         rSAPProtocol.SetRange(Interface, pCode);
-        if rSAPProtocol.FindLast then
+        if rSAPProtocol.FindLast() then
             exit(rSAPProtocol."Transaction No." + 1)
         else
             exit(1);
@@ -304,56 +297,54 @@ codeunit 50005 "HIS Management"
         aWFCondLine.SetRange("Table Condition Table ID", 38);
         aWFCondLine.SetRange("Field ID", 50010);
         aWFCondLine.SetRange(Enabled, true);
-        exit(aWFCondLine.FindFirst);
+        exit(aWFCondLine.FindFirst());
     end;
 
     procedure OpenRelatedPurchOrder(pDocType: Option Invoice,"Posted Invoice"; pDocNo: Code[20]; pLineNo: Integer; pOrderNo: Code[20]; pOrderLineNo: Integer)
     var
-        PurchHeader: Record "Purchase Header";
-        PurchaseOrder: Page "Purchase Order";
         PurchLineRel: Record "CDC Purchase Line Relationship";
-        ArchPurchLine: Record "Purchase Line Archive";
+        PurchHeader: Record "Purchase Header";
         ArchPurchHeader: Record "Purchase Header Archive";
+        ArchPurchLine: Record "Purchase Line Archive";
+        PurchaseOrder: Page "Purchase Order";
         PurchOrderArchive: Page "Purchase Order Archive";
     begin
         // HIS042.dako++
         if pOrderNo <> '' then
             if PurchHeader.Get(PurchHeader."Document Type"::Order, pOrderNo) then begin
                 PurchaseOrder.SetRecord(PurchHeader);
-                PurchaseOrder.RunModal;
+                PurchaseOrder.RunModal();
                 exit;
             end;
 
         case pDocType of
             pDocType::Invoice:
-                begin
-                    if PurchLineRel.ReadPermission then begin
-                        PurchLineRel.Reset;
-                        PurchLineRel.SetRange("Document Type", PurchLineRel."Document Type"::Invoice);
-                        PurchLineRel.SetRange("Document No.", pDocNo);
-                        PurchLineRel.SetRange("Document Line No.", pLineNo);
-                        PurchLineRel.SetRange("Related Document Type", PurchLineRel."Related Document Type"::Order);
-                        if PurchLineRel.FindFirst then begin
-                            PurchHeader.Get(PurchHeader."Document Type"::Order, PurchLineRel."Related Document No.");
-                            PurchaseOrder.SetRecord(PurchHeader);
-                            PurchaseOrder.RunModal;
-                            exit;
-                        end;
+
+                if PurchLineRel.ReadPermission then begin
+                    PurchLineRel.Reset();
+                    PurchLineRel.SetRange("Document Type", PurchLineRel."Document Type"::Invoice);
+                    PurchLineRel.SetRange("Document No.", pDocNo);
+                    PurchLineRel.SetRange("Document Line No.", pLineNo);
+                    PurchLineRel.SetRange("Related Document Type", PurchLineRel."Related Document Type"::Order);
+                    if PurchLineRel.FindFirst() then begin
+                        PurchHeader.Get(PurchHeader."Document Type"::Order, PurchLineRel."Related Document No.");
+                        PurchaseOrder.SetRecord(PurchHeader);
+                        PurchaseOrder.RunModal();
+                        exit;
                     end;
                 end;
             pDocType::"Posted Invoice":
-                begin
-                    if ArchPurchLine.ReadPermission then begin
-                        ArchPurchLine.Reset;
-                        ArchPurchLine.SetRange("Document Type", ArchPurchLine."Document Type"::Order);
-                        ArchPurchLine.SetRange("Document No.", pOrderNo);
-                        ArchPurchLine.SetRange("Line No.", pOrderLineNo);  //dako-m
-                        if ArchPurchLine.FindLast then begin
-                            ArchPurchHeader.Get(ArchPurchLine."Document Type", ArchPurchLine."Document No.", ArchPurchLine."Doc. No. Occurrence", ArchPurchLine."Version No.");
-                            PurchOrderArchive.SetRecord(ArchPurchHeader);
-                            PurchOrderArchive.RunModal;
-                            exit;
-                        end;
+
+                if ArchPurchLine.ReadPermission then begin
+                    ArchPurchLine.Reset();
+                    ArchPurchLine.SetRange("Document Type", ArchPurchLine."Document Type"::Order);
+                    ArchPurchLine.SetRange("Document No.", pOrderNo);
+                    ArchPurchLine.SetRange("Line No.", pOrderLineNo);  //dako-m
+                    if ArchPurchLine.FindLast() then begin
+                        ArchPurchHeader.Get(ArchPurchLine."Document Type", ArchPurchLine."Document No.", ArchPurchLine."Doc. No. Occurrence", ArchPurchLine."Version No.");
+                        PurchOrderArchive.SetRecord(ArchPurchHeader);
+                        PurchOrderArchive.RunModal();
+                        exit;
                     end;
                 end;
         end;
@@ -363,49 +354,48 @@ codeunit 50005 "HIS Management"
 
     procedure CopyNotefromPurchInvToPayment(PurchInvHeader: Record "Purch. Inv. Header"; PaymentProposal: Record "OPP Payment Proposal Line")
     var
-        RecordLink: Record "Record Link";
         DestRecordLink: Record "Record Link";
+        RecordLink: Record "Record Link";
         DestRecRef: RecordRef;
     begin
         // HIS195.dako++
         RecordLink.SetRange("Record ID", PurchInvHeader.RecordId);
         RecordLink.SetRange(Company, CompanyName);
         RecordLink.SetAutoCalcFields(Note);
-        if RecordLink.FindSet then begin
+        if RecordLink.FindSet() then
             repeat
                 if RecordLink.Note.HasValue then begin
                     DestRecRef.GetTable(PaymentProposal);
-                    DestRecordLink.Init;
+                    DestRecordLink.Init();
                     DestRecordLink."Link ID" := 0;
                     DestRecordLink."Record ID" := DestRecRef.RecordId;
-                    DestRecordLink.URL1 := GetUrl(CLIENTTYPE::Current, CompanyName, OBJECTTYPE::Page, PAGE::"OPP Payment Proposal Lines");
+                    DestRecordLink.URL1 := GetUrl(ClientType::Current, CompanyName, ObjectType::Page, Page::"OPP Payment Proposal Lines");
                     DestRecordLink.Type := DestRecordLink.Type::Note;
                     DestRecordLink.Created := RecordLink.Created;
                     DestRecordLink."User ID" := RecordLink."User ID";
                     DestRecordLink.Company := CompanyName;
                     DestRecordLink.Notify := false;
                     DestRecordLink.Note := RecordLink.Note;
-                    DestRecordLink.Insert;
+                    DestRecordLink.Insert();
                 end;
-            until RecordLink.Next = 0;
-        end;
+            until RecordLink.Next() = 0;
         // HIS195.dako
     end;
 
     procedure CopyLinkfromAdvToSalesInvoice(AdvPlan: Record "KVSADVAdvance Planning Entry"; SalesHeader: Record "Sales Header")
     var
-        RecordLink: Record "Record Link";
         DestRecordLink: Record "Record Link";
+        RecordLink: Record "Record Link";
         DestRecRef: RecordRef;
     begin
         // HIS139.dako++
         RecordLink.SetRange("Record ID", AdvPlan.RecordId);
         RecordLink.SetRange(Company, CompanyName);
         RecordLink.SetRange(Type, RecordLink.Type::Link);
-        if RecordLink.FindSet then begin
+        if RecordLink.FindSet() then
             repeat
                 DestRecRef.GetTable(SalesHeader);
-                DestRecordLink.Init;
+                DestRecordLink.Init();
                 DestRecordLink."Link ID" := 0;
                 DestRecordLink."Record ID" := DestRecRef.RecordId;
                 DestRecordLink.URL1 := RecordLink.URL1;
@@ -418,9 +408,8 @@ codeunit 50005 "HIS Management"
                 DestRecordLink."User ID" := RecordLink."User ID";
                 DestRecordLink.Company := CompanyName;
                 DestRecordLink.Notify := false;
-                DestRecordLink.Insert;
-            until RecordLink.Next = 0;
-        end;
+                DestRecordLink.Insert();
+            until RecordLink.Next() = 0;
         // HIS139.dako--
     end;
 
@@ -432,8 +421,8 @@ codeunit 50005 "HIS Management"
         // HIS073.DAKO++
         if pPurchHeader.Status <> pPurchHeader.Status::Released then
             exit(true);
-        lrPurchSetup.Get;
-        if not lrPurchSetup."HISInterdictDelofReleasedPO" then
+        lrPurchSetup.Get();
+        if not lrPurchSetup.HISInterdictDelofReleasedPO then
             exit(true);
         lrPurchLine.SetRange("Document No.", pPurchHeader."No.");
         lrPurchLine.SetFilter(Type, '<>%1', lrPurchLine.Type::" ");
@@ -453,22 +442,22 @@ codeunit 50005 "HIS Management"
         rSalesLine.SetRange("Document Type", pSalesHeader."Document Type");
         rSalesLine.SetRange("Document No.", pSalesHeader."No.");
         rSalesLine.SetRange(KVSKBAPrintLine, false);
-        if not rSalesLine.FindSet then
+        if not rSalesLine.FindSet() then
             exit;
         repeat
             TotalAmt += rSalesLine."Amount Including VAT";
-        until rSalesLine.Next = 0;
+        until rSalesLine.Next() = 0;
         if TotalAmt <> 0 then
             Error(ErrPrintLine);
         TotalAmt := 0;
-        rSalesLine.Reset;
+        rSalesLine.Reset();
         rSalesLine.SetRange("Document Type", pSalesHeader."Document Type");
         rSalesLine.SetRange("Document No.", pSalesHeader."No.");
         rSalesLine.SetRange(KVSKBAPrintLine, true);
-        if rSalesLine.FindSet then
+        if rSalesLine.FindSet() then
             repeat
                 TotalAmt += rSalesLine."Amount Including VAT";
-            until rSalesLine.Next = 0;
+            until rSalesLine.Next() = 0;
         pSalesHeader.CalcFields("Amount Including VAT");
         if TotalAmt <> pSalesHeader."Amount Including VAT" then
             Error(ErrPrintLine2, TotalAmt);
@@ -477,18 +466,18 @@ codeunit 50005 "HIS Management"
 
     procedure CheckCustomerReference(var pSalesHeader: Record "Sales Header")
     var
+        rCustRef: Record "HISCustomer Reference";
         rSalesLine: Record "Sales Line";
+        JobNo: Code[20];
         CustRef: Code[30];
         ErrCustRef: Label 'Field Customer Reference must be equal for each Sales Line of the Document (%1 <> %2).';
-        rCustRef: Record "HISCustomer Reference";
         ErrNoCustRefFound: Label 'Active Customer Reference %1 was not found.';
-        JobNo: Code[20];
     begin
         // HIS126.DAKO++
         rSalesLine.SetRange("Document Type", pSalesHeader."Document Type");
         rSalesLine.SetRange("Document No.", pSalesHeader."No.");
         rSalesLine.SetFilter("HISCustomer Reference", '<>%1', '');
-        if not rSalesLine.FindSet then
+        if not rSalesLine.FindSet() then
             exit
         else begin
             CustRef := rSalesLine."HISCustomer Reference";
@@ -496,18 +485,17 @@ codeunit 50005 "HIS Management"
             repeat
                 if rSalesLine."HISCustomer Reference" <> CustRef then
                     Error(ErrCustRef, CustRef, rSalesLine."HISCustomer Reference");
-            until rSalesLine.Next = 0;
+            until rSalesLine.Next() = 0;
         end;
 
         rCustRef.SetRange("Customer Reference No.", CustRef);
         rCustRef.SetRange("Job No.", JobNo);  // HIS201.DAKO++
         rCustRef.SetRange(Treated, false);
-        if not rCustRef.FindFirst then
+        if not rCustRef.FindFirst() then
             Error(ErrNoCustRefFound, CustRef, JobNo); // HIS201.DAKO-e
 
-        if pSalesHeader."Bill-to Customer No." <> rCustRef."Customer No." then begin
+        if pSalesHeader."Bill-to Customer No." <> rCustRef."Customer No." then
             pSalesHeader.Validate("Sell-to Customer No.", rCustRef."Customer No.");
-        end;
         pSalesHeader."Your Reference" := CustRef;
         pSalesHeader.Modify(true);
         // HIS126.DAKO--
@@ -517,32 +505,31 @@ codeunit 50005 "HIS Management"
     var
         AuditHeader: Record "HISAudit Header";
         AuditType: Record "HISAudit Type";
-        txtNoStdAuditType: Label 'No Standard Audit Type found for Type %1.';
-        AuditCard: Page "HISAudit Card";
-        txtAuditDescription: Label 'Audit %1 for %2 %3 %4';
-        AuditTypes: Page "HISAudit Types";
         rJob: Record Job;
+        AuditCard: Page "HISAudit Card";
+        AuditTypes: Page "HISAudit Types";
+        txtAuditDescription: Label 'Audit %1 for %2 %3 %4';
+        txtNoStdAuditType: Label 'No Standard Audit Type found for Type %1.';
     begin
         // HIS140.DAKO++
-        if pAuditTypeCode <> '' then begin
-            AuditType.Get(pAuditTypeCode);
-        end else begin
+        if pAuditTypeCode <> '' then
+            AuditType.Get(pAuditTypeCode)
+        else begin
             AuditType.SetRange(Type, pAuditType);
             AuditType.SetRange(Standard, true);
-            if not AuditType.FindFirst then begin
+            if not AuditType.FindFirst() then begin
                 AuditType.SetRange(Standard);
-                if not AuditType.FindFirst then
+                if not AuditType.FindFirst() then
                     Error(txtNoStdAuditType, Format(pAuditType))
                 else
                     if AuditType.Count > 1 then begin
                         AuditTypes.LookupMode(true);
                         AuditTypes.SetTableView(AuditType);
-                        if AuditTypes.RunModal = ACTION::LookupOK then
+                        if AuditTypes.RunModal() = Action::LookupOK then
                             AuditTypes.GetRecord(AuditType);
                     end;
             end;
         end;
-
 
         AuditHeader.SetRange("Audit Type Code", AuditType.Code);
         AuditHeader.SetRange("Audit Reference", pAuditReference);
@@ -550,7 +537,7 @@ codeunit 50005 "HIS Management"
         if AuditType.Optional then begin
             AuditHeader.SetRange(Optional, true);
             AuditHeader.SetRange(Status, AuditHeader.Status::Open);
-        end else begin
+        end else
             if pDocumentType <> 0 then begin
                 AuditHeader.SetRange("User ID", UserId);
                 AuditHeader.SetRange("Document Type", pDocumentType);
@@ -563,10 +550,9 @@ codeunit 50005 "HIS Management"
                 end else
                     AuditHeader.SetRange("Job No.", rJob."No.");
             end;
-        end;
 
-        if not AuditHeader.FindFirst then begin
-            AuditHeader.Init;
+        if not AuditHeader.FindFirst() then begin
+            AuditHeader.Init();
             AuditHeader.Insert(true);
             AuditHeader.Validate("Audit Type Code", AuditType.Code);
             AuditHeader.Validate("Audit Reference", pAuditReference);
@@ -575,40 +561,37 @@ codeunit 50005 "HIS Management"
                 AuditHeader.Validate("Document Type", pDocumentType);
                 AuditHeader.Validate("Document No.", pDocumentNo);
             end;
-            if (pDocumentType = 0) and (pDocumentNo <> '') then begin
+            if (pDocumentType = 0) and (pDocumentNo <> '') then
                 if rJob.Get(pDocumentNo) then
                     AuditHeader.Validate("Job No.", rJob."No.");
-            end;
             AuditHeader.Description := CopyStr(StrSubstNo(txtAuditDescription,
                                                   AuditHeader."No.",
                                                   Format(AuditHeader."Audit Type"),
                                                   AuditHeader."Audit Reference",
                                                   AuditHeader."Reference Name"), 1, 250);
             AuditHeader.Modify(true);
-
         end;
         if GuiAllowed then begin
-            Commit;
+            Commit();
             AuditHeader.FilterGroup(2);
             AuditHeader.SetRange("No.", AuditHeader."No.");
             AuditHeader.FilterGroup(0);
             AuditCard.SetRecord(AuditHeader);
             AuditCard.SetTableView(AuditHeader);
-            AuditCard.RunModal;
+            AuditCard.RunModal();
         end;
         // HIS140.DAKO--
     end;
 
     procedure CheckMandatoryAuditPurchase(pPurchHeader: Record "Purchase Header")
     var
-        AuditHeader: Record "HISAudit Header";
         AuditType: Record "HISAudit Type";
         NewAuditMgt: Codeunit "HISNew Audit Management";
     begin
         if pPurchHeader."Document Type" = pPurchHeader."Document Type"::Order then begin
             AuditType.SetRange("Document Type", AuditType."Document Type"::Order);
             AuditType.SetRange(Mandatory, true);
-            if AuditType.FindFirst then begin
+            if AuditType.FindFirst() then begin
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader.KVSKBAPurchaseOrderType <> AuditType."Purchase Order Type" then
                         exit;
@@ -619,7 +602,7 @@ codeunit 50005 "HIS Management"
         if pPurchHeader."Document Type" = pPurchHeader."Document Type"::Invoice then begin
             AuditType.SetRange("Document Type", AuditType."Document Type"::"Purchase Invoice");
             AuditType.SetRange(Mandatory, true);
-            if AuditType.FindFirst then begin
+            if AuditType.FindFirst() then begin
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader.KVSKBAPurchaseOrderType <> AuditType."Purchase Order Type" then
                         exit;
@@ -643,14 +626,13 @@ codeunit 50005 "HIS Management"
             ERROR(ErrAuditMandatory);
         END;
         */
-
     end;
 
     procedure CheckMinOrderValue(pPurchHeader: Record "Purchase Header")
     var
+        rPurchSetup: Record "Purchases & Payables Setup";
         rVendor: Record Vendor;
         ConfTextMinOrdVal: Label 'The order Value %1 is less than Min. Order Value %2. Do you want to continue?';
-        rPurchSetup: Record "Purchases & Payables Setup";
     begin
         // HIS220.DAKO++
         rPurchSetup.Get();
@@ -669,13 +651,13 @@ codeunit 50005 "HIS Management"
 
     procedure UpdateDocsFromJob(JobPar: Record Job; FromDeletePar: Boolean; DefDimPar: Record "Default Dimension"; UserQuestionPar: Boolean)
     var
-        SalesHeader: Record "Sales Header";
         PurchaseHeader: Record "Purchase Header";
-        ChangeSalesDimLoc: Boolean;
-        ChangePurchDimLoc: Boolean;
-        OldDimensionSetIDLoc: Integer;
+        SalesHeader: Record "Sales Header";
         DimMgt: Codeunit DimensionManagement;
         ExtDimMgt: Codeunit HISExtDimensionMgt;
+        ChangePurchDimLoc: Boolean;
+        ChangeSalesDimLoc: Boolean;
+        OldDimensionSetIDLoc: Integer;
     begin
         ChangeSalesDimLoc := true;
         ChangePurchDimLoc := true;
@@ -684,20 +666,18 @@ codeunit 50005 "HIS Management"
         SalesHeader.SetRange(Status, SalesHeader.Status::Open);
 
         if UserQuestionPar then begin
-            if not SalesHeader.IsEmpty then begin
-                ChangeSalesDimLoc := Confirm(ConfChangeDimSales, false, DefDimPar."Dimension Code");
-            end else begin
+            if not SalesHeader.IsEmpty then
+                ChangeSalesDimLoc := Confirm(ConfChangeDimSales, false, DefDimPar."Dimension Code")
+            else
                 ChangeSalesDimLoc := true;
-            end;
-        end else begin
+        end else
             ChangeSalesDimLoc := true;
-        end;
 
         if ChangeSalesDimLoc then begin
-            SalesHeader.Reset;
+            SalesHeader.Reset();
             SalesHeader.SetRange(SalesHeader."KVSPSAJob No.", JobPar."No.");
             SalesHeader.SetRange(SalesHeader.Status, SalesHeader.Status::Open);
-            if SalesHeader.FINDSET(TRUE) then begin
+            if SalesHeader.FindSet(true) then
                 repeat
                     SalesHeader.SetHideValidationDialog(true);
                     OldDimensionSetIDLoc := SalesHeader."Dimension Set ID";
@@ -707,35 +687,32 @@ codeunit 50005 "HIS Management"
                         // Only if the change has an effect, the change should be modified and transferred to Budget Line?
                         DimMgt.UpdateGlobalDimFromDimSetID(SalesHeader."Dimension Set ID", SalesHeader."Shortcut Dimension 1 Code", SalesHeader."Shortcut Dimension 2 Code");
 
-                        SalesHeader.Modify;
+                        SalesHeader.Modify();
                         //(TRUE);
-                        if SalesHeader.SalesLinesExist then
+                        if SalesHeader.SalesLinesExist() then
                             SalesHeader.UpdateAllLineDim(SalesHeader."Dimension Set ID", OldDimensionSetIDLoc);
                         //VALIDATE("Shortcut Dimension 1 Code");
                         //UpdateSingleDimInBudgetLineFromPSPLine(PSPLineLoc,FromDeletePar,DefDimPar."Dimension Code",DefDimPar."Dimension Value Code");
                     end;
-                until SalesHeader.Next = 0;
-            end;
+                until SalesHeader.Next() = 0;
         end;
 
         PurchaseHeader.SetRange("KVSPSAJob No.", JobPar."No.");
         PurchaseHeader.SetRange(Status, SalesHeader.Status::Open);
 
         if UserQuestionPar then begin
-            if not PurchaseHeader.IsEmpty then begin
-                ChangePurchDimLoc := Confirm(ConfChangeDimPurch, false, DefDimPar."Dimension Code");
-            end else begin
+            if not PurchaseHeader.IsEmpty then
+                ChangePurchDimLoc := Confirm(ConfChangeDimPurch, false, DefDimPar."Dimension Code")
+            else
                 ChangePurchDimLoc := true;
-            end;
-        end else begin
+        end else
             ChangePurchDimLoc := true;
-        end;
 
         if ChangePurchDimLoc then begin
-            PurchaseHeader.Reset;
+            PurchaseHeader.Reset();
             PurchaseHeader.SetRange(PurchaseHeader."KVSPSAJob No.", JobPar."No.");
             PurchaseHeader.SetRange(PurchaseHeader.Status, PurchaseHeader.Status::Open);
-            if PurchaseHeader.FINDSET(TRUE) then begin
+            if PurchaseHeader.FindSet(true) then
                 repeat
                     PurchaseHeader.SetHideValidationDialog(true);
                     OldDimensionSetIDLoc := PurchaseHeader."Dimension Set ID";
@@ -744,22 +721,21 @@ codeunit 50005 "HIS Management"
                     if OldDimensionSetIDLoc <> PurchaseHeader."Dimension Set ID" then begin
                         // Only if the change has an effect, the change should be modified and transferred to Budget Line?
                         DimMgt.UpdateGlobalDimFromDimSetID(PurchaseHeader."Dimension Set ID", PurchaseHeader."Shortcut Dimension 1 Code", PurchaseHeader."Shortcut Dimension 2 Code");
-                        PurchaseHeader.Modify;//(TRUE);
-                        if PurchaseHeader.PurchLinesExist then
+                        PurchaseHeader.Modify();//(TRUE);
+                        if PurchaseHeader.PurchLinesExist() then
                             PurchaseHeader.UpdateAllLineDim(PurchaseHeader."Dimension Set ID", OldDimensionSetIDLoc);
                         //VALIDATE("Shortcut Dimension 1 Code");
                         //UpdateSingleDimInBudgetLineFromPSPLine(PSPLineLoc,FromDeletePar,DefDimPar."Dimension Code",DefDimPar."Dimension Value Code");
                     end;
-                until PurchaseHeader.Next = 0;
-            end;
+                until PurchaseHeader.Next() = 0;
         end;
     end;
 
     procedure CheckBudgetLineForJobShipment(pJobDocHdr: Record "KVSPSAJob Document Header")
     var
-        rJobDocLine: Record "KVSPSAJob Document Line";
-        rPSPLine: Record "KVSPSAJobPSPLine";
         rJob: Record Job;
+        rJobDocLine: Record "KVSPSAJob Document Line";
+        rPSPLine: Record KVSPSAJobPSPLine;
     begin
         rJob.Get(pJobDocHdr."Job No.");
         rJob.CalcFields("KVSPSAActive Job Budget Name", "KVSPSAActive Version No.");
@@ -771,12 +747,12 @@ codeunit 50005 "HIS Management"
         rJobDocLine.SetRange("Budget Line No.", 0);
         rJobDocLine.SetFilter("Work Package Code", '<>%1', '');
         rJobDocLine.SetFilter("Quantity to perform", '>%1', 0);
-        if rJobDocLine.FindSet then begin
-            if Confirm(ConfUpdateBudget) then begin
+        if rJobDocLine.FindSet() then
+            if Confirm(ConfUpdateBudget) then
                 repeat
                     rPSPLine.SetCurrentKey(
                       "Job No.", "Job Budget Name", "Version No.", Type, "No.", "Phase Code", "Task Code", "Step Code");
-                    rPSPLine.Reset;
+                    rPSPLine.Reset();
                     rPSPLine.SetRange("Job No.", rJobDocLine."Job No.");
                     rPSPLine.SetRange("Job Budget Name", rJob."KVSPSAActive Job Budget Name");
                     rPSPLine.SetRange(Type, rPSPLine.Type::"Work Package");
@@ -784,20 +760,18 @@ codeunit 50005 "HIS Management"
                     rPSPLine.SetRange("Phase Code", rJobDocLine."Phase Code");
                     rPSPLine.SetRange("Task Code", rJobDocLine."Task Code");
                     rPSPLine.SetRange("Step Code", rJobDocLine."Step Code");
-                    if rPSPLine.FindLast then begin
+                    if rPSPLine.FindLast() then begin
                         rJobDocLine."Budget Line No." := CreateBudhetLineForJobShipment(pJobDocHdr, rJobDocLine, rPSPLine);
-                        rJobDocLine.Modify;
+                        rJobDocLine.Modify();
                     end;
-                until rJobDocLine.Next = 0;
-            end;
-        end;
+                until rJobDocLine.Next() = 0;
     end;
 
-    local procedure CreateBudhetLineForJobShipment(pJobDocHdr: Record "KVSPSAJob Document Header"; pJobDocLine: Record "KVSPSAJob Document Line"; pPSPLine: Record "KVSPSAJobPSPLine"): Integer
+    local procedure CreateBudhetLineForJobShipment(pJobDocHdr: Record "KVSPSAJob Document Header"; pJobDocLine: Record "KVSPSAJob Document Line"; pPSPLine: Record KVSPSAJobPSPLine): Integer
     var
+        JobBudgetEntryLoc: Record "KVSPSA Job Budget Entry";
         rJobBudgetLine: Record "KVSPSA Job Budget Line";
         rNewJobBudgetLine: Record "KVSPSA Job Budget Line";
-        JobBudgetEntryLoc: Record "KVSPSA Job Budget Entry";
         NextNoLoc: Integer;
     begin
         rJobBudgetLine.SetRange("Job No.", pJobDocLine."Job No.");
@@ -807,8 +781,8 @@ codeunit 50005 "HIS Management"
         rJobBudgetLine.SetRange("Task Code", pPSPLine."Task Code");
         rJobBudgetLine.SetRange("Step Code", pPSPLine."Step Code");
         rJobBudgetLine.SetRange("Version No.", pPSPLine."Version No.");
-        if rJobBudgetLine.FindLast then begin
-            rNewJobBudgetLine.Init;
+        if rJobBudgetLine.FindLast() then begin
+            rNewJobBudgetLine.Init();
             rNewJobBudgetLine.Type := rNewJobBudgetLine.Type::Item;
             rNewJobBudgetLine."Phase Code" := rJobBudgetLine."Phase Code";
             rNewJobBudgetLine."Task Code" := rJobBudgetLine."Task Code";
@@ -825,9 +799,9 @@ codeunit 50005 "HIS Management"
             rNewJobBudgetLine."Starting Date" := pPSPLine."Starting Date";
             rNewJobBudgetLine."Ending Date" := pPSPLine."Ending Date";
             if rNewJobBudgetLine."Starting Date" = 0D then
-                rNewJobBudgetLine."Starting Date" := WorkDate;
+                rNewJobBudgetLine."Starting Date" := WorkDate();
             if rNewJobBudgetLine."Ending Date" = 0D then
-                rNewJobBudgetLine."Ending Date" := WorkDate;
+                rNewJobBudgetLine."Ending Date" := WorkDate();
             rNewJobBudgetLine.Insert(true);
             rNewJobBudgetLine.Validate("No.", pJobDocLine."No.");
             rNewJobBudgetLine.Validate("Unit of Measure Code", pJobDocLine."Unit of Measure Code");
@@ -836,9 +810,9 @@ codeunit 50005 "HIS Management"
             if rNewJobBudgetLine."Duration in Days" = 0 then
                 rNewJobBudgetLine."Duration in Days" := 1;
             rNewJobBudgetLine.Modify(true);
-            rNewJobBudgetLine.UpdateItemPurchQTYPrice;
-            rNewJobBudgetLine.UpdateItemSalesQTYPrice;
-            rNewJobBudgetLine.AutoAllocation;
+            rNewJobBudgetLine.UpdateItemPurchQTYPrice();
+            rNewJobBudgetLine.UpdateItemSalesQTYPrice();
+            rNewJobBudgetLine.AutoAllocation();
             rNewJobBudgetLine.Modify(true);
 
             Clear(JobBudgetEntryLoc);
@@ -848,7 +822,7 @@ codeunit 50005 "HIS Management"
             else
                 NextNoLoc := 1;
 
-            JobBudgetEntryLoc.Init;
+            JobBudgetEntryLoc.Init();
             JobBudgetEntryLoc."Entry No." := NextNoLoc;
             JobBudgetEntryLoc."Job No." := rNewJobBudgetLine."Job No.";
             JobBudgetEntryLoc."Job Budget Name" := rNewJobBudgetLine."Job Budget Name";
@@ -856,15 +830,14 @@ codeunit 50005 "HIS Management"
             JobBudgetEntryLoc."PSP Line No." := rNewJobBudgetLine."PSP Line No.";
             JobBudgetEntryLoc."Line No." := rNewJobBudgetLine."Line No.";
             JobBudgetEntryLoc."PSP Status" := rNewJobBudgetLine.PSPLineStatus;
-            JobBudgetEntryLoc.Date := WorkDate;
+            JobBudgetEntryLoc.Date := WorkDate();
             JobBudgetEntryLoc."Unit of Measure Code" := pJobDocLine."Unit of Measure Code";
             JobBudgetEntryLoc.Validate(Quantity, pJobDocLine.Quantity);
             JobBudgetEntryLoc.Insert(true);
             // stop psa06.mr
 
             rNewJobBudgetLine.Validate("Progress %");
-            rNewJobBudgetLine.Modify;
-
+            rNewJobBudgetLine.Modify();
 
             exit(rNewJobBudgetLine."Line No.");
         end;
@@ -873,34 +846,33 @@ codeunit 50005 "HIS Management"
 
     procedure CreateJobShipmentFromSalesOrder(pSalesOrderHeader: Record "Sales Header"): Boolean
     var
+        JobsSetup: Record "Jobs Setup";
         lJobDocHeader: Record "KVSPSAJob Document Header";
         lJobDocLine: Record "KVSPSAJob Document Line";
         lSalesLine: Record "Sales Line";
-        lText001: Label 'No Sales Lines Type Item with Quantity found. It was not possible to create a Job Shipment.';
         pJobShipment: Page "KVSPSAJob Shipment";
-        JobsSetup: Record "Jobs Setup";
+        lText001: Label 'No Sales Lines Type Item with Quantity found. It was not possible to create a Job Shipment.';
     begin
         pSalesOrderHeader.TestField(Status, pSalesOrderHeader.Status::Released);
         pSalesOrderHeader.TestField("KVSPSAJob No.");
-        JobsSetup.Get;
+        JobsSetup.Get();
         lSalesLine.SetRange("Document Type", pSalesOrderHeader."Document Type");
         lSalesLine.SetRange("Document No.", pSalesOrderHeader."No.");
         lSalesLine.SetRange(Type, lSalesLine.Type::Item);
         lSalesLine.SetFilter(Quantity, '<>%1', 0);
-        if not lSalesLine.FindSet then begin
+        if not lSalesLine.FindSet() then begin
             Message(lText001);
             exit(false);
         end;
         lJobDocHeader.SetRange("Document Type", lJobDocHeader."Document Type"::"Job Shipment");
         lJobDocHeader.SetRange("HISOrder No.", pSalesOrderHeader."No.");
-        if lJobDocHeader.FindFirst then begin
+        if lJobDocHeader.FindFirst() then begin
             pJobShipment.SetRecord(lJobDocHeader);
-            pJobShipment.RunModal;
+            pJobShipment.RunModal();
             exit(false);
         end;
 
-
-        lJobDocHeader.Init;
+        lJobDocHeader.Init();
         lJobDocHeader."Document Type" := lJobDocHeader."Document Type"::"Job Shipment";
         if JobsSetup."HISNoSerJob Shipment from SO" <> '' then
             lJobDocHeader."No. Series" := JobsSetup."HISNoSerJob Shipment from SO";
@@ -934,12 +906,12 @@ codeunit 50005 "HIS Management"
         lJobDocHeader."Ship-to County" := pSalesOrderHeader."Ship-to County";
         lJobDocHeader."Ship-to Country/Region Code" := pSalesOrderHeader."Ship-to Country/Region Code";
         //lJobDocHeader."Ship-to Name 3" := pSalesOrderHeader."Ship-to Name 3";
-        lJobDocHeader."hisShip-to Contact No." := pSalesOrderHeader.KVSKBAShiptoContactNo;
+        lJobDocHeader."HISShip-to Contact No." := pSalesOrderHeader.KVSKBAShiptoContactNo;
 
         lJobDocHeader.Modify(true);
 
         repeat
-            lJobDocLine.Init;
+            lJobDocLine.Init();
             lJobDocLine."Document Type" := lJobDocHeader."Document Type";
             lJobDocLine."Document No." := lJobDocHeader."No.";
             lJobDocLine."Line No." := lSalesLine."Line No.";
@@ -952,50 +924,50 @@ codeunit 50005 "HIS Management"
             lJobDocLine.Validate("Unit Cost (LCY)", lSalesLine."Unit Cost (LCY)");
             lJobDocLine.Validate("Unit of Measure Code", lSalesLine."Unit of Measure Code");
             lJobDocLine.Validate("Location Code", lSalesLine."Location Code");
-            lJobDocLine.Validate("Work Package Code", lSalesLine."kvspsaWork Package Code");
+            lJobDocLine.Validate("Work Package Code", lSalesLine."KVSPSAWork Package Code");
             lJobDocLine.Validate("Work Type Code", lSalesLine."Work Type Code");
-            lJobDocLine.Validate("Phase Code", lSalesLine."kvspsaPhase Code");
-            lJobDocLine.Validate("Task Code", lSalesLine."kvspsaTask Code");
-            lJobDocLine.Validate("Step Code", lSalesLine."kvspsaStep Code");
+            lJobDocLine.Validate("Phase Code", lSalesLine."KVSPSAPhase Code");
+            lJobDocLine.Validate("Task Code", lSalesLine."KVSPSATask Code");
+            lJobDocLine.Validate("Step Code", lSalesLine."KVSPSAStep Code");
             lJobDocLine.Validate("Transaction Type", lSalesLine."Transaction Type");
             lJobDocLine.Validate("Transport Method", lSalesLine."Transport Method");
-            lJobDocLine.Validate(kvspsaArea, lSalesLine.Area);
+            lJobDocLine.Validate(KVSPSAArea, lSalesLine.Area);
             lJobDocLine.Validate("Shipment Date", lSalesLine."Shipment Date");
-            lJobDocLine.Validate("Budget Line No.", lSalesLine."kvspsaBudget Line No.");
+            lJobDocLine.Validate("Budget Line No.", lSalesLine."KVSPSABudget Line No.");
             lJobDocLine.Modify(true);
-        until lSalesLine.Next = 0;
+        until lSalesLine.Next() = 0;
 
-        Commit;
+        Commit();
 
         pJobShipment.SetRecord(lJobDocHeader);
-        pJobShipment.RunModal;
+        pJobShipment.RunModal();
     end;
 
     procedure SetResponsibilityCenter()
     var
-        UserSetup: Record "User Setup";
         rRespCenter: Record "Responsibility Center";
+        UserSetup: Record "User Setup";
         fRespCenterList: Page "Responsibility Center List";
         txtRespCenterInfoMessage: Label 'You joined Responsibility Center %1 %2';
     begin
         if not GuiAllowed then
             exit;
         if UserSetup.Get(UserId) then begin
-            if (UserSetup."HISResponsibilityCenterFilter" = UserSetup."HISResponsibilityCenterFilter") or
-               (UserSetup."HISResponsibilityCenterFilter" = '')
+            if (UserSetup.HISResponsibilityCenterFilter = UserSetup.HISResponsibilityCenterFilter) or
+               (UserSetup.HISResponsibilityCenterFilter = '')
             then
                 exit;
             rRespCenter.FilterGroup := 2;
-            rRespCenter.SetFilter(Code, UserSetup."HISResponsibilityCenterFilter");
+            rRespCenter.SetFilter(Code, UserSetup.HISResponsibilityCenterFilter);
             rRespCenter.FilterGroup := 0;
             fRespCenterList.LookupMode(true);
             fRespCenterList.SetTableView(rRespCenter);
-            if fRespCenterList.RunModal = ACTION::LookupOK then begin
+            if fRespCenterList.RunModal() = Action::LookupOK then begin
                 fRespCenterList.GetRecord(rRespCenter);
-                UserSetup."HISResponsibilityCenterFilter" := rRespCenter.Code;
+                UserSetup.HISResponsibilityCenterFilter := rRespCenter.Code;
                 UserSetup."Sales Resp. Ctr. Filter" := rRespCenter.Code;
                 UserSetup."Purchase Resp. Ctr. Filter" := rRespCenter.Code;
-                UserSetup.Modify;
+                UserSetup.Modify();
                 Message(txtRespCenterInfoMessage, rRespCenter.Code, rRespCenter.Name);
             end;
         end;
@@ -1003,9 +975,9 @@ codeunit 50005 "HIS Management"
 
     procedure CheckSalesAmtwithPSP(var SalesHeader: Record "Sales Header")
     var
-        PSPHeader: Record "KVSPSAJobPSPHeader";
-        PSPLine: Record "KVSPSAJobPSPLine";
         Job: Record Job;
+        PSPHeader: Record KVSPSAJobPSPHeader;
+        PSPLine: Record KVSPSAJobPSPLine;
         Diff: Decimal;
         txtConfPSASalesAmt: Label 'The Sum Invoices for Job %1 is %2 higher than the Order Amount. Do you want to continue?';
         txtEndProcess: Label 'Process was stopped by User.';
@@ -1017,7 +989,7 @@ codeunit 50005 "HIS Management"
         if SalesHeader."KVSPSAJob No." = '' then
             exit;
         PSPHeader.SetRange("Job No.", SalesHeader."KVSPSAJob No.");
-        if not PSPHeader.FindLast then
+        if not PSPHeader.FindLast() then
             exit;
         PSPLine.SetRange("Job No.", SalesHeader."KVSPSAJob No.");
         PSPLine.SetRange("Version No.", PSPHeader."Version No.");
@@ -1036,15 +1008,14 @@ codeunit 50005 "HIS Management"
                 Error(txtEndProcess);
     end;
 
-    [EventSubscriber(ObjectType::Table, 23, 'OnBeforeVATRegistrationValidation', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnBeforeVATRegistrationValidation', '', false, false)]
     local procedure EvaluateVATRegNoCheck(var Vendor: Record Vendor; var IsHandled: Boolean)
     var
         PurchSetup: Record "Purchases & Payables Setup";
     begin
         // HIS.DAKO++
-        PurchSetup.Get;
-        IsHandled := PurchSetup."HISSkipVATRegNoValidation";
+        PurchSetup.Get();
+        IsHandled := PurchSetup.HISSkipVATRegNoValidation;
         // HIS.DAKO--
     end;
 }
-

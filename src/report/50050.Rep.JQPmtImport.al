@@ -1,5 +1,8 @@
 report 50050 "HISJQ Pmt. Import"
-{  // ToDo : Check if Object still needed
+{
+    Caption = 'HISJQ Pmt. Import';
+    // ToDo : Check if Object still needed    ApplicationArea = All;
+
     /*
     // HIS
     DefaultLayout = RDLC;
@@ -26,7 +29,6 @@ report 50050 "HISJQ Pmt. Import"
 
     requestpage
     {
-
         layout
         {
         }
@@ -107,8 +109,6 @@ report 50050 "HISJQ Pmt. Import"
                 end;
             end;
         end;
-
     end;
     */
 }
-

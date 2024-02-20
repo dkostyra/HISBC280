@@ -5,9 +5,7 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
     {
         // modify("TEEmployee.""Client Type""")
         // {
-
         //     //Unsupported feature: Property Modification (Name) on ""TEEmployee.""Client Type"""(Control 1113400025)".
-
 
         //     //Unsupported feature: Property Modification (SourceExpr) on ""TEEmployee.""Client Type"""(Control 1113400025)".
 
@@ -28,7 +26,6 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
         // }
 
         // //Unsupported feature: Property Deletion (Importance) on ""Starting Day"(Control 61)".
-
 
         // //Unsupported feature: Code Insertion on "Period(Control 34)".
 
@@ -55,7 +52,7 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
         {
             field("HISno transfer to payroll"; Rec."no transfer to payroll")
             {
-                ApplicationArea = ALL;
+                ApplicationArea = All;
                 ToolTip = 'For this employee, no data will be transferred to the payroll interface set in the travel-expenses-setup.';
             }
         }
@@ -63,14 +60,14 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
         {
             field("HISJob Task"; Rec."Job Task")
             {
-                ApplicationArea = ALL;
+                ApplicationArea = All;
             }
         }
         addafter("Starting Day")
         {
             field(HISNoPeriodDefault; Rec.NoPeriodDefault)
             {
-                ApplicationArea = ALL;
+                ApplicationArea = All;
                 Importance = Promoted;
                 ToolTip = 'If no period defaults from the setup are to be used for this employee, please check this box. This means, for example, that empty periods can be set up for an employee without a period limit.';
 
@@ -84,7 +81,7 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
         {
             field(HISPeriodendFormula; Rec.PeriodendFormula)
             {
-                ApplicationArea = ALL;
+                ApplicationArea = All;
                 CaptionClass = PeriodEndCaption;
                 Editable = PeriodEditable;
                 Importance = Promoted;
@@ -99,8 +96,6 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
     }
     actions
     {
-
-
         //Unsupported feature: Code Modification on ""Assi&gnment Staffcar"(Action 1113400013).OnAction".
 
         //trigger OnAction()
@@ -125,7 +120,6 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
         #2..7
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""D&elete company car"(Action 1113400022).OnAction".
 
@@ -157,7 +151,6 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
         // }
     }
 
-
     //Unsupported feature: Property Modification (Id) on "TEVouchType(Variable 1001)".
 
     //var
@@ -170,9 +163,7 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
 
     var
         PeriodEditable: Boolean;
-        PeriodStartCaption: Text;
         PeriodEndCaption: Text;
-
 
     //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
@@ -183,7 +174,6 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
     PeriodEndCaption := Rec.GetPeriodEndCaption();
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -211,4 +201,3 @@ pageextension 50282 HISpageextension50282 extends "CRK Employee Card"
 }
 
 #pragma implicitwith restore
-

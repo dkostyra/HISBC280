@@ -2,7 +2,7 @@
 pageextension 50054 HISpageextension50054 extends "Posted Purchase Rcpt. Subform"
 {
     // #1..59
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,17 +15,16 @@ pageextension 50054 HISpageextension50054 extends "Posted Purchase Rcpt. Subform
         {
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
             field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

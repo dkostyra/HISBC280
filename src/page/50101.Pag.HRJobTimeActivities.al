@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50101 "HISHR Job Time Activities"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50101 "HISHR Job Time Activities"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             cuegroup(TimePosting)
             {
@@ -26,13 +27,13 @@ page 50101 "HISHR Job Time Activities"
                     {
                         Caption = 'ZDE Card';
                         Image = TileYellow;
-                        RunObject = Page "KVSPSAZDE-Card";
+                        RunObject = page "KVSPSAZDE-Card";
                     }
                     action("ZDE Time Recording")
                     {
                         Caption = 'ZDE Time Recording';
                         Image = TilePeople;
-                        RunObject = Page "KVSPSAZDE Time Recording";
+                        RunObject = page "KVSPSAZDE Time Recording";
                     }
                 }
             }
@@ -44,10 +45,10 @@ page 50101 "HISHR Job Time Activities"
                 {
                     action("<Action5025852>")
                     {
-                        AccessByPermission = TableData "CRK Account" = R;
+                        AccessByPermission = tabledata "CRK Account" = R;
                         Caption = 'Travel Recording';
                         Image = TileCurrency;
-                        RunObject = Page "CRK List";
+                        RunObject = page "CRK List";
                     }
                 }
             }
@@ -61,7 +62,7 @@ page 50101 "HISHR Job Time Activities"
                     {
                         Caption = 'Soft-Terminal Full-Client';
                         Image = TileCamera;
-                        RunObject = Page "SoftTerminalTVX";
+                        RunObject = page SoftTerminalTVX;
                     }
                 }
             }
@@ -78,13 +79,13 @@ page 50101 "HISHR Job Time Activities"
 
                         trigger OnAction()
                         var
-                            userSetupLoc: Record "User Setup";
                             resourceLoc: Record Resource;
+                            userSetupLoc: Record "User Setup";
                             jobTimeControllLoc: Report "KVSPSAJob-Time Controll";
-                            startDateLoc: Date;
                             endDateLoc: Date;
+                            startDateLoc: Date;
                         begin
-                            if userSetupLoc.Get(UserId) then begin
+                            if userSetupLoc.Get(UserId) then
                                 if SelectMonth(startDateLoc, endDateLoc) then begin
                                     resourceLoc.SetFilter("No.", userSetupLoc."KVSPSAResource No.");
                                     resourceLoc.SetRange("Date Filter", startDateLoc, endDateLoc);
@@ -92,9 +93,8 @@ page 50101 "HISHR Job Time Activities"
                                     //jobTimeControllLoc.USEREQUESTPAGE(FALSE);
                                     // stop psa006.mr
                                     jobTimeControllLoc.SetTableView(resourceLoc);
-                                    jobTimeControllLoc.RunModal;
+                                    jobTimeControllLoc.RunModal();
                                 end;
-                            end;
                         end;
                     }
                     action(ActivityConfirmation)
@@ -108,12 +108,12 @@ page 50101 "HISHR Job Time Activities"
                             userSetupLoc: Record "User Setup";
                             activityConfirmationLoc: Report "KVSPSAActivity Confirmation";
                             jobTimeProjectsLoc: Page "KVSPSAJob Time Job-Selection";
-                            startDateLoc: Date;
                             endDateLoc: Date;
+                            startDateLoc: Date;
                         begin
                             if userSetupLoc.Get(UserId) then begin
                                 jobTimeProjectsLoc.LookupMode(true);
-                                if jobTimeProjectsLoc.RunModal = ACTION::LookupOK then begin
+                                if jobTimeProjectsLoc.RunModal() = Action::LookupOK then begin
                                     jobTimeProjectsLoc.GetRecord(jobLoc);
                                     jobLoc.SetFilter("No.", jobLoc."No.");
                                     if SelectMonth(startDateLoc, endDateLoc) then begin
@@ -123,7 +123,7 @@ page 50101 "HISHR Job Time Activities"
                                         // start psa006.mr
                                         //activityConfirmationLoc.USEREQUESTPAGE(FALSE);
                                         // stop psa006.mr
-                                        activityConfirmationLoc.RunModal;
+                                        activityConfirmationLoc.RunModal();
                                     end;
                                 end;
                             end;
@@ -172,36 +172,30 @@ page 50101 "HISHR Job Time Activities"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnAfterGetRecord()
     begin
         // START PSA005.stw
         if UserHasReadPermission then begin
             Rec.CalcFields("Res. Capacity t. Week", "Res. Capacity l. Week");
 
-            if Rec."Res. Capacity t. Week" > 0 then begin
+            if Rec."Res. Capacity t. Week" > 0 then
                 PercThisWeek := Rec."Time Qty. this Week" / Rec."Res. Capacity t. Week";
-            end;
 
-            if Rec."Res. Capacity l. Week" > 0 then begin
+            if Rec."Res. Capacity l. Week" > 0 then
                 PercLastWeek := Rec."Time Qty. last Week" / Rec."Res. Capacity l. Week";
-            end;
         end;
         // STOP PSA005.stw
     end;
 
     trigger OnOpenPage()
     var
+        JobTimeLedgerEntryLoc: Record KVSPSAJobTimeLedgerEntry;
         ResCapacityEntryLoc: Record "Res. Capacity Entry";
-        JobTimeLedgerEntryLoc: Record "KVSPSAJobTimeLedgerEntry";
     begin
-        Rec.Reset;
-        if not Rec.Get then begin
-            Rec.Init;
-            Rec.Insert;
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
 
         Rec.SetFilter("Date Filter this Week", '%1..%2', CalcDate('<-WD1>'), Today);
@@ -217,18 +211,18 @@ page 50101 "HISHR Job Time Activities"
 
     var
         UserSetup: Record "User Setup";
-        PercThisWeek: Decimal;
-        PercLastWeek: Decimal;
-        C_PSA001: Label 'Please choose a month.';
 
         UserHasReadPermission: Boolean;
+        PercLastWeek: Decimal;
+        PercThisWeek: Decimal;
+        C_PSA001: Label 'Please choose a month.';
 
     local procedure SelectMonth(var startDateVar: Date; var endDateVar: Date): Boolean
     var
         dateLoc: Record Date;
-        selectedLoc: Integer;
         iLoc: Integer;
         numberOfMonthsLoc: Integer;
+        selectedLoc: Integer;
         monthStrLoc: Text;
     begin
         numberOfMonthsLoc := 6;
@@ -237,16 +231,14 @@ page 50101 "HISHR Job Time Activities"
         dateLoc.SetRange("Period Type", dateLoc."Period Type"::Month);
         for iLoc := 1 to numberOfMonthsLoc do begin
             monthStrLoc := monthStrLoc + dateLoc."Period Name" + ' ' + Format(Date2DMY(dateLoc."Period Start", 3));
-            if iLoc <> numberOfMonthsLoc then begin
+            if iLoc <> numberOfMonthsLoc then
                 monthStrLoc := monthStrLoc + ',';
-            end;
             dateLoc.Next(-1);
         end;
 
         selectedLoc := StrMenu(monthStrLoc, 1, C_PSA001);
-        if selectedLoc = 0 then begin
+        if selectedLoc = 0 then
             exit(false);
-        end;
         dateLoc.Next(numberOfMonthsLoc - selectedLoc + 1);
 
         startDateVar := dateLoc."Period Start";
@@ -257,4 +249,3 @@ page 50101 "HISHR Job Time Activities"
 }
 
 #pragma implicitwith restore
-

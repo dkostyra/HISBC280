@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50061 "HISPurchase Order List Edit"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -8,7 +9,7 @@ page 50061 "HISPurchase Order List Edit"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -17,17 +18,17 @@ page 50061 "HISPurchase Order List Edit"
     // 000 ?       ?           DAKO    ?            ?
 
     Caption = 'Purchase Orders';
-    CardPageID = "Purchase Order";
+    CardPageId = "Purchase Order";
     DeleteAllowed = false;
     Editable = true;
     InsertAllowed = false;
     PageType = List;
     SourceTable = "Purchase Header";
-    SourceTableView = WHERE("Document Type" = CONST(Order));
+    SourceTableView = where("Document Type" = const(Order));
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
@@ -177,7 +178,7 @@ page 50061 "HISPurchase Order List Edit"
                 //field("Created By"; "Created By") { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(IncomingDocAttachFactBox; "Incoming Doc. Attach. FactBox")
             {
@@ -186,8 +187,8 @@ page 50061 "HISPurchase Order List Edit"
             }
             part(Control1901138007; "Vendor Details FactBox")
             {
-                SubPageLink = "No." = FIELD("Buy-from Vendor No."),
-                              "Date Filter" = FIELD("Date Filter");
+                SubPageLink = "No." = field("Buy-from Vendor No."),
+                              "Date Filter" = field("Date Filter");
                 Visible = true;
             }
             systempart(Control1900383207; Links)
@@ -209,7 +210,7 @@ page 50061 "HISPurchase Order List Edit"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("O&rder")
             {
@@ -217,17 +218,17 @@ page 50061 "HISPurchase Order List Edit"
                 Image = "Order";
                 action(Dimensions)
                 {
-                    AccessByPermission = TableData Dimension = R;
+                    AccessByPermission = tabledata Dimension = R;
                     Caption = 'Dimensions';
                     Image = Dimensions;
                     Promoted = false;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = false;
-                    ShortCutKey = 'Shift+Ctrl+D';
+                    ShortcutKey = 'Shift+Ctrl+D';
 
                     trigger OnAction()
                     begin
-                        Rec.ShowDocDim;
+                        Rec.ShowDocDim();
                     end;
                 }
                 action(Statistics)
@@ -237,11 +238,11 @@ page 50061 "HISPurchase Order List Edit"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
 
                     trigger OnAction()
                     begin
-                        Rec.OpenPurchaseOrderStatistics;
+                        Rec.OpenPurchaseOrderStatistics();
                     end;
                 }
                 action(Approvals)
@@ -256,18 +257,18 @@ page 50061 "HISPurchase Order List Edit"
                     var
                         ApprovalEntries: Page "Approval Entries";
                     begin
-                        ApprovalEntries.SetRecordfilters(DATABASE::"Purchase Header", Rec."Document Type", Rec."No.");
-                        ApprovalEntries.Run;
+                        ApprovalEntries.SetRecordFilters(Database::"Purchase Header", Rec."Document Type", Rec."No.");
+                        ApprovalEntries.Run();
                     end;
                 }
                 action("Co&mments")
                 {
                     Caption = 'Co&mments';
                     Image = ViewComments;
-                    RunObject = Page "Purch. Comment Sheet";
-                    RunPageLink = "Document Type" = FIELD("Document Type"),
-                                  "No." = FIELD("No."),
-                                  "Document Line No." = CONST(0);
+                    RunObject = page "Purch. Comment Sheet";
+                    RunPageLink = "Document Type" = field("Document Type"),
+                                  "No." = field("No."),
+                                  "Document Line No." = const(0);
                 }
             }
             group(Documents)
@@ -281,9 +282,9 @@ page 50061 "HISPurchase Order List Edit"
                     Promoted = false;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = false;
-                    RunObject = Page "Posted Purchase Receipts";
-                    RunPageLink = "Order No." = FIELD("No.");
-                    RunPageView = SORTING("Order No.");
+                    RunObject = page "Posted Purchase Receipts";
+                    RunPageLink = "Order No." = field("No.");
+                    RunPageView = sorting("Order No.");
                 }
                 action(PostedPurchaseInvoices)
                 {
@@ -292,25 +293,25 @@ page 50061 "HISPurchase Order List Edit"
                     Promoted = false;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = false;
-                    RunObject = Page "Posted Purchase Invoices";
-                    RunPageLink = "Order No." = FIELD("No.");
-                    RunPageView = SORTING("Order No.");
+                    RunObject = page "Posted Purchase Invoices";
+                    RunPageLink = "Order No." = field("No.");
+                    RunPageView = sorting("Order No.");
                 }
                 action(PostedPurchasePrepmtInvoices)
                 {
                     Caption = 'Prepa&yment Invoices';
                     Image = PrepaymentInvoice;
-                    RunObject = Page "Posted Purchase Invoices";
-                    RunPageLink = "Prepayment Order No." = FIELD("No.");
-                    RunPageView = SORTING("Prepayment Order No.");
+                    RunObject = page "Posted Purchase Invoices";
+                    RunPageLink = "Prepayment Order No." = field("No.");
+                    RunPageView = sorting("Prepayment Order No.");
                 }
                 action("Prepayment Credi&t Memos")
                 {
                     Caption = 'Prepayment Credi&t Memos';
                     Image = PrepaymentCreditMemo;
-                    RunObject = Page "Posted Purchase Credit Memos";
-                    RunPageLink = "Prepayment Order No." = FIELD("No.");
-                    RunPageView = SORTING("Prepayment Order No.");
+                    RunObject = page "Posted Purchase Credit Memos";
+                    RunPageLink = "Prepayment Order No." = field("No.");
+                    RunPageView = sorting("Prepayment Order No.");
                 }
                 separator(Action1102601037) { }
             }
@@ -322,25 +323,25 @@ page 50061 "HISPurchase Order List Edit"
                 {
                     Caption = 'In&vt. Put-away/Pick Lines';
                     Image = PickLines;
-                    RunObject = Page "Warehouse Activity List";
-                    RunPageLink = "Source Document" = CONST("Purchase Order"),
-                                  "Source No." = FIELD("No.");
-                    RunPageView = SORTING("Source Document", "Source No.", "Location Code");
+                    RunObject = page "Warehouse Activity List";
+                    RunPageLink = "Source Document" = const("Purchase Order"),
+                                  "Source No." = field("No.");
+                    RunPageView = sorting("Source Document", "Source No.", "Location Code");
                 }
                 action("Whse. Receipt Lines")
                 {
                     Caption = 'Whse. Receipt Lines';
                     Image = ReceiptLines;
-                    RunObject = Page "Whse. Receipt Lines";
-                    RunPageLink = "Source Type" = CONST(39),
-                                  "Source Subtype" = FIELD("Document Type"),
-                                  "Source No." = FIELD("No.");
-                    RunPageView = SORTING("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                    RunObject = page "Whse. Receipt Lines";
+                    RunPageLink = "Source Type" = const(39),
+                                  "Source Subtype" = field("Document Type"),
+                                  "Source No." = field("No.");
+                    RunPageView = sorting("Source Type", "Source Subtype", "Source No.", "Source Line No.");
                 }
                 separator(Action1102601040) { }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group(General)
             {
@@ -372,7 +373,7 @@ page 50061 "HISPurchase Order List Edit"
                 {
                     Caption = 'Re&lease';
                     Image = ReleaseDoc;
-                    ShortCutKey = 'Ctrl+F9';
+                    ShortcutKey = 'Ctrl+F9';
 
                     trigger OnAction()
                     var
@@ -385,7 +386,7 @@ page 50061 "HISPurchase Order List Edit"
                 {
                     Caption = 'Re&open';
                     Image = ReOpen;
-                    ShortCutKey = 'Ctrl+F8';
+                    ShortcutKey = 'Ctrl+F8';
 
                     trigger OnAction()
                     var
@@ -402,14 +403,14 @@ page 50061 "HISPurchase Order List Edit"
                 Image = "Action";
                 action("Send IC Purchase Order")
                 {
-                    AccessByPermission = TableData "IC G/L Account" = R;
+                    AccessByPermission = tabledata "IC G/L Account" = R;
                     Caption = 'Send IC Purchase Order';
                     Image = IntercompanyOrder;
 
                     trigger OnAction()
                     var
-                        ICInOutboxMgt: Codeunit ICInboxOutboxMgt;
                         ApprovalsMgmt: Codeunit "Approvals Mgmt.";
+                        ICInOutboxMgt: Codeunit ICInboxOutboxMgt;
                     begin
                         if ApprovalsMgmt.PrePostApprovalCheckPurch(Rec) then
                             ICInOutboxMgt.SendPurchDoc(Rec, false);
@@ -422,7 +423,7 @@ page 50061 "HISPurchase Order List Edit"
                 action(SendApprovalRequest)
                 {
                     Caption = 'Send A&pproval Request';
-                    Enabled = NOT OpenApprovalEntriesExist;
+                    Enabled = not OpenApprovalEntriesExist;
                     Image = SendApprovalRequest;
 
                     trigger OnAction()
@@ -453,7 +454,7 @@ page 50061 "HISPurchase Order List Edit"
                 Image = Warehouse;
                 action("Create &Whse. Receipt")
                 {
-                    AccessByPermission = TableData "Warehouse Receipt Header" = R;
+                    AccessByPermission = tabledata "Warehouse Receipt Header" = R;
                     Caption = 'Create &Whse. Receipt';
                     Image = NewReceipt;
 
@@ -464,22 +465,22 @@ page 50061 "HISPurchase Order List Edit"
                         GetSourceDocInbound.CreateFromPurchOrder(Rec);
 
                         if not Rec.Find('=><') then
-                            Rec.Init;
+                            Rec.Init();
                     end;
                 }
                 action("Create Inventor&y Put-away/Pick")
                 {
-                    AccessByPermission = TableData "Posted Invt. Put-away Header" = R;
+                    AccessByPermission = tabledata "Posted Invt. Put-away Header" = R;
                     Caption = 'Create Inventor&y Put-away/Pick';
                     Ellipsis = true;
                     Image = CreatePutawayPick;
 
                     trigger OnAction()
                     begin
-                        Rec.CreateInvtPutAwayPick;
+                        Rec.CreateInvtPutAwayPick();
 
                         if not Rec.Find('=><') then
-                            Rec.Init;
+                            Rec.Init();
                     end;
                 }
                 separator(Action1102601017) { }
@@ -507,14 +508,14 @@ page 50061 "HISPurchase Order List Edit"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    ShortCutKey = 'F9';
+                    ShortcutKey = 'F9';
 
                     trigger OnAction()
                     begin
-                        Rec.SendToPosting(CODEUNIT::"Purch.-Post (Yes/No)");
+                        Rec.SendToPosting(Codeunit::"Purch.-Post (Yes/No)");
                     end;
                 }
-                action("Preview")
+                action(Preview)
                 {
                     Caption = 'Preview Posting';
                     Image = ViewPostedOrder;
@@ -534,11 +535,11 @@ page 50061 "HISPurchase Order List Edit"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    ShortCutKey = 'Shift+F9';
+                    ShortcutKey = 'Shift+F9';
 
                     trigger OnAction()
                     begin
-                        Rec.SendToPosting(CODEUNIT::"Purch.-Post + Print");
+                        Rec.SendToPosting(Codeunit::"Purch.-Post + Print");
                     end;
                 }
                 action(PostBatch)
@@ -551,7 +552,7 @@ page 50061 "HISPurchase Order List Edit"
 
                     trigger OnAction()
                     begin
-                        REPORT.RunModal(REPORT::"Batch Post Purchase Orders", true, true, Rec);
+                        Report.RunModal(Report::"Batch Post Purchase Orders", true, true, Rec);
                         CurrPage.Update(false);
                     end;
                 }
@@ -563,7 +564,7 @@ page 50061 "HISPurchase Order List Edit"
 
                     trigger OnAction()
                     begin
-                        Rec.CancelBackgroundPosting;
+                        Rec.CancelBackgroundPosting();
                     end;
                 }
             }
@@ -572,8 +573,8 @@ page 50061 "HISPurchase Order List Edit"
 
     trigger OnAfterGetCurrRecord()
     begin
-        SetControlAppearance;
-        CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+        SetControlAppearance();
+        CurrPage.IncomingDocAttachFactBox.Page.LoadDataFromRecord(Rec);
         // ToDo : ECM File Plan Integration
         // // START ECM001.stw
         // if FilePlanActive then begin
@@ -589,9 +590,9 @@ page 50061 "HISPurchase Order List Edit"
     // _ECMLoc_: Boolean;
     // ECMManagementLoc: Codeunit "HISECM Management";
     begin
-        Rec.SetSecurityFilterOnRespCenter;
+        Rec.SetSecurityFilterOnRespCenter();
 
-        JobQueueActive := PurchasesPayablesSetup.JobQueueActive;
+        JobQueueActive := PurchasesPayablesSetup.JobQueueActive();
 
         // START ECM001.stw
         //FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header", 2);
@@ -600,12 +601,8 @@ page 50061 "HISPurchase Order List Edit"
 
     var
         ReportPrint: Codeunit "Test Report-Print";
-        DocPrint: Codeunit "Document-Print";
         JobQueueActive: Boolean;
         OpenApprovalEntriesExist: Boolean;
-        C_KFW_ReleaseSanctionCheckFailedErr: Label 'Due to sanction check results, the document cannot be released.';
-        _ECM_: Boolean;
-        FilePlanActive: Boolean;
 
     local procedure SetControlAppearance()
     var
@@ -616,4 +613,3 @@ page 50061 "HISPurchase Order List Edit"
 }
 
 #pragma implicitwith restore
-

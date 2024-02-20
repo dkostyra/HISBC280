@@ -24,41 +24,41 @@ pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
         {
             field("HISRecording Resource No."; Rec."HISRecording Resource No.")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
 
                 trigger OnValidate()
                 begin
                     // HIS098.DAKO++
-                    CurrPage.Update;
+                    CurrPage.Update();
                     // HIS098.DAKO--
                 end;
             }
             field("HISRecording Resource Name"; Rec."HISRecording Resource Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 DrillDown = false;
-                ApplicationArea = All;
             }
         }
         addafter("Allow Recording Without Order")
         {
             field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
 
                 trigger OnValidate()
                 begin
                     // HIS098.DAKO++
-                    CurrPage.Update;
+                    CurrPage.Update();
                     // HIS098.DAKO--
                 end;
             }
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
                 DrillDown = false;
             }
         }
@@ -66,4 +66,3 @@ pageextension 50140 HISpageextension50140 extends "Phys. Inventory Recording"
 }
 
 #pragma implicitwith restore
-

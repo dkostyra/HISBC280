@@ -12,7 +12,7 @@ table 71157 "HISInvoice Receipt"
     //                            - 32 Payment Terms Code (Code10)
     //                            - 33 Due Date (Date)
     //                            - 34 Pmt. Discount Date (Date)
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -21,7 +21,8 @@ table 71157 "HISInvoice Receipt"
     // 001 2021-09-09  stw     1593         Fixes for BC14 (No. Series, Posting Group Length, USer ID)
 
     Caption = 'Invoice Receipt';
-    LookupPageID = "HISInvoice Receipt List";
+    DataClassification = CustomerContent;
+    LookupPageId = "HISInvoice Receipt List";
 
     fields
     {
@@ -33,7 +34,7 @@ table 71157 "HISInvoice Receipt"
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
-                    PurchSetup.Get;
+                    PurchSetup.Get();
                     NoSeriesMgt.TestManual(PurchSetup."Invoice Receipt Nos.");
                 end;
             end;
@@ -60,7 +61,7 @@ table 71157 "HISInvoice Receipt"
                     if Vend."Primary Contact No." <> '' then
                         "Contact No." := Vend."Primary Contact No."
                     else begin
-                        ContBusRel.Reset;
+                        ContBusRel.Reset();
                         ContBusRel.SetCurrentKey("Link to Table", "No.");
                         ContBusRel.SetRange("Link to Table", ContBusRel."Link to Table"::Vendor);
                         ContBusRel.SetRange("No.", "Vendor No.");
@@ -78,14 +79,14 @@ table 71157 "HISInvoice Receipt"
                 end;
 
                 // Start GL02.sst
-                CheckExternalDocNo;
+                CheckExternalDocNo();
                 // Stop GL02.sst
 
-                CreateDim(DATABASE::Vendor, "Vendor No.",
-                  DATABASE::Job, '',
-                  DATABASE::"Salesperson/Purchaser", InvReceipt."Forwarded to",
-                  DATABASE::Campaign, '',
-                  DATABASE::"Responsibility Center", '');
+                CreateDim(Database::Vendor, "Vendor No.",
+                  Database::Job, '',
+                  Database::"Salesperson/Purchaser", InvReceipt."Forwarded to",
+                  Database::Campaign, '',
+                  Database::"Responsibility Center", '');
             end;
         }
         field(4; "Contact No."; Code[20])
@@ -99,7 +100,7 @@ table 71157 "HISInvoice Receipt"
                     Cont.SetRange("Company No.", Cont."Company No.")
                 else
                     if "Vendor No." <> '' then begin
-                        ContBusRel.Reset;
+                        ContBusRel.Reset();
                         ContBusRel.SetCurrentKey("Link to Table", "No.");
                         ContBusRel.SetRange("Link to Table", ContBusRel."Link to Table"::Vendor);
                         ContBusRel.SetRange("No.", "Vendor No.");
@@ -110,7 +111,7 @@ table 71157 "HISInvoice Receipt"
 
                 if "Contact No." <> '' then
                     if Cont.Get("Contact No.") then;
-                if PAGE.RunModal(0, Cont) = ACTION::LookupOK then begin
+                if Page.RunModal(0, Cont) = Action::LookupOK then begin
                     xRec := Rec;
                     Validate("Contact No.", Cont."No.");
                 end;
@@ -120,7 +121,7 @@ table 71157 "HISInvoice Receipt"
             begin
                 if ("Vendor No." <> '') and ("Contact No." <> '') then begin
                     Cont.Get("Contact No.");
-                    ContBusRel.Reset;
+                    ContBusRel.Reset();
                     ContBusRel.SetCurrentKey("Link to Table", "No.");
                     ContBusRel.SetRange("Link to Table", ContBusRel."Link to Table"::Vendor);
                     ContBusRel.SetRange("No.", "Vendor No.");
@@ -130,11 +131,11 @@ table 71157 "HISInvoice Receipt"
                 end;
 
                 Cont.Get("Contact No.");
-                ContBusRel.Reset;
+                ContBusRel.Reset();
                 ContBusRel.SetCurrentKey("Link to Table", "Contact No.");
                 ContBusRel.SetRange("Link to Table", ContBusRel."Link to Table"::Vendor);
                 ContBusRel.SetRange("Contact No.", Cont."Company No.");
-                if ContBusRel.Find('-') then begin
+                if ContBusRel.Find('-') then
                     if ("Vendor No." <> '') and
                        ("Vendor No." <> ContBusRel."No.")
                     then
@@ -142,7 +143,6 @@ table 71157 "HISInvoice Receipt"
                     else
                         if "Vendor No." = '' then
                             Validate("Vendor No.", ContBusRel."No.");
-                end;
                 Name := Cont.Name;
             end;
         }
@@ -165,7 +165,7 @@ table 71157 "HISInvoice Receipt"
             trigger OnValidate()
             begin
                 // Start GL02.sst
-                CheckExternalDocNo;
+                CheckExternalDocNo();
                 // Stop GL02.sst
             end;
         }
@@ -190,9 +190,9 @@ table 71157 "HISInvoice Receipt"
         {
             Caption = 'Document No.';
             Editable = false;
-            TableRelation = IF ("Creation Type" = CONST(Invoice)) "Purchase Header"."No." WHERE("Document Type" = CONST(Invoice))
-            ELSE
-            IF ("Creation Type" = CONST("Credit Memo")) "Purchase Header"."No." WHERE("Document Type" = CONST("Credit Memo"));
+            TableRelation = if ("Creation Type" = const(Invoice)) "Purchase Header"."No." where("Document Type" = const(Invoice))
+            else
+            if ("Creation Type" = const("Credit Memo")) "Purchase Header"."No." where("Document Type" = const("Credit Memo"));
             //This property is currently not supported
             //TestTableRelation = false;
         }
@@ -200,9 +200,9 @@ table 71157 "HISInvoice Receipt"
         {
             Caption = 'Posted Document No.';
             Editable = false;
-            TableRelation = IF ("Creation Type" = CONST(Invoice)) "Purch. Inv. Header"."No."
-            ELSE
-            IF ("Creation Type" = CONST("Credit Memo")) "Purch. Cr. Memo Hdr."."No.";
+            TableRelation = if ("Creation Type" = const(Invoice)) "Purch. Inv. Header"."No."
+            else
+            if ("Creation Type" = const("Credit Memo")) "Purch. Cr. Memo Hdr."."No.";
             //This property is currently not supported
             //TestTableRelation = false;
         }
@@ -242,7 +242,7 @@ table 71157 "HISInvoice Receipt"
         {
             Caption = 'Journal Batch Name';
             Editable = false;
-            TableRelation = "Gen. Journal Batch".Name WHERE("Journal Template Name" = FIELD("Journal Template Name"));
+            TableRelation = "Gen. Journal Batch".Name where("Journal Template Name" = field("Journal Template Name"));
         }
         field(18; "Creation Type"; Option)
         {
@@ -289,28 +289,28 @@ table 71157 "HISInvoice Receipt"
             begin
                 if (xRec."Vendor No." = "Vendor No.") and
                    (xRec."VAT Bus. Posting Group" <> "VAT Bus. Posting Group") then
-                    Modify;
+                    Modify();
             end;
         }
         field(24; Comment; Boolean)
         {
-            CalcFormula = Exist("Purch. Comment Line" WHERE("Document Type" = CONST("Invoice Receipt"),
-                                                             "No." = FIELD("No.")));
+            CalcFormula = exist("Purch. Comment Line" where("Document Type" = const("Invoice Receipt"),
+                                                             "No." = field("No.")));
             Caption = 'Comment';
             Editable = false;
             FieldClass = FlowField;
         }
         field(25; "Global Dimension 1 Code"; Code[20])
         {
-            CaptionClass = '1,1,1';
             Caption = 'Global Dimension 1 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            CaptionClass = '1,1,1';
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
         }
         field(26; "Global Dimension 2 Code"; Code[20])
         {
-            CaptionClass = '1,1,2';
             Caption = 'Global Dimension 2 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+            CaptionClass = '1,1,2';
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
         }
         field(27; "Entry Date"; Date)
         {
@@ -351,9 +351,8 @@ table 71157 "HISInvoice Receipt"
                 if (xRec."Vendor No." = "Vendor No.") and
                    (xRec."Gen. Bus. Posting Group" <> "Gen. Bus. Posting Group")
                 then
-                    if GenBusPostingGrp.ValidateVatBusPostingGroup(GenBusPostingGrp, "Gen. Bus. Posting Group") then begin
+                    if GenBusPostingGrp.ValidateVatBusPostingGroup(GenBusPostingGrp, "Gen. Bus. Posting Group") then
                         "VAT Bus. Posting Group" := GenBusPostingGrp."Def. VAT Bus. Posting Group";
-                    end;
             end;
         }
         field(31; "Order No."; Code[20])
@@ -414,7 +413,7 @@ table 71157 "HISInvoice Receipt"
 
             trigger OnLookup()
             begin
-                ShowDimensions;
+                ShowDimensions();
             end;
         }
     }
@@ -433,10 +432,6 @@ table 71157 "HISInvoice Receipt"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnDelete()
     begin
         Error(C_GL004);
@@ -444,7 +439,7 @@ table 71157 "HISInvoice Receipt"
 
     trigger OnInsert()
     begin
-        PurchSetup.Get;
+        PurchSetup.Get();
         if "No." = '' then begin
             PurchSetup.TestField("Invoice Receipt Nos.");
             NoSeriesMgt.InitSeries(PurchSetup."Invoice Receipt Nos.", xRec."No. Series", "Receipt Date", "No.", "No. Series");
@@ -460,37 +455,28 @@ table 71157 "HISInvoice Receipt"
     end;
 
     var
-        Vend: Record Vendor;
         Cont: Record Contact;
         ContBusRel: Record "Contact Business Relation";
-        PurchSetup: Record "Purchases & Payables Setup";
-        UserSetup: Record "User Setup";
-        GLAcc: Record "G/L Account";
-        DimVal: Record "Dimension Value";
-        SalesPerson: Record "Salesperson/Purchaser";
-        VATPostSetup: Record "VAT Posting Setup";
         GenBusPostingGrp: Record "Gen. Business Posting Group";
         InvReceipt: Record "HISInvoice Receipt";
+        PaymentTerms: Record "Payment Terms";
+        PurchSetup: Record "Purchases & Payables Setup";
+        Vend: Record Vendor;
+        NoSeriesMgt: Codeunit NoSeriesManagement;
+        DocDate: Date;
         C_GL001: Label 'You can not make any modifications if the %1 is %2.';
         C_GL002: Label 'Contact %1 %2 is related to a different company than vendor %3.';
         C_GL003: Label 'Contact %1 %2 is not related to vendor %3.';
         C_GL004: Label 'You can not delete a %1. Blease cancel the document.';
-        C_GL005: Label 'You are not allowed to change the field %1.';
-        C_GL006: Label 'Amount must be positive if document type is %1.';
-        C_GL007: Label 'Amount must be negative if document type is %1.';
         C_GL008: Label '%1 %2 exists already.';
-        PaymentTerms: Record "Payment Terms";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
         C_GL009: Label 'This field cannot be changed if the status is "Forwarded".';
-        DimMgt: Codeunit DimensionManagement;
-        DocDate: Date;
 
     internal procedure AssistEdit(OldInvReceipt: Record "HISInvoice Receipt"): Boolean
     begin
-        PurchSetup.Get;
+        PurchSetup.Get();
         PurchSetup.TestField("Invoice Receipt Nos.");
         if NoSeriesMgt.SelectSeries(PurchSetup."Invoice Receipt Nos.", OldInvReceipt."No. Series", "No. Series") then begin
-            PurchSetup.Get;
+            PurchSetup.Get();
             PurchSetup.TestField("Invoice Receipt Nos.");
             NoSeriesMgt.SetSeries("No.");
             exit(true);
@@ -502,15 +488,10 @@ table 71157 "HISInvoice Receipt"
         NavigatePage: Page Navigate;
     begin
         NavigatePage.SetDoc("Posting Date", "Posted Document No.");
-        NavigatePage.Run;
+        NavigatePage.Run();
     end;
 
     internal procedure CreateDim(Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20]; Type3: Integer; No3: Code[20]; Type4: Integer; No4: Code[20]; Type5: Integer; No5: Code[20])
-    var
-        SourceCodeSetup: Record "Source Code Setup";
-        TableID: array[10] of Integer;
-        No: array[10] of Code[20];
-        DimMgt: Codeunit DimensionManagement;
     begin
         // ToDo : GetDefaultDimension
         // SourceCodeSetup.Get;
@@ -532,13 +513,11 @@ table 71157 "HISInvoice Receipt"
     end;
 
     local procedure CheckExternalDocNo()
-    var
-        invrcpt: Record "HISInvoice Receipt";
     begin
         // Lokale Funktion, prüft, ob ext. Belegnr. bereits vorhandne ist.
         // Start GL02.sst
         if ("Ext. Document No." <> '') then begin
-            InvReceipt.Reset;
+            InvReceipt.Reset();
             InvReceipt.SetCurrentKey("Ext. Document No.", "Vendor No.");
             InvReceipt.SetRange("Ext. Document No.", "Ext. Document No.");
             InvReceipt.SetRange("Vendor No.", "Vendor No.");
@@ -550,8 +529,6 @@ table 71157 "HISInvoice Receipt"
     end;
 
     internal procedure ShowDimensions()
-    var
-        OldDimSetID: Integer;
     begin
         // ToDo : ShowDimensions
         // OldDimSetID := "Dimension Set ID";
@@ -567,25 +544,22 @@ table 71157 "HISInvoice Receipt"
     local procedure GetNewDocDate(PaymTermsCodePar: Code[20]; DocDatePar: Date; PostingDatePar: Date; ReceiptDatePar: Date): Date
     var
         PaymentTermsLoc: Record "Payment Terms";
-    Begin
+    begin
         // Start gl01.sk
-        IF PaymentTermsLoc.GET(PaymTermsCodePar) THEN BEGIN
-            CASE PaymentTermsLoc."Due Date Calc. (Purch.)" OF
+        if PaymentTermsLoc.Get(PaymTermsCodePar) then
+            case PaymentTermsLoc."Due Date Calc. (Purch.)" of
                 PaymentTermsLoc."Due Date Calc. (Purch.)"::"Document Date":
-                    EXIT(DocDatePar);
+                    exit(DocDatePar);
                 PaymentTermsLoc."Due Date Calc. (Purch.)"::"Posting Date":
-                    EXIT(PostingDatePar);
+                    exit(PostingDatePar);
                 PaymentTermsLoc."Due Date Calc. (Purch.)"::"Receipt Date":
                     // Start gl03.sk
-                    IF ReceiptDatePar = 0D THEN
-                        ERROR(C_GL001)
-                    ELSE
+                    if ReceiptDatePar = 0D then
+                        Error(C_GL001)
+                    else
                         // Stop gl03.sk
-                        EXIT(ReceiptDatePar);
-            END;
-        END;
+                        exit(ReceiptDatePar);
+            end;
         // Stop gl01.sk
-    End;
-
+    end;
 }
-

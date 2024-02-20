@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50040 "HISCustomer References PSP"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50040 "HISCustomer References PSP"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -32,15 +33,11 @@ page 50040 "HISCustomer References PSP"
                     Visible = false;
                 }
             }
-            part(Control50009; "kvsPSAJobPSPLineListPart")
+            part(Control50009; KVSPSAJobPSPLineListPart)
             {
-                SubPageLink = "HISCustomer Reference" = FIELD("Customer Reference No.");
+                SubPageLink = "HISCustomer Reference" = field("Customer Reference No.");
             }
         }
-    }
-
-    actions
-    {
     }
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -56,4 +53,3 @@ page 50040 "HISCustomer References PSP"
 }
 
 #pragma implicitwith restore
-

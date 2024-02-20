@@ -1,20 +1,6 @@
 codeunit 50068 "HISExt. Copy PSP Management"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-09  stw     54           Clear FC Values when copying from another job
-    //                         39           Refill OutlineAgreement No.
-    //                         139          Get Addendum from WP
-
-
-    trigger OnRun()
-    begin
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, 5026251, KVSPSAOnAfterCopyPSPLineFieldsOnPSPCopy, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACopy PSP Management", KVSPSAOnAfterCopyPSPLineFieldsOnPSPCopy, '', false, false)]
     local procedure CopyMyFieldsAfterCopyPSPLineFieldsOnPSPCopy(var FromJobPSPLine: Record KVSPSAJobPSPLine; var ToJobPSPLine: Record KVSPSAJobPSPLine)
     var
         FromJobLoc: Record Job;
@@ -40,13 +26,11 @@ codeunit 50068 "HISExt. Copy PSP Management"
         FromJobLoc.Get(FromJobPSPLine."Job No.");
         ToJobLoc.Get(ToJobPSPLine."Job No.");
 
-        if ToJobLoc."HISOutline Agreement No." <> FromJobLoc."HISOutline Agreement No." then begin
-            if ToJobPSPLine.HISOutlineAgreementPerformance then begin
-                ToJobPSPLine."HISOutline Agreement No." := ToJobLoc."HISOutline Agreement No.";
-            end else begin
+        if ToJobLoc."HISOutline Agreement No." <> FromJobLoc."HISOutline Agreement No." then
+            if ToJobPSPLine.HISOutlineAgreementPerformance then
+                ToJobPSPLine."HISOutline Agreement No." := ToJobLoc."HISOutline Agreement No."
+            else
                 ToJobPSPLine."HISOutline Agreement No." := '';
-            end;
-        end;
 
         if (ToJobPSPLine.Type = ToJobPSPLine.Type::"Work Package") and
            (ToJobPSPLine."No." <> '')
@@ -56,4 +40,3 @@ codeunit 50068 "HISExt. Copy PSP Management"
         end;
     end;
 }
-

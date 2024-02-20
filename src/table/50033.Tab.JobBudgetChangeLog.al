@@ -1,6 +1,7 @@
 table 50033 "HISJob Budget Change Log"
 {
     Caption = 'Job Budget Change Log';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -25,7 +26,7 @@ table 50033 "HISJob Budget Change Log"
         field(5; "Work Package Code"; Code[70])
         {
             Caption = 'Work Package Code';
-            TableRelation = "KVSPSAWork Package".Code WHERE(Code = FIELD("Work Package Code"));
+            TableRelation = "KVSPSAWork Package".Code where(Code = field("Work Package Code"));
         }
         field(6; "Line No."; Integer)
         {
@@ -70,7 +71,7 @@ table 50033 "HISJob Budget Change Log"
         field(23; "Change Log Entry No."; Integer)
         {
             Caption = 'Change Log Entry No.';
-            TableRelation = "Change Log Entry"."Entry No." WHERE("Entry No." = FIELD("Change Log Entry No."));
+            TableRelation = "Change Log Entry"."Entry No." where("Entry No." = field("Change Log Entry No."));
         }
     }
 
@@ -82,21 +83,17 @@ table 50033 "HISJob Budget Change Log"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     procedure InsertNewRecord(ChangeLogEntry: Record "Change Log Entry")
     var
         JobBudEntry: Record "HISJob Budget Change Log";
+        JobPSPLine: Record KVSPSAJobPSPLine;
         RecRef: RecordRef;
-        JobPSPLine: Record "KVSPSAJobPSPLine";
-        KeyString: Text[250];
-        DecOldValue: Decimal;
-        DecNewValue: Decimal;
         RecFound: Boolean;
+        DecNewValue: Decimal;
+        DecOldValue: Decimal;
+        KeyString: Text[250];
     begin
-        if ChangeLogEntry."Table No." <> DATABASE::"KVSPSAJobPSPLine" then
+        if ChangeLogEntry."Table No." <> Database::KVSPSAJobPSPLine then
             exit;
         if ChangeLogEntry."Field No." <> JobPSPLine.FieldNo("Total Price (LCY)") then
             exit;
@@ -106,9 +103,9 @@ table 50033 "HISJob Budget Change Log"
 
             //JobPSPLine.SETPOSITION(KeyString);
             JobPSPLine.SetView(StrSubstNo('WHERE(%1)', KeyString));
-            if JobPSPLine.FindFirst then begin
+            if JobPSPLine.FindFirst() then begin
                 RecFound := true;
-                JobBudEntry.Init;
+                JobBudEntry.Init();
                 JobBudEntry.Date := Today;
                 JobBudEntry."Job No." := JobPSPLine."Job No.";
                 JobBudEntry."Version No." := JobPSPLine."Version No.";
@@ -120,8 +117,8 @@ table 50033 "HISJob Budget Change Log"
                 JobBudEntry.Active := JobPSPLine.Active;
                 JobBudEntry."Work Status" := JobPSPLine."Work Status";
                 JobBudEntry."HISCustomer Reference" := JobPSPLine."HISCustomer Reference";
-                if ChangeLogEntry.GetLocalOldValue <> '' then begin
-                    Evaluate(DecOldValue, ChangeLogEntry.GetLocalOldValue);
+                if ChangeLogEntry.GetLocalOldValue() <> '' then begin
+                    Evaluate(DecOldValue, ChangeLogEntry.GetLocalOldValue());
                     JobBudEntry."Old Value" := Format(DecOldValue, 0);
                     //,'<Sign><Integer><Decimals>');
                 end else begin
@@ -129,8 +126,8 @@ table 50033 "HISJob Budget Change Log"
                     DecOldValue := 0;
                 end;
 
-                if ChangeLogEntry.GetLocalNewValue <> '' then begin
-                    Evaluate(DecNewValue, ChangeLogEntry.GetLocalNewValue);
+                if ChangeLogEntry.GetLocalNewValue() <> '' then begin
+                    Evaluate(DecNewValue, ChangeLogEntry.GetLocalNewValue());
                     JobBudEntry."New Value" := Format(DecNewValue, 0);
                     //,'<Sign><Integer><Decimals>');
                 end else begin
@@ -140,20 +137,20 @@ table 50033 "HISJob Budget Change Log"
                 JobBudEntry.Difference := DecNewValue - DecOldValue;
                 JobBudEntry."Total Price (LCY)" := DecNewValue;
                 JobBudEntry."Change Log Entry No." := ChangeLogEntry."Entry No.";
-                JobBudEntry.Insert;
+                JobBudEntry.Insert();
             end;
         end;
         if not RecFound then begin
-            JobBudEntry.Init;
+            JobBudEntry.Init();
             JobBudEntry.Date := Today;
-            if ChangeLogEntry.GetLocalOldValue = '' then
+            if ChangeLogEntry.GetLocalOldValue() = '' then
                 DecOldValue := 0
             else
-                Evaluate(DecOldValue, ChangeLogEntry.GetLocalOldValue);
-            if ChangeLogEntry.GetLocalNewValue = '' then
+                Evaluate(DecOldValue, ChangeLogEntry.GetLocalOldValue());
+            if ChangeLogEntry.GetLocalNewValue() = '' then
                 DecNewValue := 0
             else
-                Evaluate(DecNewValue, ChangeLogEntry.GetLocalNewValue);
+                Evaluate(DecNewValue, ChangeLogEntry.GetLocalNewValue());
             JobBudEntry."Job No." := ChangeLogEntry."Primary Key Field 1 Value";
             JobBudEntry."Old Value" := Format(DecOldValue, 0);
             //,'<Sign><Integer><Decimals>');
@@ -162,8 +159,7 @@ table 50033 "HISJob Budget Change Log"
             JobBudEntry.Difference := DecNewValue - DecOldValue;
             JobBudEntry."Total Price (LCY)" := DecNewValue;
             JobBudEntry."Change Log Entry No." := ChangeLogEntry."Entry No.";
-            JobBudEntry.Insert;
+            JobBudEntry.Insert();
         end;
     end;
 }
-

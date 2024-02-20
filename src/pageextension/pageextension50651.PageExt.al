@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 pageextension 50651 HISpageextension50651 extends "CDC Get Order Lines"
 {
+    Description = 'KVS Editable Yes';
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -9,7 +10,7 @@ pageextension 50651 HISpageextension50651 extends "CDC Get Order Lines"
     // 001 2021-11-22  stw     682          New Field "Acutal Quantity"
     //                                      Changed Page Editable = True
     //                                      Set Editable = False for some Fields
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSTECHNIK GmbH
     // ---------------------------------------------------------------
@@ -17,7 +18,6 @@ pageextension 50651 HISpageextension50651 extends "CDC Get Order Lines"
     // ---------------------------------------------------------------
     // 001 HIS249  2021-05-04 DAKO     200049968    New Fields "Description 2", "Vendor Item No."
     Editable = true;
-    Description = 'KVS Editable Yes';
     layout
     {
         modify("Document No.")
@@ -59,6 +59,7 @@ pageextension 50651 HISpageextension50651 extends "CDC Get Order Lines"
         {
             field("HISVendor Item No."; Rec."Vendor Item No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
@@ -67,6 +68,7 @@ pageextension 50651 HISpageextension50651 extends "CDC Get Order Lines"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
             }
@@ -75,6 +77,7 @@ pageextension 50651 HISpageextension50651 extends "CDC Get Order Lines"
         {
             field("HISActual Quantity"; Rec."HISActual Quantity")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -82,4 +85,3 @@ pageextension 50651 HISpageextension50651 extends "CDC Get Order Lines"
 }
 
 #pragma implicitwith restore
-

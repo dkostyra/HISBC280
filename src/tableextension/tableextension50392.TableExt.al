@@ -1,7 +1,7 @@
 tableextension 50392 HIStableextension50392 extends "OPP Payment Proposal Line"
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50392 HIStableextension50392 extends "OPP Payment Proposal Line"
     {
         field(50000; "HISGuarantee Statement No."; Code[20])
         {
-            CalcFormula = Max("Purch. Inv. Line"."HISGuarantee Statement No." WHERE("Document No." = FIELD("Applies-to Doc. No.")));
+            CalcFormula = max("Purch. Inv. Line"."HISGuarantee Statement No." where("Document No." = field("Applies-to Doc. No.")));
             Caption = 'Guarantee Statement No.';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -20,7 +20,7 @@ tableextension 50392 HIStableextension50392 extends "OPP Payment Proposal Line"
         }
         field(50001; "HISGuarantee Statement Status"; Option)
         {
-            CalcFormula = Lookup("HISGuarantee Statement".Status WHERE("No." = FIELD("HISGuarantee Statement No.")));
+            CalcFormula = lookup("HISGuarantee Statement".Status where("No." = field("HISGuarantee Statement No.")));
             Caption = 'Guarantee Statement Status';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -30,4 +30,3 @@ tableextension 50392 HIStableextension50392 extends "OPP Payment Proposal Line"
         }
     }
 }
-

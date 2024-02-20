@@ -23,7 +23,7 @@ tableextension 50094 HIStableextension50094 extends "Nonstock Item"
         }
         field(50001; "HISVendor Name"; Text[100])
         {
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Description = 'HIS';
             Editable = false;
@@ -68,4 +68,3 @@ tableextension 50094 HIStableextension50094 extends "Nonstock Item"
     //     }
     // }
 }
-

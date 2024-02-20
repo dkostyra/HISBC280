@@ -13,13 +13,12 @@ pageextension 50166 HISpageextension50166 extends "Firm Planned Prod. Orders"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
-                ApplicationArea = All;
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

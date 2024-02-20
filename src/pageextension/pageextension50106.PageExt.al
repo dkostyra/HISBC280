@@ -7,8 +7,8 @@ pageextension 50106 HISpageextension50106 extends "Job G/L Journal"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-02  stw     940          Insert new Page Action "CSVImport"
-    // 
-    // 
+    //
+    //
     // HIS.DAKO 2023-02-28  New Field "Sales Posting"
     layout
     {
@@ -26,10 +26,10 @@ pageextension 50106 HISpageextension50106 extends "Job G/L Journal"
         {
             action(HISCSVImport)
             {
+                ApplicationArea = All;
                 Caption = 'CSV Import';
                 Description = 'KVS New';
                 Image = Import;
-                ApplicationArea = All;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Process;
 
@@ -39,7 +39,7 @@ pageextension 50106 HISpageextension50106 extends "Job G/L Journal"
                 begin
                     // START KVS001.stw
                     OPPCSVPortLoc.SetRange("Table Caption", Rec.TableCaption);
-                    PAGE.Run(PAGE::"OPP CSV Port List", OPPCSVPortLoc);
+                    Page.Run(Page::"OPP CSV Port List", OPPCSVPortLoc);
                     // STOP KVS001.stw
                 end;
             }
@@ -48,4 +48,3 @@ pageextension 50106 HISpageextension50106 extends "Job G/L Journal"
 }
 
 #pragma implicitwith restore
-

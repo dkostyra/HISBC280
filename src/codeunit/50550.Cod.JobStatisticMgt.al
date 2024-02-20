@@ -1,9 +1,5 @@
 codeunit 50550 "HISJob Statistic Mgt."
 {
-    trigger OnRun()
-    begin
-    end;
-
     var
         OutlineAgreementSetup: Record "HISOutline Agreement Setup";
         HasGotOutlineAgreementSetup: Boolean;
@@ -13,8 +9,8 @@ codeunit 50550 "HISJob Statistic Mgt."
         PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
         // Used in Rep. 50610 and 50600
-        GetOutLineAgreementSetup;
-        PSAJobPSPLineLoc.Reset;
+        GetOutLineAgreementSetup();
+        PSAJobPSPLineLoc.Reset();
         PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
         PSAJobPSPLineLoc.SetRange(Active, true);
         case AmountTypePar of
@@ -24,12 +20,10 @@ codeunit 50550 "HISJob Statistic Mgt."
                 PSAJobPSPLineLoc.SetRange(HISAddendum, true);
         end;
         PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
-        if DateFilterPar <> '' then begin
+        if DateFilterPar <> '' then
             PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterPar);
-        end;
-        if OutlineAgreementSetup."Work Package Accruals" <> '' then begin
+        if OutlineAgreementSetup."Work Package Accruals" <> '' then
             PSAJobPSPLineLoc.SetFilter("No.", '<>%1', OutlineAgreementSetup."Work Package Accruals");
-        end;
         PSAJobPSPLineLoc.CalcSums("Total Price (LCY)");
         exit(PSAJobPSPLineLoc."Total Price (LCY)");
     end;
@@ -39,30 +33,25 @@ codeunit 50550 "HISJob Statistic Mgt."
         JobLedgerEntryLoc: Record "Job Ledger Entry";
     begin
         // Used in Rep. 50610
-        if not WithOutlineMgtAccrualsPar then begin
-            GetOutLineAgreementSetup;
-        end;
-        JobLedgerEntryLoc.Reset;
+        if not WithOutlineMgtAccrualsPar then
+            GetOutLineAgreementSetup();
+        JobLedgerEntryLoc.Reset();
         JobLedgerEntryLoc.SetRange("Job No.", JobPar."No.");
         JobLedgerEntryLoc.SetRange("Entry Type", JobLedgerEntryLoc."Entry Type"::Sale);
         JobLedgerEntryLoc.SetFilter("Posting Date", DateFilterPar);
-        if not WithOutlineMgtAccrualsPar then begin
-            if OutlineAgreementSetup."Work Package Accruals" <> '' then begin
+        if not WithOutlineMgtAccrualsPar then
+            if OutlineAgreementSetup."Work Package Accruals" <> '' then
                 JobLedgerEntryLoc.SetFilter("KVSPSAWork Package Code", '<>%1', OutlineAgreementSetup."Work Package Accruals");
-            end;
-        end;
         JobLedgerEntryLoc.CalcSums("Total Price (LCY)");
         exit(JobLedgerEntryLoc."Total Price (LCY)");
     end;
 
     local procedure GetOutLineAgreementSetup()
     begin
-        if HasGotOutlineAgreementSetup then begin
+        if HasGotOutlineAgreementSetup then
             exit;
-        end;
 
-        OutlineAgreementSetup.Get;
+        OutlineAgreementSetup.Get();
         HasGotOutlineAgreementSetup := true;
     end;
 }
-

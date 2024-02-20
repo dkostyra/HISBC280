@@ -1,5 +1,6 @@
 page 71166 "HISReceivables Allowance Setup"
 {
+    ApplicationArea = All;
     // ---------------------------------------------
     // KUMAvision AG: G/L PRO-Module (GL)
     // ---------------------------------------------
@@ -13,7 +14,7 @@ page 71166 "HISReceivables Allowance Setup"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field("Report Selection"; ReportSelection)
             {
@@ -38,7 +39,7 @@ page 71166 "HISReceivables Allowance Setup"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Setup)
             {
@@ -49,8 +50,8 @@ page 71166 "HISReceivables Allowance Setup"
                     Image = ListPage;
                     Promoted = true;
                     PromotedCategory = Process;
-                    RunObject = Page "HISQuery Codes";
-                    ShortCutKey = 'Shift+Ctrl+D';
+                    RunObject = page "HISQuery Codes";
+                    ShortcutKey = 'Shift+Ctrl+D';
                 }
                 action("Report Periods")
                 {
@@ -64,7 +65,7 @@ page 71166 "HISReceivables Allowance Setup"
                     begin
                         ReportPeriod.SetRange("Use for report", ReportID);
                         ReportPeriods.SetTableView(ReportPeriod);
-                        ReportPeriods.Run;
+                        ReportPeriods.Run();
                     end;
                 }
                 action("Gen. Allowance Matrix")
@@ -83,7 +84,7 @@ page 71166 "HISReceivables Allowance Setup"
                         Clear(MatrixForm);
                         ReportPeriod.SetRange("Use for report", ReportID);
                         MatrixForm.Load(MatrixColumnCaptions, MatrixRecords, ReportID, ReportPeriod.Count);
-                        MatrixForm.RunModal;
+                        MatrixForm.RunModal();
                     end;
                 }
             }
@@ -100,9 +101,8 @@ page 71166 "HISReceivables Allowance Setup"
         MatrixRecords: array[12] of Record "HISReport Period";
         ReportPeriod: Record "HISReport Period";
         ReportPeriods: Page "HISReport Periods";
-        MatrixColumnCaptions: array[12] of Text[1024];
-        ReportSelection: Option "General Allowance","Aging Report";
         ReportID: Integer;
         C_GL001: Label 'Matrix can only be opened for General Allowance.';
+        ReportSelection: Option "General Allowance","Aging Report";
+        MatrixColumnCaptions: array[12] of Text[1024];
 }
-

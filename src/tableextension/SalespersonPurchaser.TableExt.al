@@ -2,14 +2,13 @@ tableextension 50002 HISSalespersonPurchaser extends "Salesperson/Purchaser"
 {
     fields
     {
-
         field(50000; HISBlocked; Boolean)
         {
-            Caption = 'Blocked', locked = true;
+            Caption = 'Blocked', Locked = true;
             DataClassification = CustomerContent;
             Description = 'HIS';
-            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to standard field blocked.';
+            ObsoleteState = Removed;
             ObsoleteTag = '23.0';
         }
         field(50001; "HISRelease Limit Code"; Code[10])
@@ -29,7 +28,7 @@ tableextension 50002 HISSalespersonPurchaser extends "Salesperson/Purchaser"
                 if rReleaseLimit.Get("HISRelease Limit Code") then begin
                     "HISRelease Limit Amount" := rReleaseLimit.Limit;
                     rUserSetup.SetRange("Salespers./Purch. Code", Code);
-                    if rUserSetup.FindFirst then
+                    if rUserSetup.FindFirst() then
                         if rRes.Get(rUserSetup."KVSPSAResource No.") then
                             if rRes."HISRelease Limit Code" <> "HISRelease Limit Code" then
                                 if Confirm(HISUpdateFieldQst, true,
@@ -37,7 +36,7 @@ tableextension 50002 HISSalespersonPurchaser extends "Salesperson/Purchaser"
                                     rRes.TableCaption,
                                     rRes."HISRelease Limit Code") then begin
                                     rRes.Validate("HISRelease Limit Code", "HISRelease Limit Code");
-                                    rRes.Modify;
+                                    rRes.Modify();
                                 end;
                 end else
                     "HISRelease Limit Amount" := 0;
@@ -52,4 +51,3 @@ tableextension 50002 HISSalespersonPurchaser extends "Salesperson/Purchaser"
         }
     }
 }
-

@@ -2,7 +2,7 @@
 pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
 {
     // #1..30
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,7 +13,7 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
     //                         1053         Insert field "Job Description"
     //                         1051         Update CurrPage if change language code
     //                         1109-1111    New Actions/Fields
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -29,6 +29,7 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
         {
             field("HISJob Description"; Rec."Job Description")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 DrillDown = false;
             }
@@ -37,6 +38,7 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
         {
             field("HISShipment Date"; Rec."Shipment Date")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -44,6 +46,7 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
         {
             field("HISLanguage Code"; Rec."Language Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
 
                 trigger OnValidate()
@@ -58,6 +61,7 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
         {
             field("HISShip-to Contact No."; Rec."HISShip-to Contact No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -69,51 +73,58 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
                 Description = 'KVS New';
                 field("HISPurchaser Code"; Rec."HISPurchaser Code")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISShipping Agent Code"; Rec."Shipping Agent Code")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISShipping Contact"; Rec."HISShipping Contact")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISYour order"; Rec."HISYour order")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISOrder No."; Rec."HISOrder No.")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
             }
             part("Pallet allocation"; "HISJob Shipment Pallet Line")
             {
+                ApplicationArea = All;
                 Caption = 'Pallet allocation';
                 Description = 'KVS New';
-                SubPageLink = "Document Type" = FIELD("Document Type"),
-                              "Document No." = FIELD("No.");
+                SubPageLink = "Document Type" = field("Document Type"),
+                              "Document No." = field("No.");
             }
         }
     }
     actions
     {
-
         addafter(CarryOutPositionNumbering)
         {
             action("HISUpdate Unit Cost and Weight")
             {
+                ApplicationArea = All;
                 Caption = 'Update Unit Cost and Weight';
                 Image = Recalculate;
 
                 trigger OnAction()
                 var
-                    ExtJobDocumentHeaderLoc: Codeunit "hisExt. Job Document Header";
+                    ExtJobDocumentHeaderLoc: Codeunit "HISExt. Job Document Header";
                 begin
                     // HIS069.DAKO++
                     ExtJobDocumentHeaderLoc.UpdateUnitCostAndWeight(Rec);
@@ -122,6 +133,7 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
             }
             action("HISUpdate Job Budget Lines")
             {
+                ApplicationArea = All;
                 Caption = 'Update Job Budget Lines';
                 Image = UpdateShipment;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -135,13 +147,14 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
                 end;
             }
         }
-        addfirst(reporting)
+        addfirst(Reporting)
         {
         }
-        addafter("Print")
+        addafter(Print)
         {
             action(HISPrintPackingList)
             {
+                ApplicationArea = All;
                 Caption = 'Print Packing List';
                 Ellipsis = true;
                 Image = Print;
@@ -152,18 +165,19 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
                 trigger OnAction()
                 var
                     UnpostedJobShipment: Report "HWS - Job Shipment Pack List";
-                    ExtJobDocumentHeaderLoc: Codeunit "hisExt. Job Document Header";
+                    ExtJobDocumentHeaderLoc: Codeunit "HISExt. Job Document Header";
                 begin
                     // HIS257.DAKO++
                     ExtJobDocumentHeaderLoc.UpdateUnitCostAndWeight(Rec);
                     Rec.SetRange("No.", Rec."No.");
                     UnpostedJobShipment.SetTableView(Rec);
-                    UnpostedJobShipment.RunModal;
+                    UnpostedJobShipment.RunModal();
                     // HIS257.DAKO--
                 end;
             }
             action(HISPrintShipment)
             {
+                ApplicationArea = All;
                 Caption = 'Print Shipment';
                 Ellipsis = true;
                 Image = Print;
@@ -181,6 +195,7 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
             }
             action(HISPrintFinishingMessage)
             {
+                ApplicationArea = All;
                 Caption = 'Print Finishing Message';
                 Ellipsis = true;
                 Image = Print;
@@ -198,6 +213,7 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
             }
             action(HISPrintOrderConfirmation)
             {
+                ApplicationArea = All;
                 Caption = 'Print Order Confirmation';
                 Ellipsis = true;
                 Image = Print;
@@ -217,7 +233,6 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
     }
 
     var
-        _HISV_: Boolean;
         HISManagement: Codeunit "HIS Management";
 
     local procedure _KVSF_()
@@ -228,7 +243,7 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
     var
         JobDocumentHeaderLoc: Record "KVSPSAJob Document Header";
         UnpostedJobShipmentLoc: Report "HIS Unposted Job - Shipment";
-        ExtJobDocumentHeaderLoc: Codeunit "hisExt. Job Document Header";
+        ExtJobDocumentHeaderLoc: Codeunit "HISExt. Job Document Header";
     begin
         // START KVS001.stw
         // Report changed to 50084!
@@ -237,11 +252,10 @@ pageextension 50215 HISpageextension50215 extends "KVSPSAJob Shipment"
         UnpostedJobShipmentLoc.SetTableView(JobDocumentHeaderLoc);
         // ToDo : Missing Function Unposted Job Shipment : "SetTypeOfPrint"
         //UnpostedJobShipmentLoc.SetTypeOfPrint(TypeOfPrintPar);
-        UnpostedJobShipmentLoc.RunModal;
+        UnpostedJobShipmentLoc.RunModal();
         CurrPage.Update(false);
         // STOP KVS001stw
     end;
 }
 
 #pragma implicitwith restore
-

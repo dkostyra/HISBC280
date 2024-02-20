@@ -1,6 +1,8 @@
 #pragma implicitwith disable
 page 50060 "HISArch. Purch. Order Lines"
 {
+    ApplicationArea = All;
+    Caption = 'HISArch. Purch. Order Lines';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -14,10 +16,9 @@ page 50060 "HISArch. Purch. Order Lines"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "Purchase Line Archive";
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -37,11 +38,6 @@ page 50060 "HISArch. Purch. Order Lines"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

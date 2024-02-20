@@ -6,7 +6,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 000 ?       ?           DAKO    ?            ?
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,10 +14,9 @@ codeunit 50014 "HIS Nonstock Item Mgt."
     // ---------------------------------------------------------------
     // 001 2021-12-10  stw     1594         On Merge, Item Category replaced by Item Template.
 
-
     trigger OnRun()
     begin
-        OnAfterImportNSItem;
+        OnAfterImportNSItem();
     end;
 
     var
@@ -25,9 +24,9 @@ codeunit 50014 "HIS Nonstock Item Mgt."
 
     internal procedure OnAfterImportNSItem()
     var
+        Item: Record Item;
         NSItem: Record "Nonstock Item";
         NSItem2: Record "Nonstock Item";
-        Item: Record Item;
         ItemNo: Code[20];
     begin
         //NSItem.SETCURRENTKEY("Creation DateTime",Treated);
@@ -38,7 +37,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
                 f.Update(1, NSItem."Vendor No.");
                 f.Update(2, NSItem."Vendor Item No.");
                 ItemNo := '';
-                NSItem2.Reset;
+                NSItem2.Reset();
                 NSItem2.SetCurrentKey("Vendor No.", "Vendor Item No.");
                 NSItem2.SetRange("Vendor No.", NSItem."Vendor No.");
                 NSItem2.SetRange("Vendor Item No.", NSItem."Vendor Item No.");
@@ -53,26 +52,24 @@ codeunit 50014 "HIS Nonstock Item Mgt."
                             ItemNo := NSItem2."Item No.";
                         NSItem2.HISObsolete := true;
                         NSItem2."Item No." := '';
-                        NSItem2.Modify;
-                    until NSItem2.Next = 0;
+                        NSItem2.Modify();
+                    until NSItem2.Next() = 0;
                 if Item.Get(ItemNo) then begin
                     NSItem."Item No." := ItemNo;
-                    NSItem.Modify;
+                    NSItem.Modify();
                 end;
                 UpdateItemFromNonstock(NSItem);
-            until NSItem.Next = 0;
+            until NSItem.Next() = 0;
         NSItem.ModifyAll(HISTreated, true);
-        f.Close;
+        f.Close();
     end;
 
     internal procedure UpdateItemFromNonstock(Nonstock2: Record "Nonstock Item")
     var
         NewItem: Record Item;
-        UnitOfMeasure: Record "Unit of Measure";
-        ItemUnitOfMeasure: Record "Item Unit of Measure";
-        ConfigTemplateHeader: Record "Config. Template Header";
-        ConfigTemplateLineLoc: Record "Config. Template Line";
         ItemTemplate: Record "Item Templ.";
+        ItemUnitOfMeasure: Record "Item Unit of Measure";
+        UnitOfMeasure: Record "Unit of Measure";
     begin
         if not NewItem.Get(Nonstock2."Item No.") then
             exit;
@@ -81,13 +78,13 @@ codeunit 50014 "HIS Nonstock Item Mgt."
 
         if not UnitOfMeasure.Get(Nonstock2."Unit of Measure") then begin
             UnitOfMeasure.Code := Nonstock2."Unit of Measure";
-            UnitOfMeasure.Insert;
+            UnitOfMeasure.Insert();
         end;
         if not ItemUnitOfMeasure.Get(Nonstock2."Item No.", Nonstock2."Unit of Measure") then begin
             ItemUnitOfMeasure."Item No." := Nonstock2."Item No.";
             ItemUnitOfMeasure.Code := Nonstock2."Unit of Measure";
             ItemUnitOfMeasure."Qty. per Unit of Measure" := 1;
-            ItemUnitOfMeasure.Insert;
+            ItemUnitOfMeasure.Insert();
         end;
         // START KVS001.stw
         if ItemTemplate.Get(Nonstock2."Item Templ. Code") then begin
@@ -127,19 +124,14 @@ codeunit 50014 "HIS Nonstock Item Mgt."
 
         NewItem.Modify(true);
 
-        if CheckLicensePermission(DATABASE::"Item Vendor") then
+        if CheckLicensePermission(Database::"Item Vendor") then
             NonstockItemVend(Nonstock2);
-        if CheckLicensePermission(DATABASE::"Item Reference") then
+        if CheckLicensePermission(Database::"Item Reference") then
             NonstockItemCrossRef(Nonstock2);
         UpdatePurchPrice(Nonstock2);
     end;
 
     local procedure UpdatePurchPrice(pNSItem: Record "Nonstock Item")
-    var
-        Item: Record Item;
-        PurchPrice: Record "Purchase Price";
-        PriceMgt: Codeunit "Purch. Price Calc. Mgt.";
-        DirectCost: Decimal;
     begin
         // ToDo : Update Purchase Prices from Nonstock Items
         // if not Item.Get(pNSItem."Item No.") then
@@ -202,7 +194,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
         NSItem: Record "Nonstock Item";
     begin
         NSItem.SetRange(HISObsolete, true);
-        NSItem.DeleteAll;
+        NSItem.DeleteAll();
     end;
 
     local procedure NonstockItemVend(NonStock2: Record "Nonstock Item")
@@ -211,7 +203,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
     begin
         ItemVend.SetRange("Item No.", NonStock2."Item No.");
         ItemVend.SetRange("Vendor No.", NonStock2."Vendor No.");
-        if ItemVend.FindFirst then
+        if ItemVend.FindFirst() then
             exit;
 
         ItemVend."Item No." := NonStock2."Item No.";
@@ -229,28 +221,28 @@ codeunit 50014 "HIS Nonstock Item Mgt."
         ItemCrossReference.SetRange("Reference Type", ItemCrossReference."Reference Type"::Vendor);
         ItemCrossReference.SetRange("Reference Type No.", NonStock2."Vendor No.");
         ItemCrossReference.SetRange("Reference No.", NonStock2."Vendor Item No.");
-        if not ItemCrossReference.FindFirst then begin
-            ItemCrossReference.Init;
+        if not ItemCrossReference.FindFirst() then begin
+            ItemCrossReference.Init();
             ItemCrossReference.Validate("Item No.", NonStock2."Item No.");
             ItemCrossReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
             ItemCrossReference.Validate("Reference Type", ItemCrossReference."Reference Type"::Vendor);
             ItemCrossReference.Validate("Reference Type No.", NonStock2."Vendor No.");
             ItemCrossReference.Validate("Reference No.", NonStock2."Vendor Item No.");
-            ItemCrossReference.Insert;
+            ItemCrossReference.Insert();
         end;
         if NonStock2."Bar Code" <> '' then begin
-            ItemCrossReference.Reset;
+            ItemCrossReference.Reset();
             ItemCrossReference.SetRange("Item No.", NonStock2."Item No.");
             ItemCrossReference.SetRange("Unit of Measure", NonStock2."Unit of Measure");
             ItemCrossReference.SetRange("Reference Type", ItemCrossReference."Reference Type"::"Bar Code");
             ItemCrossReference.SetRange("Reference No.", NonStock2."Bar Code");
-            if not ItemCrossReference.FindFirst then begin
-                ItemCrossReference.Init;
+            if not ItemCrossReference.FindFirst() then begin
+                ItemCrossReference.Init();
                 ItemCrossReference.Validate("Item No.", NonStock2."Item No.");
                 ItemCrossReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
                 ItemCrossReference.Validate("Reference Type", ItemCrossReference."Reference Type"::"Bar Code");
                 ItemCrossReference.Validate("Reference No.", NonStock2."Bar Code");
-                ItemCrossReference.Insert;
+                ItemCrossReference.Insert();
             end;
         end;
     end;
@@ -262,7 +254,6 @@ codeunit 50014 "HIS Nonstock Item Mgt."
         LicensePermission.SetRange("Object Type", LicensePermission."Object Type"::TableData);
         LicensePermission.SetRange("Object Number", TableID);
         LicensePermission.SetFilter("Insert Permission", '<>%1', LicensePermission."Insert Permission"::" ");
-        exit(LicensePermission.FindFirst);
+        exit(LicensePermission.FindFirst());
     end;
 }
-

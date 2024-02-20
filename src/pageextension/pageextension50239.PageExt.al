@@ -1,7 +1,7 @@
 pageextension 50239 HISpageextension50239 extends "KVSPSAHR Cockpit"
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,10 +14,10 @@ pageextension 50239 HISpageextension50239 extends "KVSPSAHR Cockpit"
         {
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
             }
         }
     }
 }
-

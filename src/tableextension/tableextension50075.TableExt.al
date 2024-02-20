@@ -10,7 +10,7 @@ tableextension 50075 HIStableextension50075 extends "Job Item Price"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Job Item Price"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("Job Item Price"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -18,4 +18,3 @@ tableextension 50075 HIStableextension50075 extends "Job Item Price"
         }
     }
 }
-

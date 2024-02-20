@@ -13,41 +13,40 @@ pageextension 50141 HISpageextension50141 extends "Phys. Inventory Recording Lis
     {
         modify("Person Responsible")
         {
+            ApplicationArea = All;
             Description = 'HIS Visble FALSE';
             Visible = false;
-            ApplicationArea = All;
         }
         modify("Person Recorded")
         {
+            ApplicationArea = All;
             Description = 'HIS Visible FALSE';
             Visible = false;
-            ApplicationArea = All;
         }
         addafter(Description)
         {
             field("HISLocation Code"; Rec."Location Code")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
         addafter("Person Recorded")
         {
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 DrillDown = false;
-                ApplicationArea = All;
             }
             field("HISRecording Resource Name"; Rec."HISRecording Resource Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 DrillDown = false;
-                ApplicationArea = All;
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

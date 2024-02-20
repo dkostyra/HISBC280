@@ -1,6 +1,7 @@
 table 50042 "HISAssembly Spare Part"
 {
     Caption = 'Assembly Spare Part';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -96,9 +97,4 @@ table 50042 "HISAssembly Spare Part"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

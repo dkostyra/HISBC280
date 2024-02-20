@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50054 "HISEquipment Spare Parts Sub"
 {
+    ApplicationArea = All;
     Caption = 'Spare Parts';
     PageType = ListPart;
     SourceTable = "HISEquipment Spare Part";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -17,10 +18,6 @@ page 50054 "HISEquipment Spare Parts Sub"
                 field(Hidden; Rec.Hidden) { }
             }
         }
-    }
-
-    actions
-    {
     }
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -43,4 +40,3 @@ page 50054 "HISEquipment Spare Parts Sub"
 }
 
 #pragma implicitwith restore
-

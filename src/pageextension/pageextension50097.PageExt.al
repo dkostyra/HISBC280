@@ -13,13 +13,12 @@ pageextension 50097 HISpageextension50097 extends "Chart of Accounts (G/L)"
         {
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = false;
-                ApplicationArea = All;
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

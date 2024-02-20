@@ -1,6 +1,7 @@
 table 50009 "HISSAP Interface Protocol"
 {
     Caption = 'SAP Schnittstellenprotokoll';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -59,9 +60,4 @@ table 50009 "HISSAP Interface Protocol"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

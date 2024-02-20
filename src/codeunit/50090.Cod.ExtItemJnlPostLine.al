@@ -1,38 +1,36 @@
-codeunit 50090 "HISExtItemJnlPostLine"
+codeunit 50090 HISExtItemJnlPostLine
 {
-    [EventSubscriber(ObjectType::Codeunit, 23, OnAfterPostWhseJnlLine, '', false, false)]
-    Local procedure UpdateBinCodeOnItemCard(ItemJournalLine: Record "Item Journal Line"; CommitIsSuppressed: Boolean)
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Batch", OnAfterPostWhseJnlLine, '', false, false)]
+    local procedure UpdateBinCodeOnItemCard(ItemJournalLine: Record "Item Journal Line"; CommitIsSuppressed: Boolean)
     var
-        ItemLoc: Record Item;
-        InvtSetup: Record "Inventory Setup";
-        UpdShelfQst: Label 'Do you want to update Shelf No. (Default Bin) of Item %1 from %2 to %3?';
         BinContent: Record "Bin Content";
+        InvtSetup: Record "Inventory Setup";
+        ItemLoc: Record Item;
+        UpdShelfQst: Label 'Do you want to update Shelf No. (Default Bin) of Item %1 from %2 to %3?';
     begin
-        IF ItemLoc.GET(ItemJournalLine."Item No.") THEN BEGIN
-            InvtSetup.GET();
-            IF (InvtSetup."HISUpdate Shelf No.") AND
-               (ItemLoc."Shelf No." <> ItemJournalLine."New Bin Code") AND
+        if ItemLoc.Get(ItemJournalLine."Item No.") then begin
+            InvtSetup.Get();
+            if (InvtSetup."HISUpdate Shelf No.") and
+               (ItemLoc."Shelf No." <> ItemJournalLine."New Bin Code") and
                (ItemJournalLine."New Bin Code" <> '')
-            THEN BEGIN
-                IF STRPOS(ItemJournalLine."New Bin Code", InvtSetup."HISLocationFilterShelfUpdate") = 0 THEN BEGIN  // 002.HIS066.DAKO
-                    IF CONFIRM(UpdShelfQst, TRUE, ItemLoc."No.", ItemLoc."Shelf No.", ItemJournalLine."New Bin Code") THEN BEGIN
+            then
+                if StrPos(ItemJournalLine."New Bin Code", InvtSetup.HISLocationFilterShelfUpdate) = 0 then   // 002.HIS066.DAKO
+                    if Confirm(UpdShelfQst, true, ItemLoc."No.", ItemLoc."Shelf No.", ItemJournalLine."New Bin Code") then begin
                         ItemLoc."Shelf No." := ItemJournalLine."New Bin Code";
-                        ItemLoc.MODIFY(FALSE);
-                        BinContent.SETRANGE("Location Code", ItemJournalLine."Location Code");
-                        BinContent.SETRANGE("Item No.", ItemJournalLine."Item No.");
-                        BinContent.SETRANGE("Variant Code", ItemJournalLine."Variant Code");
-                        BinContent.SETRANGE("Unit of Measure Code", ItemJournalLine."Unit of Measure Code");
-                        BinContent.MODIFYALL(Default, FALSE);
+                        ItemLoc.Modify(false);
+                        BinContent.SetRange("Location Code", ItemJournalLine."Location Code");
+                        BinContent.SetRange("Item No.", ItemJournalLine."Item No.");
+                        BinContent.SetRange("Variant Code", ItemJournalLine."Variant Code");
+                        BinContent.SetRange("Unit of Measure Code", ItemJournalLine."Unit of Measure Code");
+                        BinContent.ModifyAll(Default, false);
 
-                        BinContent.RESET;
+                        BinContent.Reset();
 
-                        IF BinContent.GET(ItemJournalLine."New Location Code", ItemJournalLine."New Bin Code", ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemJournalLine."Unit of Measure Code") THEN BEGIN
-                            BinContent.Default := TRUE;
-                            BinContent.MODIFY;
-                        END;
-                    END;
-                END;
-            END;
-        END;
+                        if BinContent.Get(ItemJournalLine."New Location Code", ItemJournalLine."New Bin Code", ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemJournalLine."Unit of Measure Code") then begin
+                            BinContent.Default := true;
+                            BinContent.Modify();
+                        end;
+                    end;
+        end;
     end;
 }

@@ -1,7 +1,7 @@
 pageextension 50051 HISpageextension50051 extends "Posted Sales Credit Memo"
 {
     // #1..66
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -9,8 +9,8 @@ pageextension 50051 HISpageextension50051 extends "Posted Sales Credit Memo"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-06  stw     1594         Implemented ECM Back Again
-    // 
-    // 
+    //
+    //
     // ---------------------------------------------------------------
     // Hörmann Informationssysteme GmbH
     // ---------------------------------------------------------------
@@ -47,17 +47,6 @@ pageextension 50051 HISpageextension50051 extends "Posted Sales Credit Memo"
         // }
     }
 
-    var
-        _ECMLoc_: Boolean;
-    //ECMManagementLoc: Codeunit "ECM Management";
-
-    var
-        _ECM_: Integer;
-        FilePlanActive: Boolean;
-
-        QueryActive: Boolean;
-
-
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
     //trigger OnAfterGetRecord()
@@ -83,7 +72,6 @@ pageextension 50051 HISpageextension50051 extends "Posted Sales Credit Memo"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnNextRecord".
 
     //trigger OnNextRecord()
@@ -105,7 +93,6 @@ pageextension 50051 HISpageextension50051 extends "Posted Sales Credit Memo"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -114,7 +101,6 @@ pageextension 50051 HISpageextension50051 extends "Posted Sales Credit Memo"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -143,4 +129,3 @@ pageextension 50051 HISpageextension50051 extends "Posted Sales Credit Memo"
     */
     //end;
 }
-

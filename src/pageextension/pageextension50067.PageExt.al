@@ -11,4 +11,3 @@ pageextension 50067 HISpageextension50067 extends "Incoming Documents Setup"
         }
     }
 }
-

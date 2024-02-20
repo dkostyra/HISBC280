@@ -1,8 +1,9 @@
 table 50010 "HISRelease Limit"
 {
     Caption = 'Freigabelimit';
-    DrillDownPageID = "HISRelease Limits";
-    LookupPageID = "HISRelease Limits";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISRelease Limits";
+    LookupPageId = "HISRelease Limits";
 
     fields
     {
@@ -17,22 +18,22 @@ table 50010 "HISRelease Limit"
 
             trigger OnValidate()
             var
-                rResource: Record Resource;
                 rCCResp: Record "HISCost Center Responsibility";
+                rResource: Record Resource;
             begin
                 rResource.SetRange("HISRelease Limit Code", Code);
-                rResource.LockTable;
+                rResource.LockTable();
                 if rResource.FindSet(true) then
                     rResource.ModifyAll("HISRelease Limit Amount", Limit);
                 rCCResp.SetRange("HISRelease Limit Code", Code);
-                rCCResp.LockTable;
-                if rCCResp.FindSet then
+                rCCResp.LockTable();
+                if rCCResp.FindSet() then
                     rCCResp.ModifyAll("HISRelease Limit Amount", Limit);
             end;
         }
         field(10; "No. of Resources"; Integer)
         {
-            CalcFormula = Count(Resource WHERE("HISRelease Limit Code" = FIELD(Code)));
+            CalcFormula = count(Resource where("HISRelease Limit Code" = field(Code)));
             Caption = 'No. of Resources';
             Editable = false;
             FieldClass = FlowField;
@@ -46,9 +47,4 @@ table 50010 "HISRelease Limit"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

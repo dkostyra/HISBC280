@@ -1,7 +1,7 @@
 xmlport 50008 "HISImport TE Accounting HLG"
 {
     // Copy of XMLPort 50000
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -33,11 +33,10 @@ xmlport 50008 "HISImport TE Accounting HLG"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        case DocTypeInput of
+                        case doctypeinput of
                             'Rechnung':
-                                begin
-                                    "Gen. Journal Line"."Document Type" := "Gen. Journal Line"."Document Type"::Invoice;
-                                end;
+
+                                "Gen. Journal Line"."Document Type" := "Gen. Journal Line"."Document Type"::Invoice;
                         end;
                     end;
                 }
@@ -48,7 +47,6 @@ xmlport 50008 "HISImport TE Accounting HLG"
                 fieldelement(DocDate; "Gen. Journal Line"."Document Date") { }
                 fieldelement(DocNo; "Gen. Journal Line"."Document No.")
                 {
-
                     trigger OnAfterAssignField()
                     begin
                         "Gen. Journal Line"."External Document No." := 'HRWORKS-' + "Gen. Journal Line"."Document No.";
@@ -60,11 +58,10 @@ xmlport 50008 "HISImport TE Accounting HLG"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        case AccountTypeInput of
+                        case accounttypeinput of
                             'Kreditor':
-                                begin
-                                    "Gen. Journal Line"."Account Type" := "Gen. Journal Line"."Account Type"::Vendor;
-                                end;
+
+                                "Gen. Journal Line"."Account Type" := "Gen. Journal Line"."Account Type"::Vendor;
                         end;
                     end;
                 }
@@ -76,7 +73,7 @@ xmlport 50008 "HISImport TE Accounting HLG"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        CheckCostCenter(CostCenterCode);
+                        CheckCostCenter(costcentercode);
                     end;
                 }
                 fieldelement(AmountLCY; "Gen. Journal Line"."Amount (LCY)") { }
@@ -89,7 +86,7 @@ xmlport 50008 "HISImport TE Accounting HLG"
                 fieldelement(GenProdPostGroup; "Gen. Journal Line"."VAT Prod. Posting Group") { }
                 fieldelement(CostObject; "Gen. Journal Line"."Shortcut Dimension 2 Code")
                 {
-                    FieldValidate = yes;
+                    FieldValidate = Yes;
                 }
                 textelement(emptyline4)
                 {
@@ -122,7 +119,7 @@ xmlport 50008 "HISImport TE Accounting HLG"
 
                     trigger OnBeforePassVariable()
                     begin
-                        "Gen. Journal Line".Correction := CorrectionInput = 'Ja';
+                        "Gen. Journal Line".Correction := correctioninput = 'Ja';
                     end;
                 }
 
@@ -184,11 +181,6 @@ xmlport 50008 "HISImport TE Accounting HLG"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
@@ -198,18 +190,17 @@ xmlport 50008 "HISImport TE Accounting HLG"
     begin
         GenJournalLine2.SetRange("Journal Template Name", GenJnlTemplName);
         GenJournalLine2.SetRange("Journal Batch Name", GenJnlBatchName);
-        if GenJournalLine2.FindLast then begin
-            LineNo := GenJournalLine2."Line No.";
-        end else begin
+        if GenJournalLine2.FindLast() then
+            LineNo := GenJournalLine2."Line No."
+        else
             LineNo := 0;
-        end;
     end;
 
     var
         GenJournalLine2: Record "Gen. Journal Line";
-        LineNo: Integer;
-        GenJnlTemplName: Code[10];
         GenJnlBatchName: Code[10];
+        GenJnlTemplName: Code[10];
+        LineNo: Integer;
         KFZCode: Text[20];
 
     internal procedure SetGenJnlLineInfo(GenJnlTemplNamePar: Code[10]; GenJnlBatchNamePar: Code[10])
@@ -237,4 +228,3 @@ xmlport 50008 "HISImport TE Accounting HLG"
         end;
     end;
 }
-

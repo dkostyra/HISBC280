@@ -6,12 +6,12 @@ pageextension 50149 HISpageextension50149 extends "Purchase Prices"
         {
             action("HISExcel Export/Import")
             {
+                ApplicationArea = All;
                 Caption = 'Excel Import/Export';
                 Image = Excel;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -21,17 +21,16 @@ pageextension 50149 HISpageextension50149 extends "Purchase Prices"
                 begin
                     // HIS200.DAKO++
                     irExcelMapHeader.FilterGroup(2);
-                    irExcelMapHeader.SetRange("Page ID", PAGE::"Purchase Prices");
+                    irExcelMapHeader.SetRange("Page ID", Page::"Purchase Prices");
                     irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
                     irExcelMapHeader.FilterGroup(0);
-                    if not irExcelMapHeader.FindFirst then
+                    if not irExcelMapHeader.FindFirst() then
                         Error(TextErrExcelMap);
                     iExcelMapList.SetTableView(irExcelMapHeader);
-                    iExcelMapList.RunModal;
+                    iExcelMapList.RunModal();
                     // HIS200.DAKO--
                 end;
             }
         }
     }
 }
-

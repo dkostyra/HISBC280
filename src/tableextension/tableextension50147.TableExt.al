@@ -1,7 +1,7 @@
 tableextension 50147 HIStableextension50147 extends "KVSPSABudget Overview"
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50147 HIStableextension50147 extends "KVSPSABudget Overview"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSABudget Overview"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSABudget Overview"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50147 HIStableextension50147 extends "KVSPSABudget Overview"
         }
     }
 }
-

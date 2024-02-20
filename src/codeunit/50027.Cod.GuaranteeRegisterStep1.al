@@ -1,13 +1,12 @@
 codeunit 50027 "HISGuarantee Register Step1"
 {
-
     // ToDo : ECM Archive Guarantee DotNet IndexArchiving
     TableNo = "CDC Document";
 
     trigger OnRun()
     begin
         Document.Copy(Rec);
-        ArchiveDocument;
+        ArchiveDocument();
         Rec := Document;
     end;
 
@@ -62,4 +61,3 @@ codeunit 50027 "HISGuarantee Register Step1"
         //     end;
     end;
 }
-

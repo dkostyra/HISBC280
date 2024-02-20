@@ -6,18 +6,14 @@ pageextension 50105 HISpageextension50105 extends "Activity Details FactBox"
         {
             field(HISJobName; JobName)
             {
-                Caption = 'Job Description';
                 ApplicationArea = All;
+                Caption = 'Job Description';
             }
         }
     }
 
     var
-        Job: Record Job;
-
-    var
         JobName: Text[100];
-
 
     //Unsupported feature: Code Insertion (VariableCollection) on "OnAfterGetRecord".
 
@@ -27,7 +23,6 @@ pageextension 50105 HISpageextension50105 extends "Activity Details FactBox"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -51,4 +46,3 @@ pageextension 50105 HISpageextension50105 extends "Activity Details FactBox"
     */
     //end;
 }
-

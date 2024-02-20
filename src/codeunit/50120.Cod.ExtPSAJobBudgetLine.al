@@ -1,26 +1,6 @@
 codeunit 50120 "HISExt. PSA Job Budget Line"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-15  stw     50           New Function CalcStockLiability
-    //                         61           SplitLineByAmount - New Function
-    //                         96           New Field 50615 Commitment w. OH (LCY)
-    //                         102          Setup "Posting in Quote per Job"
-    //                         112          Job Specific Addition Rates
-    //                         153          Extend Status with Lost
-    //                                      Skip Added Tables
-    //                         195          New Field 90000 "Job No. Filter" Code20
-    //                         957          Indirect Cost % for Calculation
-
-
-    trigger OnRun()
-    begin
-    end;
-
-    [EventSubscriber(ObjectType::Table, 5026261, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", 'OnBeforeInsertEvent', '', false, false)]
     local procedure InsertOwnFieldsBeforeInsert(var Rec: Record "KVSPSA Job Budget Line"; RunTrigger: Boolean)
     var
         JobsSetupLoc: Record "Jobs Setup";
@@ -33,13 +13,11 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
         // HIS126.DAKO--
 
         // HIS336.DAKO++
-        JobsSetupLoc.Get;
-        if JobsSetupLoc."HISDefault Ship-to Job Address" then begin
+        JobsSetupLoc.Get();
+        if JobsSetupLoc."HISDefault Ship-to Job Address" then
             Rec.Validate("HISShip-to Job Address", true);
-        end;
-        if JobsSetupLoc."HISDefault Vendor Job Budget" <> '' then begin
+        if JobsSetupLoc."HISDefault Vendor Job Budget" <> '' then
             Rec.Validate("HISShip-to Vendor No.", JobsSetupLoc."HISDefault Vendor Job Budget");
-        end;
         // HIS336.DAKO--
 
         // HIS259.DAKO++
@@ -64,27 +42,25 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
         ItemLedgerEntryLoc.SetRange(Open, true);
         ItemLedgerEntryLoc.SetRange("Entry Type", ItemLedgerEntryLoc."Entry Type"::Purchase);
         ItemLedgerEntryLoc.SetAutoCalcFields("Cost Amount (Expected)", "Cost Amount (Actual)");
-        if ItemLedgerEntryLoc.FINDSET(FALSE) then begin
+        if ItemLedgerEntryLoc.FindSet(false) then
             repeat
                 ItemStockLiabilityLoc :=
                   ItemStockLiabilityLoc +
                   (ItemLedgerEntryLoc."Cost Amount (Expected)" + ItemLedgerEntryLoc."Cost Amount (Actual)") /
                    ItemLedgerEntryLoc.Quantity * ItemLedgerEntryLoc."Remaining Quantity";
-            until ItemLedgerEntryLoc.Next = 0;
-        end;
+            until ItemLedgerEntryLoc.Next() = 0;
         exit(ItemStockLiabilityLoc);
     end;
 
     internal procedure GetGenProdPostingGrp(var PSAJobBudgetLineVar: Record "KVSPSA Job Budget Line"): Code[20]
     var
         GLAccountLoc: Record "G/L Account";
-        ResourceGroupLoc: Record "Resource Group";
-        ResourceLoc: Record Resource;
         ItemLoc: Record Item;
+        ResourceLoc: Record Resource;
+        ResourceGroupLoc: Record "Resource Group";
     begin
-        if PSAJobBudgetLineVar."No." = '' then begin
+        if PSAJobBudgetLineVar."No." = '' then
             exit;
-        end;
         case PSAJobBudgetLineVar.Type of
             PSAJobBudgetLineVar.Type::"G/L Account":
                 begin
@@ -110,9 +86,8 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
                     ItemLoc.TestField("Gen. Prod. Posting Group");
                     exit(ItemLoc."Gen. Prod. Posting Group");
                 end;
-            else begin
+            else
                 PSAJobBudgetLineVar.FieldError(Type);
-            end;
         end;
     end;
 
@@ -121,7 +96,6 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
         SplitBudgetLineQuantityLoc: Report "Split Budget Line Dir. U. Cost";
     begin
         SplitBudgetLineQuantityLoc.SetJobBudgetLine(PSAJobBudgetLineVar);
-        SplitBudgetLineQuantityLoc.RunModal;
+        SplitBudgetLineQuantityLoc.RunModal();
     end;
 }
-

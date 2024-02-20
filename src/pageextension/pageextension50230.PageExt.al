@@ -2,7 +2,7 @@
 pageextension 50230 HISpageextension50230 extends "KVSPSAJob Team Setup"
 {
     // #1..15
-    // 
+    //
     // HIS
     // _________________________________________________________________
     // 001  2022-02-23  DAKO  200066745   New Fields "Resource Group Code", "Resource Group Name"
@@ -12,10 +12,12 @@ pageextension 50230 HISpageextension50230 extends "KVSPSAJob Team Setup"
         {
             field("HISResource Group Code"; Rec."HISResource Group Code")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             field("HISResource Group Name"; Rec."HISResource Group Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
         }
@@ -23,4 +25,3 @@ pageextension 50230 HISpageextension50230 extends "KVSPSAJob Team Setup"
 }
 
 #pragma implicitwith restore
-

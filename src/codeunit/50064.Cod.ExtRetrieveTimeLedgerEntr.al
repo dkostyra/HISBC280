@@ -1,20 +1,6 @@
 codeunit 50064 "Ext. Retrieve Time Ledger Entr"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-18  stw     1593         Use Publisher to reduce Object changes
-    // 
-    // HIS.DAKO  2023-03-20  Copy WorkPackage from Time Sheet Line to Time Sheet Detail OnAfterCopyFromTimeSheetLine
-
-
-    trigger OnRun()
-    begin
-    end;
-
-    [EventSubscriber(ObjectType::Report, 5025854, 'KVSPSAOnBeforeInsertJobJnlLineForJobTimeEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSPSARetrieveTimeLedgEntries, 'KVSPSAOnBeforeInsertJobJnlLineForJobTimeEntry', '', false, false)]
     local procedure TransferOriginalDimensionsBeforeInsertJobJnlLineForJobTimeEntry(var JobJournalLine: Record "Job Journal Line"; JobTimeLedgerEntry: Record KVSPSAJobTimeLedgerEntry)
     begin
         JobJournalLine."Dimension Set ID" := JobTimeLedgerEntry."Dimension Set ID";
@@ -22,7 +8,7 @@ codeunit 50064 "Ext. Retrieve Time Ledger Entr"
         JobJournalLine."Shortcut Dimension 2 Code" := JobTimeLedgerEntry."Shortcut Dimension 2 Code";
     end;
 
-    [EventSubscriber(ObjectType::Table, 952, 'OnAfterCopyFromTimeSheetLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Time Sheet Detail", 'OnAfterCopyFromTimeSheetLine', '', false, false)]
     local procedure TransferWorkPackageFromTimeSheetToTimeSheetDetail(var TimeSheetDetail: Record "Time Sheet Detail"; TimeSheetLine: Record "Time Sheet Line")
     begin
         // HIS.DAKO++
@@ -30,4 +16,3 @@ codeunit 50064 "Ext. Retrieve Time Ledger Entr"
         // HIS.DAKO--
     end;
 }
-

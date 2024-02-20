@@ -8,6 +8,7 @@ table 50800 "HISOutline Agreement Setup"
     // 000 2021-11-11  stw     39           created
 
     Caption = 'Outline Agreement Setup';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -47,15 +48,14 @@ table 50800 "HISOutline Agreement Setup"
 
             trigger OnValidate()
             begin
-                if "Job Journal Template Name" <> xRec."Job Journal Template Name" then begin
+                if "Job Journal Template Name" <> xRec."Job Journal Template Name" then
                     Validate("Job Journal Batch Name", '');
-                end;
             end;
         }
         field(23; "Job Journal Batch Name"; Code[10])
         {
             Caption = 'Job Journal Batch Name';
-            TableRelation = "Job Journal Batch".Name WHERE("Journal Template Name" = FIELD("Job Journal Template Name"));
+            TableRelation = "Job Journal Batch".Name where("Journal Template Name" = field("Job Journal Template Name"));
         }
     }
 
@@ -66,9 +66,4 @@ table 50800 "HISOutline Agreement Setup"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

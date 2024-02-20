@@ -118,7 +118,6 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
         // }
     }
 
-
     // var
     //     _ECM_: Boolean;
 
@@ -196,16 +195,15 @@ pageextension 50118 HISpageextension50118 extends "Purchase Order Archive"
     */
     //end;
 
-
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");

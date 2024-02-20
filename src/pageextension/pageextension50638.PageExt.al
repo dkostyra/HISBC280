@@ -19,11 +19,13 @@ pageextension 50638 HISpageextension50638 extends "CDC Template Card"
         {
             field("HISUpdate Adv. Plan on Register"; Rec."KVSADVDCUpd. Adv. Plan on Reg.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 ToolTip = 'Specifies whether registering Advance Invoices leads to an update of the corresponding advance plan.';
             }
             field("HISAllow Create Adv. Entry"; Rec."KVSADVDCAllow create Adv.Entr.")
             {
+                ApplicationArea = All;
                 ToolTip = 'Specifies whether new Advance Planning Entries can be created while registering a document.';
             }
             group(HISKVSOrderConfirmation)
@@ -32,25 +34,31 @@ pageextension 50638 HISpageextension50638 extends "CDC Template Card"
                 Description = 'KVS';
                 field("HISArch. Order on Register"; Rec."HISArch. Order on Register")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS';
                 }
-                field("HISHintForUnmatchedOrderLines"; Rec."HISHintForUnmatchedOrderLines")
+                field(HISHintForUnmatchedOrderLines; Rec.HISHintForUnmatchedOrderLines)
                 {
+                    ApplicationArea = All;
                     Description = 'KVS';
                 }
                 field("HISUpdate Order Lines on Reg."; Rec."HISUpdate Order Lines on Reg.")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS';
                 }
-                field("HISTransferPricestoOrderLines"; Rec."HISTransferPricestoOrderLines")
+                field(HISTransferPricestoOrderLines; Rec.HISTransferPricestoOrderLines)
                 {
+                    ApplicationArea = All;
                     Description = 'KVS';
                 }
-                field("HISTransferQtyfromOrderConf"; Rec."HISTransferQtyfromOrderConf") { }
+                field(HISTransferQtyfromOrderConf; Rec.HISTransferQtyfromOrderConf)
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -86,7 +94,6 @@ pageextension 50638 HISpageextension50638 extends "CDC Template Card"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "ShowCDNNetworkProfiles(PROCEDURE 1)".
 
     //procedure ShowCDNNetworkProfiles();
@@ -116,4 +123,3 @@ pageextension 50638 HISpageextension50638 extends "CDC Template Card"
 }
 
 #pragma implicitwith restore
-

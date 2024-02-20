@@ -1,7 +1,7 @@
 tableextension 50386 HIStableextension50386 extends "aWF - Team"
 {
     // #1..8
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,4 +18,3 @@ tableextension 50386 HIStableextension50386 extends "aWF - Team"
     //     }
     // }
 }
-

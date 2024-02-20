@@ -1,5 +1,7 @@
 report 50073 "HISHBP PSA Job PSP"
 {
+    ApplicationArea = All;
+    Caption = 'HISHBP PSA Job PSP';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------
@@ -565,7 +567,6 @@ report 50073 "HISHBP PSA Job PSP"
 
     requestpage
     {
-
         layout
         {
             area(content)
@@ -649,4 +650,3 @@ report 50073 "HISHBP PSA Job PSP"
         ShowLedgerEntries: Boolean;
         */
 }
-

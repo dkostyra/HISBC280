@@ -1,5 +1,7 @@
 table 50004 "HISJob Queue Log"
 {
+    Caption = 'HISJob Queue Log';
+    DataClassification = CustomerContent;
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // ---------------------------------------------------------------
@@ -8,7 +10,6 @@ table 50004 "HISJob Queue Log"
     // 001 KVS014  2019-09-27  dko/stw 802          created
 
     DataPerCompany = false;
-
     fields
     {
         field(1; "Entry No."; Integer)
@@ -72,9 +73,4 @@ table 50004 "HISJob Queue Log"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

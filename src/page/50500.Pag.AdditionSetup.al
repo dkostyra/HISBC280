@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50500 "HISAddition Setup"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,7 +16,7 @@ page 50500 "HISAddition Setup"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -27,7 +28,7 @@ page 50500 "HISAddition Setup"
                 field("Ovrhd Level 1 Not in Unit Cost"; Rec."Ovrhd Level 1 Not in Unit Cost") { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50001; Links)
             {
@@ -40,7 +41,7 @@ page 50500 "HISAddition Setup"
 
     actions
     {
-        area(reporting)
+        area(Reporting)
         {
             action("Update Additions")
             {
@@ -48,23 +49,23 @@ page 50500 "HISAddition Setup"
                 Image = ExecuteBatch;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Report "HISUpdate Addition";
+                RunObject = report "HISUpdate Addition";
             }
             action(Action50011)
             {
+                Caption = 'Action50011';
             }
         }
     }
 
     trigger OnOpenPage()
     begin
-        Rec.Reset;
-        if not Rec.Get then begin
-            Rec.Init;
-            Rec.Insert;
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
     end;
 }
 
 #pragma implicitwith restore
-

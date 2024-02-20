@@ -1,7 +1,7 @@
 tableextension 50089 HIStableextension50089 extends "Prod. Order Component"
 {
     // #1..64
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -19,4 +19,3 @@ tableextension 50089 HIStableextension50089 extends "Prod. Order Component"
         }
     }
 }
-

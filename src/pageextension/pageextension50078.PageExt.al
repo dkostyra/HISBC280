@@ -2,7 +2,7 @@
 pageextension 50078 HISpageextension50078 extends "General Posting Setup"
 {
     // #1..7
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,39 +13,33 @@ pageextension 50078 HISpageextension50078 extends "General Posting Setup"
     {
         addafter("Inventory Adjmt. Account")
         {
-            field("HISRevaluationInvAdjmtAcc"; Rec."HISRevaluationInvAdjmtAcc")
+            field(HISRevaluationInvAdjmtAcc; Rec.HISRevaluationInvAdjmtAcc)
             {
                 ApplicationArea = All;
             }
-            field("HISPhysInventoryAdjmtAccount"; Rec."HISPhysInventoryAdjmtAccount")
+            field(HISPhysInventoryAdjmtAccount; Rec.HISPhysInventoryAdjmtAccount)
             {
                 ApplicationArea = All;
             }
         }
         addafter("Overhead Applied Account")
         {
-            field("HISDirectCostCapacityAccount"; Rec."HISDirectCostCapacityAccount")
+            field(HISDirectCostCapacityAccount; Rec.HISDirectCostCapacityAccount)
             {
-                Visible = PostInvAdjmtAccountsVisible;
                 ApplicationArea = All;
+                Visible = PostInvAdjmtAccountsVisible;
             }
             field("HISOverhead Capacity Account"; Rec."HISOverhead Capacity Account")
             {
-                Visible = PostInvAdjmtAccountsVisible;
                 ApplicationArea = All;
+                Visible = PostInvAdjmtAccountsVisible;
             }
         }
     }
 
     var
-        _KVSLoc_: Boolean;
-        InventorySetupLoc: Record "Inventory Setup";
-
-    var
-        _KVS_: Integer;
 
         PostInvAdjmtAccountsVisible: Boolean;
-
 
     //Unsupported feature: Code Insertion on "OnInit".
 
@@ -59,7 +53,6 @@ pageextension 50078 HISpageextension50078 extends "General Posting Setup"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _KVSLoc_)()
@@ -68,7 +61,6 @@ pageextension 50078 HISpageextension50078 extends "General Posting Setup"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -95,4 +87,3 @@ pageextension 50078 HISpageextension50078 extends "General Posting Setup"
 }
 
 #pragma implicitwith restore
-

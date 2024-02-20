@@ -1,7 +1,7 @@
 pageextension 50209 HISpageextension50209 extends "KVSPSAJob Evaluation Template"
 {
     // #1..17
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -14,9 +14,9 @@ pageextension 50209 HISpageextension50209 extends "KVSPSAJob Evaluation Template
         {
             field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
     }
 }
-

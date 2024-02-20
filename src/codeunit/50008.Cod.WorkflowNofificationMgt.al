@@ -1,23 +1,8 @@
 codeunit 50008 "HISWorkflow Nofification Mgt."
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     1428         Created
-    //                         1466         New Functions:
-    //                                      - CreateRecordNotesOnAfterCalcWorkflowStatus
-    //                                      - WriteNoteForPublicWorkflowComment
-
-
-    trigger OnRun()
-    begin
-    end;
-
     var
-        ManualCompleteTxt: Label '-- %1: %2: manual completion by %3 --';
         FieldExaminationTxt: Label '-- %1: %2: field examinatino completed by %3 --';
+        ManualCompleteTxt: Label '-- %1: %2: manual completion by %3 --';
         UserNameTextLbl: Label '-- %1 --';
     // ToDo : Workflow Notification CustomizeMailSubject
     // [EventSubscriber(ObjectType::Codeunit, 5128411, 'OnSendMailBySMTPBeforeSMTPMailCreateMessage', '', false, false)]
@@ -52,15 +37,14 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
     //     end;
     // end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5128002, 'OnCalcWorkflowStatusEnd', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - To-do Management", 'OnCalcWorkflowStatusEnd', '', false, false)]
     local procedure CreateRecordNotesOnAfterCalcWorkflowStatus(var Todo: Record "aWF - To-do")
     var
         TodoTemplateLoc: Record "aWF - To-do Template";
-        RecordLinkLoc: Record "Record Link";
-        FinishedByLoc: Text;
-        CommentTextLoc: Text;
-        UserLoc: Record User;
         CommentLineLoc: Record "aWF - Workflow Comment Line";
+        UserLoc: Record User;
+        CommentTextLoc: Text;
+        FinishedByLoc: Text;
         CRStringChar: Text[1];
         LFStringChar: Text[1];
     begin
@@ -83,25 +67,23 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
         CommentLineLoc.SetRange("Text Type", CommentLineLoc."Text Type"::Comment);
         // ToDo : Not in License
         //CommentLineLoc.SetRange("HISShow in Notes", true);
-        if CommentLineLoc.FINDSET(FALSE) then begin
+        if CommentLineLoc.FindSet(false) then begin
             CommentTextLoc += CRStringChar + LFStringChar;
             repeat
                 CommentTextLoc += CommentLineLoc.Text + CRStringChar + LFStringChar;
-            until CommentLineLoc.Next = 0;
+            until CommentLineLoc.Next() = 0;
         end;
 
-        UserLoc.Get(UserSecurityId);
+        UserLoc.Get(UserSecurityId());
         FinishedByLoc := UserLoc."Full Name";
 
         case Todo."To-do Type" of
             Todo."To-do Type"::"Manual Completion":
-                begin
-                    WriteNoteForPublicWorkflowComment(Todo, StrSubstNo(ManualCompleteTxt, Todo."No.", Todo.Description, FinishedByLoc) + CommentTextLoc);
-                end;
+
+                WriteNoteForPublicWorkflowComment(Todo, StrSubstNo(ManualCompleteTxt, Todo."No.", Todo.Description, FinishedByLoc) + CommentTextLoc);
             Todo."To-do Type"::"Field Examination":
-                begin
-                    WriteNoteForPublicWorkflowComment(Todo, StrSubstNo(FieldExaminationTxt, Todo."No.", Todo.Description, FinishedByLoc) + CommentTextLoc);
-                end;
+
+                WriteNoteForPublicWorkflowComment(Todo, StrSubstNo(FieldExaminationTxt, Todo."No.", Todo.Description, FinishedByLoc) + CommentTextLoc);
         end;
     end;
 
@@ -109,14 +91,14 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
     var
         Workflow: Record "aWF - Workflow";
         UserLoc: Record User;
-        AssignRecRef: RecordRef;
-        WKFLMiscManagement: Codeunit "aWF - WKFL Misc. Management";
         TargetAssgntURIMgt: Codeunit "aWF - Target Asgmt. URI Mgt.";
-        MyUrl: Text[1024];
-        MyDescription: Text[250];
+        WKFLMiscManagement: Codeunit "aWF - WKFL Misc. Management";
+        AssignRecRef: RecordRef;
         HideDialog: Boolean;
         Notify: Boolean;
         MyStringChar1: Text[1];
+        MyDescription: Text[250];
+        MyUrl: Text[1024];
     begin
         // Based on WriteNoteForPublicWorkflowComment in Codeunit 5128027
         if not Workflow.Get(ToDo."Workflow Code") then
@@ -124,7 +106,7 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
 
         MyStringChar1[1] := 10;
 
-        UserLoc.Get(UserSecurityId);
+        UserLoc.Get(UserSecurityId());
         MyNoteText :=
           StrSubstNo(UserNameTextLbl, UserLoc."Full Name") + MyStringChar1 +
           MyNoteText;
@@ -140,4 +122,3 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
         WKFLMiscManagement.AddLinkNote(AssignRecRef, MyUrl, MyDescription, MyNoteText, Notify, ToDo."Copy Comment as Note to User");
     end;
 }
-

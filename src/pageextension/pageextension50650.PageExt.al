@@ -8,7 +8,7 @@ pageextension 50650 HISpageextension50650 extends "CDC Purch. Match Subpage"
     // ---------------------------------------------------------------
     // 001 2021-11-22  stw     803/HIS004   Work Package implemented
     //                 PSC     HOER46-5     Added Column: Quantity
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -22,6 +22,7 @@ pageextension 50650 HISpageextension50650 extends "CDC Purch. Match Subpage"
         {
             field("HISLine No."; Rec."Line No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
                 Visible = false;
@@ -31,6 +32,7 @@ pageextension 50650 HISpageextension50650 extends "CDC Purch. Match Subpage"
         {
             field(HISQuantity; Rec.Quantity)
             {
+                ApplicationArea = All;
                 BlankZero = true;
                 Editable = false;
                 Style = Strong;
@@ -38,6 +40,7 @@ pageextension 50650 HISpageextension50650 extends "CDC Purch. Match Subpage"
             }
             field("HISVendor Item No."; Rec."Vendor Item No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -45,6 +48,7 @@ pageextension 50650 HISpageextension50650 extends "CDC Purch. Match Subpage"
         {
             field("HISWork Package Code"; Rec."KVSPSAWork Package Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -52,4 +56,3 @@ pageextension 50650 HISpageextension50650 extends "CDC Purch. Match Subpage"
 }
 
 #pragma implicitwith restore
-

@@ -80,7 +80,6 @@ page 50088 "HISHR Cockpit FactBox"
         if not Employee.Get("Employee No.") then
             Employee.Init;
 
-
         if not CRKEmployee.Get("TE Employee No.") then
             CRKEmployee.Init;
         if not Resource.Get("Resource No.") then

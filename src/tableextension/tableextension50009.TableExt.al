@@ -1,7 +1,7 @@
 tableextension 50009 HIStableextension50009 extends Item
 {
     // #1..125
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -17,7 +17,7 @@ tableextension 50009 HIStableextension50009 extends Item
     // 010 HIS     2022-08-31  DAKO    HIS          New Function "UpdateNo2" Called OnValidate "Item Categroy Code"
     // 011 HIS     2023-01-31  DAKO    200089560    New Function "CalcDuplicates"
     // 012 HIS     2023-04-28  DAKO                 New Fields "Latest Direct Unit Cost", "Latest Unit Price"
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -27,8 +27,6 @@ tableextension 50009 HIStableextension50009 extends Item
     //                         1058         New field 50000 "Bin" (Code20)
     fields
     {
-
-
         //Unsupported feature: Code Modification on ""Item Category Code"(Field 5702).OnValidate".
 
         //trigger OnValidate()
@@ -52,8 +50,8 @@ tableextension 50009 HIStableextension50009 extends Item
         //end;
         field(50000; HISBin; Code[20])
         {
-            CalcFormula = Lookup("Bin Content"."Bin Code" WHERE("Item No." = FIELD("No."),
-                                                                 "Bin Code" = FILTER(<> '*WAGEN')));
+            CalcFormula = lookup("Bin Content"."Bin Code" where("Item No." = field("No."),
+                                                                 "Bin Code" = filter(<> '*WAGEN')));
             Caption = 'Bin';
             Description = 'KVS001.stw';
             Editable = false;
@@ -61,8 +59,8 @@ tableextension 50009 HIStableextension50009 extends Item
         }
         field(50004; "HISNo. of Attributes"; Integer)
         {
-            CalcFormula = Count("HISAssigned Attribute" WHERE("Table No." = CONST(27),
-                                                            Reference = FIELD("No.")));
+            CalcFormula = count("HISAssigned Attribute" where("Table No." = const(27),
+                                                            Reference = field("No.")));
             Caption = 'No. of Attributes';
             Editable = false;
             FieldClass = FlowField;
@@ -74,25 +72,25 @@ tableextension 50009 HIStableextension50009 extends Item
             begin
                 //HIS027.dako++
                 rAssAttribute.FilterGroup(2);
-                rAssAttribute.SetRange("Table No.", DATABASE::Item);
+                rAssAttribute.SetRange("Table No.", Database::Item);
                 rAssAttribute.FilterGroup(0);
                 rAssAttribute.SetRange(Reference, "No.");
-                pAssAttributes.SetReference(DATABASE::Item, "No.", 0);
+                pAssAttributes.SetReference(Database::Item, "No.", 0);
                 pAssAttributes.SetTableView(rAssAttribute);
-                pAssAttributes.RunModal;
+                pAssAttributes.RunModal();
                 //HIS027.dako--
             end;
         }
         field(50005; "HISQty. to Complete PSA Budget"; Decimal)
         {
-            CalcFormula = Sum("KVSPSA Job Budget Line"."Qty. to Complete" WHERE(Type = CONST(Item),
-                                                                              "No." = FIELD("No."),
-                                                                              Status = FILTER("In Progress" .. Waiting),
-                                                                              "Shortcut Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
-                                                                              "Shortcut Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
-                                                                              "Variant Code" = FIELD("Variant Filter"),
-                                                                              "Location Code" = FIELD("Location Filter"),
-                                                                              "Starting Date" = FIELD("Date Filter")));
+            CalcFormula = sum("KVSPSA Job Budget Line"."Qty. to Complete" where(Type = const(Item),
+                                                                              "No." = field("No."),
+                                                                              Status = filter("In Progress" .. Waiting),
+                                                                              "Shortcut Dimension 1 Code" = field("Global Dimension 1 Filter"),
+                                                                              "Shortcut Dimension 2 Code" = field("Global Dimension 2 Filter"),
+                                                                              "Variant Code" = field("Variant Filter"),
+                                                                              "Location Code" = field("Location Filter"),
+                                                                              "Starting Date" = field("Date Filter")));
             Caption = 'Qty. to Complete PSA Budget';
             Description = 'HIS204.DAKO';
             Editable = false;
@@ -101,44 +99,45 @@ tableextension 50009 HIStableextension50009 extends Item
         field(50010; "HISEPlan No."; Code[100])
         {
             Caption = 'EPlan No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS105.DAKO';
         }
         field(50011; "HISEPlan Manufacturer Item No."; Code[30])
         {
             Caption = 'EPlan Manufacturer Item No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS105.DAKO';
         }
         field(50020; "HISSales Price Export"; Decimal)
         {
             Caption = 'Sales Price Export';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS251.DAKO';
         }
         field(50025; "HISDisableJobBudPrice Finding"; Boolean)
         {
             Caption = 'Disable Job Bud. Price Finding';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS276.DAKO';
         }
         field(50030; "HISVendor Name"; Text[100])
         {
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Description = 'HIS255.DAKO';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(50040; "HISLatest Direct Unit Cost"; Decimal)
         {
             Caption = 'Latest Direct Unit Cost';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50041; "HISLatest Unit Price"; Decimal)
         {
             Caption = 'Latest Unit Price';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50610; "HISEffort Type Code"; Code[20])
@@ -152,14 +151,14 @@ tableextension 50009 HIStableextension50009 extends Item
 
     procedure UpdateNo2(pAll: Boolean)
     var
+        InvtSetup: Record "Inventory Setup";
+        irItem: Record Item;
         rItemCat: Record "Item Category";
         NewNo2: Code[20];
-        irItem: Record Item;
         i: Integer;
-        InvtSetup: Record "Inventory Setup";
     begin
         // HIS.DAKO++
-        InvtSetup.Get;
+        InvtSetup.Get();
         if not InvtSetup."HISCalculate No.2" then
             exit;
         if not pAll then
@@ -167,18 +166,17 @@ tableextension 50009 HIStableextension50009 extends Item
         irItem.SetRange(Blocked, false);
         if irItem.FindSet(true) then begin
             repeat
-                if "Item Category Code" <> '' then begin
+                if "Item Category Code" <> '' then
                     if rItemCat.Get("Item Category Code") then
                         if rItemCat."Parent Category" <> '' then begin
                             NewNo2 := CopyStr(rItemCat.Code, 2, 1) + CopyStr(rItemCat.Code, 1, 1) + irItem."No.";
                             if irItem."No. 2" <> NewNo2 then begin
                                 irItem."No. 2" := NewNo2;
-                                irItem.Modify;
+                                irItem.Modify();
                                 i += 1;
                             end;
                         end;
-                end;
-            until irItem.Next = 0;
+            until irItem.Next() = 0;
             Message(HIS_Text002, i);
         end else
             Message(HIS_Text001);
@@ -194,14 +192,14 @@ tableextension 50009 HIStableextension50009 extends Item
         rItem.SetFilter("No.", '<>%1', Rec."No.");
         if Rec.Description <> '' then begin
             rItem.SetRange(Description, Rec.Description);
-            if rItem.FindSet then
+            if rItem.FindSet() then
                 i += rItem.Count;
             rItem.SetRange(Description);
         end;
         if Rec."Vendor Item No." <> '' then begin
 
             rItem.SetRange("Vendor Item No.", Rec."Vendor Item No.");
-            if rItem.FindSet then
+            if rItem.FindSet() then
                 i += rItem.Count;
             rItem.SetRange("Vendor Item No.");
         end;
@@ -209,9 +207,6 @@ tableextension 50009 HIStableextension50009 extends Item
     end;
 
     procedure CalcJobBudgetOutstQty(): Decimal
-    var
-        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
-        OutstandingQtyLoc: Decimal;
     begin
         // ToDo : Calculate Qty. in active Budget Lines
         // START PSA024.stw
@@ -226,12 +221,10 @@ tableextension 50009 HIStableextension50009 extends Item
         // UNTIL PSAJobBudgetLineLoc.NEXT = 0;
         // END;
         // EXIT(OutstandingQtyLoc);
-        // STOP PSA024.stw 
+        // STOP PSA024.stw
     end;
-
 
     var
         HIS_Text001: Label 'No Items updated.';
         HIS_Text002: Label '%1 Items updated.';
 }
-

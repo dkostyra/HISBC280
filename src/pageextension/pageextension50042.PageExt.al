@@ -2,7 +2,7 @@
 pageextension 50042 HISpageextension50042 extends "Sales Cr. Memo Subform"
 {
     // #1..86
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,12 +15,11 @@ pageextension 50042 HISpageextension50042 extends "Sales Cr. Memo Subform"
         {
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

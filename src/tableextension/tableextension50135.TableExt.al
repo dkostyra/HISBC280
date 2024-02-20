@@ -1,7 +1,7 @@
 tableextension 50135 HIStableextension50135 extends KVSPSASalesBudgetChangeLog
 {
     // #1..19
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50135 HIStableextension50135 extends KVSPSASalesBudgetChangeLog
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSASalesBudgetChangeLog"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSASalesBudgetChangeLog."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50135 HIStableextension50135 extends KVSPSASalesBudgetChangeLog
         }
     }
 }
-

@@ -1,7 +1,7 @@
 pageextension 50631 HISpageextension50631 extends "OPP Customer List"
 {
     // #1..9
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,18 +12,15 @@ pageextension 50631 HISpageextension50631 extends "OPP Customer List"
     {
         modify(ShipToAddresses)
         {
-
             //Unsupported feature: Property Modification (Name) on "ShipToAddresses(Action 5157863)".
 
             Description = 'KVS: Use Old Name, for compatiblity Issues';
         }
         modify(BlanketOrders)
         {
-
             //Unsupported feature: Property Modification (Name) on "BlanketOrders(Action 5157868)".
 
             Description = 'KVS Use Old Actionname for Compatibility Issues';
         }
     }
 }
-

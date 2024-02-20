@@ -13,15 +13,14 @@ pageextension 50018 HISpageextension50018 extends "Assembly BOM"
         {
             field(HISItemDescription2; Item."Description 2")
             {
+                ApplicationArea = All;
                 Caption = 'Description 2';
                 Editable = false;
-                ApplicationArea = All;
             }
         }
     }
 
     var
-        _KVSV_: Boolean;
         Item: Record Item;
 
     local procedure _KVSF_()
@@ -32,15 +31,12 @@ pageextension 50018 HISpageextension50018 extends "Assembly BOM"
     begin
         // START KVS001.stw
         if Rec.Type = Rec.Type::Item then begin
-            if not Item.Get(Rec."No.") then begin
-                Item.Init;
-            end;
-        end else begin
-            Item.Init;
-        end;
+            if not Item.Get(Rec."No.") then
+                Item.Init();
+        end else
+            Item.Init();
         // STOP KVS001.stw
     end;
 }
 
 #pragma implicitwith restore
-

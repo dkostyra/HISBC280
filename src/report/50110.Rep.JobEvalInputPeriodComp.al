@@ -1,5 +1,7 @@
 report 50110 "Job Eval. Input - Period Comp."
 {
+    ApplicationArea = All;
+    Caption = 'Job Eval. Input - Period Comp.';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------
@@ -306,4 +308,3 @@ report 50110 "Job Eval. Input - Period Comp."
     end;
     */
 }
-

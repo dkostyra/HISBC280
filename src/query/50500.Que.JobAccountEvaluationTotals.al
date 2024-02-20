@@ -30,4 +30,3 @@ query 50500 "Job Account Evaluation Totals"
         }
     }
 }
-

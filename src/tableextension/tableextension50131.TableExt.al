@@ -1,7 +1,7 @@
 tableextension 50131 HIStableextension50131 extends "KVSPSAInvoice Suggestion Line"
 {
     // #1..50
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50131 HIStableextension50131 extends "KVSPSAInvoice Suggestion Li
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAInvoice Suggestion Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAInvoice Suggestion Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50131 HIStableextension50131 extends "KVSPSAInvoice Suggestion Li
         }
     }
 }
-

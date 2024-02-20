@@ -2,7 +2,7 @@
 pageextension 50161 HISpageextension50161 extends "Purchase Quotes"
 {
     // #1..36
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,14 +10,14 @@ pageextension 50161 HISpageextension50161 extends "Purchase Quotes"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-30  stw     774, 956     Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-30  stw     286          New Field HISFinishEntry
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // ---------------------------------------------------------------
@@ -32,53 +32,65 @@ pageextension 50161 HISpageextension50161 extends "Purchase Quotes"
         {
             field("HISResponsibility Center"; Rec."Responsibility Center")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Currency Code")
         {
             field("HISBid Deadline"; Rec."HISBid Deadline")
             {
+                ApplicationArea = All;
             }
             field("HISVendor Quote No."; Rec."HISVendor Quote No.")
             {
+                ApplicationArea = All;
             }
         }
         addafter(Status)
         {
             field("HISFinish Entry"; Rec.HISFinishEntry)
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
             }
             field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISaWF Amount"; Rec."HISaWF Amount")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISaWF Status Code"; Rec."HISaWF Status Code")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISaWF Status Name"; Rec."HISaWF Status Name")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             field("HISaWF Archive"; Rec."HISaWF Archive")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -92,9 +104,6 @@ pageextension 50161 HISpageextension50161 extends "Purchase Quotes"
         //     }
         //}
     }
-
-
-
 
     // var
     //     _ECM_: Boolean;
@@ -126,7 +135,6 @@ pageextension 50161 HISpageextension50161 extends "Purchase Quotes"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -135,7 +143,6 @@ pageextension 50161 HISpageextension50161 extends "Purchase Quotes"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -169,13 +176,13 @@ pageextension 50161 HISpageextension50161 extends "Purchase Quotes"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -185,4 +192,3 @@ pageextension 50161 HISpageextension50161 extends "Purchase Quotes"
 }
 
 #pragma implicitwith restore
-

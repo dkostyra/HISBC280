@@ -1,7 +1,7 @@
 tableextension 50136 HIStableextension50136 extends KVSPSAJobPaymentPlanningEntry
 {
     // #1..44
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50136 HIStableextension50136 extends KVSPSAJobPaymentPlanningEntr
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(KVSPSAJobPaymentPlanningEntry."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAJobPaymentPlanningEntry."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50136 HIStableextension50136 extends KVSPSAJobPaymentPlanningEntr
         }
     }
 }
-

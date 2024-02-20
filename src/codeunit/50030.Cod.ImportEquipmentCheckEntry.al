@@ -298,4 +298,3 @@ codeunit 50030 "Import Equipment Check Entry"
     end;
     */
 }
-

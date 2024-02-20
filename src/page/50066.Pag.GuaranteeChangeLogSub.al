@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50066 "HISGuarantee ChangeLog Sub"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -11,13 +12,13 @@ page 50066 "HISGuarantee ChangeLog Sub"
     Caption = 'Change Log';
     PageType = ListPart;
     SourceTable = "Change Log Entry";
-    SourceTableView = SORTING("Table No.", "Date and Time")
-                      ORDER(Descending)
-                      WHERE("Table No." = CONST(50034));
+    SourceTableView = sorting("Table No.", "Date and Time")
+                      order(descending)
+                      where("Table No." = const(50034));
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -29,7 +30,7 @@ page 50066 "HISGuarantee ChangeLog Sub"
                 {
                     Visible = false;
                 }
-                field("Old Value Local"; Rec.GetLocalOldValue)
+                field("Old Value Local"; Rec.GetLocalOldValue())
                 {
                     Caption = 'Old Value (Local)';
                 }
@@ -37,18 +38,13 @@ page 50066 "HISGuarantee ChangeLog Sub"
                 {
                     Visible = false;
                 }
-                field("New Value Local"; Rec.GetLocalNewValue)
+                field("New Value Local"; Rec.GetLocalNewValue())
                 {
                     Caption = 'New Value (Local)';
                 }
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

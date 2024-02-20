@@ -2,7 +2,7 @@
 pageextension 50219 HISpageextension50219 extends "KVSPSAJob Shipment List"
 {
     // #1..16
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,6 +17,7 @@ pageextension 50219 HISpageextension50219 extends "KVSPSAJob Shipment List"
         {
             field("HISJob Description"; Rec."Job Description")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 DrillDown = false;
             }
@@ -24,13 +25,14 @@ pageextension 50219 HISpageextension50219 extends "KVSPSAJob Shipment List"
     }
     actions
     {
-        addfirst(reporting)
+        addfirst(Reporting)
         {
         }
-        addafter("Print")
+        addafter(Print)
         {
             action(HISPrintShipment)
             {
+                ApplicationArea = All;
                 Caption = 'Print Shipment';
                 Description = 'KVS New';
                 Ellipsis = true;
@@ -49,6 +51,7 @@ pageextension 50219 HISpageextension50219 extends "KVSPSAJob Shipment List"
             }
             action(HISPrintFinishingMessage)
             {
+                ApplicationArea = All;
                 Caption = 'Print Finishing Message';
                 Description = 'KVS New';
                 Ellipsis = true;
@@ -67,6 +70,7 @@ pageextension 50219 HISpageextension50219 extends "KVSPSAJob Shipment List"
             }
             action(HISPrintOrderConfirmation)
             {
+                ApplicationArea = All;
                 Caption = 'Print Order Confirmation';
                 Description = 'KVS New';
                 Ellipsis = true;
@@ -101,11 +105,10 @@ pageextension 50219 HISpageextension50219 extends "KVSPSAJob Shipment List"
         UnpostedJobShipmentLoc.SetTableView(JobDocumentHeaderLoc);
         // ToDo : Report UnpostedJobShipment Review, Missing Function Unposted Job Shipment : "SetTypeOfPrint"
         //UnpostedJobShipmentLoc.SetTypeOfPrint(TypeOfPrintPar);
-        UnpostedJobShipmentLoc.RunModal;
+        UnpostedJobShipmentLoc.RunModal();
         CurrPage.Update(false);
         // STOP KVS001stw
     end;
 }
 
 #pragma implicitwith restore
-

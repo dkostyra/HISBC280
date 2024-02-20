@@ -1,4 +1,4 @@
-enum 50012 "HISAuditStatus"
+enum 50012 HISAuditStatus
 {
     Extensible = true;
 
@@ -10,5 +10,4 @@ enum 50012 "HISAuditStatus"
     {
         Caption = 'Released';
     }
-
 }

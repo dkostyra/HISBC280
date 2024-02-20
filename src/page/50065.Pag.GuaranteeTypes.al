@@ -1,12 +1,13 @@
 page 50065 "HISGuarantee Types"
 {
+    ApplicationArea = All;
     Caption = 'Guarantee Types';
     PageType = List;
     SourceTable = "HISGuarantee Type";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -15,9 +16,4 @@ page 50065 "HISGuarantee Types"
             }
         }
     }
-
-    actions
-    {
-    }
 }
-

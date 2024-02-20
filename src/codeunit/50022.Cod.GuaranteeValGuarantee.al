@@ -20,4 +20,3 @@ codeunit 50022 "HISGuarantee - Val. Guarantee"
 }
 
 #pragma implicitwith restore
-

@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50026 "HISLocation Document Texts"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50026 "HISLocation Document Texts"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -98,11 +99,6 @@ page 50026 "HISLocation Document Texts"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

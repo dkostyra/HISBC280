@@ -1,8 +1,9 @@
 table 50021 "HISEPlan Log"
 {
-    DrillDownPageID = "HISEPlan Log Entries";
-    LookupPageID = "HISEPlan Log Entries";
-
+    Caption = 'HISEPlan Log';
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISEPlan Log Entries";
+    LookupPageId = "HISEPlan Log Entries";
     fields
     {
         field(1; "Entry No."; Integer)
@@ -69,10 +70,6 @@ table 50021 "HISEPlan Log"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnInsert()
     begin
         "Log Date" := Today;
@@ -80,4 +77,3 @@ table 50021 "HISEPlan Log"
         "User ID" := UserId;
     end;
 }
-

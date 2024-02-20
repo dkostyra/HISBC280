@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50096 "HISVendor Notes Sub"
 {
+    ApplicationArea = All;
+    Caption = 'HISVendor Notes Sub';
     PageType = ListPart;
     SourceTable = "Record Link";
     SourceTableTemporary = true;
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -16,10 +17,6 @@ page 50096 "HISVendor Notes Sub"
                 field("User ID"; Rec."User ID") { }
             }
         }
-    }
-
-    actions
-    {
     }
 
     trigger OnAfterGetRecord()
@@ -33,10 +30,9 @@ page 50096 "HISVendor Notes Sub"
     end;
 
     var
-        BlobText: Text[250];
         Vendor: Record Vendor;
-        VendorRecID: RecordID;
-        ViewOption: Option All,Vendor,Document,"Record";
+        VendorRecID: RecordId;
+        BlobText: Text[250];
 
     internal procedure SetVendor(VendorNo: Code[20])
     begin
@@ -44,38 +40,34 @@ page 50096 "HISVendor Notes Sub"
             VendorRecID := Vendor.RecordId
         else
             Clear(VendorRecID);
-        Rec.DeleteAll;
-        GetNote;
+        Rec.DeleteAll();
+        GetNote();
         CurrPage.Update(false);
     end;
 
     local procedure GetNote()
     var
         RecordLink: Record "Record Link";
-        MyInStream: InStream;
-        MyText: Text[250];
     begin
         RecordLink.SetRange("Record ID", VendorRecID);
         RecordLink.SetRange(Type, RecordLink.Type::Note);
-        if RecordLink.FindSet then begin
+        if RecordLink.FindSet() then
             repeat
-                Rec.Init;
+                Rec.Init();
                 if RecordLink.Note.HasValue then
                     RecordLink.CalcFields(Note);
                 Rec.TransferFields(RecordLink);
-                Rec.Insert;
-            until RecordLink.Next = 0;
-        end;
+                Rec.Insert();
+            until RecordLink.Next() = 0;
     end;
 
     local procedure GetRecordLinkNote(recordLinkPar: Record "Record Link"): Text
     var
-        recordLinkLoc: Record "Record Link";
-        inStreamLoc: InStream;
         //encodingLoc: codeunit Encoding;  //DotNet Encoding;
-        binaryReaderLoc: codeunit DotNet_BinaryReader;//BinaryReader;
-        DotInS: Codeunit DotNet_Stream;
+        binaryReaderLoc: Codeunit DotNet_BinaryReader;//BinaryReader;
         DotEncode: Codeunit DotNet_Encoding;
+        DotInS: Codeunit DotNet_Stream;
+        inStreamLoc: InStream;
     begin
         // returns the message of a given "Record Link" (notification in RoleCenter)
 
@@ -83,14 +75,13 @@ page 50096 "HISVendor Notes Sub"
             recordLinkPar.CalcFields(Note);
             recordLinkPar.Note.CreateInStream(inStreamLoc);
             //encodingLoc.Run(Convert();//encodingLoc.UTF8;
-            DotIns.FromInStream(inStreamLoc);
+            DotInS.FromInStream(inStreamLoc);
             DotEncode.UTF8();
-            binaryReaderLoc.BinaryReaderWithEncoding(DotIns, DotEncode);
+            binaryReaderLoc.BinaryReaderWithEncoding(DotInS, DotEncode);
             //binaryReaderLoc := binaryReaderLoc.BinaryReader(inStreamLoc, encodingLoc);
-            exit(CopyStr(binaryReaderLoc.ReadString, 1, 250));
+            exit(CopyStr(binaryReaderLoc.ReadString(), 1, 250));
         end;
     end;
 }
 
 #pragma implicitwith restore
-

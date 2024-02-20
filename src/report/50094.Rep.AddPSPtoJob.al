@@ -1,8 +1,9 @@
 report 50094 HISAddPSPtoJob
 {
+    ApplicationArea = All;
+    Caption = 'HISAddPSPtoJob';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/AddPSPtoJob.rdlc';
-
     dataset
     {
         dataitem(Job; Job)
@@ -17,18 +18,6 @@ report 50094 HISAddPSPtoJob
         }
     }
 
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
-        }
-    }
-
     labels
     {
     }
@@ -36,4 +25,3 @@ report 50094 HISAddPSPtoJob
     var
         CopyPSPTemplateMgt: Codeunit KVSPSACopyPSPTemplateMgmt;
 }
-

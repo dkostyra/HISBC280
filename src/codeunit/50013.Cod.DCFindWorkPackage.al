@@ -8,11 +8,11 @@ codeunit 50013 "HISDC Find Work Package"
     trigger OnRun()
     var
         Document: Record "CDC Document";
+        Comment: Record "CDC Document Comment";
+        Value: Record "CDC Document Value";
         "Field": Record "CDC Template Field";
         CaptureMgt: Codeunit "CDC Capture Management";
-        Comment: Record "CDC Document Comment";
         Text001: Label 'ToDo %1 identified.';
-        Value: Record "CDC Document Value";
         Text002: Label 'ToDo for Vendor %1 could not be identified';
     begin
         if Rec."Value (Text)" = '' then
@@ -28,7 +28,7 @@ codeunit 50013 "HISDC Find Work Package"
         if Rec."Value (Text)" <> '' then begin
             Rec."Value (Text)" := GetToDo(Rec."Value (Text)", Document."Source Record Name");
             Rec."Is Valid" := Rec."Value (Text)" <> '';
-            Rec.Modify;
+            Rec.Modify();
             if Rec."Is Valid" then
                 Comment.Add(Document, Field, 0, Comment.Area::Capture, Comment."Comment Type"::Information, StrSubstNo(Text001, Rec."Value (Text)"))
             else
@@ -38,8 +38,8 @@ codeunit 50013 "HISDC Find Work Package"
 
     local procedure GetToDo(pValue: Text[250]; pVendName: Text[250]) pToDO: Text[250]
     var
-        BudgetLine: Record "KVSPSA Job Budget Line";
         Job: Record Job;
+        BudgetLine: Record "KVSPSA Job Budget Line";
         Vendor: Record Vendor;
         lVendName: Text[250];
     begin
@@ -48,7 +48,7 @@ codeunit 50013 "HISDC Find Work Package"
             pVendName := DelChr(pVendName, '=', ' ');
             BudgetLine.SetRange("Job No.", Job."No.");
             BudgetLine.SetFilter("Purchase By Vendor", '<>%1', '');
-            if BudgetLine.FindSet then begin
+            if BudgetLine.FindSet() then
                 repeat
                     if Vendor.Get(BudgetLine."Purchase By Vendor") then begin
                         lVendName := UpperCase(Vendor.Name);
@@ -56,11 +56,9 @@ codeunit 50013 "HISDC Find Work Package"
                         if StrPos(pVendName, lVendName) <> 0 then
                             pToDO := BudgetLine."To-Do No.";
                     end;
-                until BudgetLine.Next = 0;
-            end;
+                until BudgetLine.Next() = 0;
         end;
     end;
 }
 
 #pragma implicitwith restore
-

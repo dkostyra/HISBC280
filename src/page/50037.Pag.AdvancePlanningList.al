@@ -8,7 +8,7 @@ page 50037 "HISAdvance Planning List"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -58,7 +58,6 @@ page 50037 "HISAdvance Planning List"
                 }
                 field("Source Work Package Code"; "Source Work Package Code")
                 {
-
                     trigger OnLookup(var Text: Text): Boolean
                     begin
                         // start psa02.ms
@@ -146,7 +145,6 @@ page 50037 "HISAdvance Planning List"
                 }
                 field("Work Package Code"; "Work Package Code")
                 {
-
                     trigger OnLookup(var Text: Text): Boolean
                     begin
                         //GetActivity;

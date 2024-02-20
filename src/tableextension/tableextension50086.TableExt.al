@@ -1,14 +1,14 @@
 tableextension 50086 HIStableextension50086 extends "Purchase Line Archive"
 {
     // #1..122
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSTECHNIK GmbH
     // ---------------------------------------------------------------
@@ -20,7 +20,6 @@ tableextension 50086 HIStableextension50086 extends "Purchase Line Archive"
     {
         modify("Vendor Item No.")
         {
-
             //Unsupported feature: Property Modification (Data type) on ""Vendor Item No."(Field 70)".
 
             Description = 'HIS Length increased';
@@ -34,16 +33,17 @@ tableextension 50086 HIStableextension50086 extends "Purchase Line Archive"
         }
         field(50021; "HISGuarantee Statement Status"; Option)
         {
-            CalcFormula = Lookup("HISGuarantee Statement".Status WHERE("No." = FIELD("HISGuarantee Statement No.")));
+            CalcFormula = lookup("HISGuarantee Statement".Status where("No." = field("HISGuarantee Statement No.")));
             Caption = 'Guarantee Statement Status';
             Description = 'HIS317.DAKO';
+            Editable = false;
             FieldClass = FlowField;
             OptionCaption = ' ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged)';
             OptionMembers = " ","not yet applied",requested,"in the house (charged)","Sent via courier","at the customer (charged)",reclaimed,"returned (discharged)";
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Purchase Line Archive"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("Purchase Line Archive"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -51,4 +51,3 @@ tableextension 50086 HIStableextension50086 extends "Purchase Line Archive"
         }
     }
 }
-

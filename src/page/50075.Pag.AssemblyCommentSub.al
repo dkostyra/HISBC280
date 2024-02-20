@@ -1,15 +1,16 @@
 #pragma implicitwith disable
 page 50075 "HISAssembly Comment Sub"
 {
+    ApplicationArea = All;
     AutoSplitKey = true;
+    Caption = 'HISAssembly Comment Sub';
     PageType = ListPart;
     SourceTable = "Assembly Comment Line";
-    SourceTableView = SORTING("Document Type", "Document No.", "Document Line No.", "Line No.")
-                      WHERE("Document Line No." = CONST(0));
-
+    SourceTableView = sorting("Document Type", "Document No.", "Document Line No.", "Line No.")
+                      where("Document Line No." = const(0));
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -30,15 +31,10 @@ page 50075 "HISAssembly Comment Sub"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        Rec.SetupNewLine;
+        Rec.SetupNewLine();
     end;
 }
 
 #pragma implicitwith restore
-

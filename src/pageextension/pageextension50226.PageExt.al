@@ -2,7 +2,7 @@
 pageextension 50226 HISpageextension50226 extends "KVSPSABudget Line To-Do Card"
 {
     // #1..36
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,25 +17,69 @@ pageextension 50226 HISpageextension50226 extends "KVSPSABudget Line To-Do Card"
             group("HISJob Reporting")
             {
                 Caption = 'Job Reporting';
-                field("HISEffort Type Code"; Rec."HISEffort Type Code") { }
-                field("HISBudget Overhead Level 1 (LCY)"; Rec."HISBudgetOverheadLevel 1 (LCY)") { }
-                field("HISBudget Overhead Level 2 (LCY)"; Rec."HISBudgetOverheadLevel 2 (LCY)") { }
-                field("HISBudget Administr. Oh. (LCY)"; Rec."HISBudget Administr. Oh. (LCY)") { }
-                field("HISBudget Sales Overhead (LCY)"; Rec."HISBudget Sales Overhead (LCY)") { }
-                field("HISBudget Risk Overhead (LCY)"; Rec."HISBudget Risk Overhead (LCY)") { }
-                field("HISBudget Interest Overhead (LCY)"; Rec."HISBudgetInterestOverhead(LCY)") { }
-                field("HISBudget Total Cost w. Oh. (LCY)"; Rec."HISBudgetTotalCost w Oh (LCY)") { }
-                field("HISUsg. Overhead Level 1 (LCY)"; Rec."HISUsg. Overhead Level 1 (LCY)") { }
-                field("HISUsg. Overhead Level 2 (LCY)"; Rec."HISUsg. Overhead Level 2 (LCY)") { }
-                field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministration Oh (LCY)") { }
-                field("HISUsg. Sales Overhead (LCY)"; Rec."HISUsg. Sales Overhead (LCY)") { }
-                field("HISUsg. Risk Overhead (LCY)"; Rec."HISUsg. Risk Overhead (LCY)") { }
-                field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterest Overhead (LCY)") { }
-                field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)") { }
+                field("HISEffort Type Code"; Rec."HISEffort Type Code")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISBudget Overhead Level 1 (LCY)"; Rec."HISBudgetOverheadLevel 1 (LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISBudget Overhead Level 2 (LCY)"; Rec."HISBudgetOverheadLevel 2 (LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISBudget Administr. Oh. (LCY)"; Rec."HISBudget Administr. Oh. (LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISBudget Sales Overhead (LCY)"; Rec."HISBudget Sales Overhead (LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISBudget Risk Overhead (LCY)"; Rec."HISBudget Risk Overhead (LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISBudget Interest Overhead (LCY)"; Rec."HISBudgetInterestOverhead(LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISBudget Total Cost w. Oh. (LCY)"; Rec."HISBudgetTotalCost w Oh (LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISUsg. Overhead Level 1 (LCY)"; Rec."HISUsg. Overhead Level 1 (LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISUsg. Overhead Level 2 (LCY)"; Rec."HISUsg. Overhead Level 2 (LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministration Oh (LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISUsg. Sales Overhead (LCY)"; Rec."HISUsg. Sales Overhead (LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISUsg. Risk Overhead (LCY)"; Rec."HISUsg. Risk Overhead (LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterest Overhead (LCY)")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

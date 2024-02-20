@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50615 "HISTime Check Setup"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -19,7 +20,7 @@ page 50615 "HISTime Check Setup"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -40,7 +41,7 @@ page 50615 "HISTime Check Setup"
             {
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50005; Links)
             {
@@ -72,12 +73,11 @@ page 50615 "HISTime Check Setup"
 
     trigger OnOpenPage()
     begin
-        if not Rec.Get then begin
-            Rec.Init;
-            Rec.Insert;
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
     end;
 }
 
 #pragma implicitwith restore
-

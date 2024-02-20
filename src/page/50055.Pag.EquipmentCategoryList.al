@@ -1,12 +1,13 @@
 page 50055 "HISEquipment Category List"
 {
+    ApplicationArea = All;
     Caption = 'Equipment Category List';
     PageType = List;
     SourceTable = "HISEquipment Category";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -15,9 +16,4 @@ page 50055 "HISEquipment Category List"
             }
         }
     }
-
-    actions
-    {
-    }
 }
-

@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50202 "Incoming HR Cockpit Data Card"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -20,7 +21,7 @@ page 50202 "Incoming HR Cockpit Data Card"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
@@ -32,15 +33,15 @@ page 50202 "Incoming HR Cockpit Data Card"
             }
             part(Control50006; "Incoming HR Cockpit Data Subf.")
             {
-                SubPageLink = "Inc. G/L Data Header Entry No." = FIELD("Entry No.");
-                SubPageView = SORTING("Inc. G/L Data Header Entry No.", "Line No.");
+                SubPageLink = "Inc. G/L Data Header Entry No." = field("Entry No.");
+                SubPageView = sorting("Inc. G/L Data Header Entry No.", "Line No.");
             }
         }
     }
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("Incoming HR Data Error List")
             {
@@ -49,15 +50,14 @@ page 50202 "Incoming HR Cockpit Data Card"
                 Promoted = true;
                 PromotedCategory = Category4;
                 PromotedIsBig = true;
-                RunObject = Page "HISIncoming HR Data Error List";
-                RunPageLink = "Inc. HR Data Header Entry No." = FIELD("Entry No.");
+                RunObject = page "HISIncoming HR Data Error List";
+                RunPageLink = "Inc. HR Data Header Entry No." = field("Entry No.");
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("Transfer HR Data")
             {
-                ApplicationArea = All;
                 Caption = 'Transfer HR Data';
                 Image = TransferToLines;
                 Promoted = true;
@@ -65,14 +65,11 @@ page 50202 "Incoming HR Cockpit Data Card"
                 PromotedIsBig = true;
 
                 trigger OnAction()
-                var
-                    IncomingHRCockpitDataLoc: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
-                    if Confirm(C_TrasferDataQst, false) then begin
+                    if Confirm(C_TrasferDataQst, false) then
                         // ToDo : Missing Fuction SAP Incoming HR Data: TransferData
                         //IncomingHRCockpitDataLoc.TransferData(Rec."Entry No.");
                         CurrPage.Update(false);
-                    end;
                 end;
             }
             action(CheckHRData)
@@ -84,8 +81,6 @@ page 50202 "Incoming HR Cockpit Data Card"
                 PromotedIsBig = true;
 
                 trigger OnAction()
-                var
-                    SAPIncomingHRCockpitDataLoc: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
                     // ToDo : Missing Fuction SAP Incoming HR Data: CheckHRData
                     //SAPIncomingHRCockpitDataLoc.CheckHRData(Rec."Entry No.");
@@ -100,8 +95,6 @@ page 50202 "Incoming HR Cockpit Data Card"
                 //PromotedCategory = Process;
 
                 trigger OnAction()
-                var
-                    SAPIncomingHRCockpitDataLoc: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
                     // Start KVS001.LUDU
                     // ToDo : Missing Fuction SAP Incoming HR Data: IgnoreErrorLog
@@ -117,4 +110,3 @@ page 50202 "Incoming HR Cockpit Data Card"
 }
 
 #pragma implicitwith restore
-

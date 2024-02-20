@@ -2,7 +2,7 @@
 pageextension 50632 HISpageextension50632 extends "OPP Vendor Ledger Entries"
 {
     // #1..12
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,6 +15,7 @@ pageextension 50632 HISpageextension50632 extends "OPP Vendor Ledger Entries"
         {
             field("HISPurchase (LCY)"; Rec."Purchase (LCY)")
             {
+                ApplicationArea = All;
                 Caption = 'Purchase (LCY)';
                 Description = 'HIS';
                 Editable = false;
@@ -24,4 +25,3 @@ pageextension 50632 HISpageextension50632 extends "OPP Vendor Ledger Entries"
 }
 
 #pragma implicitwith restore
-

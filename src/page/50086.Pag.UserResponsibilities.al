@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50086 "HISUser Responsibilities"
 {
+    ApplicationArea = All;
     Caption = 'User Responsibilities';
     PageType = List;
     SourceTable = "HISUser Responsibility";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -21,10 +22,6 @@ page 50086 "HISUser Responsibilities"
         }
     }
 
-    actions
-    {
-    }
-
     var
         gEditable: Boolean;
 
@@ -36,4 +33,3 @@ page 50086 "HISUser Responsibilities"
 }
 
 #pragma implicitwith restore
-

@@ -1,7 +1,7 @@
 tableextension 50054 HIStableextension50054 extends "Inventory Setup"
 {
     // #1..14
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -10,7 +10,7 @@ tableextension 50054 HIStableextension50054 extends "Inventory Setup"
     // 001 HIS066  2020-04-02  DAKO    100052905    New Fields "Update Shelf No", "Location Filter Shelf Upd"
     // 002 HIS088  2020-06-15  DAKO    100056093    New Field "Auto-create Item Barcode"
     // 003 HIS     2022-10-13  DAKO                 New Field "Calculate No.2"
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -25,7 +25,7 @@ tableextension 50054 HIStableextension50054 extends "Inventory Setup"
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
-        field(50001; "HISLocationFilterShelfUpdate"; Text[30])
+        field(50001; HISLocationFilterShelfUpdate; Text[30])
         {
             Caption = 'Location Filter Shelf Update';
             DataClassification = CustomerContent;
@@ -40,10 +40,10 @@ tableextension 50054 HIStableextension50054 extends "Inventory Setup"
         field(50003; "HISCalculate No.2"; Boolean)
         {
             Caption = 'Calculate No.2';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
-        field(50004; "HISPostInvAdjmtwithChanges"; Boolean)
+        field(50004; HISPostInvAdjmtwithChanges; Boolean)
         {
             Caption = 'Post Inv. Adjmt. with Changes';
             DataClassification = CustomerContent;
@@ -51,4 +51,3 @@ tableextension 50054 HIStableextension50054 extends "Inventory Setup"
         }
     }
 }
-

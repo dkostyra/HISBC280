@@ -8,6 +8,7 @@ table 50201 "HISSAP G/L Data Buffer"
     // 000 2021-11-10  stw      0134         Created
 
     Caption = 'SAP G/L Data Buffer';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -94,8 +95,8 @@ table 50201 "HISSAP G/L Data Buffer"
         }
         field(23; "Qty. Errors"; Integer)
         {
-            CalcFormula = Count("HISSAP Inc. G/L Data Error Log" WHERE("G/L Data Transaction No." = FIELD("Transaction No."),
-                                                                     "G/L Data Line No." = FIELD("Line No.")));
+            CalcFormula = count("HISSAP Inc. G/L Data Error Log" where("G/L Data Transaction No." = field("Transaction No."),
+                                                                     "G/L Data Line No." = field("Line No.")));
             Caption = 'Qty. Errors';
             Editable = false;
             FieldClass = FlowField;
@@ -115,19 +116,14 @@ table 50201 "HISSAP G/L Data Buffer"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnDelete()
     var
         SAPIncGLDataErrorLogLoc: Record "HISSAP Inc. G/L Data Error Log";
     begin
         SAPIncGLDataErrorLogLoc.SetRange("G/L Data Transaction No.", "Transaction No.");
         SAPIncGLDataErrorLogLoc.SetRange("G/L Data Line No.", "Line No.");
-        if not SAPIncGLDataErrorLogLoc.IsEmpty then begin
+        if not SAPIncGLDataErrorLogLoc.IsEmpty then
             SAPIncGLDataErrorLogLoc.DeleteAll(false);
-        end;
     end;
 
     trigger OnInsert()
@@ -135,4 +131,3 @@ table 50201 "HISSAP G/L Data Buffer"
         "Created on/at" := CurrentDateTime;
     end;
 }
-

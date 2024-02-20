@@ -1,7 +1,7 @@
 tableextension 50070 HIStableextension50070 extends "Job Planning Line"
 {
     // #1..11
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,15 +13,14 @@ tableextension 50070 HIStableextension50070 extends "Job Planning Line"
     {
         modify(Status)
         {
-            OptionCaption = 'Planning,Quote,Order,Completed,,,,,Lost';
-
             //Unsupported feature: Property Modification (OptionString) on "Status(Field 1048)".
 
             Description = 'KVS Extend Option with Lost';
+            OptionCaption = 'Planning,Quote,Order,Completed,,,,,Lost';
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Job Planning Line"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("Job Planning Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -29,4 +28,3 @@ tableextension 50070 HIStableextension50070 extends "Job Planning Line"
         }
     }
 }
-

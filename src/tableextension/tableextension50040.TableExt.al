@@ -1,14 +1,13 @@
 tableextension 50040 HIStableextension50040 extends "Reversal Entry"
 {
     // #1..23
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-08  stw     153          Extend Status with Lost
-
 
     //Unsupported feature: Code Modification on "CheckJob(PROCEDURE 5025852)".
 
@@ -42,4 +41,3 @@ tableextension 50040 HIStableextension50040 extends "Reversal Entry"
     */
     //end;
 }
-

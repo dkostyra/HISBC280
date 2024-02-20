@@ -13,7 +13,6 @@ codeunit 50031 "HISBOM-Explode Job Journal"
         ToJobJournal.SetRange("Journal Template Name", Rec."Journal Template Name");
         ToJobJournal.SetRange("Journal Batch Name", Rec."Journal Batch Name");
 
-
         NoOfBOMComp := FromBOMComp.Count;
         if NoOfBOMComp = 0 then
             Error(
@@ -35,7 +34,7 @@ codeunit 50031 "HISBOM-Explode Job Journal"
         NextLineNo := Rec."Line No.";
         repeat
             NextLineNo := NextLineNo + LineSpacing;
-            ToJobJournal.Init;
+            ToJobJournal.Init();
             ToJobJournal."Journal Template Name" := Rec."Journal Template Name";
             ToJobJournal."Journal Batch Name" := Rec."Journal Batch Name";
             ToJobJournal.Validate("Posting Date", Rec."Posting Date");
@@ -56,7 +55,6 @@ codeunit 50031 "HISBOM-Explode Job Journal"
             ToJobJournal."KVSPSAStep Code" := Rec."KVSPSAStep Code";
             ToJobJournal."KVSPSATo-Do No.19" := Rec."KVSPSATo-Do No.19";
 
-
             //ToJobJournal := FromBOMComp;
             if FromBOMComp.Type = FromBOMComp.Type::Item then
                 ToJobJournal.Validate(Type, ToJobJournal.Type::Item);
@@ -68,23 +66,21 @@ codeunit 50031 "HISBOM-Explode Job Journal"
 
             ToJobJournal.Validate("Unit of Measure Code", FromBOMComp."Unit of Measure Code");
             ToJobJournal.Validate(Quantity, FromBOMComp."Quantity per");
-            ToJobJournal.Insert;
-        until FromBOMComp.Next = 0;
+            ToJobJournal.Insert();
+        until FromBOMComp.Next() = 0;
 
-        Rec.Delete;
+        Rec.Delete();
     end;
 
     var
-        Text000: Label 'A bill of materials cannot be a component of itself.';
-        Text001: Label 'Item %1 is not a BOM.';
-        Text002: Label 'There is not enough space to explode the BOM.';
         FromBOMComp: Record "BOM Component";
-        ToJobJournal: Record "Job Journal Line";
         Item: Record Item;
+        ToJobJournal: Record "Job Journal Line";
         UOMMgt: Codeunit "Unit of Measure Management";
+        QtyPerUnitOfMeasure: Decimal;
         LineSpacing: Integer;
         NextLineNo: Integer;
         NoOfBOMComp: Integer;
-        QtyPerUnitOfMeasure: Decimal;
+        Text001: Label 'Item %1 is not a BOM.';
+        Text002: Label 'There is not enough space to explode the BOM.';
 }
-

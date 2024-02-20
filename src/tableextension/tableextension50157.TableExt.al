@@ -1,7 +1,7 @@
 tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateHdr
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
     //                                       50601 - 50610 Value 1 - Value 10 (Decimal)
     //                                       50611 - 50620 Value Type 1 - Value Type 10 (Code20)
     //                         195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -23,7 +23,7 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
     {
         field(50000; "HISResponsibility Center"; Code[10])
         {
-            CalcFormula = Lookup(Job."KVSPSAResponsibility Center" WHERE("No." = FIELD("Job No.")));
+            CalcFormula = lookup(Job."KVSPSAResponsibility Center" where("No." = field("Job No.")));
             Caption = 'Responsibility Center';
             Description = 'HIS104.dako';
             Editable = false;
@@ -32,7 +32,7 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         }
         field(50600; "HISJob Description"; Text[100])
         {
-            CalcFormula = Lookup(Job.Description WHERE("No." = FIELD("Job No.")));
+            CalcFormula = lookup(Job.Description where("No." = field("Job No.")));
             Caption = 'Job Description';
             Description = 'KVS001.stw';
             Editable = false;
@@ -41,8 +41,8 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         field(50601; "HISValue 1"; Decimal)
         {
             BlankZero = true;
-            CaptionClass = GetCaptionClass(1);
             Caption = 'Value 1';
+            CaptionClass = GetCaptionClass(1);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
@@ -50,8 +50,8 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         field(50602; "HISValue 2"; Decimal)
         {
             BlankZero = true;
-            CaptionClass = GetCaptionClass(2);
             Caption = 'Value 2';
+            CaptionClass = GetCaptionClass(2);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
@@ -59,8 +59,8 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         field(50603; "HISValue 3"; Decimal)
         {
             BlankZero = true;
-            CaptionClass = GetCaptionClass(3);
             Caption = 'Value 3';
+            CaptionClass = GetCaptionClass(3);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
@@ -68,8 +68,8 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         field(50604; "HISValue 4"; Decimal)
         {
             BlankZero = true;
-            CaptionClass = GetCaptionClass(4);
             Caption = 'Value 4';
+            CaptionClass = GetCaptionClass(4);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
@@ -77,8 +77,8 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         field(50605; "HISValue 5"; Decimal)
         {
             BlankZero = true;
-            CaptionClass = GetCaptionClass(5);
             Caption = 'Value 5';
+            CaptionClass = GetCaptionClass(5);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
@@ -86,8 +86,8 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         field(50606; "HISValue 6"; Decimal)
         {
             BlankZero = true;
-            CaptionClass = GetCaptionClass(6);
             Caption = 'Value 6';
+            CaptionClass = GetCaptionClass(6);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
@@ -95,8 +95,8 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         field(50607; "HISValue 7"; Decimal)
         {
             BlankZero = true;
-            CaptionClass = GetCaptionClass(7);
             Caption = 'Value 7';
+            CaptionClass = GetCaptionClass(7);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
@@ -104,8 +104,8 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         field(50608; "HISValue 8"; Decimal)
         {
             BlankZero = true;
-            CaptionClass = GetCaptionClass(8);
             Caption = 'Value 8';
+            CaptionClass = GetCaptionClass(8);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
@@ -113,8 +113,8 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         field(50609; "HISValue 9"; Decimal)
         {
             BlankZero = true;
-            CaptionClass = GetCaptionClass(9);
             Caption = 'Value 9';
+            CaptionClass = GetCaptionClass(9);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
@@ -122,8 +122,8 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         field(50610; "HISValue 10"; Decimal)
         {
             BlankZero = true;
-            CaptionClass = GetCaptionClass(10);
             Caption = 'Value 10';
+            CaptionClass = GetCaptionClass(10);
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
@@ -210,7 +210,7 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(KVSPSAJobEvaluationTemplateHdr."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAJobEvaluationTemplateHdr."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -230,17 +230,13 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
         // START KVS001.stw
         i := 0;
         ValueCaption.SetRange("HISShow in Evaluation Template", true);
-        if not ValueCaption.FINDSET(FALSE) then begin
+        if not ValueCaption.FindSet(false) then
             exit;
-        end;
-        if FieldNoPar = 1 then begin
+        if FieldNoPar = 1 then
             exit(ValueCaption.Description);
-        end;
         i := ValueCaption.Next(FieldNoPar - 1);
-        if i <> 0 then begin
+        if i <> 0 then
             exit(ValueCaption.Description);
-        end;
         // STOP KVS001.stw
     end;
 }
-

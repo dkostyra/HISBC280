@@ -19,14 +19,8 @@ xmlport 50049 "HISImport/Export Roles KVS"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
     }
 }
-

@@ -8,4 +8,3 @@ tableextension 50281 HIStableextension50281 extends "CRK Ledger Entry"
         }
     }
 }
-

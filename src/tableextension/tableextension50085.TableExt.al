@@ -1,7 +1,7 @@
 tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
 {
     // #1..91
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,7 +13,7 @@ tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
     //                                       -5025858 Created on
     //                                       -5025859 Changed by
     //                                       -5025860 Changed on
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -86,6 +86,7 @@ tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
         field(50020; "HISInvoice Deleted By"; Option)
         {
             Caption = 'Invoice Deleted By';
+            DataClassification = CustomerContent;
             Description = 'HIS118';
             OptionCaption = ' ,Deletion,Posting';
             OptionMembers = " ",Deletion,Posting;
@@ -93,80 +94,48 @@ tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
         field(50060; "HISShip-to Customer No."; Code[20])
         {
             Caption = 'Ship-to Customer No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS135';
             TableRelation = Customer;
-
-            trigger OnValidate()
-            var
-                rCustomer: Record Customer;
-            begin
-            end;
         }
-        field(50061; "HISShiptoCustomerAddressCode"; Code[10])
+        field(50061; HISShiptoCustomerAddressCode; Code[10])
         {
             Caption = 'Ship-to Customer Address Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS135';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("HISShip-to Customer No."));
-
-            trigger OnValidate()
-            var
-                rShipToAddress: Record "Ship-to Address";
-            begin
-            end;
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("HISShip-to Customer No."));
         }
         field(50062; "HISShip-to Vendor No."; Code[20])
         {
             Caption = 'Ship-to Vendor No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS135';
             TableRelation = Vendor;
-
-            trigger OnValidate()
-            var
-                rVendor: Record Vendor;
-            begin
-            end;
         }
         field(50063; "HISShip-to Vendor Address Code"; Code[10])
         {
             Caption = 'Ship-to Vendor Address Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS135';
-            TableRelation = "Order Address".Code WHERE("Vendor No." = FIELD("HISShip-to Vendor No."));
-
-            trigger OnValidate()
-            var
-                rVendorOrderAddress: Record "Order Address";
-            begin
-            end;
+            TableRelation = "Order Address".Code where("Vendor No." = field("HISShip-to Vendor No."));
         }
         field(50064; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS146';
             TableRelation = "HISCustomer Reference"."Customer Reference No.";
-
-            trigger OnLookup()
-            var
-                rJob: Record Job;
-                rCustRef: Record "HISCustomer Reference";
-                fCustRef: Page "HISCustomer References";
-            begin
-            end;
         }
         field(50065; "HISReceipt not later than"; Date)
         {
             Caption = 'Receipt not later than';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS399';
         }
         field(50077; "HISAudit mandatory"; Boolean)
         {
             Caption = 'Audit mandatory';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS166';
         }
         field(50078; "HISCompany Contact No."; Code[20])
@@ -178,25 +147,25 @@ tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
         field(50079; "HISBid Deadline"; Date)
         {
             Caption = 'Bid Deadline';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS';
         }
         field(50080; "HISVendor Quote No."; Text[30])
         {
             Caption = 'Vendor Quote No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS';
         }
         field(50100; "HISOrigin E-Mail Date"; DateTime)
         {
             Caption = 'Origin E-Mail Date';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS058';
         }
         field(50101; "HISOrigin E-Mail Subject"; Text[50])
         {
             Caption = 'Origin E-Mail Subject';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS058';
         }
         field(50105; "HISRemainingPmt Disc. Possible"; Decimal)
@@ -204,12 +173,12 @@ tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
             Caption = 'Remaining Pmt. Disc. Possible';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS087';
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Purchase Header Archive"."KVSPSAJob No." WHERE("KVSPSAJob No." = FIELD("KVSPSAJob No.")));
+            CalcFormula = lookup("Purchase Header Archive"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -253,4 +222,3 @@ tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
         }
     }
 }
-

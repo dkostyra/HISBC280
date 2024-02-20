@@ -13,18 +13,16 @@ pageextension 50128 HISpageextension50128 extends "Get Receipt Lines"
         {
             field("HISOrder No."; Rec."Order No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 HideValue = OrderNoHideValue;
-                ApplicationArea = All;
             }
         }
     }
 
     var
-        _KVS_: Boolean;
 
         OrderNoHideValue: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -46,7 +44,6 @@ pageextension 50128 HISpageextension50128 extends "Get Receipt Lines"
     DocumentNoOnFormat;
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "DocumentNoOnFormat(PROCEDURE 19001080)".
 
@@ -72,4 +69,3 @@ pageextension 50128 HISpageextension50128 extends "Get Receipt Lines"
     */
     //end;
 }
-

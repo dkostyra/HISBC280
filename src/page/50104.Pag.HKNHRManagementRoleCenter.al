@@ -9,7 +9,7 @@ page 50104 "HKN HR Management Role Center"
     // ---------------------------------------------------------------
     // 000 2021-11-29  stw     154          Created
     //                         183          PagePart added: TempVision Open Entries Time
-    // 
+    //
     // HIS.DAKO 2022-10-28     GoLive       New Page aWF - To-do Activities
 
     Caption = 'Role Center';

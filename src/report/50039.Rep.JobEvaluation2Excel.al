@@ -1,5 +1,8 @@
 report 50039 "HISJob Evaluation 2 Excel"
-{  // ToDo : Check if Object still needed
+{
+    Caption = 'HISJob Evaluation 2 Excel';
+    // ToDo : Check if Object still needed    ApplicationArea = All;
+
     /*
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
@@ -7,7 +10,7 @@ report 50039 "HISJob Evaluation 2 Excel"
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 HIS086  2020-XX-XX  DAKO    HIS086       New Object
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // ---------------------------------------------------------------
@@ -41,7 +44,6 @@ report 50039 "HISJob Evaluation 2 Excel"
 
     requestpage
     {
-
         layout
         {
         }
@@ -119,7 +121,6 @@ report 50039 "HISJob Evaluation 2 Excel"
                         j += 1;
                     end else
                         i += 1;
-
                 end;
             until EvalTemplate.Next = 0;
         end;
@@ -192,4 +193,3 @@ report 50039 "HISJob Evaluation 2 Excel"
     end;
     */
 }
-

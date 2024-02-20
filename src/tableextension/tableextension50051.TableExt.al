@@ -1,7 +1,7 @@
 tableextension 50051 HIStableextension50051 extends "Issued Reminder Line"
 {
     // #1..25
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50051 HIStableextension50051 extends "Issued Reminder Line"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Issued Reminder Line"."KVSPSAJob No." WHERE("KVSPSAJob No." = FIELD("KVSPSAJob No.")));
+            CalcFormula = lookup("Issued Reminder Line"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50051 HIStableextension50051 extends "Issued Reminder Line"
         }
     }
 }
-

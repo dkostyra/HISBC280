@@ -1,7 +1,7 @@
 pageextension 50206 HISpageextension50206 extends "Project Manager Role Center"
 {
     // #1..49
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,13 +14,13 @@ pageextension 50206 HISpageextension50206 extends "Project Manager Role Center"
         {
             action(HISLost)
             {
+                ApplicationArea = All;
                 Caption = 'Lost';
                 Description = 'KVS New';
-                RunObject = Page "Job List";
+                RunObject = page "Job List";
                 // ToDo : Job Status
                 //RunPageView = WHERE(Status = FILTER(Lost));
             }
         }
     }
 }
-

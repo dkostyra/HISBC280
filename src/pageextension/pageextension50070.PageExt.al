@@ -2,8 +2,8 @@
 pageextension 50070 HISpageextension50070 extends "Recurring General Journal"
 {
     // #1..9
-    // 
-    // 
+    //
+    //
     // HIS.DAKO  New Field Ext. Document No."
     layout
     {
@@ -18,4 +18,3 @@ pageextension 50070 HISpageextension50070 extends "Recurring General Journal"
 }
 
 #pragma implicitwith restore
-

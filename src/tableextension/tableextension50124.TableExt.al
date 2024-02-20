@@ -1,7 +1,7 @@
-tableextension 50124 HIStableextension50124 extends "KVSPSAJobTimeJournalLine"
+tableextension 50124 HIStableextension50124 extends KVSPSAJobTimeJournalLine
 {
     // #1..58
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -11,8 +11,6 @@ tableextension 50124 HIStableextension50124 extends "KVSPSAJobTimeJournalLine"
     // 002 2023-02-08  stw     Bf           Skip TestTimeBudget when Posting from ZDE or timeSheet
     fields
     {
-
-
         //Unsupported feature: Code Modification on ""Posting Date"(Field 4).OnValidate".
 
         //trigger OnValidate()
@@ -38,7 +36,6 @@ tableextension 50124 HIStableextension50124 extends "KVSPSAJobTimeJournalLine"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion (VariableCollection) on "Quantity(Field 10).OnValidate".
 
         //trigger (Variable: WorkPackage)()
@@ -47,7 +44,6 @@ tableextension 50124 HIStableextension50124 extends "KVSPSAJobTimeJournalLine"
         /*
         */
         //end;
-
 
         //Unsupported feature: Code Modification on "Quantity(Field 10).OnValidate".
 
@@ -102,7 +98,7 @@ tableextension 50124 HIStableextension50124 extends "KVSPSAJobTimeJournalLine"
         //end;
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAJobTimeJournalLine"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAJobTimeJournalLine."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -112,10 +108,7 @@ tableextension 50124 HIStableextension50124 extends "KVSPSAJobTimeJournalLine"
 
     //Unsupported feature: Variable Insertion (Variable: WorkPackage) (VariableCollection) on "TestQuantity(PROCEDURE 5025852)".
 
-
     //Unsupported feature: Variable Insertion (Variable: WorkPackageFilter) (VariableCollection) on "TestQuantity(PROCEDURE 5025852)".
-
-
 
     //Unsupported feature: Code Modification on "TestQuantity(PROCEDURE 5025852)".
 
@@ -186,11 +179,5 @@ tableextension 50124 HIStableextension50124 extends "KVSPSAJobTimeJournalLine"
     end;
 
     var
-        WorkPackage: Record "KVSPSAWork Package";
-        SkipQuantityCheck: Boolean;
-
-    var
-        _KVS_: Boolean;
         SkipTestTimeBudget: Boolean;
 }
-

@@ -2,7 +2,7 @@
 pageextension 50043 HISpageextension50043 extends "Purchase Quote Subform"
 {
     // #1..81
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -36,18 +36,18 @@ pageextension 50043 HISpageextension50043 extends "Purchase Quote Subform"
         {
             field("HISRequested Receipt Date"; Rec."Requested Receipt Date")
             {
-                Visible = false;
                 ApplicationArea = All;
+                Visible = false;
             }
             field("HISPlanned Receipt Date"; Rec."Planned Receipt Date")
             {
-                Visible = false;
                 ApplicationArea = All;
+                Visible = false;
             }
             field("HISPromised Receipt Date"; Rec."Promised Receipt Date")
             {
-                Visible = false;
                 ApplicationArea = All;
+                Visible = false;
             }
         }
         addafter(ShortcutDimCode8)
@@ -65,4 +65,3 @@ pageextension 50043 HISpageextension50043 extends "Purchase Quote Subform"
 }
 
 #pragma implicitwith restore
-

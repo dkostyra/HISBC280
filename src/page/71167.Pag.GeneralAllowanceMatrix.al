@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 71167 "HISGeneral Allowance Matrix"
 {
+    ApplicationArea = All;
     // ---------------------------------------------
     // KUMAvision AG: G/L PRO-Module (GL)
     // ---------------------------------------------
@@ -20,7 +21,7 @@ page 71167 "HISGeneral Allowance Matrix"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
@@ -153,10 +154,6 @@ page 71167 "HISGeneral Allowance Matrix"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnAfterGetRecord()
     var
         MATRIX_CurrentColumnOrdinal: Integer;
@@ -167,7 +164,7 @@ page 71167 "HISGeneral Allowance Matrix"
             MATRIX_CurrentColumnOrdinal := 1;
             repeat
                 MATRIX_ColumnOrdinal := MATRIX_CurrentColumnOrdinal;
-                MATRIX_OnAfterGetRecord;
+                MATRIX_OnAfterGetRecord();
                 MATRIX_Steps := MATRIX_OnNextRecord(1);
                 MATRIX_CurrentColumnOrdinal := MATRIX_CurrentColumnOrdinal + MATRIX_Steps;
             until (MATRIX_CurrentColumnOrdinal - MATRIX_Steps = MATRIX_NoOfMatrixColumns) or (MATRIX_Steps = 0);
@@ -193,25 +190,16 @@ page 71167 "HISGeneral Allowance Matrix"
     end;
 
     trigger OnOpenPage()
-    var
-        i: Integer;
     begin
         MATRIX_NoOfMatrixColumns := ArrayLen(MATRIX_CellData);
-        SetVisible;
+        SetVisible();
     end;
 
     var
         // ObjectTab: Record "Object";
         GenAllowReceiv: Record "HISGeneral Allowance Receiv.";
-        C_GL001: Label '%1 must be Limited.';
         MatrixRecord: Record "HISReport Period";
         MatrixRecords: array[12] of Record "HISReport Period";
-        MATRIX_ColumnOrdinal: Integer;
-        MATRIX_NoOfMatrixColumns: Integer;
-        MATRIX_CellData: array[12] of Decimal;
-        MATRIX_ColumnCaption: array[12] of Text[1024];
-        C_GL002: Label 'No limitations,Limited,Blocked';
-        MATRIX_CurrSetLength: Integer;
         [InDataSet]
         Field1Visible: Boolean;
         [InDataSet]
@@ -236,6 +224,11 @@ page 71167 "HISGeneral Allowance Matrix"
         Field11Visible: Boolean;
         [InDataSet]
         Field12Visible: Boolean;
+        MATRIX_CellData: array[12] of Decimal;
+        MATRIX_ColumnOrdinal: Integer;
+        MATRIX_CurrSetLength: Integer;
+        MATRIX_NoOfMatrixColumns: Integer;
+        MATRIX_ColumnCaption: array[12] of Text[1024];
 
     internal procedure Load(var MatrixColumns1: array[32] of Text[1024]; var MatrixRecords1: array[12] of Record "HISReport Period"; ReportID: Integer; LengthOfCurrSet: Integer)
     begin
@@ -252,12 +245,11 @@ page 71167 "HISGeneral Allowance Matrix"
     begin
         if GenAllowReceiv.Get(Rec.Code, MatrixRecord."Report Period", MatrixRecord."Use for report") then begin
             MATRIX_CellData[MATRIX_ColumnOrdinal] := (GenAllowReceiv."Allowance %");
-            SetVisible;
-        end else begin
+            SetVisible();
+        end else
             MATRIX_CellData[MATRIX_ColumnOrdinal] := 0;
-        end;
         MATRIX_ColumnCaption[MATRIX_ColumnOrdinal] := MatrixRecord.Description;
-        SetVisible;
+        SetVisible();
     end;
 
     local procedure MATRIX_OnFindRecord(Which: Text[1024]): Boolean
@@ -287,22 +279,14 @@ page 71167 "HISGeneral Allowance Matrix"
     end;
 
     internal procedure UpdateGenAllow(MATRIX_ColumnOrdinal: Integer)
-    var
-        GLBudgEntry2: Record "G/L Budget Entry";
-        ChangeLogMgt: Codeunit "Change Log Management";
-        RecRef: RecordRef;
-        LastEntryNo2: Integer;
-        LogInsertion: Boolean;
-        NewAmount: Decimal;
     begin
         GenAllowReceiv."Customer Posting Group" := Rec.Code;
         GenAllowReceiv."Report Period" := Format(MATRIX_ColumnOrdinal);
         GenAllowReceiv."Use for report" := MatrixRecord."Use for report";
         GenAllowReceiv."Allowance %" := (MATRIX_CellData[MATRIX_ColumnOrdinal]);
-        if not GenAllowReceiv.Insert then
-            GenAllowReceiv.Modify;
+        if not GenAllowReceiv.Insert() then
+            GenAllowReceiv.Modify();
     end;
 }
 
 #pragma implicitwith restore
-

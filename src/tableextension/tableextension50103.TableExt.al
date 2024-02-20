@@ -1,7 +1,7 @@
 tableextension 50103 HIStableextension50103 extends "Return Shipment Header"
 {
     // #1..78
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -9,7 +9,7 @@ tableextension 50103 HIStableextension50103 extends "Return Shipment Header"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-20  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -20,7 +20,7 @@ tableextension 50103 HIStableextension50103 extends "Return Shipment Header"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Return Shipment Header"."KVSPSAJob No." WHERE("KVSPSAJob No." = FIELD("KVSPSAJob No.")));
+            CalcFormula = lookup("Return Shipment Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -40,4 +40,3 @@ tableextension 50103 HIStableextension50103 extends "Return Shipment Header"
     //     }
     // }
 }
-

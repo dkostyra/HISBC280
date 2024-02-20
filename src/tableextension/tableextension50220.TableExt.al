@@ -1,7 +1,7 @@
 tableextension 50220 HIStableextension50220 extends KVSKBAOrderFlowEntry
 {
     // #1..49
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50220 HIStableextension50220 extends KVSKBAOrderFlowEntry
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(KVSKBAOrderFlowEntry."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSKBAOrderFlowEntry."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50220 HIStableextension50220 extends KVSKBAOrderFlowEntry
         }
     }
 }
-

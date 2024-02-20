@@ -5,16 +5,13 @@ pageextension 50091 HISpageextension50091 extends "Purchase Lines"
     {
         addafter("Buy-from Vendor No.")
         {
-            field("HISBuy-from Vendor Name"; GetVendorName)
+            field("HISBuy-from Vendor Name"; GetVendorName())
             {
-                Caption = 'Buy-from Vendor Name';
                 ApplicationArea = All;
+                Caption = 'Buy-from Vendor Name';
             }
         }
     }
-
-    var
-        VendorName: Text[100];
 
     local procedure GetVendorName(): Text[100]
     var
@@ -28,4 +25,3 @@ pageextension 50091 HISpageextension50091 extends "Purchase Lines"
 }
 
 #pragma implicitwith restore
-

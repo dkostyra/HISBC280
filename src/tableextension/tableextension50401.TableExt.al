@@ -5,18 +5,17 @@ tableextension 50401 HIStableextension50401 extends "CDC Temp. Document Page"
     {
         field(50000; "HISE-Mail Date"; DateTime)
         {
-            CalcFormula = Lookup ("CDC Document"."E-Mail Date" WHERE ("No." = FIELD ("Document No.")));
+            CalcFormula = lookup("CDC Document"."E-Mail Date" where("No." = field("Document No.")));
             Caption = 'Email Date';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50001; "HISE-Mail Subject"; Text[200])
         {
-            CalcFormula = Lookup ("CDC Document"."E-Mail Subject" WHERE ("No." = FIELD ("Document No.")));
+            CalcFormula = lookup("CDC Document"."E-Mail Subject" where("No." = field("Document No.")));
             Caption = 'Email Subject';
             Editable = false;
             FieldClass = FlowField;
         }
     }
 }
-

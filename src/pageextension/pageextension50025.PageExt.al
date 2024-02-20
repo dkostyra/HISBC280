@@ -2,7 +2,7 @@
 pageextension 50025 HISpageextension50025 extends "Sales Invoice Subform"
 {
     // #1..93
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -24,20 +24,19 @@ pageextension 50025 HISpageextension50025 extends "Sales Invoice Subform"
         {
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
-                ApplicationArea = All;
             }
             field("HISEntry No. Planning Entry"; Rec."KVSADVEntry No. Planning Entry")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
                 Visible = false;
-                ApplicationArea = All;
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

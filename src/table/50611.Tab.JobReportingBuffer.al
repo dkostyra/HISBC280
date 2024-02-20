@@ -8,6 +8,7 @@ table 50611 "HISJob Reporting Buffer"
     // 000 2021-11-11  stw     51, 181, 517 created
 
     Caption = 'Job Reporting Buffer';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -140,18 +141,12 @@ table 50611 "HISJob Reporting Buffer"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnInsert()
     begin
-        if not IsTemporary then begin
+        if not IsTemporary then
             Error(C_KVS_MustBeusedTemporary);
-        end;
     end;
 
     var
         C_KVS_MustBeusedTemporary: Label 'Buffer Table must be used temporary.';
 }
-

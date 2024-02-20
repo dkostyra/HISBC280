@@ -21,11 +21,6 @@ pageextension 50033 HISpageextension50033 extends "Purchase Orders"
         // }
     }
 
-    var
-        _ECM_: Boolean;
-        FilePlanActive: Boolean;
-
-
     //Unsupported feature: Code Insertion on "OnAfterGetCurrRecord".
 
     //trigger OnAfterGetCurrRecord()
@@ -39,7 +34,6 @@ pageextension 50033 HISpageextension50033 extends "Purchase Orders"
     // STOP ECM001.stw
     */
     //end;
-
 
     //Unsupported feature: Code Insertion on "OnOpenPage".
 
@@ -64,13 +58,13 @@ pageextension 50033 HISpageextension50033 extends "Purchase Orders"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -80,4 +74,3 @@ pageextension 50033 HISpageextension50033 extends "Purchase Orders"
 }
 
 #pragma implicitwith restore
-

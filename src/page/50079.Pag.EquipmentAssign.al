@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50079 "HISEquipment Assign"
 {
+    ApplicationArea = All;
     Caption = 'Equipment Assign';
     DeleteAllowed = true;
     InsertAllowed = false;
@@ -10,7 +11,7 @@ page 50079 "HISEquipment Assign"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -45,7 +46,6 @@ page 50079 "HISEquipment Assign"
                 }
                 field("Category Code"; Rec."Category Code")
                 {
-
                     trigger OnValidate()
                     begin
                         if Rec."Internal Test" then begin
@@ -59,8 +59,8 @@ page 50079 "HISEquipment Assign"
                 field("Product Group Code"; Rec."Product Group Code") { }
                 field("Belongs to Equipment No."; Rec."Belongs to Equipment No.")
                 {
-                    DrillDownPageID = "HISEquipment List";
-                    LookupPageID = "HISEquipment List";
+                    DrillDownPageId = "HISEquipment List";
+                    LookupPageId = "HISEquipment List";
 
                     trigger OnValidate()
                     begin
@@ -72,14 +72,10 @@ page 50079 "HISEquipment Assign"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnOpenPage()
     begin
-        GetSourceRecords;
-        CreateTmpEquipment;
+        GetSourceRecords();
+        CreateTmpEquipment();
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
@@ -87,47 +83,45 @@ page 50079 "HISEquipment Assign"
         PurchLine: Record "Purchase Line";
     begin
 
-        if CloseAction = ACTION::LookupOK then begin
+        if CloseAction = Action::LookupOK then begin
             MainEqExists := false;
             Rec.SetRange("Internal Test", true);
-            if Rec.FindFirst then begin
+            if Rec.FindFirst() then begin
                 PurchLine.Get(PurchLine."Document Type"::Order, Rec."Order No.", Rec."Order Line No.");
-                InsertFromTempRecords;
+                InsertFromTempRecords();
                 MainEqNo := LastEqNo;
                 MainEqExists := true;
             end;
             Rec.SetRange("Internal Test", false);
-            if Rec.FindSet then
+            if Rec.FindSet() then
                 repeat
                     PurchLine.Get(PurchLine."Document Type"::Order, Rec."Order No.", Rec."Order Line No.");
-                    InsertFromTempRecords;
-                until Rec.Next = 0;
+                    InsertFromTempRecords();
+                until Rec.Next() = 0;
             Message(Text001, NoCreated);
         end;
     end;
 
     var
-        MainEqNo: Code[20];
+        gPurchInvHeader: Record "Purch. Inv. Header";
+        gPurchInvLine: Record "Purch. Inv. Line";
+        gPurchHeader: Record "Purchase Header";
+        gPurchLine: Record "Purchase Line";
+        MainEqExists: Boolean;
+        DocNo: Code[20];
         LastEqNo: Code[20];
-        OrderNo: Code[20];
+        MainEqNo: Code[20];
         NoCreated: Integer;
         Text001: Label '%1 Equipment Cards created.';
-        MainEqExists: Boolean;
         Text002: Label 'You cannot create more than %1 Equipment Cards for %2.';
-        DocType: Option "Order",Invoice,"Posted Invoice";
-        DocNo: Code[20];
-        gPurchHeader: Record "Purchase Header";
-        gPurchInvHeader: Record "Purch. Inv. Header";
-        gPurchLine: Record "Purchase Line";
-        gPurchInvLine: Record "Purch. Inv. Line";
         Text003: Label 'No Lines found for Equipment Creation';
+        DocType: Option "Order",Invoice,"Posted Invoice";
 
     local procedure CreateTmpEquipment()
     var
-        PurchLine: Record "Purchase Line";
         NoStr: Code[20];
     begin
-        Rec.DeleteAll;
+        Rec.DeleteAll();
         NoStr := '1';
         /*
         PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::Order);
@@ -135,9 +129,9 @@ page 50079 "HISEquipment Assign"
         PurchLine.SETFILTER(Type,'%1|%2|%3|%4',PurchLine.Type::Item,PurchLine.Type::"Fixed Asset",PurchLine.Type::Resource,PurchLine.Type::"G/L Account");
         */
         if DocType <> DocType::"Posted Invoice" then begin
-            if gPurchLine.FindSet then
+            if gPurchLine.FindSet() then
                 repeat
-                    Rec.Init;
+                    Rec.Init();
                     Rec."Equipment No." := NoStr;
                     NoStr := IncStr(NoStr);
                     case gPurchLine.Type of
@@ -169,13 +163,13 @@ page 50079 "HISEquipment Assign"
                     end;
                     Rec.Status_old := Rec.Status_old::new;
                     Rec.ID := GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Round(gPurchLine."Quantity (Base)", 1));
-                    Rec.Insert;
-                    Commit;
-                until gPurchLine.Next = 0;
-        end else begin
-            if gPurchInvLine.FindSet then
+                    Rec.Insert();
+                    Commit();
+                until gPurchLine.Next() = 0;
+        end else
+            if gPurchInvLine.FindSet() then
                 repeat
-                    Rec.Init;
+                    Rec.Init();
                     Rec."Equipment No." := NoStr;
                     NoStr := IncStr(NoStr);
                     case gPurchInvLine.Type of
@@ -202,21 +196,17 @@ page 50079 "HISEquipment Assign"
                     Rec."Posted Purch. Invoice Line No." := gPurchInvLine."Line No.";
                     Rec.Status_old := Rec.Status_old::new;
                     Rec.ID := GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Round(gPurchInvLine."Quantity (Base)", 1));
-                    Rec.Insert;
-                    Commit;
-                until gPurchInvLine.Next = 0;
-        end;
-
+                    Rec.Insert();
+                    Commit();
+                until gPurchInvLine.Next() = 0;
     end;
 
     internal procedure InsertFromTempRecords()
     var
+        rPurchLineRel: Record "CDC Purchase Line Relationship";
         rEq: Record HISEquipment;
-        fEq: Page "HISEquipment Card";
-        fEqList: Page "HISEquipment List";
         i: Integer;
         NoOfRemaining: Integer;
-        rPurchLineRel: Record "CDC Purchase Line Relationship";
         txtErrNoPurchLineExists: Label 'To create a relation to Equipment from a Purchase Invoice, you need to connect your Invoice Line with a Order Line (Function "Get order Lines DC"), ';
     begin
         if DocType = DocType::Order then begin
@@ -232,7 +222,7 @@ page 50079 "HISEquipment Assign"
             rPurchLineRel.SetRange("Document No.", gPurchLine."Document No.");
             rPurchLineRel.SetRange("Document Line No.", gPurchLine."Line No.");
             rPurchLineRel.SetRange("Related Document Type", rPurchLineRel."Related Document Type"::Order);
-            if not rPurchLineRel.FindLast then
+            if not rPurchLineRel.FindLast() then
                 Error(txtErrNoPurchLineExists);
 
             rEq.SetRange("Order No.", gPurchLine."Order No.");
@@ -246,14 +236,11 @@ page 50079 "HISEquipment Assign"
             NoOfRemaining := GetRemainingQty(gPurchInvLine."Order No.", gPurchInvLine."Order Line No.", Round(gPurchInvLine."Quantity (Base)", 1));
         end;
 
-
-
-        if Rec.ID > NoOfRemaining then begin
+        if Rec.ID > NoOfRemaining then
             if DocType <> DocType::"Posted Invoice" then
                 Error(Text002, NoOfRemaining, gPurchLine."No.")
             else
                 Error(Text002, NoOfRemaining, gPurchInvLine."No.");
-        end;
 
         if Rec.ID > 0 then begin
             //ERROR(ErrOrderLineExists,pPurchOrderLine."Document No.",pPurchOrderLine."Line No.");
@@ -264,9 +251,9 @@ page 50079 "HISEquipment Assign"
                     NoOfRemaining := 1;
 
                 for i := 1 to Rec.ID do begin
-                    rEq.Reset;
+                    rEq.Reset();
                     Clear(rEq);
-                    rEq.Init;
+                    rEq.Init();
                     case gPurchLine.Type of
                         gPurchLine.Type::"Fixed Asset":
                             begin
@@ -283,9 +270,8 @@ page 50079 "HISEquipment Assign"
                                 rEq.Type := rEq.Type::Equipment;
                                 rEq."Item No." := gPurchLine."No.";
                             end;
-                        else begin
+                        else
                             rEq.Type := rEq.Type::Equipment;
-                        end;
                     end;  //CASE
 
                     rEq.Description := gPurchLine.Description;
@@ -312,9 +298,9 @@ page 50079 "HISEquipment Assign"
                 if gPurchInvLine.Type in [gPurchInvLine.Type::"Fixed Asset", gPurchInvLine.Type::Resource] then
                     NoOfRemaining := 1;
                 for i := 1 to Rec.ID do begin
-                    rEq.Reset;
+                    rEq.Reset();
                     Clear(rEq);
-                    rEq.Init;
+                    rEq.Init();
                     case gPurchInvLine.Type of
                         gPurchInvLine.Type::"Fixed Asset":
                             begin
@@ -331,9 +317,8 @@ page 50079 "HISEquipment Assign"
                                 rEq.Type := rEq.Type::Equipment;
                                 rEq."Item No." := gPurchInvLine."No.";
                             end;
-                        else begin
+                        else
                             rEq.Type := rEq.Type::Equipment;
-                        end;
                     end;  //CASE
 
                     rEq.Description := gPurchInvLine.Description;
@@ -379,7 +364,7 @@ page 50079 "HISEquipment Assign"
             gPurchInvLine.SetRange("Document No.", DocNo);
             gPurchInvLine.SetFilter(Type, '%1|%2|%3|%4', gPurchInvLine.Type::"Fixed Asset", gPurchInvLine.Type::Item, gPurchInvLine.Type::Resource, gPurchInvLine.Type::"G/L Account");
             gPurchInvLine.SetFilter("Quantity (Base)", '>%1', 0);
-            if not gPurchInvLine.FindSet then
+            if not gPurchInvLine.FindSet() then
                 Error(Text003);
         end else begin
             if DocType = DocType::Invoice then
@@ -389,11 +374,10 @@ page 50079 "HISEquipment Assign"
             gPurchLine.SetRange("Document No.", DocNo);
             gPurchLine.SetFilter(Type, '%1|%2|%3|%4', gPurchLine.Type::"Fixed Asset", gPurchLine.Type::Item, gPurchLine.Type::Resource, gPurchLine.Type::"G/L Account");
             gPurchLine.SetFilter("Quantity (Base)", '>%1', 0);
-            if not gPurchLine.FindSet then
+            if not gPurchLine.FindSet() then
                 Error(Text003);
         end;
     end;
 }
 
 #pragma implicitwith restore
-

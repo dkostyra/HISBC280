@@ -1,7 +1,7 @@
 tableextension 50027 HIStableextension50027 extends "Sales Cr.Memo Header"
 {
     // #1..174
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,14 +10,14 @@ tableextension 50027 HIStableextension50027 extends "Sales Cr.Memo Header"
     // ---------------------------------------------------------------
     // 001 2021-12-20  stw     1594         Implemented ECM Back Again
     //                                      field and key Document Archived
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-05  stw     195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // Hörmann Informationssysteme GmbH
     // ---------------------------------------------------------------
@@ -36,13 +36,13 @@ tableextension 50027 HIStableextension50027 extends "Sales Cr.Memo Header"
         field(50011; "HISCompany Location Code"; Code[20])
         {
             Caption = 'Company Location Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = "HISCompany Location".Code;
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Sales Cr.Memo Header"."KVSPSAJob No." WHERE("KVSPSAJob No." = FIELD("KVSPSAJob No.")));
+            CalcFormula = lookup("Sales Cr.Memo Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -51,7 +51,7 @@ tableextension 50027 HIStableextension50027 extends "Sales Cr.Memo Header"
         field(95001; "HISDocument Archived"; Boolean)
         {
             Caption = 'Document Archived';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'ECM';
         }
     }
@@ -62,4 +62,3 @@ tableextension 50027 HIStableextension50027 extends "Sales Cr.Memo Header"
     //     }
     // }
 }
-

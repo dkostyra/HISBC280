@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50087 "HISEquipment Assign Inv"
 {
+    ApplicationArea = All;
     Caption = 'Equipment Assign';
     DeleteAllowed = true;
     InsertAllowed = false;
@@ -10,7 +11,7 @@ page 50087 "HISEquipment Assign Inv"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -45,7 +46,6 @@ page 50087 "HISEquipment Assign Inv"
                 }
                 field("Category Code"; Rec."Category Code")
                 {
-
                     trigger OnValidate()
                     begin
                         if Rec."Internal Test" then begin
@@ -59,8 +59,8 @@ page 50087 "HISEquipment Assign Inv"
                 field("Product Group Code"; Rec."Product Group Code") { }
                 field("Belongs to Equipment No."; Rec."Belongs to Equipment No.")
                 {
-                    DrillDownPageID = "HISEquipment List";
-                    LookupPageID = "HISEquipment List";
+                    DrillDownPageId = "HISEquipment List";
+                    LookupPageId = "HISEquipment List";
 
                     trigger OnValidate()
                     begin
@@ -70,10 +70,6 @@ page 50087 "HISEquipment Assign Inv"
                 }
             }
         }
-    }
-
-    actions
-    {
     }
 
     trigger OnOpenPage()
@@ -88,32 +84,32 @@ page 50087 "HISEquipment Assign Inv"
         InvLine: Record "Purch. Inv. Line";
     begin
 
-        if CloseAction = ACTION::LookupOK then begin
+        if CloseAction = Action::LookupOK then begin
             MainEqExists := false;
             Rec.SetRange("Internal Test", true);
-            if Rec.FindFirst then begin
+            if Rec.FindFirst() then begin
                 InvLine.Get(Rec."Posted Purchase Invoice No.", Rec."Posted Purch. Invoice Line No.");
                 InsertFromTempRecords(InvLine);
                 MainEqNo := LastEqNo;
                 MainEqExists := true;
             end;
             Rec.SetRange("Internal Test", false);
-            if Rec.FindSet then
+            if Rec.FindSet() then
                 repeat
                     InvLine.Get(Rec."Posted Purchase Invoice No.", Rec."Posted Purch. Invoice Line No.");
                     InsertFromTempRecords(InvLine);
-                until Rec.Next = 0;
+                until Rec.Next() = 0;
             Message(Text001, NoCreated);
         end;
     end;
 
     var
-        MainEqNo: Code[20];
-        LastEqNo: Code[20];
+        MainEqExists: Boolean;
         InvNo: Code[20];
+        LastEqNo: Code[20];
+        MainEqNo: Code[20];
         NoCreated: Integer;
         Text001: Label '%1 Equipment Cards created.';
-        MainEqExists: Boolean;
         Text002: Label 'You cannot create more than %1 Equipment Cards for %2.';
 
     local procedure CreateTmpEquipment(pInvNo: Code[20])
@@ -121,13 +117,13 @@ page 50087 "HISEquipment Assign Inv"
         InvLine: Record "Purch. Inv. Line";
         NoStr: Code[20];
     begin
-        Rec.DeleteAll;
+        Rec.DeleteAll();
         NoStr := '1';
         InvLine.SetRange("Document No.", pInvNo);
         InvLine.SetFilter(Type, '%1|%2|%3|%4', InvLine.Type::Item, InvLine.Type::"Fixed Asset", InvLine.Type::Resource, InvLine.Type::"G/L Account");
-        if InvLine.FindSet then
+        if InvLine.FindSet() then
             repeat
-                Rec.Init;
+                Rec.Init();
                 Rec."Equipment No." := NoStr;
                 NoStr := IncStr(NoStr);
                 case InvLine.Type of
@@ -152,20 +148,16 @@ page 50087 "HISEquipment Assign Inv"
                 Rec.Validate("Posted Purch. Invoice Line No.", InvLine."Line No.");
                 Rec.Status_old := Rec.Status_old::new;
                 Rec.ID := GetRemainingQty(InvLine."Document No.", InvLine."Line No.", Round(InvLine."Quantity (Base)", 1));
-                Rec.Insert;
-                Commit;
-            until InvLine.Next = 0;
+                Rec.Insert();
+                Commit();
+            until InvLine.Next() = 0;
     end;
 
     internal procedure InsertFromTempRecords(pPurchInvLine: Record "Purch. Inv. Line")
     var
         rEq: Record HISEquipment;
-        fEq: Page "HISEquipment Card";
-        fEqList: Page "HISEquipment List";
         i: Integer;
         NoOfRemaining: Integer;
-        rPurchLineRel: Record "CDC Purchase Line Relationship";
-        txtErrNoPurchLineExists: Label 'To create a relation to Equipment from a Purchase Invoice, you need to connect your Invoice Line with a Order Line (Function "Get order Lines DC"), ';
     begin
         rEq.SetRange("Posted Purchase Invoice No.", pPurchInvLine."Document No.");
         rEq.SetRange("Posted Purch. Invoice Line No.", pPurchInvLine."Line No.");
@@ -185,9 +177,9 @@ page 50087 "HISEquipment Assign Inv"
             if pPurchInvLine.Type in [pPurchInvLine.Type::"Fixed Asset", pPurchInvLine.Type::Resource] then
                 NoOfRemaining := 1;
             for i := 1 to Rec.ID do begin
-                rEq.Reset;
+                rEq.Reset();
                 Clear(rEq);
-                rEq.Init;
+                rEq.Init();
                 case pPurchInvLine.Type of
                     pPurchInvLine.Type::"Fixed Asset":
                         begin
@@ -204,9 +196,8 @@ page 50087 "HISEquipment Assign Inv"
                             rEq.Type := rEq.Type::Equipment;
                             rEq."Item No." := pPurchInvLine."No.";
                         end;
-                    else begin
+                    else
                         rEq.Type := rEq.Type::Equipment;
-                    end;
                 end;  //CASE
 
                 rEq.Description := pPurchInvLine.Description;
@@ -225,7 +216,6 @@ page 50087 "HISEquipment Assign Inv"
                 NoCreated += 1;
             end;
         end;
-
     end;
 
     internal procedure SetOrderNo(pInvNo: Code[20])
@@ -244,4 +234,3 @@ page 50087 "HISEquipment Assign Inv"
 }
 
 #pragma implicitwith restore
-

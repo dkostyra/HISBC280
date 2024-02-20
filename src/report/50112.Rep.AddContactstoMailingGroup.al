@@ -1,7 +1,8 @@
 report 50112 "Add Contacts to Mailing Group"
 {
+    ApplicationArea = All;
+    Caption = 'Add Contacts to Mailing Group';
     ProcessingOnly = true;
-
     dataset
     {
         dataitem(Job; Job)
@@ -14,101 +15,92 @@ report 50112 "Add Contacts to Mailing Group"
                 ContPerson: Record Contact;
             begin
 
-                if bCheckSalesCont then begin
-                    if Cont.Get(Job."Sell-to Contact No.") then begin
+                if bCheckSalesCont then
+                    if Cont.Get(Job."Sell-to Contact No.") then
                         if Cont.Type = Cont.Type::Person then begin
                             if not IsInList(MailingListCode, Cont."No.") then
                                 InsertContact(MailingListCode, Cont."No.");
                         end else begin
                             ContPerson.SetRange("Company No.", Cont."No.");
                             ContPerson.SetRange(Type, ContPerson.Type::Person);
-                            if ContPerson.FindSet then begin
+                            if ContPerson.FindSet() then
                                 repeat
                                     if not IsInList(MailingListCode, ContPerson."No.") then
                                         InsertContact(MailingListCode, ContPerson."No.");
-                                until ContPerson.Next = 0;
-                            end;
+                                until ContPerson.Next() = 0;
                         end;
-                    end;
-                end;
                 if bCheckPurchCont then begin
                     tDateFilter := Job.GetFilter("Starting Date");
                     PurchInv.SetRange("KVSPSAJob No.", Job."No.");
                     PurchInv.SetFilter("Buy-from Contact No.", '<>%1', '');
                     if tDateFilter <> '' then
                         PurchInv.SetFilter("Posting Date", tDateFilter);
-                    if PurchInv.FindSet then
+                    if PurchInv.FindSet() then
                         repeat
-                            if Cont.Get(PurchInv."Buy-from Contact No.") then begin
+                            if Cont.Get(PurchInv."Buy-from Contact No.") then
                                 if Cont.Type = Cont.Type::Person then begin
                                     if not IsInList(MailingListCode, Cont."No.") then
                                         InsertContact(MailingListCode, Cont."No.");
                                 end else begin
                                     ContPerson.SetRange("Company No.", Cont."No.");
                                     ContPerson.SetRange(Type, ContPerson.Type::Person);
-                                    if ContPerson.FindSet then begin
+                                    if ContPerson.FindSet() then
                                         repeat
                                             if not IsInList(MailingListCode, ContPerson."No.") then
                                                 InsertContact(MailingListCode, ContPerson."No.");
-                                        until ContPerson.Next = 0;
-                                    end;
+                                        until ContPerson.Next() = 0;
                                 end;
-                            end;
-                        until PurchInv.Next = 0;
+                        until PurchInv.Next() = 0;
                 end;
 
                 if bCheckJobCont then begin
                     JobCont.SetRange("Job No.", Job."No.");
-                    if JobCont.FindSet then begin
+                    if JobCont.FindSet() then
                         repeat
-                            if Cont.Get(JobCont."Contact No.") then begin
+                            if Cont.Get(JobCont."Contact No.") then
                                 if Cont.Type = Cont.Type::Person then
                                     if not IsInList(MailingListCode, Cont."No.") then
                                         InsertContact(MailingListCode, Cont."No.");
-                            end;
-                        until JobCont.Next = 0;
-                    end;
+                        until JobCont.Next() = 0;
                 end;
             end;
 
             trigger OnPostDataItem()
             begin
                 TempMailingList.SetRange("Contact No.");
-                PAGE.RunModal(50118, TempMailingList);
+                Page.RunModal(Page::"Add Contacts to Mailing Group", TempMailingList);
             end;
 
             trigger OnPreDataItem()
             begin
                 if MailingListCode = '' then
-                    CurrReport.Break;
+                    CurrReport.Break();
             end;
         }
     }
 
     requestpage
     {
-
         layout
         {
-            area(content)
+            area(Content)
             {
                 field(Purchase; bCheckPurchCont)
                 {
+                    ApplicationArea = All;
                     Caption = 'Purchase';
                 }
                 field(Sales; bCheckSalesCont)
                 {
+                    ApplicationArea = All;
                     Caption = 'Sales';
                 }
                 field("Job Contacts"; bCheckJobCont)
                 {
+                    ApplicationArea = All;
                     Caption = 'Job Contacts';
                 }
             }
-        }
-
-        actions
-        {
         }
     }
 
@@ -124,16 +116,15 @@ report 50112 "Add Contacts to Mailing Group"
     end;
 
     var
-        MailingListCode: Code[20];
-        TempMailingList: Record "Contact Mailing Group" temporary;
         MailingList: Record "Contact Mailing Group";
-        Cont: Record Contact;
-        PurchInv: Record "Purch. Inv. Header";
+        TempMailingList: Record "Contact Mailing Group" temporary;
         JobCont: Record "KVSPSAJob Contact";
-        tDateFilter: Text[30];
+        PurchInv: Record "Purch. Inv. Header";
+        bCheckJobCont: Boolean;
         bCheckPurchCont: Boolean;
         bCheckSalesCont: Boolean;
-        bCheckJobCont: Boolean;
+        MailingListCode: Code[20];
+        tDateFilter: Text[30];
 
     internal procedure SetMailingList(pCode: Code[20])
     begin
@@ -152,16 +143,16 @@ report 50112 "Add Contacts to Mailing Group"
         if lCont."Exclude from Segment" then
             exit(true);
 
-        TempMailingList.Reset;
+        TempMailingList.Reset();
         TempMailingList.SetRange("Mailing Group Code", ListCode);
         TempMailingList.SetRange("Contact No.", ContNo);
-        if TempMailingList.FindFirst then
+        if TempMailingList.FindFirst() then
             exit(true);
 
-        MailingList.Reset;
+        MailingList.Reset();
         MailingList.SetRange("Mailing Group Code", ListCode);
         MailingList.SetRange("Contact No.", ContNo);
-        if MailingList.FindFirst then
+        if MailingList.FindFirst() then
             exit(true);
 
         exit(false);
@@ -169,10 +160,9 @@ report 50112 "Add Contacts to Mailing Group"
 
     local procedure InsertContact(ListCode: Code[20]; ContNo: Code[20])
     begin
-        TempMailingList.Init;
+        TempMailingList.Init();
         TempMailingList."Mailing Group Code" := ListCode;
         TempMailingList.Validate("Contact No.", ContNo);
-        TempMailingList.Insert;
+        TempMailingList.Insert();
     end;
 }
-

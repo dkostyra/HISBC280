@@ -8,6 +8,7 @@ table 50206 "HISSAP Absence Export Buffer"
     // 000 2021-11-11  stw     0132         Created
 
     Caption = 'SAP Absence Export Buffer';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -55,9 +56,4 @@ table 50206 "HISSAP Absence Export Buffer"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

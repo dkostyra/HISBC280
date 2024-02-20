@@ -1,6 +1,7 @@
 table 50008 "HISJob auto. Dimension Mapping"
 {
     Caption = 'Job automatic Dimension Mapping';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -14,43 +15,35 @@ table 50008 "HISJob auto. Dimension Mapping"
             var
                 GLSetupLoc: Record "General Ledger Setup";
             begin
-                if "Dimension Code" = '' then begin
-                    "Shortcut Dimension" := 0;
-                end else begin
-                    GLSetupLoc.Get;
+                if "Dimension Code" = '' then
+                    "Shortcut Dimension" := 0
+                else begin
+                    GLSetupLoc.Get();
                     case true of
                         "Dimension Code" = GLSetupLoc."Shortcut Dimension 1 Code":
-                            begin
-                                "Shortcut Dimension" := 1;
-                            end;
+
+                            "Shortcut Dimension" := 1;
                         "Dimension Code" = GLSetupLoc."Shortcut Dimension 2 Code":
-                            begin
-                                "Shortcut Dimension" := 2;
-                            end;
+
+                            "Shortcut Dimension" := 2;
                         "Dimension Code" = GLSetupLoc."Shortcut Dimension 3 Code":
-                            begin
-                                "Shortcut Dimension" := 3;
-                            end;
+
+                            "Shortcut Dimension" := 3;
                         "Dimension Code" = GLSetupLoc."Shortcut Dimension 4 Code":
-                            begin
-                                "Shortcut Dimension" := 4;
-                            end;
+
+                            "Shortcut Dimension" := 4;
                         "Dimension Code" = GLSetupLoc."Shortcut Dimension 5 Code":
-                            begin
-                                "Shortcut Dimension" := 5;
-                            end;
+
+                            "Shortcut Dimension" := 5;
                         "Dimension Code" = GLSetupLoc."Shortcut Dimension 6 Code":
-                            begin
-                                "Shortcut Dimension" := 6;
-                            end;
+
+                            "Shortcut Dimension" := 6;
                         "Dimension Code" = GLSetupLoc."Shortcut Dimension 7 Code":
-                            begin
-                                "Shortcut Dimension" := 7;
-                            end;
+
+                            "Shortcut Dimension" := 7;
                         "Dimension Code" = GLSetupLoc."Shortcut Dimension 8 Code":
-                            begin
-                                "Shortcut Dimension" := 8;
-                            end;
+
+                            "Shortcut Dimension" := 8;
                         else begin
                             "Shortcut Dimension" := 0;
                             Error(C_DimCodeNotValidErr, "Dimension Code", GLSetupLoc.TableCaption);
@@ -69,27 +62,27 @@ table 50008 "HISJob auto. Dimension Mapping"
         }
         field(3; "Field Name Job"; Text[80])
         {
-            CalcFormula = Lookup(Field."Field Caption" WHERE(TableNo = CONST(167),
-                                                              "No." = FIELD("Field No. Job")));
+            CalcFormula = lookup(Field."Field Caption" where(TableNo = const(167),
+                                                              "No." = field("Field No. Job")));
             Caption = 'Field Name Job';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = Field."Field Caption" WHERE(TableNo = CONST(167),
-                                                         "No." = FIELD("Field No. Job"));
+            TableRelation = Field."Field Caption" where(TableNo = const(167),
+                                                         "No." = field("Field No. Job"));
         }
         field(4; "Field No. Job"; Integer)
         {
             Caption = 'Field No. Job';
-            TableRelation = Field."No." WHERE(TableNo = CONST(167));
+            TableRelation = Field."No." where(TableNo = const(167));
 
             trigger OnLookup()
             begin
-                LookUpFieldNo;
+                LookUpFieldNo();
             end;
 
             trigger OnValidate()
             begin
-                CheckImplementedFields;
+                CheckImplementedFields();
             end;
         }
     }
@@ -102,25 +95,20 @@ table 50008 "HISJob auto. Dimension Mapping"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     var
+        AllowedFieldsArr: array[100] of Integer;
         C_DimCodeNotValidErr: Label 'The specified dimension code %1 must be defined as shortcut dimension in %2.';
         C_NotImplementedErr: Label 'The specified field" %1" is not implemented in this customization.';
-        AllowedFieldsArr: array[100] of Integer;
 
     local procedure CheckImplementedFields()
     var
         CounterLoc: Integer;
     begin
-        GetFieldNoFilter;
+        GetFieldNoFilter();
         CounterLoc := 1;
         while AllowedFieldsArr[CounterLoc] <> 0 do begin
-            if AllowedFieldsArr[CounterLoc] = "Field No. Job" then begin
+            if AllowedFieldsArr[CounterLoc] = "Field No. Job" then
                 exit;
-            end;
             CounterLoc := CounterLoc + 1;
         end;
         CalcFields("Field Name Job");
@@ -135,12 +123,12 @@ table 50008 "HISJob auto. Dimension Mapping"
 
     begin
         FieldLoc.FilterGroup := 2;
-        FieldLoc.SetRange(TableNo, DATABASE::Job);
-        FieldLoc.SetFilter("No.", GetFieldNoFilter);
+        FieldLoc.SetRange(TableNo, Database::Job);
+        FieldLoc.SetFilter("No.", GetFieldNoFilter());
         FieldLoc.FilterGroup := 0;
         TableFieldListLoc.SetTableView(FieldLoc);
         TableFieldListLoc.LookupMode(true);
-        if TableFieldListLoc.RunModal = ACTION::LookupOK then begin
+        if TableFieldListLoc.RunModal() = Action::LookupOK then begin
             TableFieldListLoc.GetRecord(FieldLoc);
             "Field No. Job" := FieldLoc."No."
         end;
@@ -164,4 +152,3 @@ table 50008 "HISJob auto. Dimension Mapping"
         exit(FilterStrLoc);
     end;
 }
-

@@ -1,126 +1,127 @@
 table 50046 "HISK-NAV Import PSP"
 {
-
+    Caption = 'HISK-NAV Import PSP';
+    DataClassification = CustomerContent;
     fields
     {
         field(1; Index; Integer)
         {
             AutoIncrement = false;
-            DataClassification = ToBeClassified;
+            Caption = 'Index';
         }
         field(2; Organisationseinheit; Code[10])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Organisationseinheit';
         }
         field(3; Projektnummer; Code[20])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Projektnummer';
         }
         field(4; Nachtragsnummer; Integer)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Nachtragsnummer';
         }
         field(5; Kostenstelle; Code[20])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Kostenstelle';
         }
         field(6; Startdatum; Date)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Startdatum';
         }
         field(7; Enddatum; Date)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Enddatum';
         }
         field(8; "GK-Zuschlag Stunden"; Decimal)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'GK-Zuschlag Stunden';
         }
         field(9; "GK-Zuschlag Material"; Decimal)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'GK-Zuschlag Material';
         }
         field(10; "LV-Nr."; Code[10])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'LV-Nr.';
         }
         field(11; Arbeitspaketcode; Code[20])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Arbeitspaketcode';
         }
         field(12; Budgetzeile; Code[20])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Budgetzeile';
         }
         field(13; "Std_Nr."; Integer)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Std_Nr.';
         }
         field(14; Beschreibung; Text[100])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Beschreibung';
         }
         field(15; Menge; Decimal)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Menge';
         }
         field(16; Einstandspreis; Decimal)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Einstandspreis';
         }
         field(17; Einstandsbetrag; Decimal)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Einstandsbetrag';
         }
         field(18; Verkaufspreis; Decimal)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Verkaufspreis';
         }
         field(19; Zuschlagsfaktor; Decimal)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Zuschlagsfaktor';
         }
         field(20; "Verkaufsbetrag calc"; Decimal)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Verkaufsbetrag calc';
         }
         field(21; "Verkaufsbetrag adjust"; Decimal)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Verkaufsbetrag adjust';
         }
         field(22; Budgetart; Option)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Budgetart';
             OptionCaption = 'Resource,Item,Account (G/L),Group (Resource)';
             OptionMembers = Resource,Item,"Account (G/L)","Group (Resource)";
         }
         field(100; "Sorting"; Code[10])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Sorting';
         }
         field(101; "Hierarchy1 Description"; Text[50])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Hierarchy1 Description';
         }
         field(102; "Hierarchy2 Description"; Text[50])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Hierarchy2 Description';
         }
         field(103; "Parent Sorting"; Code[10])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Parent Sorting';
         }
         field(104; DecSort; Decimal)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'DecSort';
         }
         field(105; IntSortH1; Integer)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'IntSortH1';
         }
         field(106; IntSortH2; Integer)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'IntSortH2';
         }
     }
 
@@ -137,9 +138,4 @@ table 50046 "HISK-NAV Import PSP"
         {
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

@@ -4,8 +4,9 @@ table 50012 HISEquipment
 
     Caption = 'Equipment';
     DataCaptionFields = "Equipment No.", Type, "No.", Description;
-    DrillDownPageID = "HISEquipment List";
-    LookupPageID = "HISEquipment List";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISEquipment List";
+    LookupPageId = "HISEquipment List";
 
     fields
     {
@@ -15,7 +16,7 @@ table 50012 HISEquipment
             Caption = 'ID';
         }
         //field(2; Type; Option)
-        field(2; Type; enum HISEquipmentTypes)
+        field(2; Type; Enum HISEquipmentTypes)
         {
             Caption = 'Type';
             // OptionCaption = ' ,Equipment,Resource,Dimension,Document,License,Occupational safety';
@@ -28,28 +29,28 @@ table 50012 HISEquipment
 
                 if Type = Type::Document then begin
                     "Internal Test" := true;
-                    Responsible := GetResourceFromUser;
+                    Responsible := GetResourceFromUser();
                 end;
             end;
         }
         field(3; "No."; Code[20])
         {
             Caption = 'No.';
-            TableRelation = IF (Type = CONST(Equipment)) "Fixed Asset"."No."
-            ELSE
-            IF (Type = CONST(Resource)) Resource."No."
-            ELSE
-            IF (Type = CONST(Dimension)) "Dimension Value".Code WHERE("Dimension Code" = FIELD("Dimension Code"))
-            ELSE
-            IF (Type = CONST("Occupational safety")) Resource."No.";
+            TableRelation = if (Type = const(Equipment)) "Fixed Asset"."No."
+            else
+            if (Type = const(Resource)) Resource."No."
+            else
+            if (Type = const(Dimension)) "Dimension Value".Code where("Dimension Code" = field("Dimension Code"))
+            else
+            if (Type = const("Occupational Safety")) Resource."No.";
 
             trigger OnValidate()
             var
-                rFixAsset: Record "Fixed Asset";
-                rResource: Record Resource;
-                rDimMap: Record "HISDimension Mapping";
                 rDimVal: Record "Dimension Value";
+                rFixAsset: Record "Fixed Asset";
+                rDimMap: Record "HISDimension Mapping";
                 rEquip: Record HISEquipment;
+                rResource: Record Resource;
             begin
                 if xRec."No." <> '' then
                     if not Confirm(txtChangeNo, false, "Equipment No.", xRec."No.") then
@@ -59,11 +60,11 @@ table 50012 HISEquipment
                     rEquip.SetRange("Dimension Code", "Dimension Code");
                     rEquip.SetRange("No.", "No.");
                     rEquip.SetFilter("Equipment No.", '<>%1', "Equipment No.");
-                    if rEquip.FindFirst then
+                    if rEquip.FindFirst() then
                         Error(txtAlreadyExists, Type, "Dimension Code", "No.");
                 end;
 
-                if Type in [Type::Equipment, Type::License] then begin
+                if Type in [Type::Equipment, Type::License] then
                     if rFixAsset.Get("No.") then begin
                         if (Description <> '') and (rFixAsset.Description <> '') then begin
                             if Confirm(txtOverwriteDescr, false, Description, rFixAsset.Description) then
@@ -76,16 +77,14 @@ table 50012 HISEquipment
                         if "Serial No." = '' then
                             "Serial No." := rFixAsset."Serial No.";
                     end;
-                end;
 
-                if Type in [Type::Resource, Type::"Occupational safety"] then begin
+                if Type in [Type::Resource, Type::"Occupational Safety"] then
                     if rResource.Get("No.") then begin
                         //rResource.CALCFIELDS("Agiles Substitute No.");
                         rResource.TestField(Blocked, false);
                         Description := rResource.Name;
                         Responsible := rResource."HISAgiles Substitute No.";
                     end;
-                end;
 
                 if Type = Type::Dimension then begin
                     rDimVal.Get("Dimension Code", "No.");
@@ -123,7 +122,6 @@ table 50012 HISEquipment
         field(6; "Equipment No."; Code[20])
         {
             Caption = 'Equipment No.';
-            DataClassification = CustomerContent;
         }
         field(10; "Vendor No."; Code[20])
         {
@@ -132,7 +130,7 @@ table 50012 HISEquipment
         }
         field(11; "Vendor Name"; Text[100])
         {
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
@@ -176,9 +174,9 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                rResource: Record Resource;
                 DimMap: Record "HISDimension Mapping";
                 Job: Record Job;
+                rResource: Record Resource;
                 JobList: Page "Job List";
             begin
                 if rResource.Get(Responsible) then
@@ -190,9 +188,9 @@ table 50012 HISEquipment
                     Status := Status::"loaned out";
                     "Block Reason" := 0;
                     "Location Code" := '';
-                    Modify;
-                    CreateNewHandOverEntry;
-                    Commit;
+                    Modify();
+                    CreateNewHandOverEntry();
+                    Commit();
                     if Type = Type::Dimension then begin
                         TestField("Dimension Code");
                         TestField("No.");
@@ -203,12 +201,12 @@ table 50012 HISEquipment
                                 Job.SetRange("Global Dimension 1 Code", rResource."Global Dimension 1 Code");
                                 JobList.LookupMode(true);
                                 JobList.SetTableView(Job);
-                                if JobList.RunModal = ACTION::LookupOK then begin
+                                if JobList.RunModal() = Action::LookupOK then begin
                                     JobList.GetRecord(Job);
                                     DimMap.Validate("Job No.", Job."No.");
                                 end;
                             end;
-                            DimMap.Modify;
+                            DimMap.Modify();
                         end;
                     end;
                 end;
@@ -237,11 +235,11 @@ table 50012 HISEquipment
             begin
                 if "Responsible from" <> 0D then begin
                     rEqEntry.SetRange("Equipment No.", "Equipment No.");
-                    rEqEntry.SetRange("Entry Type", rEqEntry."Entry Type"::handover);
+                    rEqEntry.SetRange("Entry Type", rEqEntry."Entry Type"::Handover);
                     rEqEntry.SetRange("Handover to Resource No.", Responsible);
-                    if rEqEntry.FindLast then begin
+                    if rEqEntry.FindLast() then begin
                         rEqEntry.Date := "Responsible from";
-                        rEqEntry.Modify;
+                        rEqEntry.Modify();
                     end;
                 end;
             end;
@@ -257,12 +255,12 @@ table 50012 HISEquipment
         field(26; "Assigned to Vehicle"; Code[20])
         {
             Caption = 'Assigned to Vehicle';
-            TableRelation = "Dimension Value".Code WHERE("Dimension Code" = CONST('KFZ'));
+            TableRelation = "Dimension Value".Code where("Dimension Code" = const('KFZ'));
         }
         field(27; "Order No."; Code[20])
         {
             Caption = 'Order No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -285,8 +283,8 @@ table 50012 HISEquipment
         field(28; "Order Line No."; Integer)
         {
             Caption = 'Order Line No.';
-            TableRelation = "Purchase Line"."Line No." WHERE("Document Type" = CONST(Order),
-                                                              "Document No." = FIELD("Order No."));
+            TableRelation = "Purchase Line"."Line No." where("Document Type" = const(Order),
+                                                              "Document No." = field("Order No."));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -302,12 +300,12 @@ table 50012 HISEquipment
                         Description := irOrderLine.Description;
                     if Model = '' then
                         Model := CopyStr(irOrderLine."Description 2", 1, 30);
-                end else begin
+                end else
                     if ("Order No." <> '') and ("Order Line No." <> 0) then begin
                         irArchOrderLine.SetRange("Document Type", irArchOrderLine."Document Type"::Order);
                         irArchOrderLine.SetRange("No.", "Order No.");
                         irArchOrderLine.SetRange("Line No.", "Order Line No.");
-                        if irArchOrderLine.FindLast then begin
+                        if irArchOrderLine.FindLast() then begin
                             "Purchase Price" := irArchOrderLine."Unit Cost (LCY)";
                             if Description = '' then
                                 Description := irArchOrderLine.Description;
@@ -315,8 +313,6 @@ table 50012 HISEquipment
                                 Model := CopyStr(irArchOrderLine."Description 2", 1, 30);
                         end;
                     end;
-                end;
-
             end;
         }
         field(30; "Acquisition date"; Date)
@@ -325,47 +321,47 @@ table 50012 HISEquipment
         }
         field(31; "Test Overdue"; Boolean)
         {
-            CalcFormula = Exist("HISEquipment Check Entry" WHERE(Date = FIELD(FILTER("Date Filter")),
-                                                               "Equipment No." = FIELD("Equipment No."),
-                                                               Open = CONST(true)));
+            CalcFormula = exist("HISEquipment Check Entry" where(Date = field(filter("Date Filter")),
+                                                               "Equipment No." = field("Equipment No."),
+                                                               Open = const(true)));
             Caption = 'Test overdue';
             Editable = false;
             FieldClass = FlowField;
         }
         field(32; "Latest Test Date"; Date)
         {
-            CalcFormula = Max("HISEquipment Check Entry".Date WHERE("Equipment No." = FIELD("Equipment No."),
-                                                                  "Entry Type" = CONST(test),
-                                                                  Open = CONST(false)));
+            CalcFormula = max("HISEquipment Check Entry".Date where("Equipment No." = field("Equipment No."),
+                                                                  "Entry Type" = const(Test),
+                                                                  Open = const(false)));
             Caption = 'Latest Test Date';
             Editable = false;
             FieldClass = FlowField;
         }
         field(33; "Next Test Date"; Date)
         {
-            CalcFormula = Min("HISEquipment Check Entry".Date WHERE("Equipment No." = FIELD("Equipment No."),
-                                                                  "Entry Type" = CONST(test),
-                                                                  Open = CONST(true)));
+            CalcFormula = min("HISEquipment Check Entry".Date where("Equipment No." = field("Equipment No."),
+                                                                  "Entry Type" = const(Test),
+                                                                  Open = const(true)));
             Caption = 'Next Test Date';
             Editable = false;
             FieldClass = FlowField;
         }
         field(34; "Next Test Type"; Code[10])
         {
-            CalcFormula = Min("HISEquipment Check Entry"."Test Type" WHERE("Equipment No." = FIELD("Equipment No."),
-                                                                         "Entry Type" = CONST(test),
-                                                                         Open = CONST(true)));
+            CalcFormula = min("HISEquipment Check Entry"."Test Type" where("Equipment No." = field("Equipment No."),
+                                                                         "Entry Type" = const(Test),
+                                                                         Open = const(true)));
             Caption = 'Next Test Type';
             Editable = false;
             FieldClass = FlowField;
         }
         //field(35; "Latest Test Result"; Option)
-        field(35; "Latest Test Result"; enum HISEquipmentTestResults)
+        field(35; "Latest Test Result"; Enum HISEquipmentTestResults)
         {
-            CalcFormula = Lookup("HISEquipment Check Entry"."Test Result" WHERE("Equipment No." = FIELD("Equipment No."),
-                                                                              "Entry Type" = CONST(test),
-                                                                              Open = CONST(false),
-                                                                              Date = FIELD("Latest Test Date")));
+            CalcFormula = lookup("HISEquipment Check Entry"."Test Result" where("Equipment No." = field("Equipment No."),
+                                                                              "Entry Type" = const(Test),
+                                                                              Open = const(false),
+                                                                              Date = field("Latest Test Date")));
             Caption = 'Latest Test Result';
             Editable = false;
             FieldClass = FlowField;
@@ -401,7 +397,7 @@ table 50012 HISEquipment
         field(39; "Posted Purch. Invoice Line No."; Integer)
         {
             Caption = 'Posted Purch. Invoice Line No.';
-            TableRelation = "Purch. Inv. Line"."Line No." WHERE("Document No." = FIELD("Posted Purchase Invoice No."));
+            TableRelation = "Purch. Inv. Line"."Line No." where("Document No." = field("Posted Purchase Invoice No."));
 
             trigger OnValidate()
             var
@@ -422,13 +418,12 @@ table 50012 HISEquipment
                     END;
                     */
                 end;
-
             end;
         }
-        field(40; Picture; BLOB)
+        field(40; Picture; Blob)
         {
             Caption = 'Picture';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
         field(41; "Date Filter"; Date)
         {
@@ -437,6 +432,7 @@ table 50012 HISEquipment
         }
         field(42; "Path to Picture"; Text[250])
         {
+            Caption = 'Path to Picture';
         }
         field(50; "Category Code"; Code[20])
         {
@@ -445,8 +441,9 @@ table 50012 HISEquipment
         }
         field(51; "Category Description"; Text[50])
         {
-            CalcFormula = Lookup("HISEquipment Category".Description WHERE(Code = FIELD("Category Code")));
+            CalcFormula = lookup("HISEquipment Category".Description where(Code = field("Category Code")));
             Caption = 'Caregory Description';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(60; "Internal Test"; Boolean)
@@ -456,9 +453,9 @@ table 50012 HISEquipment
         field(61; "Test Responsibility"; Code[20])
         {
             Caption = 'Test Responsibility';
-            TableRelation = IF ("Internal Test" = CONST(false)) Vendor."No."
-            ELSE
-            IF ("Internal Test" = CONST(true)) Resource."No.";
+            TableRelation = if ("Internal Test" = const(false)) Vendor."No."
+            else
+            if ("Internal Test" = const(true)) Resource."No.";
         }
         field(65; "Item No."; Code[20])
         {
@@ -467,8 +464,9 @@ table 50012 HISEquipment
         }
         field(70; "Cost Center Code"; Code[20])
         {
-            CalcFormula = Lookup(Resource."Global Dimension 1 Code" WHERE("No." = FIELD(Responsible)));
+            CalcFormula = lookup(Resource."Global Dimension 1 Code" where("No." = field(Responsible)));
             Caption = 'Cost Center Code';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(80; "Location Code"; Code[10])
@@ -479,9 +477,7 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                rEqEntry: Record "HISEquipment Check Entry";
                 rLoc: Record Location;
-                rResource: Record Resource;
             begin
                 if rLoc.Get("Location Code") then begin
                     Responsible := rLoc."HISWhse. Clerk No.";
@@ -489,7 +485,7 @@ table 50012 HISEquipment
                     "Responsible Name" := rLoc."HISWhse. Clerk Name";
                     "Responsible from" := Today;
                     "Responsible to" := 0D;
-                    CreateNewHandOverEntry;
+                    CreateNewHandOverEntry();
                 end;
             end;
         }
@@ -507,7 +503,6 @@ table 50012 HISEquipment
         field(91; "Belongs to Equipment No."; Code[20])
         {
             Caption = 'Belongs to Equipment No.';
-            DataClassification = CustomerContent;
             TableRelation = HISEquipment."Equipment No.";
         }
         field(92; "Guarantee Range"; DateFormula)
@@ -526,27 +521,23 @@ table 50012 HISEquipment
         field(94; "Auto Resource Insert"; Boolean)
         {
             Caption = 'Auto Resource Insert';
-            DataClassification = CustomerContent;
         }
         field(100; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            DataClassification = CustomerContent;
             TableRelation = "No. Series";
         }
         //field(110; Status; Option)
-        field(110; Status; enum HISEquipmentStatus)
+        field(110; Status; Enum HISEquipmentStatus)
         {
             Caption = 'Status';
-            DataClassification = ToBeClassified;
             // OptionCaption = 'ready,loaned out,under repair,blocked';
             // OptionMembers = ready,"loaned out","under repair",blocked;
         }
         //field(111; "Block Reason"; Option)
-        field(111; "Block Reason"; enum HISEquipmentBlockReasons)
+        field(111; "Block Reason"; Enum HISEquipmentBlockReasons)
         {
             Caption = 'Block Reason';
-            DataClassification = ToBeClassified;
             // OptionCaption = ' ,disposed,Loss,back to owner,sold,spare parts dispenser';
             // OptionMembers = " ",disposed,Loss,"back to owner",sold,"spare parts dispenser";
 
@@ -574,13 +565,12 @@ table 50012 HISEquipment
         field(5704; "Product Group Code"; Code[20])
         {
             Caption = 'Product Group Code';
-            TableRelation = IF ("Item Category Code" = FILTER(<> '')) "Item Category".Code WHERE("Parent Category" = FIELD("Item Category Code"))
-            ELSE
-            IF ("Item Category Code" = CONST('')) "Item Category".Code WHERE("Parent Category" = FILTER(<> ''));
+            TableRelation = if ("Item Category Code" = filter(<> '')) "Item Category".Code where("Parent Category" = field("Item Category Code"))
+            else
+            if ("Item Category Code" = const('')) "Item Category".Code where("Parent Category" = filter(<> ''));
 
             trigger OnValidate()
             var
-                MyNo2: Text;
                 ItemCat: Record "Item Category";
             begin
                 if ItemCat.Get("Product Group Code") then
@@ -590,14 +580,14 @@ table 50012 HISEquipment
         }
         field(5706; "Item Category Description"; Text[100])
         {
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5708; "Product Group Description"; Text[100])
         {
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Product Group Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Product Group Code")));
             Caption = 'Product Group Description';
             Editable = false;
             FieldClass = FlowField;
@@ -606,7 +596,7 @@ table 50012 HISEquipment
         {
             Caption = 'Archived in ECM';
         }
-        field(50001; RecID; RecordID)
+        field(50001; RecID; RecordId)
         {
             Caption = 'RecID';
             Description = 'TKFW6.0.3';
@@ -648,19 +638,19 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                rTestType: Record "HISEquipment Test Type";
                 rEqEntry: Record "HISEquipment Check Entry";
+                rTestType: Record "HISEquipment Test Type";
             begin
-                if "Trigger Test Type" <> '' then begin
+                if "Trigger Test Type" <> '' then
                     if "Trigger Date" <> 0D then begin
                         rTestType.Get("Trigger Test Type");
                         rEqEntry.SetRange("Equipment No.", "Equipment No.");
                         rEqEntry.SetRange("Test Type", rTestType.Code);
-                        if rEqEntry.FindFirst then
+                        if rEqEntry.FindFirst() then
                             exit;
-                        rEqEntry.Init;
+                        rEqEntry.Init();
                         rEqEntry."Equipment No." := "Equipment No.";
-                        rEqEntry."Entry Type" := rEqEntry."Entry Type"::test;
+                        rEqEntry."Entry Type" := rEqEntry."Entry Type"::Test;
                         rEqEntry."Entry Date" := Today;
                         rEqEntry.Date := "Trigger Date";
                         rEqEntry."Test Type" := "Trigger Test Type";
@@ -669,10 +659,9 @@ table 50012 HISEquipment
                         rEqEntry.Insert(true);
                         if (rTestType."Test Mandatory") and ("Test Mandatory" = false) then begin
                             "Test Mandatory" := true;
-                            Modify;
+                            Modify();
                         end;
                     end;
-                end;
             end;
         }
         field(50011; "Trigger Date"; Date)
@@ -688,7 +677,7 @@ table 50012 HISEquipment
         // }
         field(50021; "Resource blocked"; Boolean)
         {
-            CalcFormula = Lookup(Resource.Blocked WHERE("No." = FIELD("No.")));
+            CalcFormula = lookup(Resource.Blocked where("No." = field("No.")));
             Caption = 'Resource blocked';
             Editable = false;
             FieldClass = FlowField;
@@ -705,14 +694,14 @@ table 50012 HISEquipment
         }
         field(50024; "Resource Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("No.")));
+            CalcFormula = lookup(Resource.Name where("No." = field("No.")));
             Caption = 'Resource Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50030; "Agiles Substitute No."; Code[50])
         {
-            CalcFormula = Lookup(Resource."HISAgiles Substitute No." WHERE("No." = FIELD(Responsible)));
+            CalcFormula = lookup(Resource."HISAgiles Substitute No." where("No." = field(Responsible)));
             Caption = 'Agiles Substitute No.';
             Editable = false;
             FieldClass = FlowField;
@@ -727,22 +716,18 @@ table 50012 HISEquipment
         field(50050; "Contract No."; Text[30])
         {
             Caption = 'Contract No.';
-            DataClassification = ToBeClassified;
         }
         field(50051; "Contract monthly rate"; Decimal)
         {
             Caption = 'Contract monthly rate';
-            DataClassification = ToBeClassified;
         }
         field(50052; "Contract Begin Date"; Date)
         {
             Caption = 'Contract Begin Date';
-            DataClassification = ToBeClassified;
         }
         field(50053; "Contract Ending Date"; Date)
         {
             Caption = 'Contract Ending Date';
-            DataClassification = ToBeClassified;
 
             trigger OnValidate()
             begin
@@ -753,28 +738,23 @@ table 50012 HISEquipment
         field(50054; "Contractual Performance"; Decimal)
         {
             Caption = 'Contractual Performance p.a.';
-            DataClassification = ToBeClassified;
         }
         field(50055; "Contractual Performance UoM"; Code[20])
         {
             Caption = 'Contractual Performance UoM';
-            DataClassification = ToBeClassified;
             TableRelation = "Unit of Measure".Code;
         }
         field(50056; "Contract total running Time"; Decimal)
         {
             Caption = 'Contract total running Time (month)';
-            DataClassification = ToBeClassified;
         }
         field(50057; "Contract running Time"; Decimal)
         {
             Caption = 'Contract running Time';
-            DataClassification = ToBeClassified;
         }
         field(50058; "Contract Latest Termination"; DateFormula)
         {
             Caption = 'Contract Latest Termination';
-            DataClassification = ToBeClassified;
 
             trigger OnValidate()
             begin
@@ -785,43 +765,35 @@ table 50012 HISEquipment
         field(50059; "Contract Gross List Price"; Decimal)
         {
             Caption = 'Contract Gross List Price';
-            DataClassification = ToBeClassified;
         }
         field(50060; "Contract Comment"; Text[250])
         {
             Caption = 'Contract Comment';
-            DataClassification = ToBeClassified;
         }
         field(50061; "Contract First Registr. Date"; Date)
         {
             Caption = 'Contract First Registr. Date';
-            DataClassification = ToBeClassified;
         }
         field(50062; "Contract Successor necessary"; Boolean)
         {
             Caption = 'Contract Successor necessary';
-            DataClassification = ToBeClassified;
         }
         field(50063; "Order Successor to"; Date)
         {
             Caption = 'Order Successor to';
-            DataClassification = ToBeClassified;
         }
         field(50064; "Succsessor ordered"; Boolean)
         {
             Caption = 'Succsessor ordered';
-            DataClassification = ToBeClassified;
         }
         field(50065; "Successor Equipment No."; Code[20])
         {
             Caption = 'Successor Equipment No.';
-            DataClassification = ToBeClassified;
             TableRelation = HISEquipment."Equipment No.";
         }
         field(50066; "Contract Latest Term. Date"; Date)
         {
             Caption = 'Contract Latest Term. Date';
-            DataClassification = ToBeClassified;
         }
     }
 
@@ -836,14 +808,7 @@ table 50012 HISEquipment
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnDelete()
-    var
-        rEqEntry: Record "HISEquipment Check Entry";
-        rSpare: Record "HISEquipment Spare Part";
     begin
         // RecordLinkLib.DeleteRecordLinks(RecID);
         // rEqEntry.SetRange("Equipment No.", "Equipment No.");
@@ -857,47 +822,47 @@ table 50012 HISEquipment
         GLSetup: Record "General Ledger Setup";
     begin
         if "Equipment No." = '' then begin
-            GLSetup.Get;
+            GLSetup.Get();
             GLSetup.TestField("HISEquipment Nos.");
             NoSeriesMgt.InitSeries(GLSetup."HISEquipment Nos.", xRec."No. Series", 0D, "Equipment No.", "No. Series");
         end;
-        SetRecordID;
+        SetRecordID();
         "Insert Date" := CurrentDateTime;
         "Insert UserID" := UserId;
     end;
 
     trigger OnModify()
     begin
-        SetRecordID;
+        SetRecordID();
         "Last Modified" := CurrentDateTime;
         "Last Modified UserID" := UserId;
     end;
 
     var
-        txtAlreadyExists: Label '%1 %2 %3 already exists!';
+        NoSeriesMgt: Codeunit NoSeriesManagement;
+        fQtyInput: Page "HISQuantity Enter";
+        EmptyDF: DateFormula;
+        ConfNoOfNew: Label 'Do you want to create %1 Equipment Records?';
+        DimensionExistsErr: Label 'Dimension %1 already exists.';
         EntryExistsErr: Label '%1 %2 %3 cannot be changed because of existing entries!';
-        txtOverwriteDescr: Label 'Do you want to overwrite Description %1 with %2?';
-        txtChangeNo: Label 'Equipment %1 is already assigned to %2. Doc you really want to change the assignment?';
-        txtBreak: Label 'Processing has been interrupted.';
         //RecordLinkLib: Codeunit "Record Link Lib";
         FixAssetExistsErr: Label 'Fixed Asset %1 already exists.';
-        ResourceExistsErr: Label 'Resource %1 already exists.';
-        DimensionExistsErr: Label 'Dimension %1 already exists.';
-        ConfNoOfNew: Label 'Do you want to create %1 Equipment Records?';
         //ProductGrp: Record "Product Group";
         MainEqNoErr: Label 'It is not possible to assign Equipment No. %1 as Main Equipment.';
-        fQtyInput: Page "HISQuantity Enter";
+        ResourceExistsErr: Label 'Resource %1 already exists.';
+        txtAlreadyExists: Label '%1 %2 %3 already exists!';
+        txtBreak: Label 'Processing has been interrupted.';
+        txtChangeNo: Label 'Equipment %1 is already assigned to %2. Doc you really want to change the assignment?';
         txtInsertFromPurchorder: Label 'Please enter the Quantity of new Equipment Cards';
-        NoSeriesMgt: Codeunit NoSeriesManagement;
-        EmptyDF: DateFormula;
+        txtOverwriteDescr: Label 'Do you want to overwrite Description %1 with %2?';
 
     local procedure CreateNewHandOverEntry()
     var
         rEQEntry: Record "HISEquipment Check Entry";
     begin
-        rEQEntry.Init;
+        rEQEntry.Init();
         rEQEntry."Equipment No." := "Equipment No.";
-        rEQEntry."Entry Type" := rEQEntry."Entry Type"::handover;
+        rEQEntry."Entry Type" := rEQEntry."Entry Type"::Handover;
         rEQEntry."Entry Date" := Today;
         rEQEntry.Date := Today;
         rEQEntry."Handover to Resource No." := Responsible;
@@ -907,7 +872,7 @@ table 50012 HISEquipment
 
     procedure SetDateFilter()
     begin
-        SetRange("Date Filter", 0D, WorkDate - 1);
+        SetRange("Date Filter", 0D, WorkDate() - 1);
     end;
 
     local procedure TestExistingEntries()
@@ -915,7 +880,7 @@ table 50012 HISEquipment
         rEQEntry: Record "HISEquipment Check Entry";
     begin
         rEQEntry.SetRange("Equipment No.", "Equipment No.");
-        if rEQEntry.FindFirst then
+        if rEQEntry.FindFirst() then
             Error(EntryExistsErr, xRec.Type, xRec."Dimension Code", xRec."No.");
     end;
 
@@ -935,10 +900,10 @@ table 50012 HISEquipment
     begin
         rEq.SetRange(Type, rEq.Type::Resource);
         rEq.SetRange("No.", pResource."No.");
-        if rEq.FindFirst then
+        if rEq.FindFirst() then
             Error(ResourceExistsErr, pResource."No.");
-        rEq.Reset;
-        rEq.Init;
+        rEq.Reset();
+        rEq.Init();
         rEq.Type := rEq.Type::Resource;
         rEq."No." := pResource."No.";
         rEq.Description := pResource.Name;
@@ -946,24 +911,24 @@ table 50012 HISEquipment
         rEq.Status := rEq.Status::ready;
         rEq."Block Reason" := rEq."Block Reason"::Empty;
         rEq.Insert(true);
-        Commit;
+        Commit();
         fEq.SetRecord(rEq);
-        fEq.RunModal;
+        fEq.RunModal();
     end;
 
     procedure InsertFromDimension(pDimVal: Record "Dimension Value")
     var
+        rDimMap: Record "HISDimension Mapping";
         rEq: Record HISEquipment;
         fEq: Page "HISEquipment Card";
-        rDimMap: Record "HISDimension Mapping";
     begin
         rEq.SetRange(Type, rEq.Type::Dimension);
         rEq.SetRange("Dimension Code", pDimVal."Dimension Code");
         rEq.SetRange("No.", pDimVal.Code);
-        if rEq.FindFirst then
+        if rEq.FindFirst() then
             Error(DimensionExistsErr, pDimVal.Code);
-        rEq.Reset;
-        rEq.Init;
+        rEq.Reset();
+        rEq.Init();
         rEq.Type := rEq.Type::Dimension;
         rEq."Dimension Code" := pDimVal."Dimension Code";
         rEq."No." := pDimVal.Code;
@@ -975,7 +940,7 @@ table 50012 HISEquipment
         rDimMap.SetRange("Dimension Code", pDimVal."Dimension Code");
         rDimMap.SetRange("Dimension Value Code", pDimVal.Code);
         rDimMap.SetRange("Responsible Type", rDimMap."Responsible Type"::Resource);
-        if rDimMap.FindFirst then begin
+        if rDimMap.FindFirst() then begin
             if rDimMap."Responsible Code" <> '' then begin
                 rEq.Validate(Responsible, rDimMap."Responsible Code");
                 rEq.Status_old := rEq.Status_old::"loaned out";
@@ -984,22 +949,22 @@ table 50012 HISEquipment
             end;
             rEq."Serial No." := rDimMap.Number;
         end;
-        rEq.Modify;
-        Commit;
+        rEq.Modify();
+        Commit();
         fEq.SetRecord(rEq);
-        fEq.RunModal;
+        fEq.RunModal();
     end;
 
     procedure InsertFromPurchInv(pPurchInvLine: Record "Purch. Inv. Line")
     var
         rEq: Record HISEquipment;
         fEq: Page "HISEquipment Card";
-        NoOfRemaining: Integer;
         i: Integer;
+        NoOfRemaining: Integer;
     begin
         rEq.SetRange("Posted Purchase Invoice No.", pPurchInvLine."Document No.");
         rEq.SetRange("Posted Purch. Invoice Line No.", pPurchInvLine."Line No.");
-        if rEq.FindLast then
+        if rEq.FindLast() then
             NoOfRemaining := Round(pPurchInvLine."Quantity (Base)", 1) - rEq.Count
         else
             NoOfRemaining := Round(pPurchInvLine."Quantity (Base)", 1);
@@ -1017,9 +982,9 @@ table 50012 HISEquipment
         if NoOfRemaining > 0 then begin
             fQtyInput.SetQuantity(NoOfRemaining, txtInsertFromPurchorder);
             fQtyInput.LookupMode(true);
-            if fQtyInput.RunModal = ACTION::LookupOK then begin
-                NoOfRemaining := fQtyInput.GetQuantity;
-            end else
+            if fQtyInput.RunModal() = Action::LookupOK then
+                NoOfRemaining := fQtyInput.GetQuantity()
+            else
                 Error('');
         end;
         if NoOfRemaining > 0 then begin
@@ -1030,9 +995,9 @@ table 50012 HISEquipment
             if not Confirm(ConfNoOfNew, true, NoOfRemaining) then
                 exit;
             for i := 1 to NoOfRemaining do begin
-                rEq.Reset;
+                rEq.Reset();
                 Clear(rEq);
-                rEq.Init;
+                rEq.Init();
                 case pPurchInvLine.Type of
                     pPurchInvLine.Type::"Fixed Asset":
                         begin
@@ -1044,9 +1009,8 @@ table 50012 HISEquipment
                             rEq.Type := rEq.Type::Resource;
                             rEq.Validate("No.", pPurchInvLine."No.");
                         end;
-                    else begin
+                    else
                         rEq.Type := rEq.Type::Equipment;
-                    end;
                 end;  //CASE
                 rEq.Description := pPurchInvLine.Description;
                 rEq.Validate("Posted Purchase Invoice No.", pPurchInvLine."Document No.");
@@ -1057,27 +1021,27 @@ table 50012 HISEquipment
                 rEq.Status := rEq.Status::ready;
                 rEq."Block Reason" := rEq."Block Reason"::Empty;
                 rEq.Insert(true);
-                Commit;
+                Commit();
             end;
         end;
 
         fEq.SetRecord(rEq);
-        fEq.RunModal;
+        fEq.RunModal();
     end;
 
     procedure InsertFromFixedAsset(pFixAsset: Record "Fixed Asset")
     var
-        rEq: Record HISEquipment;
-        fEq: Page "HISEquipment Card";
         rFAEntry: Record "FA Ledger Entry";
+        rEq: Record HISEquipment;
         rPurchInvLine: Record "Purch. Inv. Line";
+        fEq: Page "HISEquipment Card";
     begin
         rEq.SetRange(Type, rEq.Type::Equipment);
         rEq.SetRange("No.", pFixAsset."No.");
-        if rEq.FindFirst then
+        if rEq.FindFirst() then
             Error(FixAssetExistsErr, pFixAsset."No.");
-        rEq.Reset;
-        rEq.Init;
+        rEq.Reset();
+        rEq.Init();
         rEq.Type := rEq.Type::Equipment;
         rEq."No." := pFixAsset."No.";
         rEq.Description := pFixAsset.Description;
@@ -1086,30 +1050,30 @@ table 50012 HISEquipment
         rEq.Status := rEq.Status::ready;
         rEq."Block Reason" := rEq."Block Reason"::Empty;
         rEq.Insert(true);
-        Commit;
+        Commit();
         rFAEntry.SetRange("FA No.", pFixAsset."No.");
         rFAEntry.SetRange("Document Type", rFAEntry."Document Type"::Invoice);
-        if rFAEntry.FindFirst then begin
+        if rFAEntry.FindFirst() then begin
             rEq.Validate("Posted Purchase Invoice No.", rFAEntry."Document No.");
             rPurchInvLine.SetRange("Document No.", rFAEntry."Document No.");
             rPurchInvLine.SetRange(Type, rPurchInvLine.Type::"Fixed Asset");
             rPurchInvLine.SetRange("No.", pFixAsset."No.");
-            if rPurchInvLine.FindFirst then
+            if rPurchInvLine.FindFirst() then
                 rEq.Validate("Posted Purch. Invoice Line No.", rPurchInvLine."Line No.");
-            rEq.Modify;
+            rEq.Modify();
         end;
         fEq.SetRecord(rEq);
-        fEq.RunModal;
+        fEq.RunModal();
     end;
 
     procedure InsertFromPurchOrder(pPurchOrderLine: Record "Purchase Line")
     var
+        rPurchLineRel: Record "CDC Purchase Line Relationship";
         rEq: Record HISEquipment;
         fEq: Page "HISEquipment Card";
         fEqList: Page "HISEquipment List";
         i: Integer;
         NoOfRemaining: Integer;
-        rPurchLineRel: Record "CDC Purchase Line Relationship";
         txtErrNoPurchLineExists: Label 'To create a relation to Equipment from a Purchase Invoice, you need to connect your Invoice Line with a Order Line (Function "Get order Lines DC"), ';
     begin
         if pPurchOrderLine."Document Type" = pPurchOrderLine."Document Type"::Order then begin
@@ -1121,22 +1085,22 @@ table 50012 HISEquipment
             rPurchLineRel.SetRange("Document No.", pPurchOrderLine."Document No.");
             rPurchLineRel.SetRange("Document Line No.", pPurchOrderLine."Line No.");
             rPurchLineRel.SetRange("Related Document Type", rPurchLineRel."Related Document Type"::Order);
-            if not rPurchLineRel.FindLast then
+            if not rPurchLineRel.FindLast() then
                 Error(txtErrNoPurchLineExists);
 
             rEq.SetRange("Order No.", rPurchLineRel."Related Document No.");
             rEq.SetRange("Order Line No.", rPurchLineRel."Related Line No.");
         end;
-        if rEq.FindLast then
+        if rEq.FindLast() then
             NoOfRemaining := Round(pPurchOrderLine."Quantity (Base)", 1) - rEq.Count
         else
             NoOfRemaining := Round(pPurchOrderLine."Quantity (Base)", 1);
         if NoOfRemaining > 0 then begin
             fQtyInput.SetQuantity(NoOfRemaining, txtInsertFromPurchorder);
             fQtyInput.LookupMode(true);
-            if fQtyInput.RunModal = ACTION::LookupOK then begin
-                NoOfRemaining := fQtyInput.GetQuantity;
-            end else
+            if fQtyInput.RunModal() = Action::LookupOK then
+                NoOfRemaining := fQtyInput.GetQuantity()
+            else
                 NoOfRemaining := 0;
         end;
         if NoOfRemaining > 0 then begin
@@ -1147,9 +1111,9 @@ table 50012 HISEquipment
             if not Confirm(ConfNoOfNew, true, NoOfRemaining) then
                 exit;
             for i := 1 to NoOfRemaining do begin
-                rEq.Reset;
+                rEq.Reset();
                 Clear(rEq);
-                rEq.Init;
+                rEq.Init();
                 case pPurchOrderLine.Type of
                     pPurchOrderLine.Type::"Fixed Asset":
                         begin
@@ -1161,9 +1125,8 @@ table 50012 HISEquipment
                             rEq.Type := rEq.Type::Resource;
                             rEq.Validate("No.", pPurchOrderLine."No.");
                         end;
-                    else begin
+                    else
                         rEq.Type := rEq.Type::Equipment;
-                    end;
                 end;  //CASE
 
                 rEq.Description := pPurchOrderLine.Description;
@@ -1178,31 +1141,30 @@ table 50012 HISEquipment
                 rEq.Status := rEq.Status::ready;
                 rEq."Block Reason" := rEq."Block Reason"::Empty;
                 rEq.Insert(true);
-                Commit;
+                Commit();
             end;
         end;
         if rEq.Count > 1 then begin
             fEqList.SetTableView(rEq);
-            fEqList.RunModal;
-        end else begin
-            if rEq.FindLast then begin
+            fEqList.RunModal();
+        end else
+            if rEq.FindLast() then begin
                 fEq.SetRecord(rEq);
-                fEq.RunModal;
+                fEq.RunModal();
             end;
-        end;
     end;
 
     procedure InsertFromArchPurchOrder(pArchOrderLine: Record "Purchase Line Archive")
     var
         rEq: Record HISEquipment;
+        PurchInvLine: Record "Purch. Inv. Line";
         fEq: Page "HISEquipment Card";
         i: Integer;
         NoOfRemaining: Integer;
-        PurchInvLine: Record "Purch. Inv. Line";
     begin
         rEq.SetRange("Order No.", pArchOrderLine."Document No.");
         rEq.SetRange("Order Line No.", pArchOrderLine."Line No.");
-        if rEq.FindLast then
+        if rEq.FindLast() then
             NoOfRemaining := Round(pArchOrderLine."Quantity (Base)", 1) - rEq.Count
         else
             NoOfRemaining := Round(pArchOrderLine."Quantity (Base)", 1);
@@ -1210,9 +1172,9 @@ table 50012 HISEquipment
         if NoOfRemaining > 0 then begin
             fQtyInput.SetQuantity(NoOfRemaining, txtInsertFromPurchorder);
             fQtyInput.LookupMode(true);
-            if fQtyInput.RunModal = ACTION::LookupOK then begin
-                NoOfRemaining := fQtyInput.GetQuantity;
-            end else
+            if fQtyInput.RunModal() = Action::LookupOK then
+                NoOfRemaining := fQtyInput.GetQuantity()
+            else
                 Error('');
         end;
 
@@ -1224,9 +1186,9 @@ table 50012 HISEquipment
             if not Confirm(ConfNoOfNew, true, NoOfRemaining) then
                 exit;
             for i := 1 to NoOfRemaining do begin
-                rEq.Reset;
+                rEq.Reset();
                 Clear(rEq);
-                rEq.Init;
+                rEq.Init();
                 case pArchOrderLine.Type of
                     pArchOrderLine.Type::"Fixed Asset":
                         begin
@@ -1238,18 +1200,17 @@ table 50012 HISEquipment
                             rEq.Type := rEq.Type::Resource;
                             rEq.Validate("No.", pArchOrderLine."No.");
                         end;
-                    else begin
+                    else
                         rEq.Type := rEq.Type::Equipment;
-                    end;
                 end;  //CASE
 
                 rEq.Description := pArchOrderLine.Description;
                 rEq.Validate("Order No.", pArchOrderLine."Document No.");
                 rEq.Validate("Order Line No.", pArchOrderLine."Line No.");
-                PurchInvLine.Reset;
+                PurchInvLine.Reset();
                 PurchInvLine.SetRange("Order No.", pArchOrderLine."Document No.");
                 PurchInvLine.SetRange("Order Line No.", pArchOrderLine."Line No.");
-                if PurchInvLine.FindFirst then begin
+                if PurchInvLine.FindFirst() then begin
                     rEq.Validate("Posted Purchase Invoice No.", PurchInvLine."Document No.");
                     rEq.Validate("Posted Purch. Invoice Line No.", PurchInvLine."Line No.");
                 end;
@@ -1257,22 +1218,22 @@ table 50012 HISEquipment
                 rEq.Status_old := rEq.Status_old::new;
                 rEq.Status := rEq.Status::ready;
                 rEq."Block Reason" := rEq."Block Reason"::Empty;
-                Commit;
+                Commit();
             end;
         end;
 
         fEq.SetRecord(rEq);
-        fEq.RunModal;
+        fEq.RunModal();
     end;
 
     procedure CopyEquipment(pSourceEqRec: Record HISEquipment)
     var
         rDestEqRec: Record HISEquipment;
-        txtCopyEq: Label 'New Equipment No. %1 %2 created.';
-        rSourceSP: Record "HISEquipment Spare Part";
         rDestRP: Record "HISEquipment Spare Part";
+        rSourceSP: Record "HISEquipment Spare Part";
+        txtCopyEq: Label 'New Equipment No. %1 %2 created.';
     begin
-        rDestEqRec.Init;
+        rDestEqRec.Init();
         rDestEqRec.TransferFields(pSourceEqRec, false);
         rDestEqRec.Status_old := rDestEqRec.Status_old::new;
         rDestEqRec.Status := rDestEqRec.Status::ready;
@@ -1284,55 +1245,52 @@ table 50012 HISEquipment
         rSourceSP.SetRange("No.", pSourceEqRec."Equipment No.");
         if rSourceSP.FindSet(false) then
             repeat
-                rDestRP.Init;
+                rDestRP.Init();
                 rDestRP.TransferFields(rSourceSP, true);
                 rDestRP."No." := rDestEqRec."Equipment No.";
-                rDestRP.Insert;
-            until rSourceSP.Next = 0;
+                rDestRP.Insert();
+            until rSourceSP.Next() = 0;
         Message(txtCopyEq, rDestEqRec."Equipment No.", rDestEqRec.Description);
     end;
 
     procedure UpdateReleations(pEqNo: Code[20])
     var
         irEq: Record HISEquipment;
-        irPurchLine: Record "Purchase Line";
         irPurchInvLine: Record "Purch. Inv. Line";
     begin
         if pEqNo <> '' then
             irEq.SetRange("Equipment No.", pEqNo);
         if irEq.FindSet(true) then
             repeat
-                if (irEq."Order Line No." = 0) and (irEq."Posted Purch. Invoice Line No." <> 0) then begin
-                    if irPurchInvLine.Get(irEq."Posted Purchase Invoice No.", irEq."Posted Purch. Invoice Line No.") then begin
+                if (irEq."Order Line No." = 0) and (irEq."Posted Purch. Invoice Line No." <> 0) then
+                    if irPurchInvLine.Get(irEq."Posted Purchase Invoice No.", irEq."Posted Purch. Invoice Line No.") then
                         if irPurchInvLine."Order No." <> '' then begin
                             irEq.Validate("Order No.", irPurchInvLine."Order No.");
                             irEq.Validate("Order Line No.", irPurchInvLine."Order Line No.");
-                            irEq.Modify;
+                            irEq.Modify();
                         end;
-                    end;
-                end;
                 if (irEq."Order Line No." <> 0) and (irEq."Posted Purch. Invoice Line No." = 0) then begin
                     irPurchInvLine.SetRange("Order No.", irEq."Order No.");
                     irPurchInvLine.SetRange("Order Line No.", irEq."Order Line No.");
-                    if irPurchInvLine.FindLast then begin
+                    if irPurchInvLine.FindLast() then begin
                         irEq.Validate("Posted Purchase Invoice No.", irPurchInvLine."Document No.");
                         irEq.Validate("Posted Purch. Invoice Line No.", irPurchInvLine."Line No.");
-                        irEq.Modify;
+                        irEq.Modify();
                     end;
                 end;
-            until irEq.Next = 0;
+            until irEq.Next() = 0;
     end;
 
     procedure AssistEdit(OldEq: Record HISEquipment): Boolean
     var
-        rEq: Record HISEquipment;
         GLSetup: Record "General Ledger Setup";
+        rEq: Record HISEquipment;
     begin
         rEq := Rec;
-        GLSetup.Get;
+        GLSetup.Get();
         GLSetup.TestField("HISEquipment Nos.");
         if NoSeriesMgt.SelectSeries(GLSetup."HISEquipment Nos.", OldEq."No. Series", rEq."No. Series") then begin
-            GLSetup.Get;
+            GLSetup.Get();
             GLSetup.TestField("HISEquipment Nos.");
             NoSeriesMgt.SetSeries(rEq."Equipment No.");
             Rec := rEq;
@@ -1349,4 +1307,3 @@ table 50012 HISEquipment
         exit(UserSetup."KVSPSAResource No.");
     end;
 }
-

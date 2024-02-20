@@ -1,14 +1,14 @@
 tableextension 50084 HIStableextension50084 extends "Sales Line Archive"
 {
     // #1..229
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -26,7 +26,7 @@ tableextension 50084 HIStableextension50084 extends "Sales Line Archive"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Sales Line Archive"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("Sales Line Archive"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -34,4 +34,3 @@ tableextension 50084 HIStableextension50084 extends "Sales Line Archive"
         }
     }
 }
-

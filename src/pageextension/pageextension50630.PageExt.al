@@ -2,7 +2,7 @@
 pageextension 50630 HISpageextension50630 extends "OPP General Ledger Entries"
 {
     // #1..8
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,6 +15,7 @@ pageextension 50630 HISpageextension50630 extends "OPP General Ledger Entries"
         {
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS ';
                 Visible = false;
             }
@@ -23,4 +24,3 @@ pageextension 50630 HISpageextension50630 extends "OPP General Ledger Entries"
 }
 
 #pragma implicitwith restore
-

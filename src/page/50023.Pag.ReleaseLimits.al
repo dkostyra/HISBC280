@@ -1,13 +1,13 @@
 page 50023 "HISRelease Limits"
 {
-
+    ApplicationArea = All;
     Caption = 'Release Limits';
     PageType = List;
     SourceTable = "HISRelease Limit";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -20,9 +20,4 @@ page 50023 "HISRelease Limits"
             }
         }
     }
-
-    actions
-    {
-    }
 }
-

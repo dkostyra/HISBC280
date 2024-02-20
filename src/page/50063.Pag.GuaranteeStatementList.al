@@ -1,15 +1,16 @@
 #pragma implicitwith disable
 page 50063 "HISGuarantee Statement List"
 {
+    ApplicationArea = All;
     Caption = 'Guarantee Statement List';
-    CardPageID = "HISGuarantee Statement Card";
+    CardPageId = "HISGuarantee Statement Card";
     Editable = false;
     PageType = List;
     SourceTable = "HISGuarantee Statement";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -39,7 +40,7 @@ page 50063 "HISGuarantee Statement List"
                 field(Status; Rec.Status) { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(DocumentFilesFactbox; "CDC Document Files Factbox")
             {
@@ -55,10 +56,6 @@ page 50063 "HISGuarantee Statement List"
             {
             }
         }
-    }
-
-    actions
-    {
     }
 
     // trigger OnAfterGetCurrRecord()
@@ -80,16 +77,10 @@ page 50063 "HISGuarantee Statement List"
         //FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"HISGuarantee Statement", 2);
         // STOP ECM001.stw
         // Start KVS001.TEN
-        if CDCContiniaLicenseMgt.HasLicenseAccessToDC then begin
-            CurrPage.DocumentFilesFactbox.PAGE.SetDocument(DATABASE::"HISGuarantee Statement", 0, Rec."No.", 0, false);
-        end;
+        if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
+            CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::"HISGuarantee Statement", 0, Rec."No.", 0, false);
         // Stop KVS001.TEN
     end;
-
-    var
-        FilePlanActive: Boolean;
-        GeneralLib: Codeunit KVSKBAGeneralLib;
 }
 
 #pragma implicitwith restore
-

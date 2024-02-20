@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50800 "HISOutline Agreement Setup"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -15,7 +16,7 @@ page 50800 "HISOutline Agreement Setup"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Numbering)
             {
@@ -46,7 +47,7 @@ page 50800 "HISOutline Agreement Setup"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50001; Links)
             {
@@ -61,26 +62,25 @@ page 50800 "HISOutline Agreement Setup"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Startup Order &Flow Statistic")
             {
                 Caption = 'Startup Order &Flow Statistic';
                 Image = Setup;
-                RunObject = Codeunit KVSKBAStartupOrderFlowStatistc;
+                RunObject = codeunit KVSKBAStartupOrderFlowStatistc;
             }
         }
     }
 
     trigger OnOpenPage()
     begin
-        Rec.Reset;
-        if not Rec.Get then begin
-            Rec.Init;
-            Rec.Insert;
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
     end;
 }
 
 #pragma implicitwith restore
-

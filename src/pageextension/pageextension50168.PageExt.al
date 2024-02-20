@@ -13,13 +13,12 @@ pageextension 50168 HISpageextension50168 extends "Finished Production Orders"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
-                ApplicationArea = ALl;
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

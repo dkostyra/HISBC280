@@ -1,8 +1,9 @@
 table 50022 "HISAudit Type"
 {
     Caption = 'Audit Type';
-    DrillDownPageID = "HISAudit Types";
-    LookupPageID = "HISAudit Types";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISAudit Types";
+    LookupPageId = "HISAudit Types";
 
     fields
     {
@@ -16,7 +17,7 @@ table 50022 "HISAudit Type"
             Caption = 'Description';
         }
         //field(3; Type; Option)
-        field(3; Type; enum HISAuditTypes)
+        field(3; Type; Enum HISAuditTypes)
         {
             Caption = 'Type';
             // OptionCaption = ' ,Vendor,Customer,Job,Contact';
@@ -32,11 +33,10 @@ table 50022 "HISAudit Type"
                 //END;
                 if Type <> xRec.Type then begin
                     irAuSeq.SetRange("Audit Type Code", Code);
-                    if irAuSeq.FindSet(true) then begin
+                    if irAuSeq.FindSet(true) then
                         repeat
                             irAuSeq.Rename(Type, Code, irAuSeq."Audit Reference");
-                        until irAuSeq.Next = 0;
-                    end;
+                        until irAuSeq.Next() = 0;
                 end;
             end;
         }
@@ -57,7 +57,7 @@ table 50022 "HISAudit Type"
         }
         field(10; "No. of Audit Codes"; Integer)
         {
-            CalcFormula = Count("HISAudit Code" WHERE("Audit Type" = FIELD(Code)));
+            CalcFormula = count("HISAudit Code" where("Audit Type" = field(Code)));
             Caption = 'No. of Audit Codes';
             Editable = false;
             FieldClass = FlowField;
@@ -73,109 +73,86 @@ table 50022 "HISAudit Type"
         field(13; Optional; Boolean)
         {
             Caption = 'Optional';
-            DataClassification = ToBeClassified;
         }
         //field(41; "Job Status"; Option)
-        field(41; "Job Status"; enum HISAuditJobStatus)
+        field(41; "Job Status"; Enum HISAuditJobStatus)
         {
             Caption = 'Job Status';
-            DataClassification = ToBeClassified;
             Description = 'KVS Extend Status with Lost';
-            // OptionCaption = 'Planning,Quote,Open,Completed,,,,,Lost,not available';
-            // OptionMembers = Planning,Quote,Open,Completed,,,,,Lost,"not available";
-
-            trigger OnValidate()
-            var
-                JobPlanningLine: Record "Job Planning Line";
-                JobPlanningLineReserve: Codeunit "Job Planning Line-Reserve";
-            begin
-
-            end;
         }
         field(42; "Area"; Option)
         {
             Caption = 'Area';
-            DataClassification = ToBeClassified;
             OptionCaption = ' ,Purchase,Sales,Job';
             OptionMembers = " ",Purchase,Sales,Job;
         }
         field(43; "Job Audit"; Boolean)
         {
             Caption = 'Job Audit';
-            DataClassification = ToBeClassified;
         }
         field(45; "Profile Questionnaire Code"; Code[20])
         {
             Caption = 'Profile Questionnaire Code';
-            DataClassification = ToBeClassified;
             TableRelation = "Profile Questionnaire Header".Code;
         }
         field(46; "Timespan after Job finished"; DateFormula)
         {
             Caption = 'Timespan after Job finished';
-            DataClassification = ToBeClassified;
         }
         field(47; Mandatory; Boolean)
         {
             Caption = 'Mandatory';
-            DataClassification = ToBeClassified;
         }
         field(48; "Every Document"; Boolean)
         {
             Caption = 'Every Document';
-            DataClassification = ToBeClassified;
         }
         field(49; "Job Contacts"; Boolean)
         {
             Caption = 'Job Contacts';
-            DataClassification = ToBeClassified;
         }
         field(50; "Job Date Reference"; Option)
         {
             Caption = 'Job Date Reference';
-            DataClassification = ToBeClassified;
             OptionCaption = ' ,Creation Date,Starting Date,Ending Date,Closing Date,Postings Allowed Until';
             OptionMembers = " ","Creation Date","Starting Date","Ending Date","Closing Date","Postings Allowed Until";
         }
         field(51; "Document Type"; Option)
         {
             Caption = 'Document Type';
-            DataClassification = ToBeClassified;
             OptionCaption = ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice,Quote,Order';
             OptionMembers = " ","Purchase Rcpt.","Purchase Invoice","Sales Shipment","Sales Invoice","Posted Purch. Invoice","Posted Sales Invoice",Quote,"Order";
         }
         field(52; "Document No. Filter"; Text[30])
         {
             Caption = 'Document No. Filter';
-            DataClassification = ToBeClassified;
         }
         field(53; "Job No. Filter"; Text[30])
         {
             Caption = 'Job No. Filter';
-            DataClassification = ToBeClassified;
         }
         field(54; "Purchase Order Type"; Code[10])
         {
             Caption = 'Purchase Order Type';
-            DataClassification = ToBeClassified;
             TableRelation = KVSKBAPurchaseOrderType;
         }
         field(100; "No. of Audts"; Integer)
         {
-            CalcFormula = Count("HISAudit Header" WHERE("Audit Type Code" = FIELD(Code)));
+            CalcFormula = count("HISAudit Header" where("Audit Type Code" = field(Code)));
             Caption = 'No. of Audts';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(101; "No. of Sequences"; Integer)
         {
-            CalcFormula = Count("HISAudit Sequence Setup" WHERE("Audit Type Code" = FIELD(Code)));
+            CalcFormula = count("HISAudit Sequence Setup" where("Audit Type Code" = field(Code)));
             Caption = 'No. of Sequences';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(102; "Job Queue Processing"; Boolean)
         {
             Caption = 'Job Queue Processing';
-            DataClassification = ToBeClassified;
         }
     }
 
@@ -187,32 +164,26 @@ table 50022 "HISAudit Type"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnDelete()
     var
-        irAuditSeq: Record "HISAudit Sequence Setup";
-        irAudit: Record "HISAudit Header";
         irAuditCode: Record "HISAudit Code";
+        irAudit: Record "HISAudit Header";
+        irAuditSeq: Record "HISAudit Sequence Setup";
     begin
         if Confirm('Möchten Sie wirklich alle Daten löschen (auch Audits), die mit %1 verbunden sind?', false, Code) then begin
             irAuditSeq.SetRange("Audit Type Code", Code);
-            irAuditSeq.DeleteAll;
+            irAuditSeq.DeleteAll();
 
             irAudit.SetRange("Audit Type Code", Code);
-            irAudit.DeleteAll;
+            irAudit.DeleteAll();
 
             irAuditCode.SetRange("Audit Type", Code);
-            irAuditCode.DeleteAll;
+            irAuditCode.DeleteAll();
 
         end else
             Error('');
     end;
 
     var
-        txtJobSTatusErr: Label 'Audit Type must be Job or Field "Job Audit" needs to be activated.';
         txtConfRelevant: Label 'Do you want to set %1 Audits to Relevant to Assessment = %2?';
 }
-

@@ -12,11 +12,10 @@ pageextension 50165 HISpageextension50165 extends "Planned Production Orders"
         {
             field("HISDescription 2"; Rec."Description 2")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Visible = false;
-                ApplicationArea = All;
             }
         }
     }
 }
-

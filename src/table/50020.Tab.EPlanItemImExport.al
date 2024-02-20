@@ -1,6 +1,7 @@
 table 50020 "HISEPlan Item Im-/Export"
 {
-
+    Caption = 'HISEPlan Item Im-/Export';
+    DataClassification = CustomerContent;
     fields
     {
         field(1; "Entry No."; Integer)
@@ -117,10 +118,11 @@ table 50020 "HISEPlan Item Im-/Export"
         }
         field(152; "No. of Errors"; Integer)
         {
-            CalcFormula = Count("HISEPlan Log" WHERE(Type = CONST(Error),
-                                                   "Item No." = FIELD("Item No."),
-                                                   "Import Entry No." = FIELD("Entry No.")));
+            CalcFormula = count("HISEPlan Log" where(Type = const(Error),
+                                                   "Item No." = field("Item No."),
+                                                   "Import Entry No." = field("Entry No.")));
             Caption = 'No. of Errors';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(153; "Ignore Error"; Boolean)
@@ -137,10 +139,6 @@ table 50020 "HISEPlan Item Im-/Export"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnInsert()
     begin
         "Creation DateTime" := CurrentDateTime;
@@ -150,4 +148,3 @@ table 50020 "HISEPlan Item Im-/Export"
     var
         ePlanMgt: Codeunit "HISEPlan Mgt";
 }
-

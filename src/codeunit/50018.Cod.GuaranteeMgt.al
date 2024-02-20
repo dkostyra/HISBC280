@@ -1,62 +1,46 @@
 codeunit 50018 "HISGuarantee Mgt."
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // ---------------------------------------------------------------
-    // No. Date        Dev  ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2022-02-01  TEN   1622        Guarantee Statements: Object created
-
-
-    trigger OnRun()
-    begin
-    end;
-
     var
+        DeviationGuarantee: Label 'Imported Value "%1" for field "%2" differs from the value "%3" in the guarantee statement. The value from the guarantee statement is used.';
         MoreGuarantessMsg: Label 'There are more than one matching Guarantees. Please select the right Guarantee or specify more details.';
         NoGuarantee: Label 'There is no matching Guarantee.';
-        DeviationGuarantee: Label 'Imported Value "%1" for field "%2" differs from the value "%3" in the guarantee statement. The value from the guarantee statement is used.';
 
     internal procedure GetGuaranteeNo(var Document: Record "CDC Document"): Code[20]
     var
-        CaptureMgt: Codeunit "CDC Capture Management";
         "Field": Record "CDC Template Field";
+        CaptureMgt: Codeunit "CDC Capture Management";
     begin
         exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'BÜRGSCHAFT', 0), 1, 20));
     end;
 
     internal procedure AutoMatch(var Document: Record "CDC Document")
     var
-        Template: Record "CDC Template";
-        "Field": Record "CDC Template Field";
         Comment: Record "CDC Document Comment";
-        GuaranteeOrderNo: Code[20];
-        SourceNo: Code[20];
-        GuaranteeType: Code[20];
-        IsVendor: Boolean;
-        GuaranteeStatement: Record "HISGuarantee Statement";
+        Template: Record "CDC Template";
         Field2: Record "CDC Template Field";
-        CaptureMgt: Codeunit "CDC Capture Management";
         TemplateField: Record "CDC Template Field";
+        GuaranteeStatement: Record "HISGuarantee Statement";
+        CaptureMgt: Codeunit "CDC Capture Management";
+        IsVendor: Boolean;
+        GuaranteeOrderNo: Code[20];
+        GuaranteeType: Code[20];
+        SourceNo: Code[20];
     begin
         Template.Get(Document."Template No.");
 
-        IsVendor := Template."Source Record Table ID" = DATABASE::Vendor;
+        IsVendor := Template."Source Record Table ID" = Database::Vendor;
         if IsVendor then begin
             GuaranteeOrderNo := GetGuaranteeOrderNo(Document);
             GuaranteeStatement.SetRange(Type, GuaranteeStatement.Type::Vendor);
-            if GuaranteeOrderNo <> '' then begin
+            if GuaranteeOrderNo <> '' then
                 GuaranteeStatement.SetRange("Order No.", GuaranteeOrderNo);
-            end;
-        end else begin
+        end else
             GuaranteeStatement.SetRange(Type, GuaranteeStatement.Type::Customer);
-        end;
-        SourceNo := Document.GetSourceID;
+        SourceNo := Document.GetSourceID();
         GuaranteeStatement.SetRange("Cust. Vend. No.", SourceNo);
         GuaranteeType := GetGuaranteeType(Document);
-        if GuaranteeType <> '' then begin
+        if GuaranteeType <> '' then
             GuaranteeStatement.SetRange("Guarantee Type", GuaranteeType);
-        end;
         Document.DeleteComments(Comment.Area::Match);
 
         if GuaranteeStatement.Count > 1 then begin
@@ -64,43 +48,42 @@ codeunit 50018 "HISGuarantee Mgt."
             exit;
         end;
 
-        if not GuaranteeStatement.FindFirst then begin
+        if not GuaranteeStatement.FindFirst() then begin
             Comment.Add(Document, Field2, 0, Comment.Area::Match, Comment."Comment Type"::Warning, NoGuarantee);
             exit;
         end;
 
-        TemplateField.Reset;
+        TemplateField.Reset();
         TemplateField.SetRange("Template No.", Document."Template No.");
         TemplateField.SetRange(Type, TemplateField.Type::Header);
         TemplateField.SetRange(Code, 'BÜRGSCHAFT');
-        if TemplateField.FindFirst then begin
+        if TemplateField.FindFirst() then
             CaptureMgt.UpdateFieldValue(Document."No.", 0, 0, TemplateField, GuaranteeStatement."No.", true, false);
-        end;
 
         UpdateFieldsFromGuarantee(Document);
     end;
 
     internal procedure GetGuaranteeType(var Document: Record "CDC Document"): Code[20]
     var
-        CaptureMgt: Codeunit "CDC Capture Management";
         "Field": Record "CDC Template Field";
+        CaptureMgt: Codeunit "CDC Capture Management";
     begin
         exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'AVALART', 0), 1, 20));
     end;
 
     internal procedure GetGuaranteeOrderNo(var Document: Record "CDC Document"): Code[20]
     var
-        CaptureMgt: Codeunit "CDC Capture Management";
         "Field": Record "CDC Template Field";
+        CaptureMgt: Codeunit "CDC Capture Management";
     begin
         exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'BESTELLNUMMER', 0), 1, 20));
     end;
 
     internal procedure UpdateFieldsFromGuarantee(var Document: Record "CDC Document")
     var
-        GuaranteeStatement: Record "HISGuarantee Statement";
         Comment: Record "CDC Document Comment";
         "Field": Record "CDC Template Field";
+        GuaranteeStatement: Record "HISGuarantee Statement";
         CaptureMgt: Codeunit "CDC Capture Management";
         ImportedValue: Text;
     begin
@@ -116,18 +99,16 @@ codeunit 50018 "HISGuarantee Mgt."
         ImportedValue := GetGuaranteeType(Document);
         if (ImportedValue <> GuaranteeStatement."Guarantee Type") and (GuaranteeStatement."Guarantee Type" <> '') then begin
             Field.SetRange(Code, 'AVALART');
-            if Field.FindFirst then begin
+            if Field.FindFirst() then
                 CaptureMgt.UpdateFieldValue(Document."No.", 0, 0, Field, GuaranteeStatement."Guarantee Type", true, false);
-            end;
             Comment.Add(Document, Field, 0, Comment.Area::Match, Comment."Comment Type"::Information, StrSubstNo(DeviationGuarantee, ImportedValue, Field.Code, GuaranteeStatement."Guarantee Type"));
         end;
 
         ImportedValue := GetGuaranteeJobNo(Document);
         if (ImportedValue <> GuaranteeStatement."Job No.") and (GuaranteeStatement."Job No." <> '') then begin
             Field.SetRange(Code, 'PROJEKTNUMMER');
-            if Field.FindFirst then begin
+            if Field.FindFirst() then
                 CaptureMgt.UpdateFieldValue(Document."No.", 0, 0, Field, GuaranteeStatement."Job No.", true, false);
-            end;
             Comment.Add(Document, Field, 0, Comment.Area::Match, Comment."Comment Type"::Information, StrSubstNo(DeviationGuarantee, ImportedValue, Field.Code, GuaranteeStatement."Job No."));
         end;
 
@@ -138,25 +119,23 @@ codeunit 50018 "HISGuarantee Mgt."
         //  Comment.Add(Document,Field,0,Comment.Area::Match,Comment."Comment Type"::Information,STRSUBSTNO(DeviationGuarantee,ImportedValue,GuaranteeStatement."Cust. Vend. No."));
         // END;
 
-        if Document."Source Record Table ID" <> DATABASE::Vendor then
+        if Document."Source Record Table ID" <> Database::Vendor then
             exit;
 
         ImportedValue := GetGuaranteeOrderNo(Document);
         if (ImportedValue <> GuaranteeStatement."Order No.") and (GuaranteeStatement."Order No." <> '') then begin
             Field.SetRange(Code, 'BESTELLNUMMER');
-            if Field.FindFirst then begin
+            if Field.FindFirst() then
                 CaptureMgt.UpdateFieldValue(Document."No.", 0, 0, Field, GuaranteeStatement."Order No.", true, false);
-            end;
             Comment.Add(Document, Field, 0, Comment.Area::Match, Comment."Comment Type"::Information, StrSubstNo(DeviationGuarantee, ImportedValue, Field.Code, GuaranteeStatement."Order No."));
         end;
     end;
 
     internal procedure GetGuaranteeJobNo(var Document: Record "CDC Document"): Code[20]
     var
-        CaptureMgt: Codeunit "CDC Capture Management";
         "Field": Record "CDC Template Field";
+        CaptureMgt: Codeunit "CDC Capture Management";
     begin
         exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'PROJEKTNUMMER', 0), 1, 20));
     end;
 }
-

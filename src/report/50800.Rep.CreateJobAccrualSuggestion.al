@@ -1,5 +1,6 @@
 report 50800 "Create Job Accrual Suggestion"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,40 +19,25 @@ report 50800 "Create Job Accrual Suggestion"
 
             trigger OnAfterGetRecord()
             begin
-                if OutlineAgreementAccrualMgt.InsertAccrualForJob("No.") then begin
+                if OutlineAgreementAccrualMgt.InsertAccrualForJob("No.") then
                     NumberOfProcessedJobs := NumberOfProcessedJobs + 1;
-                end;
             end;
 
             trigger OnPostDataItem()
             begin
                 if NumberOfProcessedJobs <> 0 then begin
                     Message(C_KVS_SuccessMsg, NumberOfProcessedJobs);
-                    Commit;
-                    if Confirm(C_KVS_OpenJnlQst) then begin
-                        OutlineAgreementAccrualMgt.OpenJobJnl;
-                    end;
-                end else begin
+                    Commit();
+                    if Confirm(C_KVS_OpenJnlQst) then
+                        OutlineAgreementAccrualMgt.OpenJobJnl();
+                end else
                     Message(C_KVS_AlreadyFinishedMsg);
-                end;
             end;
 
             trigger OnPreDataItem()
             begin
                 NumberOfProcessedJobs := 0;
             end;
-        }
-    }
-
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
         }
     }
 
@@ -62,8 +48,7 @@ report 50800 "Create Job Accrual Suggestion"
     var
         OutlineAgreementAccrualMgt: Codeunit "Outline Agreement Accrual Mgt.";
         NumberOfProcessedJobs: Integer;
-        C_KVS_SuccessMsg: Label '%1 Line(s) had been created.';
         C_KVS_AlreadyFinishedMsg: Label 'No Accruals had been found. All work is already done.';
         C_KVS_OpenJnlQst: Label 'Do you want to open the journal?';
+        C_KVS_SuccessMsg: Label '%1 Line(s) had been created.';
 }
-

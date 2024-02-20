@@ -1,8 +1,9 @@
 #pragma implicitwith disable
 page 50064 HISGuarantors
 {
+    ApplicationArea = All;
     Caption = 'Guarantors';
-    CardPageID = "HISGuarantor Card";
+    CardPageId = "HISGuarantor Card";
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
@@ -12,7 +13,7 @@ page 50064 HISGuarantors
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -42,10 +43,6 @@ page 50064 HISGuarantors
         // }
     }
 
-    actions
-    {
-    }
-
     // trigger OnAfterGetCurrRecord()
     // begin
     //     // Start KVS001
@@ -63,14 +60,7 @@ page 50064 HISGuarantors
         // QueryActive := GeneralLib.ECMActive(ECMBridge.GetTableID(TABLENAME,1);
         // Stopp KVS001
     end;
-
-    var
-        _ECM_: Integer;
-        //GeneralLib: Codeunit "ECM Management";
-        FilePlanActive: Boolean;
-        QueryActive: Boolean;
     //ECMBridge: Codeunit HISECMBridge;
 }
 
 #pragma implicitwith restore
-

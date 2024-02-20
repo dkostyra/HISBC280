@@ -2,7 +2,7 @@
 pageextension 50044 HISpageextension50044 extends "Purch. Cr. Memo Subform"
 {
     // #1..67
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -10,7 +10,7 @@ pageextension 50044 HISpageextension50044 extends "Purch. Cr. Memo Subform"
     // ---------------------------------------------------------------
     // 001 HIS203  2021-02-08  DAKO    200045378    New Field "Gen. Prod. Posting Group"
     // 002 HIS226  2021-03-09  DAKO    HIS226       New Field "Purch. Account"
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // ---------------------------------------------------------------
@@ -27,21 +27,21 @@ pageextension 50044 HISpageextension50044 extends "Purch. Cr. Memo Subform"
             // }
             field("HISPurch. Account"; Rec."HISPurch. Account")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
 
             field(HISAdvance; Rec.KVSADVAdvance)
             {
+                ApplicationArea = All;
                 Editable = false;
                 Visible = false;
-                ApplicationArea = All;
             }
             field("HISAdvance Document Type"; Rec."KVSADVAdvance Document Type")
             {
+                ApplicationArea = All;
                 Editable = false;
                 Visible = false;
-                ApplicationArea = All;
             }
             // field("HISAdv. Source Type"; "Adv. Source Type")
             // {
@@ -56,12 +56,11 @@ pageextension 50044 HISpageextension50044 extends "Purch. Cr. Memo Subform"
 
             field("HISEntry No. Planning Entry"; Rec."KVSADVEntry No. Planning Entry")
             {
-                Visible = false;
                 ApplicationArea = All;
+                Visible = false;
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

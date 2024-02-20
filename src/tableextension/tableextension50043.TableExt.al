@@ -1,7 +1,7 @@
 tableextension 50043 HIStableextension50043 extends "Res. Journal Line"
 {
     // #1..30
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50043 HIStableextension50043 extends "Res. Journal Line"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Res. Journal Line"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("Res. Journal Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50043 HIStableextension50043 extends "Res. Journal Line"
         }
     }
 }
-

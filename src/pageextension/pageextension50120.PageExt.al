@@ -8,7 +8,7 @@ pageextension 50120 HISpageextension50120 extends "Employee List"
     // ---------------------------------------------------------------
     // 001 HIS143  2020-10-27  DAKO    100061256    New Field "Company E-Mail"
     //                                              New Action: Count Records
-    // 
+    //
     // HIS.DAKO   23-03-06  NEW Fields "City", "Address", "Gender"
     layout
     {
@@ -31,6 +31,7 @@ pageextension 50120 HISpageextension50120 extends "Employee List"
         {
             field("HISCompany E-Mail"; Rec."Company E-Mail")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -41,9 +42,9 @@ pageextension 50120 HISpageextension50120 extends "Employee List"
         {
             action("HISRecord Count")
             {
+                ApplicationArea = All;
                 Caption = 'Record Count';
                 Image = Questionaire;
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -57,4 +58,3 @@ pageextension 50120 HISpageextension50120 extends "Employee List"
 }
 
 #pragma implicitwith restore
-

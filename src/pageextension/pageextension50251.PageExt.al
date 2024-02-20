@@ -1,7 +1,7 @@
 pageextension 50251 HISpageextension50251 extends "KVSPSAJob Evaluation Journal"
 {
     // #1..23
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,9 +14,9 @@ pageextension 50251 HISpageextension50251 extends "KVSPSAJob Evaluation Journal"
         {
             field("HISG/L Integration"; Rec."G/L Integration")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
     }
 }
-

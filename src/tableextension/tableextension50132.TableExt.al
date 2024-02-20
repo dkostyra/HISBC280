@@ -1,7 +1,7 @@
 tableextension 50132 HIStableextension50132 extends "KVSPSAJob Budget Calc Defaults"
 {
     // #1..8
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50132 HIStableextension50132 extends "KVSPSAJob Budget Calc Defau
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAJob Budget Calc Defaults"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAJob Budget Calc Defaults"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50132 HIStableextension50132 extends "KVSPSAJob Budget Calc Defau
         }
     }
 }
-

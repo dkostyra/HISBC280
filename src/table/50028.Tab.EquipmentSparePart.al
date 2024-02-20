@@ -1,8 +1,9 @@
 table 50028 "HISEquipment Spare Part"
 {
     Caption = 'Spare Part';
-    DrillDownPageID = "HISEquipment Spare Parts";
-    LookupPageID = "HISEquipment Spare Parts";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISEquipment Spare Parts";
+    LookupPageId = "HISEquipment Spare Parts";
 
     fields
     {
@@ -13,7 +14,7 @@ table 50028 "HISEquipment Spare Part"
         field(2; "Code"; Code[20])
         {
             Caption = 'Code';
-            TableRelation = "HISEquipment Spare Part".Code WHERE("No." = CONST('0'));
+            TableRelation = "HISEquipment Spare Part".Code where("No." = const('0'));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -52,12 +53,6 @@ table 50028 "HISEquipment Spare Part"
         }
         key(Key2; "Equipment No.", "Code")
         {
-
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

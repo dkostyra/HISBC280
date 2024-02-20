@@ -1,15 +1,6 @@
 codeunit 50099 "HISExt. Sales Header"
 {
-    // HIS.DAKO  2023-07-25 Object created
-    // HIS.DAKO  2023-07-25 New Subsciber "OnUpdateSellToCust"
-    // HIS.DAKO  2023-07-25 New Subscriber "OnCreateSalesLine"
-
-
-    trigger OnRun()
-    begin
-    end;
-
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterUpdateSellToCust', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterUpdateSellToCust', '', false, false)]
     local procedure OnUpdateSellToCust(var SalesHeader: Record "Sales Header"; Contact: Record Contact)
     begin
         // HIS468.DAKO++
@@ -20,7 +11,7 @@ codeunit 50099 "HISExt. Sales Header"
         // HIS468.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnBeforeSalesLineInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeSalesLineInsert', '', false, false)]
     local procedure OnCreateSalesLine(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     begin
         if SalesLine.Type = SalesLine.Type::" " then
@@ -39,4 +30,3 @@ codeunit 50099 "HISExt. Sales Header"
         // HIS445.DAKO--
     end;
 }
-

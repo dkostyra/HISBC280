@@ -1,7 +1,7 @@
 tableextension 50020 HIStableextension50020 extends "User Setup"
 {
     // #1..117
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,7 +18,7 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
     //                                       - 50601 Edit Job Sales Correction (Boolean)
     //                         922          new field: 50602 Set Job Status to Completed (Boolean)
     //                         1306         New Field "Update Prices in Entries"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -36,8 +36,6 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
     // 009 HIS     2022-10-19  DAKO                 New Field "All Vendors visible"
     fields
     {
-
-
         //Unsupported feature: Code Insertion on ""Other Resources"(Field 5025851)".
 
         //trigger OnValidate()
@@ -57,7 +55,7 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
-        field(50001; "HISAllowJobPostingQuoteChange"; Boolean)
+        field(50001; HISAllowJobPostingQuoteChange; Boolean)
         {
             Caption = 'Allow Job Posting Quote Change';
             DataClassification = CustomerContent;
@@ -72,7 +70,7 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
         }
         field(50005; "HISUser Full Name"; Text[80])
         {
-            CalcFormula = Lookup(User."Full Name" WHERE("User Name" = FIELD("User ID")));
+            CalcFormula = lookup(User."Full Name" where("User Name" = field("User ID")));
             Caption = 'User Name';
             Description = 'HIS113.DAKO';
             Editable = false;
@@ -87,7 +85,7 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
         field(50008; "HISCost Center Filter ZDE"; Text[50])
         {
             Caption = 'Cost Center Filter ZDE';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS318.DAKO';
 
             trigger OnValidate()
@@ -97,7 +95,7 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
                 // HIS318.DAKO--
             end;
         }
-        field(50009; "HISResponsibilityCenterFilter"; Text[100])
+        field(50009; HISResponsibilityCenterFilter; Text[100])
         {
             Caption = 'Responsibility Center Filter';
             DataClassification = CustomerContent;
@@ -107,19 +105,18 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
             var
                 rRespCenter: Record "Responsibility Center";
                 fRespCenterList: Page "Responsibility Center List";
-                UserSetup: Record "User Setup";
             begin
                 fRespCenterList.LookupMode(true);
-                if fRespCenterList.RunModal = ACTION::LookupOK then begin
+                if fRespCenterList.RunModal() = Action::LookupOK then begin
                     fRespCenterList.GetRecord(rRespCenter);
-                    if "HISResponsibilityCenterFilter" = '' then
-                        "HISResponsibilityCenterFilter" := rRespCenter.Code
+                    if HISResponsibilityCenterFilter = '' then
+                        HISResponsibilityCenterFilter := rRespCenter.Code
                     else
-                        "HISResponsibilityCenterFilter" := "HISResponsibilityCenterFilter" + '|' + rRespCenter.Code;
+                        HISResponsibilityCenterFilter := HISResponsibilityCenterFilter + '|' + rRespCenter.Code;
                 end;
             end;
         }
-        field(50010; "HISAllowSalesPostingwoJobNo"; Boolean)
+        field(50010; HISAllowSalesPostingwoJobNo; Boolean)
         {
             Caption = 'Allow Sales Posting without Job No.';
             DataClassification = CustomerContent;
@@ -134,19 +131,19 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
         field(50020; "HISAllow Purch. Order Release"; Boolean)
         {
             Caption = 'Allow Purch. Order Release';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS017.dko';
         }
-        field(50021; "HISAllowPurchInvoiceRelease"; Boolean)
+        field(50021; HISAllowPurchInvoiceRelease; Boolean)
         {
             Caption = 'Allow Purch. Invoice Release';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS017.dko';
         }
         field(50025; "HISAllow aWF To-Do deletion"; Boolean)
         {
             Caption = 'Allow aWF To-Do deletion';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS194.dako';
         }
         field(50026; "HISAllow Equipment License"; Boolean)
@@ -164,39 +161,44 @@ tableextension 50020 HIStableextension50020 extends "User Setup"
         field(50030; "HISAll Vendors visible"; Boolean)
         {
             Caption = 'All Vendors visible';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50200; "HISSAP Interface Administrator"; Boolean)
         {
             Caption = 'SAP Interface Administrator';
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
         field(50201; "HISCompliance Officer"; Boolean)
         {
             Caption = 'Compliance Officer';
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
         field(50600; "HISEdit Job Closing"; Boolean)
         {
             Caption = 'Edit Job Closing';
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
         field(50601; "HISEdit Job Sales Correction"; Boolean)
         {
             Caption = 'Edit Job Sales Correction';
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
         field(50602; "HISSet Job Status to Completed"; Boolean)
         {
             Caption = 'Set Job Status to Completed';
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
         field(50603; "HISUpdate Prices In Entries"; Boolean)
         {
             Caption = 'Update Prices In Entries';
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
     }
 }
-

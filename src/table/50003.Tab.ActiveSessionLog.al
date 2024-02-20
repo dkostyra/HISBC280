@@ -8,6 +8,7 @@ table 50003 "HISActive Session Log"
     // 001 KVS014  2019-09-27  dko/stw 802          created
 
     Caption = 'Active Session Log';
+    DataClassification = CustomerContent;
     DataPerCompany = false;
 
     fields
@@ -43,35 +44,38 @@ table 50003 "HISActive Session Log"
         }
         field(8; "Avg. Limited User"; Decimal)
         {
-            CalcFormula = Average("HISActive Session Log"."No. Limited User" WHERE(Date = FIELD(Date),
-                                                                                 Company = FIELD(Company),
-                                                                                 Identation = CONST(1)));
+            CalcFormula = average("HISActive Session Log"."No. Limited User" where(Date = field(Date),
+                                                                                 Company = field(Company),
+                                                                                 Identation = const(1)));
             Caption = 'Avg. Limited User';
             Editable = false;
             FieldClass = FlowField;
         }
         field(9; "Avg. Full User"; Decimal)
         {
-            CalcFormula = Average("HISActive Session Log"."No. Full User" WHERE(Date = FIELD(Date),
-                                                                              Company = FIELD(Company),
-                                                                              Identation = CONST(1)));
+            CalcFormula = average("HISActive Session Log"."No. Full User" where(Date = field(Date),
+                                                                              Company = field(Company),
+                                                                              Identation = const(1)));
             Caption = 'Avg. Full User';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(10; "Max. Limited User"; Decimal)
         {
-            CalcFormula = Max("HISActive Session Log"."No. Limited User" WHERE(Date = FIELD("Date Filter"),
-                                                                             Company = FIELD(Company),
-                                                                             Identation = CONST(1)));
+            CalcFormula = max("HISActive Session Log"."No. Limited User" where(Date = field("Date Filter"),
+                                                                             Company = field(Company),
+                                                                             Identation = const(1)));
             Caption = 'Max. Limited User';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(11; "Max Full User"; Decimal)
         {
-            CalcFormula = Max("HISActive Session Log"."No. Full User" WHERE(Date = FIELD("Date Filter"),
-                                                                          Company = FIELD(Company),
-                                                                          Identation = CONST(1)));
+            CalcFormula = max("HISActive Session Log"."No. Full User" where(Date = field("Date Filter"),
+                                                                          Company = field(Company),
+                                                                          Identation = const(1)));
             Caption = 'Max. Full User';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(100; "Date Filter"; Date)
@@ -81,6 +85,7 @@ table 50003 "HISActive Session Log"
         }
         field(101; Identation; Integer)
         {
+            Caption = 'Identation';
         }
         field(102; "Company Code"; Code[10])
         {
@@ -100,9 +105,11 @@ table 50003 "HISActive Session Log"
         }
         field(106; "Usage Full User %"; Decimal)
         {
+            Caption = 'Usage Full User %';
         }
         field(107; "Usage Limited User %"; Decimal)
         {
+            Caption = 'Usage Limited User %';
         }
     }
 
@@ -119,9 +126,4 @@ table 50003 "HISActive Session Log"
         {
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

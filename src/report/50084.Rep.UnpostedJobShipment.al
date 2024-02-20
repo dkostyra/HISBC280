@@ -1,6 +1,8 @@
 report 50084 "HIS Unposted Job - Shipment"
 
 {
+    ApplicationArea = All;
+    Caption = 'HIS Unposted Job - Shipment';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------
@@ -42,7 +44,7 @@ report 50084 "HIS Unposted Job - Shipment"
     // 012 2015-01-26  TMI  674          Use document texts from new table "Document Text Translation"
     // 013 2015-08-19  stw  868          Delete Name4 Fields and Decrease Addr Array from 11 to 10
     // 014 2016-06-16  stw  1122         Delete Obsolete IS-Service Tier Code
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // ---------------------------------------------------------------
@@ -1286,7 +1288,6 @@ report 50084 "HIS Unposted Job - Shipment"
                     Clear(CompanyInfo.Picture);
                 // stop psa010.tmi, psa011.tmi
 
-
                 if "Salesperson Code" = '' then begin
                     SalesPurchPerson.Init;
                     SalesPersonText := '';
@@ -1555,5 +1556,3 @@ report 50084 "HIS Unposted Job - Shipment"
     end;
 */
 }
-
-

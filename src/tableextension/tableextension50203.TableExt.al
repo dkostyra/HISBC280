@@ -1,7 +1,7 @@
 tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
 {
     // #1..128
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -19,7 +19,7 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
     //                                      Skip Added Tables
     //                         195          New Field 90000 "Job No. Filter" Code20
     //                         957          Indirect Cost % for Calculation
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -43,10 +43,7 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
     // 010 HIS     2023-12-12  DAKO                 New Field "Purch. Order No."
     fields
     {
-
         //Unsupported feature: Property Modification (CalcFormula) on ""Usage Qty. (Base)"(Field 35)".
-
-
 
         //Unsupported feature: Code Modification on ""No."(Field 6).OnValidate".
 
@@ -94,7 +91,6 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on "Requisition(Field 71).OnValidate".
 
         //trigger OnValidate()
@@ -125,7 +121,6 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         // STOP PSA191stw
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Invoicing Qty. %"(Field 180).OnValidate".
 
@@ -175,14 +170,14 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         field(50000; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS126.DAKO';
             TableRelation = "HISCustomer Reference"."Customer Reference No.";
 
             trigger OnLookup()
             var
-                rJob: Record Job;
                 rCustRef: Record "HISCustomer Reference";
+                rJob: Record Job;
                 fCustRef: Page "HISCustomer References";
             begin
                 // HIS126.DAKO++
@@ -193,7 +188,7 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
                 rCustRef.SetRange(Treated, false);
                 fCustRef.LookupMode := true;
                 fCustRef.SetTableView(rCustRef);
-                if fCustRef.RunModal = ACTION::LookupOK then begin
+                if fCustRef.RunModal() = Action::LookupOK then begin
                     fCustRef.GetRecord(rCustRef);
                     "HISCustomer Reference" := rCustRef."Customer Reference No.";
                 end;
@@ -203,7 +198,7 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         field(50001; "HISShip-to Vendor No."; Code[20])
         {
             Caption = 'Ship-to Vendor No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS135.DAKO';
             TableRelation = Vendor."No.";
 
@@ -221,14 +216,14 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         field(50002; "HISShip-to Vendor Address"; Code[10])
         {
             Caption = 'Ship-to Vendor Address';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS135.DAKO';
-            TableRelation = "Order Address".Code WHERE("Vendor No." = FIELD("HISShip-to Vendor No."));
+            TableRelation = "Order Address".Code where("Vendor No." = field("HISShip-to Vendor No."));
         }
         field(50003; "HISShip-to Customer No."; Code[20])
         {
             Caption = 'Ship-to Customer No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS135.DAKO';
             TableRelation = Customer."No.";
 
@@ -246,9 +241,9 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         field(50004; "HISShip-to Customer Address"; Code[10])
         {
             Caption = 'Ship-to Customer Address';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS135.DAKO';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("HISShip-to Customer No."));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("HISShip-to Customer No."));
 
             trigger OnValidate()
             begin
@@ -258,7 +253,7 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         field(50005; "HISShip-to Job Address"; Boolean)
         {
             Caption = 'Ship-to Job Address';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS146.DAKO';
 
             trigger OnValidate()
@@ -283,12 +278,12 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         field(50010; "HISVendor Item No."; Text[30])
         {
             Caption = 'Vendor Item No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS150.DAKO';
         }
         field(50011; "HISPurchase By Vendor Name"; Text[100])
         {
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Purchase By Vendor")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Purchase By Vendor")));
             Caption = 'Purchase By Vendor';
             Description = 'KVS001.stw';
             Editable = false;
@@ -297,23 +292,25 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         field(50020; "HISExpected Rcpt. Date"; Date)
         {
             Caption = 'Excpected Rcpt. Date';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS217.DAKO';
         }
         field(50021; "HISPromised Delivery Date"; Date)
         {
-            CalcFormula = Max("Purchase Line"."Promised Receipt Date" WHERE("Job No." = FIELD("Job No."),
-                                                                             "KVSPSATo-Do No." = FIELD("To-Do No.")));
+            CalcFormula = max("Purchase Line"."Promised Receipt Date" where("Job No." = field("Job No."),
+                                                                             "KVSPSATo-Do No." = field("To-Do No.")));
             Caption = 'Promised Del. Date (latest)';
             Description = 'HIS288.DAKO';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(50022; "HISDate Shipped"; Date)
         {
-            CalcFormula = Max("Purch. Rcpt. Line"."Posting Date" WHERE("Job No." = FIELD("Job No."),
-                                                                        "KVSPSATo-Do No." = FIELD("To-Do No.")));
+            CalcFormula = max("Purch. Rcpt. Line"."Posting Date" where("Job No." = field("Job No."),
+                                                                        "KVSPSATo-Do No." = field("To-Do No.")));
             Caption = 'Date Shipped';
             Description = 'HIS288.DAKO';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(50030; "HISCauser of Demand"; Code[50])
@@ -328,7 +325,7 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         }
         field(50031; "HISCauser of Demand Name"; Text[80])
         {
-            CalcFormula = Lookup(User."Full Name" WHERE("User Name" = FIELD("HISCauser of Demand")));
+            CalcFormula = lookup(User."Full Name" where("User Name" = field("HISCauser of Demand")));
             Caption = 'Causer of Demand Name';
             Description = 'HIS259.DAKO';
             Editable = false;
@@ -336,11 +333,11 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         }
         field(50032; "HISPurch. Order No."; Code[20])
         {
-            CalcFormula = Lookup("Purchase Line"."Document No." WHERE("Document Type" = CONST(Order),
-                                                                       Type = CONST(Item),
-                                                                       "No." = FIELD("No."),
-                                                                       "Location Code" = FIELD("Location Code"),
-                                                                       "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = lookup("Purchase Line"."Document No." where("Document Type" = const(Order),
+                                                                       Type = const(Item),
+                                                                       "No." = field("No."),
+                                                                       "Location Code" = field("Location Code"),
+                                                                       "Variant Code" = field("Variant Code")));
             Caption = 'Purch. Order No.';
             Description = 'HIS.DAKO';
             Editable = false;
@@ -349,6 +346,7 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         field(50040; "HISEPlan Import"; Boolean)
         {
             Caption = 'EPlan Import';
+            DataClassification = CustomerContent;
             Description = 'HIS301.DAKO';
         }
         field(50050; "HISBudget Calculation"; Boolean)
@@ -360,7 +358,7 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         field(50051; "HISSupplement Number"; Code[20])
         {
             Caption = 'Supplement Number';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = "HISSupplement Number".Code;
         }
@@ -401,12 +399,12 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISOverhead Level 1 (LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                                     "Job Budget Name" = FIELD("Job Budget Name"),
-                                                                                     "Version No." = FIELD("Version No."),
-                                                                                     "PSP Line No." = FIELD("PSP Line No."),
-                                                                                     "Line No." = FIELD("Line No."),
-                                                                                     "Sales Budget" = CONST(false)));
+            CalcFormula = sum("KVSPSA Job Budget Entry"."HISOverhead Level 1 (LCY)" where("Job No." = field("Job No."),
+                                                                                     "Job Budget Name" = field("Job Budget Name"),
+                                                                                     "Version No." = field("Version No."),
+                                                                                     "PSP Line No." = field("PSP Line No."),
+                                                                                     "Line No." = field("Line No."),
+                                                                                     "Sales Budget" = const(false)));
             Caption = 'Budget Overhead Level 1 (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -417,12 +415,12 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISOverhead Level 2 (LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                                     "Job Budget Name" = FIELD("Job Budget Name"),
-                                                                                     "Version No." = FIELD("Version No."),
-                                                                                     "PSP Line No." = FIELD("PSP Line No."),
-                                                                                     "Line No." = FIELD("Line No."),
-                                                                                     "Sales Budget" = CONST(false)));
+            CalcFormula = sum("KVSPSA Job Budget Entry"."HISOverhead Level 2 (LCY)" where("Job No." = field("Job No."),
+                                                                                     "Job Budget Name" = field("Job Budget Name"),
+                                                                                     "Version No." = field("Version No."),
+                                                                                     "PSP Line No." = field("PSP Line No."),
+                                                                                     "Line No." = field("Line No."),
+                                                                                     "Sales Budget" = const(false)));
             Caption = 'Budget Overhead Level 2 (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -433,12 +431,12 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISAdministrationOverhead(LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                                            "Job Budget Name" = FIELD("Job Budget Name"),
-                                                                                            "Version No." = FIELD("Version No."),
-                                                                                            "PSP Line No." = FIELD("PSP Line No."),
-                                                                                            "Line No." = FIELD("Line No."),
-                                                                                            "Sales Budget" = CONST(false)));
+            CalcFormula = sum("KVSPSA Job Budget Entry"."HISAdministrationOverhead(LCY)" where("Job No." = field("Job No."),
+                                                                                            "Job Budget Name" = field("Job Budget Name"),
+                                                                                            "Version No." = field("Version No."),
+                                                                                            "PSP Line No." = field("PSP Line No."),
+                                                                                            "Line No." = field("Line No."),
+                                                                                            "Sales Budget" = const(false)));
             Caption = 'Budget Administration Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -449,12 +447,12 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISSales Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                                   "Job Budget Name" = FIELD("Job Budget Name"),
-                                                                                   "Version No." = FIELD("Version No."),
-                                                                                   "PSP Line No." = FIELD("PSP Line No."),
-                                                                                   "Line No." = FIELD("Line No."),
-                                                                                   "Sales Budget" = CONST(false)));
+            CalcFormula = sum("KVSPSA Job Budget Entry"."HISSales Overhead (LCY)" where("Job No." = field("Job No."),
+                                                                                   "Job Budget Name" = field("Job Budget Name"),
+                                                                                   "Version No." = field("Version No."),
+                                                                                   "PSP Line No." = field("PSP Line No."),
+                                                                                   "Line No." = field("Line No."),
+                                                                                   "Sales Budget" = const(false)));
             Caption = 'Budget Sales Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -465,12 +463,12 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISRisk Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                                  "Job Budget Name" = FIELD("Job Budget Name"),
-                                                                                  "Version No." = FIELD("Version No."),
-                                                                                  "PSP Line No." = FIELD("PSP Line No."),
-                                                                                  "Line No." = FIELD("Line No."),
-                                                                                  "Sales Budget" = CONST(false)));
+            CalcFormula = sum("KVSPSA Job Budget Entry"."HISRisk Overhead (LCY)" where("Job No." = field("Job No."),
+                                                                                  "Job Budget Name" = field("Job Budget Name"),
+                                                                                  "Version No." = field("Version No."),
+                                                                                  "PSP Line No." = field("PSP Line No."),
+                                                                                  "Line No." = field("Line No."),
+                                                                                  "Sales Budget" = const(false)));
             Caption = 'Budget Risk Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -481,12 +479,12 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISInterest Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                                      "Job Budget Name" = FIELD("Job Budget Name"),
-                                                                                      "Version No." = FIELD("Version No."),
-                                                                                      "PSP Line No." = FIELD("PSP Line No."),
-                                                                                      "Line No." = FIELD("Line No."),
-                                                                                      "Sales Budget" = CONST(false)));
+            CalcFormula = sum("KVSPSA Job Budget Entry"."HISInterest Overhead (LCY)" where("Job No." = field("Job No."),
+                                                                                      "Job Budget Name" = field("Job Budget Name"),
+                                                                                      "Version No." = field("Version No."),
+                                                                                      "PSP Line No." = field("PSP Line No."),
+                                                                                      "Line No." = field("Line No."),
+                                                                                      "Sales Budget" = const(false)));
             Caption = 'Budget Interest Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -497,12 +495,12 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("KVSPSA Job Budget Entry"."HISTotalCostwithOverhead (LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                                             "Job Budget Name" = FIELD("Job Budget Name"),
-                                                                                             "Version No." = FIELD("Version No."),
-                                                                                             "PSP Line No." = FIELD("PSP Line No."),
-                                                                                             "Line No." = FIELD("Line No."),
-                                                                                             "Sales Budget" = CONST(false)));
+            CalcFormula = sum("KVSPSA Job Budget Entry"."HISTotalCostwithOverhead (LCY)" where("Job No." = field("Job No."),
+                                                                                             "Job Budget Name" = field("Job Budget Name"),
+                                                                                             "Version No." = field("Version No."),
+                                                                                             "PSP Line No." = field("PSP Line No."),
+                                                                                             "Line No." = field("Line No."),
+                                                                                             "Sales Budget" = const(false)));
             Caption = 'Budget Total Cost including Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -513,15 +511,15 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."HISOverhead Level 1 (LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                                 "Entry Type" = CONST(Usage),
-                                                                                 "Posting Date" = FIELD("Date Filter"),
-                                                                                 "KVSPSAWork Package Code" = FIELD("Work Package Code"),
-                                                                                 "KVSPSAPhase Code" = FIELD("Phase Code"),
-                                                                                 "KVSPSATask Code" = FIELD("Task Code"),
-                                                                                 "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                                 "KVSPSABudget Line No." = FIELD("Line No."),
-                                                                                 "Gen. Prod. Posting Group" = FILTER(<> 'AUSLOESE')));
+            CalcFormula = sum("Job Ledger Entry"."HISOverhead Level 1 (LCY)" where("Job No." = field("Job No."),
+                                                                                 "Entry Type" = const(Usage),
+                                                                                 "Posting Date" = field("Date Filter"),
+                                                                                 "KVSPSAWork Package Code" = field("Work Package Code"),
+                                                                                 "KVSPSAPhase Code" = field("Phase Code"),
+                                                                                 "KVSPSATask Code" = field("Task Code"),
+                                                                                 "KVSPSAStep Code" = field("Step Code"),
+                                                                                 "KVSPSABudget Line No." = field("Line No."),
+                                                                                 "Gen. Prod. Posting Group" = filter(<> 'AUSLOESE')));
             Caption = 'Usage Overhead Level 1 (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -532,15 +530,15 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."HISOverhead Level 2 (LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                                 "Entry Type" = CONST(Usage),
-                                                                                 "Posting Date" = FIELD("Date Filter"),
-                                                                                 "KVSPSAWork Package Code" = FIELD("Work Package Code"),
-                                                                                 "KVSPSAPhase Code" = FIELD("Phase Code"),
-                                                                                 "KVSPSATask Code" = FIELD("Task Code"),
-                                                                                 "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                                 "KVSPSABudget Line No." = FIELD("Line No."),
-                                                                                 "Gen. Prod. Posting Group" = FILTER(<> 'AUSLOESE')));
+            CalcFormula = sum("Job Ledger Entry"."HISOverhead Level 2 (LCY)" where("Job No." = field("Job No."),
+                                                                                 "Entry Type" = const(Usage),
+                                                                                 "Posting Date" = field("Date Filter"),
+                                                                                 "KVSPSAWork Package Code" = field("Work Package Code"),
+                                                                                 "KVSPSAPhase Code" = field("Phase Code"),
+                                                                                 "KVSPSATask Code" = field("Task Code"),
+                                                                                 "KVSPSAStep Code" = field("Step Code"),
+                                                                                 "KVSPSABudget Line No." = field("Line No."),
+                                                                                 "Gen. Prod. Posting Group" = filter(<> 'AUSLOESE')));
             Caption = 'Usage Overhead Level 2 (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -551,15 +549,15 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."HISAdministrationOverhead(LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                                        "Entry Type" = CONST(Usage),
-                                                                                        "Posting Date" = FIELD("Date Filter"),
-                                                                                        "KVSPSAWork Package Code" = FIELD("Work Package Code"),
-                                                                                        "KVSPSAPhase Code" = FIELD("Phase Code"),
-                                                                                        "KVSPSATask Code" = FIELD("Task Code"),
-                                                                                        "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                                        "KVSPSABudget Line No." = FIELD("Line No."),
-                                                                                        "Gen. Prod. Posting Group" = FILTER(<> 'AUSLOESE')));
+            CalcFormula = sum("Job Ledger Entry"."HISAdministrationOverhead(LCY)" where("Job No." = field("Job No."),
+                                                                                        "Entry Type" = const(Usage),
+                                                                                        "Posting Date" = field("Date Filter"),
+                                                                                        "KVSPSAWork Package Code" = field("Work Package Code"),
+                                                                                        "KVSPSAPhase Code" = field("Phase Code"),
+                                                                                        "KVSPSATask Code" = field("Task Code"),
+                                                                                        "KVSPSAStep Code" = field("Step Code"),
+                                                                                        "KVSPSABudget Line No." = field("Line No."),
+                                                                                        "Gen. Prod. Posting Group" = filter(<> 'AUSLOESE')));
             Caption = 'Usage Administration Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -570,15 +568,15 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."HISSales Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                               "Entry Type" = CONST(Usage),
-                                                                               "Posting Date" = FIELD("Date Filter"),
-                                                                               "KVSPSAWork Package Code" = FIELD("Work Package Code"),
-                                                                               "KVSPSAPhase Code" = FIELD("Phase Code"),
-                                                                               "KVSPSATask Code" = FIELD("Task Code"),
-                                                                               "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                               "KVSPSABudget Line No." = FIELD("Line No."),
-                                                                               "Gen. Prod. Posting Group" = FILTER(<> 'AUSLOESE')));
+            CalcFormula = sum("Job Ledger Entry"."HISSales Overhead (LCY)" where("Job No." = field("Job No."),
+                                                                               "Entry Type" = const(Usage),
+                                                                               "Posting Date" = field("Date Filter"),
+                                                                               "KVSPSAWork Package Code" = field("Work Package Code"),
+                                                                               "KVSPSAPhase Code" = field("Phase Code"),
+                                                                               "KVSPSATask Code" = field("Task Code"),
+                                                                               "KVSPSAStep Code" = field("Step Code"),
+                                                                               "KVSPSABudget Line No." = field("Line No."),
+                                                                               "Gen. Prod. Posting Group" = filter(<> 'AUSLOESE')));
             Caption = 'Usage Sales Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -589,15 +587,15 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."HISRisk Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                              "Entry Type" = CONST(Usage),
-                                                                              "Posting Date" = FIELD("Date Filter"),
-                                                                              "KVSPSAWork Package Code" = FIELD("Work Package Code"),
-                                                                              "KVSPSAPhase Code" = FIELD("Phase Code"),
-                                                                              "KVSPSATask Code" = FIELD("Task Code"),
-                                                                              "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                              "KVSPSABudget Line No." = FIELD("Line No."),
-                                                                              "Gen. Prod. Posting Group" = FILTER(<> 'AUSLOESE')));
+            CalcFormula = sum("Job Ledger Entry"."HISRisk Overhead (LCY)" where("Job No." = field("Job No."),
+                                                                              "Entry Type" = const(Usage),
+                                                                              "Posting Date" = field("Date Filter"),
+                                                                              "KVSPSAWork Package Code" = field("Work Package Code"),
+                                                                              "KVSPSAPhase Code" = field("Phase Code"),
+                                                                              "KVSPSATask Code" = field("Task Code"),
+                                                                              "KVSPSAStep Code" = field("Step Code"),
+                                                                              "KVSPSABudget Line No." = field("Line No."),
+                                                                              "Gen. Prod. Posting Group" = filter(<> 'AUSLOESE')));
             Caption = 'Usage Risk Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -608,15 +606,15 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."HISInterest Overhead (LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                                  "Entry Type" = CONST(Usage),
-                                                                                  "Posting Date" = FIELD("Date Filter"),
-                                                                                  "KVSPSAWork Package Code" = FIELD("Work Package Code"),
-                                                                                  "KVSPSAPhase Code" = FIELD("Phase Code"),
-                                                                                  "KVSPSATask Code" = FIELD("Task Code"),
-                                                                                  "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                                  "KVSPSABudget Line No." = FIELD("Line No."),
-                                                                                  "Gen. Prod. Posting Group" = FILTER(<> 'AUSLOESE')));
+            CalcFormula = sum("Job Ledger Entry"."HISInterest Overhead (LCY)" where("Job No." = field("Job No."),
+                                                                                  "Entry Type" = const(Usage),
+                                                                                  "Posting Date" = field("Date Filter"),
+                                                                                  "KVSPSAWork Package Code" = field("Work Package Code"),
+                                                                                  "KVSPSAPhase Code" = field("Phase Code"),
+                                                                                  "KVSPSATask Code" = field("Task Code"),
+                                                                                  "KVSPSAStep Code" = field("Step Code"),
+                                                                                  "KVSPSABudget Line No." = field("Line No."),
+                                                                                  "Gen. Prod. Posting Group" = filter(<> 'AUSLOESE')));
             Caption = 'Usage Interest Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -627,15 +625,15 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Job Ledger Entry"."HISTotalCostwithOverhead (LCY)" WHERE("Job No." = FIELD("Job No."),
-                                                                                         "Entry Type" = CONST(Usage),
-                                                                                         "Posting Date" = FIELD("Date Filter"),
-                                                                                         "KVSPSAWork Package Code" = FIELD("Work Package Code"),
-                                                                                         "KVSPSAPhase Code" = FIELD("Phase Code"),
-                                                                                         "KVSPSATask Code" = FIELD("Task Code"),
-                                                                                         "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                                         "KVSPSABudget Line No." = FIELD("Line No."),
-                                                                                         "Gen. Prod. Posting Group" = FILTER(<> 'AUSLOESE')));
+            CalcFormula = sum("Job Ledger Entry"."HISTotalCostwithOverhead (LCY)" where("Job No." = field("Job No."),
+                                                                                         "Entry Type" = const(Usage),
+                                                                                         "Posting Date" = field("Date Filter"),
+                                                                                         "KVSPSAWork Package Code" = field("Work Package Code"),
+                                                                                         "KVSPSAPhase Code" = field("Phase Code"),
+                                                                                         "KVSPSATask Code" = field("Task Code"),
+                                                                                         "KVSPSAStep Code" = field("Step Code"),
+                                                                                         "KVSPSABudget Line No." = field("Line No."),
+                                                                                         "Gen. Prod. Posting Group" = filter(<> 'AUSLOESE')));
             Caption = 'Usage Total Cost including Overhead (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -651,13 +649,13 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         field(50615; "HISCommitment w OH Lvl 1 (LCY)"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("Purchase Line"."HISOutstAmt w. OH Lvl 1 (LCY)" WHERE("Document Type" = CONST(Order),
-                                                                                     "Job No." = FIELD("Job No."),
-                                                                                     "KVSPSAWork Package Code" = FIELD("Work Package Code"),
-                                                                                     "KVSPSAPhase Code" = FIELD("Phase Code"),
-                                                                                     "KVSPSATask Code" = FIELD("Task Code"),
-                                                                                     "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                                     "KVSPSABudget Line No." = FIELD("Line No.")));
+            CalcFormula = sum("Purchase Line"."HISOutstAmt w. OH Lvl 1 (LCY)" where("Document Type" = const(Order),
+                                                                                     "Job No." = field("Job No."),
+                                                                                     "KVSPSAWork Package Code" = field("Work Package Code"),
+                                                                                     "KVSPSAPhase Code" = field("Phase Code"),
+                                                                                     "KVSPSATask Code" = field("Task Code"),
+                                                                                     "KVSPSAStep Code" = field("Step Code"),
+                                                                                     "KVSPSABudget Line No." = field("Line No.")));
             Caption = 'Commitment with Overhead Level 1 (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -666,13 +664,13 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         field(50616; "HISCommitment w OH Lvl 2 (LCY)"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("Purchase Line"."HISOutstAmt w. OH Lvl 2 (LCY)" WHERE("Document Type" = CONST(Order),
-                                                                                     "Job No." = FIELD("Job No."),
-                                                                                     "KVSPSAWork Package Code" = FIELD("Work Package Code"),
-                                                                                     "KVSPSAPhase Code" = FIELD("Phase Code"),
-                                                                                     "KVSPSATask Code" = FIELD("Task Code"),
-                                                                                     "KVSPSAStep Code" = FIELD("Step Code"),
-                                                                                     "KVSPSABudget Line No." = FIELD("Line No.")));
+            CalcFormula = sum("Purchase Line"."HISOutstAmt w. OH Lvl 2 (LCY)" where("Document Type" = const(Order),
+                                                                                     "Job No." = field("Job No."),
+                                                                                     "KVSPSAWork Package Code" = field("Work Package Code"),
+                                                                                     "KVSPSAPhase Code" = field("Phase Code"),
+                                                                                     "KVSPSATask Code" = field("Task Code"),
+                                                                                     "KVSPSAStep Code" = field("Step Code"),
+                                                                                     "KVSPSABudget Line No." = field("Line No.")));
             Caption = 'Commitment with Overhead Level 2 (LCY)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -680,7 +678,7 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSA Job Budget Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSA Job Budget Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -696,7 +694,6 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
     //     {
     //     }
     // }
-
 
     //Unsupported feature: Code Modification on "UpdateJobTeam(PROCEDURE 5025933)".
 
@@ -725,7 +722,6 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
     #1..10
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "UpdUnitCost(PROCEDURE 5025886)".
 
@@ -771,7 +767,6 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "UpdateItemPurchQTYPrice(PROCEDURE 5025889)".
 
     //procedure UpdateItemPurchQTYPrice();
@@ -813,9 +808,5 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
     end;
 
     var
-        _KVSV_: Boolean;
-        AdditionMgt: Codeunit "HISAddition Mgt.";
-        ExtPSAJobBudgetLine: Codeunit "HISExt. PSA Job Budget Line";
         SkipAddedTablesCorrect: Boolean;
 }
-

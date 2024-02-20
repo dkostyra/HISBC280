@@ -19,25 +19,24 @@ pageextension 50138 HISpageextension50138 extends "Physical Inventory Order"
         {
             field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
 
                 trigger OnValidate()
                 begin
                     // HIS098.DAKO++
-                    CurrPage.Update;
+                    CurrPage.Update();
                     // HIS098.DAKO--
                 end;
             }
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 DrillDown = false;
-                ApplicationArea = All;
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

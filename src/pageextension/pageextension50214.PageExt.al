@@ -2,7 +2,7 @@
 pageextension 50214 HISpageextension50214 extends "KVSPSAG/L Integration Codes"
 {
     // #1..15
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,10 +17,12 @@ pageextension 50214 HISpageextension50214 extends "KVSPSAG/L Integration Codes"
         {
             field("HISShow in Evaluation Template"; Rec."HISShow in Evaluation Template")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
-            field("HISEvaluationafterClInvoice"; Rec."HISEvaluationafterClInvoice")
+            field(HISEvaluationafterClInvoice; Rec.HISEvaluationafterClInvoice)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -28,15 +30,18 @@ pageextension 50214 HISpageextension50214 extends "KVSPSAG/L Integration Codes"
         {
             field("HISPrint in Job Reporting"; Rec."HISPrint in Job Reporting")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISText for Job Reporting"; Rec."HISText for Job Reporting")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 ToolTip = 'If empty, the description will be printed.';
             }
             field("HISJob Reporting Order"; Rec."HISJob Reporting Order")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -44,4 +49,3 @@ pageextension 50214 HISpageextension50214 extends "KVSPSAG/L Integration Codes"
 }
 
 #pragma implicitwith restore
-

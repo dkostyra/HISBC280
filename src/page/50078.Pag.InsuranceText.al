@@ -1,16 +1,17 @@
 #pragma implicitwith disable
 page 50078 "HISInsurance Text"
 {
+    ApplicationArea = All;
     AutoSplitKey = true;
     Caption = 'Insurance Text';
     PageType = ListPart;
     SourceTable = "HISInsurance Text Line";
-    SourceTableView = SORTING("Table No.", Code, "Line No.")
-                      ORDER(Ascending);
+    SourceTableView = sorting("Table No.", Code, "Line No.")
+                      order(ascending);
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -21,7 +22,7 @@ page 50078 "HISInsurance Text"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("&Edit")
             {
@@ -34,8 +35,8 @@ page 50078 "HISInsurance Text"
                 trigger OnAction()
                 begin
                     // START PSA006.stw
-                    Rec.EditText;
-                    CurrPage.Update;
+                    Rec.EditText();
+                    CurrPage.Update();
                     // STOP PSA006.stw
                 end;
             }
@@ -44,4 +45,3 @@ page 50078 "HISInsurance Text"
 }
 
 #pragma implicitwith restore
-

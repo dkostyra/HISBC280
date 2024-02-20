@@ -1,97 +1,77 @@
 codeunit 50800 "HISOutline Agreement Mgt."
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     39           created
-
-
-    trigger OnRun()
-    begin
-    end;
-
     var
         C_KVS_NoChangeWithPostedEntriesJob: Label 'For %1 %2 already exist job or job-time ledger entries for outline agreement relevant PSP-Lines. %3 must not be changed.';
         C_KVS_NoChangeWithPostedEntriesPSP: Label 'For %1 %2 already exist job or job-time ledger entries for outline agreement relevant PSP-Lines. %3 must not be changed.';
 
-    [EventSubscriber(ObjectType::Codeunit, 2, 'OnCompanyInitialize', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company-Initialize", 'OnCompanyInitialize', '', false, false)]
     local procedure InitOutlineAgreementOnCompanyInitialize()
     begin
-        InitSetupTable;
+        InitSetupTable();
     end;
 
     local procedure InitSetupTable()
     var
         OutlineAgreementSetupLoc: Record "HISOutline Agreement Setup";
     begin
-        if not OutlineAgreementSetupLoc.FindFirst then begin
-            OutlineAgreementSetupLoc.Init;
+        if not OutlineAgreementSetupLoc.FindFirst() then begin
+            OutlineAgreementSetupLoc.Init();
             OutlineAgreementSetupLoc.Insert(true);
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 167, 'OnBeforeValidateEvent', 'HISOutline Agreement No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Job, 'OnBeforeValidateEvent', 'HISOutline Agreement No.', false, false)]
     local procedure CheckPostingsOnBeforeValidateOutlineAgreementNoInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     begin
-        if Rec."HISOutline Agreement No." = xRec."HISOutline Agreement No." then begin
+        if Rec."HISOutline Agreement No." = xRec."HISOutline Agreement No." then
             exit;
-        end;
 
-        if JobHasPostedEntries(Rec) then begin
+        if JobHasPostedEntries(Rec) then
             Error(C_KVS_NoChangeWithPostedEntriesJob, Rec.TableCaption, Rec."No.", Rec.FieldCaption("HISOutline Agreement No."));
-        end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 167, 'OnAfterValidateEvent', 'HISOutline Agreement No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Job, 'OnAfterValidateEvent', 'HISOutline Agreement No.', false, false)]
     local procedure UpdatePSPLinesOnAfterValidateOutlineAgreementNoInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     var
         PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
-        if Rec."HISOutline Agreement No." = xRec."HISOutline Agreement No." then begin
+        if Rec."HISOutline Agreement No." = xRec."HISOutline Agreement No." then
             exit;
-        end;
 
         // Update PSP Lines (Even not active one)
-        PSAJobPSPLineLoc.Reset;
+        PSAJobPSPLineLoc.Reset();
         PSAJobPSPLineLoc.SetRange("Job No.", Rec."No.");
-        PSAJobPSPLineLoc.SetRange("HISOutlineAgreementPerformance", true);
-        if PSAJobPSPLineLoc.FINDSET(TRUE) then begin
+        PSAJobPSPLineLoc.SetRange(HISOutlineAgreementPerformance, true);
+        if PSAJobPSPLineLoc.FindSet(true) then
             repeat
                 PSAJobPSPLineLoc.Validate("HISOutline Agreement No.", Rec."HISOutline Agreement No.");
                 PSAJobPSPLineLoc.Modify(false);
-            until PSAJobPSPLineLoc.Next = 0;
-        end;
+            until PSAJobPSPLineLoc.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnAfterValidateEvent', 'HISOutlineAgreementPerformance', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, 'OnAfterValidateEvent', 'HISOutlineAgreementPerformance', false, false)]
     local procedure FillOutlineAgreementNoAfterValidateOutlineAgreementPerformanceInPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     var
         JobLoc: Record Job;
     begin
-        if Rec.HISOutlineAgreementPerformance = xRec."HISOutlineAgreementPerformance" then begin
+        if Rec.HISOutlineAgreementPerformance = xRec.HISOutlineAgreementPerformance then
             exit;
-        end;
         Rec.TestField("Job No.");
-        if Rec."HISOutlineAgreementPerformance" then begin
+        if Rec.HISOutlineAgreementPerformance then begin
             JobLoc.Get(Rec."Job No.");
             Rec.Validate("HISOutline Agreement No.", JobLoc."HISOutline Agreement No.");
-        end else begin
+        end else
             Rec.Validate("HISOutline Agreement No.", '');
-        end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026264, 'OnBeforeValidateEvent', 'HISOutline Agreement No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, 'OnBeforeValidateEvent', 'HISOutline Agreement No.', false, false)]
     local procedure CheckPostingsOnBeforeValidateOutlineAgreementNoInPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        if Rec."HISOutline Agreement No." = xRec."HISOutline Agreement No." then begin
+        if Rec."HISOutline Agreement No." = xRec."HISOutline Agreement No." then
             exit;
-        end;
 
-        if PSPLineHasPostedEntries(Rec) then begin
-            Error(C_KVS_NoChangeWithPostedEntriesPSP, Rec.TableCaption, Rec.GetLineNoAndUniquePos, Rec.FieldCaption("HISOutline Agreement No."));
-        end;
+        if PSPLineHasPostedEntries(Rec) then
+            Error(C_KVS_NoChangeWithPostedEntriesPSP, Rec.TableCaption, Rec.GetLineNoAndUniquePos(), Rec.FieldCaption("HISOutline Agreement No."));
     end;
 
     local procedure JobHasPostedEntries(var JobVar: Record Job) HasEntriesRetValue: Boolean
@@ -100,19 +80,18 @@ codeunit 50800 "HISOutline Agreement Mgt."
         PSPLinespostedJTLELoc: Query "HISPSP Lines posted (JTLE)";
     begin
         PSPLinespostedJLELoc.SetRange(JobNoFilter, JobVar."No.");
-        PSPLinespostedJLELoc.Setfilter(OutlineAgreementPerfFilter, '=true');
-        PSPLinespostedJLELoc.Open;
-        HasEntriesRetValue := PSPLinespostedJLELoc.Read;
-        PSPLinespostedJLELoc.Close;
-        if HasEntriesRetValue then begin
+        PSPLinespostedJLELoc.SetFilter(OutlineAgreementPerfFilter, '=true');
+        PSPLinespostedJLELoc.Open();
+        HasEntriesRetValue := PSPLinespostedJLELoc.Read();
+        PSPLinespostedJLELoc.Close();
+        if HasEntriesRetValue then
             exit;
-        end;
 
         PSPLinespostedJTLELoc.SetRange(JobNoFilter, JobVar."No.");
         PSPLinespostedJTLELoc.SetRange(OutlineAgreementPerfFilter, true);
-        PSPLinespostedJTLELoc.Open;
-        HasEntriesRetValue := PSPLinespostedJTLELoc.Read;
-        PSPLinespostedJTLELoc.Close;
+        PSPLinespostedJTLELoc.Open();
+        HasEntriesRetValue := PSPLinespostedJTLELoc.Read();
+        PSPLinespostedJTLELoc.Close();
     end;
 
     local procedure PSPLineHasPostedEntries(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) HasEntriesRetValue: Boolean
@@ -124,20 +103,18 @@ codeunit 50800 "HISOutline Agreement Mgt."
         PSPLinespostedJLELoc.SetRange(JobBudgetNameFilter, PSAJobPSPLineVar."Job Budget Name");
         PSPLinespostedJLELoc.SetRange(VersionNoFilter, PSAJobPSPLineVar."Version No.");
         PSPLinespostedJLELoc.SetRange(LineNoFilter, PSAJobPSPLineVar."Line No.");
-        PSPLinespostedJLELoc.Open;
-        HasEntriesRetValue := PSPLinespostedJLELoc.Read;
-        PSPLinespostedJLELoc.Close;
-        if HasEntriesRetValue then begin
+        PSPLinespostedJLELoc.Open();
+        HasEntriesRetValue := PSPLinespostedJLELoc.Read();
+        PSPLinespostedJLELoc.Close();
+        if HasEntriesRetValue then
             exit;
-        end;
 
         PSPLinespostedJTLELoc.SetRange(JobNoFilter, PSAJobPSPLineVar."Job No.");
         PSPLinespostedJTLELoc.SetRange(JobBudgetNameFilter, PSAJobPSPLineVar."Job Budget Name");
         PSPLinespostedJTLELoc.SetRange(VersionNoFilter, PSAJobPSPLineVar."Version No.");
         PSPLinespostedJTLELoc.SetRange(LineNoFilter, PSAJobPSPLineVar."Line No.");
-        PSPLinespostedJTLELoc.Open;
-        HasEntriesRetValue := PSPLinespostedJTLELoc.Read;
-        PSPLinespostedJTLELoc.Close;
+        PSPLinespostedJTLELoc.Open();
+        HasEntriesRetValue := PSPLinespostedJTLELoc.Read();
+        PSPLinespostedJTLELoc.Close();
     end;
 }
-

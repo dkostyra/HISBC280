@@ -1,5 +1,6 @@
 report 50037 "Set Salespers./Purch. blocked"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,24 +14,23 @@ report 50037 "Set Salespers./Purch. blocked"
 
     dataset
     {
-        dataitem("Employee/T"; "EmployeeTVX")
+        dataitem("Employee/T"; EmployeeTVX)
         {
             dataitem(Employee; Employee)
             {
-                DataItemLink = "No." = FIELD("No.");
+                DataItemLink = "No." = field("No.");
                 dataitem("Salesperson/Purchaser"; "Salesperson/Purchaser")
                 {
-                    DataItemLink = Code = FIELD("Salespers./Purch. Code");
+                    DataItemLink = Code = field("Salespers./Purch. Code");
 
                     trigger OnAfterGetRecord()
                     begin
-                        if "Employee/T"."Leaving Date" <= Today then begin
+                        if "Employee/T"."Leaving Date" <= Today then
                             if Blocked then begin
                                 Blocked := true;
                                 Modify(true);
                                 InsertNote("Salesperson/Purchaser");
                             end;
-                        end;
                     end;
                 }
             }
@@ -39,18 +39,6 @@ report 50037 "Set Salespers./Purch. blocked"
             begin
                 SetFilter("Leaving Date", '<>%1&<=%2', 0D, Today);
             end;
-        }
-    }
-
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
         }
     }
 
@@ -63,15 +51,15 @@ report 50037 "Set Salespers./Purch. blocked"
 
     local procedure InsertNote(pSalespers: Record "Salesperson/Purchaser")
     var
-        RecRef: RecordRef;
         RecordLink: Record "Record Link";
+        RecRef: RecordRef;
         OStr: OutStream;
     begin
         RecRef.GetTable(pSalespers);
-        RecordLink.Init;
+        RecordLink.Init();
         RecordLink."Link ID" := 0;
         RecordLink."Record ID" := RecRef.RecordId;
-        RecordLink.URL1 := GetUrl(CLIENTTYPE::Current, CompanyName, OBJECTTYPE::Page, PAGE::"Salesperson/Purchaser Card");
+        RecordLink.URL1 := GetUrl(ClientType::Current, CompanyName, ObjectType::Page, Page::"Salesperson/Purchaser Card");
         RecordLink.Type := RecordLink.Type::Note;
         RecordLink.Created := CurrentDateTime;
         RecordLink."User ID" := UserId;
@@ -79,8 +67,8 @@ report 50037 "Set Salespers./Purch. blocked"
         RecordLink.Notify := true;
         RecordLink.Note.CreateOutStream(OStr);
         //SetText(BlockedForLeavingDateTxt, RecordLink);
-        Ostr.WriteText(BlockedForLeavingDateTxt);
-        RecordLink.Insert;
+        OStr.WriteText(BlockedForLeavingDateTxt);
+        RecordLink.Insert();
     end;
 
     // local procedure SetText(NoteText: Text; var RecordLink: Record "Record Link")
@@ -123,4 +111,3 @@ report 50037 "Set Salespers./Purch. blocked"
     //     end;
     // end;
 }
-

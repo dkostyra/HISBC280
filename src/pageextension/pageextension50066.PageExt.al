@@ -3,7 +3,6 @@ pageextension 50066 HISpageextension50066 extends "Purchase Statistics"
 {
     // 004 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
 
-
     //Unsupported feature: Code Modification on "OnOpenPage".
 
     //trigger OnOpenPage()
@@ -32,19 +31,19 @@ pageextension 50066 HISpageextension50066 extends "Purchase Statistics"
     trigger OnOpenPage()
     begin
         // HIS.DAKO++
-        SetVendorFilter;
+        SetVendorFilter();
         // HIS.DAKO--
     end;
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
@@ -54,4 +53,3 @@ pageextension 50066 HISpageextension50066 extends "Purchase Statistics"
 }
 
 #pragma implicitwith restore
-

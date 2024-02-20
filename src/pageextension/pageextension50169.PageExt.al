@@ -2,7 +2,7 @@
 pageextension 50169 HISpageextension50169 extends "Purchase Order Archives"
 {
     // #1..11
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,7 +10,7 @@ pageextension 50169 HISpageextension50169 extends "Purchase Order Archives"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-30  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GMBH
     // ---------------------------------------------------------------
@@ -24,8 +24,8 @@ pageextension 50169 HISpageextension50169 extends "Purchase Order Archives"
         {
             field("HISPosting Description"; Rec."Posting Description")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
-                ApplicationArea = ALl;
             }
         }
         // ToDo : ECM File Plan Integration
@@ -38,15 +38,6 @@ pageextension 50169 HISpageextension50169 extends "Purchase Order Archives"
         //     }
         // }
     }
-
-    var
-        _ECMLoc_: Boolean;
-    //ECMManagementLoc: Codeunit "HISECM Management";
-
-    var
-        _ECM_: Boolean;
-        FilePlanActive: Boolean;
-
 
     //Unsupported feature: Code Insertion on "OnAfterGetCurrRecord".
 
@@ -62,7 +53,6 @@ pageextension 50169 HISpageextension50169 extends "Purchase Order Archives"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
     //trigger (Variable: _ECMLoc_)()
@@ -71,7 +61,6 @@ pageextension 50169 HISpageextension50169 extends "Purchase Order Archives"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -95,4 +84,3 @@ pageextension 50169 HISpageextension50169 extends "Purchase Order Archives"
 }
 
 #pragma implicitwith restore
-

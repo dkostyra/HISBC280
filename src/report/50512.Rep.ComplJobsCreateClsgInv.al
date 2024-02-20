@@ -1,5 +1,7 @@
 report 50512 "Compl. Jobs/Create Clsg Inv."
 {
+    ApplicationArea = All;
+    Caption = 'Compl. Jobs/Create Clsg Inv.';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------
@@ -52,7 +54,6 @@ report 50512 "Compl. Jobs/Create Clsg Inv."
 
     requestpage
     {
-
         layout
         {
         }
@@ -80,4 +81,3 @@ report 50512 "Compl. Jobs/Create Clsg Inv."
         ProgessBarUpdateTxt: Label 'Jobs will be checked. Please wait!';
         */
 }
-

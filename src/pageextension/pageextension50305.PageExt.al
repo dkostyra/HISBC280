@@ -8,7 +8,7 @@
 //     // No. Update  Date        Dev     ToDo         Description
 //     // ---------------------------------------------------------------
 //     // 001         2021-12-10  HHX24   1425         Add ECMBridge
-//     // 
+//     //
 //     // 000         2022-07-14  HHX24                Merged from NAV2016
 //     layout
 //     {
@@ -29,7 +29,6 @@
 //         FilePlanActive: Boolean;
 //         QueryActive: Boolean;
 //         ECMBridge: Codeunit ECMBridge;
-
 
 //     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -55,7 +54,6 @@
 //     */
 //     //end;
 
-
 //     //Unsupported feature: Code Insertion on "OnNextRecord".
 
 //     //trigger OnNextRecord()
@@ -72,7 +70,6 @@
 //     // Stop KVS001
 //     */
 //     //end;
-
 
 //     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -100,4 +97,3 @@
 //     */
 //     //end;
 // }
-

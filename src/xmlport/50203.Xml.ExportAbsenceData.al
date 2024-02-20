@@ -6,7 +6,7 @@ xmlport 50203 "HISExport Absence Data"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-09  stw     133          Created
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -24,14 +24,14 @@ xmlport 50203 "HISExport Absence Data"
             tableelement(absenceexportbuffer; "HISSAP Absence Export Buffer")
             {
                 XmlName = 'AbsenceExportBuffer';
-                fieldelement(EmployeeNo; AbsenceExportBuffer."Employee No.") { }
+                fieldelement(EmployeeNo; absenceexportbuffer."Employee No.") { }
                 textelement(startdateout)
                 {
                     XmlName = 'StartDate';
 
                     trigger OnBeforePassVariable()
                     begin
-                        StartDateOut := MyFormatDate(AbsenceExportBuffer."From Date");
+                        startdateout := MyFormatDate(absenceexportbuffer."From Date");
                     end;
                 }
                 textelement(enddateout)
@@ -40,11 +40,11 @@ xmlport 50203 "HISExport Absence Data"
 
                     trigger OnBeforePassVariable()
                     begin
-                        EndDateOut := MyFormatDate(AbsenceExportBuffer."To Date");
+                        enddateout := MyFormatDate(absenceexportbuffer."To Date");
                     end;
                 }
-                fieldelement(AbsenceReason; AbsenceExportBuffer."Cause of Absence Code") { }
-                fieldelement(DayCount; AbsenceExportBuffer."Day Count") { }
+                fieldelement(AbsenceReason; absenceexportbuffer."Cause of Absence Code") { }
+                fieldelement(DayCount; absenceexportbuffer."Day Count") { }
 
                 trigger OnAfterGetRecord()
                 begin
@@ -58,11 +58,6 @@ xmlport 50203 "HISExport Absence Data"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
@@ -93,4 +88,3 @@ xmlport 50203 "HISExport Absence Data"
         exit(Format(Date, 8, '<Year4><Month,2><Day,2>'));
     end;
 }
-

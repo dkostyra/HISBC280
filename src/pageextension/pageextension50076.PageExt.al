@@ -1,7 +1,7 @@
 pageextension 50076 HISpageextension50076 extends "Report Selection - Sales"
 {
     // #1..45
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -16,7 +16,6 @@ pageextension 50076 HISpageextension50076 extends "Report Selection - Sales"
         }
     }
 
-
     //Unsupported feature: Property Modification (OptionString) on "ReportUsage2(Variable 1000)".
 
     //var
@@ -26,7 +25,6 @@ pageextension 50076 HISpageextension50076 extends "Report Selection - Sales"
     //>>>> MODIFIED VALUE:
     //ReportUsage2 : Quote,"Blanket Order",Order,Invoice,"Work Order","Return Order","Credit Memo",Shipment,"Return Receipt","Sales Document - Test","Prepayment Document - Test","Archived Quote","Archived Order","Archived Return Order","Pick Instruction","Customer Statement","Draft Invoice","Pro Forma Invoice","Archived Blanket Order",,,,,,,,,"Contract Confirm.","Advance Invoice","Advance Credit Memo","Advance Closing Credit Memo",,,"Pro Forma Credit Memo";
     //Variable type has not been exported.
-
 
     //Unsupported feature: Code Modification on "SetUsageFilter(PROCEDURE 1)".
 
@@ -60,7 +58,6 @@ pageextension 50076 HISpageextension50076 extends "Report Selection - Sales"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "InitUsageFilter(PROCEDURE 2)".
 
     //procedure InitUsageFilter();
@@ -92,4 +89,3 @@ pageextension 50076 HISpageextension50076 extends "Report Selection - Sales"
     */
     //end;
 }
-

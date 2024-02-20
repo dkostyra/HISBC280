@@ -6,8 +6,8 @@ xmlport 50200 "HISImport HR Cockpit Data"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-09  stw     131          Created
-    // 
-    // 
+    //
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -16,9 +16,9 @@ xmlport 50200 "HISImport HR Cockpit Data"
     // 001 HIS028  2019-11-22  DAKO    948          Write Protocol Record
 
     Caption = 'Import HR Cockpit Data';
-    Format = VariableText;
     FieldDelimiter = '<None>';
     FieldSeparator = ';';
+    Format = VariableText;
     FormatEvaluate = Xml;
     RecordSeparator = '<CR/LF>';
     //UseDefaultNamespace = true;
@@ -37,12 +37,11 @@ xmlport 50200 "HISImport HR Cockpit Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if AccountUnitInput <> SAPInterfaceSetup."Accounting Unit" then begin
+                        if accountunitinput <> SAPInterfaceSetup."Accounting Unit" then begin
                             IncHRDataHeader.Status := IncHRDataHeader.Status::Error;
-                            IncHrDataLine."Incoming Accounting Unit" := AccountUnitInput;
-                        end else begin
-                            IncHrDataLine."Incoming Accounting Unit" := AccountUnitInput;
-                        end;
+                            inchrdataline."Incoming Accounting Unit" := accountunitinput;
+                        end else
+                            inchrdataline."Incoming Accounting Unit" := accountunitinput;
                     end;
                 }
                 textelement(employeenoinput)
@@ -51,14 +50,13 @@ xmlport 50200 "HISImport HR Cockpit Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if EmployeeNoInput <> '' then begin
-                            IncHrDataLine."Employee No." := DelChr(EmployeeNoInput, '<', '0');
-                        end;
+                        if employeenoinput <> '' then
+                            inchrdataline."Employee No." := DelChr(employeenoinput, '<', '0');
                     end;
                 }
-                fieldelement(Abbrev; IncHrDataLine.Abbreviation)
+                fieldelement(Abbrev; inchrdataline.Abbreviation)
                 {
-                    FieldValidate = no;
+                    FieldValidate = No;
                 }
                 textelement(sexinput)
                 {
@@ -66,52 +64,48 @@ xmlport 50200 "HISImport HR Cockpit Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if SexInput <> '' then begin
-                            case SexInput of
+                        if sexinput <> '' then
+                            case sexinput of
                                 '0':
-                                    begin
-                                        IncHrDataLine.Sex := IncHrDataLine.Sex::" ";
-                                    end;
+
+                                    inchrdataline.Sex := inchrdataline.Sex::" ";
                                 '1':
-                                    begin
-                                        IncHrDataLine.Sex := IncHrDataLine.Sex::Male;
-                                    end;
+
+                                    inchrdataline.Sex := inchrdataline.Sex::Male;
                                 '2':
-                                    begin
-                                        IncHrDataLine.Sex := IncHrDataLine.Sex::Female;
-                                    end;
+
+                                    inchrdataline.Sex := inchrdataline.Sex::Female;
                             end;
-                        end;
                     end;
                 }
-                fieldelement(FirstName; IncHrDataLine."First Name")
+                fieldelement(FirstName; inchrdataline."First Name")
                 {
-                    FieldValidate = no;
+                    FieldValidate = No;
                 }
-                fieldelement(LastName; IncHrDataLine."Last Name")
+                fieldelement(LastName; inchrdataline."Last Name")
                 {
-                    FieldValidate = no;
+                    FieldValidate = No;
                 }
-                fieldelement(Street; IncHrDataLine.Address)
+                fieldelement(Street; inchrdataline.Address)
                 {
-                    FieldValidate = no;
+                    FieldValidate = No;
                 }
-                fieldelement(Street2; IncHrDataLine."Address 2") { }
-                fieldelement(PostCode; IncHrDataLine."Post Code")
+                fieldelement(Street2; inchrdataline."Address 2") { }
+                fieldelement(PostCode; inchrdataline."Post Code")
                 {
-                    FieldValidate = no;
+                    FieldValidate = No;
                 }
-                fieldelement(City; IncHrDataLine.City)
+                fieldelement(City; inchrdataline.City)
                 {
-                    FieldValidate = no;
+                    FieldValidate = No;
                 }
-                fieldelement(Country; IncHrDataLine."Country/Region Code")
+                fieldelement(Country; inchrdataline."Country/Region Code")
                 {
-                    FieldValidate = no;
+                    FieldValidate = No;
                 }
-                fieldelement(County; IncHrDataLine.County)
+                fieldelement(County; inchrdataline.County)
                 {
-                    FieldValidate = no;
+                    FieldValidate = No;
                 }
                 textelement(birthdateinput)
                 {
@@ -119,9 +113,8 @@ xmlport 50200 "HISImport HR Cockpit Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if not IsEmptyDate(BirthDateInput) then begin
-                            IncHrDataLine."Birth Date" := ConvertDate(BirthDateInput);
-                        end;
+                        if not IsEmptyDate(birthdateinput) then
+                            inchrdataline."Birth Date" := ConvertDate(birthdateinput);
                     end;
                 }
                 textelement(empldateinput)
@@ -130,9 +123,8 @@ xmlport 50200 "HISImport HR Cockpit Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if not IsEmptyDate(EmplDateInput) then begin
-                            IncHrDataLine."Employment Date" := ConvertDate(EmplDateInput);
-                        end;
+                        if not IsEmptyDate(empldateinput) then
+                            inchrdataline."Employment Date" := ConvertDate(empldateinput);
                     end;
                 }
                 textelement(banknameinput)
@@ -141,14 +133,13 @@ xmlport 50200 "HISImport HR Cockpit Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if BankNameInput <> '' then begin
-                            IncHrDataLine."Bank Name" := CopyStr(BankNameInput, 1, 50);
-                        end;
+                        if banknameinput <> '' then
+                            inchrdataline."Bank Name" := CopyStr(banknameinput, 1, 50);
                     end;
                 }
-                fieldelement(IBANCode; IncHrDataLine.IBAN)
+                fieldelement(IBANCode; inchrdataline.IBAN)
                 {
-                    FieldValidate = no;
+                    FieldValidate = No;
                 }
                 textelement(costcenterinput)
                 {
@@ -156,9 +147,8 @@ xmlport 50200 "HISImport HR Cockpit Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if CostCenterInput <> '' then begin
-                            IncHrDataLine."Cost Center Code" := DelChr(CostCenterInput, '<', '0');
-                        end;
+                        if costcenterinput <> '' then
+                            inchrdataline."Cost Center Code" := DelChr(costcenterinput, '<', '0');
                     end;
                 }
                 textelement(inactivedateinput)
@@ -168,34 +158,32 @@ xmlport 50200 "HISImport HR Cockpit Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if not IsEmptyDate(InactiveDateInput) then begin
-                            IncHrDataLine."Inactive Date" := ConvertDate(InactiveDateInput);
-                        end;
+                        if not IsEmptyDate(inactivedateinput) then
+                            inchrdataline."Inactive Date" := ConvertDate(inactivedateinput);
                     end;
                 }
 
                 trigger OnAfterInitRecord()
                 begin
                     if IncHRHeaderNo = 0 then begin
-                        IncHRDataHeader.Init;
+                        IncHRDataHeader.Init();
                         IncHRDataHeader.Insert(true);
                         IncHRHeaderNo := IncHRDataHeader."Entry No.";
                     end;
 
-                    IncHrDataLine."Inc. G/L Data Header Entry No." := IncHRDataHeader."Entry No.";
-                    if LastLineNo = 0 then begin
-                        IncHrDataLine."Line No." := 10000;
-                    end else begin
-                        IncHrDataLine."Line No." := LastLineNo + 10000;
-                    end;
-                    LastLineNo := IncHrDataLine."Line No.";
-                    BirthDateInput := '';
-                    EmplDateInput := '';
-                    BankNameInput := '';
-                    InactiveDateInput := '';
-                    SexInput := '';
-                    CostCenterInput := '';
-                    EmployeeNoInput := '';
+                    inchrdataline."Inc. G/L Data Header Entry No." := IncHRDataHeader."Entry No.";
+                    if LastLineNo = 0 then
+                        inchrdataline."Line No." := 10000
+                    else
+                        inchrdataline."Line No." := LastLineNo + 10000;
+                    LastLineNo := inchrdataline."Line No.";
+                    birthdateinput := '';
+                    empldateinput := '';
+                    banknameinput := '';
+                    inactivedateinput := '';
+                    sexinput := '';
+                    costcenterinput := '';
+                    employeenoinput := '';
                 end;
 
                 trigger OnBeforeInsertRecord()
@@ -210,11 +198,6 @@ xmlport 50200 "HISImport HR Cockpit Data"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
@@ -224,7 +207,7 @@ xmlport 50200 "HISImport HR Cockpit Data"
     begin
         //HIS028.dako++
         HISMgt.InsertSAPProtocol('HRDATA', 0, 0, 'Incoming Request', 0);
-        Commit;
+        Commit();
         iCounter := 0;
         //HIS028.dako--
     end;
@@ -236,19 +219,13 @@ xmlport 50200 "HISImport HR Cockpit Data"
         //HIS028.dako--
     end;
 
-    trigger OnPreXmlPort()
-    var
-        UserSetupLoc: Record "User Setup";
-    begin
-    end;
-
     var
         SAPInterfaceSetup: Record "HISSAP Interface Setup";
         IncHRDataHeader: Record "Incoming HR Cockpit Data Hdr.";
-        LastLineNo: Integer;
-        IncHRHeaderNo: Integer;
         HISMgt: Codeunit "HIS Management";
         iCounter: Integer;
+        IncHRHeaderNo: Integer;
+        LastLineNo: Integer;
 
     local procedure ConvertDate(InputDatePar: Text): Date
     var
@@ -275,4 +252,3 @@ xmlport 50200 "HISImport HR Cockpit Data"
         exit(DateInput in ['', '0', '00000000']);
     end;
 }
-

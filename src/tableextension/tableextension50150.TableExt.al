@@ -1,7 +1,7 @@
-tableextension 50150 HIStableextension50150 extends "KVSPSAPostedJobDocumentHeader"
+tableextension 50150 HIStableextension50150 extends KVSPSAPostedJobDocumentHeader
 {
     // #1..54
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -20,7 +20,7 @@ tableextension 50150 HIStableextension50150 extends "KVSPSAPostedJobDocumentHead
     {
         field(152; "HISJob Description"; Text[100])
         {
-            CalcFormula = Lookup(Job.Description WHERE("No." = FIELD("Job No.")));
+            CalcFormula = lookup(Job.Description where("No." = field("Job No.")));
             Caption = 'Job Description';
             Description = 'KVS001.stw';
             Editable = false;
@@ -29,6 +29,7 @@ tableextension 50150 HIStableextension50150 extends "KVSPSAPostedJobDocumentHead
         field(50000; "HISPurchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
             TableRelation = "Salesperson/Purchaser";
@@ -36,20 +37,22 @@ tableextension 50150 HIStableextension50150 extends "KVSPSAPostedJobDocumentHead
         field(50001; "HISYour order"; Text[20])
         {
             Caption = 'Your order';
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
         }
         field(50002; "HISOrder No."; Text[20])
         {
             Caption = 'Order No.';
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
         }
         field(50003; "HISTotal Gross Weight"; Decimal)
         {
-            CalcFormula = Sum("KVSPSAPosted Job Document Line"."HISTotal Gross Weight" WHERE("Document Type" = FIELD("Document Type"),
-                                                                                     "Document No." = FIELD("No."),
-                                                                                     Type = CONST(Item)));
+            CalcFormula = sum("KVSPSAPosted Job Document Line"."HISTotal Gross Weight" where("Document Type" = field("Document Type"),
+                                                                                     "Document No." = field("No."),
+                                                                                     Type = const(Item)));
             Caption = 'Total Gross Weight';
             Description = 'KVS001.stw';
             Editable = false;
@@ -72,7 +75,7 @@ tableextension 50150 HIStableextension50150 extends "KVSPSAPostedJobDocumentHead
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(KVSPSAPostedJobDocumentHeader."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAPostedJobDocumentHeader."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -80,4 +83,3 @@ tableextension 50150 HIStableextension50150 extends "KVSPSAPostedJobDocumentHead
         }
     }
 }
-

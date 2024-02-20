@@ -1,7 +1,7 @@
 tableextension 50039 HIStableextension50039 extends "Job Ledger Entry"
 {
     // #1..63
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -22,7 +22,7 @@ tableextension 50039 HIStableextension50039 extends "Job Ledger Entry"
     //                                       - Outline Agreement No, Entry Type
     //                                       - Outline Agreement No, Work PAckage Code, Entry Type
     //                                       - Job No.,Entry Type,Posting Date,Work Package Code,Phase Code,Task Code,Step Code,Advance,Prepayment Received/Payed,Prepayment Closing,Clear unreal. Advance
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSTECHNIK GmbH
     // ---------------------------------------------------------------
@@ -43,14 +43,16 @@ tableextension 50039 HIStableextension50039 extends "Job Ledger Entry"
         }
         field(50001; "HISCommission Posted"; Boolean)
         {
-            DataClassification = ToBeClassified;
+            Caption = 'HISCommission Posted';
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50002; "HISPosted Purch. Inv. No."; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAPurch. Inv. Ledger Entry"."Document No." WHERE("Entry No." = FIELD("KVSPSAPurch. Inv. Ledg. Entry")));
+            CalcFormula = lookup("KVSPSAPurch. Inv. Ledger Entry"."Document No." where("Entry No." = field("KVSPSAPurch. Inv. Ledg. Entry")));
             Caption = 'Posted Purch. Inv. No.';
             Description = 'HIS.DAKO';
+            Editable = false;
             FieldClass = FlowField;
         }
         field(50500; "HISOverhead Level 1 (LCY)"; Decimal)
@@ -133,7 +135,7 @@ tableextension 50039 HIStableextension50039 extends "Job Ledger Entry"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Job Ledger Entry"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("Job Ledger Entry"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -156,4 +158,3 @@ tableextension 50039 HIStableextension50039 extends "Job Ledger Entry"
     //     }
     // }
 }
-

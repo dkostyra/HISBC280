@@ -2,7 +2,7 @@
 pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
 {
     // #1..18
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,7 +17,7 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
     //                                       - ShowAFWFields
     //                                       Code added in: OnInit, OnOpenPage
     //                         906         new Field "Company Location Code" added
-    // 
+    //
     // -----------------------------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // -----------------------------------------------------------------------------------
@@ -85,7 +85,6 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
         //     Editable = EditSAPFields;
         // }
 
-
         //Unsupported feature: Code Modification on ""Employee No."(Control 5025870).OnAssistEdit".
 
         //trigger "(Control 5025870)()
@@ -111,6 +110,7 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
         {
             field("HISEmployee Type"; Rec."HISEmployee Type")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -118,20 +118,23 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
         {
             field("HISE-Mail Purchaser/Salespers."; Rec."HISE-Mail Purchaser/Salespers.")
             {
+                ApplicationArea = All;
             }
         }
         addafter("Grounds for Term. Code")
         {
             field("HISCompany Location Code"; Rec."HISCompany Location Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISAdministration Project No."; Rec."HISAdministration Project No.")
             {
+                ApplicationArea = All;
 
                 trigger OnValidate()
                 begin
-                    CurrPage.Update;
+                    CurrPage.Update();
                 end;
             }
         }
@@ -139,6 +142,7 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
         {
             field("HISVendor Background Release"; Rec."HISVendor Background Release")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -146,11 +150,13 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
         {
             field("HISCreate aWF Employee"; Rec."HISCreate aWF Employee")
             {
+                ApplicationArea = All;
                 Description = 'KVS NEw';
-                Visible = ShowAwffields;
+                Visible = ShowAWFFields;
             }
             field("HISaWF Employee No."; Rec."HISaWF Employee No.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Visible = ShowAWFFields;
             }
@@ -159,6 +165,7 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
         {
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -172,8 +179,6 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
     }
     actions
     {
-
-
         //Unsupported feature: Code Modification on ""Create Data"(Action 5025865).OnAction".
 
         //trigger OnAction()
@@ -196,16 +201,12 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
     }
 
     var
-        _KVS_: Boolean;
 
         EditSAPFields: Boolean;
 
         EditUserID: Boolean;
 
         ShowAWFFields: Boolean;
-        ExtHRCockpit: Codeunit "HISExt. HR Cockpit";
-        C_HIS_CreateExternalUserQst: Label 'Do you want to create or modify an external emlpoyee?''';
-
 
     //Unsupported feature: Code Modification on "OnInit".
 
@@ -231,7 +232,6 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnNewRecord".
 
     //trigger OnNewRecord(BelowxRec: Boolean)
@@ -243,7 +243,6 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
     // HIS240.DAKO--
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -281,17 +280,15 @@ pageextension 50238 HISpageextension50238 extends "KVSPSAHR Cockpit Card"
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
     begin
         // START KVS001.stw
-        SAPInterfaceSetupLoc.Get;
+        SAPInterfaceSetupLoc.Get();
         if SAPInterfaceSetupLoc."SAP Interface active" then begin
             EditSAPFields := false;
             EditUserID := Rec.Type = Rec.Type::New;
-        end else begin
+        end else
             EditSAPFields := true;
-        end;
         CurrPage.Update(true);
         // STOP KVS001.stw
     end;
 }
 
 #pragma implicitwith restore
-

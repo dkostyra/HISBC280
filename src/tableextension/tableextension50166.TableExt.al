@@ -1,7 +1,7 @@
 tableextension 50166 HIStableextension50166 extends "KVSPSAFC Hist. Data"
 {
     // #1..17
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -83,7 +83,7 @@ tableextension 50166 HIStableextension50166 extends "KVSPSAFC Hist. Data"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(50600; "HISJobForecastDetailLineNo"; Integer)
+        field(50600; HISJobForecastDetailLineNo; Integer)
         {
             Caption = 'Job Forecast Detail Line No.';
             DataClassification = CustomerContent;
@@ -99,7 +99,7 @@ tableextension 50166 HIStableextension50166 extends "KVSPSAFC Hist. Data"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAFC Hist. Data"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAFC Hist. Data"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -114,4 +114,3 @@ tableextension 50166 HIStableextension50166 extends "KVSPSAFC Hist. Data"
     //     }
     // }
 }
-

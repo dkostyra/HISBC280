@@ -7,7 +7,7 @@
 //     // No. Date        Dev     ToDo         Description
 //     // ---------------------------------------------------------------
 //     // 001 2021-11-23  stw     286          New Field HISFinishEntry
-//     // 
+//     //
 //     // ---------------------------------------------------------------
 //     // HÖRMANN INFORMATIONSSYSTEME GmbH
 //     // ---------------------------------------------------------------
@@ -153,7 +153,6 @@
 //         [InDataSet]
 //         PreviewPostingEnabled: Boolean;
 
-
 //     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 
 //     //trigger OnAfterGetCurrRecord()
@@ -183,4 +182,3 @@
 //         // HIS050.dako--
 //     end;
 // }
-

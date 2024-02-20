@@ -3,7 +3,7 @@ pageextension 50472 HISpageextension50472 extends CreateAbsencesApplTVX
 {
     // DS01 30.10.2020 Anpassungen bzgl. Agiles Vertreter
     // DS02 16.11.2020 Neues Feld im Zeitkonto bzgl. Abfrage Heiligabend/Silvester
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,9 +17,10 @@ pageextension 50472 HISpageextension50472 extends CreateAbsencesApplTVX
             group("HISAgiles Workflow Vertreter")
             {
                 Caption = 'Agiles Workflow Vertreter';
-                Visible = gbagiles;
+                Visible = GbAgiles;
                 field("HISAgiles Substitute No."; Rec."HISAgiles Substitute No.")
                 {
+                    ApplicationArea = All;
                     Caption = 'Agiles Superior No.';
                     Visible = GbAgiles;
 
@@ -30,6 +31,7 @@ pageextension 50472 HISpageextension50472 extends CreateAbsencesApplTVX
                 }
                 field("HISAgiles Substitute Name"; Rec."HISAgiles Substitute Name")
                 {
+                    ApplicationArea = All;
                     Caption = 'Agiles Superior Name';
                     Visible = GbAgiles;
                 }
@@ -37,18 +39,8 @@ pageextension 50472 HISpageextension50472 extends CreateAbsencesApplTVX
         }
     }
 
-
     var
-        TgConstWORKFLOW: Label 'WORKFLOW';
         GbAgiles: Boolean;
-        GrAgilesEmpl: Record "aWF - Employee";
-        GfAgilesEmpl: Page "aWF - Employee List";
-        GcAgilesSup: Code[20];
-        GtAgilesSup: Text[80];
-
-
-
 }
 
 #pragma implicitwith restore
-

@@ -11,13 +11,13 @@ query 50801 "HISPSP Lines posted (JTLE)"
 
     elements
     {
-        dataitem(PSA_Job_PSP_Line; "KVSPSAJobPSPLine")
+        dataitem(PSA_Job_PSP_Line; KVSPSAJobPSPLine)
         {
-            DataItemTableFilter = Type = CONST("Work Package");
+            DataItemTableFilter = Type = const("Work Package");
             filter(JobNoFilter; "Job No.")
             {
             }
-            filter(OutlineAgreementPerfFilter; "HISOutlineAgreementPerformance")
+            filter(OutlineAgreementPerfFilter; HISOutlineAgreementPerformance)
             {
             }
             filter(JobBudgetNameFilter; "Job Budget Name")
@@ -49,11 +49,10 @@ query 50801 "HISPSP Lines posted (JTLE)"
                 DataItemLink = "Job No." = PSA_Job_PSP_Line."Job No.", "Work Package Code" = PSA_Job_PSP_Line."No.", "Phase Code" = PSA_Job_PSP_Line."Phase Code", "Task Code" = PSA_Job_PSP_Line."Task Code", "Step Code" = PSA_Job_PSP_Line."Step Code";
                 column(JTLE_Count)
                 {
-                    ColumnFilter = JTLE_Count = FILTER(<> 0);
+                    ColumnFilter = JTLE_Count = filter(<> 0);
                     Method = Count;
                 }
             }
         }
     }
 }
-

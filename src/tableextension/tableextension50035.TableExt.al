@@ -5,10 +5,9 @@ tableextension 50035 HIStableextension50035 extends "Incoming Documents Setup"
         field(50000; "HISCSV Port KWP"; Code[20])
         {
             Caption = 'CSV Port KWP';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = "OPP CSV Port".Code;
         }
     }
 }
-

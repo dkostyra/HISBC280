@@ -1,14 +1,14 @@
 tableextension 50026 HIStableextension50026 extends "Sales Invoice Line"
 {
     // #1..142
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-05  stw     195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -20,13 +20,13 @@ tableextension 50026 HIStableextension50026 extends "Sales Invoice Line"
         field(50000; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS126.DAKO';
             TableRelation = "HISCustomer Reference"."Customer Reference No.";
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Sales Invoice Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("Sales Invoice Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -34,4 +34,3 @@ tableextension 50026 HIStableextension50026 extends "Sales Invoice Line"
         }
     }
 }
-

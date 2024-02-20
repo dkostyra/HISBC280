@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50205 "Incoming HR Cockpit Data List"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -10,7 +11,7 @@ page 50205 "Incoming HR Cockpit Data List"
     //                         256         New Action "Ignore Error Log"
 
     Caption = 'Incoming HR Cockpit Data List';
-    CardPageID = "Incoming HR Cockpit Data Card";
+    CardPageId = "Incoming HR Cockpit Data Card";
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
@@ -20,7 +21,7 @@ page 50205 "Incoming HR Cockpit Data List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -35,7 +36,7 @@ page 50205 "Incoming HR Cockpit Data List"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("Incoming HR Data Error List")
             {
@@ -44,15 +45,14 @@ page 50205 "Incoming HR Cockpit Data List"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "HISIncoming HR Data Error List";
-                RunPageLink = "Inc. HR Data Header Entry No." = FIELD("Entry No.");
+                RunObject = page "HISIncoming HR Data Error List";
+                RunPageLink = "Inc. HR Data Header Entry No." = field("Entry No.");
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("Transfer HR Data")
             {
-                ApplicationArea = All;
                 Caption = 'Transfer HR Data';
                 Image = TransferToLines;
                 Promoted = true;
@@ -60,8 +60,6 @@ page 50205 "Incoming HR Cockpit Data List"
                 PromotedIsBig = true;
 
                 trigger OnAction()
-                var
-                    IncomingHRCockpitDataLoc: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
                     // ToDo : Missing Fuction SAP Incoming HR Data: TransferData
                     //IncomingHRCockpitDataLoc.TransferData(Rec."Entry No.");
@@ -77,8 +75,6 @@ page 50205 "Incoming HR Cockpit Data List"
                 PromotedIsBig = true;
 
                 trigger OnAction()
-                var
-                    SAPIncomingHRCockpitDataLoc: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
                     // Start KVS001.LUDU
                     // ToDo : Missing Fuction SAP Incoming HR Data: IgnoreErrorLog
@@ -91,4 +87,3 @@ page 50205 "Incoming HR Cockpit Data List"
 }
 
 #pragma implicitwith restore
-

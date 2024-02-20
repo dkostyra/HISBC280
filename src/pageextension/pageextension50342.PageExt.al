@@ -7,7 +7,7 @@ pageextension 50342 HISpageextension50342 extends EmployeeListTVX
     // No. Update  Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 KVS024  2020-04-21  stw     1157         HIS001
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,12 +15,11 @@ pageextension 50342 HISpageextension50342 extends EmployeeListTVX
     // ---------------------------------------------------------------
     // 001 HIS070  2020-04-08  DAKO    100053418    New Field "Employee User ID"
     //                                              Add Action "Count Record"
-    // 
+    //
     // HIS.DAKO  2023-03-06 New Fields "First Name", "Last Name", "Sex"
 
     layout
     {
-
         addafter(GID3)
         {
             field("HISFirst Name"; Rec."First Name")
@@ -54,9 +53,9 @@ pageextension 50342 HISpageextension50342 extends EmployeeListTVX
         {
             action("HISRecord Count")
             {
+                ApplicationArea = All;
                 Caption = 'Record Count';
                 Image = Questionaire;
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -67,9 +66,6 @@ pageextension 50342 HISpageextension50342 extends EmployeeListTVX
             }
         }
     }
-
 }
 
-
 #pragma implicitwith restore
-

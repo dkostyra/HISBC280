@@ -1,5 +1,7 @@
 report 50601 "HISDelete Job Forecasts"
 {
+    ApplicationArea = All;
+    Caption = 'HISDelete Job Forecasts';
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -8,55 +10,48 @@ report 50601 "HISDelete Job Forecasts"
     // 001 2021-11-18  stw     154          created
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/DeleteJobForecasts.rdlc';
-
-
     dataset
     {
         dataitem("Job Forecast Header"; "KVSPSAJob Forecast Header")
         {
-            DataItemTableView = WHERE("Forecast Status" = CONST(Open));
+            DataItemTableView = where("Forecast Status" = const(Open));
             RequestFilterFields = "No.", "Job No.", "HISJob Person Responsible", "HISJob Responsibility Center", "Created By", "Creating Date";
             column(Companyname; CompanyName)
             {
             }
-            column(No_FCH; "No.")
+            column(JobNo_FCH; "Job No.")
             {
                 IncludeCaption = true;
             }
-            column(JobNo_FCH; "Job No.")
+            column(No_FCH; "No.")
             {
                 IncludeCaption = true;
             }
 
             trigger OnAfterGetRecord()
             begin
-                if not JustShow then begin
+                if not JustShow then
                     Delete(true);
-                end;
             end;
         }
     }
 
     requestpage
     {
-
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Optionen)
                 {
                     Caption = 'Options';
                     field(JustShow; JustShow)
                     {
+                        ApplicationArea = All;
                         Caption = 'Just Show';
                     }
                 }
             }
-        }
-
-        actions
-        {
         }
     }
 
@@ -68,4 +63,3 @@ report 50601 "HISDelete Job Forecasts"
     var
         JustShow: Boolean;
 }
-

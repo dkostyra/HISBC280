@@ -2,7 +2,7 @@
 pageextension 50623 HISpageextension50623 extends "aWF - Dec. Option Set Subform"
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,8 +13,9 @@ pageextension 50623 HISpageextension50623 extends "aWF - Dec. Option Set Subform
     {
         addafter(LanguageDescription)
         {
-            field("HISMandatory Comment"; Rec."hisMandatory Comment")
+            field("HISMandatory Comment"; Rec."HISMandatory Comment")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -22,4 +23,3 @@ pageextension 50623 HISpageextension50623 extends "aWF - Dec. Option Set Subform
 }
 
 #pragma implicitwith restore
-

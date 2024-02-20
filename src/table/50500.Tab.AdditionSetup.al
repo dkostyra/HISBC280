@@ -8,6 +8,7 @@ table 50500 "HISAddition Setup"
     // 000 2021-11-11  stw     54           created
 
     Caption = 'Addition Setup';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -42,9 +43,8 @@ table 50500 "HISAddition Setup"
             trigger OnValidate()
             begin
                 if "Ovrhd Level 1 Not in Unit Cost" <> xRec."Ovrhd Level 1 Not in Unit Cost" then begin
-                    if not Confirm(C_ConfirmOverheadQst, false) then begin
+                    if not Confirm(C_ConfirmOverheadQst, false) then
                         Error('');
-                    end;
                     Message(C_RunUpdateAdditionsMsg);
                 end;
             end;
@@ -59,12 +59,7 @@ table 50500 "HISAddition Setup"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     var
         C_ConfirmOverheadQst: Label 'Do you really want to change the calculation method for additions?';
         C_RunUpdateAdditionsMsg: Label 'You should run report "Update Additions" now without a filter.';
 }
-

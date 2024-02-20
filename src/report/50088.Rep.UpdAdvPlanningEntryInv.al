@@ -1,5 +1,7 @@
 report 50088 "Upd. Adv. Planning Entry Inv."
 {
+    ApplicationArea = All;
+    Caption = 'Upd. Adv. Planning Entry Inv.';
     // ToDo : Check if Object still needed
     /*
     ProcessingOnly = true;
@@ -34,7 +36,6 @@ report 50088 "Upd. Adv. Planning Entry Inv."
 
     requestpage
     {
-
         layout
         {
         }
@@ -58,4 +59,3 @@ report 50088 "Upd. Adv. Planning Entry Inv."
         i: Integer;
         */
 }
-

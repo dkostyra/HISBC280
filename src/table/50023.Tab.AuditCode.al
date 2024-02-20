@@ -1,8 +1,9 @@
 table 50023 "HISAudit Code"
 {
     Caption = 'Audit Code';
-    DrillDownPageID = "HISAudit Codes";
-    LookupPageID = "HISAudit Codes";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISAudit Codes";
+    LookupPageId = "HISAudit Codes";
 
     fields
     {
@@ -69,7 +70,6 @@ table 50023 "HISAudit Code"
         field(13; "YesNo Question"; Boolean)
         {
             Caption = 'Yes No Question';
-            DataClassification = ToBeClassified;
 
             trigger OnValidate()
             begin
@@ -84,7 +84,6 @@ table 50023 "HISAudit Code"
         field(14; "Relevance definable"; Boolean)
         {
             Caption = 'Relevance definable';
-            DataClassification = ToBeClassified;
         }
     }
 
@@ -95,15 +94,4 @@ table 50023 "HISAudit Code"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
-
-    trigger OnDelete()
-    var
-        AuditSeq: Record "HISAudit Sequence Setup";
-    begin
-    end;
 }
-

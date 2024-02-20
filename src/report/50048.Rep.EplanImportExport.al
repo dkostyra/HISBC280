@@ -1,15 +1,14 @@
 report 50048 "HISEplan Import Export"
 {
+    ApplicationArea = All;
+    Caption = 'HISEplan Import Export';
     // HIS
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/EplanImportExport.rdlc';
-
-
     dataset
     {
         dataitem("Integer"; "Integer")
         {
-
             trigger OnAfterGetRecord()
             begin
                 case ImExType of
@@ -18,8 +17,7 @@ report 50048 "HISEplan Import Export"
                     ImExType::"Item Export":
                         EPlanMgt.CreateEplanItemXMLFile(ImExFileName);
                     ImExType::"BOM Import":
-                        begin
-                        end;
+                        ;
                 end;
             end;
         }
@@ -27,25 +25,22 @@ report 50048 "HISEplan Import Export"
 
     requestpage
     {
-
         layout
         {
-            area(content)
+            area(Content)
             {
                 field(ImExType; ImExType)
                 {
+                    ApplicationArea = All;
                     Caption = 'Import/Export';
                     OptionCaption = 'Item Import,Item Export,BOM Import';
                 }
                 field(ImExFileName; ImExFileName)
                 {
+                    ApplicationArea = All;
                     Caption = 'Filename';
                 }
             }
-        }
-
-        actions
-        {
         }
     }
 
@@ -54,9 +49,7 @@ report 50048 "HISEplan Import Export"
     }
 
     var
+        EPlanMgt: Codeunit "HISEPlan Mgt";
         ImExType: Option "Item Import","Item Export","BOM Import";
         ImExFileName: Text[150];
-        Text001: Label 'Please enter a Filename.';
-        EPlanMgt: Codeunit "HISEPlan Mgt";
 }
-

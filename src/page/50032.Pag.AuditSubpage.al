@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50032 "HISAudit Subpage"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -16,7 +17,7 @@ page 50032 "HISAudit Subpage"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -41,9 +42,9 @@ page 50032 "HISAudit Subpage"
                     begin
                         rAuditCode.SetRange("Audit Type", Rec."Audit Type");
                         rAuditCode.SetRange(Code, Rec."Audit Code");
-                        if rAuditCode.FindFirst then begin
+                        if rAuditCode.FindFirst() then begin
                             fAuditHelp.SetTableView(rAuditCode);
-                            fAuditHelp.RunModal;
+                            fAuditHelp.RunModal();
                         end;
                     end;
                 }
@@ -52,8 +53,8 @@ page 50032 "HISAudit Subpage"
                     DecimalPlaces = 0 : 2;
                     Importance = Promoted;
                     Style = Strong;
-                    StyleExpr = TRUE;
-                    Visible = NOT bIsBool;
+                    StyleExpr = true;
+                    Visible = not bIsBool;
 
                     trigger OnValidate()
                     begin
@@ -63,11 +64,11 @@ page 50032 "HISAudit Subpage"
                 field("Full Points"; Rec."Full Points")
                 {
                     Caption = 'Volle Punktzahl';
-                    Visible = NOT bIsBool;
+                    Visible = not bIsBool;
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field(YesNo; Rec."Yes-No")
@@ -77,7 +78,7 @@ page 50032 "HISAudit Subpage"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field(Comment; Rec.Comment) { }
@@ -89,13 +90,13 @@ page 50032 "HISAudit Subpage"
                 {
                     Caption = 'Min. Value';
                     Lookup = false;
-                    Visible = NOT bIsBool;
+                    Visible = not bIsBool;
                 }
                 field("Max. Value"; Rec."Max. Value")
                 {
                     Caption = 'Max. Value';
                     Lookup = false;
-                    Visible = NOT bIsBool;
+                    Visible = not bIsBool;
                 }
                 field(Percent; Rec.Percent)
                 {
@@ -136,10 +137,6 @@ page 50032 "HISAudit Subpage"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnAfterGetRecord()
     begin
         //GenerateProgressBar;
@@ -150,7 +147,7 @@ page 50032 "HISAudit Subpage"
         rAuditHeader: Record "HISAudit Header";
     begin
         rAuditHeader.Get(Rec."Audit No.");
-        rAuditHeader.TestStatusOpen;
+        rAuditHeader.TestStatusOpen();
     end;
 
     trigger OnModifyRecord(): Boolean
@@ -158,13 +155,11 @@ page 50032 "HISAudit Subpage"
         rAuditHeader: Record "HISAudit Header";
     begin
         rAuditHeader.Get(Rec."Audit No.");
-        rAuditHeader.TestStatusOpen;
+        rAuditHeader.TestStatusOpen();
     end;
 
     var
-        dPercent: Decimal;
         bIsBool: Boolean;
-        tBoolCaption: Text[50];
 
     // local procedure GenerateProgressBar()
     // var
@@ -224,4 +219,3 @@ page 50032 "HISAudit Subpage"
 }
 
 #pragma implicitwith restore
-

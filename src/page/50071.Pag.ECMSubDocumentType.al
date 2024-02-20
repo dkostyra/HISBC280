@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50071 "HISECM-Sub Document Type"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION AG  KVS
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50071 "HISECM-Sub Document Type"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -24,11 +25,6 @@ page 50071 "HISECM-Sub Document Type"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

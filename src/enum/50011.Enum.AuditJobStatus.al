@@ -1,4 +1,4 @@
-enum 50011 "HISAuditJobStatus"
+enum 50011 HISAuditJobStatus
 {
     Extensible = true;
 
@@ -22,5 +22,4 @@ enum 50011 "HISAuditJobStatus"
     {
         Caption = 'not available';
     }
-
 }

@@ -1,7 +1,7 @@
 pageextension 50246 HISpageextension50246 extends "KVSPSAZDE-Card"
 {
     // #1..49
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -19,10 +19,11 @@ pageextension 50246 HISpageextension50246 extends "KVSPSAZDE-Card"
     }
     actions
     {
-        addfirst(reporting)
+        addfirst(Reporting)
         {
             action("HISTime Card")
             {
+                ApplicationArea = All;
                 Caption = 'Time Card';
                 Description = 'KVS New';
                 Image = "Report";
@@ -32,7 +33,6 @@ pageextension 50246 HISpageextension50246 extends "KVSPSAZDE-Card"
 
                 trigger OnAction()
                 var
-                    _KVSLoc_: Boolean;
                     ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
                 begin
                     // START KVS001.stw
@@ -82,4 +82,3 @@ pageextension 50246 HISpageextension50246 extends "KVSPSAZDE-Card"
         }
     }
 }
-

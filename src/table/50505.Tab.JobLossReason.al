@@ -1,8 +1,9 @@
 table 50505 "HISJob Loss Reason"
 {
     Caption = 'Job Loss Reason';
-    DrillDownPageID = "HISJob Loss Reasons";
-    LookupPageID = "HISJob Loss Reasons";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISJob Loss Reasons";
+    LookupPageId = "HISJob Loss Reasons";
 
     fields
     {
@@ -25,22 +26,16 @@ table 50505 "HISJob Loss Reason"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnDelete()
     var
         JobLoc: Record Job;
     begin
-        JobLoc.Reset;
+        JobLoc.Reset();
         JobLoc.SetRange("HISJob Loss Reason Code", Code);
-        if not JobLoc.IsEmpty then begin
+        if not JobLoc.IsEmpty then
             Error(C_KVS_ReasonUsedErr, TableCaption, Code);
-        end;
     end;
 
     var
         C_KVS_ReasonUsedErr: Label '%1 %2 is in use and must not be deleted.';
 }
-

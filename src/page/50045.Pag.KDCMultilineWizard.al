@@ -514,5 +514,6 @@ page 50045 "HISKDC Multiline Wizard"
         CaptionLoc.Insert(true);
     end;
     */
+    ApplicationArea = All;
+    Caption = 'HISKDC Multiline Wizard';
 }
-

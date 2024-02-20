@@ -12,15 +12,15 @@ query 50611 "HISPSP Lines Per Effort Range"
 
     elements
     {
-        dataitem(PSA_Job_PSP_Line; "KVSPSAJobPSPLine")
+        dataitem(PSA_Job_PSP_Line; KVSPSAJobPSPLine)
         {
-            DataItemTableFilter = Active = CONST(true), Type = CONST("Work Package");
+            DataItemTableFilter = Active = const(true), Type = const("Work Package");
             column(Job_No; "Job No.")
             {
             }
             column(Effort_Range_Code; "HISEffort Range Code")
             {
-                ColumnFilter = Effort_Range_Code = FILTER(<> '');
+                ColumnFilter = Effort_Range_Code = filter(<> '');
             }
             filter(JobNoFilter; "Job No.")
             {
@@ -50,4 +50,3 @@ query 50611 "HISPSP Lines Per Effort Range"
         }
     }
 }
-

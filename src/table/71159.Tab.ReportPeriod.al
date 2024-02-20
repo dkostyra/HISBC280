@@ -8,6 +8,7 @@ table 71159 "HISReport Period"
     // 00         10.02.12 sk     created
 
     Caption = 'Report Period';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -18,7 +19,7 @@ table 71159 "HISReport Period"
         field(2; "Use for report"; Integer)
         {
             Caption = 'Use for report';
-            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Report));
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Report));
             //TableRelation = Object.ID WHERE (Type = CONST (Report));
             //This property is currently not supported
             //TestTableRelation = false;
@@ -62,11 +63,6 @@ table 71159 "HISReport Period"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     var
         Obj: Record AllObjWithCaption;
 }
-

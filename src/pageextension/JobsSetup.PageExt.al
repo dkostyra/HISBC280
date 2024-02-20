@@ -15,7 +15,7 @@ pageextension 50088 HISJobsSetup extends "Jobs Setup"
     //                         825          Action added: AutoDimMapping
     //                         932          New field "Overhead surcharge %"
     // 014 2022-05-12  LUDU    1698         Added Field "Absence repl. from last abs."
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -40,96 +40,110 @@ pageextension 50088 HISJobsSetup extends "Jobs Setup"
                 Caption = 'Hörmann';
                 field("HISNo. Ser. Job Shipment from SO"; Rec."HISNoSerJob Shipment from SO")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISJob Shipment Nos."; Rec."KVSPSAJob Shipment Nos.")
                 {
+                    ApplicationArea = All;
                 }
                 field("HISPost. Job Shipment Nos."; Rec."KVSPSAPost. Job Shipment Nos.")
                 {
+                    ApplicationArea = All;
                 }
-
-
                 field("HISIgnore No. Series Job Template"; Rec."HISIgnoreNoSeries Job Template")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISBudget Block in Order"; Rec."HISBudget Block in Order")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISDef. Job Value Forecast Filter"; Rec."HISDefJobValue Forecast Filter")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISItem No. for Job Shipment"; Rec."HISItem No. for Job Shipment")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISConf. Release Close Job Card"; Rec."HISConfRelease Close Job Card")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISAllow Neg. Values in Forecast"; Rec."HISAllowNegValues in Forecast")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISOverhead Surcharge %"; Rec."HISOverhead Surcharge %")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISUpd. Unit Cost for Job Shipmt."; Rec."HISUpdUnitCost for Job Shipmt.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISDefault Vendor Job Budget"; Rec."HISDefault Vendor Job Budget")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISDefault Ship-to Job Address"; Rec."HISDefault Ship-to Job Address")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISFixed Budget on new PSP"; Rec."HISFixed Budget on new PSP")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISAdv. Payment Term from Job"; Rec."HISAdv. Payment Term from Job")
                 {
-
+                    ApplicationArea = All;
                 }
                 field("HISUse HLG Job Fields"; Rec."HISUse HLG Job Fields")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
                 field("HISNo Quote Check Job finish"; Rec."HISNo Quote Check Job finish")
                 {
-
+                    ApplicationArea = All;
                 }
                 field("HISAbsence repl. from last abs."; Rec."HISAbsenceReplfrom last abs.")
                 {
+                    ApplicationArea = All;
                     Description = 'HIS';
                 }
-
             }
         }
     }
     actions
     {
-
-        addfirst(navigation)
+        addfirst(Navigation)
         {
             action(HISAutoDimMapping)
             {
+                ApplicationArea = All;
                 Caption = 'Job automatic Dimension Mapping';
                 Description = 'KVS New';
                 Image = LinkAccount;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Page "Job Automatic Dimension Mappin";
+                RunObject = page "Job Automatic Dimension Mappin";
             }
             action("HISKWP Work Package Mapping")
             {
+                ApplicationArea = All;
                 Caption = 'KWP Work Package Mapping';
                 Description = 'HIS';
                 Image = MapDimensions;
@@ -139,4 +153,3 @@ pageextension 50088 HISJobsSetup extends "Jobs Setup"
 }
 
 #pragma implicitwith restore
-

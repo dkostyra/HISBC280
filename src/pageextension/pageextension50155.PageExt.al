@@ -1,4 +1,3 @@
-
 pageextension 50155 HISpageextension50155 extends "Purchase Agent Activities"
 {
     // ---------------------------------------------------------------
@@ -9,7 +8,7 @@ pageextension 50155 HISpageextension50155 extends "Purchase Agent Activities"
     // 001 2021-11-30  stw     92           Insert "Purchase Quotes" - New Group, Copied New Quote Action
     layout
     {
-        addfirst(Content)
+        addfirst(content)
         {
             cuegroup("HISPurchase Quotes")
             {
@@ -17,10 +16,10 @@ pageextension 50155 HISpageextension50155 extends "Purchase Agent Activities"
                 Description = 'KVS New';
                 field(HISControl50000; Rec."HISPurchase Quotes")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
-                    DrillDownPageID = "Purchase Quotes";
+                    DrillDownPageId = "Purchase Quotes";
                 }
-
 
                 // action("HISNew Purchase Quote")
                 // {
@@ -34,8 +33,9 @@ pageextension 50155 HISpageextension50155 extends "Purchase Agent Activities"
                 {
                     action("HISNew Purchase Quote")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Purchase Quote';
-                        RunObject = Page "Purchase Quote";
+                        RunObject = page "Purchase Quote";
                         RunPageMode = Create;
                         ToolTip = 'Prepare a request for quote';
                     }
@@ -47,7 +47,6 @@ pageextension 50155 HISpageextension50155 extends "Purchase Agent Activities"
     {
         // modify("""Pre-arrival Follow-up on Purchase Orders""(Control 9).""New Purchase Quote""")
         // {
-
         //     //Unsupported feature: Property Modification (Name) on ""Pre-arrival Follow-up on Purchase Orders"(Control 9)."New Purchase Quote"(Action 3)".
 
         //     Description = 'KVS: Moved Action';
@@ -56,4 +55,3 @@ pageextension 50155 HISpageextension50155 extends "Purchase Agent Activities"
         // }
     }
 }
-

@@ -14,20 +14,18 @@ pageextension 50157 HISpageextension50157 extends "My Jobs"
         {
             field(HISQuoteValue; QuoteValue)
             {
+                ApplicationArea = All;
                 AutoFormatExpression = '';
                 AutoFormatType = 1;
                 Caption = 'Quote Value (LCY)';
                 Description = 'KVS New';
                 Editable = false;
-                ApplicationArea = All;
             }
         }
     }
 
     var
-        _KVS_: Integer;
         QuoteValue: Decimal;
-
 
     //Unsupported feature: Code Modification on "GetJob(PROCEDURE 2)".
 
@@ -63,4 +61,3 @@ pageextension 50157 HISpageextension50157 extends "My Jobs"
     */
     //end;
 }
-

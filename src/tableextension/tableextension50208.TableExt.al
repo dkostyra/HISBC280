@@ -1,7 +1,7 @@
 tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
 {
     // #1..28
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,7 +18,7 @@ tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
     //                                       (Also added for SIFT-Fields) in KEy: Active,Job Status,Job Account No.,Sales Job Account No.,Job No.,Job Budget Name,Global Dimension 1 Code,Global Dimension 2 Code,Date
     //                         153          Extend Status with Lost
     //                         195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // HIS.DAKO 2022-10-25 Key added: "Job No.","Job Account No." (Missing in Job reporting RP50610)
     fields
     {
@@ -36,7 +36,7 @@ tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Overhead Level 1 (LCY)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
         }
@@ -46,7 +46,7 @@ tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Overhead Level 2 (LCY)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
         }
@@ -56,7 +56,7 @@ tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Administration Overhead (LCY)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
         }
@@ -66,7 +66,7 @@ tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Sales Overhead (LCY)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
         }
@@ -76,7 +76,7 @@ tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Risk Overhead (LCY)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
         }
@@ -86,7 +86,7 @@ tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Interest Overhead (LCY)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
         }
@@ -96,13 +96,13 @@ tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Total Cost including Overhead (LCY)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             Editable = false;
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSA Job Account Entry"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSA Job Account Entry"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -111,7 +111,6 @@ tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
     }
     keys
     {
-
         //Unsupported feature: Property Modification (SumIndexFields) on ""Active,""Job Status"",""Job Account No."",""Sales Job Account No."",""Job No."",""Job Budget Name"",""Global Dimension 1 Code"",""Global Dimension 2 Code"",Date"(Key)".
 
         // key(Key1; "Job No.", "Job Account No.")
@@ -120,4 +119,3 @@ tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
         // }
     }
 }
-

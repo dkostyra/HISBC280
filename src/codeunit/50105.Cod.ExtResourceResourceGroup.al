@@ -1,25 +1,10 @@
 codeunit 50105 "Ext. Resource/Resource Group"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-05  stw     59           Update Effort Types on Change in Ressources
-    //                         59           Check Comb. of Effort Type in Res. Group and Effort Type in Res.
-    //                                      Better Errors for HR Cockpit Automatisation
-
-
-    trigger OnRun()
-    begin
-    end;
-
     var
-        UpdateEffTypesInResQst: Label 'Do you want to change in all ressources in this group field %1 to %2?';
-        CannotBeChangedErr: Label '%1 cannot be changed since unprocessed time sheet lines exist for this resource (%2).';
         EffortTypesDifferingMsg: Label 'In %1 %2 %3 %4 is entered, this differs from %3 %5 from %6 %7.';
+        UpdateEffTypesInResQst: Label 'Do you want to change in all ressources in this group field %1 to %2?';
 
-    [EventSubscriber(ObjectType::Table, 152, 'OnAfterValidateEvent', 'HISEffort Type Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Resource Group", 'OnAfterValidateEvent', 'HISEffort Type Code', false, false)]
     local procedure UpdateEffTypesInResourceAfterValidateEffortTypeCodeInResGroup(var Rec: Record "Resource Group"; var xRec: Record "Resource Group"; CurrFieldNo: Integer)
     begin
         UpdateEffortTypeInRessources(Rec, xRec);
@@ -29,33 +14,30 @@ codeunit 50105 "Ext. Resource/Resource Group"
     var
         ResourceLoc: Record Resource;
     begin
-        if xRecResourceGroup."HISEffort Type Code" = ResourceGroup."HISEffort Type Code" then begin
+        if xRecResourceGroup."HISEffort Type Code" = ResourceGroup."HISEffort Type Code" then
             exit;
-        end;
 
-        ResourceLoc.Reset;
+        ResourceLoc.Reset();
         ResourceLoc.SetRange("Resource Group No.", ResourceGroup."No.");
         ResourceLoc.SetRange("HISEffort Type Code", xRecResourceGroup."HISEffort Type Code");
-        if not ResourceLoc.IsEmpty then begin
-            if Confirm(UpdateEffTypesInResQst, false, ResourceGroup.FieldCaption("HISEffort Type Code"), ResourceGroup."HISEffort Type Code") then begin
+        if not ResourceLoc.IsEmpty then
+            if Confirm(UpdateEffTypesInResQst, false, ResourceGroup.FieldCaption("HISEffort Type Code"), ResourceGroup."HISEffort Type Code") then
                 ResourceLoc.ModifyAll("HISEffort Type Code", ResourceGroup."HISEffort Type Code", false);
-            end;
-        end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 156, 'OnAfterValidateEvent', 'Resource Group No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Resource, 'OnAfterValidateEvent', 'Resource Group No.', false, false)]
     local procedure CheckEffortTypeCombinationAfterValidateResourceGroupNoInResource(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         CheckEffortTypeCombination(Rec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 156, 'OnAfterValidateEvent', 'HISEffort Type Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Resource, 'OnAfterValidateEvent', 'HISEffort Type Code', false, false)]
     local procedure CheckEffortTypeCombinationAfterValidateEffortTypeCodeNoInResource(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         CheckEffortTypeCombination(Rec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 156, 'OnBeforeValidateEvent', 'Use Time Sheet', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Resource, 'OnBeforeValidateEvent', 'Use Time Sheet', false, false)]
     local procedure CheckUseTimeSheetBeforeValidateInResource(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         // ToDo : Missing Function "ExistUnprocessedTimeSheets"
@@ -66,7 +48,7 @@ codeunit 50105 "Ext. Resource/Resource Group"
         // end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 156, 'OnBeforeValidateEvent', 'Time Sheet Owner User ID', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Resource, 'OnBeforeValidateEvent', 'Time Sheet Owner User ID', false, false)]
     local procedure ImproveErrorMessageBeforeValidateTimeSheetOwnerUser(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         // ToDo : Missing Function "ExistUnprocessedTimeSheets"
@@ -77,7 +59,7 @@ codeunit 50105 "Ext. Resource/Resource Group"
         // end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 156, 'OnBeforeValidateEvent', 'Time Sheet Approver User ID', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Resource, 'OnBeforeValidateEvent', 'Time Sheet Approver User ID', false, false)]
     local procedure ImproveErrorMessageBeforeValidateTimeSheetApproverUserID(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         // ToDo : Missing Function "ExistUnprocessedTimeSheets"
@@ -92,25 +74,19 @@ codeunit 50105 "Ext. Resource/Resource Group"
     var
         ResourceGroupLoc: Record "Resource Group";
     begin
-        if ResourceVar."Resource Group No." = '' then begin
+        if ResourceVar."Resource Group No." = '' then
             exit;
-        end;
         ResourceGroupLoc.Get(ResourceVar."Resource Group No.");
-        if ResourceGroupLoc."HISEffort Type Code" = '' then begin
+        if ResourceGroupLoc."HISEffort Type Code" = '' then
             exit;
-        end;
-        if ResourceVar."HISEffort Type Code" = '' then begin
-            ResourceVar."HISEffort Type Code" := ResourceGroupLoc."HISEffort Type Code";
-        end else begin
-            if ResourceVar."HISEffort Type Code" <> ResourceGroupLoc."HISEffort Type Code" then begin
-                if CurrFieldNoPar in [ResourceVar.FieldNo("Resource Group No."), ResourceVar.FieldNo("HISEffort Type Code")] then begin
+        if ResourceVar."HISEffort Type Code" = '' then
+            ResourceVar."HISEffort Type Code" := ResourceGroupLoc."HISEffort Type Code"
+        else
+            if ResourceVar."HISEffort Type Code" <> ResourceGroupLoc."HISEffort Type Code" then
+                if CurrFieldNoPar in [ResourceVar.FieldNo("Resource Group No."), ResourceVar.FieldNo("HISEffort Type Code")] then
                     Message(EffortTypesDifferingMsg,
                       ResourceGroupLoc.TableCaption, ResourceGroupLoc."No.",
                       ResourceGroupLoc.FieldCaption("HISEffort Type Code"), ResourceGroupLoc."HISEffort Type Code",
                       ResourceVar."HISEffort Type Code", ResourceVar.TableCaption, ResourceVar."No.");
-                end;
-            end;
-        end;
     end;
 }
-

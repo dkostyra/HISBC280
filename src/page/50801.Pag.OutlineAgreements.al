@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50801 "HISOutline Agreements"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -9,14 +10,14 @@ page 50801 "HISOutline Agreements"
     // 000 2021-11-29  stw     39           created
 
     Caption = 'Outline Agreements';
-    CardPageID = "HISOutline Agreement Card";
+    CardPageId = "HISOutline Agreement Card";
     Editable = false;
     PageType = List;
     SourceTable = "HISOutline Agreement";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control50001)
             {
@@ -38,7 +39,7 @@ page 50801 "HISOutline Agreements"
                 field("Ending Date"; Rec."Ending Date") { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50008; Links)
             {
@@ -50,15 +51,10 @@ page 50801 "HISOutline Agreements"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnOpenPage()
     begin
-        Rec.SetWorkPackageFilter;
+        Rec.SetWorkPackageFilter();
     end;
 }
 
 #pragma implicitwith restore
-

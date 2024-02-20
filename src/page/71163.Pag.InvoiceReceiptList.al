@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 71163 "HISInvoice Receipt List"
 {
+    ApplicationArea = All;
     // ---------------------------------------------
     // KUMAVISION: G/L PRO-Module (GL)
     // ---------------------------------------------
@@ -16,7 +17,7 @@ page 71163 "HISInvoice Receipt List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1000000000)
             {
@@ -32,11 +33,6 @@ page 71163 "HISInvoice Receipt List"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

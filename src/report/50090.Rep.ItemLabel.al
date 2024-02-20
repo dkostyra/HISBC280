@@ -1,5 +1,7 @@
 report 50090 "HISItem Label"
 {
+    ApplicationArea = All;
+    Caption = 'HISItem Label';
     // ToDo : Encoding & TempBlob
     /*
     // ---------------------------------------------------------------
@@ -148,7 +150,6 @@ report 50090 "HISItem Label"
 
     requestpage
     {
-
         layout
         {
             area(content)
@@ -218,4 +219,3 @@ report 50090 "HISItem Label"
         GroupNo: Integer;
         */
 }
-

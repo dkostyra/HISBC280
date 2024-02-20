@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50802 "HISOutline Agreement Card"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,19 +14,17 @@ page 50802 "HISOutline Agreement Card"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-
                     trigger OnAssistEdit()
                     begin
-                        if Rec.AssistEdit(xRec) then begin
-                            CurrPage.Update;
-                        end;
+                        if Rec.AssistEdit(xRec) then
+                            CurrPage.Update();
                     end;
                 }
                 field("Agreement Partner Type"; Rec."Agreement Partner Type") { }
@@ -75,7 +74,7 @@ page 50802 "HISOutline Agreement Card"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50014; Links)
             {
@@ -87,15 +86,10 @@ page 50802 "HISOutline Agreement Card"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnOpenPage()
     begin
-        Rec.SetWorkPackageFilter;
+        Rec.SetWorkPackageFilter();
     end;
 }
 
 #pragma implicitwith restore
-

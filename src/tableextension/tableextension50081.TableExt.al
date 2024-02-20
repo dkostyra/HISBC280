@@ -9,9 +9,7 @@ tableextension 50081 HIStableextension50081 extends "Contact Industry Group"
     //                                              no Validate of Tablerelation Contact No.
     fields
     {
-
         //Unsupported feature: Property Insertion (ValidateTableRelation) on ""Contact No."(Field 1)".
-
 
         //Unsupported feature: Property Insertion (TestTableRelation) on ""Contact No."(Field 1)".
 
@@ -22,4 +20,3 @@ tableextension 50081 HIStableextension50081 extends "Contact Industry Group"
         }
     }
 }
-

@@ -8,12 +8,13 @@ table 50205 "HISIncoming HR Data Error Log"
     // 001 2021-11-11  stw     0131         Created
 
     Caption = 'Incoming HR Data Error Log';
-    DrillDownPageID = "HISIncoming HR Data Error List";
-    LookupPageID = "HISIncoming HR Data Error List";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISIncoming HR Data Error List";
+    LookupPageId = "HISIncoming HR Data Error List";
 
     fields
     {
-        field(1; "Record ID"; RecordID)
+        field(1; "Record ID"; RecordId)
         {
             Caption = 'Record ID';
             Editable = false;
@@ -77,22 +78,17 @@ table 50205 "HISIncoming HR Data Error Log"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnInsert()
     var
         IncomingHRDataErrorLoc: Record "HISIncoming HR Data Error Log";
     begin
         if "Entry No." = 0 then begin
-            IncomingHRDataErrorLoc.Reset;
+            IncomingHRDataErrorLoc.Reset();
             IncomingHRDataErrorLoc.SetRange("Record ID", "Record ID");
-            if IncomingHRDataErrorLoc.FindLast then begin
-                "Entry No." := IncomingHRDataErrorLoc."Entry No." + 10000;
-            end else begin
+            if IncomingHRDataErrorLoc.FindLast() then
+                "Entry No." := IncomingHRDataErrorLoc."Entry No." + 10000
+            else
                 "Entry No." := 10000;
-            end;
         end;
     end;
 
@@ -122,10 +118,9 @@ table 50205 "HISIncoming HR Data Error Log"
     var
         MessageTextLoc: Text;
     begin
-        MessageTextLoc := GetErrorMessage;
+        MessageTextLoc := GetErrorMessage();
         if MessageTextLoc = '' then
             MessageTextLoc := ErrorNoErrorMessages;
         Message(MessageTextLoc);
     end;
 }
-

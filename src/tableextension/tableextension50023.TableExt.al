@@ -1,7 +1,7 @@
 tableextension 50023 HIStableextension50023 extends "Sales Shipment Header"
 {
     // #1..132
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -10,15 +10,15 @@ tableextension 50023 HIStableextension50023 extends "Sales Shipment Header"
     // ---------------------------------------------------------------
     // 001 2021-12-20  stw     1594         Implemented ECM Back Again
     //                                      field and key Document Archived
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-05  stw     195          New Field 90000 "Job No. Filter" Code20
-    // 
-    // 
+    //
+    //
     // ---------------------------------------------------------------
     // Hörmann Informationssysteme GmbH
     // ---------------------------------------------------------------
@@ -28,13 +28,13 @@ tableextension 50023 HIStableextension50023 extends "Sales Shipment Header"
         field(50011; "HISCompany Location Code"; Code[20])
         {
             Caption = 'Company Location Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = "HISCompany Location".Code;
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Sales Shipment Header"."KVSPSAJob No." WHERE("KVSPSAJob No." = FIELD("KVSPSAJob No.")));
+            CalcFormula = lookup("Sales Shipment Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -55,4 +55,3 @@ tableextension 50023 HIStableextension50023 extends "Sales Shipment Header"
     //     }
     // }
 }
-

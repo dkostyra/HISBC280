@@ -1,7 +1,7 @@
 tableextension 50016 HIStableextension50016 extends "Report Selections"
 {
     // #1..62
-    // 
+    //
     // ---------------------------------------------------------------------------------------------
     // KUMAVISION AG
     // Module : KUMAVISION ECMBridge
@@ -13,7 +13,7 @@ tableextension 50016 HIStableextension50016 extends "Report Selections"
     // No. Date        DEV  ToDo         Description
     // ---------------------------------------------------------------------------------------------
     // 001 2019-10-22  KHA               Add Print Archive functionality
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -27,10 +27,8 @@ tableextension 50016 HIStableextension50016 extends "Report Selections"
             OptionCaption = 'S.Quote,S.Order,S.Invoice,S.Cr.Memo,S.Test,P.Quote,P.Order,P.Invoice,P.Cr.Memo,P.Receipt,P.Ret.Shpt.,P.Test,B.Stmt,B.Recon.Test,B.Check,Reminder,Fin.Charge,Rem.Test,F.C.Test,Prod.Order,S.Blanket,P.Blanket,M1,M2,M3,M4,Inv1,Inv2,Inv3,SM.Quote,SM.Order,SM.Invoice,SM.Credit Memo,SM.Contract Quote,SM.Contract,SM.Test,S.Return,P.Return,S.Shipment,S.Ret.Rcpt.,S.Work Order,Invt.Period Test,SM.Shipment,S.Test Prepmt.,P.Test Prepmt.,S.Arch.Quote,S.Arch.Order,P.Arch.Quote,P.Arch.Order,S.Arch.Return,P.Arch.Return,Asm.Order,P.Asm.Order,S.Order Pick Instruction,S.Adv.Inv,S.Adv.Cr.M,S.Adv.Cl.Cr.M,P.Adv.Inv,P.Adv.Cr.M,P.Adv.Cl.Cr.M,,S.Prof.Cr.M,,,,,,S.Contr.Conf.,,,,,,,,,,,,,,,,,P.V.Remit.,C.Statement,V.Remittance,JQ,S.Invoice Draft,Pro Forma S. Invoice,S.Arch.Blanket,P.Arch.Blanket,Phys.Invt.Order Test,Phys.Invt.Order,P.Phys.Invt.Order,Phys.Invt.Rec.,P.Phys.Invt.Rec.';
 
             //Unsupported feature: Property Modification (OptionString) on "Usage(Field 1)".
-
         }
     }
-
 
     //Unsupported feature: Code Modification on "PrintDocumentsWithCheckGUIYesNoCommon(PROCEDURE 65)".
 
@@ -68,7 +66,6 @@ tableextension 50016 HIStableextension50016 extends "Report Selections"
     #41..50
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "SendEmailDirectly(PROCEDURE 50)".
 
@@ -108,7 +105,6 @@ tableextension 50016 HIStableextension50016 extends "Report Selections"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "SendToDisk(PROCEDURE 17)".
 
     //procedure SendToDisk();
@@ -145,7 +141,6 @@ tableextension 50016 HIStableextension50016 extends "Report Selections"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "SendToDiskVendor(PROCEDURE 48)".
 
     //procedure SendToDiskVendor();
@@ -181,7 +176,6 @@ tableextension 50016 HIStableextension50016 extends "Report Selections"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "SendToZip(PROCEDURE 18)".
 
     //procedure SendToZip();
@@ -214,7 +208,6 @@ tableextension 50016 HIStableextension50016 extends "Report Selections"
     #11..14
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "SendToZipVendor(PROCEDURE 47)".
 
@@ -261,4 +254,3 @@ tableextension 50016 HIStableextension50016 extends "Report Selections"
         // STOP ECM001.stw
     end;
 }
-

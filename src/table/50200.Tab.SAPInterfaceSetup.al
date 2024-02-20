@@ -18,13 +18,14 @@ table 50200 "HISSAP Interface Setup"
     //                         0134         New Fields:
     //                                       - "Clearing account for TE Post."
     //                                       - "Inc. G/L Acc. for TE Postings"
-    // 
+    //
     // HIS:
     // 001 2022-10-17  dako                 New Field "S. Check Endpoint Address 2"
 
     Caption = 'SAP Interface Setup';
-    DrillDownPageID = "HISSAP Interface Setup";
-    LookupPageID = "HISSAP Interface Setup";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISSAP Interface Setup";
+    LookupPageId = "HISSAP Interface Setup";
 
     fields
     {
@@ -56,7 +57,7 @@ table 50200 "HISSAP Interface Setup"
         field(5; "G/L Data Import Jnl. Batch"; Code[10])
         {
             Caption = 'G/L Data Import Jnl. Batch';
-            TableRelation = "Gen. Journal Batch".Name WHERE("Journal Template Name" = FIELD("G/L Data Import Jnl. Tmp. Name"));
+            TableRelation = "Gen. Journal Batch".Name where("Journal Template Name" = field("G/L Data Import Jnl. Tmp. Name"));
         }
         field(6; "Jnl. Tmp. Name f. bal. Vend."; Code[10])
         {
@@ -66,7 +67,7 @@ table 50200 "HISSAP Interface Setup"
         field(7; "Jnl. Batch f. bal. Vend"; Code[10])
         {
             Caption = 'Journal Batch Name for balance Vendor Ledger Entries';
-            TableRelation = "Gen. Journal Batch".Name WHERE("Journal Template Name" = FIELD("Jnl. Tmp. Name f. bal. Vend."));
+            TableRelation = "Gen. Journal Batch".Name where("Journal Template Name" = field("Jnl. Tmp. Name f. bal. Vend."));
         }
         field(8; "SAP Source Code"; Code[10])
         {
@@ -75,6 +76,7 @@ table 50200 "HISSAP Interface Setup"
         }
         field(9; "No. Series Incoming G/L Data"; Code[10])
         {
+            Caption = 'No. Series Incoming G/L Data';
             TableRelation = "No. Series";
         }
         field(10; "SAP Payment Method Code"; Code[10])
@@ -148,7 +150,6 @@ table 50200 "HISSAP Interface Setup"
         field(50000; "S. Check Endpoint Address 2"; Text[250])
         {
             Caption = 'S. Check Endpoint Address 2';
-            DataClassification = CustomerContent;
             Description = 'DAKO';
         }
     }
@@ -161,10 +162,6 @@ table 50200 "HISSAP Interface Setup"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnModify()
     var
         UserSetupLoc: Record "User Setup";
@@ -173,4 +170,3 @@ table 50200 "HISSAP Interface Setup"
         UserSetupLoc.TestField("HISSAP Interface Administrator", true);
     end;
 }
-

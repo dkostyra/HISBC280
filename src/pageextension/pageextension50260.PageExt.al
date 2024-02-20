@@ -1,7 +1,7 @@
 pageextension 50260 HISpageextension50260 extends "KVSPSACompare PSP / actual"
 {
     // #1..28
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -63,4 +63,3 @@ pageextension 50260 HISpageextension50260 extends "KVSPSACompare PSP / actual"
     */
     //end;
 }
-

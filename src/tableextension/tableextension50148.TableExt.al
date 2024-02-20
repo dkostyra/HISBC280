@@ -1,9 +1,9 @@
 tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
 {
     // #1..32
-    // 
+    //
     // 006 KVS024  2020-05-04  stw     1109         New Field Ship-to Contact No.
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,7 +17,7 @@ tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
     //                                       50003 "Total Gross Weight" (Decimal)
     //                                       50004 "Shipping Contact" (Text50)
     //                         1109         New Field Ship-to Contact No.
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -29,27 +29,27 @@ tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
         field(50000; "HISPurchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
             TableRelation = "Salesperson/Purchaser";
         }
         field(50001; "HISYour order"; Text[20])
         {
             Caption = 'Your order';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
         field(50002; "HISOrder No."; Text[20])
         {
             Caption = 'Order No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
         field(50003; "HISTotal Gross Weight"; Decimal)
         {
-            CalcFormula = Sum("KVSPSAJob Document Line"."HISTotal Gross Weight" WHERE("Document Type" = FIELD("Document Type"),
-                                                                              "Document No." = FIELD("No."),
-                                                                              Type = CONST(Item)));
+            CalcFormula = sum("KVSPSAJob Document Line"."HISTotal Gross Weight" where("Document Type" = field("Document Type"),
+                                                                              "Document No." = field("No."),
+                                                                              Type = const(Item)));
             Caption = 'Total Gross Weight';
             Description = 'KVS001.stw';
             Editable = false;
@@ -58,13 +58,13 @@ tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
         field(50004; "HISShipping Contact"; Text[100])
         {
             Caption = 'Shipping Contact';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS001.stw';
         }
         field(50010; "HISShip-to Contact No."; Code[20])
         {
             Caption = 'Ship-to Contact No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS068';
             TableRelation = Contact;
 
@@ -90,14 +90,13 @@ tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAJob Document Header"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAJob Document Header"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
             FieldClass = FlowField;
         }
     }
-
 
     //Unsupported feature: Code Modification on "GetNoSeriesCode(PROCEDURE 5025855)".
 
@@ -122,7 +121,6 @@ tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
     #1..4
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "PrintDocument(PROCEDURE 5025851)".
 
@@ -153,4 +151,3 @@ tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
     begin
     end;
 }
-

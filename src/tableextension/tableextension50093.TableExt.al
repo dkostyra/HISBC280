@@ -1,7 +1,7 @@
 tableextension 50093 HIStableextension50093 extends "FA G/L Posting Buffer"
 {
     // #1..11
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,4 +18,3 @@ tableextension 50093 HIStableextension50093 extends "FA G/L Posting Buffer"
         }
     }
 }
-

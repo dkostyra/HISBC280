@@ -5,19 +5,19 @@ enum 50000 HISAuditTypes
     {
         Caption = '';
     }
-    value(1; "Vendor")
+    value(1; Vendor)
     {
         Caption = '';
     }
-    value(2; "Customer")
+    value(2; Customer)
     {
         Caption = 'Customer';
     }
-    value(3; "Job")
+    value(3; Job)
     {
         Caption = 'Job';
     }
-    value(4; "Contact")
+    value(4; Contact)
     {
         Caption = 'Contact';
     }

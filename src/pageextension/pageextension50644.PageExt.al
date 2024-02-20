@@ -15,7 +15,7 @@
 //     //                         594          Notes added
 //     //                         772          Field "Posting Description" Visible True
 //     //                         991          Refresh fileplan after change "Buy-from Vendor No."
-//     // 
+//     //
 //     // ---------------------------------------------------------------
 //     // KUMAVISION
 //     // (ECMModule)
@@ -26,7 +26,7 @@
 //     // 002 2023-10-13  stw     HOER99-1763  Add some Advance Fields and "Get Entry"Function
 //     // 003 2023-10-19  stw     HOER99-1763  Open Posted Page based on (adv.) Doc Type
 //     // 004 2023-10-24  stw     HOER99-1763  Add "Post ClosingInvoice"
-//     // 
+//     //
 //     // ---------------------------------------------------------------
 //     // HÖRMANN INFORMATIONSSYSTEME GmbH
 //     // ---------------------------------------------------------------
@@ -48,7 +48,6 @@
 //             Visible = true;
 //             Description = 'KVS Visible TRUE';
 //         }
-
 
 //         //Unsupported feature: Code Modification on ""Buy-from Vendor No."(Control 64).OnValidate".
 
@@ -171,8 +170,6 @@
 //     }
 //     actions
 //     {
-
-
 //         //Unsupported feature: Code Modification on "GetOrderLines(Action 6085575).OnAction".
 
 //         //trigger OnAction()
@@ -397,7 +394,6 @@
 //         bFinishEntry: Boolean;
 //         HIS_EditModeFirstErr: Label 'Please switch to Edit Mode first.';
 
-
 //     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
 //     //trigger OnAfterGetRecord()
@@ -428,7 +424,6 @@
 //     */
 //     //end;
 
-
 //     //Unsupported feature: Code Modification on "OnInit".
 
 //     //trigger OnInit()
@@ -453,7 +448,6 @@
 //     */
 //     //end;
 
-
 //     //Unsupported feature: Code Insertion on "OnNextRecord".
 
 //     //trigger OnNextRecord()
@@ -471,7 +465,6 @@
 //     */
 //     //end;
 
-
 //     //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
 //     //trigger (Variable: _ECMLoc_)()
@@ -480,7 +473,6 @@
 //     /*
 //     */
 //     //end;
-
 
 //     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -513,7 +505,6 @@
 //     */
 //     //end;
 
-
 //     //Unsupported feature: Code Modification on "Post(PROCEDURE 4)".
 
 //     //procedure Post();
@@ -545,7 +536,6 @@
 //     #21..23
 //     */
 //     //end;
-
 
 //     //Unsupported feature: Code Modification on "ShowPostedConfirmationMessage(PROCEDURE 13)".
 
@@ -623,4 +613,3 @@
 //         // STOP KVS003.stw
 //     end;
 // }
-

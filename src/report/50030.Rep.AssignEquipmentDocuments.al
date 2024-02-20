@@ -1,15 +1,15 @@
-
 // ToDo : Equipment Assign ECM Documents
 report 50030 "HISAssign Equipment Documents"
 {
+    ApplicationArea = All;
+    Caption = 'HISAssign Equipment Documents';
     ProcessingOnly = true;
     UseRequestPage = false;
-
     dataset
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+            DataItemTableView = sorting(Number) where(Number = const(1));
             // ToDo : ECM File Management Integration
             //     trigger OnAfterGetRecord()
             //     var
@@ -64,7 +64,6 @@ report 50030 "HISAssign Equipment Documents"
 
         // requestpage
         // {
-
         //     layout
         //     {
         //     }
@@ -81,19 +80,13 @@ report 50030 "HISAssign Equipment Documents"
     trigger OnPostReport()
     begin
         if InitModus then
-            ImportFromPath;
+            ImportFromPath();
     end;
 
     var
         FileMgt: Codeunit "File Management";
-        MyFolderName: Text[250];
         //ECMBridge: Codeunit HISECMBridge;
         InitModus: Boolean;
-        Counter: Integer;
-        f: Dialog;
-        ImportFilesQst: Label 'Import %1 files?';
-        SuccessMsg: Label '%1 files imported.';
-        ImportFilesProgressDlg: Label 'Importing Files #####################1#';
 
     local procedure GetRecordNo(pFilename: Text[250]): Integer
     var
@@ -107,9 +100,8 @@ report 50030 "HISAssign Equipment Documents"
             pFilename := DelChr(pFilename, '=',
                                 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:;-*?=)(/&%$§"!,.-#+ßöäüÖÄÜ<>|');
             pFilename := DelChr(pFilename, '<>', ' ');
-        end else begin
+        end else
             pFilename := CopyStr(pFilename, 1, MyPos - 1);
-        end;
         if pFilename <> '' then begin
             Evaluate(MyInt, pFilename);
             exit(MyInt);
@@ -195,12 +187,6 @@ report 50030 "HISAssign Equipment Documents"
     end;
 
     local procedure UploadAndImportFile(pFilename: Text[250]; pID: Text[10])
-    var
-        ServerFilename: Text[250];
-        RecRef: RecordRef;
-        MyPath: Text[250];
-        MyInt: Integer;
-        Equip: Record HISEquipment;
     begin
         // ServerFilename := FileMgt.UploadFileSilent(pFilename);
         // Evaluate(MyInt, pID);
@@ -214,4 +200,3 @@ report 50030 "HISAssign Equipment Documents"
         // FileMgt.DeleteServerFile(pFilename);
     end;
 }
-

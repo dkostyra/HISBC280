@@ -2,14 +2,14 @@
 pageextension 50182 HISpageextension50182 extends "KVSPSAJob Account Schedule"
 {
     // #1..16
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-29  stw     54           New Field Addition Type
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -22,11 +22,13 @@ pageextension 50182 HISpageextension50182 extends "KVSPSAJob Account Schedule"
         {
             field("HISAddition Type"; Rec."HISAddition Type")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
 
             field("HISInclude in Project Control"; Rec."HISInclude in Project Control")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
             }
         }
@@ -34,4 +36,3 @@ pageextension 50182 HISpageextension50182 extends "KVSPSAJob Account Schedule"
 }
 
 #pragma implicitwith restore
-

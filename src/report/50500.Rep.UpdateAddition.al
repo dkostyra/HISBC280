@@ -1,5 +1,7 @@
 report 50500 "HISUpdate Addition"
 {
+    ApplicationArea = All;
+    Caption = 'HISUpdate Addition';
     // ToDo : Update Addition
     /*
     // ---------------------------------------------------------------
@@ -208,7 +210,6 @@ report 50500 "HISUpdate Addition"
 
     requestpage
     {
-
         layout
         {
         }
@@ -245,4 +246,3 @@ report 50500 "HISUpdate Addition"
         SingleInstanceMgt: Codeunit "Single Instance Mgt";
         */
 }
-

@@ -20,10 +20,9 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
 
             trigger OnValidate()
             var
+                DocCat: Record "CDC Document Category";
                 Template: Record "CDC Template";
                 "Field": Record "Field";
-                DocCat: Record "CDC Document Category";
-                RecIDMgt: Codeunit "CDC Record ID Mgt.";
             begin
                 // Start KVS002.psc
                 // Code based on Validation of Field "Destination Header Field No."
@@ -50,10 +49,9 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
 
             trigger OnValidate()
             var
+                DocCat: Record "CDC Document Category";
                 Template: Record "CDC Template";
                 "Field": Record "Field";
-                DocCat: Record "CDC Document Category";
-                RecIDMgt: Codeunit "CDC Record ID Mgt.";
             begin
                 // Start KVS002.psc
                 // Code based on Validation of Field "Destination Line Field No."
@@ -72,7 +70,7 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
                 // Stop KVS002.psc
             end;
         }
-        field(50002; "HISToleranceallowedAbsolute"; Decimal)
+        field(50002; HISToleranceallowedAbsolute; Decimal)
         {
             Caption = 'Tolerance allowed - Absolute';
             DataClassification = CustomerContent;
@@ -86,7 +84,7 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
                 // Stop KVS002.psc
             end;
         }
-        field(50003; "HISToleranceallowedPercentage"; Decimal)
+        field(50003; HISToleranceallowedPercentage; Decimal)
         {
             Caption = 'Tolerance allowed - Percentage Deviation';
             DataClassification = CustomerContent;
@@ -113,7 +111,7 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
                 // Stop KVS002.psc
             end;
         }
-        field(50005; "HISToleranceallowedDateback"; DateFormula)
+        field(50005; HISToleranceallowedDateback; DateFormula)
         {
             Caption = 'Tolerance allowed - Early Date';
             DataClassification = CustomerContent;
@@ -135,21 +133,17 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
             OptionMembers = " ","First Weekday","First Workday","Last Weekday","Last Workday";
 
             trigger OnValidate()
-            var
-                OrderConfConvCalWeekLoc: Codeunit "Order Conf. - Conv. Cal.Week";
             begin
                 // Start KVS002.psc
                 // This trigger contains an unused variable "OrderConfConvCalWeekLoc". When this codeunit gets renumbered the following piece of code where NAV auto-assigns this codeunit would fail.
                 // Unfortunately the compilier wouldn't warn about it - that's where the variable comes handy as it ensures the compiler will give a warning if the codeunit doesn't exis with this ID anymore.
                 if "HISCalendar Week Conversion" = "HISCalendar Week Conversion"::" " then begin
-                    if "Codeunit ID: Validate" = CODEUNIT::"Order Conf. - Conv. Cal.Week" then begin
+                    if "Codeunit ID: Validate" = Codeunit::"Order Conf. - Conv. Cal.Week" then
                         Validate("Codeunit ID: Validate", 0);
-                    end;
                 end else begin
                     TestField("Data Type", "Data Type"::Date);
-                    if "Codeunit ID: Validate" <> CODEUNIT::"Order Conf. - Conv. Cal.Week" then begin
-                        Validate("Codeunit ID: Validate", CODEUNIT::"Order Conf. - Conv. Cal.Week");
-                    end;
+                    if "Codeunit ID: Validate" <> Codeunit::"Order Conf. - Conv. Cal.Week" then
+                        Validate("Codeunit ID: Validate", Codeunit::"Order Conf. - Conv. Cal.Week");
                 end;
                 // Stop KVS002.psc
             end;
@@ -183,8 +177,8 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
             Caption = 'Reference Field';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
-            TableRelation = "CDC Template Field".Code WHERE("Template No." = FIELD("Template No."),
-                                                             Type = CONST(Line));
+            TableRelation = "CDC Template Field".Code where("Template No." = field("Template No."),
+                                                             Type = const(Line));
 
             trigger OnValidate()
             var
@@ -233,31 +227,31 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75008; "HISMultilineHasSeparateCaption"; Boolean)
+        field(75008; HISMultilineHasSeparateCaption; Boolean)
         {
             Caption = 'Has separate Caption';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75009; "HISMultilineCaptionOffsetLeft"; Integer)
+        field(75009; HISMultilineCaptionOffsetLeft; Integer)
         {
             Caption = 'Multiline Caption Offset Left';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75010; "HISMultilineCaptionOffsetRight"; Integer)
+        field(75010; HISMultilineCaptionOffsetRight; Integer)
         {
             Caption = 'Multiline Caption Offset Right';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75011; "HISMultilineCaptionOffsetTop"; Integer)
+        field(75011; HISMultilineCaptionOffsetTop; Integer)
         {
             Caption = 'Multiline Caption Offset Top';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw (KDC?)';
         }
-        field(75012; "HISMultilineCaptionOffsetBotm"; Integer)
+        field(75012; HISMultilineCaptionOffsetBotm; Integer)
         {
             Caption = 'Multiline CaptionOffset Bottom';
             DataClassification = CustomerContent;
@@ -265,4 +259,3 @@ tableextension 50398 HIStableextension50398 extends "CDC Template Field"
         }
     }
 }
-

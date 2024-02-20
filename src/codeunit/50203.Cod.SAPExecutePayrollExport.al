@@ -1,24 +1,11 @@
 codeunit 50203 "HISSAP Execute Payroll Export"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     132          Created
-    //                         534          Bugfix
-
-
-    trigger OnRun()
-    begin
-    end;
-
     var
+        C_NoRecordsFoundError: Label 'No records found for export';
         C_ParameterErr: Label 'The Paramter DatePar and AccUnitPar must have a value';
         C_XMLError: Label 'The imported XML structure could not be transfered.';
-        C_NoRecordsFoundError: Label 'No records found for export';
 
-    procedure ExportPayrollData(AccUnitPar: Code[10]; DatePar: Text; var ExportPayrollDataVar: XMLport "HISExport Payroll Data"): Boolean
+    procedure ExportPayrollData(AccUnitPar: Code[10]; DatePar: Text; var ExportPayrollDataVar: XmlPort "HISExport Payroll Data"): Boolean
     var
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         SAPPayrollDataExpBufferLoc: Record "SAP Payroll Data Exp. Buffer";
@@ -36,16 +23,15 @@ codeunit 50203 "HISSAP Execute Payroll Export"
             exit(false);
         end;
 
-        SAPInterfaceSetupLoc.Get;
+        SAPInterfaceSetupLoc.Get();
         if not SAPInterfaceSetupLoc."SAP Interface active" then begin
             SAPInterfaceSetupLoc.TestField("SAP Interface active", true);
             exit(false);
-        end else begin
+        end else
             if SAPInterfaceSetupLoc."Accounting Unit" <> AccUnitPar then begin
                 SAPInterfaceSetupLoc.TestField("Accounting Unit", AccUnitPar);
                 exit(false);
             end;
-        end;
 
         UserSetupLoc.Get(UserId);
         if not UserSetupLoc."HISSAP Interface Administrator" then begin
@@ -63,11 +49,11 @@ codeunit 50203 "HISSAP Execute Payroll Export"
         DateLoc := DMY2Date(DayLoc, MonthLoc, YearLoc);
 
         SAPPayrollDataExpBufferLoc.SetRange("In Period", DateLoc);
-        if SAPPayrollDataExpBufferLoc.FINDSET(FALSE) then begin
+        if SAPPayrollDataExpBufferLoc.FindSet(false) then begin
             ExportPayrollDataVar.SetTableView(SAPPayrollDataExpBufferLoc);
-            if ExportPayrollDataVar.Export then begin
-                exit(true);
-            end else begin
+            if ExportPayrollDataVar.Export() then
+                exit(true)
+            else begin
                 Error(C_XMLError);
                 exit(false);
             end;
@@ -77,4 +63,3 @@ codeunit 50203 "HISSAP Execute Payroll Export"
         end;
     end;
 }
-

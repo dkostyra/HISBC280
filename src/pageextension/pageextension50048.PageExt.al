@@ -2,7 +2,7 @@
 pageextension 50048 HISpageextension50048 extends "Posted Sales Shpt. Subform"
 {
     // #1..57
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,17 +15,16 @@ pageextension 50048 HISpageextension50048 extends "Posted Sales Shpt. Subform"
         {
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
             field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

@@ -1,7 +1,7 @@
 tableextension 50198 HIStableextension50198 extends "KVSPSAZDE-Line"
 {
     // #1..52
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -11,8 +11,6 @@ tableextension 50198 HIStableextension50198 extends "KVSPSAZDE-Line"
     // 002 2023-07-13  KWE     HOER46-87    Clear "Work Package Code" and description if User Validates the Job No
     fields
     {
-
-
         //Unsupported feature: Code Modification on ""Job No."(Field 8).OnValidate".
 
         //trigger "(Field 8)()
@@ -43,7 +41,6 @@ tableextension 50198 HIStableextension50198 extends "KVSPSAZDE-Line"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion (VariableCollection) on ""Start Time"(Field 150).OnValidate".
 
         //trigger (Variable: ZDELineLoc)()
@@ -52,7 +49,6 @@ tableextension 50198 HIStableextension50198 extends "KVSPSAZDE-Line"
         /*
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Start Time"(Field 150).OnValidate".
 
@@ -94,7 +90,6 @@ tableextension 50198 HIStableextension50198 extends "KVSPSAZDE-Line"
         */
         //end;
 
-
         //Unsupported feature: Code Insertion (VariableCollection) on ""End Time"(Field 151).OnValidate".
 
         //trigger (Variable: ZDELineLoc)()
@@ -103,7 +98,6 @@ tableextension 50198 HIStableextension50198 extends "KVSPSAZDE-Line"
         /*
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""End Time"(Field 151).OnValidate".
 
@@ -160,31 +154,11 @@ tableextension 50198 HIStableextension50198 extends "KVSPSAZDE-Line"
         //end;
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAZDE-Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAZDE-Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
             FieldClass = FlowField;
         }
     }
-    // keys
-    // {
-
-    //     //Unsupported feature: Deletion (KeyCollection) on ""Job No.","ZDE No.",Date(Key)".
-
-    //     key(Key1; "Job No.", "ZDE No.", Date, "Start Time", "End Time")
-    //     {
-    //         SumIndexFields = Quantity;
-    //     }
-    // }
-
-
-    var
-        ZDELineLoc: Record "KVSPSAZDE-Line";
-
-    var
-        BreakTime: Decimal;
-        FromTime: Time;
-        ToTime: Time;
 }
-

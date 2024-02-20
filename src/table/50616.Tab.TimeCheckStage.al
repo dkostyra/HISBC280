@@ -8,6 +8,7 @@ table 50616 "HISTime Check Stage"
     // 000 2021-11-11  stw     73           Created
 
     Caption = 'Time Check Stage';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -41,9 +42,4 @@ table 50616 "HISTime Check Stage"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

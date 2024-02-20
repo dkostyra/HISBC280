@@ -1,12 +1,13 @@
 page 50009 "HISCompany Location Card"
 {
+    ApplicationArea = All;
     Caption = 'Company Location Card';
     PageType = Card;
     SourceTable = "HISCompany Location";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -86,7 +87,7 @@ page 50009 "HISCompany Location Card"
                 field("Footer Text Right 9"; Rec."Footer Text Right 9") { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50007; Links)
             {
@@ -101,7 +102,7 @@ page 50009 "HISCompany Location Card"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Doc. Text Translation")
             {
@@ -115,11 +116,10 @@ page 50009 "HISCompany Location Card"
                     // HIS109.DAKO++
                     rDocTextTrans.SetRange("Company Location Code", Rec.Code);
                     fDocTextTrans.SetTableView(rDocTextTrans);
-                    fDocTextTrans.RunModal;
+                    fDocTextTrans.RunModal();
                     // HIS109.DAKO--
                 end;
             }
         }
     }
 }
-

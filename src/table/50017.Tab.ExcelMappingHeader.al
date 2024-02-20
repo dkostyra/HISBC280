@@ -1,5 +1,7 @@
 table 50017 "HISExcel Mapping Header"
 {
+    Caption = 'HISExcel Mapping Header';
+    DataClassification = CustomerContent;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -7,9 +9,8 @@ table 50017 "HISExcel Mapping Header"
     // ---------------------------------------------------------------
     // 001 HIS105  2020-07-01  DAKO                 New Object.
 
-    DrillDownPageID = "HISExcel Mapping List";
-    LookupPageID = "HISExcel Mapping List";
-
+    DrillDownPageId = "HISExcel Mapping List";
+    LookupPageId = "HISExcel Mapping List";
     fields
     {
         field(1; "Nr."; Integer)
@@ -25,7 +26,7 @@ table 50017 "HISExcel Mapping Header"
         {
             Caption = 'Main Table No.';
             //TableRelation = Object.ID WHERE(Type = CONST(Table));
-            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Table));
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Table));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -37,7 +38,7 @@ table 50017 "HISExcel Mapping Header"
         }
         field(4; "Main Table Description"; Text[100])
         {
-            CalcFormula = Lookup(AllObjWithCaption."Object Name" WHERE("Object ID" = FIELD("Main Table No.")));
+            CalcFormula = lookup(AllObjWithCaption."Object Name" where("Object ID" = field("Main Table No.")));
             Caption = 'Main Table Description';
             Editable = false;
             FieldClass = FlowField;
@@ -45,12 +46,12 @@ table 50017 "HISExcel Mapping Header"
         field(5; "Main Field No."; Integer)
         {
             Caption = 'Main Field No.';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Main Table No."));
+            TableRelation = Field."No." where(TableNo = field("Main Table No."));
         }
         field(6; "Main Field Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Main Table No."),
-                                                        "No." = FIELD("Main Field No.")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Main Table No."),
+                                                        "No." = field("Main Field No.")));
             Caption = 'Main Field Name';
             Editable = false;
             FieldClass = FlowField;
@@ -58,7 +59,7 @@ table 50017 "HISExcel Mapping Header"
         field(7; "Key Index"; Integer)
         {
             Caption = 'Key Index';
-            TableRelation = Key."No." WHERE(TableNo = FIELD("Main Table No."));
+            TableRelation = Key."No." where(TableNo = field("Main Table No."));
 
             trigger OnValidate()
             var
@@ -89,13 +90,13 @@ table 50017 "HISExcel Mapping Header"
         field(12; "Date Filter Field No."; Integer)
         {
             Caption = 'Main Filter Field No.';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Main Table No."),
-                                               Type = CONST(Date));
+            TableRelation = Field."No." where(TableNo = field("Main Table No."),
+                                               Type = const(Date));
         }
         field(13; "Date Filter Field Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Main Table No."),
-                                                        "No." = FIELD("Date Filter Field No.")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Main Table No."),
+                                                        "No." = field("Date Filter Field No.")));
             Caption = 'Main Filter Field Name';
             Editable = false;
             FieldClass = FlowField;
@@ -103,12 +104,12 @@ table 50017 "HISExcel Mapping Header"
         field(20; "Main Field 2 No."; Integer)
         {
             Caption = 'Main Field 2 No.';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Main Table No."));
+            TableRelation = Field."No." where(TableNo = field("Main Table No."));
         }
         field(21; "Main Field 2 Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Main Table No."),
-                                                        "No." = FIELD("Main Field 2 No.")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Main Table No."),
+                                                        "No." = field("Main Field 2 No.")));
             Caption = 'Main Field 2 Name';
             Editable = false;
             FieldClass = FlowField;
@@ -116,12 +117,12 @@ table 50017 "HISExcel Mapping Header"
         field(22; "Main Field 3 No."; Integer)
         {
             Caption = 'Main Field 3 No.';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Main Table No."));
+            TableRelation = Field."No." where(TableNo = field("Main Table No."));
         }
         field(23; "Main Field 3 Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Main Table No."),
-                                                        "No." = FIELD("Main Field 3 No.")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Main Table No."),
+                                                        "No." = field("Main Field 3 No.")));
             Caption = 'Main Field 3 Name';
             Editable = false;
             FieldClass = FlowField;
@@ -129,12 +130,12 @@ table 50017 "HISExcel Mapping Header"
         field(24; "Main Field 4 No."; Integer)
         {
             Caption = 'Main Field 4 No.';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Main Table No."));
+            TableRelation = Field."No." where(TableNo = field("Main Table No."));
         }
         field(25; "Main Field 4 Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Main Table No."),
-                                                        "No." = FIELD("Main Field 4 No.")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Main Table No."),
+                                                        "No." = field("Main Field 4 No.")));
             Caption = 'Main Field 4 Name';
             Editable = false;
             FieldClass = FlowField;
@@ -142,13 +143,12 @@ table 50017 "HISExcel Mapping Header"
         field(26; "Main Field 5 No."; Integer)
         {
             Caption = 'Main Field 5 No.';
-            DataClassification = ToBeClassified;
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Main Table No."));
+            TableRelation = Field."No." where(TableNo = field("Main Table No."));
         }
         field(27; "Main Field 5 Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Main Table No."),
-                                                        "No." = FIELD("Main Field 5 No.")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Main Table No."),
+                                                        "No." = field("Main Field 5 No.")));
             Caption = 'Main Field 5 Name';
             Editable = false;
             FieldClass = FlowField;
@@ -156,13 +156,12 @@ table 50017 "HISExcel Mapping Header"
         field(28; "Main Field 6 No."; Integer)
         {
             Caption = 'Main Field 6 No.';
-            DataClassification = ToBeClassified;
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Main Table No."));
+            TableRelation = Field."No." where(TableNo = field("Main Table No."));
         }
         field(29; "Main Field 6 Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Main Table No."),
-                                                        "No." = FIELD("Main Field 6 No.")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Main Table No."),
+                                                        "No." = field("Main Field 6 No.")));
             Caption = 'Main Field 6 Name';
             Editable = false;
             FieldClass = FlowField;
@@ -170,12 +169,12 @@ table 50017 "HISExcel Mapping Header"
         field(30; "Parameter Field No."; Integer)
         {
             Caption = 'Parameter Field No.';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Main Table No."));
+            TableRelation = Field."No." where(TableNo = field("Main Table No."));
         }
         field(31; "Parameter Field Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Main Table No."),
-                                                        "No." = FIELD("Parameter Field No.")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Main Table No."),
+                                                        "No." = field("Parameter Field No.")));
             Caption = 'Parameter Field Name';
             Editable = false;
             FieldClass = FlowField;
@@ -187,13 +186,12 @@ table 50017 "HISExcel Mapping Header"
         field(33; "Main Field 7 No."; Integer)
         {
             Caption = 'Main Field 7 No.';
-            DataClassification = ToBeClassified;
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Main Table No."));
+            TableRelation = Field."No." where(TableNo = field("Main Table No."));
         }
         field(34; "Main Field 7 Name"; Text[100])
         {
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Main Table No."),
-                                                        "No." = FIELD("Main Field 7 No.")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Main Table No."),
+                                                        "No." = field("Main Field 7 No.")));
             Caption = 'Main Field 7 Name';
             Editable = false;
             FieldClass = FlowField;
@@ -215,11 +213,11 @@ table 50017 "HISExcel Mapping Header"
         field(43; "Detail Table No."; Integer)
         {
             Caption = 'Detail Table No.';
-            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Table));
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Table));
         }
         field(45; Company; Text[50])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Company';
             TableRelation = Company.Name;
         }
         field(50; Status; Option)
@@ -239,7 +237,6 @@ table 50017 "HISExcel Mapping Header"
         field(62; "Delayed Insert"; Boolean)
         {
             Caption = 'Delayed Insert';
-            DataClassification = ToBeClassified;
         }
         field(65; "No Header Info"; Boolean)
         {
@@ -248,7 +245,7 @@ table 50017 "HISExcel Mapping Header"
         field(70; "Pre-Processing Codeunit"; Integer)
         {
             Caption = 'Pre-Processing Codeunit';
-            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Codeunit));
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Codeunit));
         }
         field(71; "Post-Processing Codeunit"; Integer)
         {
@@ -258,22 +255,19 @@ table 50017 "HISExcel Mapping Header"
         field(80; "First Data Row"; Integer)
         {
             Caption = 'First Data Row';
-            DataClassification = ToBeClassified;
         }
         field(81; "Import Reference Column No."; Integer)
         {
             Caption = 'Import Reference Column No.';
-            DataClassification = ToBeClassified;
         }
         field(82; "Import Sheet Name"; Text[30])
         {
             Caption = 'Import Sheet Name';
-            DataClassification = ToBeClassified;
         }
         field(100; "Page ID"; Integer)
         {
             Caption = 'Call from Page ID';
-            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Page));
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Page));
         }
     }
 
@@ -285,16 +279,11 @@ table 50017 "HISExcel Mapping Header"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnDelete()
     var
         EXMap: Record "HISExcel Mapping";
     begin
         EXMap.SetRange("Report No.", "Nr.");
-        EXMap.DeleteAll;
+        EXMap.DeleteAll();
     end;
 }
-

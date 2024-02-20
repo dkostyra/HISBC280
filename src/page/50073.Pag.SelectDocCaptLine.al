@@ -1,12 +1,13 @@
 page 50073 "HISSelect Doc. Capt. Line"
 {
+    ApplicationArea = All;
     Caption = 'Select Doc. Capt. Line';
     Editable = false;
     ShowFilter = false;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             fixed(Control50001)
             {
@@ -73,14 +74,9 @@ page 50073 "HISSelect Doc. Capt. Line"
         }
     }
 
-    actions
-    {
-    }
-
     var
-        SelectLineLbl: Label 'Select the Document Line of the Order Confirmation to which the order line relates.';
         PurchaseLine: Record "Purchase Line";
-        Document: Record "CDC Document";
+        SelectLineLbl: Label 'Select the Document Line of the Order Confirmation to which the order line relates.';
     // ToDo : Sub Page Communication
     // internal procedure SetVariables(NewPurchaseLine: Record "Purchase Line"; NewDocument: Record "CDC Document")
     // begin
@@ -94,8 +90,7 @@ page 50073 "HISSelect Doc. Capt. Line"
     var
         TempDocumentLineLoc: Record "CDC Temp. Document Line" temporary;
     begin
-        CurrPage.DocLines.PAGE.GetRecord(TempDocumentLineLoc);
+        CurrPage.DocLines.Page.GetRecord(TempDocumentLineLoc);
         exit(TempDocumentLineLoc."Line No.");
     end;
 }
-

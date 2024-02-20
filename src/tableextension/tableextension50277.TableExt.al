@@ -1,7 +1,7 @@
 tableextension 50277 HIStableextension50277 extends "CRK Setup"
 {
     // #1..16
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,40 +12,35 @@ tableextension 50277 HIStableextension50277 extends "CRK Setup"
     //                                      change captionML on field 50000 - 50003
     fields
     {
-        modify(Period)
-        {
-
-            //Unsupported feature: Property Modification (InitValue) on "Period(Field 66)".
-
-            Caption = 'Formula Periodstart';
-        }
         modify("Detailfield Destination")
         {
             OptionCaption = 'Normal,Mandatory,Disabled,Invisible,Mandatory and disabled';
 
             //Unsupported feature: Property Modification (OptionString) on ""Detailfield Destination"(Field 186)".
-
         }
         modify("Detailfield Purpose")
         {
             OptionCaption = 'Normal,Mandatory,Disabled,Invisible,Mandatory and disabled';
 
             //Unsupported feature: Property Modification (OptionString) on ""Detailfield Purpose"(Field 187)".
-
-        }
-        modify("Mailadress Travelcounter")
-        {
-            Description = 'wird bei Dienstereiseantrag zusätzlich adressiert';
         }
         modify("EMail Applier")
         {
             Caption = 'additional recipients official travel';
             Description = 'für "Mail Prüfung an weitere Empfänger"';
         }
+        modify("Mailadress Travelcounter")
+        {
+            Description = 'wird bei Dienstereiseantrag zusätzlich adressiert';
+        }
+        modify(Period)
+        {
+            //Unsupported feature: Property Modification (InitValue) on "Period(Field 66)".
+
+            Caption = 'Formula Periodstart';
+        }
 
         //Unsupported feature: Property Insertion (Enabled) on ""EMail Carpark"(Field 528)".
-
-
 
         //Unsupported feature: Code Insertion on ""Gen. Journal Template Payroll"(Field 140)".
 
@@ -56,7 +51,6 @@ tableextension 50277 HIStableextension50277 extends "CRK Setup"
         Validate("Gen. Journal Template Payroll");
         */
         //end;
-
 
         //Unsupported feature: Code Insertion on ""Gen. Journal Template Payroll"(Field 140)".
 
@@ -71,8 +65,6 @@ tableextension 50277 HIStableextension50277 extends "CRK Setup"
         //end;
 
         //Unsupported feature: Property Deletion (Editable) on ""Gen. Journal Template Payroll"(Field 140)".
-
-
 
         //Unsupported feature: Code Modification on ""Pay Type M"(Field 1001).OnLookup".
 
@@ -92,7 +84,6 @@ tableextension 50277 HIStableextension50277 extends "CRK Setup"
         WagePostingFacade.LookupPayType("Pay Type M");
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Pay Type M"(Field 1001).OnValidate".
 
@@ -115,7 +106,6 @@ tableextension 50277 HIStableextension50277 extends "CRK Setup"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on "ObjectIDImportInterfaceData(Field 5040).OnValidate".
 
         //trigger OnValidate()
@@ -132,7 +122,6 @@ tableextension 50277 HIStableextension50277 extends "CRK Setup"
         CalcFields(ObjectNameImportInterfaceData);
         */
         //end;
-
 
         //Unsupported feature: Code Modification on "ObjectIDProcessInterfaceData(Field 5060).OnValidate".
 
@@ -211,27 +200,27 @@ tableextension 50277 HIStableextension50277 extends "CRK Setup"
         field(50005; "HISDaily Total 2"; Decimal)
         {
             Caption = 'Daily Total (during the travel)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS002.YZH';
         }
         field(50006; "HISVouchTypeLodging fix rate 2"; Code[20])
         {
             Caption = 'Voucher Type Lodging fix rate (during the travel)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS002.YZH';
             TableRelation = "CRK Voucher Type";
         }
         field(50007; "HISVoucherTypeLodgingtaxable 2"; Code[20])
         {
             Caption = 'Voucher Type Lodging fix rate taxable Freileit (during the travel)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS002.YZH';
             TableRelation = "CRK Voucher Type";
         }
         field(50008; "HISVoucherType Lodging taxed 2"; Code[20])
         {
             Caption = 'Voucher Type Lodging flat taxed Freileit (during the travel)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KVS002.YZH';
             TableRelation = "CRK Voucher Type";
         }
@@ -260,4 +249,3 @@ tableextension 50277 HIStableextension50277 extends "CRK Setup"
     var
     //OtherTableHooks: Codeunit "CRK Other Table Hooks";
 }
-

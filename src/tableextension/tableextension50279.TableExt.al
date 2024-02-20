@@ -6,7 +6,7 @@ tableextension 50279 HIStableextension50279 extends "CRK Part Account"
     // ECMModule
     // #28..30
     // 001 2021-12-20  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -16,8 +16,6 @@ tableextension 50279 HIStableextension50279 extends "CRK Part Account"
     //                         QS           Spelling mistake in Text024 fixed, Job No. Key
     fields
     {
-
-
         //Unsupported feature: Code Modification on ""Travel-Type"(Field 5).OnValidate".
 
         //trigger OnValidate()
@@ -45,7 +43,6 @@ tableextension 50279 HIStableextension50279 extends "CRK Part Account"
           "Voucher Type Boarding Dep.":= TEAccount."Voucher Type Boarding Dep.";
           "Voucher Type Driving Dep." := TEAccount."Voucher Type Driving Dep.";
 
-
         end else begin
           "Voucher Type Lodging" := TEAccount."Voucher Type Lodging Dep.";
           "Voucher Type Boarding":= TEAccount."Voucher Type Boarding Dep.";
@@ -53,7 +50,6 @@ tableextension 50279 HIStableextension50279 extends "CRK Part Account"
           "Voucher Type Lodging Dep." := TEAccount."Voucher Type Lodging Dep.";
           "Voucher Type Boarding Dep.":= TEAccount."Voucher Type Boarding Dep.";
           "Voucher Type Driving Dep." := TEAccount."Voucher Type Driving Dep.";
-
         end;
         if ("Travel-Type" <> '') and ("Account Type" <> "Account Type"::Taxable) then begin
           TETravelType.Get("Travel-Type");
@@ -152,7 +148,6 @@ tableextension 50279 HIStableextension50279 extends "CRK Part Account"
                       TELine.Modify(true);
                     until TELine.Next = 0;
                   Automatism(Rec,Rec,1);
-
                 end;
               end;
             end;
@@ -168,8 +163,6 @@ tableextension 50279 HIStableextension50279 extends "CRK Part Account"
             CreateDim(5050250,"Employee No.",156,"Resource No.",167,"Job No./Customer",5050263,"Travel-Type",5050261,"Country Code",
                   TEDim.BalanceToTableID(TEAccount."Counter Balance Type"),TEAccount."Counter Balance No.",
                   0,'',5050272,"Destination Code",DimTable,DimCode);
-
-
         end;
         PartAccountHooks.CheckApproval(Rec,0);
         if "Travel-Type" <> xRec."Travel-Type" then begin
@@ -185,7 +178,6 @@ tableextension 50279 HIStableextension50279 extends "CRK Part Account"
             Validate("Journey Authorized By 4",'')
           else
             "Journey Authorized By 4" := '';
-
         end;
 
         //CRK - HKN - START
@@ -244,7 +236,6 @@ if TETravelType."Authorization Not Necessary" then
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Expenses Group"(Field 29).OnValidate".
 
 //trigger OnValidate()
@@ -261,7 +252,6 @@ UpdateTravelLines(FieldCaption("Expenses Group"));
 PartAccountHooks.UpdateTravelLines(Rec,xRec,FieldCaption("Expenses Group"));
 */
 //end;
-
 
 //Unsupported feature: Code Modification on ""Shortcut Dimension 1 Code"(Field 30).OnValidate".
 
@@ -292,7 +282,6 @@ if lUpdateLines then
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Shortcut Dimension 2 Code"(Field 31).OnValidate".
 
 //trigger OnValidate()
@@ -321,7 +310,6 @@ if lUpdateLines then
 #4..13
 */
 //end;
-
 
 //Unsupported feature: Code Modification on ""Job No./Customer"(Field 32).OnValidate".
 
@@ -364,7 +352,6 @@ PartAccountHooks.UpdateTravelLines(Rec,xRec,FieldCaption("Job No./Customer"));
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Country Code"(Field 33).OnValidate".
 
 //trigger OnValidate()
@@ -398,7 +385,6 @@ PartAccountHooks.UpdateTravelLines(Rec,xRec,FieldCaption("Country Code"));
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Resource No."(Field 34).OnValidate".
 
 //trigger "(Field 34)()
@@ -427,7 +413,6 @@ if not TESetup."No Dimensions Ressource" then
   TEDim.UpdateAllLineDim(5050255,"Account No.","Part Account No.",TempTeDim);
 */
 //end;
-
 
 //Unsupported feature: Code Modification on ""Departure Date"(Field 51).OnValidate".
 
@@ -467,7 +452,6 @@ if "Departure Date" <> xRec."Departure Date" then
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Departure Time"(Field 52).OnValidate".
 
 //trigger OnValidate()
@@ -503,7 +487,6 @@ if "Departure Time" <> xRec."Departure Time" then begin
   CheckPeriod("Departure Date");
   //CheckPeriod(CALCDATE('<+1D>',"Departure Date"));
   //CheckPeriod(CALCDATE('<-1D>',"Departure Date"));
-
 end;
 CreateJobLines;
 */
@@ -523,7 +506,6 @@ end;
 CreateJobLines;
 */
 //end;
-
 
 //Unsupported feature: Code Modification on ""Arrival Date"(Field 53).OnValidate".
 
@@ -570,7 +552,6 @@ if "Arrival Date" <> xRec."Arrival Date" then
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Arrival Time"(Field 54).OnValidate".
 
 //trigger OnValidate()
@@ -610,7 +591,6 @@ end;
 */
 //end;
 
-
 //Unsupported feature: Code Modification on "Departure(Field 62).OnValidate".
 
 //trigger OnValidate()
@@ -647,7 +627,6 @@ Validate("Departure-Place");
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Staff Car"(Field 87).OnValidate".
 
 //trigger OnValidate()
@@ -683,7 +662,6 @@ end;
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Staff Car KM"(Field 88).OnValidate".
 
 //trigger OnValidate()
@@ -708,7 +686,6 @@ else begin
 #4..6
 */
 //end;
-
 
 //Unsupported feature: Code Modification on ""State of Proof"(Field 96).OnValidate".
 
@@ -755,7 +732,6 @@ Validate("Journey Authorized By");
 */
 //end;
 
-
 //Unsupported feature: Code Modification on "Kilometers(Field 101).OnValidate".
 
 //trigger OnValidate()
@@ -789,7 +765,6 @@ RecalculateKilometersplitting;
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Kilometers Balanced"(Field 102).OnValidate".
 
 //trigger OnValidate()
@@ -808,7 +783,6 @@ if (("Tachometer Arrival" - "Tachometer Departure" = 0) or ("Distance Entry" = "
     "Distance Entry" := "Distance Entry"::Kilometer;
     CheckOverlappingTachometer;
   end;
-
 end;
 #43..48
   until TELine.Next = 0;
@@ -826,7 +800,6 @@ if "Tachometer Arrival" - "Tachometer Departure" <> 0 then
 #40..51
 */
 //end;
-
 
 //Unsupported feature: Code Modification on "Lodging(Field 103).OnValidate".
 
@@ -859,7 +832,6 @@ PartAccountHooks.DeleteLodgingLines(Rec);
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Tachometer Departure"(Field 105).OnValidate".
 
 //trigger OnValidate()
@@ -887,7 +859,6 @@ PartAccountHooks.ValidateTachometer(Rec);
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Tachometer Arrival"(Field 106).OnValidate".
 
 //trigger OnValidate()
@@ -912,7 +883,6 @@ end;
 PartAccountHooks.ValidateTachometer(Rec);
 */
 //end;
-
 
 //Unsupported feature: Code Modification on ""Work Order"(Field 145).OnValidate".
 
@@ -939,7 +909,6 @@ PartAccountHooks.UpdateTravelLines(Rec,xRec,FieldCaption("Work Order"));
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Phase Code"(Field 146).OnValidate".
 
 //trigger OnValidate()
@@ -956,7 +925,6 @@ UpdateTravelLines(FieldCaption("Phase Code"));
 PartAccountHooks.UpdateTravelLines(Rec,xRec,FieldCaption("Phase Code"));
 */
 //end;
-
 
 //Unsupported feature: Code Modification on ""Job Task Code"(Field 149).OnValidate".
 
@@ -983,7 +951,6 @@ PartAccountHooks.UpdateTravelLines(Rec,xRec,FieldCaption("Job Task Code"));
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""Job Line Type"(Field 152).OnValidate".
 
 //trigger OnValidate()
@@ -1000,7 +967,6 @@ UpdateTravelLines(FieldCaption("Job Line Type"));
 PartAccountHooks.UpdateTravelLines(Rec,xRec,FieldCaption("Job Line Type"));
 */
 //end;
-
 
 //Unsupported feature: Code Modification on ""ISV Job No."(Field 3000).OnValidate".
 
@@ -1019,7 +985,6 @@ PartAccountHooks.UpdateTravelLines(Rec,xRec,FieldCaption("ISV Job No."));
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""ISV Job Task"(Field 3010).OnValidate".
 
 //trigger OnValidate()
@@ -1037,7 +1002,6 @@ PartAccountHooks.UpdateTravelLines(Rec,xRec,FieldCaption("ISV Job Task"));
 */
 //end;
 
-
 //Unsupported feature: Code Modification on ""ISV Job Task Line No."(Field 3020).OnValidate".
 
 //trigger "(Field 3020)()
@@ -1054,7 +1018,6 @@ UpdateTravelLines(FieldCaption("ISV Job Task Line No."));
 PartAccountHooks.UpdateTravelLines(Rec,xRec,FieldCaption("ISV Job Task Line No."));
 */
 //end;
-
 
 //Unsupported feature: Code Modification on ""Cost Transfer To"(Field 5012).OnValidate".
 
@@ -1078,7 +1041,6 @@ PartAccountHooks.UpdateTravelLines(Rec,xRec,FieldCaption("Cost Transfer To"));
 Validate( "Job No./Customer");
 */
 //end;
-
 
 //Unsupported feature: Code Modification on ""Work Package Code"(Field 5025853).OnValidate".
 
@@ -1144,7 +1106,6 @@ if TEEmployee.Find ('-') then begin
   if TESetup."Delete Travel" = TESetup."Delete Travel"::Never then
     if  not TEEmployee.Administrator then
       Error(Text006);
-
 end;
 TEDim.DeleteTEDim(5050255,"Account No.","Part Account No.",0);
 TEComment.SetRange("Table ID",5050255);
@@ -1194,7 +1155,6 @@ PartAccountHooks.DeleteRelatedData(Rec);
 DocumentHooks.DeleteAllDocumentsPartAcc(Rec);
 */
 //end;
-
 
 //Unsupported feature: Code Modification on "OnInsert".
 
@@ -1286,7 +1246,6 @@ CreateBarCode;
 #164..178
 */
 //end;
-
 
 //Unsupported feature: Code Modification on "OnModify".
 
@@ -1381,10 +1340,8 @@ if (TETravel."Departure Date" <> "Departure Date") or (TETravel."Departure Time"
          else
            if Confirm(Text016,true) then
              "Staff Car" := '';
-
    end;
    Automatism (Rec,xRec,1);
-
 end;
 PartAccountHooks.CheckApproval(Rec,0);
 
@@ -1432,7 +1389,6 @@ end;
 */
 //end;
 
-
 //Unsupported feature: Code Modification on "CalculateDuration(PROCEDURE 1)".
 
 //procedure CalculateDuration();
@@ -1450,7 +1406,6 @@ if "Employee No." = '' then begin
   GetAccountData;
   TEAccount.TestField("Employee-No.");
   "Employee No." := TEAccount."Employee-No.";
-
 end;
 TEEmployee.Get("Employee No.");
 if TEAccount."Document Type" <> TEAccount."Document Type"::"Credit-Memo" then begin
@@ -1522,7 +1477,6 @@ if TEAccount."Document Type" <> TEAccount."Document Type"::"Credit-Memo" then be
                 TETravel3Tmp."Arrival Date",TETravel3Tmp."Arrival Time",TEEmployee.Name);
       end;
     until TETravel3Tmp.Next(-1) = 0;
-
 end;
 if "Travel-Type" <> '' then begin
   TETravelType.Get("Travel-Type");
@@ -1553,7 +1507,6 @@ end;
 //Zeitberechnung...
 if ("Departure Date" <> 0D) and ("Departure Time" <> 0T) and ("Arrival Date" <> 0D) and ("Arrival Time" <>0T) then
   Duration := ("Arrival Date" - "Departure Date") * 24 + ("Arrival Time" - "Departure Time") / 3600000;
-
 
 //Prüfung auf Überschneidung mit anderen Reisen...
 GetAccountData();
@@ -1591,8 +1544,6 @@ end;
 
 //Unsupported feature: Variable Insertion (Variable: lTELine) (VariableCollection) on "TravelLineExists(PROCEDURE 5)".
 
-
-
 //Unsupported feature: Code Modification on "TravelLineExists(PROCEDURE 5)".
 
 //procedure TravelLineExists();
@@ -1614,7 +1565,6 @@ lTELine.SetRange("Part Account No.","Part Account No.");
 exit(not lTELine.IsEmpty());
 */
 //end;
-
 
 //Unsupported feature: Code Modification on "Automatism(PROCEDURE 8)".
 
@@ -1671,7 +1621,6 @@ if ShowCheckMessage then
 */
 //end;
 
-
 //Unsupported feature: Code Modification on "CheckMultiJournals(PROCEDURE 18)".
 
 //procedure CheckMultiJournals();
@@ -1687,7 +1636,6 @@ if ((TETravelXrec."Departure Date" <> 0D) and (TETravelXrec."Arrival Time" <> 0T
                   until TELine4.Next = 0;
                end else
                  TELine3.InsertVouchtype;
-
             end;
 
 #114..123
@@ -1714,7 +1662,6 @@ end;
 #128..153
 */
 //end;
-
 
 //Unsupported feature: Code Modification on "Plausibility(PROCEDURE 1113400013)".
 

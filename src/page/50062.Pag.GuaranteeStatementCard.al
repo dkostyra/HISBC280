@@ -1,52 +1,49 @@
 #pragma implicitwith disable
 page 50062 "HISGuarantee Statement Card"
 {
+    ApplicationArea = All;
     Caption = 'Guarantee Statement Card';
-    CardPageID = "HISGuarantee Statement Card";
+    CardPageId = "HISGuarantee Statement Card";
     PageType = Card;
     SourceTable = "HISGuarantee Statement";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit(xRec) then
-                            CurrPage.Update;
+                            CurrPage.Update();
                     end;
                 }
                 field("Job No."; Rec."Job No.")
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field(Type; Rec.Type) { }
                 field("Cust. Vend. No."; Rec."Cust. Vend. No.")
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Cust. Vend. Name"; Rec."Cust. Vend. Name") { }
                 field("Guarantee Number"; Rec."Guarantee Number") { }
                 field(Guarantor; Rec.Guarantor)
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Guarantor Name"; Rec."Guarantor Name") { }
@@ -61,15 +58,13 @@ page 50062 "HISGuarantee Statement Card"
                 field("Order No."; Rec."Order No.") { }
                 field("Work Package Code"; Rec."Work Package Code")
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("To-Do No."; Rec."To-Do No.")
                 {
-
                     trigger OnValidate()
                     var
                         JobBudgetLine: Record "KVSPSA Job Budget Line";
@@ -77,19 +72,18 @@ page 50062 "HISGuarantee Statement Card"
                         JobBudgetLine.SetRange("Job No.", Rec."Job No.");
                         JobBudgetLine.SetRange("To-Do No.", Rec."To-Do No.");
 
-                        if JobBudgetLine.FindFirst then
+                        if JobBudgetLine.FindFirst() then
                             Rec."Work Package Code" := JobBudgetLine."Work Package Code";
 
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field(Consumption; Rec.Consumption) { }
                 field(Status; Rec.Status)
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Courier Tracking Number"; Rec."Courier Tracking Number") { }
@@ -108,7 +102,7 @@ page 50062 "HISGuarantee Statement Card"
             }
             part(Control50028; "HISGuarantee ChangeLog Sub")
             {
-                SubPageLink = "Primary Key Field 1 Value" = FIELD("No.");
+                SubPageLink = "Primary Key Field 1 Value" = field("No.");
             }
             // part(QueryPart; HISHitlistByPart)
             // {
@@ -116,7 +110,7 @@ page 50062 "HISGuarantee Statement Card"
             //     Visible = QueryActive;
             // }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(DocumentFilesFactbox; "CDC Document Files Factbox")
             {
@@ -138,10 +132,6 @@ page 50062 "HISGuarantee Statement Card"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnAfterGetRecord()
     var
         CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
@@ -157,9 +147,8 @@ page 50062 "HISGuarantee Statement Card"
         // // Stop KVS002
 
         // Start KVS001.TEN
-        if CDCContiniaLicenseMgt.HasLicenseAccessToDC then begin
-            CurrPage.DocumentFilesFactbox.PAGE.SetDocument(DATABASE::"HISGuarantee Statement", 0, Rec."No.", 0, false);
-        end;
+        if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
+            CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::"HISGuarantee Statement", 0, Rec."No.", 0, false);
         // Stop KVS001.TEN
     end;
 
@@ -182,41 +171,8 @@ page 50062 "HISGuarantee Statement Card"
         if Rec.Type = Rec.Type::Customer then
             Rec.Status := 1;
     end;
-    // ToDo ECM File Plan Integration
-    // trigger OnNextRecord(Steps: Integer): Integer
-    // begin
-    //     // START ECM001.stw
-    //     Rec.Next(Steps);
-    //     if FilePlanActive then begin
-    //         CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, true, CurrPage.ObjectId);
-    //         CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-    //     end;
-    //     // Start KVS002
-    //     if QueryActive then begin
-    //         CurrPage.QueryPart.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, CurrPage.ObjectId);
-    //         CurrPage.QueryPart.PAGE.QueryAction();
-    //     end;
-    //     // Stop KVS002
-    //     exit(Steps);
-    //     // STOP ECM001.stw
-    // end;
-
-    // trigger OnOpenPage()
-    // var
-    //     ECMManagementLoc: Codeunit "HISECM Management";
-    // begin
-    //     // START ECM001.stw
-    //     FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"HISGuarantee Statement", 2);
-    //     QueryActive := ECMManagementLoc.ECMActive(ECMBridge.GetTableID(Rec.TableName), 1);
-    //     // STOP ECM001.stw
-    // end;
-
-    var
-        FilePlanActive: Boolean;
-        QueryActive: Boolean;
     //ECMBridge: Codeunit ECMBridge;
     //GeneralLib: Codeunit "ECM Management";
 }
 
 #pragma implicitwith restore
-

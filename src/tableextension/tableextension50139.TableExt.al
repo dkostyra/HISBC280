@@ -1,7 +1,7 @@
 tableextension 50139 HIStableextension50139 extends "KVSPSAInv. Suggestion Message"
 {
     // #1..6
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50139 HIStableextension50139 extends "KVSPSAInv. Suggestion Messa
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAInv. Suggestion Message"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAInv. Suggestion Message"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50139 HIStableextension50139 extends "KVSPSAInv. Suggestion Messa
         }
     }
 }
-

@@ -1,5 +1,7 @@
 report 50020 "HISAssembly Disposition List"
 {
+    ApplicationArea = All;
+    Caption = 'Assembly Disposition List';
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -8,7 +10,7 @@ report 50020 "HISAssembly Disposition List"
     // 001 2021-11-19  stw     955          Created
     //                         751          Layoutadaption
     //                         1048         Insert Description 2
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -19,42 +21,24 @@ report 50020 "HISAssembly Disposition List"
     // 002 HIS120  2020-09-09  DAKO    100059451    Layout Column TotalQuantity width changed.
     // 003 HIS144  2020-10-27  DAKO    100061266    New Field Description 2 of Header
     DefaultLayout = RDLC;
-    RDLCLayout = './src/layout/AssemblyDispositionList.rdlc';
-
-    Caption = 'Assembly Disposition List';
     PreviewMode = PrintLayout;
+    RDLCLayout = './src/layout/AssemblyDispositionList.rdlc';
 
     dataset
     {
         dataitem("Assembly Header"; "Assembly Header")
         {
-            DataItemTableView = SORTING("Document Type", "No.");
+            DataItemTableView = sorting("Document Type", "No.");
             PrintOnlyIfDetail = true;
             RequestFilterFields = "Document Type", "No.";
             column(CompanyName; CompanyName)
             {
             }
-            column(TableCaptionFilter; TableCaption + ':' + AssemblyFilter)
-            {
-            }
-            column(No_AssemblyHdr; "No.")
+            column(Desc2_AssemblyHdr; "Description 2")
             {
             }
             column(Desc_AssemblyHdr; Description)
             {
-            }
-            column(Desc2_AssemblyHdr; "Description 2")
-            {
-            }
-            column(SourceNo_AssemblyHdr; 'Source No.')
-            {
-            }
-            column(Status_AssemblyHdr; Status)
-            {
-            }
-            column(Qty_AssemblyHdr; Quantity)
-            {
-                IncludeCaption = true;
             }
             column(Filter_AssemblyHdr; AssemblyFilter)
             {
@@ -62,29 +46,45 @@ report 50020 "HISAssembly Disposition List"
             column(ItemNo; "Item No.")
             {
             }
+            column(No_AssemblyHdr; "No.")
+            {
+            }
+            column(Qty_AssemblyHdr; Quantity)
+            {
+                IncludeCaption = true;
+            }
+            column(SourceNo_AssemblyHdr; 'Source No.')
+            {
+            }
+            column(Status_AssemblyHdr; Status)
+            {
+            }
+            column(TableCaptionFilter; TableCaption + ':' + AssemblyFilter)
+            {
+            }
             dataitem("Assembly Line"; "Assembly Line")
             {
-                DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
-                DataItemTableView = SORTING("Document Type", "Document No.", "Line No.");
-                column(No_AssemblyLine; "No.") { }
-                column(Desc_AssemblyLine; Description) { }
-                column(Qtyper_AssemblyLine; "Quantity per") { }
-                column(UOMCode_AssemblyLine; "Unit of Measure Code") { }
-                column(RemainingQty_AssemblyLine; "Remaining Quantity") { }
-                column(DueDate_AssemblyLine; Format("Due Date")) { }
+                DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("No.");
+                DataItemTableView = sorting("Document Type", "Document No.", "Line No.");
                 column(BinCode_BinContent; BinContent."Bin Code") { }
                 column(Desc2_AssemblyLine; "Description 2") { }
+                column(Desc_AssemblyLine; Description) { }
+                column(DueDate_AssemblyLine; Format("Due Date")) { }
+                column(No_AssemblyLine; "No.") { }
+                column(Qtyper_AssemblyLine; "Quantity per") { }
+                column(RemainingQty_AssemblyLine; "Remaining Quantity") { }
+                column(UOMCode_AssemblyLine; "Unit of Measure Code") { }
 
                 trigger OnAfterGetRecord()
                 begin
                     Clear(BinContent);
-                    BinContent.Reset;
+                    BinContent.Reset();
                     if Type = Type::Item then begin
                         BinContent.SetRange("Location Code", "Location Code");
                         BinContent.SetRange("Item No.", "No.");
                         BinContent.SetRange("Variant Code", "Variant Code");
                         BinContent.SetRange(Default, true);
-                        if BinContent.FindFirst then;
+                        if BinContent.FindFirst() then;
                     end;
                 end;
 
@@ -95,19 +95,27 @@ report 50020 "HISAssembly Disposition List"
             }
             dataitem(SparePart; "HISAssembly Spare Part")
             {
-                DataItemLink = "No." = FIELD("No.");
-                DataItemTableView = SORTING("No.", Type, "Line No.") ORDER(Ascending) WHERE(Type = CONST("Spare Part"));
-                column(SP_ItemNo; "Item No.") { }
-                column(SP_LocationCode; "Bin Code") { }
+                DataItemLink = "No." = field("No.");
+                DataItemTableView = sorting("No.", Type, "Line No.") order(ascending) where(Type = const("Spare Part"));
                 column(SP_ItemDescr; "Item Description") { }
                 column(SP_ItemDescr2; "Item Description 2") { }
+                column(SP_ItemNo; "Item No.") { }
+                column(SP_LocationCode; "Bin Code") { }
                 column(SP_Quantity; Quantity) { }
                 column(SP_TotalQty; "Total Quantity") { }
             }
             dataitem(Packing; "HISAssembly Spare Part")
             {
-                DataItemLink = "No." = FIELD("No.");
-                DataItemTableView = SORTING("No.", Type, "Line No.") ORDER(Ascending) WHERE(Type = CONST(Coverage));
+                DataItemLink = "No." = field("No.");
+                DataItemTableView = sorting("No.", Type, "Line No.") order(ascending) where(Type = const(Coverage));
+                column(PA_Description; Description)
+                {
+                    IncludeCaption = true;
+                }
+                column(PA_Dimension; Dimension)
+                {
+                    IncludeCaption = true;
+                }
                 column(PA_Position; Position)
                 {
                     IncludeCaption = true;
@@ -117,15 +125,7 @@ report 50020 "HISAssembly Disposition List"
                     IncludeCaption = true;
                 }
                 column(PA_UOM; Packing."Unit of Measure") { }
-                column(PA_Dimension; Dimension)
-                {
-                    IncludeCaption = true;
-                }
                 column(PA_Weight; Weight)
-                {
-                    IncludeCaption = true;
-                }
-                column(PA_Description; Description)
                 {
                     IncludeCaption = true;
                 }
@@ -135,18 +135,6 @@ report 50020 "HISAssembly Disposition List"
             begin
                 AssemblyFilter := GetFilters;
             end;
-        }
-    }
-
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
         }
     }
 
@@ -166,7 +154,6 @@ report 50020 "HISAssembly Disposition List"
     }
 
     var
-        AssemblyFilter: Text;
         BinContent: Record "Bin Content";
+        AssemblyFilter: Text;
 }
-

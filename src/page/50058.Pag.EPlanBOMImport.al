@@ -1,12 +1,13 @@
 #pragma implicitwith disable
 page 50058 "HISEPlan BOM Import"
 {
+    ApplicationArea = All;
+    Caption = 'HISEPlan BOM Import';
     PageType = List;
     SourceTable = "HISEPlan BOM Import";
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -16,18 +17,16 @@ page 50058 "HISEPlan BOM Import"
                 }
                 field(ExternalMainName; Rec.ExternalMainName)
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field(ExternalGroupName; Rec.ExternalGroupName)
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Starting Date"; Rec."Starting Date") { }
@@ -38,26 +37,24 @@ page 50058 "HISEPlan BOM Import"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Work Package Mapped"; Rec."Work Package Mapped") { }
                 field(PartNumber; Rec.PartNumber) { }
                 field(ErpNumber; Rec.ErpNumber)
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Item Description"; Rec."Item Description") { }
                 field("Variant Code"; Rec."Variant Code")
                 {
-
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field(Amount; Rec.Amount) { }
@@ -107,7 +104,7 @@ page 50058 "HISEPlan BOM Import"
 
     actions
     {
-        area(creation)
+        area(Creation)
         {
             action("Import EPlan BOM")
             {
@@ -124,7 +121,7 @@ page 50058 "HISEPlan BOM Import"
                     //tFilename := FileMgt.OpenFileDialog('Select Eplan Item File', '', 'xml Files (*.xml)|*.xml');
                     //if tFilename <> '' then
                     EplanMgt.ImportEPlanItemBOMFile(tFilename);
-                    Commit;
+                    Commit();
                     EplanMgt.CheckBOM(false);
                 end;
             }
@@ -152,8 +149,8 @@ page 50058 "HISEPlan BOM Import"
                 trigger OnAction()
                 begin
                     EplanMgt.CheckBOM(true);
-                    Commit;
-                    EplanMgt.CreateBOM;
+                    Commit();
+                    EplanMgt.CreateBOM();
                     EplanMgt.CheckBOM(true);
                 end;
             }
@@ -164,9 +161,9 @@ page 50058 "HISEPlan BOM Import"
                 Promoted = true;
                 PromotedCategory = "Report";
                 PromotedIsBig = true;
-                RunObject = Page "HISEPlan Log Entries";
-                RunPageView = SORTING("Entry No.")
-                              ORDER(Ascending);
+                RunObject = page "HISEPlan Log Entries";
+                RunPageView = sorting("Entry No.")
+                              order(ascending);
             }
             action("Eplan Field Mapping")
             {
@@ -183,7 +180,7 @@ page 50058 "HISEPlan BOM Import"
                     //FILTERGROUP(0);
                     pMap.Set(1);
                     pMap.SetTableView(rMap);
-                    pMap.RunModal;
+                    pMap.RunModal();
                 end;
             }
             action("Copy Line")
@@ -196,9 +193,9 @@ page 50058 "HISEPlan BOM Import"
                     lrEPlanBOM: Record "HISEPlan BOM Import";
                     NextEntryNo: Integer;
                 begin
-                    lrEPlanBOM.FindLast;
+                    lrEPlanBOM.FindLast();
                     NextEntryNo := lrEPlanBOM."Entry No." + 1;
-                    lrEPlanBOM.Init;
+                    lrEPlanBOM.Init();
                     lrEPlanBOM.TransferFields(Rec, false);
                     lrEPlanBOM."Entry No." := NextEntryNo;
                     lrEPlanBOM.Treated := false;
@@ -210,8 +207,6 @@ page 50058 "HISEPlan BOM Import"
 
     var
         EplanMgt: Codeunit "HISEPlan Mgt";
-        FileMgt: Codeunit "File Management";
 }
 
 #pragma implicitwith restore
-

@@ -2,7 +2,7 @@
 pageextension 50127 HISpageextension50127 extends "Location Card"
 {
     // #1..36
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -18,29 +18,28 @@ pageextension 50127 HISpageextension50127 extends "Location Card"
         {
             field("HISResponsible No."; Rec."HISResponsible No.")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
             field("HISResponsible Name"; Rec."HISResponsible Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 DrillDown = false;
-                ApplicationArea = All;
             }
             field("HISWhse. Clerk No."; Rec."HISWhse. Clerk No.")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
             field("HISWhse. Clerk Name"; Rec."HISWhse. Clerk Name")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 DrillDown = false;
-                ApplicationArea = All;
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

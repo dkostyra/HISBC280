@@ -8,8 +8,9 @@ table 71161 "HISSingle Allowance Entry"
     // 00         10.02.12 sk     created
 
     Caption = 'Single Allowance Entry';
-    DrillDownPageID = "HISSingle Allowance Entries";
-    LookupPageID = "HISSingle Allowance Entries";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISSingle Allowance Entries";
+    LookupPageId = "HISSingle Allowance Entries";
 
     fields
     {
@@ -69,9 +70,4 @@ table 71161 "HISSingle Allowance Entry"
             SumIndexFields = Amount, "Remaining Amount";
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

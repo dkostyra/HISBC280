@@ -1,17 +1,18 @@
 #pragma implicitwith disable
 page 50082 "HISAssembly Packing"
 {
+    ApplicationArea = All;
     AutoSplitKey = true;
     Caption = 'Assembly Packing';
     PageType = ListPart;
     SourceTable = "HISAssembly Spare Part";
-    SourceTableView = SORTING("No.", Type, "Line No.")
-                      ORDER(Ascending)
-                      WHERE(Type = CONST(Coverage));
+    SourceTableView = sorting("No.", Type, "Line No.")
+                      order(ascending)
+                      where(Type = const(Coverage));
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -24,11 +25,6 @@ page 50082 "HISAssembly Packing"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

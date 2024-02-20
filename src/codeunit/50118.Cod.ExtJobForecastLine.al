@@ -1,24 +1,12 @@
 codeunit 50118 "HISExt. Job Forecast Line"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-15  stw     54           New Functions for Addition Calculation
-    // TODO FCRP (Forecast Rolling planning)
-
-    trigger OnRun()
-    begin
-    end;
-
-    [EventSubscriber(ObjectType::Table, 5026101, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", 'OnBeforeInsertEvent', '', false, false)]
     local procedure FillJobAccountSetupOnBeforeInsert(var Rec: Record "KVSPSAJob Forecast Line"; RunTrigger: Boolean)
     begin
         FillJobAccountSetup(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026101, 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", 'OnBeforeModifyEvent', '', false, false)]
     local procedure FillJobAccountSetupOnBeforeModify(var Rec: Record "KVSPSAJob Forecast Line"; var xRec: Record "KVSPSAJob Forecast Line"; RunTrigger: Boolean)
     begin
         FillJobAccountSetup(Rec);
@@ -31,9 +19,8 @@ codeunit 50118 "HISExt. Job Forecast Line"
     begin
         if (JobForecastLineVar.Type <> JobForecastLineVar.Type::"Work Package") or
            (JobForecastLineVar."Work Package Code" = '')
-        then begin
+        then
             exit('');
-        end;
         WorkPackageLoc.Get(JobForecastLineVar."Work Package Code");
         exit(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
     end;
@@ -42,13 +29,12 @@ codeunit 50118 "HISExt. Job Forecast Line"
     var
         JobLoc: Record Job;
         JobAccountSetupLoc: Record KVSPSAJobAccountSetupNew;
+        ProductPostGrpLoc: Code[10];
         SalesAccountLoc: Code[20];
         UsageAccountLoc: Code[20];
-        ProductPostGrpLoc: Code[10];
     begin
-        if JobForecastLineVar.Type <> JobForecastLineVar.Type::"Work Package" then begin
+        if JobForecastLineVar.Type <> JobForecastLineVar.Type::"Work Package" then
             exit;
-        end;
         SalesAccountLoc := '';
         UsageAccountLoc := '';
         JobForecastLineVar.TestField("Job No.");
@@ -56,11 +42,10 @@ codeunit 50118 "HISExt. Job Forecast Line"
 
         ProductPostGrpLoc := GetGenProductPostingGrp(JobForecastLineVar);
 
-        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."KVSPSAJob Type", JobForecastLineVar."Work Package Code", Jobforecastlinevar."Phase Code", SalesAccountLoc, UsageAccountLoc);
+        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."KVSPSAJob Type", JobForecastLineVar."Work Package Code", JobForecastLineVar."Phase Code", SalesAccountLoc, UsageAccountLoc);
         JobForecastLineVar."HISSales Job Account No." := SalesAccountLoc;
 
-        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."KVSPSAJob Type", JobForecastLineVar."Work Package Code", Jobforecastlinevar."Phase Code", SalesAccountLoc, UsageAccountLoc);
+        JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc, JobLoc."KVSPSAJob Type", JobForecastLineVar."Work Package Code", JobForecastLineVar."Phase Code", SalesAccountLoc, UsageAccountLoc);
         JobForecastLineVar."HISJob Account No." := UsageAccountLoc;
     end;
 }
-

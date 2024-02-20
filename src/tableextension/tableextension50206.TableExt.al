@@ -1,7 +1,7 @@
-tableextension 50206 HIStableextension50206 extends "KVSPSAJobPSPHeader"
+tableextension 50206 HIStableextension50206 extends KVSPSAJobPSPHeader
 {
     // #1..73
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -10,7 +10,7 @@ tableextension 50206 HIStableextension50206 extends "KVSPSAJobPSPHeader"
     // 001 2021-11-15  stw     153          Extend Job Status with Lost
     //                         195          New Field 90000 "Job No. Filter" Code20
     //                         922          change Blocked: Check User "Edit Job Sales correction"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -21,8 +21,6 @@ tableextension 50206 HIStableextension50206 extends "KVSPSAJobPSPHeader"
     Description = 'HIS Datacaptionfields Added';
     fields
     {
-
-
         //Unsupported feature: Code Modification on "Blocked(Field 10).OnValidate".
 
         //trigger OnValidate()
@@ -53,54 +51,11 @@ tableextension 50206 HIStableextension50206 extends "KVSPSAJobPSPHeader"
         //end;
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAJobPSPHeader"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAJobPSPHeader."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
             FieldClass = FlowField;
         }
     }
-
-
-    //Unsupported feature: Code Insertion (VariableCollection) on "OnInsert".
-
-    //trigger (Variable: JobsSetup)()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    */
-    //end;
-
-
-    //Unsupported feature: Code Modification on "OnInsert".
-
-    //trigger OnInsert()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    if ("Job No." <> '') and ("Job Budget Name" <> '') and ("Version No." <> '') then
-      GeneralFunctionsPSA.TestBlocked("Job No.","Job Budget Name","Version No.",0);
-
-    #4..14
-      end;
-    end;
-    // stop psa16.mr
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..17
-
-    // HIS378.DAKO++
-    JobsSetup.Get;
-    if JobsSetup."Fixed Budget on new PSP" then
-      "Sales Budget Blocked" := true;
-    // HIS378.DAKO--
-    */
-    //end;
-
-    var
-        JobsSetup: Record "Jobs Setup";
 }
-

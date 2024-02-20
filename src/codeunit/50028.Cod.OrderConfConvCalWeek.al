@@ -30,15 +30,15 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
     internal procedure ConvertCalenderWeek(var DocumentValueVar: Record "CDC Document Value"; FieldPar: Record "CDC Template Field")
     var
         TempNumberBuffer: Record "Line Number Buffer" temporary;
-        SearchTextLoc: Text;
-        CounterLoc: Integer;
-        CurrNoStringLoc: Text;
-        CurrNoIntegerLoc: Integer;
-        YearTwoDigitsLoc: Integer;
-        YearFourDigitsLoc: Integer;
+        CalculatedDateLoc: Date;
         AssumedCalendarWeekLoc: Integer;
         AssumedYearLoc: Integer;
-        CalculatedDateLoc: Date;
+        CounterLoc: Integer;
+        CurrNoIntegerLoc: Integer;
+        YearFourDigitsLoc: Integer;
+        YearTwoDigitsLoc: Integer;
+        CurrNoStringLoc: Text;
+        SearchTextLoc: Text;
     begin
         // First: Clean up search text
         SearchTextLoc := DocumentValueVar."Value (Text)";
@@ -46,25 +46,23 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
         SearchTextLoc += 'A'; // Add sentinel to make the following part easier
 
         // Second: Try get all numbers contained within the text.
-        for CounterLoc := 1 to StrLen(SearchTextLoc) do begin
-            if SearchTextLoc[CounterLoc] in ['0', '1' .. '9'] then begin
-                CurrNoStringLoc += Format(SearchTextLoc[CounterLoc]);
-            end else begin
-                if CurrNoStringLoc <> '' then begin
+        for CounterLoc := 1 to StrLen(SearchTextLoc) do
+            if SearchTextLoc[CounterLoc] in ['0', '1' .. '9'] then
+                CurrNoStringLoc += Format(SearchTextLoc[CounterLoc])
+            else begin
+                if CurrNoStringLoc <> '' then
                     if Evaluate(CurrNoIntegerLoc, CurrNoStringLoc) then begin
                         TempNumberBuffer."Old Line Number" += 1;
                         TempNumberBuffer."New Line Number" := CurrNoIntegerLoc;
                         if TempNumberBuffer.Insert(false) then;
                     end;
-                end;
                 CurrNoStringLoc := '';
             end;
-        end;
 
         // Third: Assign numbers found to week
         TempNumberBuffer.SetAscending("Old Line Number", FieldPar."HISCalendar Week Specification" = FieldPar."HISCalendar Week Specification"::"First CW then Year");
 
-        if not TempNumberBuffer.FINDSET(FALSE) then
+        if not TempNumberBuffer.FindSet(false) then
             exit;
 
         repeat
@@ -73,40 +71,36 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
                 AssumedCalendarWeekLoc := TempNumberBuffer."New Line Number";
                 TempNumberBuffer.Delete(false);
             end;
-        until (TempNumberBuffer.Next = 0) or (AssumedCalendarWeekLoc <> 0);
+        until (TempNumberBuffer.Next() = 0) or (AssumedCalendarWeekLoc <> 0);
 
         if AssumedCalendarWeekLoc = 0 then
             exit;
 
         // Third: Assign numbers found to year
-        YearFourDigitsLoc := Date2DMY(WorkDate, 3);
+        YearFourDigitsLoc := Date2DMY(WorkDate(), 3);
         YearTwoDigitsLoc := YearFourDigitsLoc mod 100;
 
         TempNumberBuffer.SetAscending("Old Line Number", FieldPar."HISCalendar Week Specification" = FieldPar."HISCalendar Week Specification"::"First Year then CW");
-        if TempNumberBuffer.FINDSET(FALSE) then begin
+        if TempNumberBuffer.FindSet(false) then
             repeat
                 // if values are between last and next year, they are valid years
                 case TempNumberBuffer."New Line Number" of
                     YearFourDigitsLoc - 1 .. YearFourDigitsLoc + 1:
-                        begin
-                            AssumedYearLoc := TempNumberBuffer."New Line Number";
-                        end;
+
+                        AssumedYearLoc := TempNumberBuffer."New Line Number";
                     YearTwoDigitsLoc - 1 .. YearTwoDigitsLoc + 1:
-                        begin
-                            AssumedYearLoc := TempNumberBuffer."New Line Number" + ((YearFourDigitsLoc div 100) * 100);
-                        end;
+
+                        AssumedYearLoc := TempNumberBuffer."New Line Number" + ((YearFourDigitsLoc div 100) * 100);
                 end;
-            until (TempNumberBuffer.Next = 0) or (AssumedYearLoc <> 0);
-        end;
+            until (TempNumberBuffer.Next() = 0) or (AssumedYearLoc <> 0);
 
         // Fourth: Fill year if not already assigned
         if AssumedYearLoc = 0 then begin
             CalculatedDateLoc := CalcDateByWeekAndYear(FieldPar, AssumedCalendarWeekLoc, YearFourDigitsLoc, true);
-            if CalculatedDateLoc < WorkDate then begin // If the calendar week within the current year has already passed, we assume the year to be the next one
-                AssumedYearLoc := YearFourDigitsLoc + 1;
-            end else begin
+            if CalculatedDateLoc < WorkDate() then  // If the calendar week within the current year has already passed, we assume the year to be the next one
+                AssumedYearLoc := YearFourDigitsLoc + 1
+            else
                 AssumedYearLoc := YearFourDigitsLoc;
-            end;
         end;
 
         // Fifth: Calc Date
@@ -124,7 +118,7 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
         DateLoc.SetRange("Period Type", DateLoc."Period Type"::Week);
         DateLoc.SetRange("Period No.", WeekPar);
         DateLoc.SetFilter("Period Start", '<=%1', DMY2Date(31, 12, YearPar));
-        DateLoc.FindLast;
+        DateLoc.FindLast();
 
         if EnforceGetLastDayOfWeekPar then
             exit(NormalDate(DateLoc."Period End"));
@@ -142,13 +136,6 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
     end;
 
     local procedure GetFirstWorkingDay(StartDatePar: Date; DirectionForwardPar: Boolean): Date
-    var
-        CompanyInfoLoc: Record "Company Information";
-        CalChangeLoc: Record "Customized Calendar Change";
-        CalendarManagementLoc: Codeunit "Calendar Management";
-        CalendarCustomizedLoc: Boolean;
-        CalendarCodeLoc: Code[20];
-        DescriptionLoc: Text[50];
     begin
         // ToDo : Missing Function in CalendarManagement
         // if StartDatePar = 0D then
@@ -174,4 +161,3 @@ codeunit 50028 "Order Conf. - Conv. Cal.Week"
         // end;
     end;
 }
-

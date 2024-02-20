@@ -108,7 +108,6 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
         // }
         // modify("Task Code")
         // {
-
         //     //Unsupported feature: Property Modification (Name) on ""Task Code"(Control 1113400016)".
 
         //     ApplicationArea = ALL;
@@ -121,7 +120,6 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
         // }
         // modify("Phase Code")
         // {
-
         //     //Unsupported feature: Property Modification (Name) on ""Phase Code"(Control 1113400014)".
 
         //     ApplicationArea = ALL;
@@ -150,18 +148,13 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
 
         // //Unsupported feature: Property Deletion (ToolTipML) on ""Travel No."(Control 2)".
 
-
         // //Unsupported feature: Property Deletion (ToolTipML) on ""Travel-Type"(Control 1113400000)".
-
 
         // //Unsupported feature: Property Deletion (ToolTipML) on ""Departure-Place"(Control 1113400002)".
 
-
         // //Unsupported feature: Property Deletion (ToolTipML) on "Destination(Control 1113400004)".
 
-
         // //Unsupported feature: Property Deletion (ToolTipML) on ""Travel-Purpose"(Control 4)".
-
 
         // //Unsupported feature: Property Deletion (ToolTipML) on "Routing(Control 1113400006)".
 
@@ -172,45 +165,31 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Departure Date"(Control 6)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Departure Time"(Control 12)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Arrival Date"(Control 8)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Arrival Time"(Control 14)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Account Type"(Control 22)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Delegation Y/N"(Control 1113400008)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Total Amount (LCY)"(Control 10)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Shortcut Dimension 1 Code"(Control 1113400010)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Shortcut Dimension 2 Code"(Control 1113400012)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Job No./Customer"(Control 16)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Job-Integration"(Control 1113400007)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Job Task Code"(Control 1140000)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Job Line Type"(Control 1140002)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""Task Code"(Control 1113400016)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Phase Code"(Control 1113400014)".
 
@@ -218,7 +197,7 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
         {
             field(HISChangeWarning; Rec.ChangeWarning)
             {
-                ApplicationArea = ALL;
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -230,7 +209,7 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
 
                 trigger OnValidate()
                 begin
-                    CurrPage.Update;
+                    CurrPage.Update();
                 end;
             }
             field("HISExpenses Group"; Rec."Expenses Group")
@@ -242,7 +221,7 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
 
                 trigger OnValidate()
                 begin
-                    CurrPage.Update
+                    CurrPage.Update()
                 end;
             }
             field(HISDeparture; Rec.Departure)
@@ -276,7 +255,7 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
         {
             field(HISJobIndependent; Rec.JobIndependent)
             {
-                ApplicationArea = ALL;
+                ApplicationArea = All;
                 Visible = JobIndependentVisible;
             }
         }
@@ -297,7 +276,7 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
         {
             field("HISResource No."; Rec."Resource No.")
             {
-                ApplicationArea = ALL;
+                ApplicationArea = All;
                 Editable = ResourceEditable;
                 ShowMandatory = ResourceMandatory;
                 Visible = ResourceVisible;
@@ -336,9 +315,7 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
         // }
         // modify(Documents)
         // {
-
         //     //Unsupported feature: Property Modification (ActionType) on "Documents(Action 1113400021)".
-
 
         //     //Unsupported feature: Property Modification (Name) on "Documents(Action 1113400021)".
 
@@ -351,7 +328,6 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
         // }
         // modify("Dokument löschen")
         // {
-
         //     //Unsupported feature: Property Modification (Name) on ""Dokument löschen"(Action 1113400013)".
 
         //     Caption = 'Upload Document';
@@ -359,7 +335,6 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
         //     //Unsupported feature: Property Modification (Image) on ""Dokument löschen"(Action 1113400013)".
 
         // }
-
 
         //Unsupported feature: Code Modification on ""<Action1901741704>"(Action 1113400003).OnAction".
 
@@ -382,22 +357,15 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""<Action1901741704>"(Action 1113400003)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on ""<Action1113400028>"(Action 1113400005)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on ""Travel Course"(Action 1905244804)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on "Splitting(Action 1904905604)".
-
 
         //Unsupported feature: Property Deletion (ToolTipML) on "CommentsAct(Action 1907708904)".
 
-
         //Unsupported feature: Property Deletion (ToolTipML) on "Dimensions(Action 1905244904)".
-
-
 
         //Unsupported feature: Code Insertion on ""Staff Car"(Action 1113400021)".
 
@@ -413,7 +381,6 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
         // {
         //     Visible = false;
         // }
-
 
         //Unsupported feature: Code Modification on ""Dokument löschen"(Action 1113400013).OnAction".
 
@@ -483,108 +450,15 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
         // moveafter("Dokument anzeigen"; ManageDocuments)
     }
 
-
-    //Unsupported feature: Property Modification (Id) on "TESetup(Variable 1105400000)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //TESetup : 1105400000;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //TESetup : 1113400011;
-    //Variable type has not been exported.
-
-
-    //Unsupported feature: Property Modification (Id) on "ScanDocumentVisible(Variable 1113400006)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //ScanDocumentVisible : 1113400006;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //ScanDocumentVisible : 1113400004;
-    //Variable type has not been exported.
-
-
-    //Unsupported feature: Property Modification (Id) on "DocScanHook(Variable 1113400004)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //DocScanHook : 1113400004;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //DocScanHook : 1113400008;
-    //Variable type has not been exported.
-
-
-    //Unsupported feature: Property Modification (Id) on "OneDocumentAvailable(Variable 1113400007)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //OneDocumentAvailable : 1113400007;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //OneDocumentAvailable : 1113400009;
-    //Variable type has not been exported.
-
     var
-        PageManagement: Codeunit "CRK Page Management";
-        PartAccountHooks: Codeunit "CRK Part Account Hooks";
-
-    var
-        Text010: Label 'Wollen Sie das Dokument überschreiben?';
-        Text012: Label 'Wollen Sie das Dokument löschen?';
-
-    var
-        HotelAndMealsVisible: Boolean;
-        TravelCourseVisible: Boolean;
-        SplittingVisible: Boolean;
-        StaffCarVisible: Boolean;
-        CommentsVisible: Boolean;
-        DimensionsVisible: Boolean;
-        JobIndependentVisible: Boolean;
-
-        SC1Editable: Boolean;
-
-        SC2Editable: Boolean;
-
-        SC1Visible: Boolean;
-        SC1Mandatory: Boolean;
-
-        SC2Visible: Boolean;
-        SC2Mandatory: Boolean;
-        JobEditable: Boolean;
-        JobVisible: Boolean;
-        JobMandatory: Boolean;
-        JobTaskVisible: Boolean;
-        JobTaskEditable: Boolean;
-        JobTaskMandatory: Boolean;
-        JobLineTypeVisible: Boolean;
-        JobLineTypeEditable: Boolean;
-        JobLineTypeMandatory: Boolean;
-        DestinationEditable: Boolean;
-        DestinationVisible: Boolean;
-        DestinationMandatory: Boolean;
-        TravelTypeEditable: Boolean;
-        TravelTypeVisible: Boolean;
-        TravelTypeMandatory: Boolean;
-        PurposeEditable: Boolean;
-        PurposeVisible: Boolean;
-        PurposeMandatory: Boolean;
         ExpensesGroupEditable: Boolean;
-        ExpensesGroupVisible: Boolean;
         ExpensesGroupMandatory: Boolean;
-        ResourceEditable: Boolean;
-        ResourceVisible: Boolean;
-        ResourceMandatory: Boolean;
-        KilometerVisible: Boolean;
-        KilometerEditable: Boolean;
-        KilometerMandatory: Boolean;
-        ReasonCodeVisible: Boolean;
-        ReasonCodeEditable: Boolean;
-        ReasonCodeMandatory: Boolean;
+        ExpensesGroupVisible: Boolean;
+        JobIndependentVisible: Boolean;
         RecalcMealDeductionVisible: Boolean;
-
+        ResourceEditable: Boolean;
+        ResourceMandatory: Boolean;
+        ResourceVisible: Boolean;
 
     //Unsupported feature: Code Insertion on "OnInit".
 
@@ -601,8 +475,6 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
     end;
 
     local procedure SetActionVisibilities()
-    var
-        lSetup: Record "CRK Setup";
     begin
         // ToDo : CRK Setup visibility
         // lSetup.Get;
@@ -660,4 +532,3 @@ pageextension 50290 HISpageextension50290 extends "CRK Account Subform"
 }
 
 #pragma implicitwith restore
-

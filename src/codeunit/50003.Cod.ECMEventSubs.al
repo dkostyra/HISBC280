@@ -8,7 +8,6 @@ codeunit 59998 "HISECM EventSubs"
     // ---------------------------------------------------------------
     // 001 KVS035  2021-06-04  MFE     1509         Subscriber OnAfterPostSalesDocAssignCertificateOfAchievement
 
-
     trigger OnRun()
     begin
     end;
@@ -59,4 +58,3 @@ codeunit 59998 "HISECM EventSubs"
     end;
     */
 }
-

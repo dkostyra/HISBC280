@@ -1,8 +1,9 @@
 table 50027 "HISEquipment Category"
 {
     Caption = 'Equipment Category';
-    DrillDownPageID = "HISEquipment Category List";
-    LookupPageID = "HISEquipment Category List";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISEquipment Category List";
+    LookupPageId = "HISEquipment Category List";
 
     fields
     {
@@ -24,9 +25,4 @@ table 50027 "HISEquipment Category"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

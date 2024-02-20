@@ -3,7 +3,7 @@
 tableextension 50110 HIStableextension50110 extends "Custom Report Selection"
 {
     // #1..51
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -19,7 +19,6 @@ tableextension 50110 HIStableextension50110 extends "Custom Report Selection"
 ,,,,,,S.Contr.Conf.,,,,,,,,,,,,,,,,,P.V.Remit., C.Statement, V.Remittance, JQ, S.Invoice Draft, Pro Forma S. Invoice, S.Arch.Blanket, P.Arch.Blanket, Phys.Invt.Order Test, Phys.Invt.Order, P.Phys.Invt.Order, Phys.Invt.Rec., P.Phys.Invt.Rec.';
 
             //Unsupported feature: Property Modification (OptionString) on "Usage(Field 3)".
-
         }
     }
 }

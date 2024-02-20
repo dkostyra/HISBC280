@@ -172,4 +172,3 @@ codeunit 50048 "HISSanction Check Mgt."
     end;
     */
 }
-

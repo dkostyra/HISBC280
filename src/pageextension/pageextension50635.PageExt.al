@@ -2,7 +2,7 @@
 pageextension 50635 HISpageextension50635 extends "OPP Payment Proposal Lines"
 {
     // #1..8
-    // 
+    //
     // HIS.DAKO CaptureUI Part Page integrated, Guarantee Statement No, Status
     layout
     {
@@ -10,12 +10,14 @@ pageextension 50635 HISpageextension50635 extends "OPP Payment Proposal Lines"
         {
             field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
                 Visible = false;
             }
             field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
             {
+                ApplicationArea = All;
                 Description = 'HIS New';
                 Editable = false;
                 Visible = false;
@@ -34,7 +36,6 @@ pageextension 50635 HISpageextension50635 extends "OPP Payment Proposal Lines"
         // }
     }
 
-
     //Unsupported feature: Code Insertion on "OnAfterGetCurrRecord".
 
     //trigger OnAfterGetCurrRecord()
@@ -48,4 +49,3 @@ pageextension 50635 HISpageextension50635 extends "OPP Payment Proposal Lines"
 }
 
 #pragma implicitwith restore
-

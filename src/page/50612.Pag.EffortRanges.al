@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50612 "HISEffort Ranges"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -14,7 +15,7 @@ page 50612 "HISEffort Ranges"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control50001)
             {
@@ -24,7 +25,7 @@ page 50612 "HISEffort Ranges"
                 field(Sequence; Rec.Sequence) { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control50008; Links)
             {
@@ -34,11 +35,6 @@ page 50612 "HISEffort Ranges"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

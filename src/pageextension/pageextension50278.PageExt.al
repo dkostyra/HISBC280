@@ -7,15 +7,19 @@ pageextension 50278 HISpageextension50278 extends KVSKBACommissionJournal
         {
             field("HISJob Commission"; Rec."HISJob Commission")
             {
+                ApplicationArea = All;
             }
             field("HISJob No."; Rec."HISJob No.")
             {
+                ApplicationArea = All;
             }
             field("HISJob Ledger Entry No."; Rec."HISJob Ledger Entry No.")
             {
+                ApplicationArea = All;
             }
             field("HISJob Postings Allowed Until"; Rec."HISJob Postings Allowed Until")
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -83,4 +87,3 @@ pageextension 50278 HISpageextension50278 extends KVSKBACommissionJournal
 }
 
 #pragma implicitwith restore
-

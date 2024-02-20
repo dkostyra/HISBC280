@@ -3,57 +3,39 @@ pageextension 50284 HISpageextension50284 extends "CRK Voucher Type Card"
 {
     layout
     {
-
         //Unsupported feature: Property Modification (Level) on ""Charge Quotient Job"(Control 1113400030)".
-
 
         //Unsupported feature: Property Modification (Level) on ""Chargable To Job"(Control 1113400026)".
 
-
         //Unsupported feature: Property Modification (Level) on ""Job Cost Method"(Control 5025852)".
-
 
         //Unsupported feature: Property Modification (Level) on ""Find Job Res. Price"(Control 5025853)".
 
-
         //Unsupported feature: Property Modification (Level) on ""Not Chargeable In Job"(Control 5025851)".
-
 
         //Unsupported feature: Property Modification (Level) on ""Job Item Price Calculation"(Control 1113400024)".
 
-
         //Unsupported feature: Property Modification (Level) on ""Job Item"(Control 1113400054)".
-
 
         //Unsupported feature: Property Modification (Level) on ""Job Item Variant Code"(Control 1113400025)".
 
-
         //Unsupported feature: Property Modification (Level) on ""Job Resource"(Control 1113400015)".
-
 
         //Unsupported feature: Property Modification (Name) on ""Maximum Amount"(Control 1113400034)".
 
-
         //Unsupported feature: Property Modification (SourceExpr) on ""Maximum Amount"(Control 1113400034)".
-
 
         //Unsupported feature: Property Modification (Name) on "Key(Control 1113400032)".
 
-
         //Unsupported feature: Property Modification (SourceExpr) on "Key(Control 1113400032)".
-
 
         //Unsupported feature: Property Modification (ImplicitType) on "Key(Control 1113400032)".
 
-
         //Unsupported feature: Property Modification (Name) on ""Hour Calculation"(Control 1113400028)".
-
 
         //Unsupported feature: Property Modification (SourceExpr) on ""Hour Calculation"(Control 1113400028)".
 
-
         //Unsupported feature: Property Modification (Name) on ""Rounding Factor Hours"(Control 1113400020)".
-
 
         //Unsupported feature: Property Modification (SourceExpr) on ""Rounding Factor Hours"(Control 1113400020)".
 

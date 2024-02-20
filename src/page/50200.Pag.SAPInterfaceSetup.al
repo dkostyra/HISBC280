@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50200 "HISSAP Interface Setup"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,7 +14,7 @@ page 50200 "HISSAP Interface Setup"
     //                                       - "Inc. G/L Acc. for TE Postings"
     //                                       - "Clearing account for TE Post."
     //                         296          New Action: Payroll Data Buffer
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -31,7 +32,7 @@ page 50200 "HISSAP Interface Setup"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
@@ -77,7 +78,7 @@ page 50200 "HISSAP Interface Setup"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             // ToDo : Calendar Setup
             // action("County Code Mapping")
@@ -95,7 +96,7 @@ page 50200 "HISSAP Interface Setup"
                 Image = CheckList;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Page "HISSanction Data Protocol";
+                RunObject = page "HISSanction Data Protocol";
             }
             action("Payroll Data Buffer")
             {
@@ -103,27 +104,27 @@ page 50200 "HISSAP Interface Setup"
                 Image = Journal;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = Page "HISPayroll Data Buffer List";
+                RunObject = page "HISPayroll Data Buffer List";
             }
             action("SAP Interface Protocol")
             {
+                Caption = 'SAP Interface Protocol';
                 Image = ElectronicRegister;
-                RunObject = Page "HISSAP Interface Protocol";
-                RunPageView = SORTING("Entry No.")
-                              ORDER(Descending);
+                RunObject = page "HISSAP Interface Protocol";
+                RunPageView = sorting("Entry No.")
+                              order(descending);
             }
         }
     }
 
     trigger OnOpenPage()
     begin
-        Rec.Reset;
-        if not Rec.Get then begin
-            Rec.Init;
-            Rec.Insert;
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
     end;
 }
 
 #pragma implicitwith restore
-

@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50400 "HISJob Shipment Pallet Line"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,7 +19,7 @@ page 50400 "HISJob Shipment Pallet Line"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -32,11 +33,6 @@ page 50400 "HISJob Shipment Pallet Line"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

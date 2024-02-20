@@ -8,7 +8,7 @@ xmlport 50202 "HISImport General Ledger Data"
     // 000 2021-12-09  stw     0134         Created
     //                         0696         Code changed, Format with XML.
     //                         0898         Format Amounts
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -27,9 +27,9 @@ xmlport 50202 "HISImport General Ledger Data"
             tableelement(sapgldatabuffer; "HISSAP G/L Data Buffer")
             {
                 XmlName = 'SAPGLDataBuffer';
-                fieldelement(COMP_CODE; SAPGLDataBuffer."Accounting Unit")
+                fieldelement(COMP_CODE; sapgldatabuffer."Accounting Unit")
                 {
-                    FieldValidate = no;
+                    FieldValidate = No;
                 }
                 textelement(transactionnoinput)
                 {
@@ -37,9 +37,8 @@ xmlport 50202 "HISImport General Ledger Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if TransactionNoInput <> '' then begin
-                            SAPGLDataBuffer."Transaction No." := DelChr(TransactionNoInput, '<', '0');
-                        end;
+                        if transactionnoinput <> '' then
+                            sapgldatabuffer."Transaction No." := DelChr(transactionnoinput, '<', '0');
                     end;
                 }
                 textelement(docdateinput)
@@ -48,9 +47,8 @@ xmlport 50202 "HISImport General Ledger Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if not IsEmptyDate(DocDateInput) then begin
-                            SAPGLDataBuffer."Document Date" := ConvertDate(DocDateInput);
-                        end;
+                        if not IsEmptyDate(docdateinput) then
+                            sapgldatabuffer."Document Date" := ConvertDate(docdateinput);
                     end;
                 }
                 textelement(postingdateinput)
@@ -59,9 +57,8 @@ xmlport 50202 "HISImport General Ledger Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if not IsEmptyDate(PostingDateInput) then begin
-                            SAPGLDataBuffer."Posting Date" := ConvertDate(PostingDateInput);
-                        end;
+                        if not IsEmptyDate(postingdateinput) then
+                            sapgldatabuffer."Posting Date" := ConvertDate(postingdateinput);
                     end;
                 }
                 textelement(glaccinput)
@@ -70,18 +67,17 @@ xmlport 50202 "HISImport General Ledger Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if GLAccInput <> '' then begin
-                            SAPGLDataBuffer."G/L Account" := DelStr(GLAccInput, 1, StrLen(GLAccInput) - 4);
-                        end;
+                        if glaccinput <> '' then
+                            sapgldatabuffer."G/L Account" := DelStr(glaccinput, 1, StrLen(glaccinput) - 4);
                     end;
                 }
-                fieldelement(FISC_YEAR; SAPGLDataBuffer."Fiscal Year")
+                fieldelement(FISC_YEAR; sapgldatabuffer."Fiscal Year")
                 {
-                    FieldValidate = no;
+                    FieldValidate = No;
                 }
-                fieldelement(FIS_PERIOD; SAPGLDataBuffer."Fiscal Period")
+                fieldelement(FIS_PERIOD; sapgldatabuffer."Fiscal Period")
                 {
-                    FieldValidate = no;
+                    FieldValidate = No;
                 }
                 textelement(accperiodinput)
                 {
@@ -89,11 +85,10 @@ xmlport 50202 "HISImport General Ledger Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        SAPGLDataBuffer."Posting Description" := AccPeriodInput;
+                        sapgldatabuffer."Posting Description" := accperiodinput;
 
-                        if not IsEmptyDate(AccPeriodInput) then begin
-                            SAPGLDataBuffer."Accounting Period" := ConvertDate(AccPeriodInput);
-                        end;
+                        if not IsEmptyDate(accperiodinput) then
+                            sapgldatabuffer."Accounting Period" := ConvertDate(accperiodinput);
                     end;
                 }
                 textelement(costcenterinput)
@@ -102,9 +97,8 @@ xmlport 50202 "HISImport General Ledger Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if CostCenterInput <> '' then begin
-                            SAPGLDataBuffer."Cost Center" := DelChr(CostCenterInput, '<', '0');
-                        end;
+                        if costcenterinput <> '' then
+                            sapgldatabuffer."Cost Center" := DelChr(costcenterinput, '<', '0');
                     end;
                 }
                 textelement(currencyinput)
@@ -115,10 +109,9 @@ xmlport 50202 "HISImport General Ledger Data"
                     var
                         GLSetupLoc: Record "General Ledger Setup";
                     begin
-                        GLSetupLoc.Get;
-                        if CurrencyInput <> GLSetupLoc."LCY Code" then begin
-                            SAPGLDataBuffer."Currency Code" := CurrencyInput;
-                        end;
+                        GLSetupLoc.Get();
+                        if currencyinput <> GLSetupLoc."LCY Code" then
+                            sapgldatabuffer."Currency Code" := currencyinput;
                     end;
                 }
                 textelement(amtlcyinput)
@@ -127,12 +120,12 @@ xmlport 50202 "HISImport General Ledger Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if AmtLCYInput <> '' then begin
-                            if StrPos(AmtLCYInput, '-') = StrLen(AmtLCYInput) then begin
-                                AmtLCYInput := DelStr(AmtLCYInput, StrLen(AmtLCYInput), 1);
-                                AmtLCYInput := '-' + AmtLCYInput;
+                        if amtlcyinput <> '' then begin
+                            if StrPos(amtlcyinput, '-') = StrLen(amtlcyinput) then begin
+                                amtlcyinput := DelStr(amtlcyinput, StrLen(amtlcyinput), 1);
+                                amtlcyinput := '-' + amtlcyinput;
                             end;
-                            if Evaluate(SAPGLDataBuffer."Amount (LCY)", AmtLCYInput, 9) then;
+                            if Evaluate(sapgldatabuffer."Amount (LCY)", amtlcyinput, 9) then;
                         end;
                     end;
                 }
@@ -142,34 +135,33 @@ xmlport 50202 "HISImport General Ledger Data"
 
                     trigger OnAfterAssignVariable()
                     begin
-                        if AmtBaseInput <> '' then begin
-                            if StrPos(AmtBaseInput, '-') = StrLen(AmtBaseInput) then begin
-                                AmtBaseInput := DelStr(AmtBaseInput, StrLen(AmtBaseInput), 1);
-                                AmtBaseInput := '-' + AmtBaseInput;
+                        if amtbaseinput <> '' then begin
+                            if StrPos(amtbaseinput, '-') = StrLen(amtbaseinput) then begin
+                                amtbaseinput := DelStr(amtbaseinput, StrLen(amtbaseinput), 1);
+                                amtbaseinput := '-' + amtbaseinput;
                             end;
-                            if Evaluate(SAPGLDataBuffer."Amount Base (LCY)", AmtBaseInput, 9) then;
+                            if Evaluate(sapgldatabuffer."Amount Base (LCY)", amtbaseinput, 9) then;
                         end;
                     end;
                 }
 
                 trigger OnAfterInitRecord()
                 begin
-                    if LastLineNo = 0 then begin
-                        SAPGLDataBuffer."Line No." := 10000;
-                    end else begin
-                        SAPGLDataBuffer."Line No." := LastLineNo + 10000;
-                    end;
-                    LastLineNo := SAPGLDataBuffer."Line No.";
+                    if LastLineNo = 0 then
+                        sapgldatabuffer."Line No." := 10000
+                    else
+                        sapgldatabuffer."Line No." := LastLineNo + 10000;
+                    LastLineNo := sapgldatabuffer."Line No.";
                     //HIS028.dako++
                     iCounter += 1;
                     //HIS028.dako--
-                    DocDateInput := '';
-                    PostingDateInput := '';
-                    GLAccInput := '';
-                    AccPeriodInput := '';
-                    CostCenterInput := '';
-                    AmtLCYInput := '';
-                    AmtBaseInput := '';
+                    docdateinput := '';
+                    postingdateinput := '';
+                    glaccinput := '';
+                    accperiodinput := '';
+                    costcenterinput := '';
+                    amtlcyinput := '';
+                    amtbaseinput := '';
                 end;
             }
         }
@@ -177,11 +169,6 @@ xmlport 50202 "HISImport General Ledger Data"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
@@ -200,17 +187,16 @@ xmlport 50202 "HISImport General Ledger Data"
         iTransNo: Integer;
     begin
         //HIS028.dako++
-        if not Evaluate(iTransNo, DelChr(TransactionNoInput, '<', '0')) then
+        if not Evaluate(iTransNo, DelChr(transactionnoinput, '<', '0')) then
             iTransNo := -1;
         HISMgt.InsertSAPProtocol('GLDATA', 1, 0, StrSubstNo('%1 Records sent', iCounter), iTransNo);  //dako++
         //HIS028.dako--
     end;
 
     var
-        SAPInterfaceSetup: Record "HISSAP Interface Setup";
-        LastLineNo: Integer;
         HISMgt: Codeunit "HIS Management";
         iCounter: Integer;
+        LastLineNo: Integer;
 
     local procedure ConvertDate(InputDatePar: Text): Date
     var
@@ -218,9 +204,8 @@ xmlport 50202 "HISImport General Ledger Data"
         MonthLoc: Integer;
         YearLoc: Integer;
     begin
-        if StrLen(InputDatePar) = 6 then begin //dateformat YYYYMM
+        if StrLen(InputDatePar) = 6 then  //dateformat YYYYMM
             InputDatePar := InputDatePar + '01';
-        end;
         DayLoc := 0;
         MonthLoc := 0;
         YearLoc := 0;
@@ -235,4 +220,3 @@ xmlport 50202 "HISImport General Ledger Data"
         exit(DateInput in ['', '0', '00000000']);
     end;
 }
-

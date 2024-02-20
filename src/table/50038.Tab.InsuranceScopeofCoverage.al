@@ -1,8 +1,9 @@
 table 50038 "HISInsurance Scope of Coverage"
 {
     Caption = 'Scope of Coverage';
-    DrillDownPageID = "Insurance Scopes of Coverage";
-    LookupPageID = "Insurance Scopes of Coverage";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "Insurance Scopes of Coverage";
+    LookupPageId = "Insurance Scopes of Coverage";
 
     fields
     {
@@ -17,12 +18,10 @@ table 50038 "HISInsurance Scope of Coverage"
         field(3; Sum; Decimal)
         {
             Caption = 'Sum';
-            DataClassification = ToBeClassified;
         }
         field(10; "Line No."; Integer)
         {
             Caption = 'Line No.';
-            DataClassification = CustomerContent;
         }
     }
 
@@ -33,9 +32,4 @@ table 50038 "HISInsurance Scope of Coverage"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

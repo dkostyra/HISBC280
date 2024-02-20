@@ -1,13 +1,11 @@
 // ToDo : Missing Page "CRK Documents"
 // pageextension 50330 HISpageextension50330 extends "CRK Documents"
 // {
-
 //     //Unsupported feature: Property Modification (Name) on ""CRK Documents"(Page 5050370)".
 
 //     Caption = 'TE-Hotel and Meals Factbix';
 
 //     //Unsupported feature: Property Modification (SourceTable) on ""CRK Documents"(Page 5050370)".
-
 
 //     //Unsupported feature: Property Modification (PageType) on ""CRK Documents"(Page 5050370)".
 
@@ -19,12 +17,9 @@
 //     {
 //         modify(Group)
 //         {
-
 //             //Unsupported feature: Property Modification (Level) on "Group(Control 1113400001)".
 
-
 //             //Unsupported feature: Property Modification (ControlType) on "Group(Control 1113400001)".
-
 
 //             //Unsupported feature: Property Modification (Name) on "Group(Control 1113400001)".
 
@@ -40,12 +35,9 @@
 //         }
 //         modify("Entry No.")
 //         {
-
 //             //Unsupported feature: Property Modification (Name) on ""Entry No."(Control 1113400002)".
 
-
 //             //Unsupported feature: Property Modification (SourceExpr) on ""Entry No."(Control 1113400002)".
-
 
 //             //Unsupported feature: Property Modification (ImplicitType) on ""Entry No."(Control 1113400002)".
 
@@ -54,12 +46,9 @@
 //         }
 //         modify("Account No.")
 //         {
-
 //             //Unsupported feature: Property Modification (Name) on ""Account No."(Control 1113400003)".
 
-
 //             //Unsupported feature: Property Modification (SourceExpr) on ""Account No."(Control 1113400003)".
-
 
 //             //Unsupported feature: Property Modification (ImplicitType) on ""Account No."(Control 1113400003)".
 
@@ -68,12 +57,9 @@
 //         }
 //         modify("Part Account No.")
 //         {
-
 //             //Unsupported feature: Property Modification (Name) on ""Part Account No."(Control 1113400004)".
 
-
 //             //Unsupported feature: Property Modification (SourceExpr) on ""Part Account No."(Control 1113400004)".
-
 
 //             //Unsupported feature: Property Modification (ImplicitType) on ""Part Account No."(Control 1113400004)".
 
@@ -81,12 +67,9 @@
 //         }
 //         modify("Line No.")
 //         {
-
 //             //Unsupported feature: Property Modification (Name) on ""Line No."(Control 1113400005)".
 
-
 //             //Unsupported feature: Property Modification (SourceExpr) on ""Line No."(Control 1113400005)".
-
 
 //             //Unsupported feature: Property Modification (ImplicitType) on ""Line No."(Control 1113400005)".
 
@@ -94,9 +77,7 @@
 //         }
 //         modify("Sub. No.")
 //         {
-
 //             //Unsupported feature: Property Modification (Name) on ""Sub. No."(Control 1113400006)".
-
 
 //             //Unsupported feature: Property Modification (SourceExpr) on ""Sub. No."(Control 1113400006)".
 
@@ -108,9 +89,7 @@
 //         }
 //         modify(Document)
 //         {
-
 //             //Unsupported feature: Property Modification (Name) on "Document(Control 1113400007)".
-
 
 //             //Unsupported feature: Property Modification (SourceExpr) on "Document(Control 1113400007)".
 
@@ -124,12 +103,9 @@
 //         }
 //         modify("Document Extension")
 //         {
-
 //             //Unsupported feature: Property Modification (Name) on ""Document Extension"(Control 1113400008)".
 
-
 //             //Unsupported feature: Property Modification (SourceExpr) on ""Document Extension"(Control 1113400008)".
-
 
 //             //Unsupported feature: Property Insertion (DecimalPlaces) on ""Document Extension"(Control 1113400008)".
 
@@ -139,12 +115,9 @@
 //         }
 //         modify("Document Filename")
 //         {
-
 //             //Unsupported feature: Property Modification (Name) on ""Document Filename"(Control 1113400009)".
 
-
 //             //Unsupported feature: Property Modification (SourceExpr) on ""Document Filename"(Control 1113400009)".
-
 
 //             //Unsupported feature: Property Insertion (DecimalPlaces) on ""Document Filename"(Control 1113400009)".
 
@@ -153,7 +126,6 @@
 //         }
 
 //         //Unsupported feature: Property Deletion (GroupType) on "Group(Control 1113400001)".
-
 
 //         //Unsupported feature: Code Insertion on ""Cost Breakfast"(Control 1113400004)".
 
@@ -164,7 +136,6 @@
 //         CalcVAT();
 //         */
 //         //end;
-
 
 //         //Unsupported feature: Code Insertion on ""Cost Hotel"(Control 1113400005)".
 
@@ -178,12 +149,9 @@
 
 //         //Unsupported feature: Property Deletion (ImplicitType) on ""Sub. No."(Control 1113400006)".
 
-
 //         //Unsupported feature: Property Deletion (ImplicitType) on "Document(Control 1113400007)".
 
-
 //         //Unsupported feature: Property Deletion (ImplicitType) on ""Document Extension"(Control 1113400008)".
-
 
 //         //Unsupported feature: Property Deletion (ImplicitType) on ""Document Filename"(Control 1113400009)".
 
@@ -357,7 +325,6 @@
 //         VATCaptionBracketTxt: Label 'VAT %1 %';
 //         BoardingTxt: Label 'Boarding';
 
-
 //         //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
 //         //trigger OnAfterGetRecord()
@@ -366,7 +333,6 @@
 //         CalcVAT();
 //         */
 //         //end;
-
 
 //         //Unsupported feature: Code Insertion on "OnOpenPage".
 
@@ -446,4 +412,3 @@
 //         exit(StrSubstNo(VATCaptionBracketTxt, VATPercentArray[pVATPercentIndex]));
 //     end;
 // }
-

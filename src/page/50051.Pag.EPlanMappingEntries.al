@@ -1,6 +1,8 @@
 #pragma implicitwith disable
 page 50051 "HISEPlan Mapping Entries"
 {
+    ApplicationArea = All;
+    Caption = 'HISEPlan Mapping Entries';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -10,10 +12,9 @@ page 50051 "HISEPlan Mapping Entries"
 
     PageType = List;
     SourceTable = "HISEPlan Mapping";
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -24,8 +25,8 @@ page 50051 "HISEPlan Mapping Entries"
                 field(Type; Rec.Type) { }
                 field("Field Index"; Rec."Field Index")
                 {
-                    DrillDownPageID = "Fields Lookup";
-                    LookupPageID = "Fields Lookup";
+                    DrillDownPageId = "Fields Lookup";
+                    LookupPageId = "Fields Lookup";
                 }
                 field("Field Value"; Rec."Field Value") { }
                 field("New Field Value"; Rec."New Field Value") { }
@@ -34,18 +35,13 @@ page 50051 "HISEPlan Mapping Entries"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
         Rec.Type := gType;
-        if Rec.Type = Rec.Type::Item then begin
-            Rec."Source Table No." := DATABASE::"HISEPlan Item Im-/Export";
-        end else begin
-            Rec."Source Table No." := DATABASE::"HISEPlan BOM Import";
-        end;
+        if Rec.Type = Rec.Type::Item then
+            Rec."Source Table No." := Database::"HISEPlan Item Im-/Export"
+        else
+            Rec."Source Table No." := Database::"HISEPlan BOM Import";
     end;
 
     var
@@ -58,4 +54,3 @@ page 50051 "HISEPlan Mapping Entries"
 }
 
 #pragma implicitwith restore
-

@@ -49,7 +49,6 @@ report 50093 "HIS Copy User Metadata"
 
     requestpage
     {
-
         layout
         {
             area(content)

@@ -1,7 +1,7 @@
 tableextension 50195 HIStableextension50195 extends "KVSPSAJob Evaluation Jnl Line"
 {
     // #1..41
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50195 HIStableextension50195 extends "KVSPSAJob Evaluation Jnl Li
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAJob Evaluation Jnl Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAJob Evaluation Jnl Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50195 HIStableextension50195 extends "KVSPSAJob Evaluation Jnl Li
         }
     }
 }
-

@@ -3,7 +3,7 @@
 pageextension 50271 HISpageextension50271 extends KVSKBADocumentTextTranslation
 {
     // #1..11
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -16,15 +16,11 @@ pageextension 50271 HISpageextension50271 extends KVSKBADocumentTextTranslation
     //                                      Fields Visible FALSE: "Footer Center Left 1"-"Footer Center Left 4","Footer Center Right 1"-"Footer Center Right 4"
     layout
     {
-
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Left 1"(Control 5048761)".
-
 
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Left 2"(Control 5048762)".
 
-
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Left 3"(Control 5048763)".
-
 
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Left 4"(Control 5048764)".
 
@@ -71,12 +67,9 @@ pageextension 50271 HISpageextension50271 extends KVSKBADocumentTextTranslation
 
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Right 1"(Control 5048773)".
 
-
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Right 2"(Control 5048774)".
 
-
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Right 3"(Control 5048775)".
-
 
         //Unsupported feature: Property Modification (ImplicitType) on ""Footer Text Right 4"(Control 5048776)".
 

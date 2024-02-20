@@ -14,10 +14,9 @@ codeunit 50082 "HISRun Update Job Item Cost"
         rp_UpdJobItemCost.UseRequestPage(false);
         rp_UpdJobItemCost.SetProperties(true);
         rp_UpdJobItemCost.SetTableView(Job);
-        rp_UpdJobItemCost.RunModal;
+        rp_UpdJobItemCost.RunModal();
     end;
 
     var
         rp_UpdJobItemCost: Report "Update Job Item Cost";
 }
-

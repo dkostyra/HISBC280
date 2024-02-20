@@ -1,7 +1,7 @@
 tableextension 50058 HIStableextension50058 extends "Detailed CV Ledg. Entry Buffer"
 {
     // #1..37
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -9,4 +9,3 @@ tableextension 50058 HIStableextension50058 extends "Detailed CV Ledg. Entry Buf
     // ---------------------------------------------------------------
     // 000 2021-11-11  stw     1593         Merge new OPPlusversion
 }
-

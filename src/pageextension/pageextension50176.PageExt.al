@@ -11,14 +11,11 @@ pageextension 50176 HISpageextension50176 extends KVSPSAJobAccountSetupNew
     {
         addafter(WorkPackageDescription)
         {
-
-
-            field("HISDimCodeResponsibilityCent"; Rec."HISDimCodeResponsibilityCent")
+            field(HISDimCodeResponsibilityCent; Rec.HISDimCodeResponsibilityCent)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
-
         }
     }
 }
-

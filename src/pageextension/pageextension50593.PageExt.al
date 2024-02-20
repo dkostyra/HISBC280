@@ -5,15 +5,11 @@ pageextension 50593 HISpageextension50593 extends RoundingObjectListSelectTVX
 
     //Unsupported feature: Property Insertion (ApplicationArea) on ""Rounding Object List Select/T"(Page 5056822)".
 
-
     //Unsupported feature: Property Insertion (InsertAllowed) on ""Rounding Object List Select/T"(Page 5056822)".
-
 
     //Unsupported feature: Property Insertion (DeleteAllowed) on ""Rounding Object List Select/T"(Page 5056822)".
 
-
     //Unsupported feature: Property Insertion (ModifyAllowed) on ""Rounding Object List Select/T"(Page 5056822)".
-
 
     //Unsupported feature: Property Insertion (UsageCategory) on ""Rounding Object List Select/T"(Page 5056822)".
 
@@ -97,23 +93,6 @@ pageextension 50593 HISpageextension50593 extends RoundingObjectListSelectTVX
         }
     }
 
-    //Unsupported feature: Property Modification (Subtype) on "GrUserLine(Variable 1113500000)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //GrUserLine : "User Line/T";
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //GrUserLine : "User Line Vol.1/T";
-    //Variable type has not been exported.
-
-    var
-        GrRoundObj: Record RoundingObjectTVX;
-        GoPermissionType: Option "read/write",read,blocked;
-        GbPermissionEnabled: Boolean;
-        TgError999: Label 'Modifying not allowed for this user';
-
-
     //Unsupported feature: Code Insertion on "OnDeleteRecord".
 
     //trigger OnDeleteRecord(): Boolean
@@ -125,7 +104,6 @@ pageextension 50593 HISpageextension50593 extends RoundingObjectListSelectTVX
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnModifyRecord".
 
     //trigger OnModifyRecord(): Boolean
@@ -136,7 +114,6 @@ pageextension 50593 HISpageextension50593 extends RoundingObjectListSelectTVX
     end;
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -172,4 +149,3 @@ pageextension 50593 HISpageextension50593 extends RoundingObjectListSelectTVX
 }
 
 #pragma implicitwith restore
-

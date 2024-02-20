@@ -12,10 +12,9 @@ pageextension 50151 HISpageextension50151 extends "Accounting Manager Role Cente
         {
             part(Control50000; "aWF - To-do Activities")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
     }
 }
-

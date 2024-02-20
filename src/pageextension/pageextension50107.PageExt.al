@@ -11,4 +11,3 @@ pageextension 50107 HISpageextension50107 extends "Job WIP Cockpit"
 
     Description = 'KVS SourceTableView extended with Lost';
 }
-

@@ -10,7 +10,7 @@ tableextension 50078 HIStableextension50078 extends "Job Planning Line Invoice"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup ("Job Planning Line Invoice"."Job No." WHERE ("Job No." = FIELD ("Job No.")));
+            CalcFormula = lookup("Job Planning Line Invoice"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -18,4 +18,3 @@ tableextension 50078 HIStableextension50078 extends "Job Planning Line Invoice"
         }
     }
 }
-

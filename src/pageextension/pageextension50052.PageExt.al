@@ -2,7 +2,7 @@
 pageextension 50052 HISpageextension50052 extends "Posted Sales Cr. Memo Subform"
 {
     // #1..66
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,17 +15,16 @@ pageextension 50052 HISpageextension50052 extends "Posted Sales Cr. Memo Subform
         {
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
             field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
         }
     }
 }
 
 #pragma implicitwith restore
-

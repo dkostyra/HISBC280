@@ -1,7 +1,7 @@
 pageextension 50628 HISpageextension50628 extends "OPP Apply Vend. Ledger Entries"
 {
     // #1..9
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -14,6 +14,7 @@ pageextension 50628 HISpageextension50628 extends "OPP Apply Vend. Ledger Entrie
         {
             field("HISPurchase (LCY)"; Rec."Purchase (LCY)")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
                 Editable = false;
                 //StyleExpr = ColouredLineStyleExpr;
@@ -21,4 +22,3 @@ pageextension 50628 HISpageextension50628 extends "OPP Apply Vend. Ledger Entrie
         }
     }
 }
-

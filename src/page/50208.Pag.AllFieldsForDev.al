@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50208 "HISAll Fields For Dev"
 {
+    ApplicationArea = All;
     Caption = 'All Fields For Dev';
     Editable = false;
     PageType = List;
@@ -8,7 +9,7 @@ page 50208 "HISAll Fields For Dev"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -33,10 +34,6 @@ page 50208 "HISAll Fields For Dev"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnOpenPage()
     begin
         if Confirm('Nur die eigenen Felder anzeigen?', true) then begin
@@ -44,11 +41,10 @@ page 50208 "HISAll Fields For Dev"
             Rec.SetRange(TableNo, 50000, 99999);
             Rec.SetRange("No.", 50000, 99999);
             Rec.FilterGroup(0);
-            if Rec.FindSet then begin
+            if Rec.FindSet() then
                 repeat
                     Rec.Mark := true;
-                until Rec.Next = 0;
-            end;
+                until Rec.Next() = 0;
 
             Rec.MarkedOnly := true;
         end;
@@ -56,4 +52,3 @@ page 50208 "HISAll Fields For Dev"
 }
 
 #pragma implicitwith restore
-

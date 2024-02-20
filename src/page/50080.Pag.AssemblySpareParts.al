@@ -1,22 +1,22 @@
 #pragma implicitwith disable
 page 50080 "HISAssembly Spare Parts"
 {
+    ApplicationArea = All;
     AutoSplitKey = true;
+    Caption = 'HISAssembly Spare Parts';
     PageType = ListPart;
     SourceTable = "HISAssembly Spare Part";
-    SourceTableView = SORTING("No.", Type, "Line No.")
-                      ORDER(Ascending)
-                      WHERE(Type = CONST("Spare Part"));
-
+    SourceTableView = sorting("No.", Type, "Line No.")
+                      order(ascending)
+                      where(Type = const("Spare Part"));
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Item No."; Rec."Item No.")
                 {
-
                     trigger OnValidate()
                     begin
                         /*
@@ -24,7 +24,6 @@ page 50080 "HISAssembly Spare Parts"
                           "Location Code" := AssHeader."Location Code";
                         END;
                         */
-
                     end;
                 }
                 field("Bin Code"; Rec."Bin Code") { }
@@ -32,7 +31,6 @@ page 50080 "HISAssembly Spare Parts"
                 field("Item Description 2"; Rec."Item Description 2") { }
                 field(Quantity; Rec.Quantity)
                 {
-
                     trigger OnValidate()
                     begin
                         if Rec.Type = Rec.Type::"Spare Part" then
@@ -48,13 +46,8 @@ page 50080 "HISAssembly Spare Parts"
         }
     }
 
-    actions
-    {
-    }
-
     var
         AssHeader: Record "Assembly Header";
 }
 
 #pragma implicitwith restore
-

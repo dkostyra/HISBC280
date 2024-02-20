@@ -1,12 +1,13 @@
 table 50040 "HISDMS Fileplan Line Param"
 {
+    Caption = 'HISDMS Fileplan Line Param';
+    DataClassification = CustomerContent;
     // ---------------------------------------------------------------
     // KUMAVISION Projekt SQ Products AG
     // ---------------------------------------------------------------
     // No.         Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 000         2019-03-29  KHA     133          Create Page
-
 
     fields
     {
@@ -71,9 +72,4 @@ table 50040 "HISDMS Fileplan Line Param"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

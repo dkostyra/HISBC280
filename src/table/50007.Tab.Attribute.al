@@ -1,8 +1,9 @@
 table 50007 HISAttribute
 {
     Caption = 'Attribute';
-    DrillDownPageID = HISAttributes;
-    LookupPageID = HISAttributes;
+    DataClassification = CustomerContent;
+    DrillDownPageId = HISAttributes;
+    LookupPageId = HISAttributes;
 
     fields
     {
@@ -33,13 +34,8 @@ table 50007 HISAttribute
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnInsert()
     begin
         Evaluate("Table No.", GetFilter("Table No."));
     end;
 }
-

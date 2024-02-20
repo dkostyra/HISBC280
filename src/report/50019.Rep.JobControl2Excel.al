@@ -9,8 +9,8 @@ report 50019 "HISJob Control 2 Excel"
     // ---------------------------------------------------------------
     // 001 HIS033  2020-01-02  DAKO                 Object created.
     // 002 HIS062  2020-02-12  DAKO                 Actual Result % by Plan
-    // 
-    // 
+    //
+    //
     // // CellType Option: Number,Text,Date,Time
 
     Caption = 'Job Control 2 Excel';
@@ -228,7 +228,6 @@ report 50019 "HISJob Control 2 Excel"
                     EnterCell(Row, Column, Format(ForecastTotalPriceLCY_TravCost), false, false, false, 0);
                 end;
 
-
                 CalcAccSchedule;
                 SetGLIntegration(Job."No.");
                 ColumnSpace := Column;
@@ -295,13 +294,11 @@ report 50019 "HISJob Control 2 Excel"
                                   StrSubstNo('IF(%1%2-%3%4<0,%1%2-%3%4,0)', GetxColID(ColumnOrderVal), Row, GetxColID(ColAdd3), Row),
                                   false, false, '#,##0.00');
 
-
                     RowRangeEnd := Row;
                 end;
                 // Formula End
                 RecNo := RecNo + 1;
                 Window.Update(1, Round(RecNo / TotalRecNo * 10000, 1));
-
             end;
 
             trigger OnPostDataItem()
@@ -342,7 +339,6 @@ report 50019 "HISJob Control 2 Excel"
                 EnterCell2(1, 3, 'MGK %', false, false, false, 1);
                 EnterCell2(2, 3, Format(JobReportingSetup."Surcharge % Material"), false, false, false, 0);
 
-
                 Row := 6;
                 RowHL := Row;
 
@@ -353,7 +349,6 @@ report 50019 "HISJob Control 2 Excel"
 
     requestpage
     {
-
         layout
         {
             area(content)
@@ -1175,7 +1170,6 @@ report 50019 "HISJob Control 2 Excel"
                     //NextColumn += 1;
                     NoOfColumns += 1;
                 until GLInt.Next = 0;
-
         end;
         if ExportInputFields then begin
             RowRangeStart := RowHL;
@@ -1205,7 +1199,6 @@ report 50019 "HISJob Control 2 Excel"
             EnterCell(Row, NextColumn, 'Abwertung gesamt', true, false, true, 1);
             EnterCell(Row, NextColumn, 'Fertigstellungstermin', true, false, true, 1);
             EnterCell(Row, NextColumn, 'Kommentar', true, false, true, 1);
-
         end;
         ColRangeEndHL := NextColumn - 1;
     end;

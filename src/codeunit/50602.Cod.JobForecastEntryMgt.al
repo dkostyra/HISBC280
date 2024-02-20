@@ -7,11 +7,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     // ---------------------------------------------------------------
     // 000 2021-12-10  stw     54/50        On Release of Forecast, Job Forecast entries will be created.
 
-    Permissions = TableData "HISJob Forecast Entry" = rimd;
-
-    trigger OnRun()
-    begin
-    end;
+    Permissions = tabledata "HISJob Forecast Entry" = rimd;
 
     var
         NextEntryNo: Integer;
@@ -20,13 +16,12 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
-        JobForecastEntryLoc.Reset;
+        JobForecastEntryLoc.Reset();
         JobForecastEntryLoc.SetRange(JobForecastEntryLoc."Job No.", JobForecastHeaderVar."Job No.");
         JobForecastEntryLoc.SetFilter(JobForecastEntryLoc."Job Forecast No.", '<>%1', JobForecastHeaderVar."No.");
         JobForecastEntryLoc.SetRange(JobForecastEntryLoc."Latest Version", true);
-        if not JobForecastEntryLoc.IsEmpty then begin
+        if not JobForecastEntryLoc.IsEmpty then
             JobForecastEntryLoc.ModifyAll(JobForecastEntryLoc."Latest Version", false);
-        end;
     end;
 
     local procedure UpdateEntriesForReopenedForecast(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
@@ -38,66 +33,62 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
-        JobForecastEntryLoc.Reset;
+        JobForecastEntryLoc.Reset();
         JobForecastEntryLoc.SetRange(JobForecastEntryLoc."Job Forecast No.", JobForecastHeaderVar."No.");
         JobForecastEntryLoc.ModifyAll(JobForecastEntryLoc."Latest Version", SetLatestVersionPar);
-        if SetLatestVersionPar then begin
+        if SetLatestVersionPar then
             JobForecastEntryLoc.ModifyAll(JobForecastEntryLoc."Release Date", JobForecastHeaderVar."Release Date");
-        end;
     end;
 
     local procedure DeleteOldEntriesOnANewRelease(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
-        JobForecastEntryLoc.Reset;
+        JobForecastEntryLoc.Reset();
         JobForecastEntryLoc.SetRange("Job Forecast No.", JobForecastHeaderVar."No.");
-        if not JobForecastEntryLoc.IsEmpty then begin
+        if not JobForecastEntryLoc.IsEmpty then
             JobForecastEntryLoc.DeleteAll(false);
-        end;
     end;
 
     local procedure CreateUpdateForecastEntries(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header"; WithReleasePar: Boolean)
     var
-        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
         JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
-        if WithReleasePar then begin
-            DeleteOldEntriesOnANewRelease(JobForecastHeaderVar);
-        end else begin
+        if WithReleasePar then
+            DeleteOldEntriesOnANewRelease(JobForecastHeaderVar)
+        else begin
             // Last Forecast has already created entries, it should be sufficient to activate them
             UpdateEntriesForecast(JobForecastHeaderVar, true);
             exit;
         end;
-        NextEntryNo := GetNextEntyNo;
+        NextEntryNo := GetNextEntyNo();
 
-        JobForecastLineLoc.Reset;
+        JobForecastLineLoc.Reset();
         JobForecastLineLoc.SetRange("Job Forecast No.", JobForecastHeaderVar."No.");
         JobForecastLineLoc.SetRange(Type, JobForecastLineLoc.Type::"Work Package");
         JobForecastLineLoc.SetFilter("Work Package Code", '<>%1', '');
-        if JobForecastLineLoc.FINDSET(TRUE) then begin
+        if JobForecastLineLoc.FindSet(true) then
             repeat
-                if JobForecastLineLoc."PSP Calculation" then begin
-                    CreateJobAccEntryFromPSP(JobForecastHeaderVar, JobForecastLineLoc);
-                end else begin
-                    JobForecastDetailLineLoc.Reset;
+                if JobForecastLineLoc."PSP Calculation" then
+                    CreateJobAccEntryFromPSP(JobForecastHeaderVar, JobForecastLineLoc)
+                else begin
+                    JobForecastDetailLineLoc.Reset();
                     JobForecastDetailLineLoc.SetRange("Job Forecast No.", JobForecastHeaderVar."No.");
                     JobForecastDetailLineLoc.SetRange("Job Forecast Line No.", JobForecastLineLoc."Line No.");
-                    if JobForecastDetailLineLoc.FINDSET(TRUE) then begin
+                    if JobForecastDetailLineLoc.FindSet(true) then
                         repeat
                             CreateJobAccEntryFromBudgetEntry(JobForecastHeaderVar, JobForecastDetailLineLoc);
-                        until JobForecastDetailLineLoc.Next = 0;
-                    end;
+                        until JobForecastDetailLineLoc.Next() = 0;
                 end;
-            until JobForecastLineLoc.Next = 0;
-        end;
+            until JobForecastLineLoc.Next() = 0;
     end;
 
     local procedure CreateJobAccEntryFromPSP(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header"; var JobForecastLineVar: Record "KVSPSAJob Forecast Line")
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
-        JobForecastEntryLoc.Init;
+        JobForecastEntryLoc.Init();
         JobForecastEntryLoc."Entry No." := NextEntryNo;
         NextEntryNo := NextEntryNo + 1;
         JobForecastEntryLoc."Job Forecast No." := JobForecastLineVar."Job Forecast No.";
@@ -129,7 +120,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
-        JobForecastEntryLoc.Init;
+        JobForecastEntryLoc.Init();
         JobForecastEntryLoc."Entry No." := NextEntryNo;
         NextEntryNo := NextEntryNo + 1;
         JobForecastEntryLoc."Job Forecast No." := JobForecastDetailLineVar."Job Forecast No.";
@@ -163,31 +154,28 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
-        JobForecastEntryLoc.Reset;
-        JobForecastEntryLoc.LockTable;
-        if not JobForecastEntryLoc.FindLast then begin
+        JobForecastEntryLoc.Reset();
+        JobForecastEntryLoc.LockTable();
+        if not JobForecastEntryLoc.FindLast() then
             exit(1);
-        end;
         exit(JobForecastEntryLoc."Entry No." + 1);
     end;
 
-    [EventSubscriber(ObjectType::Table, 167, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Job, 'OnAfterDeleteEvent', '', false, false)]
     local procedure DeleteJobForecastEntriesAfterDeleteJob(var Rec: Record Job; RunTrigger: Boolean)
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
     begin
-        if Rec.IsTemporary then begin
+        if Rec.IsTemporary then
             exit;
-        end;
 
-        JobForecastEntryLoc.Reset;
+        JobForecastEntryLoc.Reset();
         JobForecastEntryLoc.SetRange("Job No.", Rec."No.");
-        if not JobForecastEntryLoc.IsEmpty then begin
+        if not JobForecastEntryLoc.IsEmpty then
             JobForecastEntryLoc.DeleteAll(false);
-        end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5026100, KVSPSAOnAfterReleasedForecast, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterReleasedForecast, '', false, false)]
     local procedure CreateForecastEntriesOnReleaseForeCast(var JobForecastHeader: Record "KVSPSAJob Forecast Header")
     begin
         JobForecastHeader.TestField("Job No.");
@@ -198,18 +186,17 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         CreateUpdateForecastEntries(JobForecastHeader, true);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5026100, KVSPSAOnAfterReOpenedForecast, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterReOpenedForecast, '', false, false)]
     local procedure ReactivateLatestVersionOnReopen(var JobForecastHeader: Record "KVSPSAJob Forecast Header")
     begin
         ReactivateLatestVersion(JobForecastHeader);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5026100, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Header", 'OnAfterDeleteEvent', '', false, false)]
     local procedure ReactivateLatestVersionOnDelete(var Rec: Record "KVSPSAJob Forecast Header"; RunTrigger: Boolean)
     begin
-        if Rec.IsTemporary then begin
+        if Rec.IsTemporary then
             exit;
-        end;
         ReactivateLatestVersion(Rec);
     end;
 
@@ -219,14 +206,12 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     begin
         UpdateEntriesForReopenedForecast(JobForecastHeaderVar);
 
-        LastJobForecastHeader.Reset;
+        LastJobForecastHeader.Reset();
         LastJobForecastHeader.SetCurrentKey("Job No.", "Forecast Status", "Release Date");
         LastJobForecastHeader.SetRange("Job No.", JobForecastHeaderVar."Job No.");
         LastJobForecastHeader.SetRange("Forecast Status", LastJobForecastHeader."Forecast Status"::Released);
-        if LastJobForecastHeader.FindLast then begin
+        if LastJobForecastHeader.FindLast() then
             // Only Update
             CreateUpdateForecastEntries(LastJobForecastHeader, false);
-        end;
     end;
 }
-

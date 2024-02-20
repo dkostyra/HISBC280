@@ -1,7 +1,7 @@
 tableextension 50209 HIStableextension50209 extends "KVSPSACompare Budget Line"
 {
     // #1..29
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50209 HIStableextension50209 extends "KVSPSACompare Budget Line"
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSACompare Budget Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSACompare Budget Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50209 HIStableextension50209 extends "KVSPSACompare Budget Line"
         }
     }
 }
-

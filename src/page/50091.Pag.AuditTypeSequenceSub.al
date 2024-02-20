@@ -1,13 +1,14 @@
 #pragma implicitwith disable
 page 50091 "HISAudit Type Sequence  Sub"
 {
+    ApplicationArea = All;
     Caption = 'Audit Sequences';
     PageType = ListPart;
     SourceTable = "HISAudit Sequence Setup";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -20,11 +21,6 @@ page 50091 "HISAudit Type Sequence  Sub"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

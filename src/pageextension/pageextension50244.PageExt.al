@@ -1,14 +1,13 @@
 pageextension 50244 HISpageextension50244 extends "KVSPSAZDE Date Picker"
 {
     // #1..42
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-11-25  stw     179          Calculate Net capacity
-
 
     //Unsupported feature: Code Modification on "SetDateStyle(PROCEDURE 5025862)".
 
@@ -57,4 +56,3 @@ pageextension 50244 HISpageextension50244 extends "KVSPSAZDE Date Picker"
     */
     //end;
 }
-

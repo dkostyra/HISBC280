@@ -1,7 +1,7 @@
 tableextension 50120 HIStableextension50120 extends "Phys. Inventory Order Header"
 {
     // #1..13
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -23,11 +23,10 @@ tableextension 50120 HIStableextension50120 extends "Phys. Inventory Order Heade
         }
         field(50003; "HISResponsible Resource Name"; Text[100])
         {
-            CalcFormula = Lookup(Resource.Name WHERE("No." = FIELD("HISResponsible Resource No.")));
+            CalcFormula = lookup(Resource.Name where("No." = field("HISResponsible Resource No.")));
             Caption = 'Responsible Name';
             Editable = false;
             FieldClass = FlowField;
         }
     }
 }
-

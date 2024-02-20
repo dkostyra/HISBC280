@@ -1,7 +1,7 @@
 pageextension 50248 HISpageextension50248 extends "KVSPSAPost. ZDE-Card"
 {
     // #1..26
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,4 +17,3 @@ pageextension 50248 HISpageextension50248 extends "KVSPSAPost. ZDE-Card"
         }
     }
 }
-

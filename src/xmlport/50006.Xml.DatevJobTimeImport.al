@@ -1,5 +1,6 @@
 xmlport 50006 "HISDatev Job Time Import"
 {
+    Caption = 'HISDatev Job Time Import';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -12,17 +13,15 @@ xmlport 50006 "HISDatev Job Time Import"
     FieldSeparator = ';';
     Format = VariableText;
     UseRequestPage = false;
-
     schema
     {
         textelement(Root)
         {
-            tableelement("Job-Time Journal Line"; "KVSPSAJobTimeJournalLine")
+            tableelement("Job-Time Journal Line"; KVSPSAJobTimeJournalLine)
             {
                 XmlName = 'JobTimeJnlLine';
                 textelement(tResource)
                 {
-
                     trigger OnAfterAssignVariable()
                     begin
                         "Job-Time Journal Line".Validate("Resource No.", tResource);
@@ -30,7 +29,6 @@ xmlport 50006 "HISDatev Job Time Import"
                 }
                 textelement(tPostingDate)
                 {
-
                     trigger OnAfterAssignVariable()
                     begin
                         Evaluate("Job-Time Journal Line"."Posting Date", tPostingDate);
@@ -39,7 +37,6 @@ xmlport 50006 "HISDatev Job Time Import"
                 }
                 textelement(tWorkPackage)
                 {
-
                     trigger OnAfterAssignVariable()
                     begin
                         "Job-Time Journal Line".Validate("Work Package Code", MapWorkPackage(tWorkPackage));
@@ -47,7 +44,6 @@ xmlport 50006 "HISDatev Job Time Import"
                 }
                 textelement(tDim1)
                 {
-
                     trigger OnAfterAssignVariable()
                     begin
                         if tDim1 <> '' then
@@ -56,7 +52,6 @@ xmlport 50006 "HISDatev Job Time Import"
                 }
                 textelement(tDim2)
                 {
-
                     trigger OnAfterAssignVariable()
                     begin
                         "Job-Time Journal Line".Validate("Shortcut Dimension 2 Code", tDim2);
@@ -64,7 +59,6 @@ xmlport 50006 "HISDatev Job Time Import"
                 }
                 textelement(tJobNo)
                 {
-
                     trigger OnAfterAssignVariable()
                     begin
                         "Job-Time Journal Line".Validate("Job No.", tJobNo);
@@ -74,7 +68,6 @@ xmlport 50006 "HISDatev Job Time Import"
                 }
                 textelement(tQty)
                 {
-
                     trigger OnAfterAssignVariable()
                     begin
                         Evaluate("Job-Time Journal Line".Quantity, tQty);
@@ -87,7 +80,7 @@ xmlport 50006 "HISDatev Job Time Import"
                 begin
                     i := i + 1;
                     if i <= 5 then
-                        currXMLport.Skip;
+                        currXMLport.Skip();
                 end;
 
                 trigger OnBeforeInsertRecord()
@@ -103,11 +96,6 @@ xmlport 50006 "HISDatev Job Time Import"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
@@ -122,27 +110,27 @@ xmlport 50006 "HISDatev Job Time Import"
     begin
         rJobTimeJnlLine.SetRange("Journal Template Name", TemplateName);
         rJobTimeJnlLine.SetRange("Journal Batch Name", BatchName);
-        if rJobTimeJnlLine.FindLast then
+        if rJobTimeJnlLine.FindLast() then
             iNextLineNo := rJobTimeJnlLine."Line No." + 10000
         else
             iNextLineNo := 10000;
     end;
 
     var
-        rJobTimeJnlLine: Record "KVSPSAJobTimeJournalLine";
-        iNextLineNo: Integer;
-        TemplateName: Code[20];
+        rJobTimeJnlLine: Record KVSPSAJobTimeJournalLine;
         BatchName: Code[20];
+        TemplateName: Code[20];
         i: Integer;
+        iNextLineNo: Integer;
         SuccessNoOfLinesImportedMsg: Label '%1 Lines imported.';
 
     local procedure MapWorkPackage(Code2Map: Code[20]): Code[20]
     var
         AssAttrib: Record "HISAssigned Attribute";
     begin
-        AssAttrib.SetRange("Table No.", DATABASE::"KVSPSAWork Package");
+        AssAttrib.SetRange("Table No.", Database::"KVSPSAWork Package");
         AssAttrib.SetRange(Code, Code2Map);
-        if AssAttrib.FindFirst then
+        if AssAttrib.FindFirst() then
             exit(AssAttrib.Reference);
         exit(Code2Map);
     end;
@@ -153,4 +141,3 @@ xmlport 50006 "HISDatev Job Time Import"
         BatchName := pBatchName;
     end;
 }
-

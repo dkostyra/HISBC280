@@ -1,5 +1,7 @@
 report 50069 "HISGet Double Object Names"
 {
+    ApplicationArea = All;
+    Caption = 'HISGet Double Object Names';
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -8,13 +10,11 @@ report 50069 "HISGet Double Object Names"
     // 000 2021-11-11  stw     1593         Checks existing Object four double captions, to prevent jet reports using the wrong table when using names only.
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/GetDoubleObjectNames.rdlc';
-
-
     dataset
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
             MaxIteration = 2;
             column(Language; CurrReport.Language)
             {
@@ -25,7 +25,7 @@ report 50069 "HISGet Double Object Names"
             dataitem(AllObjWithCaption; AllObjWithCaption)
             {
                 RequestFilterFields = "Object Type", "Object ID";
-                column(Type; "Object Type")
+                column(Caption; "Object Caption")
                 {
                     IncludeCaption = true;
                 }
@@ -37,7 +37,7 @@ report 50069 "HISGet Double Object Names"
                 {
                     IncludeCaption = true;
                 }
-                column(Caption; "Object Caption")
+                column(Type; "Object Type")
                 {
                     IncludeCaption = true;
                 }
@@ -46,37 +46,23 @@ report 50069 "HISGet Double Object Names"
                 var
                     DoubleAllObjWithCaptionLoc: Record AllObjWithCaption;
                 begin
-                    DoubleAllObjWithCaptionLoc.Reset;
+                    DoubleAllObjWithCaptionLoc.Reset();
                     DoubleAllObjWithCaptionLoc.SetRange("Object Type", AllObjWithCaption."Object Type");
                     DoubleAllObjWithCaptionLoc.SetRange("Object Caption", AllObjWithCaption."Object Caption");
-                    if DoubleAllObjWithCaptionLoc.Count = 1 then begin
-                        CurrReport.Skip;
-                    end;
+                    if DoubleAllObjWithCaptionLoc.Count = 1 then
+                        CurrReport.Skip();
                 end;
             }
 
             trigger OnAfterGetRecord()
             begin
-                if Integer.Number = 1 then begin
-                    CurrReport.Language := 1031;
-                end else begin
+                if Integer.Number = 1 then
+                    CurrReport.Language := 1031
+                else
                     CurrReport.Language := 1033;
-                end;
                 Language.SetRange("Windows Language ID", CurrReport.Language);
-                Language.FindFirst;
+                Language.FindFirst();
             end;
-        }
-    }
-
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
         }
     }
 
@@ -87,4 +73,3 @@ report 50069 "HISGet Double Object Names"
     var
         Language: Record Language;
 }
-

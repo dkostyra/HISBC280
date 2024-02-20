@@ -10,7 +10,8 @@ table 50203 "Incoming HR Cockpit Data Hdr."
     //                                      Check user setup on modify
 
     Caption = 'Incoming HR Cockpit Data Header';
-    LookupPageID = "Incoming HR Cockpit Data Card";
+    DataClassification = CustomerContent;
+    LookupPageId = "Incoming HR Cockpit Data Card";
 
     fields
     {
@@ -33,7 +34,7 @@ table 50203 "Incoming HR Cockpit Data Hdr."
         }
         field(12; "Qty. Errors"; Integer)
         {
-            CalcFormula = Count("HISIncoming HR Data Error Log" WHERE("Inc. HR Data Header Entry No." = FIELD("Entry No.")));
+            CalcFormula = count("HISIncoming HR Data Error Log" where("Inc. HR Data Header Entry No." = field("Entry No.")));
             Caption = 'Qty. Errors';
             Editable = false;
             FieldClass = FlowField;
@@ -53,19 +54,14 @@ table 50203 "Incoming HR Cockpit Data Hdr."
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnDelete()
     var
         IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
     begin
-        IncomingHRDataLineLoc.Reset;
+        IncomingHRDataLineLoc.Reset();
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", "Entry No.");
-        if not IncomingHRDataLineLoc.IsEmpty then begin
+        if not IncomingHRDataLineLoc.IsEmpty then
             IncomingHRDataLineLoc.DeleteAll(true);
-        end;
     end;
 
     trigger OnInsert()
@@ -81,4 +77,3 @@ table 50203 "Incoming HR Cockpit Data Hdr."
         UserSetupLoc.TestField("HISSAP Interface Administrator", true);
     end;
 }
-

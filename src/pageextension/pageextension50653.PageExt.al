@@ -15,10 +15,12 @@ pageextension 50653 HISpageextension50653 extends "CDC Purchase List Archive"
         {
             field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
             field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
+                ApplicationArea = All;
                 Description = 'HIS';
             }
         }
@@ -26,4 +28,3 @@ pageextension 50653 HISpageextension50653 extends "CDC Purchase List Archive"
 }
 
 #pragma implicitwith restore
-

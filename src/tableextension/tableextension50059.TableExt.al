@@ -11,13 +11,12 @@ tableextension 50059 HIStableextension50059 extends "Job Queue Category"
         field(50000; HISMonitoring; Boolean)
         {
             Caption = 'Monitoring';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(50001; "HISSend Alert to E-Mail"; Text[100])
         {
             Caption = 'Send Alert to E-Mail';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
     }
 }
-

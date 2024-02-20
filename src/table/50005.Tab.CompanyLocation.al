@@ -9,7 +9,7 @@ table 50005 "HISCompany Location"
     //                         910         Insert new fields
     //                                       50 "Footer Logo" (BLOB)
     //                                       100..136 for Footer Text (Text50)
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -20,6 +20,7 @@ table 50005 "HISCompany Location"
     // 003 HIS     2023-11-07  DAKO                 New Field "VAT Registration No."
 
     Caption = 'Company Location';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -47,9 +48,9 @@ table 50005 "HISCompany Location"
         field(14; City; Text[30])
         {
             Caption = 'City';
-            TableRelation = IF ("Country/Region Code" = CONST ('')) "Post Code".City
-            ELSE
-            IF ("Country/Region Code" = FILTER (<> '')) "Post Code".City WHERE ("Country/Region Code" = FIELD ("Country/Region Code"));
+            TableRelation = if ("Country/Region Code" = const('')) "Post Code".City
+            else
+            if ("Country/Region Code" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -71,9 +72,9 @@ table 50005 "HISCompany Location"
         field(17; "Post Code"; Code[20])
         {
             Caption = 'Post Code';
-            TableRelation = IF ("Country/Region Code" = CONST ('')) "Post Code"
-            ELSE
-            IF ("Country/Region Code" = FILTER (<> '')) "Post Code" WHERE ("Country/Region Code" = FIELD ("Country/Region Code"));
+            TableRelation = if ("Country/Region Code" = const('')) "Post Code"
+            else
+            if ("Country/Region Code" = filter(<> '')) "Post Code" where("Country/Region Code" = field("Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -106,10 +107,10 @@ table 50005 "HISCompany Location"
         {
             Caption = 'County';
         }
-        field(50; "Footer Logo"; BLOB)
+        field(50; "Footer Logo"; Blob)
         {
             Caption = 'Footer Logo';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
         field(100; "Footer Text Left 1"; Text[100])
         {
@@ -246,7 +247,6 @@ table 50005 "HISCompany Location"
         field(50000; "VAT Registration No."; Text[20])
         {
             Caption = 'VAT Registration No.';
-            DataClassification = ToBeClassified;
             Description = 'HIS';
         }
     }
@@ -259,11 +259,6 @@ table 50005 "HISCompany Location"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     var
         PostCode: Record "Post Code";
 }
-

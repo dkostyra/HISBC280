@@ -3,8 +3,8 @@
 pageextension 50293 HISpageextension50293 extends "CRK Posted Account"
 {
     // #1..13
-    // 
-    // 
+    //
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GMBH
     // ---------------------------------------------------------------
@@ -49,7 +49,6 @@ pageextension 50293 HISpageextension50293 extends "CRK Posted Account"
         FilePlanActive: Boolean;
         QueryActive: Boolean;
 
-
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
     //trigger OnAfterGetRecord()
@@ -78,7 +77,6 @@ if QueryActive then
 */
 //end;
 
-
 //Unsupported feature: Code Insertion on "OnNextRecord".
 
 //trigger OnNextRecord()
@@ -100,7 +98,6 @@ exit(Steps);
 */
 //end;
 
-
 //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
 //trigger (Variable: _ECMLoc_)()
@@ -109,7 +106,6 @@ exit(Steps);
 /*
 */
 //end;
-
 
 //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -138,4 +134,3 @@ QueryActive := ECMManagementLoc.ECMActive(DATABASE::"CRK Posted Account",1);
 */
 //end;
 //}
-

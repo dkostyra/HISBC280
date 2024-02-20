@@ -1,7 +1,7 @@
 tableextension 50193 HIStableextension50193 extends "KVSPSACalendar Code Setup"
 {
     // #1..11
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -18,4 +18,3 @@ tableextension 50193 HIStableextension50193 extends "KVSPSACalendar Code Setup"
         }
     }
 }
-

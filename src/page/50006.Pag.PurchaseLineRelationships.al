@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50006 "HISPurchase Line Relationships"
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,7 +16,7 @@ page 50006 "HISPurchase Line Relationships"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -47,11 +48,6 @@ page 50006 "HISPurchase Line Relationships"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

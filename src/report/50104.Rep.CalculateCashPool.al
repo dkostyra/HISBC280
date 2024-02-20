@@ -1,24 +1,25 @@
 report 50104 "HISCalculate CashPool"
 {
+    ApplicationArea = All;
+    Caption = 'HISCalculate CashPool';
     ProcessingOnly = true;
-
     dataset
     {
         dataitem("G/L Account"; "G/L Account")
         {
             CalcFields = "Balance at Date";
-            DataItemTableView = WHERE("Account Type" = CONST(Posting));
+            DataItemTableView = where("Account Type" = const(Posting));
             RequestFilterFields = Name, "Date Filter";
             dataitem("G/L Account Mapping CshPool"; "HISG/L Account Mapping CshPool")
             {
-                DataItemLink = "G/L Account Request" = FIELD("No.");
+                DataItemLink = "G/L Account Request" = field("No.");
 
                 trigger OnAfterGetRecord()
                 var
                     GLAcc: Record "G/L Account";
-                    Saldo: Decimal;
-                    Amt: Decimal;
                     PostFlag: Boolean;
+                    Amt: Decimal;
+                    Saldo: Decimal;
                 begin
                     Amt := 0;
                     if "G/L Account Mapping CshPool"."G/L Account Liability" <> '' then begin
@@ -50,18 +51,6 @@ report 50104 "HISCalculate CashPool"
         }
     }
 
-    requestpage
-    {
-
-        layout
-        {
-        }
-
-        actions
-        {
-        }
-    }
-
     labels
     {
     }
@@ -71,7 +60,7 @@ report 50104 "HISCalculate CashPool"
         "G/L Account".SetFilter(Name, 'Cash Pool*');
         GLJournal.SetRange("Journal Template Name", TemlateName);
         GLJournal.SetRange("Journal Batch Name", BatchName);
-        if GLJournal.FindLast then
+        if GLJournal.FindLast() then
             NextLineNo := GLJournal."Line No." + 10000
         else
             NextLineNo := 10000;
@@ -79,17 +68,17 @@ report 50104 "HISCalculate CashPool"
 
     var
         GLJournal: Record "Gen. Journal Line";
-        TemlateName: Code[20];
         BatchName: Code[20];
-        NextLineNo: Integer;
+        TemlateName: Code[20];
         AmtForderung: Decimal;
         AmtVerbindlichkeit: Decimal;
+        NextLineNo: Integer;
 
     local procedure CreateGLJournalLine(pFordKto: Code[20]; pVerbKto: Code[20]; pAmount: Decimal)
     var
         dPostDate: Date;
     begin
-        GLJournal.Init;
+        GLJournal.Init();
         GLJournal."Journal Template Name" := TemlateName;
         GLJournal."Journal Batch Name" := BatchName;
         GLJournal."Line No." := NextLineNo;
@@ -99,14 +88,14 @@ report 50104 "HISCalculate CashPool"
         if dPostDate <> 0D then
             GLJournal."Posting Date" := dPostDate
         else
-            GLJournal."Posting Date" := WorkDate;
+            GLJournal."Posting Date" := WorkDate();
         NextLineNo += 10000;
         GLJournal.Validate(GLJournal."Account Type", GLJournal."Account Type"::"G/L Account");
         GLJournal.Validate(GLJournal."Account No.", pFordKto);
         GLJournal.Validate(GLJournal.Amount, pAmount);
         GLJournal.Validate(GLJournal."Bal. Account Type", GLJournal."Bal. Account Type"::"G/L Account");
         GLJournal.Validate(GLJournal."Bal. Account No.", pVerbKto);
-        GLJournal.Insert;
+        GLJournal.Insert();
     end;
 
     internal procedure SetJnlTemplateBatch(pTempateName: Code[20]; pBatchName: Code[20])
@@ -115,4 +104,3 @@ report 50104 "HISCalculate CashPool"
         BatchName := pBatchName;
     end;
 }
-

@@ -1,54 +1,32 @@
 codeunit 50206 "HISExecute Absence Data Export"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     133          Created
-    // 
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS030  2019-11-20  DAKO                 Align Filtering Absence Data to SAP Delete - Logic
-    //                                              New Parameter DateRangePar to define Export Range
-    //                                              Write Error in Protocol Table
-
-
-    trigger OnRun()
-    begin
-    end;
-
     var
-        C_ParameterError: Label 'The Paramter StartDatePar must have a value.';
-        C_NoRecordsFoundError: Label 'No records found for export';
-        C_XMLError: Label 'The imported XML structure could not be transfered.';
         HISMgt: Codeunit "HIS Management";
+        C_NoRecordsFoundError: Label 'No records found for export';
+        C_ParameterError: Label 'The Paramter StartDatePar must have a value.';
+        C_XMLError: Label 'The imported XML structure could not be transfered.';
         D_ParameterError: Label 'Der Parameter DateRangePar muss einen Wert enthalten.';
         Text001: Label 'Es konnte kein Periodenende berechnet werden.';
 
-    procedure ExportAbsenceData(AccUnitPar: Code[10]; EmployeeNoPar: Code[10]; StartDatePar: Text; DateRangePar: Text; var ExportAbsenceDataVar: XMLport "HISExport Absence Data"): Boolean
+    procedure ExportAbsenceData(AccUnitPar: Code[10]; EmployeeNoPar: Code[10]; StartDatePar: Text; DateRangePar: Text; var ExportAbsenceDataVar: XmlPort "HISExport Absence Data"): Boolean
     var
-        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         SAPAbsenceExportBufferLoc: Record "HISSAP Absence Export Buffer";
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         UserSetupLoc: Record "User Setup";
+        DateFrom: Date;
         DateLoc: Date;
+        DateTo: Date;
         DayLoc: Integer;
         MonthLoc: Integer;
         YearLoc: Integer;
-        DateFrom: Date;
-        DateTo: Date;
-        iDateRange: Integer;
         StartDayMonth: Text;
         StartDayYear: Text;
     begin
-        SAPInterfaceSetupLoc.Get;
+        SAPInterfaceSetupLoc.Get();
         SAPInterfaceSetupLoc.TestField("Accounting Unit");
         DateRangePar := DelChr(DateRangePar, '<', '0');
         HISMgt.InsertSAPProtocol('ABSDATA', 1, 0, StrSubstNo('Incoming Request %1 %2', StartDatePar, DateRangePar), 0);  //HIS030.dako++
-        Commit;
+        Commit();
         if not SAPInterfaceSetupLoc."SAP Interface active" then begin
             SAPInterfaceSetupLoc.TestField("SAP Interface active", true);
             exit(false);
@@ -67,7 +45,7 @@ codeunit 50206 "HISExecute Absence Data Export"
 
         if (StartDatePar = '') or (StartDatePar = '00000000') then begin
             HISMgt.InsertSAPProtocol('ABSDATA', 1, 0, 'StartDatePar not valid', 0);  //HIS030.dako++
-            Commit;
+            Commit();
             Error(C_ParameterError);
 
             exit(false);
@@ -75,7 +53,7 @@ codeunit 50206 "HISExecute Absence Data Export"
         //dako++
         if DateRangePar = '' then begin
             HISMgt.InsertSAPProtocol('ABSDATA', 1, 0, 'DateRangePar missing', 0);  //HIS030.dako++
-            Commit;
+            Commit();
             Error(D_ParameterError);
             exit(false);
         end;
@@ -96,7 +74,7 @@ codeunit 50206 "HISExecute Absence Data Export"
         DateFrom := CalcDate(StrSubstNo('-%1M', DateRangePar), DateLoc);
         DateTo := GetLastDayOfMonth(DateLoc);
         HISMgt.InsertSAPProtocol('ABSDATA', 1, 0, StrSubstNo('Serving Request in Range %1..%2', DateFrom, DateTo), 0);  //HIS030.dako++
-        Commit;
+        Commit();
         //dako--
         //HIS030.Dako--
         if EmployeeNoPar <> '' then begin
@@ -107,21 +85,21 @@ codeunit 50206 "HISExecute Absence Data Export"
         SAPAbsenceExportBufferLoc.SetFilter("To Date", '%1..', DateFrom);
         SAPAbsenceExportBufferLoc.SetFilter("From Date", '..%1', DateTo);
         //HIS030.dako--
-        if SAPAbsenceExportBufferLoc.FINDSET(FALSE) then begin
+        if SAPAbsenceExportBufferLoc.FindSet(false) then begin
             ExportAbsenceDataVar.SetTableView(SAPAbsenceExportBufferLoc);
-            if ExportAbsenceDataVar.Export then begin
+            if ExportAbsenceDataVar.Export() then begin
                 HISMgt.InsertSAPProtocol('ABSDATA', 1, 0, StrSubstNo('%1 Records exported', SAPAbsenceExportBufferLoc.Count), 0);  //HIS030.dako++
-                Commit;
+                Commit();
                 exit(true);
             end else begin
                 HISMgt.InsertSAPProtocol('ABSDATA', 1, 0, 'Error when parsing Data to xml Port', 0);  //HIS030.dako++
-                Commit;
+                Commit();
                 Error(C_XMLError);
                 exit(false);
             end;
         end else begin
             HISMgt.InsertSAPProtocol('ABSDATA', 1, 0, StrSubstNo('No Data in Filter %1', SAPAbsenceExportBufferLoc.GetFilters), 0);  //HIS030.dako++
-            Commit;
+            Commit();
             Error(C_NoRecordsFoundError);
             exit(false);
         end;
@@ -134,11 +112,10 @@ codeunit 50206 "HISExecute Absence Data Export"
         //HIS030.dako++
         rDate.SetRange("Period Type", rDate."Period Type"::Month);
         rDate.SetRange("Period Start", pDate);
-        if rDate.FindFirst then
+        if rDate.FindFirst() then
             exit(rDate."Period End")
         else
             Error(Text001);
         //HIS030.dako--
     end;
 }
-

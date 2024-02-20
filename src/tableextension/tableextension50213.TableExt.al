@@ -2,7 +2,7 @@ tableextension 50213 HIStableextension50213 extends KVSPSAPostedInvoiceLedgerEnt
 
 {
     // #1..75
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,7 +13,7 @@ tableextension 50213 HIStableextension50213 extends KVSPSAPostedInvoiceLedgerEnt
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup(KVSPSAPostedInvoiceLedgerEntry."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup(KVSPSAPostedInvoiceLedgerEntry."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -21,4 +21,3 @@ tableextension 50213 HIStableextension50213 extends KVSPSAPostedInvoiceLedgerEnt
         }
     }
 }
-

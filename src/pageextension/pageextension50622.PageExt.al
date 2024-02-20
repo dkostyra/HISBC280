@@ -11,12 +11,14 @@ pageextension 50622 HISpageextension50622 extends "aWF - Time of Absence"
     {
         addafter("Changed At")
         {
-            field("HISReplacement by"; Rec."hisReplacement by")
+            field("HISReplacement by"; Rec."HISReplacement by")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
-            field("HISManually Changed"; Rec."hisManually Changed")
+            field("HISManually Changed"; Rec."HISManually Changed")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -24,4 +26,3 @@ pageextension 50622 HISpageextension50622 extends "aWF - Time of Absence"
 }
 
 #pragma implicitwith restore
-

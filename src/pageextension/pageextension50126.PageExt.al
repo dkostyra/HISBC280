@@ -34,12 +34,12 @@ pageextension 50126 HISpageextension50126 extends "Insurance List"
                 ApplicationArea = All;
                 Description = 'HIS';
             }
-            field("HISScopeofCoverageDescription"; Rec."HISScopeofCoverageDescription")
+            field(HISScopeofCoverageDescription; Rec.HISScopeofCoverageDescription)
             {
                 ApplicationArea = All;
                 Description = 'HIS';
             }
-            field("HISInsuranceBrokerContactNo"; Rec."HISInsuranceBrokerContactNo")
+            field(HISInsuranceBrokerContactNo; Rec.HISInsuranceBrokerContactNo)
             {
                 ApplicationArea = All;
                 Description = 'HIS';

@@ -1,7 +1,7 @@
 tableextension 50049 HIStableextension50049 extends "Bank Acc. Reconciliation Line"
 {
     // #1..21
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50049 HIStableextension50049 extends "Bank Acc. Reconciliation Li
     {
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Bank Acc. Reconciliation Line"."KVSPSAJob No." WHERE("KVSPSAJob No." = FIELD("KVSPSAJob No.")));
+            CalcFormula = lookup("Bank Acc. Reconciliation Line"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50049 HIStableextension50049 extends "Bank Acc. Reconciliation Li
         }
     }
 }
-

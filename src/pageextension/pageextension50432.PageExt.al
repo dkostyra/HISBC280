@@ -2,7 +2,7 @@
 // ToDo : Check if Object still needed
 // {
 //     // DS01 03.08.2018 Aufruf zum Füllen Lohnjournal Hörmann (Tabelle 50202)
-//     // 
+//     //
 //     // ---------------------------------------------------------------
 //     // KUMAVISION AG
 //     // ---------------------------------------------------------------
@@ -10,18 +10,15 @@
 //     // ---------------------------------------------------------------
 //     // 001 KVS006  2018-07-24  stw     153          Extend Job Status with Lost
 //     // 002         2020-10-29  stw     1387         Move Code from CheckEmplNum to Codeunit
-//     // 
+//     //
 //     // ---------------------------------------------------------------
 //     // VK01 31.01.2019 Erstellung Lohnschnittstelle zu Datev //FillIndivHÖRMDatevLohn
 
-
 //     layout
 //     {
-
 //     }
 //     actions
 //     {
-
 //         addafter("&Summary of payroll data")
 //         {
 //             // ToDo : Action already exists
@@ -56,8 +53,6 @@
 //         moveafter("F&unctions"; "<Action125>")
 //         moveafter("<Action124>"; "<Action100062>")
 //     }
-
-
 
 //     procedure "FillIndivHÖRMDatevLohn"()
 //     var
@@ -747,8 +742,6 @@
 
 //     //Unsupported feature: Deletion (VariableCollection) on "FillIndivEMSBuchungsdaten(PROCEDURE 14).LiClocNum(Variable 1113500011)".
 
-
 //     //Unsupported feature: Property Modification (OptionString) on "CaseThen3(PROCEDURE 125).PoAssign(Parameter 1113500003)".
 
 // }
-

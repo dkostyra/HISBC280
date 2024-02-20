@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50113 "HISItem Barcode Print"
 {
+    ApplicationArea = All;
     Caption = 'Barcode Print';
     PageType = List;
     SourceTable = "HISBarcode flag";
@@ -8,7 +9,7 @@ page 50113 "HISItem Barcode Print"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -26,7 +27,7 @@ page 50113 "HISItem Barcode Print"
 
     actions
     {
-        area(creation)
+        area(Creation)
         {
             action(ItemLabel)
             {
@@ -42,36 +43,32 @@ page 50113 "HISItem Barcode Print"
                     j: Integer;
                 begin
                     Rec.SetFilter(TableID, '>%1', 0);
-                    if Rec.FindSet then
+                    if Rec.FindSet() then
                         repeat
                             ItemLoc.Get(Rec.Barcode);
-                            ItemLoc.SetRecFilter;
+                            ItemLoc.SetRecFilter();
                             j := Rec.TableID;
                             for i := 1 to j do begin
-                                REPORT.RunModal(REPORT::"HISItem Label", false, false, ItemLoc);
+                                Report.RunModal(Report::"HISItem Label", false, false, ItemLoc);
                                 j += 1;
                             end;
-                        until Rec.Next = 0;
+                        until Rec.Next() = 0;
                 end;
             }
         }
     }
 
-    var
-        iQty: Integer;
-
     internal procedure SetItems(var pItem: Record Item)
     begin
-        if pItem.FindSet then
+        if pItem.FindSet() then
             repeat
-                Rec.Init;
+                Rec.Init();
                 Rec.Barcode := pItem."No.";
                 Rec.SessionID := 0;
                 Rec.TableID := 1;
-                Rec.Insert;
-            until pItem.Next = 0;
+                Rec.Insert();
+            until pItem.Next() = 0;
     end;
 }
 
 #pragma implicitwith restore
-

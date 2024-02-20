@@ -1,7 +1,7 @@
 tableextension 50065 HIStableextension50065 extends "Time Sheet Header Archive"
 {
     // #1..12
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,7 +12,7 @@ tableextension 50065 HIStableextension50065 extends "Time Sheet Header Archive"
     {
         field(90000; "HISJob No. Filter2"; Code[20])
         {
-            CalcFormula = Lookup ("Time Sheet Header Archive"."No." WHERE ("No." = FIELD ("No.")));
+            CalcFormula = lookup("Time Sheet Header Archive"."No." where("No." = field("No.")));
             Caption = 'Job No. Filter (ES)';
             Description = 'KVS001.stw';
             Editable = false;
@@ -20,4 +20,3 @@ tableextension 50065 HIStableextension50065 extends "Time Sheet Header Archive"
         }
     }
 }
-

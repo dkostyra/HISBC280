@@ -7,7 +7,7 @@ pageextension 50046 HISpageextension50046 extends "General Ledger Setup"
     // ---------------------------------------------------------------
     // 001 2021-12-06  stw     712          New Field: "Don't update Doc. Date auto."
     //                                      New Group "Numbering"
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -22,8 +22,8 @@ pageextension 50046 HISpageextension50046 extends "General Ledger Setup"
         {
             field("Don't Update Doc. Date Auto."; Rec."Don't Update Doc. Date Auto.")
             {
-                Description = 'KVS New';
                 ApplicationArea = All;
+                Description = 'KVS New';
             }
 
             group(HISKVSNumberingGrp)
@@ -39,13 +39,13 @@ pageextension 50046 HISpageextension50046 extends "General Ledger Setup"
             }
             field("HISGuarantor Nos."; Rec."HISGuarantor Nos.")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
             field("HISGuarantee Statement Nos."; Rec."HISGuarantee Statement Nos.")
             {
-                Description = 'HIS New';
                 ApplicationArea = All;
+                Description = 'HIS New';
             }
             field("HISEquipment Nos."; Rec."HISEquipment Nos.")
             {
@@ -55,4 +55,3 @@ pageextension 50046 HISpageextension50046 extends "General Ledger Setup"
         //moveafter("VAT Rounding Type"; "Bill-to/Sell-to VAT Calc.")
     }
 }
-

@@ -13,10 +13,12 @@ pageextension 50637 HISpageextension50637 extends "CDC Document Category Card"
         {
             field("HISDocument Type"; Rec."HISDocument Type")
             {
+                ApplicationArea = All;
                 Description = 'KVS';
             }
             field("HISFieldmapping for ECM"; Rec."HISFieldmapping for ECM")
             {
+                ApplicationArea = All;
                 Description = 'KVS';
             }
         }
@@ -24,4 +26,3 @@ pageextension 50637 HISpageextension50637 extends "CDC Document Category Card"
 }
 
 #pragma implicitwith restore
-

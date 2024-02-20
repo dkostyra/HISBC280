@@ -4,9 +4,9 @@ tableextension 71150 HISPaymentTerms extends "Payment Terms"
     {
         field(71150; "Due Date Calc. (Purch.)"; Option)
         {
-            OptionMembers = "Document Date","Posting Date","Receipt Date";
             Caption = 'Due Date Calc. (Purch.)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
+            OptionMembers = "Document Date","Posting Date","Receipt Date";
         }
     }
 }

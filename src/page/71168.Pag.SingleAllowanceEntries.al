@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 71168 "HISSingle Allowance Entries"
 {
+    ApplicationArea = All;
     // ---------------------------------------------
     // KUMAvision AG: G/L PRO-Module (GL)
     // ---------------------------------------------
@@ -17,7 +18,7 @@ page 71168 "HISSingle Allowance Entries"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -33,11 +34,6 @@ page 71168 "HISSingle Allowance Entries"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

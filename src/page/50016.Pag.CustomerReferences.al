@@ -1,12 +1,13 @@
 page 50016 "HISCustomer References"
 {
+    ApplicationArea = All;
     Caption = 'Customer Reference Numbers';
     PageType = List;
     SourceTable = "HISCustomer Reference";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -27,10 +28,6 @@ page 50016 "HISCustomer References"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnNewRecord(BelowxRec: Boolean)
     var
         rJob: Record Job;
@@ -42,4 +39,3 @@ page 50016 "HISCustomer References"
         end;
     end;
 }
-

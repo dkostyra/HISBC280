@@ -8,7 +8,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
     // 000 2021-12-10  stw                  MultiLine Recognition:
     //                                      Object created
 
-    Permissions = TableData "CDC Template Field" = rm;
+    Permissions = tabledata "CDC Template Field" = rm;
     TableNo = "CDC Document";
 
     trigger OnRun()
@@ -18,9 +18,9 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
     end;
 
     var
-        WordsBuffer: Record "CDC Document Word" temporary;
         CurrDCDoc: Record "CDC Document";
         CurrDCPage: Record "CDC Document Page";
+        WordsBuffer: Record "CDC Document Word" temporary;
         CaptionBuffer: Record "CDC Template Field Caption" temporary;
         CaptureManagement: Codeunit "CDC Capture Management";
         LineHeight: Integer;
@@ -30,28 +30,28 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         TempSavedMultiLineFieldsLoc: Record "CDC Template Field" temporary;
     begin
         HideMultiLineFieldsFromRecognition(DocumentVar."Template No.", TempSavedMultiLineFieldsLoc);
-        CODEUNIT.Run(CODEUNIT::"CDC Purch./Sales - Line Capt.", DocumentVar);
+        Codeunit.Run(Codeunit::"CDC Purch./Sales - Line Capt.", DocumentVar);
         RestoreMultiLineFields(DocumentVar."Template No.", TempSavedMultiLineFieldsLoc);
     end;
 
     local procedure ExecuteMultiLineRecognition(var DocumentVar: Record "CDC Document")
     var
-        TemplateFieldLoc: Record "CDC Template Field";
-        TempDocLineLoc: Record "CDC Temp. Document Line" temporary;
         MissingAcrossPositionFieldValueBufferLoc: Record "CDC Document Value" temporary;
+        TempDocLineLoc: Record "CDC Temp. Document Line" temporary;
+        TemplateFieldLoc: Record "CDC Template Field";
         MultilineRecognitionLibLoc: Codeunit "KDC Multiline Recognition Lib";
-        RenumberingLinesIsNecessaryLoc: Boolean;
-        WindowLoc: Dialog;
-        C_ProgressBarLblLoc: Label 'Multiline Fields are read:\Line ##1## of ##2##';
-        CounterLoc: Integer;
-        NoOfLinesLoc: Integer;
         CurrentLineMissingRequiredAcrossPositionFieldLoc: Boolean;
         FieldFoundLoc: Boolean;
+        RenumberingLinesIsNecessaryLoc: Boolean;
+        WindowLoc: Dialog;
+        CounterLoc: Integer;
+        NoOfLinesLoc: Integer;
+        C_ProgressBarLblLoc: Label 'Multiline Fields are read:\Line ##1## of ##2##';
     begin
         // Check if multiline recognition is necessary
         if DocumentVar."File Type" <> DocumentVar."File Type"::OCR then
             exit;
-        if not MultilineRecognitionLibLoc.MultilineRecognitionIsActive then
+        if not MultilineRecognitionLibLoc.MultilineRecognitionIsActive() then
             exit;
 
         // Store/prepare parameters in global variables for easy access in subfunctions
@@ -64,16 +64,16 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         TemplateFieldLoc.SetRange("HISMultiline Field", true);
         TemplateFieldLoc.SetRange(TemplateFieldLoc."Search for Value", true);
 
-        if not TemplateFieldLoc.FINDSET(FALSE) then
+        if not TemplateFieldLoc.FindSet(false) then
             exit;
         // Create / Buffer Document Lines and Setup Data
         CurrDCDoc.BuildTempLinesTable(TempDocLineLoc);
         BufferCaptions(CurrDCDoc."Template No.");
 
-        if not TempDocLineLoc.FINDSET(FALSE) then
+        if not TempDocLineLoc.FindSet(false) then
             exit;
 
-        CalcLineHeight;
+        CalcLineHeight();
 
         if GuiAllowed then begin
             NoOfLinesLoc := TempDocLineLoc.Count;
@@ -100,41 +100,37 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
                         CurrentLineMissingRequiredAcrossPositionFieldLoc := TemplateFieldLoc.Required;
                         StoreMissingAcrossPositionFieldValue(TempDocLineLoc."Line No.", TemplateFieldLoc.Code, TemplateFieldLoc."HISMultiline Variable Height" = TemplateFieldLoc."HISMultiline Variable Height"::"Above Main Line", MissingAcrossPositionFieldValueBufferLoc);
                     end;
-                end else begin
+                end else
                     // Process fixed Height field
                     ProcessFixedHeightField(TemplateFieldLoc, TempDocLineLoc);
-                end;
-            until TemplateFieldLoc.Next = 0;
+            until TemplateFieldLoc.Next() = 0;
             TemplateFieldLoc.Next(-2000000000);
             //Step back to the first template field to iterate again with the next document line
             // Check if all required fields exist, otherwise remove line. Lines with a missing AcrossPosition-Field are taken care of later so skip them at this point.
-            if not CurrentLineMissingRequiredAcrossPositionFieldLoc then begin
+            if not CurrentLineMissingRequiredAcrossPositionFieldLoc then
                 RemoveLineIfInvalid(TempDocLineLoc."Line No.", RenumberingLinesIsNecessaryLoc);
-            end;
-        until TempDocLineLoc.Next = 0;
+        until TempDocLineLoc.Next() = 0;
         // Assign currently missing AcrossPosition-Fields by using the values of the other lines.
         // Also check if afterwards the modified lines contain all required fields
         AssignAllAcrossPositionFieldValueByOtherPositions(TempDocLineLoc, MissingAcrossPositionFieldValueBufferLoc, RenumberingLinesIsNecessaryLoc);
 
-        if RenumberingLinesIsNecessaryLoc then begin
-            RenumberLines;
-        end;
+        if RenumberingLinesIsNecessaryLoc then
+            RenumberLines();
 
-        if GuiAllowed then begin
-            WindowLoc.Close;
-        end;
+        if GuiAllowed then
+            WindowLoc.Close();
     end;
 
     local procedure ProcessVariableHeightField(TemplateFieldPar: Record "CDC Template Field"; var TempDocLineVar: Record "CDC Temp. Document Line" temporary): Boolean
     var
         ReferenceDocValueLoc: Record "CDC Document Value";
         TempDocLineLoc: Record "CDC Temp. Document Line" temporary;
-        SearchHorizontalPosFromLoc: Integer;
-        SearchHorizontalPosToLoc: Integer;
-        LineVerticalPosLoc: Integer;
-        LineHeightLoc: Integer;
         DirectionForwardLoc: Boolean;
         EndSearchLoc: Boolean;
+        LineHeightLoc: Integer;
+        LineVerticalPosLoc: Integer;
+        SearchHorizontalPosFromLoc: Integer;
+        SearchHorizontalPosToLoc: Integer;
     begin
         //Get Position of reference value of this line
         if not ReferenceDocValueLoc.Get(CurrDCDoc."No.", true, TemplateFieldPar."HISMultiline Reference Field", TempDocLineVar."Line No.") then
@@ -150,9 +146,8 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         GetDCPage(TempDocLineVar."Page No.");
         GetDocLineVerticalPosition(CurrDCDoc."Template No.", CurrDCDoc."No.", TempDocLineVar."Line No.", CurrDCPage."Page No.", LineVerticalPosLoc, LineHeightLoc, DirectionForwardLoc);
 
-        if (LineHeight <> 0) and (LineHeight < LineHeightLoc) then begin
+        if (LineHeight <> 0) and (LineHeight < LineHeightLoc) then
             LineHeightLoc := LineHeight;
-        end;
 
         if (LineVerticalPosLoc = 0) or (LineHeightLoc = 0) then
             exit(false);
@@ -166,7 +161,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         //Continue search on next page
         repeat
             if DirectionForwardLoc then begin
-                if CurrDCPage.Next = 0 then
+                if CurrDCPage.Next() = 0 then
                     exit(false);
                 LineVerticalPosLoc := 0; //Start from top of the page
             end else begin
@@ -177,9 +172,8 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
             TempDocLineLoc.Copy(TempDocLineVar, true);
             TempDocLineLoc."Page No." := CurrDCPage."Page No.";
             TempDocLineLoc.Modify(false);
-            if SearchVariableHeightFieldFromPos(TemplateFieldPar, TempDocLineLoc, SearchHorizontalPosFromLoc, SearchHorizontalPosToLoc, LineVerticalPosLoc, LineHeightLoc, DirectionForwardLoc, EndSearchLoc) then begin
+            if SearchVariableHeightFieldFromPos(TemplateFieldPar, TempDocLineLoc, SearchHorizontalPosFromLoc, SearchHorizontalPosToLoc, LineVerticalPosLoc, LineHeightLoc, DirectionForwardLoc, EndSearchLoc) then
                 exit(true);
-            end;
         until EndSearchLoc;
 
         exit(false);
@@ -187,8 +181,8 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
     local procedure GetDocLineVerticalPosition(TemplateNoPar: Code[20]; DCDocNoPar: Code[20]; LineNoPar: Integer; PageNoPar: Integer; var LineVerticalPosVar: Integer; var LineHeightVar: Integer; ReturnBottomHeightLoc: Boolean)
     var
-        TemplateFieldLoc: Record "CDC Template Field";
         DocValueLoc: Record "CDC Document Value";
+        TemplateFieldLoc: Record "CDC Template Field";
     begin
         LineVerticalPosVar := 0;
         LineHeightVar := 0;
@@ -199,33 +193,32 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         TemplateFieldLoc.SetRange("Search for Value", true);
         TemplateFieldLoc.SetRange(Required, true);
 
-        if not TemplateFieldLoc.FINDSET(FALSE) then begin
+        if not TemplateFieldLoc.FindSet(false) then begin
             TemplateFieldLoc.SetRange(Required);
-            if not TemplateFieldLoc.FINDSET(FALSE) then
+            if not TemplateFieldLoc.FindSet(false) then
                 exit;
         end;
         repeat
             if DocValueLoc.Get(DCDocNoPar, true, TemplateFieldLoc.Code, LineNoPar) then begin
                 if DocValueLoc."Page No." = PageNoPar then begin
-                    if ReturnBottomHeightLoc then begin
-                        LineVerticalPosVar := DocValueLoc.Bottom;
-                    end else begin
+                    if ReturnBottomHeightLoc then
+                        LineVerticalPosVar := DocValueLoc.Bottom
+                    else
                         LineVerticalPosVar := DocValueLoc.Top;
-                    end;
                     LineHeightVar := DocValueLoc.Bottom - DocValueLoc.Top;
                 end;
                 exit;
             end;
-        until TemplateFieldLoc.Next = 0;
+        until TemplateFieldLoc.Next() = 0;
     end;
 
     local procedure SearchVariableHeightFieldFromPos(TemplateFieldPar: Record "CDC Template Field"; var TempDocLineVar: Record "CDC Temp. Document Line" temporary; SearchHorizontalPosFromPar: Integer; SearchHorizontalPosToPar: Integer; LineVerticalPosPar: Integer; LineHeightPar: Integer; DirectionForwardPar: Boolean; var EndSearchVar: Boolean): Boolean
     var
         DCPageLoc: Record "CDC Document Page";
         CurrSearchHeightLoc: Integer;
+        NewBottomLoc: Integer;
         SearchVerticalPosFromLoc: Integer;
         SearchVerticalPosToLoc: Integer;
-        NewBottomLoc: Integer;
     begin
         //Calculate vertical borders of search area
         DCPageLoc := CurrDCPage;
@@ -267,9 +260,9 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
     local procedure GetDocLineNeighborVerticalPosition(var TempDocLineVar: Record "CDC Temp. Document Line" temporary; SearchForwardPar: Boolean; var EndSearchVar: Boolean): Integer
     var
-        LineVerticalPosLoc: Integer;
-        LineHeightLoc: Integer;
         CurrTempDocLineLoc: Record "CDC Temp. Document Line" temporary;
+        LineHeightLoc: Integer;
+        LineVerticalPosLoc: Integer;
     begin
         CurrTempDocLineLoc := TempDocLineVar;
 
@@ -290,7 +283,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
                     exit(LineVerticalPosLoc);
                 end;
             end;
-        end else begin //Backwards
+        end else  //Backwards
             if TempDocLineVar.Next(-1) = 0 then begin // first line in the whole document -> search from the start of the page
                 EndSearchVar := TempDocLineVar."Page No." = 1;
                 exit(0);
@@ -305,25 +298,24 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
                     exit(LineVerticalPosLoc + LineHeightLoc);
                 end;
             end;
-        end;
     end;
 
     local procedure ProcessFixedHeightField(TemplateFieldPar: Record "CDC Template Field"; var TempDocLineVar: Record "CDC Temp. Document Line" temporary): Boolean
     var
-        ReferenceFieldLoc: Record "CDC Template Field";
         DocValueLoc: Record "CDC Document Value";
+        ReferenceFieldLoc: Record "CDC Template Field";
     begin
         ReferenceFieldLoc.Get(CurrDCDoc."Template No.", ReferenceFieldLoc.Type::Line, TemplateFieldPar."HISMultiline Reference Field");
         GetDCPage(TempDocLineVar."Page No.");
         CaptureManagement.GetFieldValue(CurrDCDoc, ReferenceFieldLoc, TempDocLineVar."Line No.", DocValueLoc);
 
         if (TemplateFieldPar."HISMultiline Variable Height" <> TemplateFieldPar."HISMultiline Variable Height"::" ") and
-          TemplateFieldPar."HISMultilineHasSeparateCaption"
+          TemplateFieldPar.HISMultilineHasSeparateCaption
         then begin
-            DocValueLoc.Top += TemplateFieldPar."HISMultilineCaptionOffsetTop";
-            DocValueLoc.Bottom += TemplateFieldPar."HISMultilineCaptionOffsetBotm";
-            DocValueLoc.Left += TemplateFieldPar."HISMultilineCaptionOffsetLeft";
-            DocValueLoc.Right += TemplateFieldPar."HISMultilineCaptionOffsetRight";
+            DocValueLoc.Top += TemplateFieldPar.HISMultilineCaptionOffsetTop;
+            DocValueLoc.Bottom += TemplateFieldPar.HISMultilineCaptionOffsetBotm;
+            DocValueLoc.Left += TemplateFieldPar.HISMultilineCaptionOffsetLeft;
+            DocValueLoc.Right += TemplateFieldPar.HISMultilineCaptionOffsetRight;
         end;
 
         exit(CaptureValue(TemplateFieldPar, TempDocLineVar."Line No.",
@@ -339,16 +331,16 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         FoundCaptionStringLoc: Text;
     begin
         //If we use separate captions, then find caption first and take caption-offset from there
-        if MultiLineFieldPar."HISMultilineHasSeparateCaption" then begin
+        if MultiLineFieldPar.HISMultilineHasSeparateCaption then begin
             FoundCaptionStringLoc := CaptureManagement.CaptureFromPos2(CurrDCPage, MultiLineFieldPar, false, true, true, false,
               TopPar, LeftPar, BottomPar, RightPar);
             if not IsValidCaption(MultiLineFieldPar.Code, FoundCaptionStringLoc) then
                 exit(false);
 
-            TopPar := BottomPar + MultiLineFieldPar."HISMultilineCaptionOffsetTop"; // Offset is calced by the bottom-right corner of the caption
-            BottomPar := BottomPar + MultiLineFieldPar."HISMultilineCaptionOffsetBotm";
-            LeftPar := RightPar + MultiLineFieldPar."HISMultilineCaptionOffsetLeft";
-            RightPar := RightPar + MultiLineFieldPar."HISMultilineCaptionOffsetRight";
+            TopPar := BottomPar + MultiLineFieldPar.HISMultilineCaptionOffsetTop; // Offset is calced by the bottom-right corner of the caption
+            BottomPar := BottomPar + MultiLineFieldPar.HISMultilineCaptionOffsetBotm;
+            LeftPar := RightPar + MultiLineFieldPar.HISMultilineCaptionOffsetLeft;
+            RightPar := RightPar + MultiLineFieldPar.HISMultilineCaptionOffsetRight;
         end;
 
         //Try to capture value and check if it is valid
@@ -367,16 +359,14 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         end;
 
         //No valid Value found, so clean up and cancel
-        if ValueLoc.Find('=') then begin
+        if ValueLoc.Find('=') then
             ValueLoc.Delete(true);
-        end;
         exit(false);
     end;
 
     local procedure RemoveLineIfInvalid(LineNoPar: Integer; var RenumberingLinesIsNecessaryVar: Boolean): Boolean
     var
         ValueLoc: Record "CDC Document Value";
-        PurchSalesLineCaptureLoc: Codeunit "CDC Purch./Sales - Line Capt.";
     begin
         if not IsLineFieldsValid(CurrDCDoc, LineNoPar) then begin
             ValueLoc.SetRange("Document No.", CurrDCDoc."No.");
@@ -388,9 +378,9 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
     local procedure RenumberLines()
     var
-        ValueLoc: Record "CDC Document Value";
-        Value2Loc: Record "CDC Document Value";
         PrevValueLoc: Record "CDC Document Value";
+        Value2Loc: Record "CDC Document Value";
+        ValueLoc: Record "CDC Document Value";
         iLoc: Integer;
     begin
         ValueLoc.SetCurrentKey("Document No.", "Is Value", Type, "Line No.");
@@ -399,7 +389,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         ValueLoc.SetRange("Is Value", true);
         ValueLoc.SetRange(Type, ValueLoc.Type::Line);
 
-        if ValueLoc.FINDSET(TRUE) then begin
+        if ValueLoc.FindSet(true) then
             repeat
                 if ValueLoc."Line No." <> PrevValueLoc."Line No." then
                     iLoc := iLoc + 1;
@@ -411,15 +401,13 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
                     ValueLoc.Delete(false);
                 end;
                 PrevValueLoc := ValueLoc;
-            until ValueLoc.Next = 0;
-        end;
+            until ValueLoc.Next() = 0;
     end;
 
     local procedure GetDCPage(PageNoPar: Integer)
     begin
-        if CurrDCPage."Page No." <> PageNoPar then begin
+        if CurrDCPage."Page No." <> PageNoPar then
             CurrDCPage.Get(CurrDCDoc."No.", PageNoPar);
-        end;
     end;
 
     local procedure BufferCaptions(TemplateCodePar: Code[20])
@@ -428,12 +416,11 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
     begin
         CaptionLoc.SetRange("Template No.", TemplateCodePar);
         CaptionLoc.SetRange(Type, CaptionLoc.Type::Line);
-        if CaptionLoc.FINDSET(FALSE) then begin
+        if CaptionLoc.FindSet(false) then
             repeat
                 CaptionBuffer := CaptionLoc;
                 CaptionBuffer.Insert(false);
-            until CaptionLoc.Next = 0;
-        end;
+            until CaptionLoc.Next() = 0;
     end;
 
     local procedure IsValidCaption(TemplateFieldCodePar: Code[20]; TextPar: Text): Boolean
@@ -451,14 +438,14 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
         // Check if TextPar contains the caption
         CaptionBuffer.SetRange(Caption);
-        if not CaptionBuffer.FINDSET(FALSE) then
+        if not CaptionBuffer.FindSet(false) then
             exit(false);
 
         TextPar := UpperCase(TextPar);
         repeat
             if StrPos(TextPar, UpperCase(CaptionBuffer.Caption)) > 0 then
                 exit(true);
-        until CaptionBuffer.Next = 0;
+        until CaptionBuffer.Next() = 0;
 
         exit(false);
     end;
@@ -483,14 +470,13 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
             DocWordLoc.SetFilter(Top, '>%1', DocValueLoc.Top);
             DocWordLoc.SetFilter(Left, '>%1', DocValueLoc.Left);
 
-            if DocWordLoc.FindFirst then begin
+            if DocWordLoc.FindFirst() then begin
                 LineHeight := DocWordLoc.Bottom - DocWordLoc.Top;
-                if LineHeight < 0 then begin
+                if LineHeight < 0 then
                     LineHeight := 0;
-                end;
                 exit;
             end;
-        until DocValueLoc.Next = 0;
+        until DocValueLoc.Next() = 0;
     end;
 
     local procedure HideMultiLineFieldsFromRecognition(TemplateNoPar: Code[20]; var TempSavedMultiLineFieldsVar: Record "CDC Template Field" temporary)
@@ -507,13 +493,13 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         TemplateFieldLoc.SetRange("Template No.", TemplateNoPar);
         TemplateFieldLoc.SetRange(Type, TemplateFieldLoc.Type::Line);
         TemplateFieldLoc.SetRange("HISMultiline Field", true);
-        if not TemplateFieldLoc.FINDSET(FALSE) then
+        if not TemplateFieldLoc.FindSet(false) then
             exit;
 
         repeat
             TempSavedMultiLineFieldsVar := TemplateFieldLoc;
             TempSavedMultiLineFieldsVar.Insert(false);
-        until TemplateFieldLoc.Next = 0;
+        until TemplateFieldLoc.Next() = 0;
 
         TemplateFieldLoc.ModifyAll("Search for Value", false, false);
         TemplateFieldLoc.ModifyAll(Required, false, false);
@@ -523,7 +509,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
     var
         TemplateFieldLoc: Record "CDC Template Field";
     begin
-        if not TempSavedMultiLineFieldsVar.FINDSET(FALSE) then
+        if not TempSavedMultiLineFieldsVar.FindSet(false) then
             exit;
 
         repeat
@@ -537,29 +523,29 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
                 TemplateFieldLoc.Required := TempSavedMultiLineFieldsVar.Required;
                 TemplateFieldLoc.Modify(false);
             end;
-        until TempSavedMultiLineFieldsVar.Next = 0;
+        until TempSavedMultiLineFieldsVar.Next() = 0;
     end;
 
     local procedure AssignAllAcrossPositionFieldValueByOtherPositions(var TempDocLineVar: Record "CDC Temp. Document Line" temporary; var MissingAcrossPositionFieldValueBufferVar: Record "CDC Document Value" temporary; var RenumberingLinesIsNecessaryVar: Boolean)
     begin
-        if not MissingAcrossPositionFieldValueBufferVar.FINDSET(FALSE) then
+        if not MissingAcrossPositionFieldValueBufferVar.FindSet(false) then
             exit;
 
-        TempDocLineVar.ClearMarks;
+        TempDocLineVar.ClearMarks();
         repeat
             AssignSingleAcrossPositionFieldValueByOtherPositions(MissingAcrossPositionFieldValueBufferVar."Line No.", MissingAcrossPositionFieldValueBufferVar.Code, MissingAcrossPositionFieldValueBufferVar."Is Valid");
 
             // Mark Temp Doc Line to look afterwards if all required fields are filled
             TempDocLineVar.Get(CurrDCDoc."No.", MissingAcrossPositionFieldValueBufferVar."Line No.");
             TempDocLineVar.Mark(true);
-        until MissingAcrossPositionFieldValueBufferVar.Next = 0;
+        until MissingAcrossPositionFieldValueBufferVar.Next() = 0;
 
         // Now check if all modified temp doc lines now have their required fields
         TempDocLineVar.MarkedOnly(true);
-        TempDocLineVar.FINDSET(FALSE);
+        TempDocLineVar.FindSet(false);
         repeat
             RemoveLineIfInvalid(TempDocLineVar."Line No.", RenumberingLinesIsNecessaryVar);
-        until TempDocLineVar.Next = 0;
+        until TempDocLineVar.Next() = 0;
     end;
 
     local procedure AssignSingleAcrossPositionFieldValueByOtherPositions(LineNoPar: Integer; TemplateFieldCodePar: Code[20]; SearchUpwardsPar: Boolean)
@@ -578,11 +564,11 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
         if SearchUpwardsPar then begin
             DocumentValueLoc.SetRange("Line No.", 1, LineNoPar - 1);
-            if not DocumentValueLoc.FindLast then
+            if not DocumentValueLoc.FindLast() then
                 exit;
         end else begin
             DocumentValueLoc.SetFilter("Line No.", '>%1', LineNoPar);
-            if not DocumentValueLoc.FindFirst then
+            if not DocumentValueLoc.FindFirst() then
                 exit;
         end;
 
@@ -594,7 +580,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
     local procedure StoreMissingAcrossPositionFieldValue(LineNoPar: Integer; TemplateFieldCodePar: Code[20]; SearchUpwardsPar: Boolean; var MissingAcrossPositionFieldValueBufferVar: Record "CDC Document Value" temporary)
     begin
-        MissingAcrossPositionFieldValueBufferVar.Init;
+        MissingAcrossPositionFieldValueBufferVar.Init();
         MissingAcrossPositionFieldValueBufferVar."Line No." := LineNoPar;
         MissingAcrossPositionFieldValueBufferVar.Type := MissingAcrossPositionFieldValueBufferVar.Type::Line;
         MissingAcrossPositionFieldValueBufferVar.Code := TemplateFieldCodePar;
@@ -607,7 +593,7 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
     var
         WordsLoc: Record "CDC Document Word";
     begin
-        WordsBuffer.Reset;
+        WordsBuffer.Reset();
         WordsBuffer.SetRange("Document No.", Page."Document No.");
         WordsBuffer.SetRange("Page No.", Page."Page No.");
         if not WordsBuffer.IsEmpty then
@@ -615,13 +601,13 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
         WordsLoc.SetRange("Document No.", Page."Document No.");
         WordsLoc.SetRange("Page No.", Page."Page No.");
-        if not WordsLoc.FINDSET(FALSE) then
+        if not WordsLoc.FindSet(false) then
             exit;
 
         repeat
             WordsBuffer := WordsLoc;
             WordsBuffer.Insert(false);
-        until WordsLoc.Next = 0;
+        until WordsLoc.Next() = 0;
     end;
 
     local procedure GetNextBottom(var "Page": Record "CDC Document Page"; var Bottom: Integer; var Height: Integer; var MinLeft: Integer; var MaxRight: Integer): Boolean
@@ -630,14 +616,14 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
         // We use our own function since we also need a "GetNextTop"-Function which doesn't exist in DC-Standard.
         // As we need to buffer the words for GetNextTop in our own codeunit here it would be bad for performance if we would use the Codeunit "CDC Capture Engine"
         // for it's function GetNextBottom as this would lead to buffering the words in both codeunits.
-        WordsBuffer.Reset;
+        WordsBuffer.Reset();
         WordsBuffer.SetCurrentKey("Document No.", "Page No.", Bottom);
         WordsBuffer.SetRange("Document No.", Page."Document No.");
         WordsBuffer.SetRange("Page No.", Page."Page No.");
         WordsBuffer.SetFilter(Bottom, '>%1', Bottom);
         WordsBuffer.SetFilter(Left, '>=%1', MinLeft);
         WordsBuffer.SetFilter(Right, '<=%1', MaxRight);
-        if WordsBuffer.FindFirst then begin
+        if WordsBuffer.FindFirst() then begin
             Bottom := WordsBuffer.Bottom;
             Height := Round(WordsBuffer.Bottom - WordsBuffer.Top, 1);
             exit(true);
@@ -649,14 +635,14 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
     local procedure GetNextTop(var "Page": Record "CDC Document Page"; var Top: Integer; var Height: Integer; var MinLeft: Integer; var MaxRight: Integer): Boolean
     begin
-        WordsBuffer.Reset;
+        WordsBuffer.Reset();
         WordsBuffer.SetCurrentKey("Document No.", "Page No.", Top, Left);
         WordsBuffer.SetRange("Document No.", Page."Document No.");
         WordsBuffer.SetRange("Page No.", Page."Page No.");
         WordsBuffer.SetFilter(Top, '<%1', Top);
         WordsBuffer.SetFilter(Left, '>=%1', MinLeft);
         WordsBuffer.SetFilter(Right, '<=%1', MaxRight);
-        if WordsBuffer.FindLast then begin
+        if WordsBuffer.FindLast() then begin
             Top := WordsBuffer.Top;
             Height := Round(WordsBuffer.Bottom - WordsBuffer.Top, 1);
             exit(true);
@@ -668,25 +654,23 @@ codeunit 50010 "KDC Def.&Multiline - Line Cap."
 
     internal procedure IsLineFieldsValid(Document: Record "CDC Document"; LineNo: Integer): Boolean
     var
-        "Field": Record "CDC Template Field";
         Value: Record "CDC Document Value";
+        "Field": Record "CDC Template Field";
         CDCCaptureManagement: Codeunit "CDC Capture Management";
     begin
         Field.SetRange("Template No.", Document."Template No.");
         Field.SetRange(Type, Field.Type::Line);
         if Field.Find('-') then
             repeat
-                if not CDCCaptureManagement.IsValidValue(Field, Document."No.", LineNo) then begin
+                if not CDCCaptureManagement.IsValidValue(Field, Document."No.", LineNo) then
                     if (Field."Data Type" = Field."Data Type"::Number) and (not Field.Required) then begin
                         if Value.Get(Document."No.", true, Field.Code, LineNo) then
                             if CDCCaptureManagement.ParseNumber(Field, Value."Value (Text)", Value."Value (Decimal)") then
                                 exit(false);
                     end else
                         exit(false);
-                end;
-            until Field.Next = 0;
+            until Field.Next() = 0;
 
         exit(true);
     end;
 }
-

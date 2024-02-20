@@ -1,7 +1,7 @@
-tableextension 50207 HIStableextension50207 extends "kvspsaWork Package"
+tableextension 50207 HIStableextension50207 extends "KVSPSAWork Package"
 {
     // #1..74
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -11,7 +11,7 @@ tableextension 50207 HIStableextension50207 extends "kvspsaWork Package"
     //                         54           Get Product Group By Invoicing Type/No.
     //                         139          New Field Addendum
     //                         250          New Field Check Usage On Closing Invoice
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -26,7 +26,7 @@ tableextension 50207 HIStableextension50207 extends "kvspsaWork Package"
         field(50000; "HISWork Status"; Option)
         {
             Caption = 'Work Status';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS';
             OptionCaption = ' ,open,in progress,on hold,finished,checked,canceled';
             OptionMembers = " ",open,"in progress","on hold",finished,checked,canceled;
@@ -46,13 +46,13 @@ tableextension 50207 HIStableextension50207 extends "kvspsaWork Package"
         field(50003; "HISHierarchy 1"; Text[50])
         {
             Caption = 'Hierarchy 1';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50004; "HISHierarchy 2"; Text[50])
         {
             Caption = 'Hierarchy 2';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
         field(50020; "HISDiffer. Budget Calculation"; Boolean)
@@ -64,7 +64,7 @@ tableextension 50207 HIStableextension50207 extends "kvspsaWork Package"
         field(50030; "HISGen. Prod. Posting Group"; Code[20])
         {
             Caption = 'Gen. Prod. Posting Group';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = "Gen. Product Posting Group";
         }
@@ -95,4 +95,3 @@ tableextension 50207 HIStableextension50207 extends "kvspsaWork Package"
     //     }
     // }
 }
-

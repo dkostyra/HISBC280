@@ -17,31 +17,28 @@ tableextension 50047 HIStableextension50047 extends "Gen. Product Posting Group"
             trigger OnValidate()
             var
                 AdditionRateLoc: Record "HISAddition Rate";
-                ItemLoc: Record Item;
                 Item2Loc: Record Item;
+                ItemLoc: Record Item;
             begin
                 // START KVS001.stw
                 if "HISUse Indirect Cost %" then begin
                     AdditionRateLoc.SetRange("Gen. Product Posting Group", Code);
-                    if not AdditionRateLoc.IsEmpty then begin
-                        if not Confirm(KVS_RatesExistQst, false, TableCaption, Code) then begin
+                    if not AdditionRateLoc.IsEmpty then
+                        if not Confirm(KVS_RatesExistQst, false, TableCaption, Code) then
                             Error('');
-                        end;
-                    end;
                 end else begin
-                    ItemLoc.Reset;
+                    ItemLoc.Reset();
                     ItemLoc.SetRange("Gen. Prod. Posting Group", Code);
                     ItemLoc.SetFilter("Indirect Cost %", '<>0');
-                    if ItemLoc.FINDSET(FALSE) then begin
-                        if not Confirm(KVS_UpdateItemsQst, false, TableCaption, Code) then begin
+                    if ItemLoc.FindSet(false) then begin
+                        if not Confirm(KVS_UpdateItemsQst, false, TableCaption, Code) then
                             Error('');
-                        end;
-                        ItemLoc.LockTable;
+                        ItemLoc.LockTable();
                         repeat
                             Item2Loc := ItemLoc;
                             Item2Loc.Validate("Indirect Cost %", 0);
                             Item2Loc.Modify(true);
-                        until ItemLoc.Next = 0;
+                        until ItemLoc.Next() = 0;
                     end;
                 end;
                 // STOP KVS001.stw
@@ -53,4 +50,3 @@ tableextension 50047 HIStableextension50047 extends "Gen. Product Posting Group"
         KVS_RatesExistQst: Label 'Addition Rates for %1 %2 exists. If you continue, an addition might be calculated twice. Do you want to continue?';
         KVS_UpdateItemsQst: Label 'There exists items with Indirect Cost %. If you continue, this value will be reset to zero in all items with %1 %2. Do you want to continue?';
 }
-

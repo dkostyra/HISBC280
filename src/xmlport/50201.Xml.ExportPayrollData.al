@@ -6,7 +6,7 @@ xmlport 50201 "HISExport Payroll Data"
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 000 2021-12-09  stw     132          Created
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -16,10 +16,10 @@ xmlport 50201 "HISExport Payroll Data"
 
     Caption = 'Export Payroll Data';
     Direction = Export;
+    FieldDelimiter = '<none>';
+    FieldSeparator = ';';
     Format = VariableText;
-    fielddelimiter = '<none>';
-    fieldseparator = ';';
-    recordseparator = '<cr/lf>';
+    RecordSeparator = '<cr/lf>';
     //UseDefaultNamespace = true;
     UseRequestPage = false;
 
@@ -29,17 +29,17 @@ xmlport 50201 "HISExport Payroll Data"
         {
             tableelement(payrolldatabuff; "SAP Payroll Data Exp. Buffer")
             {
+                SourceTableView = sorting("Line No.") where(Value = filter(<> 0));
                 XmlName = 'PayrollDataBuff';
-                SourceTableView = SORTING("Line No.") WHERE(Value = FILTER(<> 0));
-                fieldelement(PayType; PayrollDataBuff."Pay Type") { }
-                fieldelement(EmplNo; PayrollDataBuff."Employee No.") { }
+                fieldelement(PayType; payrolldatabuff."Pay Type") { }
+                fieldelement(EmplNo; payrolldatabuff."Employee No.") { }
                 textelement(dateout)
                 {
                     XmlName = 'Date';
 
                     trigger OnBeforePassVariable()
                     begin
-                        DateOut := Format(PayrollDataBuff.Date, 8, '<Year4><Month,2><Day,2>');
+                        dateout := Format(payrolldatabuff.Date, 8, '<Year4><Month,2><Day,2>');
                     end;
                 }
                 textelement(valueexport)
@@ -48,8 +48,8 @@ xmlport 50201 "HISExport Payroll Data"
 
                     trigger OnBeforePassVariable()
                     begin
-                        ValueExport := Format(PayrollDataBuff.Value, 0, '<Integer><Decimals><Sign,1>');
-                        ValueExport := DelChr(ValueExport, '=', ' ');
+                        valueexport := Format(payrolldatabuff.Value, 0, '<Integer><Decimals><Sign,1>');
+                        valueexport := DelChr(valueexport, '=', ' ');
                     end;
                 }
                 textelement(cancelledout)
@@ -58,11 +58,10 @@ xmlport 50201 "HISExport Payroll Data"
 
                     trigger OnBeforePassVariable()
                     begin
-                        if PayrollDataBuff.Cancelled then begin
-                            CancelledOut := 'X';
-                        end else begin
-                            CancelledOut := '';
-                        end;
+                        if payrolldatabuff.Cancelled then
+                            cancelledout := 'X'
+                        else
+                            cancelledout := '';
                     end;
                 }
 
@@ -78,11 +77,6 @@ xmlport 50201 "HISExport Payroll Data"
 
     requestpage
     {
-
-        layout
-        {
-        }
-
         actions
         {
         }
@@ -104,8 +98,7 @@ xmlport 50201 "HISExport Payroll Data"
     end;
 
     var
-        iTransNo: Integer;
         HISMgt: Codeunit "HIS Management";
         iCounter: Integer;
+        iTransNo: Integer;
 }
-

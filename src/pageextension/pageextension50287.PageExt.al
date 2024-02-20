@@ -2,7 +2,7 @@
 pageextension 50287 HISpageextension50287 extends "CRK Setup"
 {
     // #1..15
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -48,12 +48,9 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
         // }
         // modify("Mail Genehmiger Dienstreise")
         // {
-
         //     //Unsupported feature: Property Modification (Name) on ""Mail Genehmiger Dienstreise"(Control 1113400007)".
 
-
         //     //Unsupported feature: Property Modification (SourceExpr) on ""Mail Genehmiger Dienstreise"(Control 1113400007)".
-
 
         //     //Unsupported feature: Property Modification (ImplicitType) on ""Mail Genehmiger Dienstreise"(Control 1113400007)".
 
@@ -61,12 +58,9 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
         // }
         // modify("Mail Genehmiger Prüfung")
         // {
-
         //     //Unsupported feature: Property Modification (Name) on ""Mail Genehmiger Prüfung"(Control 1113400010)".
 
-
         //     //Unsupported feature: Property Modification (SourceExpr) on ""Mail Genehmiger Prüfung"(Control 1113400010)".
-
 
         //     //Unsupported feature: Property Modification (ImplicitType) on ""Mail Genehmiger Prüfung"(Control 1113400010)".
 
@@ -82,13 +76,11 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
         // }
         // modify("Mail General Ledger")
         // {
-
         //Unsupported feature: Property Modification (Name) on ""Mail General Ledger"(Control 1113400049)".
 
         //ToolTip = 'This setting determines whether and what type of e-mail the examiner should receive for the factual examination.';
 
         //Unsupported feature: Property Modification (SourceExpr) on ""Mail General Ledger"(Control 1113400049)".
-
 
         //Unsupported feature: Property Modification (ImplicitType) on ""Mail General Ledger"(Control 1113400049)".
 
@@ -97,7 +89,6 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
         // {
         //     Visible = false;
         // }
-
 
         //Unsupported feature: Code Insertion on "Period(Control 47)".
 
@@ -137,6 +128,7 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
             }
             field("HISTravel-Type Freileitung"; Rec."HISTravel-Type Freileitung")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             group(HISGrpArrivalDepartureDays)
@@ -144,18 +136,22 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
                 Caption = 'Arrival / departure days';
                 field("HISDaily Total"; Rec."HISDaily Total")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISVoucher Type Lodging fix rate"; Rec."HISVoucherTypeLodging fix rate")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISVoucher Type Lodging taxable"; Rec."HISVoucherType Lodging taxable")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISVoucher Type Lodging taxed"; Rec."HISVoucher Type Lodging taxed")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
             }
@@ -164,18 +160,22 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
                 Caption = 'During the travel';
                 field("HISDaily Total 2"; Rec."HISDaily Total 2")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISVouch. Type Lodging fix rate 2"; Rec."HISVouchTypeLodging fix rate 2")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISVoucher Type Lodging taxable 2"; Rec."HISVoucherTypeLodgingtaxable 2")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
                 field("HISVoucher Type Lodging taxed 2"; Rec."HISVoucherType Lodging taxed 2")
                 {
+                    ApplicationArea = All;
                     Description = 'KVS New';
                 }
             }
@@ -227,8 +227,6 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
     }
     actions
     {
-
-
         //Unsupported feature: Code Insertion (VariableCollection) on ""Transfer to Employee"(Action 1113400052).OnAction".
 
         //trigger (Variable: lCopyVoucherTypes)()
@@ -237,7 +235,6 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
         /*
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Transfer to Employee"(Action 1113400052).OnAction".
 
@@ -262,17 +259,8 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
     }
 
     var
-        lCopyVoucherTypes: Boolean;
-        lCopyPeriod: Boolean;
-        lCopyDurationCalculation: Boolean;
-
-    var
-        PeriodStartCaption: Text;
         PeriodEndCaption: Text;
-
-    var
-        CopyCancelledMsg: Label 'Transfer cancelled';
-
+        PeriodStartCaption: Text;
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -294,7 +282,6 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
     EnableFields();
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -331,4 +318,3 @@ pageextension 50287 HISpageextension50287 extends "CRK Setup"
 }
 
 #pragma implicitwith restore
-

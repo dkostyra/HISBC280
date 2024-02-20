@@ -8,12 +8,10 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
     // 001 2021-11-09  stw     920          Insert new fields
     //                                       50000 "Total Cost Amount" (Decimal)
     //                                       50001 "Total Weight" (Decimal)
-    // 
+    //
     // Hörmann: InitSparePartQuantity, Extend OnDelete
     fields
     {
-
-
         //Unsupported feature: Code Modification on "Quantity(Field 40).OnValidate".
 
         //trigger OnValidate()
@@ -40,7 +38,6 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
         // HIS.DAKO--
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Quantity to Assemble"(Field 46).OnValidate".
 
@@ -72,8 +69,8 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
         field(50000; "HISTotal Cost Amount"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum("Assembly Line"."Cost Amount" WHERE("Document Type" = FIELD("Document Type"),
-                                                                   "Document No." = FIELD("No.")));
+            CalcFormula = sum("Assembly Line"."Cost Amount" where("Document Type" = field("Document Type"),
+                                                                   "Document No." = field("No.")));
             Caption = 'Total Cost Amount';
             Description = 'KVS001.stw';
             Editable = false;
@@ -81,8 +78,8 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
         }
         field(50001; "HISTotal Weight"; Decimal)
         {
-            CalcFormula = Sum("Assembly Line"."HISTotal Weight" WHERE("Document Type" = FIELD("Document Type"),
-                                                                    "Document No." = FIELD("No.")));
+            CalcFormula = sum("Assembly Line"."HISTotal Weight" where("Document Type" = field("Document Type"),
+                                                                    "Document No." = field("No.")));
             Caption = 'Total Weight';
             DecimalPlaces = 0 : 5;
             Description = 'KVS001.stw';
@@ -90,7 +87,6 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
             FieldClass = FlowField;
         }
     }
-
 
     //Unsupported feature: Code Insertion (VariableCollection) on "OnDelete".
 
@@ -100,7 +96,6 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
     /*
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnDelete".
 
@@ -135,16 +130,11 @@ tableextension 50060 HIStableextension50060 extends "Assembly Header"
         // HIS.DAKO++
         AssemblySparePart.SetRange("No.", "No.");
         AssemblySparePart.SetRange(Type, AssemblySparePart.Type::"Spare Part");
-        if AssemblySparePart.FINDSET(TRUE) then
+        if AssemblySparePart.FindSet(true) then
             repeat
                 AssemblySparePart."Total Quantity" := "Quantity to Assemble (Base)" * AssemblySparePart.Quantity;
-                AssemblySparePart.Modify;
-            until AssemblySparePart.Next = 0;
+                AssemblySparePart.Modify();
+            until AssemblySparePart.Next() = 0;
         // HIS.DAKO--
     end;
-
-    var
-        _HIS_: Boolean;
-        AssSparePart: Record "HISAssembly Spare Part";
 }
-

@@ -1,7 +1,7 @@
 tableextension 50151 HIStableextension50151 extends "KVSPSAPosted Job Document Line"
 {
     // #1..69
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -20,7 +20,7 @@ tableextension 50151 HIStableextension50151 extends "KVSPSAPosted Job Document L
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("KVSPSAPosted Job Document Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("KVSPSAPosted Job Document Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -28,4 +28,3 @@ tableextension 50151 HIStableextension50151 extends "KVSPSAPosted Job Document L
         }
     }
 }
-

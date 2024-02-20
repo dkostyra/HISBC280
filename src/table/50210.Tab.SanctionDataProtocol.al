@@ -8,8 +8,9 @@ table 50210 "HISSanction Data Protocol"
     // 000 2021-11-11  stw     209          Created
 
     Caption = 'Sanction Data Protocol';
-    DrillDownPageID = "HISSanction Data Protocol";
-    LookupPageID = "HISSanction Data Protocol";
+    DataClassification = CustomerContent;
+    DrillDownPageId = "HISSanction Data Protocol";
+    LookupPageId = "HISSanction Data Protocol";
 
     fields
     {
@@ -31,11 +32,11 @@ table 50210 "HISSanction Data Protocol"
         field(12; "No."; Code[20])
         {
             Caption = 'No.';
-            TableRelation = IF (Type = CONST(Customer)) Customer
-            ELSE
-            IF (Type = CONST(Vendor)) Vendor
-            ELSE
-            IF (Type = CONST(Contact)) Contact;
+            TableRelation = if (Type = const(Customer)) Customer
+            else
+            if (Type = const(Vendor)) Vendor
+            else
+            if (Type = const(Contact)) Contact;
             ValidateTableRelation = false;
         }
         field(13; "Out. Action"; Option)
@@ -70,13 +71,13 @@ table 50210 "HISSanction Data Protocol"
         {
             Caption = 'Duration';
         }
-        field(20; "Sanction Check Response"; BLOB)
+        field(20; "Sanction Check Response"; Blob)
         {
             Caption = 'Sanction Check Response';
 
             trigger OnLookup()
             begin
-                DownloadResponse;
+                DownloadResponse();
             end;
         }
         field(21; "Release Reason"; Text[100])
@@ -84,13 +85,6 @@ table 50210 "HISSanction Data Protocol"
             Caption = 'Release Reason';
             TableRelation = "HISRelease Reason".Description;
             ValidateTableRelation = false;
-
-            trigger OnValidate()
-            var
-                UserSetupLoc: Record "User Setup";
-                ZerberusSanctionCheckMgtLoc: Codeunit "Zerberus Sanction Check Mgt.";
-            begin
-            end;
         }
         field(22; "Position of the audit log ID"; Text[10])
         {
@@ -123,16 +117,13 @@ table 50210 "HISSanction Data Protocol"
             begin
                 case "Status Address Check Zerberus" of
                     "Status Address Check Zerberus"::OKAY:
-                        begin
-                            "Inc. Response" := "Inc. Response"::"Don't Block";
-                        end;
+
+                        "Inc. Response" := "Inc. Response"::"Don't Block";
                     "Status Address Check Zerberus"::SUSPECT:
-                        begin
-                            "Inc. Response" := "Inc. Response"::Block;
-                        end
-                    else begin
+
+                        "Inc. Response" := "Inc. Response"::Block;
+                    else
                         "Inc. Response" := "Inc. Response"::" ";
-                    end;
                 end;
             end;
         }
@@ -185,14 +176,10 @@ table 50210 "HISSanction Data Protocol"
             Caption = 'Release given';
 
             trigger OnValidate()
-            var
-                UserSetupLoc: Record "User Setup";
-                ZerberusSanctionCheckMgtLoc: Codeunit "Zerberus Sanction Check Mgt.";
             begin
                 TestField("Release Reason");
-                if not "Release given" and xRec."Release given" then begin
+                if not "Release given" and xRec."Release given" then
                     Error(C_CannotChangeReleaseCodeErr, FieldCaption("Release given"));
-                end;
                 // ToDo : Sanction Check
                 // if Confirm(C_ReleaseCurrRecConf, false) then begin
                 //     UserSetupLoc.Get(UserId);
@@ -287,16 +274,12 @@ table 50210 "HISSanction Data Protocol"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     trigger OnInsert()
     var
-        NoSeriesMgtLoc: Codeunit NoSeriesManagement;
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
+        NoSeriesMgtLoc: Codeunit NoSeriesManagement;
     begin
-        SAPInterfaceSetupLoc.Get;
+        SAPInterfaceSetupLoc.Get();
         SAPInterfaceSetupLoc.TestField("Sanction check active");
         "Date/Time" := CurrentDateTime;
 
@@ -317,14 +300,12 @@ table 50210 "HISSanction Data Protocol"
            ("Out. City" <> xRec."Out. City") or
            ("Out. Country Code" <> xRec."Out. Country Code") or
            ("Out. Name" <> xRec."Out. Name"))
-        then begin
+        then
             Error(C_CannotChangeManualErr, Type::Manual);
-        end;
     end;
 
     var
         C_CannotChangeManualErr: Label 'You can only manually change data records with type %1 as long as they have not yet been checked.';
-        C_ReleaseCurrRecConf: Label 'Do you want to release the current record?';
         C_CannotChangeReleaseCodeErr: Label 'You cannot change %1 if it has already been released.';
 
     local procedure DownloadResponse()
@@ -348,4 +329,3 @@ table 50210 "HISSanction Data Protocol"
         // end;
     end;
 }
-

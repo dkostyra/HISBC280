@@ -3,7 +3,7 @@
 pageextension 50279 HISpageextension50279 extends "Person in Charge Cockpit"
 {
     // #1..82
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -126,7 +126,6 @@ CurrPage."Contact Industry Group Sub".PAGE.Editable(bShowBranch);
 */
 //end;
 
-
 //Unsupported feature: Code Modification on "OnInit".
 
 //trigger OnInit()
@@ -154,7 +153,6 @@ bShowBranch := false;
 */
 //end;
 
-
 //Unsupported feature: Code Insertion on "OnModifyRecord".
 
 //trigger OnModifyRecord(): Boolean
@@ -168,7 +166,6 @@ end;
 // STOP ECM001.stw
 */
 //end;
-
 
 //Unsupported feature: Code Modification on "OnNextRecord".
 
@@ -197,7 +194,6 @@ exit(Steps);
 */
 //end;
 
-
 //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
 
 //trigger (Variable: _ECMLoc_)()
@@ -206,7 +202,6 @@ exit(Steps);
 /*
 */
 //end;
-
 
 //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -235,4 +230,3 @@ QueryActive := ECMManagementLoc.ECMActive(DATABASE::Contact,1);
 */
 //end;
 //}
-

@@ -2,7 +2,6 @@ tableextension 50278 HIStableextension50278 extends "CRK Account"
 {
     fields
     {
-
         //Unsupported feature: Code Modification on ""Employee-No."(Field 10).OnValidate".
 
         //trigger "(Field 10)()
@@ -45,7 +44,6 @@ tableextension 50278 HIStableextension50278 extends "CRK Account"
         Validate("Currency Code");
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Counter Balance No."(Field 46).OnLookup".
 
@@ -107,7 +105,6 @@ tableextension 50278 HIStableextension50278 extends "CRK Account"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Period Start Date"(Field 50).OnValidate".
 
         //trigger OnValidate()
@@ -150,7 +147,6 @@ tableextension 50278 HIStableextension50278 extends "CRK Account"
             Days := Days * -1;
           "Period Final Date" := CalcDate('<+' + Format(Days) + 'D>',"Period Start Date");
           Description := StrSubstNo(Text015,Format("Period Start Date"), Format("Period Final Date"));
-
         end;
         if (StrPos (Format(Period),'D') <> 0) then begin
           Days :=  StrPos (Format(Period),'D');
@@ -190,7 +186,6 @@ tableextension 50278 HIStableextension50278 extends "CRK Account"
         AccountHooks.ValidatePeriodDate(Rec,FieldNo("Period Start Date"));
         */
         //end;
-
 
         //Unsupported feature: Code Modification on ""Period Final Date"(Field 51).OnValidate".
 
@@ -265,7 +260,6 @@ tableextension 50278 HIStableextension50278 extends "CRK Account"
         */
         //end;
 
-
         //Unsupported feature: Code Modification on ""Starting Day"(Field 65).OnValidate".
 
         //trigger OnValidate()
@@ -291,7 +285,6 @@ tableextension 50278 HIStableextension50278 extends "CRK Account"
         #2..9
         */
         //end;
-
 
         //Unsupported feature: Code Modification on "Period(Field 66).OnValidate".
 
@@ -325,236 +318,14 @@ tableextension 50278 HIStableextension50278 extends "CRK Account"
         field(95000; HISBarcode; Text[30])
         {
             Caption = 'Bar Code';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(95001; "HISArchived in ECM"; Boolean)
         {
             Caption = 'Archived in ECM';
+            DataClassification = CustomerContent;
             Editable = false;
         }
     }
-
-
-    //Unsupported feature: Code Modification on "OnInsert".
-
-    //trigger OnInsert()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    TESetup.Get;
-
-    if "No." = '' then begin
-    #4..17
-      end;
-    end;
-
-    "Employer To G/L Account" := TESetup."Employer to G/L Account";
-    TEEmployee.Reset;
-    TEEmployee.SetCurrentKey("User ID");
-    #24..58
-    //CRK7.12.144.05 Start
-    "Dimension Set ID" := TELine6.UpdTEPostingBuffer(5050254,"No.",0,0);
-    //CRK7.12.144.05 End
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..20
-    Period := TESetup.Period;
-    PeriodendFormula := TESetup.PeriodendFormula;
-    #21..61
-
-    // START ECM001.stw
-    CreateBarCode;
-    // STOP ECM001.stw
-    */
-    //end;
-
-
-    //Unsupported feature: Code Modification on "EmployeeDefaults(PROCEDURE 3)".
-
-    //procedure EmployeeDefaults();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    TEEmployee.Get("Employee-No.");
-    TESetup.Get;
-    "Search Name" := TEEmployee."Search Name";
-    #4..7
-    "Voucher Type Boarding Dep."  := TEEmployee."Vouch Type Boarding Dep.";
-    "Voucher Type Lodging Dep." := TEEmployee."Vouch Type Lodging Dep.";
-    "Voucher Type Driving Dep." := TEEmployee."Vouch Type Trav. Dep.";
-    "Starting Day" := TEEmployee."Starting Day";
-    "Sub Unit" := TEEmployee.Subunit;
-    Period := TEEmployee.Period;
-    "Country Code" := TEEmployee."Country Code";
-    "Shortcut Dimension 1 Code" := TEEmployee."Shortcut Dimension 1 Code";
-    "Shortcut Dimension 2 Code" := TEEmployee."Shortcut Dimension 2 Code";
-    #17..25
-    "ISV Job Task Line No." := TEEmployee."ISV Job Task Line No.";
-
-    "Expenses Group" := TEEmployee."Expenses Group";
-    if TEEmployee."Travel-Type" <> '' then
-    "Travel-Type" := TEEmployee."Travel-Type";
-    if TEEmployee."Post Type" = TEEmployee."Post Type"::" " then begin
-      "Counter Balance Type" := TESetup."Post Type";
-      case TESetup."Post Type" of
-    #34..69
-    TETravel.SetCurrentKey("Account No.");
-    TETravel.SetRange("Account No.","No.");
-    if TETravel.Count = 0 then
-      AccountHooks.DefaultPostDates(Rec,true);
-    "Post Description" := AccountHooks.BuildPostDescription(Rec,StrSubstNo(Text042,Description,"Employee-No."));
-    if "Employee-No." <> xRec."Employee-No."  then begin
-      TEASplitting.Reset;
-      TESplitting.Reset;
-    #78..93
-          TESplitting.Insert;
-        until TEASplitting.Next = 0;
-    end;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..10
-    if (DelChr(Format(TEEmployee.Period),'<>') <> '') or (DelChr(Format(TEEmployee.PeriodendFormula),'<>') <> '') or (TEEmployee.NoPeriodDefault) then begin
-      Period := TEEmployee.Period;
-      PeriodendFormula := TEEmployee.PeriodendFormula;
-    end;
-    "Sub Unit" := TEEmployee.Subunit;
-    #14..28
-    "Travel-Type" := TESetup."Travel Type";
-    if TEEmployee."Travel-Type" <> '' then
-      "Travel-Type" := TEEmployee."Travel-Type";
-    #31..72
-      AccountHooks.DefaultPostDates(Rec,true,0);
-    #75..96
-    */
-    //end;
-
-
-    //Unsupported feature: Code Modification on "PostAccount(PROCEDURE 1113400015)".
-
-    //procedure PostAccount();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    if pPrint then
-      lPostAccount.AccountPostAndPrint("No.")
-    else
-      lPostAccount.PostAccountYN("No.");
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    AccountHooks.MessageIfNoPayRollTransfer(Rec);
-    #1..4
-    */
-    //end;
-    // ToDo : ECMBridge Barcode
-    // procedure ShowEmailText()
-    // begin
-    //     AccountHooks.ShowEmailText(Rec);
-    // end;
-
-    // local procedure _ECMF_()
-    // begin
-    // end;
-
-    // local procedure CreateBarCode()
-    // var
-    //     _ECM_: Integer;
-    //     CreateNoSeriesBarcodeLoc: Boolean;
-    //     ECMBridgeSetupLoc: Record "ECMBridge Setup";
-    //     LicPermissionLoc: Record "License Permission";
-    // begin
-    //     // START KVS001.stw
-    //     CreateNoSeriesBarcodeLoc := true;
-    //     LicPermissionLoc.Get(LicPermissionLoc."Object Type"::Codeunit, CODEUNIT::ECMBridge);
-    //     if LicPermissionLoc."Execute Permission" = LicPermissionLoc."Execute Permission"::Yes then begin
-    //         if not ECMBridgeSetupLoc.Get or ECMBridgeSetupLoc."Archiving Active" = false then begin
-    //             CreateNoSeriesBarcodeLoc := false;
-    //         end else begin
-    //             if ECMBridgeSetupLoc."Barcode Travel Document" = '' then begin
-    //                 Message(C_PSA001, ECMBridgeSetupLoc.TableCaption);
-    //                 CreateNoSeriesBarcodeLoc := false;
-    //             end;
-    //         end;
-    //     end else
-    //         CreateNoSeriesBarcodeLoc := false;
-
-    //     if CreateNoSeriesBarcodeLoc then begin
-    //         HISBarcode := Format(NoSerSetup.GetNextNo(ECMBridgeSetupLoc."Barcode Travel Document", Today, true));
-    //     end else begin
-    //         HISBarcode := '';
-    //     end;
-    //     // STOP KVS001.stw
-    // end;
-
-
-    //Unsupported feature: Property Modification (Id) on "Days(Variable 1006)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //Days : 1006;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //Days : 1113400026;
-    //Variable type has not been exported.
-
-
-    //Unsupported feature: Property Modification (Id) on "JobTask(Variable 1113400062)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //JobTask : 1113400062;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //JobTask : 1113400029;
-    //Variable type has not been exported.
-
-
-    //Unsupported feature: Property Modification (Id) on "AccountHooks(Variable 1113400045)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //AccountHooks : 1113400045;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //AccountHooks : 1113400028;
-    //Variable type has not been exported.
-
-
-    //Unsupported feature: Property Modification (Id) on "ExaminationHooks(Variable 1113400001)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //ExaminationHooks : 1113400001;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //ExaminationHooks : 1113400006;
-    //Variable type has not been exported.
-
-
-    //Unsupported feature: Property Modification (Id) on "DocumentHooks(Variable 1113400006)".
-
-    //var
-    //>>>> ORIGINAL VALUE:
-    //DocumentHooks : 1113400006;
-    //Variable type has not been exported.
-    //>>>> MODIFIED VALUE:
-    //DocumentHooks : 1113400001;
-    //Variable type has not been exported.
-
-    var
-        WagePostingFacade: Codeunit "CRK Wage Posting Facade";
-
-    var
-        C_PSA001: Label 'No barcode created. %1 is not configured.';
 }
-

@@ -1,7 +1,7 @@
 tableextension 50033 HIStableextension50033 extends "Purch. Cr. Memo Hdr."
 {
     // #1..142
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ECMModule
@@ -9,7 +9,7 @@ tableextension 50033 HIStableextension50033 extends "Purch. Cr. Memo Hdr."
     // No. Date        Dev     ToDo         Description
     // ---------------------------------------------------------------
     // 001 2021-12-20  stw     1594         Implemented ECM Back Again
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -17,7 +17,7 @@ tableextension 50033 HIStableextension50033 extends "Purch. Cr. Memo Hdr."
     // ---------------------------------------------------------------
     // 001 2021-11-05  stw                  Field "Document Archived" added
     //                         195          New Field 90000 "Job No. Filter" Code20
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -108,7 +108,7 @@ tableextension 50033 HIStableextension50033 extends "Purch. Cr. Memo Hdr."
         }
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Purch. Cr. Memo Hdr."."KVSPSAJob No." WHERE("KVSPSAJob No." = FIELD("KVSPSAJob No.")));
+            CalcFormula = lookup("Purch. Cr. Memo Hdr."."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -123,6 +123,7 @@ tableextension 50033 HIStableextension50033 extends "Purch. Cr. Memo Hdr."
         field(95002; HISBarcode; Text[30])
         {
             Caption = 'Bar Code';
+            DataClassification = CustomerContent;
         }
     }
     // keys
@@ -132,4 +133,3 @@ tableextension 50033 HIStableextension50033 extends "Purch. Cr. Memo Hdr."
     //     }
     // }
 }
-

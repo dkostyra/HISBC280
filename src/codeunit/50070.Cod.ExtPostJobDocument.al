@@ -7,13 +7,9 @@ codeunit 50070 "HISExt. Post Job Document"
     // ---------------------------------------------------------------
     // 000 2021-12-10  stw     932          Transfer pallet lines to posted document
 
-    Permissions = TableData "Post. Job Shipment Pallet Line" = ri;
+    Permissions = tabledata "Post. Job Shipment Pallet Line" = ri;
 
-    trigger OnRun()
-    begin
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, 5025921, KVSPSAOnAfterInsertedPostedLines, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAPost Job Document", KVSPSAOnAfterInsertedPostedLines, '', false, false)]
     local procedure TransferJobShipmentPalletLinesAfterInsertedPostedLines(var JobDocumentHeader: Record "KVSPSAJob Document Header"; var PostedJobDocumentHeader: Record KVSPSAPostedJobDocumentHeader; PerformAll: Boolean)
     begin
         TransferJobShipmentPalletLines(JobDocumentHeader, PostedJobDocumentHeader, PerformAll);
@@ -25,23 +21,20 @@ codeunit 50070 "HISExt. Post Job Document"
         PostJobShipmentPalletLine: Record "Post. Job Shipment Pallet Line";
     begin
         // Transfer Job Shipment Pallet Line
-        JobShipmentPalletLine.Reset;
+        JobShipmentPalletLine.Reset();
         JobShipmentPalletLine.SetRange("Document Type", JobDocumentHeaderVar."Document Type");
         JobShipmentPalletLine.SetRange("Document No.", JobDocumentHeaderVar."No.");
-        if not JobShipmentPalletLine.FindSet then begin
+        if not JobShipmentPalletLine.FindSet() then
             exit;
-        end;
 
         repeat
-            PostJobShipmentPalletLine.Init;
+            PostJobShipmentPalletLine.Init();
             PostJobShipmentPalletLine.TransferFields(JobShipmentPalletLine);
             PostJobShipmentPalletLine."Document No." := PostedJobDocumentHeaderVar."No.";
             PostJobShipmentPalletLine.Insert(false);
-        until JobShipmentPalletLine.Next = 0;
+        until JobShipmentPalletLine.Next() = 0;
 
-        if PerformAllPar then begin
-            JobShipmentPalletLine.DeleteAll;
-        end;
+        if PerformAllPar then
+            JobShipmentPalletLine.DeleteAll();
     end;
 }
-

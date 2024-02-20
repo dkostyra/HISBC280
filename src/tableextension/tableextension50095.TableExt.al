@@ -10,11 +10,10 @@ tableextension 50095 HIStableextension50095 extends "Nonstock Item Setup"
     {
         modify("No. Format")
         {
-            OptionCaption = 'Vendor Item No.,Mfr. + Vendor Item No.,Vendor Item No. + Mfr.,Entry No.,,,Item No. Series';
-
             //Unsupported feature: Property Modification (OptionString) on ""No. Format"(Field 2)".
 
             Description = 'HIS: Extend OptionString + Caption';
+            OptionCaption = 'Vendor Item No.,Mfr. + Vendor Item No.,Vendor Item No. + Mfr.,Entry No.,,,Item No. Series';
         }
         field(50000; "HISItem Nos."; Code[20])
         {
@@ -25,4 +24,3 @@ tableextension 50095 HIStableextension50095 extends "Nonstock Item Setup"
         }
     }
 }
-

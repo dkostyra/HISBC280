@@ -1,7 +1,7 @@
 tableextension 50044 HIStableextension50044 extends "Job Journal Line"
 {
     // #1..75
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -11,13 +11,11 @@ tableextension 50044 HIStableextension50044 extends "Job Journal Line"
     //                         1306         Skip Blocked-Checks for Addition update
     //                         54           Find Direct Unit Cost Only and Calculate Unit Cost
     //                         Tel          Anzeige des Namen des gebuchten Objekts
-    // 
-    // 
+    //
+    //
     // HIS.DAKO  2023-03-20  Get Gen. Prod Posting Group from Work Package
     fields
     {
-
-
         //Unsupported feature: Code Modification on ""Work Package Code"(Field 5025880).OnValidate".
 
         //trigger OnValidate()
@@ -72,7 +70,7 @@ tableextension 50044 HIStableextension50044 extends "Job Journal Line"
         //end;
         field(90000; "HISJob No. Filter"; Code[20])
         {
-            CalcFormula = Lookup("Job Journal Line"."Job No." WHERE("Job No." = FIELD("Job No.")));
+            CalcFormula = lookup("Job Journal Line"."Job No." where("Job No." = field("Job No.")));
             Caption = 'Job No. Filter';
             Description = 'KVS001.stw';
             Editable = false;
@@ -81,8 +79,6 @@ tableextension 50044 HIStableextension50044 extends "Job Journal Line"
     }
 
     //Unsupported feature: Variable Insertion (Variable: OldGenPrdPosGrp) (VariableCollection) on "CopyFromResource(PROCEDURE 27)".
-
-
 
     //Unsupported feature: Code Modification on "CopyFromResource(PROCEDURE 27)".
 
@@ -135,7 +131,6 @@ tableextension 50044 HIStableextension50044 extends "Job Journal Line"
     */
     //end;
 
-
     //Unsupported feature: Code Modification on "CopyFromItem(PROCEDURE 30)".
 
     //procedure CopyFromItem();
@@ -168,7 +163,6 @@ tableextension 50044 HIStableextension50044 extends "Job Journal Line"
     #3..12
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "UpdateUnitCost(PROCEDURE 36)".
 
@@ -339,34 +333,22 @@ tableextension 50044 HIStableextension50044 extends "Job Journal Line"
         ResourceLoc: Record Resource;
     begin
         // START KVS001.stw
-        if "No." = '' then begin
+        if "No." = '' then
             exit;
-        end;
         case Type of
             Type::"G/L Account":
-                begin
-                    if GLAccountLoc.Get("No.") then begin
-                        exit(GLAccountLoc.Name);
-                    end;
-                end;
+
+                if GLAccountLoc.Get("No.") then
+                    exit(GLAccountLoc.Name);
             Type::Resource:
-                begin
-                    if ResourceLoc.Get("No.") then begin
-                        exit(ResourceLoc.Name);
-                    end;
-                end;
+
+                if ResourceLoc.Get("No.") then
+                    exit(ResourceLoc.Name);
             Type::Item:
-                begin
-                    if ItemLoc.Get("No.") then begin
-                        exit(ItemLoc.Description);
-                    end;
-                end;
+
+                if ItemLoc.Get("No.") then
+                    exit(ItemLoc.Description);
         end;
         // STOP KVS001.stw
     end;
-
-    var
-        _KVSV_: Boolean;
-        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
 }
-

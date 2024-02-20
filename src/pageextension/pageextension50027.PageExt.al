@@ -239,7 +239,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
                 Description = 'HIS New';
                 Visible = false;
             }
-            field("HISShiptoCustomerAddressCode"; Rec."HISShip-toCustomerAddress Code")
+            field(HISShiptoCustomerAddressCode; Rec."HISShip-toCustomerAddress Code")
             {
                 ApplicationArea = All;
                 Description = 'HIS New';

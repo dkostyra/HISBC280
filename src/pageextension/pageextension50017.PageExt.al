@@ -2,7 +2,6 @@ pageextension 50017 HISpageextension50017 extends "Vendor Lookup"
 {
     // HIS.DAKO  2022-10-26  SetVendorFilter
 
-
     //Unsupported feature: Code Insertion on "OnOpenPage".
 
     //trigger OnOpenPage()
@@ -20,13 +19,13 @@ pageextension 50017 HISpageextension50017 extends "Vendor Lookup"
 
     local procedure SetVendorFilter()
     var
-        rUserSetup: Record "User Setup";
         rPurchSetup: Record "Purchases & Payables Setup";
+        rUserSetup: Record "User Setup";
     begin
         rUserSetup.Get(UserId);
         if rUserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get;
+        rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
             Rec.SetFilter("No.", rPurchSetup."HISVendor Filter");
@@ -34,4 +33,3 @@ pageextension 50017 HISpageextension50017 extends "Vendor Lookup"
         end;
     end;
 }
-

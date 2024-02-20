@@ -14,13 +14,13 @@ query 50610 "Budget Lines Per Effort Type"
     {
         dataitem(PSA_Job_Budget_Line; "KVSPSA Job Budget Line")
         {
-            DataItemTableFilter = Active = CONST(true);
+            DataItemTableFilter = Active = const(true);
             column(Job_No; "Job No.")
             {
             }
             column(Effort_Type_Code; "HISEffort Type Code")
             {
-                ColumnFilter = Effort_Type_Code = FILTER(<> '');
+                ColumnFilter = Effort_Type_Code = filter(<> '');
             }
             filter(JobNoFilter; "Job No.")
             {
@@ -50,4 +50,3 @@ query 50610 "Budget Lines Per Effort Type"
         }
     }
 }
-

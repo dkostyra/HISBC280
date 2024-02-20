@@ -1,7 +1,7 @@
 pageextension 50237 HISpageextension50237 extends "KVSPSAHR Cockpit Setup"
 {
     // #1..14
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,12 +13,14 @@ pageextension 50237 HISpageextension50237 extends "KVSPSAHR Cockpit Setup"
     {
         addafter("No. Series Resource")
         {
-            field("HISUseNofromEmployeeVendor"; Rec."HISUseNofromEmployeeVendor")
+            field(HISUseNofromEmployeeVendor; Rec.HISUseNofromEmployeeVendor)
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
             field("HISUse No. from Employee/Res."; Rec."HISUse No. from Employee/Res.")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
@@ -26,9 +28,9 @@ pageextension 50237 HISpageextension50237 extends "KVSPSAHR Cockpit Setup"
         {
             field("HISDefault Effort Type Code"; Rec."HISDefault Effort Type Code")
             {
+                ApplicationArea = All;
                 Description = 'KVS New';
             }
         }
     }
 }
-

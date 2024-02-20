@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50203 "Incoming HR Cockpit Data Subf."
 {
+    ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -19,7 +20,7 @@ page 50203 "Incoming HR Cockpit Data Subf."
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -44,11 +45,6 @@ page 50203 "Incoming HR Cockpit Data Subf."
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

@@ -2,7 +2,7 @@
 pageextension 50059 HISpageextension50059 extends "Posted Sales Shipments"
 {
     // #1..16
-    // 
+    //
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------
@@ -15,10 +15,10 @@ pageextension 50059 HISpageextension50059 extends "Posted Sales Shipments"
         {
             action("HISNew Audit")
             {
+                ApplicationArea = All;
                 Caption = 'New Audit';
                 Description = 'HIS New';
                 Image = Answers;
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -27,7 +27,6 @@ pageextension 50059 HISpageextension50059 extends "Posted Sales Shipments"
                     // HIS140.DAKO++
                     HisMgt.CreateAudit(2 /*Customer*/, Rec."Sell-to Customer No.", 3 /*Posted Sales Shipment*/, Rec."No.", '');
                     // HIS140.DAKO--
-
                 end;
             }
         }
@@ -35,4 +34,3 @@ pageextension 50059 HISpageextension50059 extends "Posted Sales Shipments"
 }
 
 #pragma implicitwith restore
-

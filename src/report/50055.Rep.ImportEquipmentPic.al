@@ -10,7 +10,6 @@ report 50055 "HISImport EquipmentPic"
     {
         dataitem(Equipment; Equipment)
         {
-
             trigger OnAfterGetRecord()
             var
                 MyFile: File;
@@ -54,7 +53,6 @@ report 50055 "HISImport EquipmentPic"
 
     requestpage
     {
-
         layout
         {
         }

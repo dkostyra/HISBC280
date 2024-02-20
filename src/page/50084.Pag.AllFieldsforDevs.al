@@ -1,6 +1,7 @@
 #pragma implicitwith disable
 page 50084 "HISAll Fields for Devs"
 {
+    ApplicationArea = All;
     Caption = 'All Fields for Devs';
     Editable = false;
     PageType = List;
@@ -8,7 +9,7 @@ page 50084 "HISAll Fields for Devs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -32,11 +33,6 @@ page 50084 "HISAll Fields for Devs"
             }
         }
     }
-
-    actions
-    {
-    }
 }
 
 #pragma implicitwith restore
-

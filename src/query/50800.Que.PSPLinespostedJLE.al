@@ -11,9 +11,9 @@ query 50800 "HISPSP Lines posted (JLE)"
 
     elements
     {
-        dataitem(PSA_Job_PSP_Line; "KVSPSAJobPSPLine")
+        dataitem(PSA_Job_PSP_Line; KVSPSAJobPSPLine)
         {
-            DataItemTableFilter = Type = CONST("Work Package");
+            DataItemTableFilter = Type = const("Work Package");
             filter(JobNoFilter; "Job No.")
             {
             }
@@ -49,11 +49,10 @@ query 50800 "HISPSP Lines posted (JLE)"
                 DataItemLink = "Job No." = PSA_Job_PSP_Line."Job No.", "KVSPSAWork Package Code" = PSA_Job_PSP_Line."No.", "KVSPSAPhase Code" = PSA_Job_PSP_Line."Phase Code", "KVSPSATask Code" = PSA_Job_PSP_Line."Task Code", "KVSPSAStep Code" = PSA_Job_PSP_Line."Step Code";
                 column(JLE_Count)
                 {
-                    ColumnFilter = JLE_Count = FILTER(<> 0);
+                    ColumnFilter = JLE_Count = filter(<> 0);
                     Method = Count;
                 }
             }
         }
     }
 }
-

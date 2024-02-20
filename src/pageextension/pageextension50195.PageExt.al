@@ -1,7 +1,7 @@
 pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
 {
     // #1..42
-    // 
+    //
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -12,16 +12,13 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
     //                         219          New Field: TimeSheetHeader."Resource Name"
     // 004 2022-02-11  mfe     KT1587       ECM FilePlan Line added
     // 005 2022-02-25  mfe     KT1587_01    add JobNo to all timesheet-documents, if JobNo changed or a line is deleted
-    // 
+    //
     // 000 2022-07-14  mfe                  Merged from NAV2016 (ECM)
     // 007 2022-11-02  mfe                  System.Array ECMFiledList problem fixed 32-bit/64-bit
     // 008 2023-04-14  mfe     HOER46-84    ECMBridge functions only in Windows-Client.
     layout
     {
-
         //Unsupported feature: Property Modification (Name) on "CustomerText3(Control 5025871)".
-
-
 
         //Unsupported feature: Code Modification on "JobNoFilterActivated(Control 5025908).OnValidate".
 
@@ -49,7 +46,6 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
         // Stop KVS005 + KVS006
         */
         //end;
-
 
         //Unsupported feature: Code Modification on "JobNoFilterDeActivated(Control 5025879).OnValidate".
 
@@ -80,14 +76,15 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
         {
             field("Resource Name"; Rec."Resource Name")
             {
+                ApplicationArea = All;
                 Caption = 'Ressourcenname';
                 Description = 'KVS New';
                 Editable = false;
             }
 
-
             field(HISExpenses; Rec."HISExpense Amount")
             {
+                ApplicationArea = All;
             }
         }
         // addafter(ActivityDetailsFactBox)
@@ -113,6 +110,7 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
                 Description = 'KVS New';
                 action(HISKVS_CreateTEAccount)
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Travel Account';
                     Description = 'KVS New';
                     Image = Travel;
@@ -122,6 +120,7 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
                 }
                 action(HISKVS_StartEmpPlanning)
                 {
+                    ApplicationArea = All;
                     Caption = 'Personal Planning';
                     Description = 'KVS New';
                     Image = AbsenceCalendar;
@@ -132,30 +131,27 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
                     trigger OnAction()
                     begin
                         // START KVS003.stw
-                        Rec.StartPersPlanningT;
+                        Rec.StartPersPlanningT();
                         // STOP KVS003.stw
                     end;
                 }
                 action(HISConvertToIndustryMinutes)
                 {
+                    ApplicationArea = All;
                     Caption = 'Convert To Industry Minutes';
 
                     trigger OnAction()
                     begin
-                        ConvToIndustry;
+                        ConvToIndustry();
                     end;
                 }
             }
         }
     }
-
-    var
-        _ECMGlobal_: Integer;
     // ToDo : ECM File Plan Integration
     // GeneralLib: Codeunit "ECM Management";
     // ECMBridge: Codeunit ECMBridge;
     // FilePlanActive: Boolean;
-
 
     //Unsupported feature: Code Modification on "OnAfterGetRecord".
 
@@ -182,7 +178,6 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
     */
     //end;
 
-
     //Unsupported feature: Code Insertion on "OnDeleteRecord".
 
     //trigger OnDeleteRecord(): Boolean
@@ -198,7 +193,6 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
     // Stop KVS005
     */
     //end;
-
 
     //Unsupported feature: Code Modification on "OnOpenPage".
 
@@ -331,7 +325,6 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
                         end;
                     end;
                 until QueryLoc.Next = false;
-
             end;
             // Stop KVS003.mfe
         end;
@@ -429,27 +422,23 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
                         end;
                     end;
                 until QueryLoc.Next = false;
-
             end;
             // Stop KVS003.mfe
         end;
     */
     local procedure SetValuetoArray(var ReturnValueVar: array[1000] of Text; var iVar: Integer; NewValuePar: Text)
     var
-        jLoc: Integer;
         ValueExistsLoc: Boolean;
+        jLoc: Integer;
     begin
         // Start KVS003.mfe
         // Filled Returnvaluearray from function GetAlternativeValue
-        if NewValuePar = '' then begin
+        if NewValuePar = '' then
             exit;
-        end;
         ValueExistsLoc := false;
-        for jLoc := 1 to iVar do begin
-            if ReturnValueVar[jLoc] = NewValuePar then begin
+        for jLoc := 1 to iVar do
+            if ReturnValueVar[jLoc] = NewValuePar then
                 ValueExistsLoc := true;
-            end;
-        end;
         if (ValueExistsLoc = false) then begin
             iVar += 1;
             ReturnValueVar[iVar] := NewValuePar;
@@ -487,10 +476,9 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
                     minutes := (TimeSheetDetail.Quantity - hours) / 60;
                     if Confirm('Ändern zu %1', true, hours + (minutes * 100)) then begin
                         TimeSheetDetail.Validate(Quantity, (hours + (minutes * 100)));
-                        TimeSheetDetail.Modify;
+                        TimeSheetDetail.Modify();
                     end;
                 end;
-            until TimeSheetDetail.Next = 0;
+            until TimeSheetDetail.Next() = 0;
     end;
 }
-

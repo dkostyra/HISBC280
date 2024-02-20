@@ -1,12 +1,13 @@
 #pragma implicitwith disable
 page 50059 "HISHLG Sales Budget view List"
 {
+    ApplicationArea = All;
+    Caption = 'HISHLG Sales Budget view List';
     PageType = List;
     SourceTable = "HISHLG Sales Budget view";
-
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -15,7 +16,7 @@ page 50059 "HISHLG Sales Budget view List"
                 field("No."; Rec."No.") { }
                 field("Starting Date"; Rec."Starting Date") { }
                 field(Description; Rec.Description) { }
-                field("Progress Status"; Rec.CalcProgressStatus)
+                field("Progress Status"; Rec.CalcProgressStatus())
                 {
                     Caption = 'Progress Status';
                 }
@@ -38,7 +39,6 @@ page 50059 "HISHLG Sales Budget view List"
                 field("Purchase By Vendor"; Rec."Purchase By Vendor") { }
                 field("To-Do No."; Rec."To-Do No.")
                 {
-
                     trigger OnAssistEdit()
                     begin
                         // START PSA050.stw
@@ -85,13 +85,9 @@ page 50059 "HISHLG Sales Budget view List"
         }
     }
 
-    actions
-    {
-    }
-
     trigger OnAfterGetCurrRecord()
     begin
-        SetEditable;
+        SetEditable();
     end;
 
     trigger OnAfterGetRecord()
@@ -117,21 +113,16 @@ page 50059 "HISHLG Sales Budget view List"
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     begin
         // Start psa048.mr
-        if (ActPSPLine.Type <> ActPSPLine.Type::"Work Package") or ActPSPLine.Milestone then begin
+        if (ActPSPLine.Type <> ActPSPLine.Type::"Work Package") or ActPSPLine.Milestone then
             Error(C_PSA002);
-        end;
         // Stop psa048.mr
     end;
 
     var
         ActPSPLine: Record KVSPSAJobPSPLine;
         IsWorkPackageLine: Boolean;
-        tVendorName: Text[50];
-        C_PSA001: Label 'You have to choose a valid resource or resource group.';
         C_PSA002: Label 'Budget Lines only for Work Packages which are not a milesone.';
-        C_PSA003: Label 'Do you really want to change the current ressource ?';
-        C_PSA004: Label 'Transaction break';
-        C_PSA005: Label 'PSP-Line Status is quote.';
+        tVendorName: Text[50];
 
     // local procedure ShowResListWithSkill()
     // var
@@ -149,7 +140,7 @@ page 50059 "HISHLG Sales Budget view List"
     local procedure ShowQtyAllocated()
     var
         JobBudgetLine: Record "KVSPSA Job Budget Line";
-        JobQtyAllocatedForm: Page "KVSPSAJobQuantityAllocated";
+        JobQtyAllocatedForm: Page KVSPSAJobQuantityAllocated;
     begin
         JobBudgetLine.SetRange("Job No.", Rec."Job No.");
         JobBudgetLine.SetRange("Job Budget Name", Rec."Job Budget Name");
@@ -157,15 +148,15 @@ page 50059 "HISHLG Sales Budget view List"
         JobBudgetLine.SetRange("PSP Line No.", Rec."PSP Line No.");
 
         JobQtyAllocatedForm.SetTableView(JobBudgetLine);
-        JobQtyAllocatedForm.RunModal;
+        JobQtyAllocatedForm.RunModal();
         Clear(JobQtyAllocatedForm);
     end;
 
     local procedure SetEditable()
     begin
-        ActPSPLine.Reset;
+        ActPSPLine.Reset();
         if not ActPSPLine.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.", Rec."PSP Line No.") then
-            ActPSPLine.Init;
+            ActPSPLine.Init();
 
         // START PSA044.stw
         IsWorkPackageLine := ActPSPLine.Type = ActPSPLine.Type::"Work Package";
@@ -173,10 +164,9 @@ page 50059 "HISHLG Sales Budget view List"
         if ActPSPLine.Milestone then
             IsWorkPackageLine := false;
         // Stop psa048.mr
-        if not IsWorkPackageLine then begin
+        if not IsWorkPackageLine then
             Rec."Starting Date" := 0D;
-            //"Ending Date" := 0D;
-        end;
+        //"Ending Date" := 0D;
         // STOP PSA044.stw
     end;
 
@@ -231,7 +221,7 @@ page 50059 "HISHLG Sales Budget view List"
         Rec.TestField(Type, Rec.Type::Resource);
         JobLoc.SetFilter("Resource Filter", Rec."No.");
         ResAllPerJobLoc.SetTableView(JobLoc);
-        ResAllPerJobLoc.RunModal;
+        ResAllPerJobLoc.RunModal();
     end;
 
     local procedure ShowResGrpJob()
@@ -242,9 +232,8 @@ page 50059 "HISHLG Sales Budget view List"
         Rec.TestField(Type, Rec.Type::"Group (Resource)");
         JobLoc.SetFilter("Resource Gr. Filter", Rec."No.");
         ResGrAllPerJobLoc.SetTableView(JobLoc);
-        ResGrAllPerJobLoc.RunModal;
+        ResGrAllPerJobLoc.RunModal();
     end;
 }
 
 #pragma implicitwith restore
-

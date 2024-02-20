@@ -1,6 +1,7 @@
 table 50026 "HISExport KWP"
 {
-
+    Caption = 'HISExport KWP';
+    DataClassification = CustomerContent;
     fields
     {
         field(1; "Account No."; Code[20])
@@ -96,9 +97,4 @@ table 50026 "HISExport KWP"
         {
         }
     }
-
-    fieldgroups
-    {
-    }
 }
-

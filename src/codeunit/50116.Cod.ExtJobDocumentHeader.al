@@ -1,44 +1,22 @@
 codeunit 50116 "HISExt. Job Document Header"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-12  stw     1051         Insert Translation
-    //                                      Fill Purchaser
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS069  2020-04-07  DAKO    KVS1109      New Function "UpdateUnitCostAndWeight"
-
-
-    trigger OnRun()
-    begin
-    end;
-
-    [EventSubscriber(ObjectType::Table, 5025920, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Header", 'OnBeforeInsertEvent', '', false, false)]
     local procedure SetPurchaserBeforeInsert(var Rec: Record "KVSPSAJob Document Header"; RunTrigger: Boolean)
     var
         UserSetupLoc: Record "User Setup";
     begin
-        if not RunTrigger then begin
+        if not RunTrigger then
             exit;
-        end;
 
-        if not UserSetupLoc.Get(UserId) then begin
+        if not UserSetupLoc.Get(UserId) then
             exit;
-        end;
 
-        if UserSetupLoc."Salespers./Purch. Code" = '' then begin
+        if UserSetupLoc."Salespers./Purch. Code" = '' then
             exit;
-        end;
         Rec."HISPurchaser Code" := UserSetupLoc."Salespers./Purch. Code";
     end;
 
-    [EventSubscriber(ObjectType::Table, 5025920, 'OnAfterValidateEvent', 'Language Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Header", 'OnAfterValidateEvent', 'Language Code', false, false)]
     local procedure GetTranslationAfterValidateLanguageCode(var Rec: Record "KVSPSAJob Document Header"; var xRec: Record "KVSPSAJob Document Header"; CurrFieldNo: Integer)
     begin
         GetTranslation(Rec);
@@ -46,52 +24,47 @@ codeunit 50116 "HISExt. Job Document Header"
 
     local procedure GetTranslation(var JobDocumentHeaderVar: Record "KVSPSAJob Document Header")
     var
-        ItemTranslationLoc: Record "Item Translation";
-        UoMTranslationLoc: Record "Unit of Measure Translation";
-        JobDocumentLineLoc: Record "KVSPSAJob Document Line";
         ItemLoc: Record Item;
+        ItemTranslationLoc: Record "Item Translation";
+        JobDocumentLineLoc: Record "KVSPSAJob Document Line";
         UoMLoc: Record "Unit of Measure";
+        UoMTranslationLoc: Record "Unit of Measure Translation";
     begin
-        JobDocumentLineLoc.Reset;
+        JobDocumentLineLoc.Reset();
         JobDocumentLineLoc.SetRange("Document Type", JobDocumentHeaderVar."Document Type");
         JobDocumentLineLoc.SetRange("Document No.", JobDocumentHeaderVar."No.");
         JobDocumentLineLoc.SetFilter(Type, '%1|%2', JobDocumentLineLoc.Type::Item, JobDocumentLineLoc.Type::Resource);
-        if not JobDocumentLineLoc.FindSet then begin
+        if not JobDocumentLineLoc.FindSet() then
             exit;
-        end;
 
         repeat
-            if JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::Item then begin
+            if JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::Item then
                 if ItemTranslationLoc.Get(JobDocumentLineLoc."No.", JobDocumentLineLoc."Variant Code", JobDocumentHeaderVar."Language Code") then begin
                     JobDocumentLineLoc.Description := ItemTranslationLoc.Description;
                     JobDocumentLineLoc."Description 2" := ItemTranslationLoc."Description 2";
                 end;
-            end;
-            if UoMTranslationLoc.Get(JobDocumentLineLoc."Unit of Measure Code", JobDocumentHeaderVar."Language Code") then begin
+            if UoMTranslationLoc.Get(JobDocumentLineLoc."Unit of Measure Code", JobDocumentHeaderVar."Language Code") then
                 JobDocumentLineLoc."Unit of Measure" := UoMTranslationLoc.Description;
-            end;
             if JobDocumentHeaderVar."Language Code" = '' then begin
-                if JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::Item then begin
+                if JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::Item then
                     if ItemLoc.Get(JobDocumentLineLoc."No.") then begin
                         JobDocumentLineLoc.Description := ItemLoc.Description;
                         JobDocumentLineLoc."Description 2" := ItemLoc."Description 2";
                     end;
-                end;
-                if UoMLoc.Get(JobDocumentLineLoc."Unit of Measure Code") then begin
+                if UoMLoc.Get(JobDocumentLineLoc."Unit of Measure Code") then
                     JobDocumentLineLoc."Unit of Measure" := UoMLoc.Description;
-                end;
             end;
-            JobDocumentLineLoc.Modify;
-        until JobDocumentLineLoc.Next = 0;
+            JobDocumentLineLoc.Modify();
+        until JobDocumentLineLoc.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5025920, 'OnBeforePrint', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Header", 'OnBeforePrint', '', false, false)]
     local procedure UpdateUnitCostAndWeightBeforePrint(var JobDocumentHeaderVar: Record "KVSPSAJob Document Header")
     begin
         UpdateUnitCostAndWeight(JobDocumentHeaderVar);
     end;
 
-    [EventSubscriber(ObjectType::Page, 5026010, 'OnBeforeActionEvent', Print, false, false)]
+    [EventSubscriber(ObjectType::Page, Page::"KVSPSAJob Shipment", 'OnBeforeActionEvent', Print, false, false)]
     local procedure UpdateUnitCostAndWeightBeforeRelease(var Rec: Record "KVSPSAJob Document Header")
     begin
         Rec.TestField(Status, Rec.Status::Open);
@@ -100,12 +73,12 @@ codeunit 50116 "HISExt. Job Document Header"
 
     procedure UpdateUnitCostAndWeight(var JobDocumentHeaderVar: Record "KVSPSAJob Document Header")
     var
-        JobsSetupLoc: Record "Jobs Setup";
         rItem: Record Item;
+        JobsSetupLoc: Record "Jobs Setup";
         rJobDocLine: Record "KVSPSAJob Document Line";
     begin
         // HIS069.DAKO++
-        JobsSetupLoc.Get;
+        JobsSetupLoc.Get();
         if not JobsSetupLoc."HISUpdUnitCost for Job Shipmt." then
             exit;
         rJobDocLine.SetRange("Document Type", JobDocumentHeaderVar."Document Type");
@@ -117,12 +90,11 @@ codeunit 50116 "HISExt. Job Document Header"
                     rJobDocLine.Validate("Unit Cost (LCY)", rItem."Unit Cost");
                     rJobDocLine.Validate("Net Weight", rItem."Net Weight");
                     rJobDocLine.Validate("Gross Weight", rItem."Gross Weight");
-                    rJobDocLine.Modify;
+                    rJobDocLine.Modify();
                 end;
-            until rJobDocLine.Next = 0;
-            Commit;
+            until rJobDocLine.Next() = 0;
+            Commit();
         end;
         // HIS069.DAKO--
     end;
 }
-
