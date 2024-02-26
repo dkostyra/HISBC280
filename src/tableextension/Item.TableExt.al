@@ -1,4 +1,4 @@
-tableextension 50009 HIStableextension50009 extends Item
+tableextension 50009 HISItem extends Item
 {
     // #1..125
     //
@@ -206,23 +206,44 @@ tableextension 50009 HIStableextension50009 extends Item
         exit(i);
     end;
 
-    procedure CalcJobBudgetOutstQty(): Decimal
+    /// <summary>
+    /// KVSPSACalcJobBudgetOutstandingQuantity calculates the outstanding Qty. of this item in all open job budget lines.
+    /// </summary>
+    /// <returns></returns>
+    [Obsolete('Ab PSA 23.5 KVSPSACalcJobBudgetOutstandingQuantity umhängen', '23.1')]
+    procedure HISCalcJobBudgetOutstandingQuantity(): Decimal
+    var
+        JobBudgetLine: Record "KVSPSA Job Budget Line";
+        OutstandingQty: Decimal;
     begin
-        // ToDo : Calculate Qty. in active Budget Lines
-        // START PSA024.stw
-        // universal function to calculate the Qty. in active JobBudgetlines for the item
-        // SetJobBudgetFilter(PSAJobBudgetLineLoc);
-        // OutstandingQtyLoc := 0;
-        // PSAJobBudgetLineLoc.SETAUTOCALCFIELDS("PSP Line Status");
-        // PSAJobBudgetLineLoc.SETRANGE("PSP Line Status",PSAJobBudgetLineLoc."PSP Line Status"::Order);
-        // IF PSAJobBudgetLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
-        // REPEAT
-        //     OutstandingQtyLoc := OutstandingQtyLoc + PSAJobBudgetLineLoc.CalcOutStandingQtyBase;
-        // UNTIL PSAJobBudgetLineLoc.NEXT = 0;
-        // END;
-        // EXIT(OutstandingQtyLoc);
-        // STOP PSA024.stw
+        HISSetJobBudgetFilter(JobBudgetLine);
+        OutstandingQty := 0;
+        JobBudgetLine.SetAutoCalcFields(PSPLineStatus);
+        JobBudgetLine.SetRange(PSPLineStatus, Enum::"Job Status"::Open);
+        if JobBudgetLine.FindSet() then
+            repeat
+                OutstandingQty := OutstandingQty + JobBudgetLine.GetOutStandingQtyBase();
+            until JobBudgetLine.Next() = 0;
+
+        exit(OutstandingQty);
     end;
+
+    [Obsolete('In PSA 23.5 obsolete', '23.1')]
+    local procedure HISSetJobBudgetFilter(var JobBudgetLine: Record "KVSPSA Job Budget Line")
+
+    begin
+        JobBudgetLine.Reset();
+        JobBudgetLine.SetRange(Type, Enum::KVSPSAJobBudgetLineType::Item);
+        JobBudgetLine.SetRange("No.", "No.");
+        JobBudgetLine.SetRange(Active, true);
+        JobBudgetLine.SetRange(Requisition, true);
+
+        CopyFilter("Date Filter", JobBudgetLine."Starting Date");
+        CopyFilter("Location Filter", JobBudgetLine."Location Code");
+        CopyFilter("Variant Filter", JobBudgetLine."Variant Code");
+
+    end;
+
 
     var
         HIS_Text001: Label 'No Items updated.';

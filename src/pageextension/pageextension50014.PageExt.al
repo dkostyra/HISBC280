@@ -65,7 +65,9 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
         }
         addafter("Qty. on Asm. Component")
         {
-            field(HISCalcJobBudgetOutstQty; Rec.CalcJobBudgetOutstQty())
+#pragma warning disable AL0432
+            field(HISCalcJobBudgetOutstQty; Rec.HISCalcJobBudgetOutstandingQuantity())
+#pragma warning restore AL0432            
             {
                 ApplicationArea = All;
                 Caption = 'Qty. in Job Budget';

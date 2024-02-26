@@ -1119,19 +1119,20 @@ codeunit 50006 "HISEPlan Mgt"
                             bCreateItem := true
                         else
                             bUpdateItem := true;
-                        /*
+
                         IF bUpdateItem THEN BEGIN
-                          IF (rBudgetLine."Ship-to Customer No." <> rEPlanBOM."Ship-to Customer No.") OR
-                             (rBudgetLine."Ship-to Customer Address" <> rEPlanBOM."Ship-to Customer Address") OR
-                             (rBudgetLine."Ship-to Vendor No." <> rEPlanBOM."Ship-to Vendor No.") OR
-                             (rBudgetLine."Ship-to Vendor Address" <> rEPlanBOM."Ship-to Vendor Address") OR
-                             (rBudgetLine."Ship-to Job Address" <> rEPlanBOM."Ship-to Job Address") OR
-                             (rBudgetLine."Variant Code" <> rEPlanBOM."Variant Code") THEN BEGIN
-                            bUpdateItem := FALSE;
-                            bCreateItem := TRUE;
-                          END;
+                            IF (rBudgetLine."HISShip-to Customer No." <> rEPlanBOM."Ship-to Customer No.") OR
+                               (rBudgetLine."HISShip-to Customer Address" <> rEPlanBOM."Ship-to Customer Address") OR
+                               (rBudgetLine."HISShip-to Vendor No." <> rEPlanBOM."Ship-to Vendor No.") OR
+                               (rBudgetLine."HISShip-to Vendor Address" <> rEPlanBOM."Ship-to Vendor Address") OR
+                               (rBudgetLine."HISShip-to Job Address" <> rEPlanBOM."Ship-to Job Address") OR
+                               (rBudgetLine."Variant Code" <> rEPlanBOM."Variant Code")
+                              THEN BEGIN
+                                bUpdateItem := FALSE;
+                                bCreateItem := TRUE;
+                            END;
                         END;
-                        */
+
                         if bUpdateItem then begin
                             JobBudgetEntryLoc.Reset();
                             Clear(JobBudgetEntryLoc);
@@ -1151,7 +1152,6 @@ codeunit 50006 "HISEPlan Mgt"
                             else
                                 qty := 0;
 
-                            //IF (rEPlanBOM.Amount <> qty) AND (rEPlanBOM."Take Over Qty." > 0) THEN BEGIN
                             if (rEPlanBOM."Take Over Qty." <> qty) and (rEPlanBOM."Take Over Qty." > 0) then begin
                                 JobBudgetEntryLoc.Reset();
                                 Clear(JobBudgetEntryLoc);
@@ -1167,13 +1167,11 @@ codeunit 50006 "HISEPlan Mgt"
                                 JobBudgetEntryLoc."Version No." := rBudgetLine."Version No.";
                                 JobBudgetEntryLoc."PSP Line No." := rBudgetLine."PSP Line No.";
                                 JobBudgetEntryLoc."Line No." := rBudgetLine."Line No.";
-                                // ToDo : Job Status
-                                //JobBudgetEntryLoc."PSP Status" := rBudgetLine."PSP Line Status";
+                                JobBudgetEntryLoc."PSP Status" := rBudgetLine.PSPLineStatus;
                                 JobBudgetEntryLoc.Type := JobBudgetEntryLoc.Type::Item;
                                 JobBudgetEntryLoc."No." := rEPlanBOM.ErpNumber;
                                 JobBudgetEntryLoc."Variant Code" := rEPlanBOM."Variant Code";
                                 JobBudgetEntryLoc.Date := WorkDate();
-                                //JobBudgetEntryLoc.VALIDATE(Quantity,(rEPlanBOM."Take Over Qty." * rEPlanBOM."Group Amount"));
                                 JobBudgetEntryLoc.Validate(Quantity, rEPlanBOM."Take Over Qty.");
                                 JobBudgetEntryLoc.Insert(true);
 
@@ -1231,8 +1229,7 @@ codeunit 50006 "HISEPlan Mgt"
                             JobBudgetEntryLoc."Version No." := rBudgetLine."Version No.";
                             JobBudgetEntryLoc."PSP Line No." := rBudgetLine."PSP Line No.";
                             JobBudgetEntryLoc."Line No." := rBudgetLine."Line No.";
-                            // ToDo : Job Status
-                            //JobBudgetEntryLoc."PSP Status" := rBudgetLine."PSP Line Status";
+                            JobBudgetEntryLoc."PSP Status" := rBudgetLine.PSPLineStatus;
                             JobBudgetEntryLoc.Date := WorkDate();
                             JobBudgetEntryLoc.Type := JobBudgetEntryLoc.Type::Item;
                             JobBudgetEntryLoc."No." := rEPlanBOM.ErpNumber;
