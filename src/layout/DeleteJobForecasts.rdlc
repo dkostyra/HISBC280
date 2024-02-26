@@ -350,15 +350,6 @@
       </DefaultValue>
       <Prompt>ReportCaption</Prompt>
     </ReportParameter>
-    <ReportParameter Name="No_FCHCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>No_FCHCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>No_FCHCaption</Prompt>
-    </ReportParameter>
     <ReportParameter Name="JobNo_FCHCaption">
       <DataType>String</DataType>
       <DefaultValue>
@@ -367,6 +358,15 @@
         </Values>
       </DefaultValue>
       <Prompt>JobNo_FCHCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="No_FCHCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>No_FCHCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>No_FCHCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
@@ -382,12 +382,12 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>1</RowIndex>
-          <ParameterName>No_FCHCaption</ParameterName>
+          <ParameterName>JobNo_FCHCaption</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>2</RowIndex>
-          <ParameterName>JobNo_FCHCaption</ParameterName>
+          <ParameterName>No_FCHCaption</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>
@@ -437,11 +437,11 @@ End Function
         <Field Name="Companyname">
           <DataField>Companyname</DataField>
         </Field>
-        <Field Name="No_FCH">
-          <DataField>No_FCH</DataField>
-        </Field>
         <Field Name="JobNo_FCH">
           <DataField>JobNo_FCH</DataField>
+        </Field>
+        <Field Name="No_FCH">
+          <DataField>No_FCH</DataField>
         </Field>
       </Fields>
       <Query>

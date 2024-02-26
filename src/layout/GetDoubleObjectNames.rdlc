@@ -452,14 +452,14 @@
     </ReportSection>
   </ReportSections>
   <ReportParameters>
-    <ReportParameter Name="TypeCaption">
+    <ReportParameter Name="CaptionCaption">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>TypeCaption</Value>
+          <Value>CaptionCaption</Value>
         </Values>
       </DefaultValue>
-      <Prompt>TypeCaption</Prompt>
+      <Prompt>CaptionCaption</Prompt>
     </ReportParameter>
     <ReportParameter Name="IDCaption">
       <DataType>String</DataType>
@@ -479,14 +479,14 @@
       </DefaultValue>
       <Prompt>NameCaption</Prompt>
     </ReportParameter>
-    <ReportParameter Name="CaptionCaption">
+    <ReportParameter Name="TypeCaption">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>CaptionCaption</Value>
+          <Value>TypeCaption</Value>
         </Values>
       </DefaultValue>
-      <Prompt>CaptionCaption</Prompt>
+      <Prompt>TypeCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
@@ -497,7 +497,7 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>0</RowIndex>
-          <ParameterName>TypeCaption</ParameterName>
+          <ParameterName>CaptionCaption</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
@@ -512,7 +512,7 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>3</RowIndex>
-          <ParameterName>CaptionCaption</ParameterName>
+          <ParameterName>TypeCaption</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>
@@ -565,8 +565,8 @@ End Function
         <Field Name="LanguageDescription">
           <DataField>LanguageDescription</DataField>
         </Field>
-        <Field Name="Type">
-          <DataField>Type</DataField>
+        <Field Name="Caption">
+          <DataField>Caption</DataField>
         </Field>
         <Field Name="ID">
           <DataField>ID</DataField>
@@ -574,8 +574,8 @@ End Function
         <Field Name="Name">
           <DataField>Name</DataField>
         </Field>
-        <Field Name="Caption">
-          <DataField>Caption</DataField>
+        <Field Name="Type">
+          <DataField>Type</DataField>
         </Field>
       </Fields>
       <Query>

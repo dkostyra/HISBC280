@@ -867,20 +867,20 @@ End Function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="Res_No">
-          <DataField>Res_No</DataField>
+        <Field Name="Res_CostCenter">
+          <DataField>Res_CostCenter</DataField>
         </Field>
         <Field Name="Res_Name">
           <DataField>Res_Name</DataField>
         </Field>
-        <Field Name="Res_CostCenter">
-          <DataField>Res_CostCenter</DataField>
+        <Field Name="Res_No">
+          <DataField>Res_No</DataField>
         </Field>
         <Field Name="Eq_ID">
           <DataField>Eq_ID</DataField>
         </Field>
-        <Field Name="Wq_Category">
-          <DataField>Wq_Category</DataField>
+        <Field Name="Eq_LatestTestDate">
+          <DataField>Eq_LatestTestDate</DataField>
         </Field>
         <Field Name="Eq_Model">
           <DataField>Eq_Model</DataField>
@@ -891,8 +891,8 @@ End Function
         <Field Name="Eq_TestMandatory">
           <DataField>Eq_TestMandatory</DataField>
         </Field>
-        <Field Name="Eq_LatestTestDate">
-          <DataField>Eq_LatestTestDate</DataField>
+        <Field Name="Wq_Category">
+          <DataField>Wq_Category</DataField>
         </Field>
       </Fields>
       <Query>

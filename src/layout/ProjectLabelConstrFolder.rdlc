@@ -864,14 +864,14 @@ End Function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="No_Job">
-          <DataField>No_Job</DataField>
+        <Field Name="Description2_Job">
+          <DataField>Description2_Job</DataField>
         </Field>
         <Field Name="Description_Job">
           <DataField>Description_Job</DataField>
         </Field>
-        <Field Name="Description2_Job">
-          <DataField>Description2_Job</DataField>
+        <Field Name="No_Job">
+          <DataField>No_Job</DataField>
         </Field>
         <Field Name="ShipToContact_Job">
           <DataField>ShipToContact_Job</DataField>

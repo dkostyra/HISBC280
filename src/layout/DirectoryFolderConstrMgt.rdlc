@@ -3963,17 +3963,17 @@ End Function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="No_Job">
-          <DataField>No_Job</DataField>
+        <Field Name="Description2_Job">
+          <DataField>Description2_Job</DataField>
         </Field>
         <Field Name="Description_Job">
           <DataField>Description_Job</DataField>
         </Field>
-        <Field Name="Description2_Job">
-          <DataField>Description2_Job</DataField>
-        </Field>
         <Field Name="InividualFieldVal">
           <DataField>InividualFieldVal</DataField>
+        </Field>
+        <Field Name="No_Job">
+          <DataField>No_Job</DataField>
         </Field>
         <Field Name="ResponsibleName_Job">
           <DataField>ResponsibleName_Job</DataField>
@@ -3984,32 +3984,56 @@ End Function
         <Field Name="ShipToContact_Job">
           <DataField>ShipToContact_Job</DataField>
         </Field>
-        <Field Name="Picture_CompInfo">
-          <DataField>Picture_CompInfo</DataField>
+        <Field Name="AssemblyInstrSheetCaption">
+          <DataField>AssemblyInstrSheetCaption</DataField>
         </Field>
-        <Field Name="PageCaption">
-          <DataField>PageCaption</DataField>
+        <Field Name="AttachmentsCaption">
+          <DataField>AttachmentsCaption</DataField>
         </Field>
-        <Field Name="ReportCaption">
-          <DataField>ReportCaption</DataField>
+        <Field Name="ContactPersonCustCaption">
+          <DataField>ContactPersonCustCaption</DataField>
         </Field>
-        <Field Name="OrderCaption">
-          <DataField>OrderCaption</DataField>
+        <Field Name="DescriptionCaption">
+          <DataField>DescriptionCaption</DataField>
         </Field>
-        <Field Name="ProdReportCaption">
-          <DataField>ProdReportCaption</DataField>
+        <Field Name="GenCorrespondenceCaption">
+          <DataField>GenCorrespondenceCaption</DataField>
         </Field>
         <Field Name="InvCopyCaption">
           <DataField>InvCopyCaption</DataField>
         </Field>
-        <Field Name="TimesheetsCaption">
-          <DataField>TimesheetsCaption</DataField>
+        <Field Name="MaterialForScopeOfPerfCaption">
+          <DataField>MaterialForScopeOfPerfCaption</DataField>
         </Field>
-        <Field Name="AssemblyInstrSheetCaption">
-          <DataField>AssemblyInstrSheetCaption</DataField>
+        <Field Name="MaterialWithoutCalcCaption">
+          <DataField>MaterialWithoutCalcCaption</DataField>
+        </Field>
+        <Field Name="OrderCaption">
+          <DataField>OrderCaption</DataField>
+        </Field>
+        <Field Name="OrderNoCaption">
+          <DataField>OrderNoCaption</DataField>
         </Field>
         <Field Name="OrderOpeningCaption">
           <DataField>OrderOpeningCaption</DataField>
+        </Field>
+        <Field Name="PageCaption">
+          <DataField>PageCaption</DataField>
+        </Field>
+        <Field Name="Picture_CompInfo">
+          <DataField>Picture_CompInfo</DataField>
+        </Field>
+        <Field Name="ProdReportCaption">
+          <DataField>ProdReportCaption</DataField>
+        </Field>
+        <Field Name="ProjectManagerCaption">
+          <DataField>ProjectManagerCaption</DataField>
+        </Field>
+        <Field Name="QuoteNoCaption">
+          <DataField>QuoteNoCaption</DataField>
+        </Field>
+        <Field Name="ReportCaption">
+          <DataField>ReportCaption</DataField>
         </Field>
         <Field Name="RequestCalcOfferCaption">
           <DataField>RequestCalcOfferCaption</DataField>
@@ -4017,32 +4041,8 @@ End Function
         <Field Name="ScopeOfPerfCaption">
           <DataField>ScopeOfPerfCaption</DataField>
         </Field>
-        <Field Name="AttachmentsCaption">
-          <DataField>AttachmentsCaption</DataField>
-        </Field>
-        <Field Name="MaterialForScopeOfPerfCaption">
-          <DataField>MaterialForScopeOfPerfCaption</DataField>
-        </Field>
-        <Field Name="GenCorrespondenceCaption">
-          <DataField>GenCorrespondenceCaption</DataField>
-        </Field>
-        <Field Name="MaterialWithoutCalcCaption">
-          <DataField>MaterialWithoutCalcCaption</DataField>
-        </Field>
-        <Field Name="QuoteNoCaption">
-          <DataField>QuoteNoCaption</DataField>
-        </Field>
-        <Field Name="DescriptionCaption">
-          <DataField>DescriptionCaption</DataField>
-        </Field>
-        <Field Name="OrderNoCaption">
-          <DataField>OrderNoCaption</DataField>
-        </Field>
-        <Field Name="ProjectManagerCaption">
-          <DataField>ProjectManagerCaption</DataField>
-        </Field>
-        <Field Name="ContactPersonCustCaption">
-          <DataField>ContactPersonCustCaption</DataField>
+        <Field Name="TimesheetsCaption">
+          <DataField>TimesheetsCaption</DataField>
         </Field>
       </Fields>
       <Query>

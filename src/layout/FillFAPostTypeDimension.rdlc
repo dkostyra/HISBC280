@@ -759,6 +759,15 @@
       </DefaultValue>
       <Prompt>EntryNoFAEntryCaptionLbl</Prompt>
     </ReportParameter>
+    <ReportParameter Name="Descr_GLECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Descr_GLECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Descr_GLECaption</Prompt>
+    </ReportParameter>
     <ReportParameter Name="EntryNo_GLECaption">
       <DataType>String</DataType>
       <DefaultValue>
@@ -785,15 +794,6 @@
         </Values>
       </DefaultValue>
       <Prompt>PostingDate_GLECaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="Descr_GLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>Descr_GLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>Descr_GLECaption</Prompt>
     </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
@@ -829,22 +829,22 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>5</RowIndex>
-          <ParameterName>EntryNo_GLECaption</ParameterName>
+          <ParameterName>Descr_GLECaption</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>6</RowIndex>
-          <ParameterName>GLAccNo_GLECaption</ParameterName>
+          <ParameterName>EntryNo_GLECaption</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>7</RowIndex>
-          <ParameterName>PostingDate_GLECaption</ParameterName>
+          <ParameterName>GLAccNo_GLECaption</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>8</RowIndex>
-          <ParameterName>Descr_GLECaption</ParameterName>
+          <ParameterName>PostingDate_GLECaption</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>
@@ -894,23 +894,23 @@ End Function
         <Field Name="COMPANYNAME">
           <DataField>COMPANYNAME</DataField>
         </Field>
-        <Field Name="GLEntryFilters">
-          <DataField>GLEntryFilters</DataField>
-        </Field>
-        <Field Name="FillingTypeText">
-          <DataField>FillingTypeText</DataField>
+        <Field Name="Descr_GLE">
+          <DataField>Descr_GLE</DataField>
         </Field>
         <Field Name="EntryNo_GLE">
           <DataField>EntryNo_GLE</DataField>
         </Field>
+        <Field Name="EntryNoFALedg">
+          <DataField>EntryNoFALedg</DataField>
+        </Field>
+        <Field Name="FillingTypeText">
+          <DataField>FillingTypeText</DataField>
+        </Field>
         <Field Name="GLAccNo_GLE">
           <DataField>GLAccNo_GLE</DataField>
         </Field>
-        <Field Name="PostingDate_GLE">
-          <DataField>PostingDate_GLE</DataField>
-        </Field>
-        <Field Name="Descr_GLE">
-          <DataField>Descr_GLE</DataField>
+        <Field Name="GLEntryFilters">
+          <DataField>GLEntryFilters</DataField>
         </Field>
         <Field Name="NewCode">
           <DataField>NewCode</DataField>
@@ -918,8 +918,8 @@ End Function
         <Field Name="OldCode">
           <DataField>OldCode</DataField>
         </Field>
-        <Field Name="EntryNoFALedg">
-          <DataField>EntryNoFALedg</DataField>
+        <Field Name="PostingDate_GLE">
+          <DataField>PostingDate_GLE</DataField>
         </Field>
       </Fields>
       <Query>

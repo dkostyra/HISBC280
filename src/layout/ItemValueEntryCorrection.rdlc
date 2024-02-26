@@ -1642,41 +1642,14 @@
     </ReportSection>
   </ReportSections>
   <ReportParameters>
-    <ReportParameter Name="EntryNo_ItemLedgEntryCaption">
+    <ReportParameter Name="ApplEntryToAdjust_ItemLedgEntryCaption">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>EntryNo_ItemLedgEntryCaption</Value>
+          <Value>ApplEntryToAdjust_ItemLedgEntryCaption</Value>
         </Values>
       </DefaultValue>
-      <Prompt>EntryNo_ItemLedgEntryCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="ItemNo_ItemLedgEntryCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>ItemNo_ItemLedgEntryCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>ItemNo_ItemLedgEntryCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="DocNo_ItemLedgEntryCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>DocNo_ItemLedgEntryCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>DocNo_ItemLedgEntryCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="InvQty_ItemLedgEntryCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>InvQty_ItemLedgEntryCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>InvQty_ItemLedgEntryCaption</Prompt>
+      <Prompt>ApplEntryToAdjust_ItemLedgEntryCaption</Prompt>
     </ReportParameter>
     <ReportParameter Name="ComplInvoiced_ItemLedgEntryCaption">
       <DataType>String</DataType>
@@ -1687,14 +1660,41 @@
       </DefaultValue>
       <Prompt>ComplInvoiced_ItemLedgEntryCaption</Prompt>
     </ReportParameter>
-    <ReportParameter Name="ApplEntryToAdjust_ItemLedgEntryCaption">
+    <ReportParameter Name="DocNo_ItemLedgEntryCaption">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>ApplEntryToAdjust_ItemLedgEntryCaption</Value>
+          <Value>DocNo_ItemLedgEntryCaption</Value>
         </Values>
       </DefaultValue>
-      <Prompt>ApplEntryToAdjust_ItemLedgEntryCaption</Prompt>
+      <Prompt>DocNo_ItemLedgEntryCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="EntryNo_ItemLedgEntryCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>EntryNo_ItemLedgEntryCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>EntryNo_ItemLedgEntryCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="InvQty_ItemLedgEntryCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>InvQty_ItemLedgEntryCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>InvQty_ItemLedgEntryCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ItemNo_ItemLedgEntryCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ItemNo_ItemLedgEntryCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ItemNo_ItemLedgEntryCaption</Prompt>
     </ReportParameter>
     <ReportParameter Name="ShipQtyNotReturned_ItemLedgEntryCaption">
       <DataType>String</DataType>
@@ -1704,24 +1704,6 @@
         </Values>
       </DefaultValue>
       <Prompt>ShipQtyNotReturned_ItemLedgEntryCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="EntryNo_ValueEntryCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>EntryNo_ValueEntryCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>EntryNo_ValueEntryCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="InvQty_ValueEntryCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>InvQty_ValueEntryCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>InvQty_ValueEntryCaption</Prompt>
     </ReportParameter>
     <ReportParameter Name="CostAmountAct_ValueEntryCaption">
       <DataType>String</DataType>
@@ -1741,15 +1723,6 @@
       </DefaultValue>
       <Prompt>CostAmountActACY_ValueEntryCaption</Prompt>
     </ReportParameter>
-    <ReportParameter Name="PurchAmountExp_ValueEntryCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PurchAmountExp_ValueEntryCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PurchAmountExp_ValueEntryCaption</Prompt>
-    </ReportParameter>
     <ReportParameter Name="CostAmountExp_ValueEntryCaption">
       <DataType>String</DataType>
       <DefaultValue>
@@ -1767,6 +1740,33 @@
         </Values>
       </DefaultValue>
       <Prompt>CostAmountExpACY_ValueEntryCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="EntryNo_ValueEntryCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>EntryNo_ValueEntryCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>EntryNo_ValueEntryCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="InvQty_ValueEntryCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>InvQty_ValueEntryCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>InvQty_ValueEntryCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PurchAmountExp_ValueEntryCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PurchAmountExp_ValueEntryCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PurchAmountExp_ValueEntryCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
@@ -1811,17 +1811,23 @@ End Function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="PrintRecord_ItemLedgEntry">
-          <DataField>PrintRecord_ItemLedgEntry</DataField>
+        <Field Name="ApplEntryToAdjust_ItemLedgEntry">
+          <DataField>ApplEntryToAdjust_ItemLedgEntry</DataField>
         </Field>
-        <Field Name="EntryNo_ItemLedgEntry">
-          <DataField>EntryNo_ItemLedgEntry</DataField>
+        <Field Name="ApplEntryToAdjust_xItemLedgEntry">
+          <DataField>ApplEntryToAdjust_xItemLedgEntry</DataField>
         </Field>
-        <Field Name="ItemNo_ItemLedgEntry">
-          <DataField>ItemNo_ItemLedgEntry</DataField>
+        <Field Name="ComplInvoiced_ItemLedgEntry">
+          <DataField>ComplInvoiced_ItemLedgEntry</DataField>
+        </Field>
+        <Field Name="ComplInvoiced_xItemLedgEntry">
+          <DataField>ComplInvoiced_xItemLedgEntry</DataField>
         </Field>
         <Field Name="DocNo_ItemLedgEntry">
           <DataField>DocNo_ItemLedgEntry</DataField>
+        </Field>
+        <Field Name="EntryNo_ItemLedgEntry">
+          <DataField>EntryNo_ItemLedgEntry</DataField>
         </Field>
         <Field Name="InvQty_ItemLedgEntry">
           <DataField>InvQty_ItemLedgEntry</DataField>
@@ -1829,11 +1835,17 @@ End Function
         <Field Name="InvQty_ItemLedgEntryFormat">
           <DataField>InvQty_ItemLedgEntryFormat</DataField>
         </Field>
-        <Field Name="ComplInvoiced_ItemLedgEntry">
-          <DataField>ComplInvoiced_ItemLedgEntry</DataField>
+        <Field Name="InvQty_xItemLedgEntry">
+          <DataField>InvQty_xItemLedgEntry</DataField>
         </Field>
-        <Field Name="ApplEntryToAdjust_ItemLedgEntry">
-          <DataField>ApplEntryToAdjust_ItemLedgEntry</DataField>
+        <Field Name="InvQty_xItemLedgEntryFormat">
+          <DataField>InvQty_xItemLedgEntryFormat</DataField>
+        </Field>
+        <Field Name="ItemNo_ItemLedgEntry">
+          <DataField>ItemNo_ItemLedgEntry</DataField>
+        </Field>
+        <Field Name="PrintRecord_ItemLedgEntry">
+          <DataField>PrintRecord_ItemLedgEntry</DataField>
         </Field>
         <Field Name="ShipQtyNotReturned_ItemLedgEntry">
           <DataField>ShipQtyNotReturned_ItemLedgEntry</DataField>
@@ -1841,35 +1853,11 @@ End Function
         <Field Name="ShipQtyNotReturned_ItemLedgEntryFormat">
           <DataField>ShipQtyNotReturned_ItemLedgEntryFormat</DataField>
         </Field>
-        <Field Name="InvQty_xItemLedgEntry">
-          <DataField>InvQty_xItemLedgEntry</DataField>
-        </Field>
-        <Field Name="InvQty_xItemLedgEntryFormat">
-          <DataField>InvQty_xItemLedgEntryFormat</DataField>
-        </Field>
-        <Field Name="ComplInvoiced_xItemLedgEntry">
-          <DataField>ComplInvoiced_xItemLedgEntry</DataField>
-        </Field>
-        <Field Name="ApplEntryToAdjust_xItemLedgEntry">
-          <DataField>ApplEntryToAdjust_xItemLedgEntry</DataField>
-        </Field>
         <Field Name="ShipQtyNotReturned_xItemLedgEntry">
           <DataField>ShipQtyNotReturned_xItemLedgEntry</DataField>
         </Field>
         <Field Name="ShipQtyNotReturned_xItemLedgEntryFormat">
           <DataField>ShipQtyNotReturned_xItemLedgEntryFormat</DataField>
-        </Field>
-        <Field Name="EntryNo_ValueEntry">
-          <DataField>EntryNo_ValueEntry</DataField>
-        </Field>
-        <Field Name="ItemLedgerEntryNo_ValueEntry">
-          <DataField>ItemLedgerEntryNo_ValueEntry</DataField>
-        </Field>
-        <Field Name="InvQty_ValueEntry">
-          <DataField>InvQty_ValueEntry</DataField>
-        </Field>
-        <Field Name="InvQty_ValueEntryFormat">
-          <DataField>InvQty_ValueEntryFormat</DataField>
         </Field>
         <Field Name="CostAmountAct_ValueEntry">
           <DataField>CostAmountAct_ValueEntry</DataField>
@@ -1877,41 +1865,17 @@ End Function
         <Field Name="CostAmountAct_ValueEntryFormat">
           <DataField>CostAmountAct_ValueEntryFormat</DataField>
         </Field>
-        <Field Name="CostAmountActACY_ValueEntry">
-          <DataField>CostAmountActACY_ValueEntry</DataField>
-        </Field>
-        <Field Name="CostAmountActACY_ValueEntryFormat">
-          <DataField>CostAmountActACY_ValueEntryFormat</DataField>
-        </Field>
-        <Field Name="PurchAmountExp_ValueEntry">
-          <DataField>PurchAmountExp_ValueEntry</DataField>
-        </Field>
-        <Field Name="PurchAmountExp_ValueEntryFormat">
-          <DataField>PurchAmountExp_ValueEntryFormat</DataField>
-        </Field>
-        <Field Name="CostAmountExp_ValueEntry">
-          <DataField>CostAmountExp_ValueEntry</DataField>
-        </Field>
-        <Field Name="CostAmountExp_ValueEntryFormat">
-          <DataField>CostAmountExp_ValueEntryFormat</DataField>
-        </Field>
-        <Field Name="CostAmountExpACY_ValueEntry">
-          <DataField>CostAmountExpACY_ValueEntry</DataField>
-        </Field>
-        <Field Name="CostAmountExpACY_ValueEntryFormat">
-          <DataField>CostAmountExpACY_ValueEntryFormat</DataField>
-        </Field>
-        <Field Name="InvQty_xValueEntry">
-          <DataField>InvQty_xValueEntry</DataField>
-        </Field>
-        <Field Name="InvQty_xValueEntryFormat">
-          <DataField>InvQty_xValueEntryFormat</DataField>
-        </Field>
         <Field Name="CostAmountAct_xValueEntry">
           <DataField>CostAmountAct_xValueEntry</DataField>
         </Field>
         <Field Name="CostAmountAct_xValueEntryFormat">
           <DataField>CostAmountAct_xValueEntryFormat</DataField>
+        </Field>
+        <Field Name="CostAmountActACY_ValueEntry">
+          <DataField>CostAmountActACY_ValueEntry</DataField>
+        </Field>
+        <Field Name="CostAmountActACY_ValueEntryFormat">
+          <DataField>CostAmountActACY_ValueEntryFormat</DataField>
         </Field>
         <Field Name="CostAmountActACY_xValueEntry">
           <DataField>CostAmountActACY_xValueEntry</DataField>
@@ -1919,11 +1883,11 @@ End Function
         <Field Name="CostAmountActACY_xValueEntryFormat">
           <DataField>CostAmountActACY_xValueEntryFormat</DataField>
         </Field>
-        <Field Name="PurchAmountExp_xValueEntry">
-          <DataField>PurchAmountExp_xValueEntry</DataField>
+        <Field Name="CostAmountExp_ValueEntry">
+          <DataField>CostAmountExp_ValueEntry</DataField>
         </Field>
-        <Field Name="PurchAmountExp_xValueEntryFormat">
-          <DataField>PurchAmountExp_xValueEntryFormat</DataField>
+        <Field Name="CostAmountExp_ValueEntryFormat">
+          <DataField>CostAmountExp_ValueEntryFormat</DataField>
         </Field>
         <Field Name="CostAmountExp_xValueEntry">
           <DataField>CostAmountExp_xValueEntry</DataField>
@@ -1931,11 +1895,47 @@ End Function
         <Field Name="CostAmountExp_xValueEntryFormat">
           <DataField>CostAmountExp_xValueEntryFormat</DataField>
         </Field>
+        <Field Name="CostAmountExpACY_ValueEntry">
+          <DataField>CostAmountExpACY_ValueEntry</DataField>
+        </Field>
+        <Field Name="CostAmountExpACY_ValueEntryFormat">
+          <DataField>CostAmountExpACY_ValueEntryFormat</DataField>
+        </Field>
         <Field Name="CostAmountExpACY_xValueEntry">
           <DataField>CostAmountExpACY_xValueEntry</DataField>
         </Field>
         <Field Name="CostAmountExpACY_xValueEntryFormat">
           <DataField>CostAmountExpACY_xValueEntryFormat</DataField>
+        </Field>
+        <Field Name="EntryNo_ValueEntry">
+          <DataField>EntryNo_ValueEntry</DataField>
+        </Field>
+        <Field Name="InvQty_ValueEntry">
+          <DataField>InvQty_ValueEntry</DataField>
+        </Field>
+        <Field Name="InvQty_ValueEntryFormat">
+          <DataField>InvQty_ValueEntryFormat</DataField>
+        </Field>
+        <Field Name="InvQty_xValueEntry">
+          <DataField>InvQty_xValueEntry</DataField>
+        </Field>
+        <Field Name="InvQty_xValueEntryFormat">
+          <DataField>InvQty_xValueEntryFormat</DataField>
+        </Field>
+        <Field Name="ItemLedgerEntryNo_ValueEntry">
+          <DataField>ItemLedgerEntryNo_ValueEntry</DataField>
+        </Field>
+        <Field Name="PurchAmountExp_ValueEntry">
+          <DataField>PurchAmountExp_ValueEntry</DataField>
+        </Field>
+        <Field Name="PurchAmountExp_ValueEntryFormat">
+          <DataField>PurchAmountExp_ValueEntryFormat</DataField>
+        </Field>
+        <Field Name="PurchAmountExp_xValueEntry">
+          <DataField>PurchAmountExp_xValueEntry</DataField>
+        </Field>
+        <Field Name="PurchAmountExp_xValueEntryFormat">
+          <DataField>PurchAmountExp_xValueEntryFormat</DataField>
         </Field>
       </Fields>
       <Query>

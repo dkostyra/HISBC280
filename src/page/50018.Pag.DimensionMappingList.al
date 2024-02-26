@@ -5,6 +5,7 @@ page 50018 "HISDimension Mapping List"
     CardPageId = "HISDimension Mapping Card";
     PageType = List;
     SourceTable = "HISDimension Mapping";
+    UsageCategory = Lists;
 
     layout
     {

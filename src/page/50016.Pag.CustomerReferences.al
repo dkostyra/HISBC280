@@ -4,6 +4,7 @@ page 50016 "HISCustomer References"
     Caption = 'Customer Reference Numbers';
     PageType = List;
     SourceTable = "HISCustomer Reference";
+    UsageCategory = Lists;
 
     layout
     {

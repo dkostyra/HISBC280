@@ -5,6 +5,7 @@ page 50050 "HISEPlan Item Im-/Export"
     Caption = 'HISEPlan Item Im-/Export';
     PageType = List;
     SourceTable = "HISEPlan Item Im-/Export";
+    UsageCategory = Tasks;
     layout
     {
         area(Content)

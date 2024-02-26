@@ -421,17 +421,17 @@ End Function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="VendNo">
-          <DataField>VendNo</DataField>
-        </Field>
-        <Field Name="VendMail">
-          <DataField>VendMail</DataField>
+        <Field Name="ContMail">
+          <DataField>ContMail</DataField>
         </Field>
         <Field Name="ContNo">
           <DataField>ContNo</DataField>
         </Field>
-        <Field Name="ContMail">
-          <DataField>ContMail</DataField>
+        <Field Name="VendMail">
+          <DataField>VendMail</DataField>
+        </Field>
+        <Field Name="VendNo">
+          <DataField>VendNo</DataField>
         </Field>
       </Fields>
       <Query>

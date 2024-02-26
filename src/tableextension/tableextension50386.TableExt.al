@@ -1,3 +1,5 @@
+/*
+// ToDo : awf New Fields
 tableextension 50386 HIStableextension50386 extends "aWF - Team"
 {
     // #1..8
@@ -18,3 +20,4 @@ tableextension 50386 HIStableextension50386 extends "aWF - Team"
     //     }
     // }
 }
+*/

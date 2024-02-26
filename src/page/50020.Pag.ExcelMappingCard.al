@@ -12,6 +12,7 @@ page 50020 "HISExcel Mapping Card"
 
     PageType = Card;
     SourceTable = "HISExcel Mapping Header";
+    UsageCategory = Administration;
     layout
     {
         area(Content)
@@ -82,6 +83,7 @@ page 50020 "HISExcel Mapping Card"
                                 Rec."Main Field 7 No." := FieldRef.Number;
                                 ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%7)';
                             end;
+
                         end;
                         ViewFormula := ViewFormula + ')';
                         for j := 1 to KeyRef.FieldCount do begin
@@ -95,44 +97,45 @@ page 50020 "HISExcel Mapping Card"
                             ExMap.Validate("Source Field No.", FieldRef.Number);
                             ExMap.Insert(true);
 
-                            if j = 1 then begin
-                                ExMap.Init();
-                                ExMap."Report No." := Rec."Nr.";
-                                ExMap.Position := j;
-                                ExMap.Validate("Source Table No.", Rec."Main Table No.");
-                                ExMap."View Formula" := ViewFormula;
-                                ExMap.Validate("Source Field No.", FieldRef.Number);
-                                ExMap.Insert(true);
-                            end;
-                            if j = 2 then begin
-                                ExMap.Init();
-                                ExMap."Report No." := Rec."Nr.";
-                                ExMap.Position := j;
-                                ExMap.Validate("Source Table No.", Rec."Main Table No.");
-                                ExMap."View Formula" := ViewFormula;
-                                ExMap.Validate("Source Field No.", FieldRef.Number);
-                                ExMap.Insert(true);
-                            end;
-                            if j = 3 then begin
-                                ExMap.Init();
-                                ExMap."Report No." := Rec."Nr.";
-                                ExMap.Position := j;
-                                ExMap.Validate("Source Table No.", Rec."Main Table No.");
-                                ExMap."View Formula" := ViewFormula;
-                                ExMap.Validate("Source Field No.", FieldRef.Number);
-                                ExMap.Insert(true);
-                            end;
-                            if j = 4 then begin
-                                ExMap.Init();
-                                ExMap."Report No." := Rec."Nr.";
-                                ExMap.Position := j;
-                                ExMap.Validate("Source Table No.", Rec."Main Table No.");
-                                ExMap."View Formula" := ViewFormula;
-                                ExMap.Validate("Source Field No.", FieldRef.Number);
-                                ExMap.Insert(true);
-                            end;
+                            // if j = 1 then begin
+                            //     ExMap.Init();
+                            //     ExMap."Report No." := Rec."Nr.";
+                            //     ExMap.Position := j;
+                            //     ExMap.Validate("Source Table No.", Rec."Main Table No.");
+                            //     ExMap."View Formula" := ViewFormula;
+                            //     ExMap.Validate("Source Field No.", FieldRef.Number);
+                            //     ExMap.Insert(true);
+                            // end;
+                            // if j = 2 then begin
+                            //     ExMap.Init();
+                            //     ExMap."Report No." := Rec."Nr.";
+                            //     ExMap.Position := j;
+                            //     ExMap.Validate("Source Table No.", Rec."Main Table No.");
+                            //     ExMap."View Formula" := ViewFormula;
+                            //     ExMap.Validate("Source Field No.", FieldRef.Number);
+                            //     ExMap.Insert(true);
+                            // end;
+                            // if j = 3 then begin
+                            //     ExMap.Init();
+                            //     ExMap."Report No." := Rec."Nr.";
+                            //     ExMap.Position := j;
+                            //     ExMap.Validate("Source Table No.", Rec."Main Table No.");
+                            //     ExMap."View Formula" := ViewFormula;
+                            //     ExMap.Validate("Source Field No.", FieldRef.Number);
+                            //     ExMap.Insert(true);
+                            // end;
+                            // if j = 4 then begin
+                            //     ExMap.Init();
+                            //     ExMap."Report No." := Rec."Nr.";
+                            //     ExMap.Position := j;
+                            //     ExMap.Validate("Source Table No.", Rec."Main Table No.");
+                            //     ExMap."View Formula" := ViewFormula;
+                            //     ExMap.Validate("Source Field No.", FieldRef.Number);
+                            //     ExMap.Insert(true);
+                            // end;
+
                         end;
-                        CurrPage.Update();
+                        //CurrPage.Update();
                     end;
                 }
                 field("Main Table Description"; Rec."Main Table Description") { }

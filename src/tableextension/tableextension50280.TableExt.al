@@ -1513,8 +1513,8 @@ tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
     */
     //end;
 
-    [IntegrationEvent(false, false)]
-    local procedure OnAutoCreateSplittingLine(var NewPartAccountLineSplitting: Record "CRK Splitting"; PartAccountSplitting: Record "CRK Splitting"; var PartAccountLine: Record "CRK Part Account Line")
-    begin
-    end;
+    // [IntegrationEvent(false, false)]
+    // local procedure OnAutoCreateSplittingLine(var NewPartAccountLineSplitting: Record "CRK Splitting"; PartAccountSplitting: Record "CRK Splitting"; var PartAccountLine: Record "CRK Part Account Line")
+    // begin
+    // end;
 }

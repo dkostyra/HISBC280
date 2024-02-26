@@ -4,6 +4,7 @@ page 50023 "HISRelease Limits"
     Caption = 'Release Limits';
     PageType = List;
     SourceTable = "HISRelease Limit";
+    UsageCategory = Lists;
 
     layout
     {

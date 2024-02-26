@@ -2,7 +2,7 @@ tableextension 50300 "50300.ExcelBuffer.TableExt.al" extends "Excel Buffer"
 {
     procedure AddNewSheet(SheetName: Text[250])
     begin
-        Error('Multiple Sheet-Names not supported');
+        MESSAGE('Multiple Sheet-Names not supported');
         if SheetName = '' then
             Error(Text002);
 

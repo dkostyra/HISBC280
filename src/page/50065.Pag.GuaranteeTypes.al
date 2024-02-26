@@ -4,6 +4,7 @@ page 50065 "HISGuarantee Types"
     Caption = 'Guarantee Types';
     PageType = List;
     SourceTable = "HISGuarantee Type";
+    UsageCategory = Administration;
 
     layout
     {

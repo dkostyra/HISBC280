@@ -13,6 +13,7 @@ page 50034 "HISAudit Types"
     CardPageId = "HISAudit Type Card";
     PageType = List;
     SourceTable = "HISAudit Type";
+    UsageCategory = Administration;
 
     layout
     {

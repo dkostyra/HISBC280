@@ -4206,6 +4206,24 @@
       </DefaultValue>
       <Prompt>Qty_AssemblyHdrCaption</Prompt>
     </ReportParameter>
+    <ReportParameter Name="PA_DescriptionCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PA_DescriptionCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PA_DescriptionCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PA_DimensionCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PA_DimensionCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PA_DimensionCaption</Prompt>
+    </ReportParameter>
     <ReportParameter Name="PA_PositionCaption">
       <DataType>String</DataType>
       <DefaultValue>
@@ -4224,15 +4242,6 @@
       </DefaultValue>
       <Prompt>PA_QuantityCaption</Prompt>
     </ReportParameter>
-    <ReportParameter Name="PA_DimensionCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PA_DimensionCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PA_DimensionCaption</Prompt>
-    </ReportParameter>
     <ReportParameter Name="PA_WeightCaption">
       <DataType>String</DataType>
       <DefaultValue>
@@ -4241,15 +4250,6 @@
         </Values>
       </DefaultValue>
       <Prompt>PA_WeightCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PA_DescriptionCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PA_DescriptionCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PA_DescriptionCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
@@ -4320,27 +4320,27 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>12</RowIndex>
-          <ParameterName>PA_PositionCaption</ParameterName>
+          <ParameterName>PA_DescriptionCaption</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>13</RowIndex>
-          <ParameterName>PA_QuantityCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>14</RowIndex>
           <ParameterName>PA_DimensionCaption</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
+          <RowIndex>14</RowIndex>
+          <ParameterName>PA_PositionCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
           <RowIndex>15</RowIndex>
-          <ParameterName>PA_WeightCaption</ParameterName>
+          <ParameterName>PA_QuantityCaption</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>16</RowIndex>
-          <ParameterName>PA_DescriptionCaption</ParameterName>
+          <ParameterName>PA_WeightCaption</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>
@@ -4414,29 +4414,11 @@ End Function
         <Field Name="CompanyName">
           <DataField>CompanyName</DataField>
         </Field>
-        <Field Name="TableCaptionFilter">
-          <DataField>TableCaptionFilter</DataField>
-        </Field>
-        <Field Name="No_AssemblyHdr">
-          <DataField>No_AssemblyHdr</DataField>
-        </Field>
-        <Field Name="Desc_AssemblyHdr">
-          <DataField>Desc_AssemblyHdr</DataField>
-        </Field>
         <Field Name="Desc2_AssemblyHdr">
           <DataField>Desc2_AssemblyHdr</DataField>
         </Field>
-        <Field Name="SourceNo_AssemblyHdr">
-          <DataField>SourceNo_AssemblyHdr</DataField>
-        </Field>
-        <Field Name="Status_AssemblyHdr">
-          <DataField>Status_AssemblyHdr</DataField>
-        </Field>
-        <Field Name="Qty_AssemblyHdr">
-          <DataField>Qty_AssemblyHdr</DataField>
-        </Field>
-        <Field Name="Qty_AssemblyHdrFormat">
-          <DataField>Qty_AssemblyHdrFormat</DataField>
+        <Field Name="Desc_AssemblyHdr">
+          <DataField>Desc_AssemblyHdr</DataField>
         </Field>
         <Field Name="Filter_AssemblyHdr">
           <DataField>Filter_AssemblyHdr</DataField>
@@ -4444,29 +4426,23 @@ End Function
         <Field Name="ItemNo">
           <DataField>ItemNo</DataField>
         </Field>
-        <Field Name="No_AssemblyLine">
-          <DataField>No_AssemblyLine</DataField>
+        <Field Name="No_AssemblyHdr">
+          <DataField>No_AssemblyHdr</DataField>
         </Field>
-        <Field Name="Desc_AssemblyLine">
-          <DataField>Desc_AssemblyLine</DataField>
+        <Field Name="Qty_AssemblyHdr">
+          <DataField>Qty_AssemblyHdr</DataField>
         </Field>
-        <Field Name="Qtyper_AssemblyLine">
-          <DataField>Qtyper_AssemblyLine</DataField>
+        <Field Name="Qty_AssemblyHdrFormat">
+          <DataField>Qty_AssemblyHdrFormat</DataField>
         </Field>
-        <Field Name="Qtyper_AssemblyLineFormat">
-          <DataField>Qtyper_AssemblyLineFormat</DataField>
+        <Field Name="SourceNo_AssemblyHdr">
+          <DataField>SourceNo_AssemblyHdr</DataField>
         </Field>
-        <Field Name="UOMCode_AssemblyLine">
-          <DataField>UOMCode_AssemblyLine</DataField>
+        <Field Name="Status_AssemblyHdr">
+          <DataField>Status_AssemblyHdr</DataField>
         </Field>
-        <Field Name="RemainingQty_AssemblyLine">
-          <DataField>RemainingQty_AssemblyLine</DataField>
-        </Field>
-        <Field Name="RemainingQty_AssemblyLineFormat">
-          <DataField>RemainingQty_AssemblyLineFormat</DataField>
-        </Field>
-        <Field Name="DueDate_AssemblyLine">
-          <DataField>DueDate_AssemblyLine</DataField>
+        <Field Name="TableCaptionFilter">
+          <DataField>TableCaptionFilter</DataField>
         </Field>
         <Field Name="BinCode_BinContent">
           <DataField>BinCode_BinContent</DataField>
@@ -4474,17 +4450,41 @@ End Function
         <Field Name="Desc2_AssemblyLine">
           <DataField>Desc2_AssemblyLine</DataField>
         </Field>
-        <Field Name="SP_ItemNo">
-          <DataField>SP_ItemNo</DataField>
+        <Field Name="Desc_AssemblyLine">
+          <DataField>Desc_AssemblyLine</DataField>
         </Field>
-        <Field Name="SP_LocationCode">
-          <DataField>SP_LocationCode</DataField>
+        <Field Name="DueDate_AssemblyLine">
+          <DataField>DueDate_AssemblyLine</DataField>
+        </Field>
+        <Field Name="No_AssemblyLine">
+          <DataField>No_AssemblyLine</DataField>
+        </Field>
+        <Field Name="Qtyper_AssemblyLine">
+          <DataField>Qtyper_AssemblyLine</DataField>
+        </Field>
+        <Field Name="Qtyper_AssemblyLineFormat">
+          <DataField>Qtyper_AssemblyLineFormat</DataField>
+        </Field>
+        <Field Name="RemainingQty_AssemblyLine">
+          <DataField>RemainingQty_AssemblyLine</DataField>
+        </Field>
+        <Field Name="RemainingQty_AssemblyLineFormat">
+          <DataField>RemainingQty_AssemblyLineFormat</DataField>
+        </Field>
+        <Field Name="UOMCode_AssemblyLine">
+          <DataField>UOMCode_AssemblyLine</DataField>
         </Field>
         <Field Name="SP_ItemDescr">
           <DataField>SP_ItemDescr</DataField>
         </Field>
         <Field Name="SP_ItemDescr2">
           <DataField>SP_ItemDescr2</DataField>
+        </Field>
+        <Field Name="SP_ItemNo">
+          <DataField>SP_ItemNo</DataField>
+        </Field>
+        <Field Name="SP_LocationCode">
+          <DataField>SP_LocationCode</DataField>
         </Field>
         <Field Name="SP_Quantity">
           <DataField>SP_Quantity</DataField>
@@ -4498,6 +4498,12 @@ End Function
         <Field Name="SP_TotalQtyFormat">
           <DataField>SP_TotalQtyFormat</DataField>
         </Field>
+        <Field Name="PA_Description">
+          <DataField>PA_Description</DataField>
+        </Field>
+        <Field Name="PA_Dimension">
+          <DataField>PA_Dimension</DataField>
+        </Field>
         <Field Name="PA_Position">
           <DataField>PA_Position</DataField>
         </Field>
@@ -4510,17 +4516,11 @@ End Function
         <Field Name="PA_UOM">
           <DataField>PA_UOM</DataField>
         </Field>
-        <Field Name="PA_Dimension">
-          <DataField>PA_Dimension</DataField>
-        </Field>
         <Field Name="PA_Weight">
           <DataField>PA_Weight</DataField>
         </Field>
         <Field Name="PA_WeightFormat">
           <DataField>PA_WeightFormat</DataField>
-        </Field>
-        <Field Name="PA_Description">
-          <DataField>PA_Description</DataField>
         </Field>
       </Fields>
       <Query>

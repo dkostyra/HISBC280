@@ -3544,62 +3544,29 @@ End Function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="Job_No">
-          <DataField>Job_No</DataField>
+        <Field Name="ActAmtAN">
+          <DataField>ActAmtAN</DataField>
         </Field>
-        <Field Name="Job_Description">
-          <DataField>Job_Description</DataField>
+        <Field Name="ActAmtANFormat">
+          <DataField>ActAmtANFormat</DataField>
         </Field>
-        <Field Name="Job_Description_2">
-          <DataField>Job_Description_2</DataField>
+        <Field Name="ActAmtEK">
+          <DataField>ActAmtEK</DataField>
         </Field>
-        <Field Name="Job_FinalInv">
-          <DataField>Job_FinalInv</DataField>
+        <Field Name="ActAmtEKFormat">
+          <DataField>ActAmtEKFormat</DataField>
         </Field>
-        <Field Name="TotalDiff">
-          <DataField>TotalDiff</DataField>
+        <Field Name="DeActAmtAN">
+          <DataField>DeActAmtAN</DataField>
         </Field>
-        <Field Name="TotalDiffFormat">
-          <DataField>TotalDiffFormat</DataField>
+        <Field Name="DeActAmtANFormat">
+          <DataField>DeActAmtANFormat</DataField>
         </Field>
-        <Field Name="GlobalActAmt">
-          <DataField>GlobalActAmt</DataField>
+        <Field Name="DeActAmtEK">
+          <DataField>DeActAmtEK</DataField>
         </Field>
-        <Field Name="GlobalActAmtFormat">
-          <DataField>GlobalActAmtFormat</DataField>
-        </Field>
-        <Field Name="GlobalDeActAmt">
-          <DataField>GlobalDeActAmt</DataField>
-        </Field>
-        <Field Name="GlobalDeActAmtFormat">
-          <DataField>GlobalDeActAmtFormat</DataField>
-        </Field>
-        <Field Name="TotalAmt">
-          <DataField>TotalAmt</DataField>
-        </Field>
-        <Field Name="TotalAmtFormat">
-          <DataField>TotalAmtFormat</DataField>
-        </Field>
-        <Field Name="IntCodeAN">
-          <DataField>IntCodeAN</DataField>
-        </Field>
-        <Field Name="IntCodeEK">
-          <DataField>IntCodeEK</DataField>
-        </Field>
-        <Field Name="JobFilterText">
-          <DataField>JobFilterText</DataField>
-        </Field>
-        <Field Name="PLine_Total">
-          <DataField>PLine_Total</DataField>
-        </Field>
-        <Field Name="PLine_TotalFormat">
-          <DataField>PLine_TotalFormat</DataField>
-        </Field>
-        <Field Name="TotalResAmt">
-          <DataField>TotalResAmt</DataField>
-        </Field>
-        <Field Name="TotalResAmtFormat">
-          <DataField>TotalResAmtFormat</DataField>
+        <Field Name="DeActAmtEKFormat">
+          <DataField>DeActAmtEKFormat</DataField>
         </Field>
         <Field Name="DiffAN">
           <DataField>DiffAN</DataField>
@@ -3613,71 +3580,50 @@ End Function
         <Field Name="DiffEKFormat">
           <DataField>DiffEKFormat</DataField>
         </Field>
-        <Field Name="ActAmtAN">
-          <DataField>ActAmtAN</DataField>
-        </Field>
-        <Field Name="ActAmtANFormat">
-          <DataField>ActAmtANFormat</DataField>
-        </Field>
-        <Field Name="DeActAmtAN">
-          <DataField>DeActAmtAN</DataField>
-        </Field>
-        <Field Name="DeActAmtANFormat">
-          <DataField>DeActAmtANFormat</DataField>
-        </Field>
-        <Field Name="ActAmtEK">
-          <DataField>ActAmtEK</DataField>
-        </Field>
-        <Field Name="ActAmtEKFormat">
-          <DataField>ActAmtEKFormat</DataField>
-        </Field>
-        <Field Name="DeActAmtEK">
-          <DataField>DeActAmtEK</DataField>
-        </Field>
-        <Field Name="DeActAmtEKFormat">
-          <DataField>DeActAmtEKFormat</DataField>
-        </Field>
         <Field Name="GLAN">
           <DataField>GLAN</DataField>
         </Field>
         <Field Name="GLEK">
           <DataField>GLEK</DataField>
         </Field>
-        <Field Name="TotalActAmtAN">
-          <DataField>TotalActAmtAN</DataField>
+        <Field Name="GlobalActAmt">
+          <DataField>GlobalActAmt</DataField>
         </Field>
-        <Field Name="TotalActAmtANFormat">
-          <DataField>TotalActAmtANFormat</DataField>
+        <Field Name="GlobalActAmtFormat">
+          <DataField>GlobalActAmtFormat</DataField>
         </Field>
-        <Field Name="TotalDeactAmtAN">
-          <DataField>TotalDeactAmtAN</DataField>
+        <Field Name="GlobalDeActAmt">
+          <DataField>GlobalDeActAmt</DataField>
         </Field>
-        <Field Name="TotalDeactAmtANFormat">
-          <DataField>TotalDeactAmtANFormat</DataField>
+        <Field Name="GlobalDeActAmtFormat">
+          <DataField>GlobalDeActAmtFormat</DataField>
         </Field>
-        <Field Name="TotalActAmtEK">
-          <DataField>TotalActAmtEK</DataField>
+        <Field Name="IntCodeAN">
+          <DataField>IntCodeAN</DataField>
         </Field>
-        <Field Name="TotalActAmtEKFormat">
-          <DataField>TotalActAmtEKFormat</DataField>
+        <Field Name="IntCodeEK">
+          <DataField>IntCodeEK</DataField>
         </Field>
-        <Field Name="TotalDeactAmtEK">
-          <DataField>TotalDeactAmtEK</DataField>
+        <Field Name="Job_Description">
+          <DataField>Job_Description</DataField>
         </Field>
-        <Field Name="TotalDeactAmtEKFormat">
-          <DataField>TotalDeactAmtEKFormat</DataField>
+        <Field Name="Job_Description_2">
+          <DataField>Job_Description_2</DataField>
         </Field>
-        <Field Name="TotalDiffAN">
-          <DataField>TotalDiffAN</DataField>
+        <Field Name="Job_FinalInv">
+          <DataField>Job_FinalInv</DataField>
         </Field>
-        <Field Name="TotalDiffANFormat">
-          <DataField>TotalDiffANFormat</DataField>
+        <Field Name="Job_No">
+          <DataField>Job_No</DataField>
         </Field>
-        <Field Name="TotalDiffEK">
-          <DataField>TotalDiffEK</DataField>
+        <Field Name="JobFilterText">
+          <DataField>JobFilterText</DataField>
         </Field>
-        <Field Name="TotalDiffEKFormat">
-          <DataField>TotalDiffEKFormat</DataField>
+        <Field Name="PLine_Total">
+          <DataField>PLine_Total</DataField>
+        </Field>
+        <Field Name="PLine_TotalFormat">
+          <DataField>PLine_TotalFormat</DataField>
         </Field>
         <Field Name="SumPLineAmt">
           <DataField>SumPLineAmt</DataField>
@@ -3691,8 +3637,62 @@ End Function
         <Field Name="SumResAmtFormat">
           <DataField>SumResAmtFormat</DataField>
         </Field>
-        <Field Name="PLine_DocNo">
-          <DataField>PLine_DocNo</DataField>
+        <Field Name="TotalActAmtAN">
+          <DataField>TotalActAmtAN</DataField>
+        </Field>
+        <Field Name="TotalActAmtANFormat">
+          <DataField>TotalActAmtANFormat</DataField>
+        </Field>
+        <Field Name="TotalActAmtEK">
+          <DataField>TotalActAmtEK</DataField>
+        </Field>
+        <Field Name="TotalActAmtEKFormat">
+          <DataField>TotalActAmtEKFormat</DataField>
+        </Field>
+        <Field Name="TotalAmt">
+          <DataField>TotalAmt</DataField>
+        </Field>
+        <Field Name="TotalAmtFormat">
+          <DataField>TotalAmtFormat</DataField>
+        </Field>
+        <Field Name="TotalDeactAmtAN">
+          <DataField>TotalDeactAmtAN</DataField>
+        </Field>
+        <Field Name="TotalDeactAmtANFormat">
+          <DataField>TotalDeactAmtANFormat</DataField>
+        </Field>
+        <Field Name="TotalDeactAmtEK">
+          <DataField>TotalDeactAmtEK</DataField>
+        </Field>
+        <Field Name="TotalDeactAmtEKFormat">
+          <DataField>TotalDeactAmtEKFormat</DataField>
+        </Field>
+        <Field Name="TotalDiff">
+          <DataField>TotalDiff</DataField>
+        </Field>
+        <Field Name="TotalDiffFormat">
+          <DataField>TotalDiffFormat</DataField>
+        </Field>
+        <Field Name="TotalDiffAN">
+          <DataField>TotalDiffAN</DataField>
+        </Field>
+        <Field Name="TotalDiffANFormat">
+          <DataField>TotalDiffANFormat</DataField>
+        </Field>
+        <Field Name="TotalDiffEK">
+          <DataField>TotalDiffEK</DataField>
+        </Field>
+        <Field Name="TotalDiffEKFormat">
+          <DataField>TotalDiffEKFormat</DataField>
+        </Field>
+        <Field Name="TotalResAmt">
+          <DataField>TotalResAmt</DataField>
+        </Field>
+        <Field Name="TotalResAmtFormat">
+          <DataField>TotalResAmtFormat</DataField>
+        </Field>
+        <Field Name="PHeader_DcoDate">
+          <DataField>PHeader_DcoDate</DataField>
         </Field>
         <Field Name="PLine_Amount">
           <DataField>PLine_Amount</DataField>
@@ -3703,17 +3703,29 @@ End Function
         <Field Name="PLine_Descr">
           <DataField>PLine_Descr</DataField>
         </Field>
-        <Field Name="PHeader_DcoDate">
-          <DataField>PHeader_DcoDate</DataField>
+        <Field Name="PLine_DocNo">
+          <DataField>PLine_DocNo</DataField>
         </Field>
         <Field Name="PLine_JobNo">
           <DataField>PLine_JobNo</DataField>
         </Field>
-        <Field Name="JobEntry_JobNo">
-          <DataField>JobEntry_JobNo</DataField>
+        <Field Name="JobEntry_Amount">
+          <DataField>JobEntry_Amount</DataField>
+        </Field>
+        <Field Name="JobEntry_AmountFormat">
+          <DataField>JobEntry_AmountFormat</DataField>
+        </Field>
+        <Field Name="JobEntry_Description">
+          <DataField>JobEntry_Description</DataField>
         </Field>
         <Field Name="JobEntry_EntryNo">
           <DataField>JobEntry_EntryNo</DataField>
+        </Field>
+        <Field Name="JobEntry_JobNo">
+          <DataField>JobEntry_JobNo</DataField>
+        </Field>
+        <Field Name="JobEntry_No">
+          <DataField>JobEntry_No</DataField>
         </Field>
         <Field Name="JobEntry_PostingDate">
           <DataField>JobEntry_PostingDate</DataField>
@@ -3723,18 +3735,6 @@ End Function
         </Field>
         <Field Name="JobEntry_Type">
           <DataField>JobEntry_Type</DataField>
-        </Field>
-        <Field Name="JobEntry_No">
-          <DataField>JobEntry_No</DataField>
-        </Field>
-        <Field Name="JobEntry_Description">
-          <DataField>JobEntry_Description</DataField>
-        </Field>
-        <Field Name="JobEntry_Amount">
-          <DataField>JobEntry_Amount</DataField>
-        </Field>
-        <Field Name="JobEntry_AmountFormat">
-          <DataField>JobEntry_AmountFormat</DataField>
         </Field>
       </Fields>
       <Query>
