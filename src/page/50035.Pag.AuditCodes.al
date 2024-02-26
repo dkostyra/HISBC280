@@ -12,6 +12,7 @@ page 50035 "HISAudit Codes"
     Caption = 'Audit Codes';
     PageType = List;
     SourceTable = "HISAudit Code";
+    UsageCategory = Administration;
 
     layout
     {

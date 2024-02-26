@@ -33,7 +33,8 @@ page 50047 "HISaWF - Time of Absence Edit"
                 {
                     Editable = false;
                 }
-                field("Replacement by"; Rec."HISReplacement by") { }
+                // ToDo : awf New Fields
+                //field("Replacement by"; Rec."HISReplacement by") { }
             }
         }
     }

@@ -2533,53 +2533,41 @@ End Function
         <Field Name="Eq_ID">
           <DataField>Eq_ID</DataField>
         </Field>
-        <Field Name="Eq_Type">
-          <DataField>Eq_Type</DataField>
-        </Field>
         <Field Name="Eq_No">
           <DataField>Eq_No</DataField>
+        </Field>
+        <Field Name="Eq_Type">
+          <DataField>Eq_Type</DataField>
         </Field>
         <Field Name="OutputNo">
           <DataField>OutputNo</DataField>
         </Field>
-        <Field Name="PageLoop_Number">
-          <DataField>PageLoop_Number</DataField>
+        <Field Name="ContinuedCaption">
+          <DataField>ContinuedCaption</DataField>
         </Field>
-        <Field Name="Eq_Description">
-          <DataField>Eq_Description</DataField>
-        </Field>
-        <Field Name="Eq_Manufacturer">
-          <DataField>Eq_Manufacturer</DataField>
-        </Field>
-        <Field Name="Eq_SerialNo">
-          <DataField>Eq_SerialNo</DataField>
-        </Field>
-        <Field Name="Eq_Model">
-          <DataField>Eq_Model</DataField>
-        </Field>
-        <Field Name="Eq_SerNo_Manufacturer">
-          <DataField>Eq_SerNo_Manufacturer</DataField>
-        </Field>
-        <Field Name="Eq_Responsible_No">
-          <DataField>Eq_Responsible_No</DataField>
-        </Field>
-        <Field Name="Eq_Responsible_Name">
-          <DataField>Eq_Responsible_Name</DataField>
-        </Field>
-        <Field Name="Eq_Responsible_from">
-          <DataField>Eq_Responsible_from</DataField>
-        </Field>
-        <Field Name="Eq_Responsible_to">
-          <DataField>Eq_Responsible_to</DataField>
+        <Field Name="Eq_Acq_Date">
+          <DataField>Eq_Acq_Date</DataField>
         </Field>
         <Field Name="Eq_Acquisition_Date">
           <DataField>Eq_Acquisition_Date</DataField>
         </Field>
-        <Field Name="Eq_Test_mandatory">
-          <DataField>Eq_Test_mandatory</DataField>
+        <Field Name="Eq_Description">
+          <DataField>Eq_Description</DataField>
         </Field>
         <Field Name="Eq_Detail_Descr">
           <DataField>Eq_Detail_Descr</DataField>
+        </Field>
+        <Field Name="Eq_Guarantee_Date">
+          <DataField>Eq_Guarantee_Date</DataField>
+        </Field>
+        <Field Name="Eq_Manufacturer">
+          <DataField>Eq_Manufacturer</DataField>
+        </Field>
+        <Field Name="Eq_Model">
+          <DataField>Eq_Model</DataField>
+        </Field>
+        <Field Name="Eq_Picture">
+          <DataField>Eq_Picture</DataField>
         </Field>
         <Field Name="Eq_Purch_Price">
           <DataField>Eq_Purch_Price</DataField>
@@ -2587,14 +2575,29 @@ End Function
         <Field Name="Eq_Purch_PriceFormat">
           <DataField>Eq_Purch_PriceFormat</DataField>
         </Field>
-        <Field Name="Eq_Guarantee_Date">
-          <DataField>Eq_Guarantee_Date</DataField>
+        <Field Name="Eq_Responsible_from">
+          <DataField>Eq_Responsible_from</DataField>
+        </Field>
+        <Field Name="Eq_Responsible_Name">
+          <DataField>Eq_Responsible_Name</DataField>
+        </Field>
+        <Field Name="Eq_Responsible_No">
+          <DataField>Eq_Responsible_No</DataField>
+        </Field>
+        <Field Name="Eq_Responsible_to">
+          <DataField>Eq_Responsible_to</DataField>
+        </Field>
+        <Field Name="Eq_SerialNo">
+          <DataField>Eq_SerialNo</DataField>
+        </Field>
+        <Field Name="Eq_SerNo_Manufacturer">
+          <DataField>Eq_SerNo_Manufacturer</DataField>
+        </Field>
+        <Field Name="Eq_Test_mandatory">
+          <DataField>Eq_Test_mandatory</DataField>
         </Field>
         <Field Name="Eq_VendorName">
           <DataField>Eq_VendorName</DataField>
-        </Field>
-        <Field Name="Eq_Acq_Date">
-          <DataField>Eq_Acq_Date</DataField>
         </Field>
         <Field Name="FooterText_Left1">
           <DataField>FooterText_Left1</DataField>
@@ -2638,11 +2641,11 @@ End Function
         <Field Name="FooterText_Right7">
           <DataField>FooterText_Right7</DataField>
         </Field>
-        <Field Name="Eq_Picture">
-          <DataField>Eq_Picture</DataField>
+        <Field Name="PageLoop_Number">
+          <DataField>PageLoop_Number</DataField>
         </Field>
-        <Field Name="ContinuedCaption">
-          <DataField>ContinuedCaption</DataField>
+        <Field Name="ShowKFZ">
+          <DataField>ShowKFZ</DataField>
         </Field>
         <Field Name="ShowSpareParts">
           <DataField>ShowSpareParts</DataField>
@@ -2650,17 +2653,14 @@ End Function
         <Field Name="ShowTests">
           <DataField>ShowTests</DataField>
         </Field>
-        <Field Name="ShowKFZ">
-          <DataField>ShowKFZ</DataField>
-        </Field>
         <Field Name="Res_GlobalDim1Cdoe">
           <DataField>Res_GlobalDim1Cdoe</DataField>
         </Field>
-        <Field Name="Sp_Eq_ID">
-          <DataField>Sp_Eq_ID</DataField>
-        </Field>
         <Field Name="Sp_Description">
           <DataField>Sp_Description</DataField>
+        </Field>
+        <Field Name="Sp_Eq_ID">
+          <DataField>Sp_Eq_ID</DataField>
         </Field>
         <Field Name="Sp_Quantity">
           <DataField>Sp_Quantity</DataField>
@@ -2671,14 +2671,14 @@ End Function
         <Field Name="Check_Date">
           <DataField>Check_Date</DataField>
         </Field>
-        <Field Name="Check_Type">
-          <DataField>Check_Type</DataField>
-        </Field>
         <Field Name="Check_Description">
           <DataField>Check_Description</DataField>
         </Field>
         <Field Name="Check_Internal">
           <DataField>Check_Internal</DataField>
+        </Field>
+        <Field Name="Check_Type">
+          <DataField>Check_Type</DataField>
         </Field>
         <Field Name="LogoPicture">
           <DataField>LogoPicture</DataField>

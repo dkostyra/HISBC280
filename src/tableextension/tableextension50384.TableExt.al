@@ -1,3 +1,5 @@
+/*
+// ToDo : awf New Fields
 tableextension 50384 HIStableextension50384 extends "aWF - Decision Option Value"
 {
     // #1..17
@@ -18,3 +20,4 @@ tableextension 50384 HIStableextension50384 extends "aWF - Decision Option Value
         }
     }
 }
+*/

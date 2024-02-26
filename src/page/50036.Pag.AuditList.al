@@ -14,6 +14,7 @@ page 50036 "HISAudit List"
     Editable = false;
     PageType = List;
     SourceTable = "HISAudit Header";
+    UsageCategory = Lists;
 
     layout
     {

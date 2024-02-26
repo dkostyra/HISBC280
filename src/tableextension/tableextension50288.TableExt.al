@@ -366,13 +366,13 @@ tableextension 50288 HIStableextension50288 extends "CRK Splitting"
     begin
     end;
 
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterGetDimInformation(var CRKSplitting: Record "CRK Splitting"; var FieldNo: Integer; var DimTableNo: array[12] of Integer; var DimCode: array[12] of Code[20])
-    begin
-    end;
+    // [IntegrationEvent(false, false)]
+    // local procedure OnAfterGetDimInformation(var CRKSplitting: Record "CRK Splitting"; var FieldNo: Integer; var DimTableNo: array[12] of Integer; var DimCode: array[12] of Code[20])
+    // begin
+    // end;
 
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterFoundDim(var CRKSplitting: Record "CRK Splitting"; var FieldNo: Integer; var DimTableNo: array[12] of Integer; var DimCode: array[12] of Code[20])
-    begin
-    end;
+    // [IntegrationEvent(false, false)]
+    // local procedure OnAfterFoundDim(var CRKSplitting: Record "CRK Splitting"; var FieldNo: Integer; var DimTableNo: array[12] of Integer; var DimCode: array[12] of Code[20])
+    // begin
+    // end;
 }

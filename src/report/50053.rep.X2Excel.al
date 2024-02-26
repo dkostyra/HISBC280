@@ -191,7 +191,8 @@ report 50053 X2Excel
                             if CurrFieldRefText1 <> CurrFieldRefTextOld then
                                 if ExMapHeader."New Tab per Record" then begin
                                     AddTotals();
-                                    ExcelBuf.AddNewSheet(CurrFieldRefText1);
+                                    //ExcelBuf.AddNewSheet(CurrFieldRefText1);
+
                                     CurrFieldRefText1 := CurrFieldRefTextOld;
                                     ExcelBuf.DeleteAll();
                                     Row := 6;
@@ -234,49 +235,62 @@ report 50053 X2Excel
             begin
                 RecIDCol := GetRecIDCol();
                 if bImport then begin
+
                     // SelectedFileName := OpenFile('Excel Import', '', 2, '*.*', 0);
                     // if SelectedFileName = '' then
                     //     CurrReport.Quit;
                     Clear(ExcelBuf);
                     ExcelBuf.DeleteAll();
-                    if ExMapHeader."Import Sheet Name" <> '' then begin
-                        ;
-                        MyFileName := UploadFileIntoExcelBuffer(SelectedFileName, ExMapHeader."Import Sheet Name");
-                        if MyFileName = '' then
-                            CurrReport.Quit();
-                    end else begin
-                        ;
-                        //MyFileName := FileMgt.UploadFileSilentToServerPath(SelectedFileName, '');
-                        //(GetSheetsNames(MyFileName);
-                        GetSheetNamesFromExcelBuffer(ExcelBuf, lInS, TempNameValueBuffer);
-                        MoreSheets := TempNameValueBuffer.Count > 1;
-                        if MoreSheets then
-                            if TempNameValueBuffer.FindSet() then
-                                repeat
-                                    StartImport := Confirm('Import Sheet %1?', true, TempNameValueBuffer.Value);
-                                    if StartImport then begin
-                                        Clear(ExcelBuf);
-                                        ExcelBuf.DeleteAll();
-                                        MyFileName := UploadFileIntoExcelBuffer(SelectedFileName, TempNameValueBuffer.Value);
-                                        if MyFileName = '' then
-                                            CurrReport.Quit();
+                    ImportExcelFile();
+                    // if ExMapHeader."Import Sheet Name" <> '' then begin
+                    //     ;
+                    //     MyFileName := UploadFileIntoExcelBuffer(SelectedFileName, ExMapHeader."Import Sheet Name");
+                    //     if MyFileName = '' then
+                    //         CurrReport.Quit();
+                    // end else begin
+                    //     ;
+                    //     //MyFileName := FileMgt.UploadFileSilentToServerPath(SelectedFileName, '');
+                    //     //(GetSheetsNames(MyFileName);
+                    //     GetSheetNamesFromExcelBuffer(ExcelBuf, lInS, TempNameValueBuffer);
+                    //     MoreSheets := TempNameValueBuffer.Count > 1;
+                    //     if MoreSheets then
+                    //         if TempNameValueBuffer.FindSet() then
+                    //             repeat
+                    //                 StartImport := Confirm('Import Sheet %1?', true, TempNameValueBuffer.Value);
+                    //                 if StartImport then begin
+                    //                     Clear(ExcelBuf);
+                    //                     ExcelBuf.DeleteAll();
+                    //                     MyFileName := UploadFileIntoExcelBuffer(SelectedFileName, TempNameValueBuffer.Value);
+                    //                     if MyFileName = '' then
+                    //                         CurrReport.Quit();
 
-                                        if not ExMapHeader."Import Only" then begin
-                                            if not ExMapHeader."No Header Info" then begin
-                                                ExcelBuf.Get(1, 2);
-                                                Evaluate(ImportReportNo, ExcelBuf."Cell Value as Text");
-                                                if ImportReportNo <> ReportNo then
-                                                    Error(TextErr03, ImportReportNo, ReportNo);
-                                            end;
-                                            ImportFields();
-                                        end else
-                                            ImportOnlyFields();
-                                        ExcelBuf.CloseBook();
-                                    end;
-                                until TempNameValueBuffer.Next() = 0;
-                        // if not FileMgt.DeleteServerFile(MyFileName) then
-                        //     Message('Server File %1 could not be deleted', MyFileName);
-                    end;
+                    //                     if not ExMapHeader."Import Only" then begin
+                    //                         if not ExMapHeader."No Header Info" then begin
+                    //                             ExcelBuf.Get(1, 2);
+                    //                             Evaluate(ImportReportNo, ExcelBuf."Cell Value as Text");
+                    //                             if ImportReportNo <> ReportNo then
+                    //                                 Error(TextErr03, ImportReportNo, ReportNo);
+                    //                         end;
+                    //                         ImportFields();
+                    //                     end else
+                    //                         ImportOnlyFields();
+                    //                     ExcelBuf.CloseBook();
+                    //                 end;
+                    //             until TempNameValueBuffer.Next() = 0;
+                    //     // if not FileMgt.DeleteServerFile(MyFileName) then
+                    //     //     Message('Server File %1 could not be deleted', MyFileName);
+                    // end;
+                    if not ExMapHeader."Import Only" then begin
+                        if not ExMapHeader."No Header Info" then begin
+                            ExcelBuf.Get(1, 2);
+                            Evaluate(ImportReportNo, ExcelBuf."Cell Value as Text");
+                            if ImportReportNo <> ReportNo then
+                                Error(TextErr03, ImportReportNo, ReportNo);
+                        end;
+                        ImportFields();
+                    end else
+                        ImportOnlyFields();
+                    ExcelBuf.CloseBook();
                 end else begin
                     if ExMapHeader."No Header Info" then
                         Row := 1
@@ -360,12 +374,14 @@ report 50053 X2Excel
     trigger OnPostReport()
     begin
         if not bImport then begin
+            CreateAndFillExcelBuffer(ExcelBuf, ExMapHeader.Description);
+            DownloadAndOpenExcel(ExcelBuf);
             //
-            ExcelBuf.CloseBook();
+            //ExcelBuf.CloseBook();
 
-            ExcelBuf.OpenExcel();
+            //ExcelBuf.OpenExcel();
             //ExcelBuf.HideColumn(GetxColID(RecIDCol));
-            HideColumns();
+            //HideColumns();
             //ExcelBuf.ProtectColumn('A');
             //ExcelBuf.
             /*
@@ -453,6 +469,38 @@ report 50053 X2Excel
             exit(pFileName);
         end else
             exit('');
+    end;
+
+    local procedure ImportExcelFile()
+    var
+        TempExcelBuffer: Record "Excel Buffer" temporary;
+
+        FileManagement: Codeunit "File Management";
+        TempBlob: Codeunit "Temp Blob";
+
+        SheetName, ErrorMessage : Text;
+        FileInStream: InStream;
+        ImportFileLbl: Label 'Import file';
+    begin
+        // Select file and import the file to tempBlob
+        FileManagement.BLOBImportWithFilter(TempBlob, ImportFileLbl, '', FileManagement.GetToFilterText('', '.xlsx'), 'xlsx');
+
+        // Select sheet from the excel file
+        TempBlob.CreateInStream(FileInStream);
+        SheetName := TempExcelBuffer.SelectSheetsNameStream(FileInStream);
+
+        // Open selected sheet
+        TempBlob.CreateInStream(FileInStream);
+        SheetName := ExMapHeader."Import Sheet Name";
+        ErrorMessage := ExcelBuf.OpenBookStream(FileInStream, SheetName);
+        if ErrorMessage <> '' then
+            Error(ErrorMessage);
+
+        ExcelBuf.ReadSheet();
+        //  if Rec.FindSet() then
+        //      repeat
+        //          Message('%1, %2: %3', TempExcelBuffer."Row No.", TempExcelBuffer."Column No.", TempExcelBuffer."Cell Value as Text");
+        //      until TempExcelBuffer.Next() < 1;
     end;
 
     local procedure GetSheetNamesFromExcelBuffer(var pExcelBuf: Record "Excel Buffer"; var pInS: InStream; var pValueBuffer: Record "Name/Value Buffer")
@@ -2559,5 +2607,19 @@ report 50053 X2Excel
         end;
         pFormula := CopyStr(pFormula, 2, StrLen(pFormula) - 1);
         pColID := CopyStr(pFormula, 1, StrPos(pFormula, '$') - 1);
+    end;
+
+    local procedure CreateAndFillExcelBuffer(var TempExcelBuf: Record "Excel Buffer" temporary; SheetNameTxt: Text)
+    begin
+        TempExcelBuf.CreateNewBook(SheetNameTxt);
+        //FillExcelBuffer(TempExcelBuf);
+        TempExcelBuf.WriteSheet(ExMapHeader.Description, CompanyName(), UserId());
+        TempExcelBuf.CloseBook();
+    end;
+
+    local procedure DownloadAndOpenExcel(var TempExcelBuf: Record "Excel Buffer" temporary)
+    begin
+        TempExcelBuf.SetFriendlyFilename(ExMapHeader.Description);
+        TempExcelBuf.OpenExcel();
     end;
 }

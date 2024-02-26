@@ -1,4 +1,6 @@
 #pragma implicitwith disable
+/*
+// ToDo : awf New Fields
 pageextension 50623 HISpageextension50623 extends "aWF - Dec. Option Set Subform"
 {
     // #1..13
@@ -21,5 +23,5 @@ pageextension 50623 HISpageextension50623 extends "aWF - Dec. Option Set Subform
         }
     }
 }
-
+*/
 #pragma implicitwith restore

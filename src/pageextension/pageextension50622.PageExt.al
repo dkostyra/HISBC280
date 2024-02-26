@@ -1,4 +1,5 @@
 #pragma implicitwith disable
+/*
 pageextension 50622 HISpageextension50622 extends "aWF - Time of Absence"
 {
     // ---------------------------------------------------------------
@@ -11,6 +12,8 @@ pageextension 50622 HISpageextension50622 extends "aWF - Time of Absence"
     {
         addafter("Changed At")
         {
+            // ToDo : awf New Fields
+
             field("HISReplacement by"; Rec."HISReplacement by")
             {
                 ApplicationArea = All;
@@ -26,3 +29,4 @@ pageextension 50622 HISpageextension50622 extends "aWF - Time of Absence"
 }
 
 #pragma implicitwith restore
+*/

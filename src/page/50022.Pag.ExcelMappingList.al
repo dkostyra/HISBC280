@@ -17,6 +17,7 @@ page 50022 "HISExcel Mapping List"
     SourceTableView = sorting("Nr.")
                       order(ascending)
                       where(Status = const(Released));
+    UsageCategory = Lists;
     layout
     {
         area(Content)

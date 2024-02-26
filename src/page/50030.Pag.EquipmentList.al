@@ -13,6 +13,7 @@ page 50030 "HISEquipment List"
     PageType = List;
     SourceTable = HISEquipment;
     SourceTableView = sorting("Equipment No.");
+    UsageCategory = Lists;
 
     layout
     {

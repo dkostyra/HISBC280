@@ -7,6 +7,7 @@ page 50063 "HISGuarantee Statement List"
     Editable = false;
     PageType = List;
     SourceTable = "HISGuarantee Statement";
+    UsageCategory = Lists;
 
     layout
     {

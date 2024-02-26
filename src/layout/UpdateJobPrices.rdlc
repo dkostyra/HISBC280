@@ -1388,32 +1388,14 @@
       </DefaultValue>
       <Prompt>PriceChangedCaptionLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="JobNo_JobCaption">
+    <ReportParameter Name="DirectUnitCost_JLECaption">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>JobNo_JobCaption</Value>
+          <Value>DirectUnitCost_JLECaption</Value>
         </Values>
       </DefaultValue>
-      <Prompt>JobNo_JobCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="EntryNo_JLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>EntryNo_JLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>EntryNo_JLECaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PostingDate_JLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PostingDate_JLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PostingDate_JLECaption</Prompt>
+      <Prompt>DirectUnitCost_JLECaption</Prompt>
     </ReportParameter>
     <ReportParameter Name="DocNo_JLECaption">
       <DataType>String</DataType>
@@ -1424,14 +1406,23 @@
       </DefaultValue>
       <Prompt>DocNo_JLECaption</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Type_JLECaption">
+    <ReportParameter Name="EntryNo_JLECaption">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Type_JLECaption</Value>
+          <Value>EntryNo_JLECaption</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Type_JLECaption</Prompt>
+      <Prompt>EntryNo_JLECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="JobNo_JobCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>JobNo_JobCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>JobNo_JobCaption</Prompt>
     </ReportParameter>
     <ReportParameter Name="No_JLECaption">
       <DataType>String</DataType>
@@ -1442,23 +1433,32 @@
       </DefaultValue>
       <Prompt>No_JLECaption</Prompt>
     </ReportParameter>
-    <ReportParameter Name="WorkPackage_JLECaption">
+    <ReportParameter Name="PostingDate_JLECaption">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>WorkPackage_JLECaption</Value>
+          <Value>PostingDate_JLECaption</Value>
         </Values>
       </DefaultValue>
-      <Prompt>WorkPackage_JLECaption</Prompt>
+      <Prompt>PostingDate_JLECaption</Prompt>
     </ReportParameter>
-    <ReportParameter Name="DirectUnitCost_JLECaption">
+    <ReportParameter Name="TotalCost_JLECaption">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>DirectUnitCost_JLECaption</Value>
+          <Value>TotalCost_JLECaption</Value>
         </Values>
       </DefaultValue>
-      <Prompt>DirectUnitCost_JLECaption</Prompt>
+      <Prompt>TotalCost_JLECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Type_JLECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Type_JLECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Type_JLECaption</Prompt>
     </ReportParameter>
     <ReportParameter Name="UnitCost_JLECaption">
       <DataType>String</DataType>
@@ -1469,14 +1469,14 @@
       </DefaultValue>
       <Prompt>UnitCost_JLECaption</Prompt>
     </ReportParameter>
-    <ReportParameter Name="TotalCost_JLECaption">
+    <ReportParameter Name="WorkPackage_JLECaption">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>TotalCost_JLECaption</Value>
+          <Value>WorkPackage_JLECaption</Value>
         </Values>
       </DefaultValue>
-      <Prompt>TotalCost_JLECaption</Prompt>
+      <Prompt>WorkPackage_JLECaption</Prompt>
     </ReportParameter>
   </ReportParameters>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
@@ -1521,44 +1521,20 @@ End Function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="JobNo_Job">
-          <DataField>JobNo_Job</DataField>
-        </Field>
-        <Field Name="EntryNo_JLE">
-          <DataField>EntryNo_JLE</DataField>
-        </Field>
-        <Field Name="PostingDate_JLE">
-          <DataField>PostingDate_JLE</DataField>
-        </Field>
-        <Field Name="DocNo_JLE">
-          <DataField>DocNo_JLE</DataField>
-        </Field>
-        <Field Name="Type_JLE">
-          <DataField>Type_JLE</DataField>
-        </Field>
-        <Field Name="No_JLE">
-          <DataField>No_JLE</DataField>
-        </Field>
-        <Field Name="WorkPackage_JLE">
-          <DataField>WorkPackage_JLE</DataField>
-        </Field>
         <Field Name="DirectUnitCost_JLE">
           <DataField>DirectUnitCost_JLE</DataField>
         </Field>
         <Field Name="DirectUnitCost_JLEFormat">
           <DataField>DirectUnitCost_JLEFormat</DataField>
         </Field>
-        <Field Name="UnitCost_JLE">
-          <DataField>UnitCost_JLE</DataField>
+        <Field Name="DocNo_JLE">
+          <DataField>DocNo_JLE</DataField>
         </Field>
-        <Field Name="UnitCost_JLEFormat">
-          <DataField>UnitCost_JLEFormat</DataField>
+        <Field Name="EntryNo_JLE">
+          <DataField>EntryNo_JLE</DataField>
         </Field>
-        <Field Name="TotalCost_JLE">
-          <DataField>TotalCost_JLE</DataField>
-        </Field>
-        <Field Name="TotalCost_JLEFormat">
-          <DataField>TotalCost_JLEFormat</DataField>
+        <Field Name="JobNo_Job">
+          <DataField>JobNo_Job</DataField>
         </Field>
         <Field Name="NewDirectUnitCost_JLE">
           <DataField>NewDirectUnitCost_JLE</DataField>
@@ -1566,23 +1542,47 @@ End Function
         <Field Name="NewDirectUnitCost_JLEFormat">
           <DataField>NewDirectUnitCost_JLEFormat</DataField>
         </Field>
-        <Field Name="NewUnitCost_JLE">
-          <DataField>NewUnitCost_JLE</DataField>
-        </Field>
-        <Field Name="NewUnitCost_JLEFormat">
-          <DataField>NewUnitCost_JLEFormat</DataField>
-        </Field>
         <Field Name="NewTotalCost_JLE">
           <DataField>NewTotalCost_JLE</DataField>
         </Field>
         <Field Name="NewTotalCost_JLEFormat">
           <DataField>NewTotalCost_JLEFormat</DataField>
         </Field>
-        <Field Name="StatusTxt_JLE">
-          <DataField>StatusTxt_JLE</DataField>
+        <Field Name="NewUnitCost_JLE">
+          <DataField>NewUnitCost_JLE</DataField>
+        </Field>
+        <Field Name="NewUnitCost_JLEFormat">
+          <DataField>NewUnitCost_JLEFormat</DataField>
+        </Field>
+        <Field Name="No_JLE">
+          <DataField>No_JLE</DataField>
+        </Field>
+        <Field Name="PostingDate_JLE">
+          <DataField>PostingDate_JLE</DataField>
         </Field>
         <Field Name="PriceChanged_JLE">
           <DataField>PriceChanged_JLE</DataField>
+        </Field>
+        <Field Name="StatusTxt_JLE">
+          <DataField>StatusTxt_JLE</DataField>
+        </Field>
+        <Field Name="TotalCost_JLE">
+          <DataField>TotalCost_JLE</DataField>
+        </Field>
+        <Field Name="TotalCost_JLEFormat">
+          <DataField>TotalCost_JLEFormat</DataField>
+        </Field>
+        <Field Name="Type_JLE">
+          <DataField>Type_JLE</DataField>
+        </Field>
+        <Field Name="UnitCost_JLE">
+          <DataField>UnitCost_JLE</DataField>
+        </Field>
+        <Field Name="UnitCost_JLEFormat">
+          <DataField>UnitCost_JLEFormat</DataField>
+        </Field>
+        <Field Name="WorkPackage_JLE">
+          <DataField>WorkPackage_JLE</DataField>
         </Field>
         <Field Name="CompanyName">
           <DataField>CompanyName</DataField>
