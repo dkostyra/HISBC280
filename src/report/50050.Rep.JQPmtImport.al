@@ -1,6 +1,6 @@
 report 50050 "HISJQ Pmt. Import"
 {
-    Caption = 'HISJQ Pmt. Import';
+    Caption = 'JQ Pmt. Import';
     // ToDo : Check if Object still needed    ApplicationArea = All;
 
     /*

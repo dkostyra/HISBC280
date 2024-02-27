@@ -1,4 +1,4 @@
-tableextension 50280 HIStableextension50280 extends "CRK Part Account Line"
+tableextension 50280 "HISCRK Part Account Line" extends "CRK Part Account Line"
 {
     fields
     {

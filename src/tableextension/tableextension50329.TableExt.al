@@ -1,4 +1,4 @@
-tableextension 50329 HIStableextension50329 extends AbsentTimeApplicationTVX
+tableextension 50329 "HISAbsentTimeApplicationTVX" extends AbsentTimeApplicationTVX
 {
     // DS01 30.10.2020 Neue Felder für Agiles Workflow
     fields

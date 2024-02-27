@@ -515,5 +515,5 @@ page 50045 "HISKDC Multiline Wizard"
     end;
     */
     ApplicationArea = All;
-    Caption = 'HISKDC Multiline Wizard';
+    Caption = 'KDC Multiline Wizard';
 }

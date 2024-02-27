@@ -1,4 +1,4 @@
-tableextension 50030 HIStableextension50030 extends "Purch. Rcpt. Line"
+tableextension 50030 "HISPurch.Rcpt.Line" extends "Purch. Rcpt. Line"
 {
     // #1..155
     //
@@ -23,13 +23,6 @@ tableextension 50030 HIStableextension50030 extends "Purch. Rcpt. Line"
 
             Description = 'HIS: Length increased';
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Purch. Rcpt. Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

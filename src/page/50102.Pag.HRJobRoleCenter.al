@@ -248,7 +248,7 @@ page 50102 "HISHR Job Role Center"
                 }
                 separator(History)
                 {
-                    Caption = 'History';
+                    Caption = 'tory';
                 }
                 action("Arch. Sales Quotes")
                 {

@@ -1,4 +1,4 @@
-tableextension 50026 HIStableextension50026 extends "Sales Invoice Line"
+tableextension 50026 "HISSales Invoice Line" extends "Sales Invoice Line"
 {
     // #1..142
     //
@@ -24,13 +24,6 @@ tableextension 50026 HIStableextension50026 extends "Sales Invoice Line"
             Description = 'HIS126.DAKO';
             TableRelation = "HISCustomer Reference"."Customer Reference No.";
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Sales Invoice Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

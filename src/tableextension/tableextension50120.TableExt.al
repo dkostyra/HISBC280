@@ -1,4 +1,4 @@
-tableextension 50120 HIStableextension50120 extends "Phys. Inventory Order Header"
+tableextension 50120 "HISPhys.Inventory Order Header" extends "Phys. Inventory Order Header"
 {
     // #1..13
     //

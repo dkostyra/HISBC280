@@ -1,4 +1,4 @@
-tableextension 50011 HIStableextension50011 extends "Sales Header"
+tableextension 50011 "HISSales Header" extends "Sales Header"
 {
     // #1..257
     //
@@ -62,13 +62,6 @@ tableextension 50011 HIStableextension50011 extends "Sales Header"
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = "HISCompany Location".Code;
-        }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Sales Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
-            Caption = 'Job No. Filter';
-            Editable = false;
-            FieldClass = FlowField;
         }
         field(95000; "HISUnpDocument to archive ECM"; Boolean)
         {

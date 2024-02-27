@@ -1,4 +1,4 @@
-tableextension 50166 HIStableextension50166 extends "KVSPSAFC Hist. Data"
+tableextension 50166 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
 {
     // #1..17
     //
@@ -97,14 +97,7 @@ tableextension 50166 HIStableextension50166 extends "KVSPSAFC Hist. Data"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("KVSPSAFC Hist. Data"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
     // keys
     // {

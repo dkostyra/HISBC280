@@ -1,7 +1,7 @@
 report 50083 "HISUpdate Equipment Relations"
 {
     ApplicationArea = All;
-    Caption = 'HISUpdate Equipment Relations';
+    Caption = 'Update Equipment Relations';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/UpdateEquipmentRelations.rdlc';
     dataset

@@ -1,4 +1,4 @@
-tableextension 50123 HIStableextension50123 extends "Posted Phys. Invt. Rec. Header"
+tableextension 50123 "HISPostedPhysInvtRecHeader" extends "Posted Phys. Invt. Rec. Header"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH

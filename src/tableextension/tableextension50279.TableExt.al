@@ -1,6 +1,6 @@
 /*
 // Check if still necessary
-tableextension 50279 HIStableextension50279 extends "CRK Part Account"
+tableextension 50279 "HISCRK Part Account" extends "CRK Part Account"
 {
     // #1..27
     // ECMModule

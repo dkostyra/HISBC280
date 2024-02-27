@@ -1,6 +1,6 @@
 xmlport 50012 "HISEPLAN BOM"
 {
-    Caption = 'HISEPLAN BOM';
+    Caption = 'EPLAN BOM';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------

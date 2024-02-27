@@ -2,7 +2,7 @@
 page 50015 "HISSAP Interface Protocol"
 {
     ApplicationArea = All;
-    Caption = 'HISSAP Interface Protocol';
+    Caption = 'SAP Interface Protocol';
     Editable = false;
     PageType = List;
     SourceTable = "HISSAP Interface Protocol";

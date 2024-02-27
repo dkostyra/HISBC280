@@ -1,4 +1,4 @@
-tableextension 50013 HIStableextension50013 extends "Purchase Header"
+tableextension 50013 "HISPurchase Header" extends "Purchase Header"
 {
     // #1..212
     //
@@ -544,13 +544,7 @@ tableextension 50013 HIStableextension50013 extends "Purchase Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Purchase Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
-            Caption = 'Job No. Filter';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
         field(95000; "HISUnpDocument to archive ECM"; Boolean)
         {
             Caption = 'Unp. Document to archive in ECM';

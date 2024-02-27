@@ -1,4 +1,4 @@
-tableextension 50122 HIStableextension50122 extends "Post. Phys. Invt. Order Header"
+tableextension 50122 "HISPost.Phys.Invt.Order Header" extends "Post. Phys. Invt. Order Header"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH

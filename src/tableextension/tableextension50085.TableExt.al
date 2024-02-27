@@ -1,4 +1,4 @@
-tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
+tableextension 50085 "HISPurchase Header Archive" extends "Purchase Header Archive"
 {
     // #1..91
     //
@@ -175,14 +175,6 @@ tableextension 50085 HIStableextension50085 extends "Purchase Header Archive"
             Caption = 'Remaining Pmt. Disc. Possible';
             DataClassification = CustomerContent;
             Description = 'HIS087';
-        }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Purchase Header Archive"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
         }
         field(5025857; "HISCreated by"; Code[50])
         {

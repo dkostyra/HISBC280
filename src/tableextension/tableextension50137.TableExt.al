@@ -1,4 +1,4 @@
-tableextension 50137 HIStableextension50137 extends "KVSPSAJob Team Setup"
+tableextension 50137 "HISKVSPSAJob Team Setup" extends "KVSPSAJob Team Setup"
 {
     // #1..26
     //
@@ -37,13 +37,6 @@ tableextension 50137 HIStableextension50137 extends "KVSPSAJob Team Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("KVSPSAJob Team Setup"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

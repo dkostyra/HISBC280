@@ -1,4 +1,4 @@
-tableextension 50055 HIStableextension50055 extends "Jobs Setup"
+tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
 {
     // #1..54
     //

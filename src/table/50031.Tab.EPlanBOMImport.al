@@ -1,6 +1,6 @@
 table 50031 "HISEPlan BOM Import"
 {
-    Caption = 'HISEPlan BOM Import';
+    Caption = 'EPlan BOM Import';
     DataClassification = CustomerContent;
     fields
     {

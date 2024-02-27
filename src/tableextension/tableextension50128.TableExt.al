@@ -1,4 +1,4 @@
-tableextension 50128 HIStableextension50128 extends "KVSPSAJob Column Layout"
+tableextension 50128 "HISKVSPSAJob Column Layout" extends "KVSPSAJob Column Layout"
 {
     // #1..16
     //

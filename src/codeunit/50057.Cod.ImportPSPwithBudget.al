@@ -138,7 +138,7 @@ codeunit 50057 "HISImport PSP with Budget"
         if WorkPackage.BudgetCalculation = WorkPackage.BudgetCalculation then
             PSPLine.Validate("Budget calculation", true);
         PSPLine.Validate("HISDiffer. Budget Calculation", WorkPackage."HISDiffer. Budget Calculation");
-        if Job.Status = Job.Status::Quote then
+        if Job.Status = Enum::"Job Status"::Quote then
             PSPLine.Validate(PSPStatus, PSPLine.PSPStatus::Quote);
         if Job.Status = Job.Status::Open then
             PSPLine.Validate(PSPStatus, PSPLine.PSPStatus::Open);

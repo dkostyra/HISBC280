@@ -1,4 +1,4 @@
-tableextension 50029 HIStableextension50029 extends "Purch. Rcpt. Header"
+tableextension 50029 "HISPurch.Rcpt.Header" extends "Purch. Rcpt. Header"
 {
     // #1..104
     //
@@ -31,14 +31,6 @@ tableextension 50029 HIStableextension50029 extends "Purch. Rcpt. Header"
             Caption = 'Audit mandatory';
             DataClassification = CustomerContent;
             Description = 'HIS166';
-        }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Purch. Rcpt. Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
         }
         field(95001; "HISDocument Archived"; Boolean)
         {

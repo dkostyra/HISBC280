@@ -1,4 +1,4 @@
-tableextension 50392 HIStableextension50392 extends "OPP Payment Proposal Line"
+tableextension 50392 "HISOPP Payment Proposal Line" extends "OPP Payment Proposal Line"
 {
     // #1..13
     //

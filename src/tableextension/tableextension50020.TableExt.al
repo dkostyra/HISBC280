@@ -1,4 +1,4 @@
-tableextension 50020 HIStableextension50020 extends "User Setup"
+tableextension 50020 "HISUser Setup" extends "User Setup"
 {
     // #1..117
     //

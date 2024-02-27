@@ -1,4 +1,4 @@
-tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateHdr
+tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationTemplateHdr
 {
     // #1..13
     //
@@ -208,14 +208,7 @@ tableextension 50157 HIStableextension50157 extends KVSPSAJobEvaluationTemplateH
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code".Code;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup(KVSPSAJobEvaluationTemplateHdr."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 
     local procedure _KVSF_()

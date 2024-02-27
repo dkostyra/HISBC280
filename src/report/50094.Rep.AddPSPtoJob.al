@@ -1,7 +1,7 @@
 report 50094 HISAddPSPtoJob
 {
     ApplicationArea = All;
-    Caption = 'HISAddPSPtoJob';
+    Caption = 'AddPSPtoJob';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/AddPSPtoJob.rdlc';
     dataset

@@ -1,6 +1,6 @@
 table 50032 "HISHLG Sales Budget view"
 {
-    Caption = 'HISHLG Sales Budget view';
+    Caption = 'HLG Sales Budget view';
     DataClassification = CustomerContent;
     fields
     {

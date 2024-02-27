@@ -1,4 +1,4 @@
-tableextension 50033 HIStableextension50033 extends "Purch. Cr. Memo Hdr."
+tableextension 50033 "HISPurch.Cr.Memo Hdr." extends "Purch. Cr. Memo Hdr."
 {
     // #1..142
     //
@@ -105,14 +105,6 @@ tableextension 50033 HIStableextension50033 extends "Purch. Cr. Memo Hdr."
             DataClassification = CustomerContent;
             Description = 'HIS058';
             Editable = false;
-        }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Purch. Cr. Memo Hdr."."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
         }
         field(95001; "HISDocument Archived"; Boolean)
         {

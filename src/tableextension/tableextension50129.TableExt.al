@@ -1,4 +1,4 @@
-tableextension 50129 HIStableextension50129 extends "KVSPSAJob Acc. Schedule Line"
+tableextension 50129 "HISKVSPSAJobAccSchedule Line" extends "KVSPSAJob Acc. Schedule Line"
 {
     // #1..15
     //

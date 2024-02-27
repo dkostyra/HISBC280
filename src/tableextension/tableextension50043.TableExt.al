@@ -1,4 +1,4 @@
-tableextension 50043 HIStableextension50043 extends "Res. Journal Line"
+tableextension 50043 "HISRes.Journal Line" extends "Res. Journal Line"
 {
     // #1..30
     //
@@ -10,13 +10,6 @@ tableextension 50043 HIStableextension50043 extends "Res. Journal Line"
     // 001 2021-11-08  stw     195          New Field 90000 "Job No. Filter" Code20
     fields
     {
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Res. Journal Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

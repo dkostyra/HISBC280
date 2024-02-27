@@ -1,4 +1,4 @@
-tableextension 50140 HIStableextension50140 extends "KVSPSAResource Purch. Price"
+tableextension 50140 "HISKVSPSAResource Purch. Price" extends "KVSPSAResource Purch. Price"
 {
     // #1..19
     //

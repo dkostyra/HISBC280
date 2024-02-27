@@ -1,7 +1,7 @@
 report 50066 HISEquip_Change_IDtoNo
 {
     ApplicationArea = All;
-    Caption = 'HISEquip_Change_IDtoNo';
+    Caption = 'Equip_Change_IDtoNo';
     ProcessingOnly = true;
     dataset
     {

@@ -1,7 +1,7 @@
 report 50106 "HISAbgleich Rueckstellungen"
 {
     ApplicationArea = All;
-    Caption = 'HISAbgleich Rueckstellungen';
+    Caption = 'Abgleich Rueckstellungen';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/AbgleichRueckstellungen.rdlc';
     dataset

@@ -1,7 +1,7 @@
 report 50108 "HISCopy Jobs"
 {
     ApplicationArea = All;
-    Caption = 'HISCopy Jobs';
+    Caption = 'Copy Jobs';
     /*
 // ToDo : Check if Object still needed
 // ---------------------------------------------------------------

@@ -1,4 +1,4 @@
-tableextension 50205 HIStableextension50205 extends KVSPSAJobPSPLine
+tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
 {
     // #1..147
     //
@@ -975,14 +975,7 @@ tableextension 50205 HIStableextension50205 extends KVSPSAJobPSPLine
             Editable = false;
             TableRelation = "HISOutline Agreement";
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup(KVSPSAJobPSPLine."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
     keys
     {

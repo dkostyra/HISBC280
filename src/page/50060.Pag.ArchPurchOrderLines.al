@@ -2,7 +2,7 @@
 page 50060 "HISArch. Purch. Order Lines"
 {
     ApplicationArea = All;
-    Caption = 'HISArch. Purch. Order Lines';
+    Caption = 'Arch. Purch. Order Lines';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------

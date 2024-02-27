@@ -1,4 +1,4 @@
-tableextension 50193 HIStableextension50193 extends "KVSPSACalendar Code Setup"
+tableextension 50193 "HISKVSPSACalendar Code Setup" extends "KVSPSACalendar Code Setup"
 {
     // #1..11
     //

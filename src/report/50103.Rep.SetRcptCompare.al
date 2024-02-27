@@ -1,7 +1,7 @@
 report 50103 HISSetRcptCompare
 {
     ApplicationArea = All;
-    Caption = 'HISSetRcptCompare';
+    Caption = 'SetRcptCompare';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/SetRcptCompare.rdlc';
     dataset

@@ -1,4 +1,4 @@
-tableextension 50091 HIStableextension50091 extends "FA Ledger Entry"
+tableextension 50091 "HISFA Ledger Entry" extends "FA Ledger Entry"
 {
     // #1..20
     //

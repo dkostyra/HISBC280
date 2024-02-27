@@ -1,4 +1,4 @@
-tableextension 50220 HIStableextension50220 extends KVSKBAOrderFlowEntry
+tableextension 50220 "HISKVSKBAOrderFlowEntry" extends KVSKBAOrderFlowEntry
 {
     // #1..49
     //
@@ -10,13 +10,6 @@ tableextension 50220 HIStableextension50220 extends KVSKBAOrderFlowEntry
     // 001 2021-11-16  stw     195          New Field 90000 "Job No. Filter" Code20
     fields
     {
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup(KVSKBAOrderFlowEntry."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

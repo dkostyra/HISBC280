@@ -2,7 +2,7 @@
 page 50052 "HISEPlan Log Entries"
 {
     ApplicationArea = All;
-    Caption = 'HISEPlan Log Entries';
+    Caption = 'EPlan Log Entries';
     Editable = false;
     PageType = List;
     SourceTable = "HISEPlan Log";

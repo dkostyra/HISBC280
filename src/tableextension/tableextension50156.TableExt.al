@@ -1,4 +1,4 @@
-tableextension 50156 HIStableextension50156 extends "KVSPSAEvaluation Template"
+tableextension 50156 "HISKVSPSAEvaluation Template" extends "KVSPSAEvaluation Template"
 {
     // #1..19
     //

@@ -1,4 +1,4 @@
-tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
+tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document Header"
 {
     // #1..32
     //
@@ -88,14 +88,7 @@ tableextension 50148 HIStableextension50148 extends "KVSPSAJob Document Header"
                 // HIS068.DAKO--
             end;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("KVSPSAJob Document Header"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 
     //Unsupported feature: Code Modification on "GetNoSeriesCode(PROCEDURE 5025855)".

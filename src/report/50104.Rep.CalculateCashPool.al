@@ -1,7 +1,7 @@
 report 50104 "HISCalculate CashPool"
 {
     ApplicationArea = All;
-    Caption = 'HISCalculate CashPool';
+    Caption = 'Calculate CashPool';
     ProcessingOnly = true;
     dataset
     {

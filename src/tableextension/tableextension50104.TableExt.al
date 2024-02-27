@@ -1,4 +1,4 @@
-tableextension 50104 HIStableextension50104 extends "Return Shipment Line"
+tableextension 50104 "HISReturn Shipment Line" extends "Return Shipment Line"
 {
     // #1..97
     //
@@ -17,13 +17,6 @@ tableextension 50104 HIStableextension50104 extends "Return Shipment Line"
 
             Description = 'HIS: Extend to 30';
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Return Shipment Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

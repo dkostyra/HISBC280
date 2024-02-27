@@ -1,4 +1,4 @@
-tableextension 50063 HIStableextension50063 extends "Time Sheet Line"
+tableextension 50063 "HISTime Sheet Line" extends "Time Sheet Line"
 {
     // #1..58
     //
@@ -22,14 +22,7 @@ tableextension 50063 HIStableextension50063 extends "Time Sheet Line"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Time Sheet Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 
     local procedure _KVSF_()

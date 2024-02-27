@@ -1,4 +1,4 @@
-tableextension 50086 HIStableextension50086 extends "Purchase Line Archive"
+tableextension 50086 "HISPurchase Line Archive" extends "Purchase Line Archive"
 {
     // #1..122
     //
@@ -41,13 +41,6 @@ tableextension 50086 HIStableextension50086 extends "Purchase Line Archive"
             OptionCaption = ' ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged)';
             OptionMembers = " ","not yet applied",requested,"in the house (charged)","Sent via courier","at the customer (charged)",reclaimed,"returned (discharged)";
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Purchase Line Archive"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

@@ -1,6 +1,6 @@
 table 50017 "HISExcel Mapping Header"
 {
-    Caption = 'HISExcel Mapping Header';
+    Caption = 'Excel Mapping Header';
     DataClassification = CustomerContent;
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH

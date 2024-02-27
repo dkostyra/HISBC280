@@ -1,7 +1,7 @@
 report 50056 "HISCreate KWP Export"
 {
     ApplicationArea = All;
-    Caption = 'HISCreate KWP Export';
+    Caption = 'Create KWP Export';
     // HIS!
 
     Permissions = tabledata "HISExport KWP" = rimd;

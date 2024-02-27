@@ -2,7 +2,7 @@
 page 50119 HISCreateNewAdvPlanEntry
 {
     ApplicationArea = All;
-    Caption = 'HISCreateNewAdvPlanEntry';
+    Caption = 'CreateNewAdvPlanEntry';
     /*
 // ---------------------------------------------------------------
 // KUMAVISION AG

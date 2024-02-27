@@ -2,7 +2,7 @@
 page 50051 "HISEPlan Mapping Entries"
 {
     ApplicationArea = All;
-    Caption = 'HISEPlan Mapping Entries';
+    Caption = 'EPlan Mapping Entries';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------

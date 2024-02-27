@@ -1,4 +1,4 @@
-tableextension 50098 HIStableextension50098 extends "Inventory Posting Setup"
+tableextension 50098 "HISInventory Posting Setup" extends "Inventory Posting Setup"
 {
     // #2..7
     //

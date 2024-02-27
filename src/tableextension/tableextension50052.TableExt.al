@@ -1,4 +1,4 @@
-tableextension 50052 HIStableextension50052 extends "Sales & Receivables Setup"
+tableextension 50052 "HISSales & Receivables Setup" extends "Sales & Receivables Setup"
 {
     // #1..146
     //

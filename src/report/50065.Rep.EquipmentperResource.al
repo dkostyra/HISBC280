@@ -1,7 +1,7 @@
 report 50065 "HISEquipment per Resource"
 {
     ApplicationArea = All;
-    Caption = 'HISEquipment per Resource';
+    Caption = 'Equipment per Resource';
     // HIS?
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/EquipmentperResource.rdlc';

@@ -1,7 +1,7 @@
 page 50013 "HISJob Cockpit"
 {
     ApplicationArea = All;
-    Caption = 'HISJob Cockpit';
+    Caption = 'Job Cockpit';
     /*
 ApplicationArea = All;
 // ---------------------------------------------------------------

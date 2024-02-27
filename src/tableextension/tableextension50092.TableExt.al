@@ -1,4 +1,4 @@
-tableextension 50092 HIStableextension50092 extends Insurance
+tableextension 50092 "HISInsurance" extends Insurance
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH

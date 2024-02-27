@@ -1,7 +1,7 @@
 report 50090 "HISItem Label"
 {
     ApplicationArea = All;
-    Caption = 'HISItem Label';
+    Caption = 'Item Label';
     // ToDo : Encoding & TempBlob
     /*
     // ---------------------------------------------------------------

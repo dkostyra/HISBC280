@@ -1,4 +1,4 @@
-tableextension 50284 HIStableextension50284 extends "CRK Posted Part Account"
+tableextension 50284 "HISCRK Posted Part Account" extends "CRK Posted Part Account"
 {
     // #1..17
     //

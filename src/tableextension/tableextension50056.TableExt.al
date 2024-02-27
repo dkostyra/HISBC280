@@ -1,4 +1,4 @@
-tableextension 50056 HIStableextension50056 extends "Dimension Value"
+tableextension 50056 "HISDimension Value" extends "Dimension Value"
 {
     // #1..13
     //

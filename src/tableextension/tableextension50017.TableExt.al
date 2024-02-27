@@ -1,4 +1,4 @@
-tableextension 50017 HIStableextension50017 extends "Company Information"
+tableextension 50017 "HISCompany Information" extends "Company Information"
 {
     // #1..68
     //

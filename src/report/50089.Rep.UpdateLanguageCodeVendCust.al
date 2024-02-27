@@ -1,7 +1,7 @@
 report 50089 HISUpdateLanguageCodeVendCust
 {
     ApplicationArea = All;
-    Caption = 'HISUpdateLanguageCodeVendCust';
+    Caption = 'UpdateLanguageCodeVendCust';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/UpdateLanguageCodeVendCust.rdlc';
     dataset

@@ -1,4 +1,4 @@
-tableextension 50277 HIStableextension50277 extends "CRK Setup"
+tableextension 50277 "HISCRK Setup" extends "CRK Setup"
 {
     // #1..16
     //

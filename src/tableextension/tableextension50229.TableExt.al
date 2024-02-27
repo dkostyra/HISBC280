@@ -1,4 +1,4 @@
-tableextension 50229 HIStableextension50229 extends KVSKBACommissionEntry
+tableextension 50229 "HISKVSKBACommissionEntry" extends KVSKBACommissionEntry
 {
     // #1..24
     //

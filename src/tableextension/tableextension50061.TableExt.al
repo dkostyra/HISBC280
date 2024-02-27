@@ -1,4 +1,4 @@
-tableextension 50061 HIStableextension50061 extends "Assembly Line"
+tableextension 50061 "HISAssembly Line" extends "Assembly Line"
 {
     // ---------------------------------------------------------------
     // KUMAVISION

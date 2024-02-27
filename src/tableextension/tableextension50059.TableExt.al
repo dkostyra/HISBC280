@@ -1,4 +1,4 @@
-tableextension 50059 HIStableextension50059 extends "Job Queue Category"
+tableextension 50059 "HISJob Queue Category" extends "Job Queue Category"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH

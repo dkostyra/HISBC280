@@ -2,7 +2,7 @@
 page 50022 "HISExcel Mapping List"
 {
     ApplicationArea = All;
-    Caption = 'HISExcel Mapping List';
+    Caption = 'Excel Mapping List';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------

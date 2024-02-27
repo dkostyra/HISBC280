@@ -1,4 +1,4 @@
-tableextension 50343 HIStableextension50343 extends EmployeeApplicationLine9TVX
+tableextension 50343 "HISEmployeeApplicationLine9TVX" extends EmployeeApplicationLine9TVX
 {
     fields
     {

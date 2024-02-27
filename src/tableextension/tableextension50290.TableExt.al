@@ -1,4 +1,4 @@
-tableextension 50290 HIStableextension50290 extends "CRK Day Table"
+tableextension 50290 "HISCRK Day Table" extends "CRK Day Table"
 {
     // ---------------------------------------------------------------
     // KUMAVISION

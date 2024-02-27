@@ -1,4 +1,4 @@
-tableextension 50138 HIStableextension50138 extends "KVSPSA Job BudgetLine Template"
+tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job BudgetLine Template"
 {
     // #1..31
     //

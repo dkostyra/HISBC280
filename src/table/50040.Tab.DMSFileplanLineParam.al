@@ -1,6 +1,6 @@
 table 50040 "HISDMS Fileplan Line Param"
 {
-    Caption = 'HISDMS Fileplan Line Param';
+    Caption = 'DMS Fileplan Line Param';
     DataClassification = CustomerContent;
     // ---------------------------------------------------------------
     // KUMAVISION Projekt SQ Products AG

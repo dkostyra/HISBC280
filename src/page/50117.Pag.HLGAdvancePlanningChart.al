@@ -2,7 +2,7 @@
 page 50117 "HISHLG Advance Planning Chart"
 {
     ApplicationArea = All;
-    Caption = 'HISHLG Advance Planning Chart';
+    Caption = 'HLG Advance Planning Chart';
     /*
 // ----------------------------------------------
 // Kumavision AG : Modul Advance (Anzahlungen)

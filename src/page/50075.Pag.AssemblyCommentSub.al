@@ -3,7 +3,7 @@ page 50075 "HISAssembly Comment Sub"
 {
     ApplicationArea = All;
     AutoSplitKey = true;
-    Caption = 'HISAssembly Comment Sub';
+    Caption = 'Assembly Comment Sub';
     PageType = ListPart;
     SourceTable = "Assembly Comment Line";
     SourceTableView = sorting("Document Type", "Document No.", "Document Line No.", "Line No.")

@@ -1,4 +1,4 @@
-tableextension 50133 HIStableextension50133 extends "KVSPSAJob Template"
+tableextension 50133 "HISKVSPSAJob Template" extends "KVSPSAJob Template"
 {
     // #1..52
     //

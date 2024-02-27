@@ -1,4 +1,4 @@
-tableextension 50093 HIStableextension50093 extends "FA G/L Posting Buffer"
+tableextension 50093 "HISFA G/L Posting Buffer" extends "FA G/L Posting Buffer"
 {
     // #1..11
     //

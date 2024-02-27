@@ -1,6 +1,6 @@
 /*
 // ToDo : awf New Fields
-tableextension 50383 HIStableextension50383 extends "aWF - Time of Absence"
+tableextension 50383 "HISaWF - Time of Absence" extends "aWF - Time of Absence"
 {
     // ---------------------------------------------------------------
     // KUMAVISION

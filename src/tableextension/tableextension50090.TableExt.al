@@ -1,4 +1,4 @@
-tableextension 50090 HIStableextension50090 extends "Fixed Asset"
+tableextension 50090 "HISFixed Asset" extends "Fixed Asset"
 {
     fields
     {

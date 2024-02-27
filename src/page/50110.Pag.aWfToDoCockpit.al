@@ -2,7 +2,7 @@
 page 50110 "HISaWf To-Do Cockpit"
 {
     ApplicationArea = All;
-    Caption = 'HISaWf To-Do Cockpit';
+    Caption = 'aWf To-Do Cockpit';
     PageType = List;
     SourceTable = "aWF - To-do";
     SourceTableTemporary = true;

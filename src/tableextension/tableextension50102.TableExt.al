@@ -1,4 +1,4 @@
-tableextension 50102 HIStableextension50102 extends "Pstd. Phys. Invt. Record Hdr"
+tableextension 50102 "HISPstd.Phys.Invt.Record Hdr" extends "Pstd. Phys. Invt. Record Hdr"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH

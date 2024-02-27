@@ -1,4 +1,4 @@
-tableextension 50396 HIStableextension50396 extends "CDC Document Category"
+tableextension 50396 "HISCDC Document Category" extends "CDC Document Category"
 {
     // ---------------------------------------------------------------
     // KUMAVISION AG

@@ -1,4 +1,4 @@
-tableextension 50397 HIStableextension50397 extends "CDC Template"
+tableextension 50397 "HISCDC Template" extends "CDC Template"
 {
     // ---------------------------------------------------------------
     // KUMAVISION AG

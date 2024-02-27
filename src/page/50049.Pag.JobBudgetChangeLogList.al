@@ -2,7 +2,7 @@
 page 50049 "HISJob Budget Change Log List"
 {
     ApplicationArea = All;
-    Caption = 'HISJob Budget Change Log List';
+    Caption = 'Job Budget Change Log List';
     Editable = false;
     PageType = List;
     SourceTable = "HISJob Budget Change Log";

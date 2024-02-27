@@ -1,4 +1,4 @@
-tableextension 50012 HIStableextension50012 extends "Sales Line"
+tableextension 50012 "HISSales Line" extends "Sales Line"
 {
     // #1..331
     //
@@ -190,13 +190,7 @@ tableextension 50012 HIStableextension50012 extends "Sales Line"
                 // HIS126.DAKO--
             end;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Sales Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 
     //Unsupported feature: Code Modification on "GetActivitySingleLine(PROCEDURE 5025852)".

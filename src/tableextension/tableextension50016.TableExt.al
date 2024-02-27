@@ -1,4 +1,4 @@
-tableextension 50016 HIStableextension50016 extends "Report Selections"
+tableextension 50016 "HISReport Selections" extends "Report Selections"
 {
     // #1..62
     //

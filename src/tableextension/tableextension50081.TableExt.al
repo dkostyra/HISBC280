@@ -1,4 +1,4 @@
-tableextension 50081 HIStableextension50081 extends "Contact Industry Group"
+tableextension 50081 "HISContact Industry Group" extends "Contact Industry Group"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH

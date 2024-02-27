@@ -1,4 +1,4 @@
-tableextension 50105 HIStableextension50105 extends "Return Receipt Header"
+tableextension 50105 "HISReturn Receipt Header" extends "Return Receipt Header"
 {
     // #1..101
     //
@@ -18,14 +18,6 @@ tableextension 50105 HIStableextension50105 extends "Return Receipt Header"
     // 001 2021-11-10  stw     195          New Field 90000 "Job No. Filter" Code20
     fields
     {
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Return Receipt Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
         field(95001; "HISDocument Archived"; Boolean)
         {
             Caption = 'Document Archived';

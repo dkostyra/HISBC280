@@ -1,6 +1,6 @@
 report 50039 "HISJob Evaluation 2 Excel"
 {
-    Caption = 'HISJob Evaluation 2 Excel';
+    Caption = 'Job Evaluation 2 Excel';
     // ToDo : Check if Object still needed    ApplicationArea = All;
 
     /*

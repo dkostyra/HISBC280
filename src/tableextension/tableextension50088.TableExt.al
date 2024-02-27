@@ -1,4 +1,4 @@
-tableextension 50088 HIStableextension50088 extends "Production Order"
+tableextension 50088 "HISProduction Order" extends "Production Order"
 {
     // #1..47
     //

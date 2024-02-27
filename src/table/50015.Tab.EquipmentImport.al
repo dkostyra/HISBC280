@@ -1,6 +1,6 @@
 table 50015 "HISEquipment Import"
 {
-    Caption = 'HISEquipment Import';
+    Caption = 'Equipment Import';
     DataClassification = CustomerContent;
     fields
     {

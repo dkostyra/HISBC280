@@ -1,4 +1,4 @@
-tableextension 50006 HIStableextension50006 extends Customer
+tableextension 50006 "HISCustomer" extends Customer
 {
     // #1..166
     //

@@ -1,4 +1,4 @@
-tableextension 50095 HIStableextension50095 extends "Nonstock Item Setup"
+tableextension 50095 "HISNonstock Item Setup" extends "Nonstock Item Setup"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSTECHNIK GmbH

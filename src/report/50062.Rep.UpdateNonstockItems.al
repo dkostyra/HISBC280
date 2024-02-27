@@ -1,7 +1,7 @@
 report 50062 "HISUpdate Nonstock Items"
 {
     ApplicationArea = All;
-    Caption = 'HISUpdate Nonstock Items';
+    Caption = 'Update Nonstock Items';
     // HIS?
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/UpdateNonstockItems.rdlc';

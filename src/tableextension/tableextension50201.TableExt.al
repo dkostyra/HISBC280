@@ -1,4 +1,4 @@
-tableextension 50201 HIStableextension50201 extends "KVSPSAPost. ZDE-Header"
+tableextension 50201 "HISKVSPSAPost.ZDE-Header" extends "KVSPSAPost. ZDE-Header"
 {
     // #1..31
     //
@@ -17,14 +17,7 @@ tableextension 50201 HIStableextension50201 extends "KVSPSAPost. ZDE-Header"
     // 001 HIS318  2021-08-04  DAKO    KT1508       Check "Cost Center Filter ZDE"
     fields
     {
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("KVSPSAPost. ZDE-Header"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 
     //Unsupported feature: Variable Insertion (Variable: _KVSV_) (VariableCollection) on "SetCardFilter(PROCEDURE 5025866)".

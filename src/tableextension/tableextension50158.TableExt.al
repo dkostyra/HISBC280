@@ -1,4 +1,4 @@
-tableextension 50158 HIStableextension50158 extends KVSPSAJobEvaluationTemplateLi
+tableextension 50158 "HISPSAJobEvaluationTemplateLi" extends KVSPSAJobEvaluationTemplateLi
 {
     // #1..18
     //
@@ -31,13 +31,6 @@ tableextension 50158 HIStableextension50158 extends KVSPSAJobEvaluationTemplateL
             Description = 'KVS001.stw';
             OptionCaption = 'Normal,Level 1,Administration,Sales,Risk,Interest,Level 2,Total With Level 2';
             OptionMembers = Normal,"Level 1",Administration,Sales,Risk,Interest,"Level 2","Total With Level 2";
-        }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup(KVSPSAJobEvaluationTemplateHdr."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Editable = false;
-            FieldClass = FlowField;
         }
     }
 

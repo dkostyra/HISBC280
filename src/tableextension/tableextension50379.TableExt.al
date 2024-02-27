@@ -1,4 +1,4 @@
-tableextension 50379 HIStableextension50379 extends TempVisionSetupVol3TVX
+tableextension 50379 "HISTempVisionSetupVol3TVX" extends TempVisionSetupVol3TVX
 {
     // DS01 09.01.2019 Neues Feld für die Aktivierung Agiles
     // DS02 30.10.2020 Neues Feld "Agiles Vertreter"

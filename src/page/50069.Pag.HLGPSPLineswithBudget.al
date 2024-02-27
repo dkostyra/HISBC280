@@ -2,7 +2,7 @@
 page 50069 "HISHLG PSP Lines with Budget"
 {
     ApplicationArea = All;
-    Caption = 'HISHLG PSP Lines with Budget';
+    Caption = 'HLG PSP Lines with Budget';
     /*
 // ---------------------------------------------------------------
 // HÖRMANN INFORMATIONSSYSTEME GmbH

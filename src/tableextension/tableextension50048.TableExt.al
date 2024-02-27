@@ -1,4 +1,4 @@
-tableextension 50048 HIStableextension50048 extends "General Posting Setup"
+tableextension 50048 "HISGeneral Posting Setup" extends "General Posting Setup"
 {
     // #1..23
     //

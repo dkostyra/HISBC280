@@ -1,4 +1,4 @@
-tableextension 50062 HIStableextension50062 extends "Time Sheet Header"
+tableextension 50062 "HISTime Sheet Header" extends "Time Sheet Header"
 {
     // #1..12
     //

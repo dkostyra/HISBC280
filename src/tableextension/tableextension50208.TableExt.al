@@ -1,4 +1,4 @@
-tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
+tableextension 50208 "HISKVSPSA Job Account Entry" extends "KVSPSA Job Account Entry"
 {
     // #1..28
     //
@@ -100,14 +100,7 @@ tableextension 50208 HIStableextension50208 extends "KVSPSA Job Account Entry"
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("KVSPSA Job Account Entry"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
     keys
     {

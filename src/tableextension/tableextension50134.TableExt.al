@@ -1,4 +1,4 @@
-tableextension 50134 HIStableextension50134 extends "KVSPSA Job PSP Line Template"
+tableextension 50134 "HISKVSPSAJobPSPLineTemplate" extends "KVSPSA Job PSP Line Template"
 {
     // #1..89
     //

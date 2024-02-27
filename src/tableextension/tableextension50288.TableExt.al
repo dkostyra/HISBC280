@@ -1,4 +1,4 @@
-tableextension 50288 HIStableextension50288 extends "CRK Splitting"
+tableextension 50288 "HISCRK Splitting" extends "CRK Splitting"
 {
     fields
     {

@@ -1,7 +1,7 @@
 report 50500 "HISUpdate Addition"
 {
     ApplicationArea = All;
-    Caption = 'HISUpdate Addition';
+    Caption = 'Update Addition';
     // ToDo : Update Addition
     /*
     // ---------------------------------------------------------------

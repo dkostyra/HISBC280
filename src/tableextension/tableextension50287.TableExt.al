@@ -1,4 +1,4 @@
-tableextension 50287 HIStableextension50287 extends "CRK Travel Way"
+tableextension 50287 "HISCRK Travel Way" extends "CRK Travel Way"
 {
     fields
     {

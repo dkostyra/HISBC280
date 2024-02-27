@@ -1,4 +1,4 @@
-tableextension 50151 HIStableextension50151 extends "KVSPSAPosted Job Document Line"
+tableextension 50151 "HISKVSPSAPostedJobDocumentLine" extends "KVSPSAPosted Job Document Line"
 {
     // #1..69
     //
@@ -18,13 +18,6 @@ tableextension 50151 HIStableextension50151 extends "KVSPSAPosted Job Document L
             Description = 'KVS001.stw';
             Editable = false;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("KVSPSAPosted Job Document Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

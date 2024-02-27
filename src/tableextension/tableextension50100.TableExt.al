@@ -1,4 +1,4 @@
-tableextension 50100 HIStableextension50100 extends "Phys. Invt. Record Header"
+tableextension 50100 "HISPhys.Invt.Record Header" extends "Phys. Invt. Record Header"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH

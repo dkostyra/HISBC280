@@ -20,7 +20,7 @@ codeunit 50129 "HISExt. Sales-Post"
                     AdvancePlanVar.Modify();
                 end;
                 if lSalesLine."Document Type" = lSalesLine."Document Type"::"Credit Memo" then begin
-                    AdvancePlanVar."Advance Credit Memo No." := SalesCrMemoHeader."No.";
+                    AdvancePlanVar."HISAdvance Credit Memo No." := SalesCrMemoHeader."No.";
                     AdvancePlanVar.Modify();
                 end;
             end;
@@ -55,7 +55,7 @@ codeunit 50129 "HISExt. Sales-Post"
             if lSalesCrMemoLine.FindSet() then
                 repeat
                     if AdvancePlanVar.Get(lSalesCrMemoLine."KVSADVEntry No. Planning Entry") then begin
-                        AdvancePlanVar."Advance Credit Memo No." := SalesCrMemoHdrNo;
+                        AdvancePlanVar."HISAdvance Credit Memo No." := SalesCrMemoHdrNo;
                         AdvancePlanVar.Modify();
                     end;
                 until lSalesCrMemoLine.Next() = 0;
