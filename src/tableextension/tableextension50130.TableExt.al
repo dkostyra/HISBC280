@@ -1,4 +1,4 @@
-tableextension 50130 HIStableextension50130 extends "KVSPSAJob Account"
+tableextension 50130 "HISKVSPSAJob Account" extends "KVSPSAJob Account"
 {
     // #1..31
     //
@@ -26,14 +26,7 @@ tableextension 50130 HIStableextension50130 extends "KVSPSAJob Account"
 
         //     Description = 'KVS: Fix length, TableRelations, Dataclassification';
         // }
-        // modify("Job Status Filter")
-        // {
-        //     OptionCaption = 'Planning,Quote,Open,Completed,,,,,Lost';
 
-        //     //Unsupported feature: Property Modification (OptionString) on ""Job Status Filter"(Field 75)".
-
-        //     Description = 'KVS Extend Status with Lost';
-        // }
         // modify("Last UserID Modified")
         // {
         //     //Unsupported feature: Property Modification (Data type) on ""Last UserID Modified"(Field 76)".

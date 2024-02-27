@@ -1,4 +1,4 @@
-tableextension 50014 HIStableextension50014 extends "Purchase Line"
+tableextension 50014 "HISPurchase Line" extends "Purchase Line"
 {
     // #1..302
     //
@@ -359,14 +359,7 @@ tableextension 50014 HIStableextension50014 extends "Purchase Line"
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Purchase Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 
     //Unsupported feature: Code Modification on "UpdateUnitCost(PROCEDURE 5)".

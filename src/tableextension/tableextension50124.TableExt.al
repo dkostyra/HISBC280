@@ -1,4 +1,4 @@
-tableextension 50124 HIStableextension50124 extends KVSPSAJobTimeJournalLine
+tableextension 50124 HISKVSPSAJobTimeJournalLine extends KVSPSAJobTimeJournalLine
 {
     // #1..58
     //
@@ -96,14 +96,7 @@ tableextension 50124 HIStableextension50124 extends KVSPSAJobTimeJournalLine
         #18..40
         */
         //end;
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup(KVSPSAJobTimeJournalLine."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 
     //Unsupported feature: Variable Insertion (Variable: WorkPackage) (VariableCollection) on "TestQuantity(PROCEDURE 5025852)".

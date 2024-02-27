@@ -1,6 +1,6 @@
 /*
 // ToDo : Extend enum for Usage in Report Selection if necessary
-tableextension 50110 HIStableextension50110 extends "Custom Report Selection"
+tableextension 50110 "HISCustom Report Selection" extends "Custom Report Selection"
 {
     // #1..51
     //

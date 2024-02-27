@@ -1,7 +1,7 @@
 report 50073 "HISHBP PSA Job PSP"
 {
     ApplicationArea = All;
-    Caption = 'HISHBP PSA Job PSP';
+    Caption = 'HBP PSA Job PSP';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------

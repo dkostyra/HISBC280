@@ -1,4 +1,4 @@
-tableextension 50025 HIStableextension50025 extends "Sales Invoice Header"
+tableextension 50025 "HISSales Invoice Header" extends "Sales Invoice Header"
 {
     // #1..179
     //
@@ -40,14 +40,7 @@ tableextension 50025 HIStableextension50025 extends "Sales Invoice Header"
             Description = 'HIS.DAKO';
             TableRelation = "HISCompany Location".Code;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Sales Invoice Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
         field(95001; "HISDocument Archived"; Boolean)
         {
             Caption = 'Document Archived';

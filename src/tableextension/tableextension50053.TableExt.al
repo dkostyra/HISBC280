@@ -1,4 +1,4 @@
-tableextension 50053 HIStableextension50053 extends "Purchases & Payables Setup"
+tableextension 50053 "HISPurchases & Payables Setup" extends "Purchases & Payables Setup"
 {
     // #1..118
     //
@@ -221,13 +221,6 @@ tableextension 50053 HIStableextension50053 extends "Purchases & Payables Setup"
             Caption = 'Show Workflows Credit Memo';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
-        }
-        field(71150; "Invoice Receipt Nos."; Code[20])
-        {
-            Caption = 'Invoice Receipt Nos.';
-            DataClassification = CustomerContent;
-            Description = 'GL';
-            TableRelation = "No. Series";
         }
     }
 }

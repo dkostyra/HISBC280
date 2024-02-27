@@ -1,4 +1,4 @@
-tableextension 50089 HIStableextension50089 extends "Prod. Order Component"
+tableextension 50089 "HISProd.Order Component" extends "Prod. Order Component"
 {
     // #1..64
     //

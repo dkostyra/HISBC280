@@ -1,4 +1,4 @@
-tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
+tableextension 50031 "HISPurch.Inv.Header" extends "Purch. Inv. Header"
 {
     // #1..148
     //
@@ -132,14 +132,6 @@ tableextension 50031 HIStableextension50031 extends "Purch. Inv. Header"
             DataClassification = CustomerContent;
             Description = 'HIS058';
             Editable = false;
-        }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Purch. Inv. Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
         }
         field(95001; "HISDocument Archived"; Boolean)
         {

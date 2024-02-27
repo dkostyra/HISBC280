@@ -1,4 +1,4 @@
-tableextension 50040 HIStableextension50040 extends "Reversal Entry"
+tableextension 50040 "HISReversal Entry" extends "Reversal Entry"
 {
     // #1..23
     //

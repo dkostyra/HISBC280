@@ -1,6 +1,6 @@
 table 50047 "HISAudit Work Package Filter"
 {
-    Caption = 'HISAudit Work Package Filter';
+    Caption = 'Audit Work Package Filter';
     DataClassification = CustomerContent;
     fields
     {

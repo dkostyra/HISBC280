@@ -1,4 +1,4 @@
-tableextension 50045 HIStableextension50045 extends "Requisition Line"
+tableextension 50045 "HISRequisition Line" extends "Requisition Line"
 {
     // #1..139
     //
@@ -209,14 +209,7 @@ tableextension 50045 HIStableextension50045 extends "Requisition Line"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Requisition Line"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
     // keys
     // {

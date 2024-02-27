@@ -1,7 +1,7 @@
 report 50102 "HISBuild up Job Commission"
 {
     ApplicationArea = All;
-    Caption = 'HISBuild up Job Commission';
+    Caption = 'Build up Job Commission';
     // Check if Object still necessary
     /*
     // ---------------------------------------------------------------

@@ -1687,7 +1687,7 @@ page 50095 "HISSales Order with Image"
             }
             group(History)
             {
-                Caption = 'History';
+                Caption = 'tory';
                 action(PageInteractionLogEntries)
                 {
                     ApplicationArea = Suite;

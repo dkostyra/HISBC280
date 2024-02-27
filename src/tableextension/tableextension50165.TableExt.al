@@ -1,4 +1,4 @@
-tableextension 50165 HIStableextension50165 extends "KVSPSAJob Forecast Line"
+tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Line"
 {
     // #1..40
     //
@@ -313,14 +313,7 @@ tableextension 50165 HIStableextension50165 extends "KVSPSAJob Forecast Line"
             Editable = false;
             TableRelation = "HISEffort Range";
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("KVSPSAJob Forecast Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 
     //Unsupported feature: Code Modification on "OnDelete".

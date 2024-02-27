@@ -1,4 +1,4 @@
-tableextension 50084 HIStableextension50084 extends "Sales Line Archive"
+tableextension 50084 "HISSales Line Archive" extends "Sales Line Archive"
 {
     // #1..229
     //
@@ -24,13 +24,6 @@ tableextension 50084 HIStableextension50084 extends "Sales Line Archive"
             Description = 'HIS126.DAKO';
             TableRelation = "HISCustomer Reference"."Customer Reference No.";
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Sales Line Archive"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

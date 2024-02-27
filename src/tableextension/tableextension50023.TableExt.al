@@ -1,4 +1,4 @@
-tableextension 50023 HIStableextension50023 extends "Sales Shipment Header"
+tableextension 50023 "HISSales Shipment Header" extends "Sales Shipment Header"
 {
     // #1..132
     //
@@ -32,14 +32,7 @@ tableextension 50023 HIStableextension50023 extends "Sales Shipment Header"
             Description = 'HIS.DAKO';
             TableRelation = "HISCompany Location".Code;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Sales Shipment Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
         field(95001; "HISDocument Archived"; Boolean)
         {
             Caption = 'Document Archived';

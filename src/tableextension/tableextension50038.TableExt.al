@@ -1,4 +1,4 @@
-tableextension 50038 HIStableextension50038 extends Job
+tableextension 50038 "HISJob" extends Job
 {
     // #1..233
     //
@@ -722,14 +722,7 @@ tableextension 50038 HIStableextension50038 extends Job
             Description = 'KVS001.stw';
             TableRelation = "HISOutline Agreement";
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup(Job."No." where("No." = field("No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
     //keys
     // {

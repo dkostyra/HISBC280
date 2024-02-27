@@ -2,7 +2,7 @@ report 50084 "HIS Unposted Job - Shipment"
 
 {
     ApplicationArea = All;
-    Caption = 'HIS Unposted Job - Shipment';
+    Caption = ' Unposted Job - Shipment';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------

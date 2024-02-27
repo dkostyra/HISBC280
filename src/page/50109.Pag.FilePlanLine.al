@@ -1,7 +1,7 @@
 page 50109 "HISFilePlan Line"
 {
     ApplicationArea = All;
-    Caption = 'HISFilePlan Line';
+    Caption = 'FilePlan Line';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------

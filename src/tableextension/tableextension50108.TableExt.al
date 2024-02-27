@@ -1,4 +1,4 @@
-tableextension 50108 HIStableextension50108 extends "Job Cue"
+tableextension 50108 "HISJob Cue" extends "Job Cue"
 {
     // #1..59
     //

@@ -1,4 +1,4 @@
-tableextension 50101 HIStableextension50101 extends "Pstd. Phys. Invt. Order Hdr"
+tableextension 50101 "HISPstd.Phys.Invt.Order Hdr" extends "Pstd. Phys. Invt. Order Hdr"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH

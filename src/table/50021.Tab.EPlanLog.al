@@ -1,6 +1,6 @@
 table 50021 "HISEPlan Log"
 {
-    Caption = 'HISEPlan Log';
+    Caption = 'EPlan Log';
     DataClassification = CustomerContent;
     DrillDownPageId = "HISEPlan Log Entries";
     LookupPageId = "HISEPlan Log Entries";

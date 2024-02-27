@@ -1,4 +1,4 @@
-tableextension 50198 HIStableextension50198 extends "KVSPSAZDE-Line"
+tableextension 50198 "HISKVSPSAZDE-Line" extends "KVSPSAZDE-Line"
 {
     // #1..52
     //
@@ -152,13 +152,6 @@ tableextension 50198 HIStableextension50198 extends "KVSPSAZDE-Line"
         //Stop kvsxxx.kwe
         */
         //end;
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("KVSPSAZDE-Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

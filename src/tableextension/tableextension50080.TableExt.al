@@ -1,4 +1,4 @@
-tableextension 50080 HIStableextension50080 extends "Contact Mailing Group"
+tableextension 50080 "HISContact Mailing Group" extends "Contact Mailing Group"
 {
     // HIS.DAKO  2023-09-26  New Fields 50000..50014
     fields

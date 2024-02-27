@@ -1,4 +1,4 @@
-tableextension 50075 HIStableextension50075 extends "Job Item Price"
+tableextension 50075 "HISJob Item Price" extends "Job Item Price"
 {
     // ---------------------------------------------------------------
     // KUMAVISION
@@ -8,13 +8,6 @@ tableextension 50075 HIStableextension50075 extends "Job Item Price"
     // 001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
     fields
     {
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Job Item Price"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

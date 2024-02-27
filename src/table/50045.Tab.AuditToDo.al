@@ -1,6 +1,6 @@
 table 50045 "HISAudit To-Do"
 {
-    Caption = 'HISAudit To-Do';
+    Caption = 'Audit To-Do';
     DataClassification = CustomerContent;
     fields
     {

@@ -1,4 +1,4 @@
-tableextension 50121 HIStableextension50121 extends "Phys. Invt. Recording Header"
+tableextension 50121 "HISPhys.Invt.Recording Header" extends "Phys. Invt. Recording Header"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH

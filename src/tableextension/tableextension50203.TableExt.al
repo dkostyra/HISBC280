@@ -1,4 +1,4 @@
-tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
+tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line"
 {
     // #1..128
     //
@@ -676,14 +676,7 @@ tableextension 50203 HIStableextension50203 extends "KVSPSA Job Budget Line"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("KVSPSA Job Budget Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
     // keys
     // {

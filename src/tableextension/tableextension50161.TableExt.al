@@ -1,4 +1,4 @@
-tableextension 50161 HIStableextension50161 extends "KVSPSAG/L Integration Code"
+tableextension 50161 "HISKVSPSAG/L Integration Code" extends "KVSPSAG/L Integration Code"
 {
     // #1..13
     //

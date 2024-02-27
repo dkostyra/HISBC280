@@ -1,6 +1,6 @@
 table 50026 "HISExport KWP"
 {
-    Caption = 'HISExport KWP';
+    Caption = 'Export KWP';
     DataClassification = CustomerContent;
     fields
     {

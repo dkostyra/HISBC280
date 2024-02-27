@@ -1,7 +1,7 @@
 report 50091 "HISSave Job Report To File"
 {
     ApplicationArea = All;
-    Caption = 'HISSave Job Report To File';
+    Caption = 'Save Job Report To File';
     // ToDo : Check if Object still necessary
     // ---------------------------------------------------------------
     // KUMAVISION

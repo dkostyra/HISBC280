@@ -1,4 +1,4 @@
-tableextension 50207 HIStableextension50207 extends "KVSPSAWork Package"
+tableextension 50207 "HISKVSPSAWork Package" extends "KVSPSAWork Package"
 {
     // #1..74
     //
@@ -88,10 +88,10 @@ tableextension 50207 HIStableextension50207 extends "KVSPSAWork Package"
             Description = 'KVS001.stw';
         }
     }
-    // keys
-    // {
-    //     key(Key1; "Check Usage On Closing Invoice")
-    //     {
-    //     }
-    // }
+    keys
+    {
+        key(HISKey1; "HISCheckUsageOnClosing Invoice")
+        {
+        }
+    }
 }

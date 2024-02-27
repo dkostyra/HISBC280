@@ -1,7 +1,7 @@
 page 50107 "HISHKN Job Activities"
 {
     ApplicationArea = All;
-    Caption = 'HISHKN Job Activities';
+    Caption = 'HKN Job Activities';
     /*
 // ---------------------------------------------------------------
 // KUMAVISION

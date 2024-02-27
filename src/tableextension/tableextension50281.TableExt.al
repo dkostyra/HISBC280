@@ -1,4 +1,4 @@
-tableextension 50281 HIStableextension50281 extends "CRK Ledger Entry"
+tableextension 50281 "HISCRK Ledger Entry" extends "CRK Ledger Entry"
 {
     fields
     {

@@ -1,4 +1,4 @@
-tableextension 50004 HIStableextension50004 extends "G/L Account"
+tableextension 50004 "HISG/L Account" extends "G/L Account"
 {
     // #1..53
     //

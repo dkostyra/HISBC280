@@ -1,4 +1,4 @@
-tableextension 50065 HIStableextension50065 extends "Time Sheet Header Archive"
+tableextension 50065 "HISTime Sheet Header Archive" extends "Time Sheet Header Archive"
 {
     // #1..12
     //

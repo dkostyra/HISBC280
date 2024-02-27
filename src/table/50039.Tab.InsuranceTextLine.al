@@ -1,6 +1,6 @@
 table 50039 "HISInsurance Text Line"
 {
-    Caption = 'HISInsurance Text Line';
+    Caption = 'Insurance Text Line';
     DataClassification = CustomerContent;
     fields
     {

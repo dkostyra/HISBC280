@@ -1,4 +1,4 @@
-tableextension 50082 HIStableextension50082 extends "Profile Questionnaire Line"
+tableextension 50082 "HISProfile Questionnaire Line" extends "Profile Questionnaire Line"
 {
     // HIS.DAKO  2022-12-07  New Field "Audit mandatory"
     fields

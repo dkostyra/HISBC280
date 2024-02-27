@@ -1,4 +1,4 @@
-tableextension 50034 HIStableextension50034 extends "Purch. Cr. Memo Line"
+tableextension 50034 "HISPurch.Cr.Memo Line" extends "Purch. Cr. Memo Line"
 {
     // #1..139
     //
@@ -29,13 +29,6 @@ tableextension 50034 HIStableextension50034 extends "Purch. Cr. Memo Line"
 
             Description = 'HIS: Externd to 30';
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Purch. Cr. Memo Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

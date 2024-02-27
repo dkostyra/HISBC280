@@ -1,4 +1,4 @@
-tableextension 50197 HIStableextension50197 extends "KVSPSAJob Evaluation Book"
+tableextension 50197 "HISKVSPSAJob Evaluation Book" extends "KVSPSAJob Evaluation Book"
 {
     // #1..20
     //
@@ -25,13 +25,6 @@ tableextension 50197 HIStableextension50197 extends "KVSPSAJob Evaluation Book"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("KVSPSAJob Evaluation Book"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

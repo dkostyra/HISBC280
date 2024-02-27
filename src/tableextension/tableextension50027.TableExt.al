@@ -1,4 +1,4 @@
-tableextension 50027 HIStableextension50027 extends "Sales Cr.Memo Header"
+tableextension 50027 "HISSales Cr.Memo Header" extends "Sales Cr.Memo Header"
 {
     // #1..174
     //
@@ -39,14 +39,6 @@ tableextension 50027 HIStableextension50027 extends "Sales Cr.Memo Header"
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
             TableRelation = "HISCompany Location".Code;
-        }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Sales Cr.Memo Header"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
         }
         field(95001; "HISDocument Archived"; Boolean)
         {

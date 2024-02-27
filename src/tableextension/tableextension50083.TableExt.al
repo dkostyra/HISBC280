@@ -1,4 +1,4 @@
-tableextension 50083 HIStableextension50083 extends "Sales Header Archive"
+tableextension 50083 "HISSales Header Archive" extends "Sales Header Archive"
 {
     // #1..119
     //
@@ -22,14 +22,6 @@ tableextension 50083 HIStableextension50083 extends "Sales Header Archive"
             Caption = 'Company Contact No.';
             DataClassification = CustomerContent;
             Description = 'HIS468';
-        }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Sales Header Archive"."KVSPSAJob No." where("KVSPSAJob No." = field("KVSPSAJob No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
         }
     }
 }

@@ -1,4 +1,4 @@
-tableextension 50395 HIStableextension50395 extends "CDC Document Capture Setup"
+tableextension 50395 "HISCDC Document Capture Setup" extends "CDC Document Capture Setup"
 {
     // ---------------------------------------------------------------
     // KUMAVISION

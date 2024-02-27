@@ -2,7 +2,7 @@
 page 50050 "HISEPlan Item Im-/Export"
 {
     ApplicationArea = All;
-    Caption = 'HISEPlan Item Im-/Export';
+    Caption = 'EPlan Item Im-/Export';
     PageType = List;
     SourceTable = "HISEPlan Item Im-/Export";
     UsageCategory = Tasks;

@@ -1,4 +1,4 @@
-tableextension 50401 HIStableextension50401 extends "CDC Temp. Document Page"
+tableextension 50401 "HISCDC Temp. Document Page" extends "CDC Temp. Document Page"
 {
     // HIS.DAKO 2022-11-18  New Fields "E-Mail Date", "E-Mail Subject"
     fields

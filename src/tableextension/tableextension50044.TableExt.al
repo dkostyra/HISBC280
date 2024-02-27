@@ -1,4 +1,4 @@
-tableextension 50044 HIStableextension50044 extends "Job Journal Line"
+tableextension 50044 "HISJob Journal Line" extends "Job Journal Line"
 {
     // #1..75
     //
@@ -68,14 +68,7 @@ tableextension 50044 HIStableextension50044 extends "Job Journal Line"
         #14..24
         */
         //end;
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Job Journal Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 
     //Unsupported feature: Variable Insertion (Variable: OldGenPrdPosGrp) (VariableCollection) on "CopyFromResource(PROCEDURE 27)".

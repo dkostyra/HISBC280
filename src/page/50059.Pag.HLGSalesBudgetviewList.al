@@ -2,7 +2,7 @@
 page 50059 "HISHLG Sales Budget view List"
 {
     ApplicationArea = All;
-    Caption = 'HISHLG Sales Budget view List';
+    Caption = 'HLG Sales Budget view List';
     PageType = List;
     SourceTable = "HISHLG Sales Budget view";
     layout

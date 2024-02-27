@@ -1,4 +1,4 @@
-tableextension 50036 HIStableextension50036 extends "Resource Group"
+tableextension 50036 "HISResource Group" extends "Resource Group"
 {
     // #1..26
     //

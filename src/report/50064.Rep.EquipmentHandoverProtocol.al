@@ -1,7 +1,7 @@
 report 50064 "HISEquipment Handover Protocol"
 {
     ApplicationArea = All;
-    Caption = 'HISEquipment Handover Protocol';
+    Caption = 'Equipment Handover Protocol';
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = './src/layout/EquipmentHandoverProtocol.rdlc';

@@ -1,4 +1,4 @@
-tableextension 50118 HIStableextension50118 extends "Delivery Reminder Line"
+tableextension 50118 "HISDelivery Reminder Line" extends "Delivery Reminder Line"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH

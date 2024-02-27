@@ -1,4 +1,4 @@
-tableextension 50087 HIStableextension50087 extends "Human Resources Setup"
+tableextension 50087 "HISHuman Resources Setup" extends "Human Resources Setup"
 {
     // #1..33
     //

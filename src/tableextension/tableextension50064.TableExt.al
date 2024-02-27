@@ -1,4 +1,4 @@
-tableextension 50064 HIStableextension50064 extends "Time Sheet Detail"
+tableextension 50064 "HISTime Sheet Detail" extends "Time Sheet Detail"
 {
     // #1..28
     //
@@ -24,13 +24,6 @@ tableextension 50064 HIStableextension50064 extends "Time Sheet Detail"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Time Sheet Detail"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

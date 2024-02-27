@@ -1,4 +1,4 @@
-tableextension 50022 HIStableextension50022 extends "Item Vendor"
+tableextension 50022 "HISItem Vendor" extends "Item Vendor"
 {
     // ---------------------------------------------------------------
     // KUMAVISION

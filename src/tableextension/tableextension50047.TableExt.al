@@ -1,4 +1,4 @@
-tableextension 50047 HIStableextension50047 extends "Gen. Product Posting Group"
+tableextension 50047 "HISGen.Product Posting Group" extends "Gen. Product Posting Group"
 {
     // ---------------------------------------------------------------
     // KUMAVISION

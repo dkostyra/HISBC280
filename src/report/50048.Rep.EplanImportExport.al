@@ -1,7 +1,7 @@
 report 50048 "HISEplan Import Export"
 {
     ApplicationArea = All;
-    Caption = 'HISEplan Import Export';
+    Caption = 'Eplan Import Export';
     // HIS
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/EplanImportExport.rdlc';

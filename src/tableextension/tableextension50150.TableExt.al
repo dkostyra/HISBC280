@@ -1,4 +1,4 @@
-tableextension 50150 HIStableextension50150 extends KVSPSAPostedJobDocumentHeader
+tableextension 50150 HISPPostedJobDocumentHeader extends KVSPSAPostedJobDocumentHeader
 {
     // #1..54
     //
@@ -73,13 +73,6 @@ tableextension 50150 HIStableextension50150 extends KVSPSAPostedJobDocumentHeade
             Editable = false;
             TableRelation = Contact;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup(KVSPSAPostedJobDocumentHeader."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

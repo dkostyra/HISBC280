@@ -1,4 +1,4 @@
-tableextension 50008 HIStableextension50008 extends Vendor
+tableextension 50008 "HISVendor" extends Vendor
 {
     // #1..167
     //

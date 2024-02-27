@@ -2,7 +2,7 @@
 report 50030 "HISAssign Equipment Documents"
 {
     ApplicationArea = All;
-    Caption = 'HISAssign Equipment Documents';
+    Caption = 'Assign Equipment Documents';
     ProcessingOnly = true;
     UseRequestPage = false;
     dataset

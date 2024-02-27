@@ -1,4 +1,4 @@
-tableextension 50015 HIStableextension50015 extends "Invt. Posting Buffer"
+tableextension 50015 "HISInvt.Posting Buffer" extends "Invt. Posting Buffer"
 {
     // #1..25
     //

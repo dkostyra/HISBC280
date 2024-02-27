@@ -1,7 +1,7 @@
 report 50085 "HISSet Company Contact"
 {
     ApplicationArea = All;
-    Caption = 'HISSet Company Contact';
+    Caption = 'Set Company Contact';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/SetCompanyContact.rdlc';
     dataset

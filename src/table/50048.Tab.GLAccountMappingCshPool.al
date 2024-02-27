@@ -1,6 +1,6 @@
 table 50048 "HISG/L Account Mapping CshPool"
 {
-    Caption = 'HISG/L Account Mapping CshPool';
+    Caption = 'G/L Account Mapping CshPool';
     DataClassification = CustomerContent;
     fields
     {

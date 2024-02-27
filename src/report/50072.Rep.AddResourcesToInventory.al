@@ -1,7 +1,7 @@
 report 50072 "HISAdd Resources To Inventory"
 {
     ApplicationArea = All;
-    Caption = 'HISAdd Resources To Inventory';
+    Caption = 'Add Resources To Inventory';
     ProcessingOnly = true;
     UseRequestPage = false;
     dataset

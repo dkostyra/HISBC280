@@ -1,4 +1,4 @@
-tableextension 50054 HIStableextension50054 extends "Inventory Setup"
+tableextension 50054 "HISInventory Setup" extends "Inventory Setup"
 {
     // #1..14
     //

@@ -1,4 +1,4 @@
-tableextension 50057 HIStableextension50057 extends "Default Dimension"
+tableextension 50057 "HISDefault Dimension" extends "Default Dimension"
 {
     // ---------------------------------------------------------------
     // KUMAVISION

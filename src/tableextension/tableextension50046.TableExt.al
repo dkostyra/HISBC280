@@ -1,4 +1,4 @@
-tableextension 50046 HIStableextension50046 extends "VAT Registration Log"
+tableextension 50046 "HISVAT Registration Log" extends "VAT Registration Log"
 {
     // HIS.DAKO: LogDetail IF THEN ELSE Logic changed
 

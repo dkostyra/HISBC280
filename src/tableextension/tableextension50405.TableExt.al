@@ -1,4 +1,4 @@
-tableextension 50405 HIStableextension50405 extends "CDC Purch. Doc. Match"
+tableextension 50405 "HISCDC Purch. Doc. Match" extends "CDC Purch. Doc. Match"
 {
     // ---------------------------------------------------------------
     // KUMAVISION AG

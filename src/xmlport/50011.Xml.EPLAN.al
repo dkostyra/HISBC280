@@ -1,6 +1,6 @@
 xmlport 50011 HISEPLAN
 {
-    Caption = 'HISEPLAN';
+    Caption = 'EPLAN';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------

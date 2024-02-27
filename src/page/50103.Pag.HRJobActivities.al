@@ -1,7 +1,7 @@
 page 50103 "HISHR Job Activities"
 {
     ApplicationArea = All;
-    Caption = 'HISHR Job Activities';
+    Caption = 'HR Job Activities';
     /*
 // ---------------------------------------------------------------
 // KUMAVISION

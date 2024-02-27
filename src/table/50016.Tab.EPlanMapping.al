@@ -1,6 +1,6 @@
 table 50016 "HISEPlan Mapping"
 {
-    Caption = 'HISEPlan Mapping';
+    Caption = 'EPlan Mapping';
     DataClassification = CustomerContent;
     fields
     {

@@ -1,4 +1,4 @@
-tableextension 50230 HIStableextension50230 extends KVSKBACommissionJournalLine
+tableextension 50230 "HISKVSKBACommissionJournalLine" extends KVSKBACommissionJournalLine
 {
     // #1..22
     //

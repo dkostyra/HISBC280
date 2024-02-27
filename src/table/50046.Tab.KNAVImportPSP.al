@@ -1,6 +1,6 @@
 table 50046 "HISK-NAV Import PSP"
 {
-    Caption = 'HISK-NAV Import PSP';
+    Caption = 'K-NAV Import PSP';
     DataClassification = CustomerContent;
     fields
     {

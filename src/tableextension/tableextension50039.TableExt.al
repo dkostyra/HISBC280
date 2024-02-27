@@ -1,4 +1,4 @@
-tableextension 50039 HIStableextension50039 extends "Job Ledger Entry"
+tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
 {
     // #1..63
     //
@@ -43,7 +43,7 @@ tableextension 50039 HIStableextension50039 extends "Job Ledger Entry"
         }
         field(50001; "HISCommission Posted"; Boolean)
         {
-            Caption = 'HISCommission Posted';
+            Caption = 'Commission Posted';
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
@@ -133,14 +133,7 @@ tableextension 50039 HIStableextension50039 extends "Job Ledger Entry"
             Editable = false;
             TableRelation = "HISOutline Agreement";
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Job Ledger Entry"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
     // keys
     // {

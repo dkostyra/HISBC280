@@ -1,4 +1,4 @@
-tableextension 50398 HIStableextension50398 extends "CDC Template Field"
+tableextension 50398 "HISCDC Template Field" extends "CDC Template Field"
 {
     // ---------------------------------------------------------------
     // KUMAVISION

@@ -1,4 +1,4 @@
-tableextension 50072 HIStableextension50072 extends "Job WIP G/L Entry"
+tableextension 50072 "HISJob WIP G/L Entry" extends "Job WIP G/L Entry"
 {
     // ---------------------------------------------------------------
     // KUMAVISION
@@ -8,13 +8,6 @@ tableextension 50072 HIStableextension50072 extends "Job WIP G/L Entry"
     // 001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
     fields
     {
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Job WIP G/L Entry"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

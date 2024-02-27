@@ -1,4 +1,4 @@
-tableextension 50159 HIStableextension50159 extends KVSPSAPostedJobEvalTemplHdr
+tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEvalTemplHdr
 {
     // #1..13
     //
@@ -198,13 +198,6 @@ tableextension 50159 HIStableextension50159 extends KVSPSAPostedJobEvalTemplHdr
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code".Code;
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup(KVSPSAPostedJobEvalTemplHdr."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

@@ -246,7 +246,7 @@ page 50106 "HISHKN Job Role Center"
                 }
                 separator(History)
                 {
-                    Caption = 'History';
+                    Caption = 'tory';
                 }
                 action("Arch. Sales Quotes")
                 {

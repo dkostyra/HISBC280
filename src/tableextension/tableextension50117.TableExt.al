@@ -1,4 +1,4 @@
-tableextension 50117 HIStableextension50117 extends KVSPSAJobAccountSetupNew
+tableextension 50117 HISKVSPSAJobAccountSetupNew extends KVSPSAJobAccountSetupNew
 {
     // ---------------------------------------------------------------
     // KUMAVISION

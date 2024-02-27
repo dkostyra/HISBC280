@@ -1,7 +1,7 @@
 report 50610 "HISJob Reporting"
 {
     ApplicationArea = All;
-    Caption = 'HISJob Reporting';
+    Caption = 'Job Reporting';
     // ToDo : Check if Object still needed
     /*
     // ---------------------------------------------------------------

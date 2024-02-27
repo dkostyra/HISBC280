@@ -1,4 +1,4 @@
-tableextension 50018 HIStableextension50018 extends "Gen. Journal Line"
+tableextension 50018 "HISGen.Journal Line" extends "Gen. Journal Line"
 {
     // #1..96
     //
@@ -128,13 +128,6 @@ tableextension 50018 HIStableextension50018 extends "Gen. Journal Line"
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Gen. Journal Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

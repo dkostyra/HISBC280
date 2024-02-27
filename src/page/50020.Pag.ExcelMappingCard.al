@@ -2,7 +2,7 @@
 page 50020 "HISExcel Mapping Card"
 {
     ApplicationArea = All;
-    Caption = 'HISExcel Mapping Card';
+    Caption = 'Excel Mapping Card';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------

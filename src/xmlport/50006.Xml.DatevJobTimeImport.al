@@ -1,6 +1,6 @@
 xmlport 50006 "HISDatev Job Time Import"
 {
-    Caption = 'HISDatev Job Time Import';
+    Caption = 'Datev Job Time Import';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------

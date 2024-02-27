@@ -1,4 +1,4 @@
-tableextension 50037 HIStableextension50037 extends Resource
+tableextension 50037 "HISResource" extends Resource
 {
     // #1..57
     //

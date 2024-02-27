@@ -1,4 +1,4 @@
-tableextension 50291 HIStableextension50291 extends "CRK Cue"
+tableextension 50291 "HISCRK Cue" extends "CRK Cue"
 {
     //Unsupported feature: Code Modification on "CountTEAccount(PROCEDURE 1113400002)".
 

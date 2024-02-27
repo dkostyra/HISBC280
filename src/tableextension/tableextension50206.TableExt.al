@@ -1,4 +1,4 @@
-tableextension 50206 HIStableextension50206 extends KVSPSAJobPSPHeader
+tableextension 50206 HISKVSPSAJobPSPHeader extends KVSPSAJobPSPHeader
 {
     // #1..73
     //
@@ -49,13 +49,6 @@ tableextension 50206 HIStableextension50206 extends KVSPSAJobPSPHeader
         #4..7
         */
         //end;
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup(KVSPSAJobPSPHeader."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

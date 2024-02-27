@@ -1,4 +1,4 @@
-tableextension 50032 HIStableextension50032 extends "Purch. Inv. Line"
+tableextension 50032 "HISPurch.Inv.Line" extends "Purch. Inv. Line"
 {
     // #1..148
     //
@@ -45,13 +45,6 @@ tableextension 50032 HIStableextension50032 extends "Purch. Inv. Line"
             OptionCaption = ' ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged)';
             OptionMembers = " ","not yet applied",requested,"in the house (charged)","Sent via courier","at the customer (charged)",reclaimed,"returned (discharged)";
         }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("Purch. Inv. Line"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 }

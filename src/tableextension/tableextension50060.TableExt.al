@@ -1,4 +1,4 @@
-tableextension 50060 HIStableextension50060 extends "Assembly Header"
+tableextension 50060 "HISAssembly Header" extends "Assembly Header"
 {
     // ---------------------------------------------------------------
     // KUMAVISION

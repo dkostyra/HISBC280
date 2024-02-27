@@ -2,7 +2,7 @@
 page 50094 "HISVendor Notes Card"
 {
     ApplicationArea = All;
-    Caption = 'HISVendor Notes Card';
+    Caption = 'Vendor Notes Card';
     PageType = CardPart;
     SourceTable = Vendor;
     layout

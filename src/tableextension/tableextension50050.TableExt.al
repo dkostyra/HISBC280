@@ -1,4 +1,4 @@
-tableextension 50050 HIStableextension50050 extends "Reminder Level"
+tableextension 50050 "HISReminder Level" extends "Reminder Level"
 {
     // #1..12
     //

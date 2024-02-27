@@ -1,4 +1,4 @@
-tableextension 50143 HIStableextension50143 extends "KVSPSAHR Cockpit"
+tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
 {
     // #1..55
     //

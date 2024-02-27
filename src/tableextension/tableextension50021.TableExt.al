@@ -1,4 +1,4 @@
-tableextension 50021 HIStableextension50021 extends "General Ledger Setup"
+tableextension 50021 "HISGeneral Ledger Setup" extends "General Ledger Setup"
 {
     // #1..14
     //

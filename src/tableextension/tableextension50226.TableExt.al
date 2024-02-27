@@ -1,3 +1,3 @@
-tableextension 50226 HIStableextension50226 extends KVSKBAIssuedPOrdConfRemHdr
+tableextension 50226 "HISKVSKBAIssuedPOrdConfRemHdr" extends KVSKBAIssuedPOrdConfRemHdr
 {
 }

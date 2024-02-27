@@ -1,4 +1,4 @@
-tableextension 50099 HIStableextension50099 extends "Phys. Invt. Order Header"
+tableextension 50099 "HISPhys.Invt.Order Header" extends "Phys. Invt. Order Header"
 {
     // #1..13
     //

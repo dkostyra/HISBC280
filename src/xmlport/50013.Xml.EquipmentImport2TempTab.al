@@ -1,6 +1,6 @@
 xmlport 50013 "HISEquipment Import 2 TempTab"
 {
-    Caption = 'HISEquipment Import 2 TempTab';
+    Caption = 'Equipment Import 2 TempTab';
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
     // ---------------------------------------------------------------

@@ -1,4 +1,4 @@
-tableextension 50096 HIStableextension50096 extends "Product Group"
+tableextension 50096 "HISProduct Group" extends "Product Group"
 {
     // #1..11
     //

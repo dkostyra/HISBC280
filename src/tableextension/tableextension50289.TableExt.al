@@ -1,4 +1,4 @@
-tableextension 50289 HIStableextension50289 extends "CRK Account Relation"
+tableextension 50289 "HISCRK Account Relation" extends "CRK Account Relation"
 {
     fields
     {

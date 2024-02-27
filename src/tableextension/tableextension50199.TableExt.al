@@ -1,4 +1,4 @@
-tableextension 50199 HIStableextension50199 extends "KVSPSAZDE-Header"
+tableextension 50199 "HISKVSPSAZDE-Header" extends "KVSPSAZDE-Header"
 {
     // #1..71
     //
@@ -82,14 +82,7 @@ tableextension 50199 HIStableextension50199 extends "KVSPSAZDE-Header"
         #7..12
         */
         //end;
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("KVSPSAZDE-Header"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw';
-            Editable = false;
-            FieldClass = FlowField;
-        }
+
     }
 
     //Unsupported feature: Code Modification on "TestLines(PROCEDURE 5025856)".

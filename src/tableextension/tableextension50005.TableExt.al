@@ -1,4 +1,4 @@
-tableextension 50005 HIStableextension50005 extends "G/L Entry"
+tableextension 50005 "HISG/L Entry" extends "G/L Entry"
 {
     // #1..44
     //
@@ -16,14 +16,6 @@ tableextension 50005 HIStableextension50005 extends "G/L Entry"
             Caption = 'FA Posting Type Dim. Value';
             DataClassification = CustomerContent;
             Description = 'KVS001.stw';
-        }
-        field(90000; "HISJob No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("G/L Entry"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Description = 'KVS001.stw (for EasySec)';
-            Editable = false;
-            FieldClass = FlowField;
         }
     }
 }

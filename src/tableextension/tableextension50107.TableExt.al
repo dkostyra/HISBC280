@@ -1,4 +1,4 @@
-tableextension 50107 HIStableextension50107 extends "Purchase Cue"
+tableextension 50107 "HISPurchase Cue" extends "Purchase Cue"
 {
     // ---------------------------------------------------------------
     // KUMAVISION

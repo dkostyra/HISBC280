@@ -1,6 +1,6 @@
 table 50020 "HISEPlan Item Im-/Export"
 {
-    Caption = 'HISEPlan Item Im-/Export';
+    Caption = 'EPlan Item Im-/Export';
     DataClassification = CustomerContent;
     fields
     {

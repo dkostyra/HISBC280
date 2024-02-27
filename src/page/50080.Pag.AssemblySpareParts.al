@@ -3,7 +3,7 @@ page 50080 "HISAssembly Spare Parts"
 {
     ApplicationArea = All;
     AutoSplitKey = true;
-    Caption = 'HISAssembly Spare Parts';
+    Caption = 'Assembly Spare Parts';
     PageType = ListPart;
     SourceTable = "HISAssembly Spare Part";
     SourceTableView = sorting("No.", Type, "Line No.")

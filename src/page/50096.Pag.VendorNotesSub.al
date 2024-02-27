@@ -2,7 +2,7 @@
 page 50096 "HISVendor Notes Sub"
 {
     ApplicationArea = All;
-    Caption = 'HISVendor Notes Sub';
+    Caption = 'Vendor Notes Sub';
     PageType = ListPart;
     SourceTable = "Record Link";
     SourceTableTemporary = true;

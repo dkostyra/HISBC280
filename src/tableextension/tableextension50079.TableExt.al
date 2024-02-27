@@ -1,4 +1,4 @@
-tableextension 50079 HIStableextension50079 extends Contact
+tableextension 50079 "HISContact" extends Contact
 {
     // #1..115
     //
@@ -131,7 +131,7 @@ tableextension 50079 HIStableextension50079 extends Contact
         field(50021; "HISLast Date Purchase"; Date)
         {
             CalcFormula = max("Purch. Inv. Header"."Posting Date" where("Buy-from Contact No." = field("No.")));
-            Caption = 'HISLast Date Purchase';
+            Caption = 'Last Date Purchase';
             Editable = false;
             FieldClass = FlowField;
         }

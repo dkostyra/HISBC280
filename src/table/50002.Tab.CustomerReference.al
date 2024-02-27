@@ -115,7 +115,7 @@ table 50002 "HISCustomer Reference"
         // HIS198.DAKO--
         if PSPLine.FindFirst() then
             Error(ErrText001, PSPLine.TableCaption, PSPLine.GetPosition());
-        AdvLine.SetRange("Customer Reference No.", xRec."Customer Reference No.");
+        AdvLine.SetRange("HISCustomer Reference No.", xRec."Customer Reference No.");
         // HIS198.DAKO++
         AdvLine.SetRange("Job No.", "Job No.");
         // HIS198.DAKO--

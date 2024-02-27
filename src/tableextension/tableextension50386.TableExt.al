@@ -1,6 +1,6 @@
 /*
 // ToDo : awf New Fields
-tableextension 50386 HIStableextension50386 extends "aWF - Team"
+tableextension 50386 "HISaWF - Team" extends "aWF - Team"
 {
     // #1..8
     //

@@ -2,7 +2,7 @@
 page 50115 "HIS Fields"
 {
     ApplicationArea = All;
-    Caption = 'HIS Fields';
+    Caption = ' Fields';
     PageType = List;
     SourceTable = "Field";
     layout
