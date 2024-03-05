@@ -8,13 +8,13 @@ codeunit 50115 "HISExt. HR Cockpit"
         C_KVS_ModuleDeactivatedErr: Label 'The usage of the module %2 is not defined in %1.';
         C_KVS_NameChangeQst: Label '%1 is different to the employee name. The employee name will be used as %1. Do you want to go on with your selection?';
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", 'OnAfterValidateEvent', 'Resource Group No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnAfterValidateEvent, "Resource Group No.", false, false)]
     local procedure CheckEffortTypeCombinationAfterValidateResGroupNo(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
     begin
         CheckEffortTypeCombination(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", 'OnAfterValidateEvent', 'HISEffort Type Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnAfterValidateEvent, "HISEffort Type Code", false, false)]
     local procedure CheckEffortTypeCombinationAfterValidateEffortType(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
     begin
         CheckEffortTypeCombination(Rec);
@@ -45,7 +45,7 @@ codeunit 50115 "HISExt. HR Cockpit"
         HRCockpit."HISEffort Type Code" := HRCockpitSetup."HISDefault Effort Type Code";
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", 'KVSPSAOnFillFieldsFromResource', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnFillFieldsFromResource, '', false, false)]
     local procedure TransferOwnFieldsOnFillFieldsFromResource(var HRCockpit: Record "KVSPSAHR Cockpit"; Resource: Record Resource)
     begin
         HRCockpit."HISEffort Type Code" := Resource."HISEffort Type Code";
@@ -96,7 +96,7 @@ codeunit 50115 "HISExt. HR Cockpit"
         UserSetup."HISCompany Location Code" := HRCockpit."HISCompany Location Code";
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", 'KVSPSAOnUpsertResourceAfterModifyResource', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertResourceAfterModifyResource, '', false, false)]
     local procedure TransferOwnFieldsOnUpsertResource(var HRCockpit: Record "KVSPSAHR Cockpit"; var Resource: Record Resource)
     var
         ShortCutDimArrLoc: array[8] of Code[20];
@@ -178,13 +178,13 @@ codeunit 50115 "HISExt. HR Cockpit"
         GetAWfEmployee(HRCockpit);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", 'KVSPSAOnUpsertData', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertData, '', false, false)]
     local procedure UpsertAWFEmployeeOnUpsertData(var HRCockpit: Record "KVSPSAHR Cockpit"; Employee: Record Employee)
     begin
         UpsertAWFEmployee(HRCockpit);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", 'OnBeforeValidateEvent', 'HISCreate aWF Employee', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnBeforeValidateEvent, "HISCreate aWF Employee", false, false)]
     local procedure CheckAWFActivatedOnBeforeValidateCreateAWFEmployee(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
     begin
         if Rec."HISCreate aWF Employee" then begin
@@ -193,7 +193,7 @@ codeunit 50115 "HISExt. HR Cockpit"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", 'OnBeforeValidateEvent', 'HISaWF Employee No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnBeforeValidateEvent, "HISaWF Employee No.", false, false)]
     local procedure ValidationOfBeforeValidateAWFEmployeENo(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
     begin
         if Rec.Type = Rec.Type::New then begin

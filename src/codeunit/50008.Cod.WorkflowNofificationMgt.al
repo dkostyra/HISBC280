@@ -37,7 +37,7 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
     //     end;
     // end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - To-do Management", 'OnCalcWorkflowStatusEnd', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - To-do Management", OnCalcWorkflowStatusEnd, '', false, false)]
     local procedure CreateRecordNotesOnAfterCalcWorkflowStatus(var Todo: Record "aWF - To-do")
     var
         TodoTemplateLoc: Record "aWF - To-do Template";

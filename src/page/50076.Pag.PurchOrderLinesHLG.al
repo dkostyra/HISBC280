@@ -770,13 +770,9 @@ page 50076 "HISPurch. Order Lines HLG"
     end;
 
     local procedure ShowPrices()
-    var
-        x: Codeunit "Price Calculation Mgt.";
-        xx: record "Purchase Line";
     begin
         PurchHeader.Get(Rec."Document Type", Rec."Document No.");
         Clear(PurchPriceCalcMgt);
-        x.
         PurchPriceCalcMgt.GetPurchLinePrice(PurchHeader, Rec);
     end;
 

@@ -1,21 +1,6 @@
 #pragma implicitwith disable
-pageextension 50249 HISpageextension50249 extends KVSPSACreateJobShipmentFromPSP
+pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentFromPSP
 {
-    // #1..36
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-25  stw     51           New Field Effort Type
-    //                         54           Add New Fields for Addition
-    //                         932          Set TypeFilter=0 and insert NumberFilter
-    //                         1045         Insert QtyInUnpJobShptFilter, QtyInPostJobShptFilter
-    Description = 'KVS SaveValues Yes';
-
-    //Unsupported feature: Property Insertion (SaveValues) on ""Create Job Shipment from PSP"(Page 5026229)".
-
     layout
     {
         addafter(TypeFilterCtrl)
@@ -31,24 +16,28 @@ pageextension 50249 HISpageextension50249 extends KVSPSACreateJobShipmentFromPSP
                     GLAccountLoc: Record "G/L Account";
                     ItemLoc: Record Item;
                     ResourceLoc: Record Resource;
+                    ActualFilter: enum KVSPSAJobBudgetLineType;
                 begin
-                    // START KVS001.stw
-                    case Rec.Type of  //TypeFilter of
-                        1:
+                    if Rec.Getfilter(type) = '' then
+                        exit;
+
+                    evaluate(ActualFilter, rec.GetFilter(Type));
+
+                    case actualfilter of  //TypeFilter of
+                        Enum::KVSPSAJobBudgetLineType::Resource:
 
                             if Page.RunModal(Page::"Resource List", ResourceLoc) = Action::LookupOK then
                                 NumberFilter := Text + ResourceLoc."No.";
-                        2:
+                        Enum::KVSPSAJobBudgetLineType::Item:
 
                             if Page.RunModal(Page::"Item List", ItemLoc) = Action::LookupOK then
                                 NumberFilter := Text + ItemLoc."No.";
-                        3:
+                        Enum::KVSPSAJobBudgetLineType::"G/L Account":
 
                             if Page.RunModal(Page::"G/L Account List", GLAccountLoc) = Action::LookupOK then
                                 NumberFilter := Text + GLAccountLoc."No.";
                     end;
                     SetNumberFilter();
-                    // STOP KVS001.stw
                 end;
 
                 trigger OnValidate()

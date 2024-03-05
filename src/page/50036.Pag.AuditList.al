@@ -30,6 +30,7 @@ page 50036 "HISAudit List"
                 field("Job No."; Rec."Job No.") { }
                 field("Job Description"; Rec."Job Description") { }
                 field("Job Status"; Rec."Job Status") { }
+                field(IgnoreJobStatus; Rec.IgnoreJobStatus) { }
                 field("Document Type"; Rec."Document Type") { }
                 field("Document No."; Rec."Document No.") { }
                 field("Document Date"; Rec."Document Date") { }

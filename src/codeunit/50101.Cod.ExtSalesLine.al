@@ -3,7 +3,7 @@ codeunit 50101 "HISExt. Sales Line"
     var
         DimensionManagement: Codeunit DimensionManagement;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeInsertEvent, '', false, false)]
     local procedure GetFAPostingDimBeforeInsertSalesLine(var Rec: Record "Sales Line"; RunTrigger: Boolean)
     begin
         if not RunTrigger then
@@ -12,7 +12,7 @@ codeunit 50101 "HISExt. Sales Line"
         GetFAPostingDim(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterValidateEvent, "No.", false, false)]
     local procedure GetFAPostingDimAfterValidateNo(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     begin
         if Rec."No." = '' then
@@ -21,7 +21,7 @@ codeunit 50101 "HISExt. Sales Line"
         GetFAPostingDim(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnValidateTypeOnCopyFromTempSalesLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnValidateTypeOnCopyFromTempSalesLine, '', false, false)]
     local procedure KeepAdvanceEntryNoOnValidateTypeOnCopyFromTempSalesLine(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     begin
         // HIS445.DAKO++
@@ -31,7 +31,7 @@ codeunit 50101 "HISExt. Sales Line"
         // HIS445.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnValidateNoOnCopyFromTempSalesLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnValidateNoOnCopyFromTempSalesLine, '', false, false)]
     local procedure KeepAdvanceEntryNoOnValidateNoOnCopyFromTempSalesLine(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     begin
         // ToDo : Advance

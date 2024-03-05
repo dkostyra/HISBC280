@@ -34,6 +34,7 @@ page 50090 "HISAudit Type Card"
             {
                 Caption = 'Job';
                 field("Job Status"; Rec."Job Status") { }
+                field(IgnoreJobStatus; Rec.IgnoreJobStatus) { }
                 field("Job Date Reference"; Rec."Job Date Reference") { }
                 field("Job No. Filter"; Rec."Job No. Filter") { }
                 field("Job Contacts"; Rec."Job Contacts") { }

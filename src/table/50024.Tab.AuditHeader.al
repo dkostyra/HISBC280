@@ -126,8 +126,8 @@ table 50024 "HISAudit Header"
                             begin
                                 rJob.Get("Audit Reference");
                                 "Reference Name" := rJob.Description;
-                                "Job Status" := rJob.Status;
-                                "Job No." := rJob."No.";
+                                Rec."Job Status" := rJob.Status;
+                                Rec."Job No." := rJob."No.";
                             end;
                         "Audit Type"::Contact:
                             begin
@@ -628,18 +628,16 @@ table 50024 "HISAudit Header"
                 Job: Record Job;
             begin
                 if Job.Get("Job No.") then begin
-                    "Job Status" := Job.Status;
+                    Rec."Job Status" := Job.Status;
                     SetResponsible("Job No.");
                 end;
             end;
         }
-        field(41; "Job Status"; Option)
+        field(41; "Job Status"; Enum "Job STatus")
         {
             Caption = 'Job Status';
             Description = 'KVS Extend Status with Lost';
             InitValue = Open;
-            OptionCaption = 'Planning,Quote,Open,Completed,,,,,Lost,not available';
-            OptionMembers = Planning,Quote,Open,Completed,,,,,Lost,"not available";
         }
         field(42; "Begin Date"; Date)
         {
@@ -648,6 +646,10 @@ table 50024 "HISAudit Header"
         field(43; Mandatory; Boolean)
         {
             Caption = 'Mandatory';
+        }
+        field(44; IgnoreJobStatus; Boolean)
+        {
+            Caption = 'Ignore Job Status';
         }
         field(45; "Job Description"; Text[100])
         {

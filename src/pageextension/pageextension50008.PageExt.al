@@ -86,10 +86,7 @@ pageextension 50008 HISpageextension50008 extends "Customer Card"
                 var
                     AuditMgt: Codeunit "HISNew Audit Management";
                 begin
-                    // HIS140.DAKO++
-                    //AuditMgt.CreateAudit(2 {Customer},"No.",0 {},'','',0D);
-                    AuditMgt.CreateAudit(2, Rec."No.", 0, '', '', WorkDate(), '');
-                    // HIS140.DAKO--
+                    AuditMgt.CreateAudit(2, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', WorkDate(), '');
                 end;
             }
         }

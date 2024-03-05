@@ -47,7 +47,7 @@ codeunit 50501 "HISAddition Mgt."
         HasGotGLSetup := true;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Gen. Product Posting Group", 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Gen. Product Posting Group", OnAfterDeleteEvent, '', false, false)]
     local procedure DeleteAdditionRatesAfterDeleteGenProductGrp(var Rec: Record "Gen. Product Posting Group"; RunTrigger: Boolean)
     var
         AdditionRateLoc: Record "HISAddition Rate";
@@ -66,7 +66,7 @@ codeunit 50501 "HISAddition Mgt."
         AdditionRateLoc.DeleteAll(true);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Responsibility Center", 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Responsibility Center", OnAfterDeleteEvent, '', false, false)]
     local procedure DeleteAdditionRatesAfterDeleteResponsibilityCenter(var Rec: Record "Responsibility Center"; RunTrigger: Boolean)
     var
         AdditionRateLoc: Record "HISAddition Rate";
@@ -82,7 +82,7 @@ codeunit 50501 "HISAddition Mgt."
         AdditionRateLoc.DeleteAll(true);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Job, 'OnAfterValidateEvent', 'KVSPSAResponsibility Center', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, "KVSPSAResponsibility Center", false, false)]
     local procedure UpdateAdditionRatesAfterValidateResponsibilityCenterInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     var
         AdditionRate2Loc: Record "HISAddition Rate";
@@ -106,7 +106,7 @@ codeunit 50501 "HISAddition Mgt."
             until AdditionRateLoc.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", OnBeforeInsertEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeInsertJobLedgerEntry(var Rec: Record "Job Ledger Entry"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -117,7 +117,7 @@ codeunit 50501 "HISAddition Mgt."
         CalculateAdditionsInJobLedgerEntry(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", OnBeforeModifyEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeModifyJobLedgerEntry(var Rec: Record "Job Ledger Entry"; var xRec: Record "Job Ledger Entry"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -142,7 +142,7 @@ codeunit 50501 "HISAddition Mgt."
           JobLedgerEntryVar."HISSales Overhead (LCY)", JobLedgerEntryVar."HISAdministrationOverhead(LCY)", JobLedgerEntryVar."HISRisk Overhead (LCY)", JobLedgerEntryVar."HISInterest Overhead (LCY)");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeInsertEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeInsertPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -153,7 +153,7 @@ codeunit 50501 "HISAddition Mgt."
         CalculateAdditionsInPSAJobPSPLine(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeModifyEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeModifyPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -175,7 +175,7 @@ codeunit 50501 "HISAddition Mgt."
           PSAJobPSPLineVar."HISPSP Sales Overhead (LCY)", PSAJobPSPLineVar."HISPSPAdministration Oh. (LCY)", PSAJobPSPLineVar."HISPSP Risk Overhead (LCY)", PSAJobPSPLineVar."HISPSP Interest Overhead (LCY)");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnBeforeModifyEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeModifyPSAJobBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -202,7 +202,7 @@ codeunit 50501 "HISAddition Mgt."
             PSAJobBudgetLineVar.Validate("Unit Cost (LCY)", UnitCostLCYLoc);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Entry", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Entry", OnBeforeInsertEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeInsertPSAJobBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -214,7 +214,7 @@ codeunit 50501 "HISAddition Mgt."
         CalculateAdditionsInPSAJobBudgetEntry(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Entry", 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Entry", OnBeforeModifyEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeModifyPSAJobBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -243,7 +243,7 @@ codeunit 50501 "HISAddition Mgt."
           PSAJobBudgetEntryVar."HISSales Overhead (LCY)", PSAJobBudgetEntryVar."HISAdministrationOverhead(LCY)", PSAJobBudgetEntryVar."HISRisk Overhead (LCY)", PSAJobBudgetEntryVar."HISInterest Overhead (LCY)");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnAfterModifyEvent, '', false, false)]
     local procedure CalculateAdditionsInBudgetEntryAfterModifyBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; RunTrigger: Boolean)
     var
         PSAJobBudgetEntryLoc: Record "KVSPSA Job Budget Entry";
@@ -261,7 +261,7 @@ codeunit 50501 "HISAddition Mgt."
             until PSAJobBudgetEntryLoc.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"HISJob Forecast Detail Line", 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"HISJob Forecast Detail Line", OnBeforeModifyEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeModifyForecastDetailLine(var Rec: Record "HISJob Forecast Detail Line"; var xRec: Record "HISJob Forecast Detail Line"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -286,7 +286,7 @@ codeunit 50501 "HISAddition Mgt."
           JobForecastDetailLineVar."FC Sales Overhead (LCY)", JobForecastDetailLineVar."FC Administration Oh. (LCY)", JobForecastDetailLineVar."FC Risk Overhead (LCY)", JobForecastDetailLineVar."FC Interest Overhead (LCY)");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Account Entry", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Account Entry", OnBeforeInsertEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeInsertPSAJobAccountEntry(var Rec: Record "KVSPSA Job Account Entry"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -297,7 +297,7 @@ codeunit 50501 "HISAddition Mgt."
         CalculateAdditionsInPSAJobAccountEntry(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Account Entry", 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Account Entry", OnBeforeModifyEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeModifyPSAJobAccountEntry(var Rec: Record "KVSPSA Job Account Entry"; var xRec: Record "KVSPSA Job Account Entry"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -325,7 +325,7 @@ codeunit 50501 "HISAddition Mgt."
     end;
     // ToDo : Forecast
 #pragma warning disable AL0432
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnBeforeInsertEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeInsertJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -336,7 +336,7 @@ codeunit 50501 "HISAddition Mgt."
         CalculateAdditionsInJobForecastLine(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnBeforeModifyEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeModifyJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line"; var xRec: Record "KVSPSAJob Forecast Line"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -462,14 +462,14 @@ codeunit 50501 "HISAddition Mgt."
         TargetAmtVar := RoundAddition(BaseAmtPar * RateLoc / 100);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Resource, 'OnBeforeValidateEvent', 'Indirect Cost %', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Resource, OnBeforeValidateEvent, "Indirect Cost %", false, false)]
     local procedure GetActualIndirectCostBeforeValidateIndirectCostForRessource(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         Rec.TestField("Gen. Prod. Posting Group");
         Rec."Indirect Cost %" := GetAdditionLevel1('', Rec."Gen. Prod. Posting Group", WorkDate(), false);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Resource, 'OnAfterValidateEvent', 'Gen. Prod. Posting Group', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Resource, OnAfterValidateEvent, "Gen. Prod. Posting Group", false, false)]
     local procedure GetActualIndirectCostAfterValidateGenProdPostingGrpForRessource(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         Rec.TestField("Gen. Prod. Posting Group");
@@ -511,7 +511,7 @@ codeunit 50501 "HISAddition Mgt."
         exit(AddRetValue);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Resource Cost", 'OnBeforeValidateEvent', 'KVSPSAIndirect Cost %', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Resource Cost", OnBeforeValidateEvent, "KVSPSAIndirect Cost %", false, false)]
     local procedure GetActualIndirectCostBeforeValidateIndirectCostForRessourceCost(var Rec: Record "Resource Cost"; var xRec: Record "Resource Cost"; CurrFieldNo: Integer)
     var
         ResourceLoc: Record Resource;
@@ -539,35 +539,35 @@ codeunit 50501 "HISAddition Mgt."
         Rec."KVSPSAIndirect Cost %" := GetAdditionLevel1('', GenProductPostingGrpLoc, Rec."KVSPSAStarting Date", false);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Resource Cost", 'OnAfterValidateEvent', 'Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Resource Cost", OnAfterValidateEvent, Code, false, false)]
     local procedure ValidateIndirectCostAfterValidateCodeForRessourceCost(var Rec: Record "Resource Cost"; var xRec: Record "Resource Cost"; CurrFieldNo: Integer)
     begin
         if Rec."Direct Unit Cost" <> 0 then
             Rec.Validate("KVSPSAIndirect Cost %");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Resource Cost", 'OnAfterValidateEvent', 'KVSPSAStarting Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Resource Cost", OnAfterValidateEvent, "KVSPSAStarting Date", false, false)]
     local procedure ValidateIndirectCostAfterValidateStartingDateForRessourceCost(var Rec: Record "Resource Cost"; var xRec: Record "Resource Cost"; CurrFieldNo: Integer)
     begin
         if Rec."Direct Unit Cost" <> 0 then
             Rec.Validate("KVSPSAIndirect Cost %");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Resource Cost", 'OnAfterValidateEvent', 'Type', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Resource Cost", OnAfterValidateEvent, Type, false, false)]
     local procedure ValidateIndirectCostAfterValidateTypeForRessourceCost(var Rec: Record "Resource Cost"; var xRec: Record "Resource Cost"; CurrFieldNo: Integer)
     begin
         if Rec."Direct Unit Cost" <> 0 then
             Rec.Validate("KVSPSAIndirect Cost %");
     end;
 # pragma warning restore AL0432
-    [EventSubscriber(ObjectType::Table, Database::Item, 'OnBeforeValidateEvent', 'Costing Method', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnBeforeValidateEvent, "Costing Method", false, false)]
     local procedure ForbidCostingMethodStandardInItem(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     begin
         if Rec."Costing Method" = Rec."Costing Method"::Standard then
             Error(C_KVS_UnsupportedFieldNotSupportedErr, Rec.FieldCaption("Costing Method") + C_KVS_Space + Format(Rec."Costing Method"));
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, 'OnBeforeValidateEvent', 'Indirect Cost %', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnBeforeValidateEvent, "Indirect Cost %", false, false)]
     local procedure ForbidIndirectCostsInItem(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         GenProductPostingGroupLoc: Record "Gen. Product Posting Group";
@@ -579,7 +579,7 @@ codeunit 50501 "HISAddition Mgt."
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, 'OnBeforeValidateEvent', 'Overhead Rate', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnBeforeValidateEvent, "Overhead Rate", false, false)]
     local procedure ForbidOverheadRateInItem(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     begin
         if Rec."Overhead Rate" <> 0 then
@@ -600,7 +600,7 @@ codeunit 50501 "HISAddition Mgt."
         UnitCostRetValue := Round(UnitCostRetValue, GLSetup."Unit-Amount Rounding Precision");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Job, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterDeleteEvent, '', false, false)]
     local procedure DeleteJobAdditionRatesAfterDeleteJob(var Rec: Record Job; RunTrigger: Boolean)
     var
         AdditionRateLoc: Record "HISAddition Rate";
@@ -677,7 +677,7 @@ codeunit 50501 "HISAddition Mgt."
         ResponsibilityCenterCode := JobLoc."KVSPSAResponsibility Center";
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Gen. Product Posting Group", 'OnBeforeRenameEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Gen. Product Posting Group", OnBeforeRenameEvent, '', false, false)]
     local procedure UpdateAdditionRatesBeforeRenameGenProductPostingGrp(var Rec: Record "Gen. Product Posting Group"; var xRec: Record "Gen. Product Posting Group"; RunTrigger: Boolean)
     var
         AdditionRate2Loc: Record "HISAddition Rate";
@@ -693,7 +693,7 @@ codeunit 50501 "HISAddition Mgt."
             until AdditionRateLoc.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Responsibility Center", 'OnBeforeRenameEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Responsibility Center", OnBeforeRenameEvent, '', false, false)]
     local procedure UpdateAdditionRatesBeforeRenameResponsibilityCenter(var Rec: Record "Responsibility Center"; var xRec: Record "Responsibility Center"; RunTrigger: Boolean)
     var
         AdditionRate2Loc: Record "HISAddition Rate";
@@ -709,7 +709,7 @@ codeunit 50501 "HISAddition Mgt."
             until AdditionRateLoc.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Job, 'OnBeforeRenameEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeRenameEvent, '', false, false)]
     local procedure UpdateAdditionRatesBeforeRenameJob(var Rec: Record Job; var xRec: Record Job; RunTrigger: Boolean)
     var
         AdditionRate2Loc: Record "HISAddition Rate";
@@ -725,7 +725,7 @@ codeunit 50501 "HISAddition Mgt."
             until AdditionRateLoc.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnBeforeCheckLineTypeOnIndirectCostPercentUpdate', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeCheckLineTypeOnIndirectCostPercentUpdate, '', false, false)]
     local procedure SkipOnBeforeCheckLineTypeOnIndirectCostPercentUpdateForSeveralLineTypes(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
         if PurchaseLine.Type <> PurchaseLine.Type::"Charge (Item)" then

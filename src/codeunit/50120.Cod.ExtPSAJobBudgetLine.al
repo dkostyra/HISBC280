@@ -1,6 +1,6 @@
 codeunit 50120 "HISExt. PSA Job Budget Line"
 {
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnBeforeInsertEvent, '', false, false)]
     local procedure InsertOwnFieldsBeforeInsert(var Rec: Record "KVSPSA Job Budget Line"; RunTrigger: Boolean)
     var
         JobsSetupLoc: Record "Jobs Setup";

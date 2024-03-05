@@ -4,7 +4,7 @@ codeunit 50105 "Ext. Resource/Resource Group"
         EffortTypesDifferingMsg: Label 'In %1 %2 %3 %4 is entered, this differs from %3 %5 from %6 %7.';
         UpdateEffTypesInResQst: Label 'Do you want to change in all ressources in this group field %1 to %2?';
 
-    [EventSubscriber(ObjectType::Table, Database::"Resource Group", 'OnAfterValidateEvent', 'HISEffort Type Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Resource Group", OnAfterValidateEvent, "HISEffort Type Code", false, false)]
     local procedure UpdateEffTypesInResourceAfterValidateEffortTypeCodeInResGroup(var Rec: Record "Resource Group"; var xRec: Record "Resource Group"; CurrFieldNo: Integer)
     begin
         UpdateEffortTypeInRessources(Rec, xRec);
@@ -25,19 +25,19 @@ codeunit 50105 "Ext. Resource/Resource Group"
                 ResourceLoc.ModifyAll("HISEffort Type Code", ResourceGroup."HISEffort Type Code", false);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Resource, 'OnAfterValidateEvent', 'Resource Group No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Resource, OnAfterValidateEvent, "Resource Group No.", false, false)]
     local procedure CheckEffortTypeCombinationAfterValidateResourceGroupNoInResource(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         CheckEffortTypeCombination(Rec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Resource, 'OnAfterValidateEvent', 'HISEffort Type Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Resource, OnAfterValidateEvent, "HISEffort Type Code", false, false)]
     local procedure CheckEffortTypeCombinationAfterValidateEffortTypeCodeNoInResource(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         CheckEffortTypeCombination(Rec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Resource, 'OnBeforeValidateEvent', 'Use Time Sheet', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Resource, OnBeforeValidateEvent, "Use Time Sheet", false, false)]
     local procedure CheckUseTimeSheetBeforeValidateInResource(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         // ToDo : Missing Function "ExistUnprocessedTimeSheets"
@@ -48,7 +48,7 @@ codeunit 50105 "Ext. Resource/Resource Group"
         // end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Resource, 'OnBeforeValidateEvent', 'Time Sheet Owner User ID', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Resource, OnBeforeValidateEvent, "Time Sheet Owner User ID", false, false)]
     local procedure ImproveErrorMessageBeforeValidateTimeSheetOwnerUser(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         // ToDo : Missing Function "ExistUnprocessedTimeSheets"
@@ -59,7 +59,7 @@ codeunit 50105 "Ext. Resource/Resource Group"
         // end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Resource, 'OnBeforeValidateEvent', 'Time Sheet Approver User ID', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Resource, OnBeforeValidateEvent, "Time Sheet Approver User ID", false, false)]
     local procedure ImproveErrorMessageBeforeValidateTimeSheetApproverUserID(var Rec: Record Resource; var xRec: Record Resource; CurrFieldNo: Integer)
     begin
         // ToDo : Missing Function "ExistUnprocessedTimeSheets"

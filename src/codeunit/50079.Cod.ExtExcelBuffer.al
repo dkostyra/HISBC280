@@ -1,6 +1,6 @@
 codeunit 50079 "HISExt. Excel Buffer"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Excel Buffer", 'OnBeforeParseCellValue', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Excel Buffer", OnBeforeParseCellValue, '', false, false)]
     local procedure ParseCellValueForX2Excel(var ExcelBuffer: Record "Excel Buffer"; var Value: Text; var FormatString: Text; var IsHandled: Boolean)
     var
         Decimal: Decimal;

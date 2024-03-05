@@ -1,5 +1,5 @@
 #pragma implicitwith disable
-pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
+pageextension 50233 HISPSAJobForecastCard extends "KVSPSAJob Forecast Card"
 {
     // #1..18
     //

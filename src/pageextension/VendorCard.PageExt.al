@@ -1,5 +1,4 @@
-#pragma implicitwith disable
-pageextension 50011 HISpageextension50011 extends "Vendor Card"
+pageextension 50011 HISVendorCard extends "Vendor Card"
 {
     // #1..135
     //
@@ -81,31 +80,28 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
             {
                 ApplicationArea = All;
             }
-            field("HISOPP Advice Shipping Address"; Rec."OPP Advice Shipping Address")
-            {
-                ApplicationArea = All;
-            }
         }
-        // ToDo : ECM File Plan Integration
-        // addafter(Control1905767507)
-        // {
-        //     part(QueryPart; HISHitlistByPart)
-        //     {
-        //         Caption = 'DMS-Documents';
-        //         Description = 'ECM';
-        //         Visible = false;
-        //     }
-        // }
-        // addafter(Control1905767507)
-        // {
-        //     part(FilePlan; HISFilePlan)
-        //     {
-        //         Caption = 'File Plan';
-        //         Description = 'ECM';
-        //         Visible = true;
-        //     }
-        // }
     }
+    // ToDo : ECM File Plan Integration
+    // addafter(Control1905767507)
+    // {
+    //     part(QueryPart; HISHitlistByPart)
+    //     {
+    //         Caption = 'DMS-Documents';
+    //         Description = 'ECM';
+    //         Visible = false;
+    //     }
+    // }
+    // addafter(Control1905767507)
+    // {
+    //     part(FilePlan; HISFilePlan)
+    //     {
+    //         Caption = 'File Plan';
+    //         Description = 'ECM';
+    //         Visible = true;
+    //     }
+    // }
+
     actions
     {
         addafter(PayVendor)
@@ -121,10 +117,7 @@ pageextension 50011 HISpageextension50011 extends "Vendor Card"
                 var
                     AuditMgt: Codeunit "HISNew Audit Management";
                 begin
-                    // HIS140.DAKO++
-                    //AuditMgt.CreateAudit(1 {Vendor},"No.",0 {},'','',0D);
-                    AuditMgt.CreateAudit(1, Rec."No.", 0, '', '', WorkDate(), '');
-                    // HIS140.DAKO--
+                    AuditMgt.CreateAudit(1, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', WorkDate(), '');
                 end;
             }
             action("HISAudit Sequence Setup")

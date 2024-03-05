@@ -1,5 +1,5 @@
 #pragma implicitwith disable
-pageextension 50014 HISpageextension50014 extends "Item Card"
+pageextension 50014 HISItemCard extends "Item Card"
 {
     // #1..109
     //
@@ -331,7 +331,9 @@ pageextension 50014 HISpageextension50014 extends "Item Card"
                 ApplicationArea = Advanced;
                 Caption = 'Prices';
                 Image = Price;
-                RunObject = page "Purchase Prices";
+#pragma warning disable AL0432
+                RunObject = page "Purchase Prices"; // TODO New PRiceLogtc - vermutlich kann die Page ganze entfallen.
+#pragma warning rRestore AL0432
                 RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.");
                 ToolTip = 'View or set up different prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';

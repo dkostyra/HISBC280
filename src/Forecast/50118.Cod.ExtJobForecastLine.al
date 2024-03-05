@@ -1,13 +1,13 @@
 # pragma warning disable AL0432
 codeunit 50118 "HISExt. Job Forecast Line"
 {
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnBeforeInsertEvent, '', false, false)]
     local procedure FillJobAccountSetupOnBeforeInsert(var Rec: Record "KVSPSAJob Forecast Line"; RunTrigger: Boolean)
     begin
         FillJobAccountSetup(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnBeforeModifyEvent, '', false, false)]
     local procedure FillJobAccountSetupOnBeforeModify(var Rec: Record "KVSPSAJob Forecast Line"; var xRec: Record "KVSPSAJob Forecast Line"; RunTrigger: Boolean)
     begin
         FillJobAccountSetup(Rec);

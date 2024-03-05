@@ -3,7 +3,7 @@ codeunit 50104 "HISExt. Gen. Journal Line"
     var
         DimensionManagement: Codeunit DimensionManagement;
 
-    [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", OnBeforeInsertEvent, '', false, false)]
     local procedure GetFAPostingDimBeforeInsertGenJournalLine(var Rec: Record "Gen. Journal Line"; RunTrigger: Boolean)
     begin
         if not RunTrigger then
@@ -12,13 +12,13 @@ codeunit 50104 "HISExt. Gen. Journal Line"
         GetFAPostingTypeDim(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", 'OnAfterValidateEvent', 'Bal. Account No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", OnAfterValidateEvent, "Bal. Account No.", false, false)]
     local procedure GetFAPostingDimAfterValidateBalAccountNoInGenJournalLine(var Rec: Record "Gen. Journal Line"; var xRec: Record "Gen. Journal Line"; CurrFieldNo: Integer)
     begin
         GetFAPostingTypeDim(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", 'OnAfterValidateEvent', 'FA Posting Type', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", OnAfterValidateEvent, "FA Posting Type", false, false)]
     local procedure GetFAPostingDimAfterValidateFAPostingTypeInGenJournalLine(var Rec: Record "Gen. Journal Line"; var xRec: Record "Gen. Journal Line"; CurrFieldNo: Integer)
     begin
         GetFAPostingTypeDim(Rec);

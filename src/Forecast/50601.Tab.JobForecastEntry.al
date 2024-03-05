@@ -246,31 +246,31 @@ table 50601 "HISJob Forecast Entry"
         if "No." = '' then
             exit;
         case Type of
-            Type::"Account (G/L)":
+            Enum::HISForecastEntryType::"G/L Account":
                 begin
                     GLAccountLoc.Get("No.");
                     GLAccountLoc.TestField("Gen. Prod. Posting Group");
                     exit(GLAccountLoc."Gen. Prod. Posting Group");
                 end;
-            Type::"Group (Resource)":
+            Enum::HISForecastEntryType::"Group (Resource)":
                 begin
                     ResourceGroupLoc.Get("No.");
                     ResourceGroupLoc.TestField(KVSPSAGenProductPostingGroup);
                     exit(ResourceGroupLoc.KVSPSAGenProductPostingGroup);
                 end;
-            Type::Resource:
+            enum::HISForecastEntryType::Resource:
                 begin
                     ResourceLoc.Get("No.");
                     ResourceLoc.TestField("Gen. Prod. Posting Group");
                     exit(ResourceLoc."Gen. Prod. Posting Group");
                 end;
-            Type::Item:
+            Enum::HISForecastEntryType::Item:
                 begin
                     ItemLoc.Get("No.");
                     ItemLoc.TestField("Gen. Prod. Posting Group");
                     exit(ItemLoc."Gen. Prod. Posting Group");
                 end;
-            Type::"Work Package":
+            Enum::HISForecastEntryType::WorkPackage:
                 begin
                     WorkPackageLoc.Get("No.");
                     exit(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));

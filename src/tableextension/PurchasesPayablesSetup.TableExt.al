@@ -1,4 +1,4 @@
-tableextension 50053 "HISPurchases & Payables Setup" extends "Purchases & Payables Setup"
+tableextension 50053 "HISPurchasesPayablesSetup" extends "Purchases & Payables Setup"
 {
     // #1..118
     //
@@ -159,43 +159,37 @@ tableextension 50053 "HISPurchases & Payables Setup" extends "Purchases & Payabl
         {
             Caption = 'Create Purchase Quote Permission Set Role ID';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
-            TableRelation = "Permission Set";
+            TableRelation = "Tenant Permission Set";
         }
         field(50301; HISCrPurchOrdPermRoleID; Code[20])
         {
             Caption = 'Create Purchase Order Permission Set Role ID';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
-            TableRelation = "Permission Set";
+            TableRelation = "Tenant Permission Set";
         }
         field(50302; HISCrPurchInvPermRoleID; Code[20])
         {
             Caption = 'Create Purchase Invoice Permission Set Role ID';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
-            TableRelation = "Permission Set";
+            TableRelation = "Tenant Permission Set";
         }
         field(50303; HISCrPurchCrMePermRoleID; Code[20])
         {
             Caption = 'Create Purchase Credit Memo Permission Set Role ID';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
-            TableRelation = "Permission Set";
+            TableRelation = "Tenant Permission Set";
         }
         field(50304; HISCrPurchBlOrdPermRoleID; Code[20])
         {
             Caption = 'Create Purchase Blanket Order Permission Set Role ID';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
-            TableRelation = "Permission Set";
+            TableRelation = "Tenant Permission Set";
         }
         field(50305; HISCrPurchRetOPermRoleID; Code[20])
         {
             Caption = 'Create Purchase Return Order Permission Set Role ID';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
-            TableRelation = "Permission Set";
+            TableRelation = "Tenant Permission Set";
         }
         field(50400; "HISDummy Vendor No."; Code[20])
         {

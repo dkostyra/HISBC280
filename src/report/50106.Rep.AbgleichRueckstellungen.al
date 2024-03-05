@@ -147,7 +147,7 @@ report 50106 "HISAbgleich Rueckstellungen"
                         MatchBuffer."Entry No." := NextEntryNo;
                         NextEntryNo += 1;
                         MatchBuffer."Bal. Account No." := GLIntegration.Code;
-                        MatchBuffer."Account Type" := 0;
+                        MatchBuffer."Account Type" := Enum::"Matching Ledger Account Type"::Customer;
                         MatchBuffer."Document No." := JobNo;
                         if ActAmt > 0 then
                             MatchBuffer."Account No." := GLIntegration."Debit Account Activation"
@@ -171,7 +171,7 @@ report 50106 "HISAbgleich Rueckstellungen"
                         MatchBuffer."Entry No." := NextEntryNo;
                         NextEntryNo += 1;
                         MatchBuffer."Bal. Account No." := GLIntegration.Code;
-                        MatchBuffer."Account Type" := 1;
+                        MatchBuffer."Account Type" := ENum::"Matching Ledger Account Type"::vendor;
                         MatchBuffer."Document No." := JobNo;
                         if DeActAmt > 0 then
                             MatchBuffer."Account No." := GLIntegration."Debit Account Deactivation"

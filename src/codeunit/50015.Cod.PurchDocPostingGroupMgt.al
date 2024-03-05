@@ -5,7 +5,7 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
         Text004: Label 'Do you want to change %1?';
         Text016: Label 'If you change %1 in related %2 %3, the existing purchase lines will be deleted and new purchase lines based on the new information in the header will be created.\\';
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterValidateEvent', 'Gen. Bus. Posting Group', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Gen. Bus. Posting Group", false, false)]
     local procedure SyncGenBusPostGroupBetweenPurchInvAndOrderAfterValidateInT38(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary or not (Rec."Document Type" in [Rec."Document Type"::Order, Rec."Document Type"::Invoice]) then
@@ -15,7 +15,7 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
             CopyGenBusPostGroup(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterValidateEvent', 'VAT Bus. Posting Group', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "VAT Bus. Posting Group", false, false)]
     local procedure SyncVATBusPostGroupBetweenPurchInvAndOrderAfterValidateInT38(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary or not (Rec."Document Type" in [Rec."Document Type"::Order, Rec."Document Type"::Invoice]) then
@@ -130,7 +130,7 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
         exit(false);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePostPurchaseDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforePostPurchaseDoc, '', false, false)]
     local procedure CheckMatchingPostingGroupsBeforePostPurchaseDoc(var PurchaseHeader: Record "Purchase Header")
     var
         PurchaseLineLoc: Record "Purchase Line";

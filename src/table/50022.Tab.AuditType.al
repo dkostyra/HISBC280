@@ -74,11 +74,9 @@ table 50022 "HISAudit Type"
         {
             Caption = 'Optional';
         }
-        //field(41; "Job Status"; Option)
-        field(41; "Job Status"; Enum HISAuditJobStatus)
+        field(41; "Job Status"; Enum "Job Status")
         {
             Caption = 'Job Status';
-            Description = 'KVS Extend Status with Lost';
         }
         field(42; "Area"; Option)
         {
@@ -89,6 +87,10 @@ table 50022 "HISAudit Type"
         field(43; "Job Audit"; Boolean)
         {
             Caption = 'Job Audit';
+        }
+        field(44; IgnoreJobStatus; Boolean)
+        {
+            Caption = 'Ignore Job Status';
         }
         field(45; "Profile Questionnaire Code"; Code[20])
         {

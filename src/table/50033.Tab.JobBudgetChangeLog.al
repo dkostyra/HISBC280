@@ -48,7 +48,7 @@ table 50033 "HISJob Budget Change Log"
         {
             Caption = 'Active';
         }
-        field(11; "Work Status"; Integer)
+        field(11; "Work Status"; Enum KVSPSAWorkStatusType)
         {
             Caption = 'Work Status';
         }

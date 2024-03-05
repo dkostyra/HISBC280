@@ -205,7 +205,9 @@ codeunit 50057 "HISImport PSP with Budget"
     var
         BudgetEntry: Record "KVSPSA Job Budget Entry";
         BudgetLine: Record "KVSPSA Job Budget Line";
-        ResCost: Record "Resource Cost";
+#pragma warning disable AL0432
+        ResCost: Record "Resource Cost"; // TODO NewPriceLogic
+#pragma warning restore AL0432
         ResGrp: Record "Resource Group";
     begin
         if PSPLine."No." = 'ERLÖSE' then begin

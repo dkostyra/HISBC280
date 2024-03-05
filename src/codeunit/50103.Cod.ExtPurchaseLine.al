@@ -6,7 +6,7 @@ codeunit 50103 "HISExt. Purchase Line"
         KeepDescrAnswerQst: Label 'Do you want to keep your decision for further Document Lines? You will not be asked again until you restart BC.';
         goDescrDecision: Option " ","Keep Description","Overwrite Description";
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeInsertEvent, '', false, false)]
     local procedure GetFAPostingDimBeforeInsertPurchaseLine(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     begin
         if not RunTrigger then
@@ -15,7 +15,7 @@ codeunit 50103 "HISExt. Purchase Line"
         GetFAPostingDim(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "No.", false, false)]
     local procedure GetFAPostingDimAfterValidateNoinPurchaseLine(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
         if Rec."No." = '' then
@@ -24,13 +24,13 @@ codeunit 50103 "HISExt. Purchase Line"
         GetFAPostingDim(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnValidateNoOnCopyFromTempPurchLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateNoOnCopyFromTempPurchLine, '', false, false)]
     local procedure KeepPriceOriginValidateNoOnCopyFromTempPurchLine(var PurchLine: Record "Purchase Line"; TempPurchaseLine: Record "Purchase Line" temporary)
     begin
         PurchLine.KVSKBAPriceOrigin := TempPurchaseLine.KVSKBAPriceOrigin;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterAssignHeaderValues', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignHeaderValues, '', false, false)]
     local procedure FillReceiptNotLasterThanAfterAssignHeaderValues(var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
     begin
         // HIS399.DAKO++
@@ -38,13 +38,13 @@ codeunit 50103 "HISExt. Purchase Line"
         // HIS399.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterAssignGLAccountValues', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignGLAccountValues, '', false, false)]
     local procedure FillIndirectCostAfterAssignGLAccountValues(var PurchLine: Record "Purchase Line"; GLAccount: Record "G/L Account")
     begin
         PurchLine."Indirect Cost %" := AdditionMgt.GetAdditionLevel1(PurchLine."Job No.", GLAccount."Gen. Prod. Posting Group", PurchLine.GetDate(), false);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterAssignItemValues', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignItemValues, '', false, false)]
     local procedure FillIndirectCostAfterAssignItemValues(var PurchLine: Record "Purchase Line"; Item: Record Item)
     var
         AdditionMgt: Codeunit "HISAddition Mgt.";
@@ -61,7 +61,7 @@ codeunit 50103 "HISExt. Purchase Line"
     //     PurchaseLineVar."Indirect Cost %" := AdditionMgt.GetAdditionLevel1(PurchaseLineVar."Job No.", Resource."Gen. Prod. Posting Group", PurchaseLineVar.GetDate, false);
     // end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnBeforeValidateEvent', 'Job No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeValidateEvent, "Job No.", false, false)]
     local procedure TestStatusBeforeValidateJobNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
         // HIS375.DAKO++
@@ -69,19 +69,19 @@ codeunit 50103 "HISExt. Purchase Line"
         // HIS375.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Unit Cost (LCY)', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Unit Cost (LCY)", false, false)]
     local procedure InitOutStandingAmountAfterValidateUnitCostLCY(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
         Rec.InitOutstandingAmount();
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Job No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Job No.", false, false)]
     local procedure UpdateIndirectUnitCostAfterValidateJobNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
         UpdateIndirectUnitCost(Rec, false);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterInitOutstandingAmount', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterInitOutstandingAmount, '', false, false)]
     local procedure InitOutStdAmtWithGKAfterInitOutStandingAmount(var PurchLine: Record "Purchase Line"; xPurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header"; Currency: Record Currency)
     begin
         if PurchLine.Quantity = 0 then begin
@@ -153,7 +153,7 @@ codeunit 50103 "HISExt. Purchase Line"
         DimensionManagement.UpdateGlobalDimFromDimSetID(PurchaseLineVar."Dimension Set ID", PurchaseLineVar."Shortcut Dimension 1 Code", PurchaseLineVar."Shortcut Dimension 2 Code");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterModifyEvent, '', false, false)]
     local procedure KeepDescriptionOnModifyPurchLine(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; RunTrigger: Boolean)
     var
         DmyDoc: Record "CDC Document";
@@ -202,7 +202,7 @@ codeunit 50103 "HISExt. Purchase Line"
         // HIS426.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnBeforeTestStatusOpen', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeTestStatusOpen, '', false, false)]
     local procedure TestFinishEntry(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header")
     var
         PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
@@ -220,7 +220,7 @@ codeunit 50103 "HISExt. Purchase Line"
         // HIS375.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterModifyEvent, '', false, false)]
     internal procedure SendPromisedReceiptMail(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; RunTrigger: Boolean)
     var
         ActiveSession: Record "Active Session";

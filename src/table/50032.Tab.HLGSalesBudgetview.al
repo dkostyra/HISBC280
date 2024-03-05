@@ -11,7 +11,7 @@ table 50032 "HISHLG Sales Budget view"
             NotBlank = true;
             TableRelation = Job;
         }
-        field(5; Type; Option)
+        field(5; Type; Enum KVSPSAJobBudgetLineType)
         {
             CalcFormula = lookup("KVSPSA Job Budget Line".Type where("Job No." = field("Job No."),
                                                                    "Job Budget Name" = field("Job Budget Name"),
@@ -21,8 +21,6 @@ table 50032 "HISHLG Sales Budget view"
             Caption = 'Type';
             Editable = false;
             FieldClass = FlowField;
-            OptionCaption = 'Resource,Item,Account (G/L),Group (Resource)';
-            OptionMembers = Resource,Item,"Account (G/L)","Group (Resource)";
         }
         field(6; "No."; Code[20])
         {

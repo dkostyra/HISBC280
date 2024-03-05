@@ -186,7 +186,7 @@ table 50012 HISEquipment
                     "Responsible to" := 0D;
                     Status_old := Status_old::"loaned out";
                     Status := Status::"loaned out";
-                    "Block Reason" := 0;
+                    "Block Reason" := Enum::HISEquipmentBlockReason::Empty;
                     "Location Code" := '';
                     Modify();
                     CreateNewHandOverEntry();
@@ -535,7 +535,7 @@ table 50012 HISEquipment
             // OptionMembers = ready,"loaned out","under repair",blocked;
         }
         //field(111; "Block Reason"; Option)
-        field(111; "Block Reason"; Enum HISEquipmentBlockReasons)
+        field(111; "Block Reason"; Enum HISEquipmentBlockReason)
         {
             Caption = 'Block Reason';
             // OptionCaption = ' ,disposed,Loss,back to owner,sold,spare parts dispenser';

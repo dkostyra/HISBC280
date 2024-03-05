@@ -1,18 +1,18 @@
 codeunit 50117 "HISExt. Job Document Line"
 {
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Line", 'OnAfterValidateEvent', 'Quantity', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Line", OnAfterValidateEvent, Quantity, false, false)]
     local procedure CalcTotalGrossWeightAfterValidateQuantity(var Rec: Record "KVSPSAJob Document Line"; var xRec: Record "KVSPSAJob Document Line"; CurrFieldNo: Integer)
     begin
         CalcTotalGrossWeight(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Line", 'OnAfterValidateEvent', 'Gross Weight', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Line", OnAfterValidateEvent, "Gross Weight", false, false)]
     local procedure CalcTotalGrossWeightAfterValidateGrossWeight(var Rec: Record "KVSPSAJob Document Line"; var xRec: Record "KVSPSAJob Document Line"; CurrFieldNo: Integer)
     begin
         CalcTotalGrossWeight(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Line", 'OnBeforeValidateEvent', 'Direct Unit Cost (LCY)', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Line", OnBeforeValidateEvent, "Direct Unit Cost (LCY)", false, false)]
     local procedure CalcUnitCostsByDirectUnitCostBeforeValidateDirectUnitCostLCY(var Rec: Record "KVSPSAJob Document Line"; var xRec: Record "KVSPSAJob Document Line"; CurrFieldNo: Integer)
     var
         ItemLoc: Record Item;

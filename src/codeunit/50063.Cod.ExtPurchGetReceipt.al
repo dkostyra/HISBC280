@@ -3,7 +3,7 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
     var
         UpdateDifferingValueQst: Label 'The Order Field %1 %2 is different to existing Value %3. Do you want to update Invoice Header?';
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Receipt", 'OnBeforeTransferLineToPurchaseDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Receipt", OnBeforeTransferLineToPurchaseDoc, '', false, false)]
     local procedure UpdateSeveralFieldsFromOrderBeforeTransferLineToPurchaseDoc(var PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchaseHeader: Record "Purchase Header"; var TransferLine: Boolean)
     var
         OrderPurchaseHeaderLoc: Record "Purchase Header";
@@ -49,7 +49,7 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
         //HIS359.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", 'OnAfterCopyFromPurchRcptLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", OnAfterCopyFromPurchRcptLine, '', false, false)]
     local procedure CreateDCRelationShipAfterCopyFromPurchRcptLine(var PurchaseLine: Record "Purchase Line"; PurchRcptLine: Record "Purch. Rcpt. Line")
     var
         CDCPurchaseLineRelationshipLoc: Record "CDC Purchase Line Relationship";
@@ -58,7 +58,7 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
         //HIS359.DAKO++
         if PurchaseLine."Document Type" <> PurchaseLine."Document Type"::Invoice then begin
             CDCPurchaseLineRelationshipLoc.Init();
-            CDCPurchaseLineRelationshipLoc."Document Type" := HISConvertEnum.ConvertFromPurchDocTypeToDocCAptDocTypeOption(PurchaseLine."Document Type";
+            CDCPurchaseLineRelationshipLoc."Document Type" := HISConvertEnum.ConvertFromPurchDocTypeToDocCAptDocTypeOption(PurchaseLine."Document Type");
             CDCPurchaseLineRelationshipLoc."Document No." := PurchaseLine."Document No.";
             CDCPurchaseLineRelationshipLoc."Document Line No." := PurchaseLine."Line No.";
             CDCPurchaseLineRelationshipLoc."Related Document Type" := CDCPurchaseLineRelationshipLoc."Document Type"::Order;

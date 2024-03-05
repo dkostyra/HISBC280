@@ -546,7 +546,8 @@ codeunit 50005 "HIS Management"
                 rJob.Get(pDocumentNo);
                 if AuditType."Job Audit" then begin
                     AuditHeader.SetRange("Job No.", rJob."No.");
-                    AuditHeader.SetRange("Job Status", rJob.Status);
+                    if not AuditHeader.IgnoreJobStatus then
+                        AuditHeader.SetRange("Job Status", rJob.Status);
                 end else
                     AuditHeader.SetRange("Job No.", rJob."No.");
             end;
@@ -1008,7 +1009,7 @@ codeunit 50005 "HIS Management"
                 Error(txtEndProcess);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnBeforeVATRegistrationValidation', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Vendor, OnBeforeVATRegistrationValidation, '', false, false)]
     local procedure EvaluateVATRegNoCheck(var Vendor: Record Vendor; var IsHandled: Boolean)
     var
         PurchSetup: Record "Purchases & Payables Setup";

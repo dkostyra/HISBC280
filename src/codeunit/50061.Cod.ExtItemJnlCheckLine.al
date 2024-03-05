@@ -3,7 +3,7 @@ codeunit 50061 "HISExt. Item Jnl.-Check Line"
     var
         ChangeItemNetWeightQst: Label 'Change weight %2 on Item %1 to %3?';
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", 'OnAfterCheckItemJnlLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", OnAfterCheckItemJnlLine, '', false, false)]
     local procedure UpdateItemWithQstAfterCheckItemJnlLine(var ItemJnlLine: Record "Item Journal Line"; CalledFromInvtPutawayPick: Boolean; CalledFromAdjustment: Boolean)
     var
         ItemLoc: Record Item;

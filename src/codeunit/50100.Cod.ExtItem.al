@@ -1,6 +1,6 @@
 codeunit 50100 "HISExt. Item"
 {
-    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterInsertEvent, '', false, false)]
     local procedure CreateItemBarcodeAfterInsertItem(var Rec: Record Item; RunTrigger: Boolean)
     begin
         if not RunTrigger then
@@ -27,7 +27,7 @@ codeunit 50100 "HISExt. Item"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Vendor Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "Vendor Item No.", false, false)]
     local procedure InsertItemVendorAfterValidateVendorItemNoInItem(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     begin
         UpdateVendorItemNoInItemVendor(Rec, xRec);
@@ -69,7 +69,7 @@ codeunit 50100 "HISExt. Item"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterInsertEvent, '', false, false)]
     internal procedure CreateNo2AfterInsertItem(var Rec: Record Item; RunTrigger: Boolean)
     begin
         // HIS.DAKO++
@@ -80,7 +80,7 @@ codeunit 50100 "HISExt. Item"
         CreateNo2(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterModifyEvent, '', false, false)]
     internal procedure CreateNo2OnModifyItem(var Rec: Record Item; var xRec: Record Item; RunTrigger: Boolean)
     begin
         // HIS.DAKO++

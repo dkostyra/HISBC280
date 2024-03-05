@@ -4,7 +4,7 @@ codeunit 50400 "HISCheck Performance Date"
         SalesSetup: Record "Sales & Receivables Setup";
         C_ProceedWithoutEfficiencyPeriodQst: Label 'In %1 %2, no %3 has been entered. Do you want to continue nonetheless?';
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnCheckSalesReleaseRestrictions', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnCheckSalesReleaseRestrictions, '', false, false)]
     local procedure CheckPerformanceDateOnRelease(var Sender: Record "Sales Header")
     begin
         SalesSetup.Get();
@@ -19,7 +19,7 @@ codeunit 50400 "HISCheck Performance Date"
             AskUser(Sender);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnCheckSalesPostRestrictions', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnCheckSalesPostRestrictions, '', false, false)]
     local procedure CheckPerformanceDateOnPost(var Sender: Record "Sales Header")
     begin
         SalesSetup.Get();

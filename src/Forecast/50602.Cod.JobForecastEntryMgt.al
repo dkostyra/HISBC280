@@ -94,7 +94,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         NextEntryNo := NextEntryNo + 1;
         JobForecastEntryLoc."Job Forecast No." := JobForecastLineVar."Job Forecast No.";
         JobForecastEntryLoc."Job No." := JobForecastLineVar."Job No.";
-        JobForecastEntryLoc.Type := JobForecastEntryLoc.Type::"Work Package";
+        JobForecastEntryLoc.Type := Enum::HISForecastEntryType::WorkPackage;
         JobForecastEntryLoc."No." := JobForecastLineVar."Work Package Code";
         JobForecastEntryLoc."Shortcut Dimension 1 Code" := JobForecastLineVar."HISShortcut Dimension 1 Code";
         JobForecastEntryLoc."Shortcut Dimension 2 Code" := JobForecastLineVar."HISShortcut Dimension 2 Code";
@@ -163,7 +163,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         exit(JobForecastEntryLoc."Entry No." + 1);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Job, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterDeleteEvent, '', false, false)]
     local procedure DeleteJobForecastEntriesAfterDeleteJob(var Rec: Record Job; RunTrigger: Boolean)
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
@@ -194,7 +194,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         ReactivateLatestVersion(JobForecastHeader);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Header", 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Header", OnAfterDeleteEvent, '', false, false)]
     local procedure ReactivateLatestVersionOnDelete(var Rec: Record "KVSPSAJob Forecast Header"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then

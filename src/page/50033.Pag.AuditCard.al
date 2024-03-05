@@ -103,6 +103,11 @@ page 50033 "HISAudit Card"
                     Editable = false;
                     Importance = Additional;
                 }
+                field(IgnoreJobStatus; Rec.IgnoreJobStatus)
+                {
+                    Editable = false;
+                    Importance = Additional;
+                }
                 field("Mail sent"; Rec."Mail sent")
                 {
                     Importance = Additional;

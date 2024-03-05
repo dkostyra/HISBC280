@@ -143,7 +143,7 @@ pageextension 50110 HISpageextension50110 extends "Contact List"
                     AuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS140.DAKO++
-                    AuditMgt.CreateAudit(4 /*Contact*/, Rec."No.", 0 /**/, '', '', 0D, '');
+                    AuditMgt.CreateAudit(4 /*Contact*/, Rec."No.", Enum::HISAuditDocumentTypes::Empty /**/, '', '', 0D, '');
                     // HIS140.DAKO--
                 end;
             }

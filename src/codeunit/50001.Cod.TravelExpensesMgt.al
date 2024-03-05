@@ -1,6 +1,6 @@
 codeunit 50001 "HISTravel Expenses Mgt."
 {
-    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", OnAfterInsertEvent, '', false, false)]
     local procedure SetCountryCodeOnTEPartAccount(var Rec: Record "CRK Part Account"; RunTrigger: Boolean)
     var
         CRKSetupLoc: Record "CRK Setup";

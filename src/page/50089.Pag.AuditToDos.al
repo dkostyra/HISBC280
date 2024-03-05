@@ -46,6 +46,10 @@ page 50089 "HISAudit To-Dos"
                 {
                     Editable = false;
                 }
+                field(IgnoreJobStatus; Rec.IgnoreJobStatus)
+                {
+                    Editable = false;
+                }
                 field("Document Type"; Rec."Document Type")
                 {
                     Editable = false;

@@ -625,7 +625,7 @@ pageextension 50037 HISJobCard extends "Job Card"
                         AuditMgt: Codeunit "HISNew Audit Management";
                     begin
                         // HIS140.DAKO++
-                        AuditMgt.CreateAudit(3 /*Job*/, Rec."No.", 0 /*Nothing*/, '', '', Rec."Starting Date", Rec."No.");
+                        AuditMgt.CreateAudit(3 /*Job*/, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', Rec."Starting Date", Rec."No.");
                         // HIS140.DAKO--
                     end;
                 }

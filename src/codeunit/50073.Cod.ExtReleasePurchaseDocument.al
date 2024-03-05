@@ -4,7 +4,7 @@ codeunit 50073 "Ext. Release Purchase Document"
         C_KVS_NoPermissionsForReleaseErr: Label 'You have no permission to release this document.';
         HIS_txt_RemPmtDisc: Label 'The entered value %1 for "Remaining Pmt. Disc. possible" is higher than Payment Discount %2. ';
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", 'OnCodeOnAfterCheck', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnCodeOnAfterCheck, '', false, false)]
     local procedure CheckCodeOnAfterCheck(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var LinesWereModified: Boolean)
     var
         PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
@@ -26,7 +26,7 @@ codeunit 50073 "Ext. Release Purchase Document"
         // HIS22.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", 'OnCodeOnBeforeModifyHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnCodeOnBeforeModifyHeader, '', false, false)]
     local procedure FillAwfAmountCodeOnBeforeModifyHeader(var PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; PreviewMode: Boolean; var LinesWereModified: Boolean)
     begin
         // HIS060.dako++
@@ -35,7 +35,7 @@ codeunit 50073 "Ext. Release Purchase Document"
         // HIS060.dako--
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", 'OnBeforePerformManualCheckAndRelease', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnBeforePerformManualCheckAndRelease, '', false, false)]
     local procedure CheckUserAllowanceBeforePerformManualCheckAndRelease(var PurchHeader: Record "Purchase Header"; PreviewMode: Boolean)
     var
         UserSetupLoc: Record "User Setup";

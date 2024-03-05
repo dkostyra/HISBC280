@@ -1,20 +1,6 @@
-pageextension 50076 HISpageextension50076 extends "Report Selection - Sales"
+pageextension 50076 HISReportSelectionSales extends "Report Selection - Sales"
 {
-    // #1..45
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-06  stw     270          Insert new Usage for Sales Proforma Credit Memo
-    layout
-    {
-        modify(ReportUsage)
-        {
-            OptionCaption = 'Quote,Blanket Order,Order,Invoice,Work Order,Return Order,Credit Memo,Shipment,Return Receipt,Sales Document - Test,Prepayment Document - Test,Archived Quote,Archived Order,Archived Return Order,Pick Instruction,Customer Statement,Draft Invoice,Pro Forma Invoice,Archived Blanket Order,,,,,,,,,Contract Confirm.,Advance Invoice,Advance Credit Memo,Advance Closing Credit Memo,,,Pro Forma Credit Memo';
-        }
-    }
+
 
     //Unsupported feature: Property Modification (OptionString) on "ReportUsage2(Variable 1000)".
 

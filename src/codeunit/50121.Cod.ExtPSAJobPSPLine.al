@@ -3,7 +3,7 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
     var
         C_KVS_WorkStatusErr: Label 'You are not allowed to use Work Status %1, because Work Package has Status %2.';
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, 'OnBeforeValidateEvent', 'Work Status', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, "Work Status", false, false)]
     local procedure CheckWorkStatusBeforeValidateWorkStatus(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         // HIS321.DAKO++

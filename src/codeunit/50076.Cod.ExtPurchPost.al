@@ -17,7 +17,7 @@ codeunit 50076 "HISExt. Purch. Post"
         // HIS087.dako--
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post (Yes/No)", 'OnBeforeRunPurchPost', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post (Yes/No)", OnBeforeRunPurchPost, '', false, false)]
     local procedure CheckStatusOnBeforeConfirmPost(var PurchaseHeader: Record "Purchase Header")
     var
         DimSetEntry: Record "Dimension Set Entry";
@@ -82,7 +82,7 @@ codeunit 50076 "HISExt. Purch. Post"
         // HIS.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePostPurchaseDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforePostPurchaseDoc, '', false, false)]
     local procedure HIS_OnBeforePurchPost(var Sender: Codeunit "Purch.-Post"; var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; CommitIsSupressed: Boolean; var HideProgressWindow: Boolean)
     var
         AuditHeader: Record "HISAudit Header";

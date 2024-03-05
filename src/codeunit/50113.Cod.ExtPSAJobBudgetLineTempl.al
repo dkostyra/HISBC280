@@ -1,12 +1,12 @@
 codeunit 50113 "Ext. PSA Job Budget Line Templ"
 {
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job BudgetLine Template", 'OnAfterValidateEvent', 'No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job BudgetLine Template", OnAfterValidateEvent, "No.", false, false)]
     local procedure CalcUnitCostAfterValidateNo(var Rec: Record "KVSPSA Job BudgetLine Template"; var xRec: Record "KVSPSA Job BudgetLine Template"; CurrFieldNo: Integer)
     begin
         CalcUnitCost(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job BudgetLine Template", 'OnAfterValidateEvent', 'Quantity', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job BudgetLine Template", OnAfterValidateEvent, Quantity, false, false)]
     local procedure CalcUnitCostAfterValidateQuantity(var Rec: Record "KVSPSA Job BudgetLine Template"; var xRec: Record "KVSPSA Job BudgetLine Template"; CurrFieldNo: Integer)
     begin
         if Rec.Type <> Rec.Type::Item then
@@ -14,13 +14,13 @@ codeunit 50113 "Ext. PSA Job Budget Line Templ"
         CalcUnitCost(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job BudgetLine Template", 'OnAfterValidateEvent', 'Work Type Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job BudgetLine Template", OnAfterValidateEvent, "Work Type Code", false, false)]
     local procedure CalcUnitCostAfterValidateWorkType(var Rec: Record "KVSPSA Job BudgetLine Template"; var xRec: Record "KVSPSA Job BudgetLine Template"; CurrFieldNo: Integer)
     begin
         CalcUnitCost(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job BudgetLine Template", 'OnAfterValidateEvent', 'HISPurchase By Vendor', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job BudgetLine Template", OnAfterValidateEvent, "HISPurchase By Vendor", false, false)]
     local procedure CalcUnitCostAfterValidatePurchaseByVendor(var Rec: Record "KVSPSA Job BudgetLine Template"; var xRec: Record "KVSPSA Job BudgetLine Template"; CurrFieldNo: Integer)
     begin
         CalcUnitCost(Rec);

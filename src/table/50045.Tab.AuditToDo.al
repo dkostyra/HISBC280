@@ -319,6 +319,10 @@ table 50045 "HISAudit To-Do"
         {
             Caption = 'Mandatory';
         }
+        field(44; IgnoreJobStatus; Boolean)
+        {
+            Caption = 'Ignore Job Status';
+        }
         field(50; "Document Date"; Date)
         {
             Caption = 'Document Date';
