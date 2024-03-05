@@ -270,93 +270,93 @@ codeunit 50057 "HISImport PSP with Budget"
             BudgetLine.Validate("Job No.");
             BudgetLine.Modify();
         end;
-        /*
+        //
         IF PSPLine."No." = 'ERLÖSE' THEN BEGIN
-          // Budget Entry for Erlöse
-          BudgetEntry.SETRANGE("Job No.", BudgetLine."Job No.");
-          BudgetEntry.SETRANGE("Work Package Code", BudgetLine."Work Package Code");
-          BudgetEntry.SETRANGE(Type, BudgetLine.Type);
-          BudgetEntry.SETRANGE("No.", Budfinsertbudgetl
-          getLine."No.");
-          BudgetEntry.SETRANGE("Job Budget Name", BudgetLine."Job Budget Name");
-          BudgetEntry.SETRANGE("Version No.", BudgetLine."Version No.");
-          BudgetEntry.SETRANGE("PSP Line No.", PSPLine."Line No.");
-          BudgetEntry.SETRANGE("Line No.", BudgetLine."Line No.");
-          IF BudgetEntry.FINDFIRST THEN BEGIN
-            BudgetEntry.VALIDATE("Total Price (LCY)",BudgetEntry."Total Price (LCY)" + Imp."Verkaufsbetrag adjust");
-            BudgetEntry.VALIDATE(Quantity,1);
-            BudgetEntry.MODIFY(TRUE);
+            // Budget Entry for Erlöse
+            BudgetEntry.SETRANGE("Job No.", BudgetLine."Job No.");
+            BudgetEntry.SETRANGE("Work Package Code", BudgetLine."Work Package Code");
+            BudgetEntry.SETRANGE(Type, BudgetLine.Type);
+            BudgetEntry.SETRANGE("No.", BudgetLine."No.");
+            BudgetEntry.SETRANGE("Job Budget Name", BudgetLine."Job Budget Name");
+            BudgetEntry.SETRANGE("Version No.", BudgetLine."Version No.");
+            BudgetEntry.SETRANGE("PSP Line No.", PSPLine."Line No.");
+            BudgetEntry.SETRANGE("Line No.", BudgetLine."Line No.");
+            IF BudgetEntry.FINDFIRST THEN BEGIN
+                BudgetEntry.VALIDATE("Total Price (LCY)", BudgetEntry."Total Price (LCY)" + Imp."Verkaufsbetrag adjust");
+                BudgetEntry.VALIDATE(Quantity, 1);
+                BudgetEntry.MODIFY(TRUE);
 
-            BudgetLine.VALIDATE("Unit Price (LCY)",BudgetLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
-            BudgetLine.VALIDATE(Quantity,1);
-            BudgetLine.MODIFY(TRUE);
-          END ELSE BEGIN
-            BudgetEntry.RESET;
-            BudgetEntry.FINDLAST;
-            NextBudgetEntryNo := BudgetEntry."Entry No." + 1;
-            BudgetEntry.INIT;
-            BudgetEntry."Entry No." := NextBudgetEntryNo;
-            NextBudgetEntryLineNo += 10000;
-            BudgetEntry."Job No." := BudgetLine."Job No.";
-            BudgetEntry.VALIDATE("Work Package Code", BudgetLine."Work Package Code");
-            BudgetEntry.Type := BudgetLine.Type;
-            BudgetEntry."No." := BudgetLine."No.";
-            BudgetEntry."Job Budget Name" := BudgetLine."Job Budget Name";
-            BudgetEntry."Version No." := BudgetLine."Version No.";
-            BudgetEntry."PSP Line No." := PSPLine."Line No.";
-            BudgetEntry."Line No." := BudgetLine."Line No.";
-            BudgetEntry."Sales Budget" := TRUE;
-            BudgetEntry.INSERT(TRUE);
-            BudgetEntry.VALIDATE("Job No.");
-            BudgetEntry.VALIDATE("Total Price (LCY)",Imp."Verkaufsbetrag adjust");
-            BudgetEntry.VALIDATE(Quantity,1);
-            BudgetEntry.MODIFY(TRUE);
-            BudgetLine.VALIDATE("Unit Price (LCY)",BudgetLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
-            BudgetLine.VALIDATE(Quantity,1);
-            BudgetLine.MODIFY(TRUE);
-          END;
+                BudgetLine.VALIDATE("Unit Price (LCY)", BudgetLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
+                BudgetLine.VALIDATE(Quantity, 1);
+                BudgetLine.MODIFY(TRUE);
+            END ELSE BEGIN
+                BudgetEntry.RESET;
+                BudgetEntry.FINDLAST;
+                NextBudgetEntryNo := BudgetEntry."Entry No." + 1;
+                BudgetEntry.INIT;
+                BudgetEntry."Entry No." := NextBudgetEntryNo;
+                NextBudgetEntryLineNo += 10000;
+                BudgetEntry."Job No." := BudgetLine."Job No.";
+                BudgetEntry.VALIDATE("Work Package Code", BudgetLine."Work Package Code");
+                BudgetEntry.Type := BudgetLine.Type;
+                BudgetEntry."No." := BudgetLine."No.";
+                BudgetEntry."Job Budget Name" := BudgetLine."Job Budget Name";
+                BudgetEntry."Version No." := BudgetLine."Version No.";
+                BudgetEntry."PSP Line No." := PSPLine."Line No.";
+                BudgetEntry."Line No." := BudgetLine."Line No.";
+                BudgetEntry."Sales Budget" := TRUE;
+                BudgetEntry.INSERT(TRUE);
+                BudgetEntry.VALIDATE("Job No.");
+                BudgetEntry.VALIDATE("Total Price (LCY)", Imp."Verkaufsbetrag adjust");
+                BudgetEntry.VALIDATE(Quantity, 1);
+                BudgetEntry.MODIFY(TRUE);
+                BudgetLine.VALIDATE("Unit Price (LCY)", BudgetLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
+                BudgetLine.VALIDATE(Quantity, 1);
+                BudgetLine.MODIFY(TRUE);
+            END;
         END ELSE BEGIN
-        */
-        if PSPLine."No." <> 'ERLÖSE' then begin
-            BudgetEntry.Reset();
-            BudgetEntry.FindLast();
-            NextBudgetEntryNo := BudgetEntry."Entry No." + 1;
-            BudgetEntry.Init();
-            BudgetEntry."Entry No." := NextBudgetEntryNo;
-            NextBudgetEntryLineNo += 10000;
 
-            BudgetEntry."Job No." := BudgetLine."Job No.";
-            BudgetEntry.Validate("Work Package Code", BudgetLine."Work Package Code");
-            BudgetEntry.Type := BudgetLine.Type;
-            BudgetEntry."No." := BudgetLine."No.";
-            BudgetEntry."Job Budget Name" := BudgetLine."Job Budget Name";
-            BudgetEntry."Version No." := BudgetLine."Version No.";
-            BudgetEntry."PSP Line No." := PSPLine."Line No.";
-            BudgetEntry."Line No." := BudgetLine."Line No.";
-            BudgetEntry.Insert(true);
-            BudgetEntry.Validate("Job No.");
-            BudgetEntry.Validate("Total Cost (LCY)", Imp.Einstandspreis);
+            if PSPLine."No." <> 'ERLÖSE' then begin
+                BudgetEntry.Reset();
+                BudgetEntry.FindLast();
+                NextBudgetEntryNo := BudgetEntry."Entry No." + 1;
+                BudgetEntry.Init();
+                BudgetEntry."Entry No." := NextBudgetEntryNo;
+                NextBudgetEntryLineNo += 10000;
 
-            BudgetEntry.Validate(Quantity, Imp.Menge);
-            if PSPLine."Unit of Measure Code" = 'STD' then
-                BudgetEntry.Validate(Quantity, Round(BudgetEntry.Quantity, 1));
-            BudgetEntry.Modify(true);
-            BudgetLine.Validate("Direct Unit Cost (LCY)", Imp.Einstandspreis);
-            BudgetLine.Modify(true);
-            if BudgetLine.Type = BudgetLine.Type::"Group (Resource)" then
-                if ResGrp.Get(BudgetLine."No.") then begin
-                    ResCost.SetRange(Type, ResCost.Type::"Group(Resource)");
-                    ResCost.SetRange(Code, ResGrp."No.");
-                    if ResCost.FindLast() then begin
-                        BudgetEntry.Validate("Total Cost (LCY)", ResCost."Direct Unit Cost");
-                        BudgetLine.Modify();
-                        BudgetLine.Validate("Direct Unit Cost (LCY)", ResCost."Direct Unit Cost");
-                        BudgetLine.Modify(true);
+                BudgetEntry."Job No." := BudgetLine."Job No.";
+                BudgetEntry.Validate("Work Package Code", BudgetLine."Work Package Code");
+                BudgetEntry.Type := BudgetLine.Type;
+                BudgetEntry."No." := BudgetLine."No.";
+                BudgetEntry."Job Budget Name" := BudgetLine."Job Budget Name";
+                BudgetEntry."Version No." := BudgetLine."Version No.";
+                BudgetEntry."PSP Line No." := PSPLine."Line No.";
+                BudgetEntry."Line No." := BudgetLine."Line No.";
+                BudgetEntry.Insert(true);
+                BudgetEntry.Validate("Job No.");
+                BudgetEntry.Validate("Total Cost (LCY)", Imp.Einstandspreis);
+
+                BudgetEntry.Validate(Quantity, Imp.Menge);
+                if PSPLine."Unit of Measure Code" = 'STD' then
+                    BudgetEntry.Validate(Quantity, Round(BudgetEntry.Quantity, 1));
+                BudgetEntry.Modify(true);
+                BudgetLine.Validate("Direct Unit Cost (LCY)", Imp.Einstandspreis);
+                BudgetLine.Modify(true);
+                if BudgetLine.Type = BudgetLine.Type::"Group (Resource)" then
+                    if ResGrp.Get(BudgetLine."No.") then begin
+                        ResCost.SetRange(Type, ResCost.Type::"Group(Resource)");
+                        ResCost.SetRange(Code, ResGrp."No.");
+                        if ResCost.FindLast() then begin
+                            BudgetEntry.Validate("Total Cost (LCY)", ResCost."Direct Unit Cost");
+                            BudgetLine.Modify();
+                            BudgetLine.Validate("Direct Unit Cost (LCY)", ResCost."Direct Unit Cost");
+                            BudgetLine.Modify(true);
+                        end;
                     end;
-                end;
-        end;
+            end;
 
-        //Sum("PSA Job Budget Entry".Quantity WHERE (Job No.=FIELD(Job No.),Job Budget Name=FIELD(Job Budget Name),Version No.=FIELD(Version No.),PSP Line No.=FIELD(PSP Line No.),Line No.=FIELD(Line No.),Date=FIELD(Date Filter),Sales Budget=CONST(No)))
+            //Sum("PSA Job Budget Entry".Quantity WHERE (Job No.=FIELD(Job No.),Job Budget Name=FIELD(Job Budget Name),Version No.=FIELD(Version No.),PSP Line No.=FIELD(PSP Line No.),Line No.=FIELD(Line No.),Date=FIELD(Date Filter),Sales Budget=CONST(No)))
+        end;
     end;
 
     local procedure GetBudgetLineType(): Enum KVSPSAJobBudgetLineType //Integer

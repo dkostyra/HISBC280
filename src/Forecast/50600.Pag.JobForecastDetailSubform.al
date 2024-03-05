@@ -1,4 +1,6 @@
-#pragma implicitwith disable
+
+#pragma warning disable AL0432
+
 page 50600 "HISJob Forecast Detail Subform"
 {
     ApplicationArea = All;
@@ -380,7 +382,6 @@ page 50600 "HISJob Forecast Detail Subform"
     var
         JobForecastHeader: Record "KVSPSAJob Forecast Header";
         JobForecastFunc: Codeunit "Job Forecast Functions Detail";
-        [InDataSet]
         EditableForUnreleasedFC: Boolean;
         UsgTotalCostwoOh: Decimal;
 
@@ -432,4 +433,4 @@ page 50600 "HISJob Forecast Detail Subform"
     end;
 }
 
-#pragma implicitwith restore
+#pragma warning restore AL0432

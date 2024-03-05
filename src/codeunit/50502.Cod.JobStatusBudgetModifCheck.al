@@ -262,7 +262,8 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     begin
         if PSAJobBudgetEntryVar.IsTemporary then
             exit(false);
-        if PSAJobBudgetEntryVar."PSP Status" < PSAJobBudgetEntryVar."PSP Status"::Open then
+
+        if PSAJobBudgetEntryVar."PSP Status" in [Enum::"Job stAtus"::Planning, enum::"Job status"::quote] then
             exit(false);
 
         if not RecordMustBeChecked() then
@@ -274,7 +275,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     begin
         if PSAJobPSPLineVar.IsTemporary then
             exit(false);
-        if PSAJobPSPLineVar.PSPStatus < PSAJobPSPLineVar.PSPStatus::Open then
+        if PSAJobPSPLineVar.PSPStatus in [Enum::"Job stAtus"::Planning, enum::"Job status"::quote] then
             exit(false);
         if not RecordMustBeChecked() then
             exit(false);
@@ -286,7 +287,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         if PSAJobBudgetLineVar.IsTemporary then
             exit(false);
         PSAJobBudgetLineVar.CalcFields(PSAJobBudgetLineVar.PSPLineStatus);
-        if PSAJobBudgetLineVar.PSPLineStatus < PSAJobBudgetLineVar.PSPLineStatus::Open then
+        if PSAJobBudgetLineVar.PSPLineStatus in [Enum::"Job stAtus"::Planning, enum::"Job status"::quote] then
             exit(false);
         if not RecordMustBeChecked() then
             exit(false);

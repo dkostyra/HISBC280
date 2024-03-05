@@ -1,3 +1,4 @@
+#pragma warning disable AL0432
 table 50601 "HISJob Forecast Entry"
 {
     // ---------------------------------------------------------------
@@ -40,12 +41,10 @@ table 50601 "HISJob Forecast Entry"
             Editable = false;
             TableRelation = Job;
         }
-        field(20; Type; Option)
+        field(20; Type; enum HISForecastEntryType)
         {
             Caption = 'Type';
             Editable = false;
-            OptionCaption = 'Resource,Item,Account (G/L),Group (Resource),Work Package';
-            OptionMembers = Resource,Item,"Account (G/L)","Group (Resource)","Work Package";
         }
         field(21; "No."; Code[20])
         {
@@ -55,11 +54,11 @@ table 50601 "HISJob Forecast Entry"
             else
             if (Type = const(Item)) Item
             else
-            if (Type = const("Account (G/L)")) "G/L Account"
+            if (Type = const("G/L Account")) "G/L Account"
             else
             if (Type = const("Group (Resource)")) "Resource Group"
             else
-            if (Type = const("Work Package")) "KVSPSAWork Package";
+            if (Type = const("WorkPackage")) "KVSPSAWork Package";
         }
         field(25; "Date"; Date)
         {
@@ -281,3 +280,4 @@ table 50601 "HISJob Forecast Entry"
         end;
     end;
 }
+#pragma warning restore AL0432

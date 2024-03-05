@@ -216,7 +216,9 @@ tableextension 50009 HISItem extends Item
         JobBudgetLine: Record "KVSPSA Job Budget Line";
         OutstandingQty: Decimal;
     begin
+#pragma warning disable AL0432
         HISSetJobBudgetFilter(JobBudgetLine);
+#pragma warning restore AL0432
         OutstandingQty := 0;
         JobBudgetLine.SetAutoCalcFields(PSPLineStatus);
         JobBudgetLine.SetRange(PSPLineStatus, Enum::"Job Status"::Open);
@@ -226,6 +228,7 @@ tableextension 50009 HISItem extends Item
             until JobBudgetLine.Next() = 0;
 
         exit(OutstandingQty);
+
     end;
 
     [Obsolete('In PSA 23.5 obsolete', '23.1')]

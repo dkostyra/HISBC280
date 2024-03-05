@@ -117,11 +117,9 @@ table 50022 "HISAudit Type"
             OptionCaption = ' ,Creation Date,Starting Date,Ending Date,Closing Date,Postings Allowed Until';
             OptionMembers = " ","Creation Date","Starting Date","Ending Date","Closing Date","Postings Allowed Until";
         }
-        field(51; "Document Type"; Option)
+        field(51; "Document Type"; Enum HISAuditDocumentTypes)
         {
             Caption = 'Document Type';
-            OptionCaption = ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice,Quote,Order';
-            OptionMembers = " ","Purchase Rcpt.","Purchase Invoice","Sales Shipment","Sales Invoice","Posted Purch. Invoice","Posted Sales Invoice",Quote,"Order";
         }
         field(52; "Document No. Filter"; Text[30])
         {

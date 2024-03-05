@@ -5,6 +5,7 @@
     "${UICop}"
   ],
   "al.enableCodeAnalysis": false,
+  "al.enableCodeActions": true,
   "al.backgroundCodeAnalysis": "Project",
   "CRS.AlSubFolderName": "src",
   "CRS.FileNamePattern": "<ObjectId>.<ObjectTypeShort>.<ObjectNameShort>.al",

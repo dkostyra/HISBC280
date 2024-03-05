@@ -213,6 +213,16 @@ pageextension 50233 HISpageextension50233 extends "KVSPSAJob Forecast Card"
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        JobLoc: Record Job;
+                        HISJobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                    begin
+                        Rec.TestField("Job No.");
+                        JobLoc.Get(Rec."Job No.");
+                        HISJobReportingSubscribers.PrintJobReporting(JobLoc);
+                    end;
                 }
             }
         }

@@ -1,3 +1,4 @@
+# pragma warning disable AL0432
 codeunit 50600 "ForeCast Budgetline Management"
 {
     var
@@ -271,3 +272,4 @@ codeunit 50600 "ForeCast Budgetline Management"
         JobSetupLoc.TestField("HISAllowNegValues in Forecast", true);
     end;
 }
+#pragma warning restore AL0432

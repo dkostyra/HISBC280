@@ -323,7 +323,8 @@ codeunit 50501 "HISAddition Mgt."
           PSAJobAccountEntryVar."HISOverhead Level 1 (LCY)", PSAJobAccountEntryVar."HISOverhead Level 2 (LCY)", PSAJobAccountEntryVar."HISTotalCostwithOverhead (LCY)",
           PSAJobAccountEntryVar."HISSales Overhead (LCY)", PSAJobAccountEntryVar."HISAdministrationOverhead(LCY)", PSAJobAccountEntryVar."HISRisk Overhead (LCY)", PSAJobAccountEntryVar."HISInterest Overhead (LCY)");
     end;
-
+    // ToDo : Forecast
+#pragma warning disable AL0432
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", 'OnBeforeInsertEvent', '', false, false)]
     local procedure CalculateAdditionsBeforeInsertJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line"; RunTrigger: Boolean)
     begin
@@ -558,7 +559,7 @@ codeunit 50501 "HISAddition Mgt."
         if Rec."Direct Unit Cost" <> 0 then
             Rec.Validate("KVSPSAIndirect Cost %");
     end;
-
+# pragma warning restore AL0432
     [EventSubscriber(ObjectType::Table, Database::Item, 'OnBeforeValidateEvent', 'Costing Method', false, false)]
     local procedure ForbidCostingMethodStandardInItem(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     begin

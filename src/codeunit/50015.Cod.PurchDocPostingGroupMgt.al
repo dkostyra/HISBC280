@@ -31,14 +31,14 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
         GenBusPostingGrp: Record "Gen. Business Posting Group";
         DestPurchHeaderLoc: Record "Purchase Header";
         RelPurchDocLoc: Codeunit "Release Purchase Document";
-        OldStatusLoc: Integer;
+        OldPurchaseDocumentstatus: Enum "Purchase Document Status";
     begin
         if FindRelatedDoc(SourcePurchHeaderPar, DestPurchHeaderLoc, PurchLineRelLoc) then begin
             // HIS.DAKO++
             CheckDestinatinDocIfUnposted(DestPurchHeaderLoc);
             // HIS.DAKO--
             // check and save current document status
-            OldStatusLoc := DestPurchHeaderLoc.Status;
+            OldPurchaseDocumentstatus := DestPurchHeaderLoc.Status;
             if DestPurchHeaderLoc.Status <> DestPurchHeaderLoc.Status::Open then begin
                 RelPurchDocLoc.Reopen(DestPurchHeaderLoc);
                 DestPurchHeaderLoc.Get(DestPurchHeaderLoc."Document Type", DestPurchHeaderLoc."No.");
@@ -63,7 +63,7 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
             DestPurchHeaderLoc.Modify(false);
 
             // restore old document status
-            if OldStatusLoc <> DestPurchHeaderLoc.Status then
+            if OldPurchaseDocumentstatus <> DestPurchHeaderLoc.Status then
                 RelPurchDocLoc.Run(DestPurchHeaderLoc);
         end;
     end;
@@ -73,14 +73,14 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
         PurchLineRelLoc: Record "CDC Purchase Line Relationship";
         DestPurchHeaderLoc: Record "Purchase Header";
         RelPurchDocLoc: Codeunit "Release Purchase Document";
-        OldStatusLoc: Integer;
+        OldPurchaseDocumentStatus: Enum "Purchase Document Status";
     begin
         if FindRelatedDoc(SourcePurchHeaderPar, DestPurchHeaderLoc, PurchLineRelLoc) then begin
             // HIS.DAKO++
             CheckDestinatinDocIfUnposted(DestPurchHeaderLoc);
             // HIS.DAKO--
             // check and save current document status
-            OldStatusLoc := DestPurchHeaderLoc.Status;
+            OldPurchaseDocumentStatus := DestPurchHeaderLoc.Status;
             if DestPurchHeaderLoc.Status <> DestPurchHeaderLoc.Status::Open then begin
                 RelPurchDocLoc.Reopen(DestPurchHeaderLoc);
                 DestPurchHeaderLoc.Get(DestPurchHeaderLoc."Document Type", DestPurchHeaderLoc."No.");
@@ -103,7 +103,7 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
             DestPurchHeaderLoc.Modify(false);
 
             // restore old document status
-            if OldStatusLoc <> DestPurchHeaderLoc.Status then
+            if OldPurchaseDocumentStatus <> DestPurchHeaderLoc.Status then
                 RelPurchDocLoc.Run(DestPurchHeaderLoc);
         end;
     end;

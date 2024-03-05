@@ -589,13 +589,13 @@ codeunit 50005 "HIS Management"
         NewAuditMgt: Codeunit "HISNew Audit Management";
     begin
         if pPurchHeader."Document Type" = pPurchHeader."Document Type"::Order then begin
-            AuditType.SetRange("Document Type", AuditType."Document Type"::Order);
+            AuditType.SetRange("Document Type", AuditType."Document Type"::"Purchase Order");
             AuditType.SetRange(Mandatory, true);
             if AuditType.FindFirst() then begin
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader.KVSKBAPurchaseOrderType <> AuditType."Purchase Order Type" then
                         exit;
-                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", 8, pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
+                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", enum::HISAuditDocumentTypes::"Purchase Order", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
             end;
         end;
 
@@ -606,7 +606,7 @@ codeunit 50005 "HIS Management"
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader.KVSKBAPurchaseOrderType <> AuditType."Purchase Order Type" then
                         exit;
-                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", 2, pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
+                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", enum::HISAuditDocumentTypes::"Purchase Invoice", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
             end;
         end;
 

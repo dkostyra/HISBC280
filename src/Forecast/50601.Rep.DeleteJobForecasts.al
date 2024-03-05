@@ -1,3 +1,4 @@
+#pragma warning disable AL0432
 report 50601 "HISDelete Job Forecasts"
 {
     ApplicationArea = All;
@@ -63,3 +64,4 @@ report 50601 "HISDelete Job Forecasts"
     var
         JustShow: Boolean;
 }
+#pragma warning restore AL0432

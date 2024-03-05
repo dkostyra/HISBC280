@@ -1,3 +1,4 @@
+#pragma warning disable AL0432
 report 50600 "HISCreate Job Forecast Batch"
 {
     ApplicationArea = All;
@@ -129,3 +130,4 @@ report 50600 "HISCreate Job Forecast Batch"
         SucessSingleMsg: Label 'Forecast %1 has been created.';
         IndividualFCDescription: Text[50];
 }
+#pragma warning restore AL0432

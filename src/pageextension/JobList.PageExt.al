@@ -1,5 +1,5 @@
 #pragma implicitwith disable
-pageextension 50038 HISpageextension50038 extends "Job List"
+pageextension 50038 HISJobList extends "Job List"
 {
     // #1..25
     //
@@ -215,7 +215,7 @@ pageextension 50038 HISpageextension50038 extends "Job List"
                 Description = 'KVS New';
             }
 
-            field(KVSKBAMaintenance; Rec.KVSPSAMaintenance)
+            field(HISKVSKBAMaintenance; Rec.KVSPSAMaintenance)
             {
                 ApplicationArea = All;
                 Description = 'KVS New';
@@ -696,6 +696,12 @@ pageextension 50038 HISpageextension50038 extends "Job List"
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
+                    trigger OnAction()
+                    var
+                        HISJobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                    begin
+                        HISJobReportingSubscribers.PrintDirectoryConstrMgt(Rec);
+                    end;
                 }
                 action(HISProjectLabelConstr)
                 {

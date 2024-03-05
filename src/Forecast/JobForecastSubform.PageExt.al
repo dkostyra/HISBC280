@@ -1,5 +1,7 @@
 #pragma implicitwith disable
-pageextension 50234 HISpageextension50234 extends "KVSPSAJob Forecast Subform"
+#pragma warning disable AL0432
+
+pageextension 50234 HISJobForecastSubform extends "KVSPSAJob Forecast Subform"
 {
     // #1..24
     //
@@ -135,5 +137,5 @@ pageextension 50234 HISpageextension50234 extends "KVSPSAJob Forecast Subform"
         }
     }
 }
-
+#pragma warning restore AL0432
 #pragma implicitwith restore

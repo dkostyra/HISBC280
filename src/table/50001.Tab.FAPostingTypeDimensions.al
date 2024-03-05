@@ -34,11 +34,9 @@ table 50001 "HISFA Posting Type Dimensions"
         {
             Caption = 'Name';
         }
-        field(5; "FA Posting Type"; Option)
+        field(5; "FA Posting Type"; Enum "Gen. Journal Line FA Posting Type")
         {
             Caption = 'Anlagenbuchungsart';
-            OptionCaption = ' ,Anschaffung,Normal-AfA,Erhöhte AfA,Zuschreibung,Sonder-AfA,Benutzerdef. AfA,Verkauf,Wartung';
-            OptionMembers = " ","Acquisition Cost",Depreciation,"Write-Down",Appreciation,"Custom 1","Custom 2",Disposal,Maintenance;
         }
         field(6; "FA Reclassification Entry"; Boolean)
         {
@@ -64,7 +62,7 @@ table 50001 "HISFA Posting Type Dimensions"
     var
         DimValue: Record "Dimension Value";
 
-    internal procedure AssignFAPostingDim(FaPostingTypePar: Option; FaReclassEntryPar: Boolean; var ActDimSetIDVar: Integer)
+    internal procedure AssignFAPostingDim(FaPostingTypePar: Enum "Gen. Journal Line FA Posting Type"; FaReclassEntryPar: Boolean; var ActDimSetIDVar: Integer)
     var
         DimSetEntry: Record "Dimension Set Entry";
         tempDimSetEntryLoc: Record "Dimension Set Entry" temporary;

@@ -1,3 +1,4 @@
+#pragma warning disable AL0432
 codeunit 50602 "HISJob Forecast Entry Mgt."
 {
     // ---------------------------------------------------------------
@@ -119,13 +120,14 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     local procedure CreateJobAccEntryFromBudgetEntry(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header"; var JobForecastDetailLineVar: Record "HISJob Forecast Detail Line")
     var
         JobForecastEntryLoc: Record "HISJob Forecast Entry";
+        HISConvertEnum: Codeunit HISConvertEnum;
     begin
         JobForecastEntryLoc.Init();
         JobForecastEntryLoc."Entry No." := NextEntryNo;
         NextEntryNo := NextEntryNo + 1;
         JobForecastEntryLoc."Job Forecast No." := JobForecastDetailLineVar."Job Forecast No.";
         JobForecastEntryLoc."Job No." := JobForecastDetailLineVar."Job No.";
-        JobForecastEntryLoc.Type := JobForecastDetailLineVar.Type;
+        JobForecastEntryLoc.Type := HISConvertEnum.ConvertFromBudgetLineTypeToHIsForecastEntryType(JobForecastDetailLineVar.Type);
         JobForecastEntryLoc."No." := JobForecastDetailLineVar."No.";
         JobForecastEntryLoc."Total EAC" := JobForecastDetailLineVar."H EAC";
         JobForecastEntryLoc."Shortcut Dimension 1 Code" := JobForecastDetailLineVar."Shortcut Dimension 1 Code";
@@ -215,3 +217,4 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
             CreateUpdateForecastEntries(LastJobForecastHeader, false);
     end;
 }
+#pragma warning restore AL0432

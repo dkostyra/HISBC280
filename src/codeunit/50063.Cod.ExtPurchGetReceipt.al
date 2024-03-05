@@ -53,11 +53,12 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
     local procedure CreateDCRelationShipAfterCopyFromPurchRcptLine(var PurchaseLine: Record "Purchase Line"; PurchRcptLine: Record "Purch. Rcpt. Line")
     var
         CDCPurchaseLineRelationshipLoc: Record "CDC Purchase Line Relationship";
+        HISConvertEnum: Codeunit HISConvertEnum;
     begin
         //HIS359.DAKO++
         if PurchaseLine."Document Type" <> PurchaseLine."Document Type"::Invoice then begin
             CDCPurchaseLineRelationshipLoc.Init();
-            CDCPurchaseLineRelationshipLoc."Document Type" := PurchaseLine."Document Type";
+            CDCPurchaseLineRelationshipLoc."Document Type" := HISConvertEnum.ConvertFromPurchDocTypeToDocCAptDocTypeOption(PurchaseLine."Document Type";
             CDCPurchaseLineRelationshipLoc."Document No." := PurchaseLine."Document No.";
             CDCPurchaseLineRelationshipLoc."Document Line No." := PurchaseLine."Line No.";
             CDCPurchaseLineRelationshipLoc."Related Document Type" := CDCPurchaseLineRelationshipLoc."Document Type"::Order;

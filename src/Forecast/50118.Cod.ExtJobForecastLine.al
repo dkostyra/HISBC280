@@ -1,3 +1,4 @@
+# pragma warning disable AL0432
 codeunit 50118 "HISExt. Job Forecast Line"
 {
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", 'OnBeforeInsertEvent', '', false, false)]
@@ -49,3 +50,4 @@ codeunit 50118 "HISExt. Job Forecast Line"
         JobForecastLineVar."HISJob Account No." := UsageAccountLoc;
     end;
 }
+#pragma warning restore AL0432

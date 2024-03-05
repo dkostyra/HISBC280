@@ -1,6 +1,6 @@
 #pragma implicitwith disable
 // ToDo : ECM Integration
-pageextension 50037 HISpageextension50037 extends "Job Card"
+pageextension 50037 HISJobCard extends "Job Card"
 {
     // #1..28
     //
@@ -721,6 +721,13 @@ pageextension 50037 HISpageextension50037 extends "Job Card"
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        HISJobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                    begin
+                        HISJobReportingSubscribers.PrintDirectoryConstrMgt(Rec);
+                    end;
                 }
                 action(HISProjectLabelConstr)
                 {

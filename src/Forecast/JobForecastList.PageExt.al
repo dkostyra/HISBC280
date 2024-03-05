@@ -1,5 +1,6 @@
-#pragma implicitwith disable
-pageextension 50235 HISpageextension50235 extends "KVSPSAJob Forecast List"
+#pragma warning disable AL0432
+
+pageextension 50235 HISJobForecastList extends "KVSPSAJob Forecast List"
 {
     // #1..16
     //
@@ -137,18 +138,18 @@ pageextension 50235 HISpageextension50235 extends "KVSPSAJob Forecast List"
     {
         addfirst(Processing)
         {
-            // ToDo : Missing Report 500600
-            // action(HISKVS_CreationBatch)
-            // {
-            //     Caption = 'Create Forecast Batch';
-            //     Description = 'KVS New';
-            //     Ellipsis = true;
-            //     Image = CreateLinesFromJob;
-            //     Promoted = true;
-            //     PromotedCategory = New;
-            //     PromotedIsBig = true;
-            //     RunObject = Report Report500600;
-            // }
+
+            action(HISKVS_CreationBatch)
+            {
+                Caption = 'Create Forecast Batch';
+                Description = 'KVS New';
+                Ellipsis = true;
+                Image = CreateLinesFromJob;
+                Promoted = true;
+                PromotedCategory = New;
+                PromotedIsBig = true;
+                RunObject = Report "HISCreate Job Forecast Batch";
+            }
             action(HISKVS_DeleteBatch)
             {
                 ApplicationArea = All;
@@ -159,55 +160,55 @@ pageextension 50235 HISpageextension50235 extends "KVSPSAJob Forecast List"
                 RunObject = report "HISDelete Job Forecasts";
             }
             // ToDo : Release / Open Forecasts
-            // action(HIS_Release)
-            // {
-            //     Caption = 'Release Status';
-            //     Description = 'HIS New';
-            //     Image = ReleaseDoc;
-            //     Promoted = true;
-            //     PromotedCategory = Process;
-            //     ShortCutKey = 'Ctrl+F9';
+            action(HIS_Release)
+            {
+                Caption = 'Release Status';
+                Description = 'HIS New';
+                Image = ReleaseDoc;
+                Promoted = true;
+                PromotedCategory = Process;
+                ShortCutKey = 'Ctrl+F9';
 
-            //     trigger OnAction()
-            //     var
-            //         JobForecastFunctionsLoc: Codeunit "kvspsaJob Forecast Functions";
-            //         rFC: Record "KVSPSAJob Forecast Header";
-            //     begin
-            //         // HIS225.DAKO++
-            //         CurrPage.SetSelectionFilter(rFC);
-            //         if rFC.FindSet(true) then
-            //             repeat
-            //                 Clear(JobForecastFunctionsLoc);
-            //                 JobForecastFunctionsLoc.ReleaseForecast(rFC);
-            //             until rFC.Next = 0;
-            //         CurrPage.Update(false);
-            //         // HIS225.DAKO--
-            //     end;
-            // }
-            // action(HIS_Reopen)
-            // {
-            //     Caption = 'Reopen Status';
-            //     Description = 'HIS New';
-            //     Image = ReOpen;
-            //     Promoted = true;
-            //     PromotedCategory = Process;
+                trigger OnAction()
+                var
+                    JobForecastFunctionsLoc: Codeunit "kvspsaJob Forecast Functions";
+                    rFC: Record "KVSPSAJob Forecast Header";
+                begin
+                    // HIS225.DAKO++
+                    CurrPage.SetSelectionFilter(rFC);
+                    if rFC.FindSet(true) then
+                        repeat
+                            Clear(JobForecastFunctionsLoc);
+                        // JobForecastFunctionsLoc.ReleaseForecast(rFC);
+                        until rFC.Next = 0;
+                    CurrPage.Update(false);
+                    // HIS225.DAKO--
+                end;
+            }
+            action(HIS_Reopen)
+            {
+                Caption = 'Reopen Status';
+                Description = 'HIS New';
+                Image = ReOpen;
+                Promoted = true;
+                PromotedCategory = Process;
 
-            //     trigger OnAction()
-            //     var
-            //         JobForecastFunctionsLoc: Codeunit "kvspsaJob Forecast Functions";
-            //         rFC: Record "KVSPSAJob Forecast Header";
-            //     begin
-            //         // HIS225.DAKO++
-            //         CurrPage.SetSelectionFilter(rFC);
-            //         if rFC.FindSet(true) then
-            //             repeat
-            //                 Clear(JobForecastFunctionsLoc);
-            //                 JobForecastFunctionsLoc.ReopenForecast(rFC);
-            //             until rFC.Next = 0;
-            //         CurrPage.Update(false);
-            //         // HIS225.DAKO--
-            //     end;
-            // }
+                trigger OnAction()
+                var
+                    JobForecastFunctionsLoc: Codeunit "kvspsaJob Forecast Functions";
+                    rFC: Record "KVSPSAJob Forecast Header";
+                begin
+                    // HIS225.DAKO++
+                    CurrPage.SetSelectionFilter(rFC);
+                    if rFC.FindSet(true) then
+                        repeat
+                            Clear(JobForecastFunctionsLoc);
+                        //JobForecastFunctionsLoc.ReopenForecast(rFC);
+                        until rFC.Next = 0;
+                    CurrPage.Update(false);
+                    // HIS225.DAKO--
+                end;
+            }
         }
         addafter(Print)
         {
@@ -247,6 +248,15 @@ pageextension 50235 HISpageextension50235 extends "KVSPSAJob Forecast List"
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
+                    trigger OnAction()
+                    var
+                        JobLoc: Record Job;
+                        HISJobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                    begin
+                        Rec.TestField("Job No.");
+                        JobLoc.Get(Rec."Job No.");
+                        HISJobReportingSubscribers.PrintJobReporting(JobLoc);
+                    end;
                 }
             }
         }
@@ -265,20 +275,16 @@ pageextension 50235 HISpageextension50235 extends "KVSPSAJob Forecast List"
 
         StyleRisk: Text;
 
-    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 
-    //trigger OnAfterGetRecord()
-    //begin
-    /*
-    // HIS.DAKO++
-    StyleBudget := GetStyleText("Budget Status");
-    StyleAppointment := GetStyleText("Appointment Status");
-    StyleQuality := GetStyleText("Quality Status");
-    StyleResource := GetStyleText("Resource Status");
-    StyleRisk := GetStyleText("Risk Status");
-    // HIS.DAKO--
-    */
-    //end;
+    trigger OnAfterGetRecord()
+    begin
+        StyleBudget := GetStyleText(Rec."HISBudget Status");
+        StyleAppointment := GetStyleText(Rec."HISAppointment Status");
+        StyleQuality := GetStyleText(Rec."HISQuality Status");
+        StyleResource := GetStyleText(Rec."HISResource Status");
+        StyleRisk := GetStyleText(Rec."HISRisk Status");
+
+    end;
 
     local procedure GetStyleText(pStatus: Integer): Text[50]
     begin
@@ -295,4 +301,4 @@ pageextension 50235 HISpageextension50235 extends "KVSPSAJob Forecast List"
     end;
 }
 
-#pragma implicitwith restore
+#pragma warning restore AL0432

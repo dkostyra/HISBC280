@@ -1,3 +1,4 @@
+#pragma warning disable AL0432
 table 50600 "HISJob Forecast Detail Line"
 {
     // ---------------------------------------------------------------
@@ -102,12 +103,10 @@ table 50600 "HISJob Forecast Detail Line"
             Caption = 'Ending Date';
             Editable = false;
         }
-        field(30; Type; Option)
+        field(30; Type; Enum KVSPSAJobBudgetLineType)
         {
             Caption = 'Type';
             Editable = false;
-            OptionCaption = 'Resource,Item,Account (G/L),Group (Resource)';
-            OptionMembers = Resource,Item,"Account (G/L)","Group (Resource)";
         }
         field(31; "No."; Code[20])
         {
@@ -117,7 +116,7 @@ table 50600 "HISJob Forecast Detail Line"
             else
             if (Type = const(Item)) Item
             else
-            if (Type = const("Account (G/L)")) "G/L Account" where(KVSKBADirectinPurchase = const(true))
+            if (Type = const("G/L Account")) "G/L Account" where(KVSKBADirectinPurchase = const(true))
             else
             if (Type = const("Group (Resource)")) "Resource Group";
         }
@@ -844,7 +843,7 @@ table 50600 "HISJob Forecast Detail Line"
             exit('');
         TestField("No.");
         case Type of
-            Type::"Account (G/L)":
+            Type::"G/L Account":
                 begin
                     GLAccountLoc.Get("No.");
                     GLAccountLoc.TestField("Gen. Prod. Posting Group");
@@ -912,3 +911,4 @@ table 50600 "HISJob Forecast Detail Line"
         // HIS039.dako--
     end;
 }
+#pragma warning restore AL0432

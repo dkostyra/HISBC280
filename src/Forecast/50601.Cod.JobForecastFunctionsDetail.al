@@ -1,3 +1,4 @@
+#pragma warning disable AL0432
 codeunit 50601 "Job Forecast Functions Detail"
 {
     var
@@ -870,3 +871,4 @@ then
     //     FCHistDataVar."Amount (LCY)" := PurchaseLineVar."HISOutstAmt w. OH Lvl 1 (LCY)";
     // end;
 }
+#pragma warning restore AL0432

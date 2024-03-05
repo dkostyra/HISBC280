@@ -98,11 +98,10 @@ table 50020 "HISEPlan Item Im-/Export"
             Caption = 'Blocked';
             Description = 'Auslaufartikel';
         }
-        field(100; Direction; Option)
+        field(100; Direction; Enum HISEplanDirections)
         {
             Caption = 'Direction';
-            OptionCaption = 'Import,Export';
-            OptionMembers = Import,Export;
+
         }
         field(101; Treated; Boolean)
         {
