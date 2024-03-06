@@ -25,16 +25,15 @@ pageextension 50109 "HISContact Card" extends "Contact Card"
                 ApplicationArea = All;
                 Description = 'HIS';
             }
-
-            field("HISCreation Date"; Rec."HISCreation Date")
+            field(HISSystemCreatedBy; UserManagement.GetUserByID(Rec.SystemCreatedBy))
             {
                 ApplicationArea = All;
-                Description = 'HIS';
+                Caption = 'Created By';
             }
-            field("HISCreated by"; Rec."HISCreated by")
+            field(HISSystemCreatedAt; Rec.SystemCreatedAt)
             {
+                Caption = 'Created On';
                 ApplicationArea = All;
-                Description = 'HIS';
             }
             group("Hörmann")
             {
@@ -153,6 +152,7 @@ pageextension 50109 "HISContact Card" extends "Contact Card"
     var
 
         bShowBranch: Boolean;
+        UserManagement: Codeunit HISUserManagement;
 
     //Unsupported feature: Code Insertion on "OnAfterGetRecord".
 

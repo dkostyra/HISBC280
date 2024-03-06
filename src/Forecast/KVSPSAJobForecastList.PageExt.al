@@ -149,6 +149,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                 PromotedCategory = New;
                 PromotedIsBig = true;
                 RunObject = Report "HISCreate Job Forecast Batch";
+                ApplicationArea = All;
             }
             action(HISKVS_DeleteBatch)
             {
@@ -168,6 +169,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                 Promoted = true;
                 PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+F9';
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -192,6 +194,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                 Image = ReOpen;
                 Promoted = true;
                 PromotedCategory = Process;
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var

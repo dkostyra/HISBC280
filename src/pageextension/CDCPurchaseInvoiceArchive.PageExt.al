@@ -26,25 +26,25 @@ pageextension 50648 "HISCDCPurchaseInvoiceArchive" extends "CDC Purchase Invoice
         }
         addafter("Interaction Exist")
         {
-            field("HISCreated by"; Rec."HISCreated by")
+            field(HISSystemCreatedBy; UserManagement.GetUserByID(Rec.SystemCreatedBy))
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+                Caption = 'Created By';
             }
-            field("HISCreated on"; Rec."HISCreated on")
+            field(HISSystemCreatedAt; Rec.SystemCreatedAt)
             {
+                Caption = 'Created On';
                 ApplicationArea = All;
-                Description = 'HIS New';
             }
-            field("HISChanged by"; Rec."HISChanged by")
+            field(HISSystemModifiedBy; UserManagement.GetUserByID(Rec.SystemModifiedBy))
             {
+                Caption = 'Last Modification By';
                 ApplicationArea = All;
-                Description = 'HIS New';
             }
-            field("HISChanged on"; Rec."HISChanged on")
+            field(HISSystemModifiedAt; Rec.SystemModifiedAt)
             {
+                Caption = 'Last Modification On';
                 ApplicationArea = All;
-                Description = 'HIS New';
             }
         }
         addfirst(factboxes)
@@ -61,17 +61,22 @@ pageextension 50648 "HISCDCPurchaseInvoiceArchive" extends "CDC Purchase Invoice
                 Visible = true;
             }
         }
-        // ToDo : DC Client AddIn
-        // addafter(RecordLinks)
-        // {
-        //     part(CaptureUI; "DC Client Addin - Post.-Inv.")
-        //     {
-        //         Caption = 'Document';
-        //         SubPageLink = "Pre-Assigned No." = FIELD("No.");
-        //         SubPageView = SORTING("No.");
-        //         Visible = false;
-        //     }
-        // }
+
+        addafter(RecordLinks)
+        {
+            part(HISCDCCaptureUI; HISCDCClientAddinPostInv)
+            {
+                Caption = 'Document';
+                SubPageLink = "Pre-Assigned No." = FIELD("No.");
+                SubPageView = SORTING("No.");
+                ApplicationArea = All;
+                AccessByPermission = tabledata "CDC Document Capture Setup" = R;
+                Visible = false;
+            }
+        }
     }
+
+    var
+        UserManagement: Codeunit HISUserManagement;
 }
 

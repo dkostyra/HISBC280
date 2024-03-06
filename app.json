@@ -175,9 +175,14 @@
       "name": "Travel Expenses",
       "publisher": "Comsol Unternehmenslösungen AG",
       "version": "23.13.4.13"
-    }
-  
-  ],
+    },
+		{
+			"id": "b9c3fc91-da64-4ccc-abb8-748748f668f1",
+			"name": "Document Capture Add-On Multiline Recognition",
+			"publisher": "Kumavision AG",
+			"version": "22.0.0.0"
+		}
+    ],
   "idRanges": [
     {
       "from": 50000,

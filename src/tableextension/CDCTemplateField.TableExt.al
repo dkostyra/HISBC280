@@ -119,9 +119,7 @@ tableextension 50398 "HISCDC Template Field" extends "CDC Template Field"
 
             trigger OnValidate()
             begin
-                // Start KVS002.psc
                 TestField("Data Type", "Data Type"::Date);
-                // Stop KVS002.psc
             end;
         }
         field(50006; "HISCalendar Week Conversion"; Option)
@@ -155,107 +153,6 @@ tableextension 50398 "HISCDC Template Field" extends "CDC Template Field"
             Description = 'KVS002.psc';
             OptionCaption = 'First CW then Year,First Year then CW';
             OptionMembers = "First CW then Year","First Year then CW";
-        }
-        field(75000; "HISMultiline Field"; Boolean)
-        {
-            Caption = 'Multiline Field';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
-
-            trigger OnValidate()
-            var
-                MultilineRecognitionLibLoc: Codeunit "KDC Multiline Recognition Lib";
-            begin
-                // Start KVS001.psc
-                MultilineRecognitionLibLoc.UpdateFieldsForMultiLineField(Rec);
-                MultilineRecognitionLibLoc.ShowVariableHeightWizardIfManuallyAssigned(Rec, xRec, CurrFieldNo);
-                // Stop KVS001.psc
-            end;
-        }
-        field(75001; "HISMultiline Reference Field"; Code[20])
-        {
-            Caption = 'Reference Field';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
-            TableRelation = "CDC Template Field".Code where("Template No." = field("Template No."),
-                                                             Type = const(Line));
-
-            trigger OnValidate()
-            var
-                MultilineRecognitionLibLoc: Codeunit "KDC Multiline Recognition Lib";
-            begin
-                // Start KVS001.psc
-                MultilineRecognitionLibLoc.UpdateOffsetByReferenceField(Rec);
-                // Stop KVS001.psc
-            end;
-        }
-        field(75002; "HISMultiline Offset Left"; Integer)
-        {
-            Caption = 'Multiline Offset Left';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
-        }
-        field(75003; "HISMultiline Offset Right"; Integer)
-        {
-            Caption = 'Multiline Offset Right';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
-        }
-        field(75004; "HISMultiline Offset Top"; Integer)
-        {
-            Caption = 'Multiline Offset Top';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
-        }
-        field(75005; "HISMultiline Offset Bottom"; Integer)
-        {
-            Caption = 'Multiline Offset Bottom';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
-        }
-        field(75006; "HISMultiline Variable Height"; Option)
-        {
-            Caption = 'Multiline variable Height';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
-            OptionCaption = ' ,Above Main Line,Below Main Line';
-            OptionMembers = " ","Above Main Line","Below Main Line";
-        }
-        field(75007; "HISMultiline across Positions"; Boolean)
-        {
-            Caption = 'Across Positions';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
-        }
-        field(75008; HISMultilineHasSeparateCaption; Boolean)
-        {
-            Caption = 'Has separate Caption';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
-        }
-        field(75009; HISMultilineCaptionOffsetLeft; Integer)
-        {
-            Caption = 'Multiline Caption Offset Left';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
-        }
-        field(75010; HISMultilineCaptionOffsetRight; Integer)
-        {
-            Caption = 'Multiline Caption Offset Right';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
-        }
-        field(75011; HISMultilineCaptionOffsetTop; Integer)
-        {
-            Caption = 'Multiline Caption Offset Top';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
-        }
-        field(75012; HISMultilineCaptionOffsetBotm; Integer)
-        {
-            Caption = 'Multiline CaptionOffset Bottom';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw (KDC?)';
         }
     }
 }

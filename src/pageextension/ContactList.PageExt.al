@@ -20,12 +20,14 @@ pageextension 50110 "HISContact List" extends "Contact List"
     {
         addafter("Parental Consent Received")
         {
-            field("HISCreation Date"; Rec."HISCreation Date")
+            field(HISSystemCreatedBy; UserManagement.GetUserByID(Rec.SystemCreatedBy))
             {
                 ApplicationArea = All;
+                Caption = 'Created By';
             }
-            field("HISCreated by"; Rec."HISCreated by")
+            field(HISSystemCreatedAt; Rec.SystemCreatedAt)
             {
+                Caption = 'Created On';
                 ApplicationArea = All;
             }
             field(HISBlocked; Rec.HISBlocked)
@@ -153,6 +155,7 @@ pageextension 50110 "HISContact List" extends "Contact List"
     var
         LastJobNo: Code[20];
         LastJobDescription: Text[100];
+        UserManagement: Codeunit HISUserManagement;
 
     //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
 

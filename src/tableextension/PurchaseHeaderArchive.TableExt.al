@@ -176,41 +176,5 @@ tableextension 50085 "HISPurchase Header Archive" extends "Purchase Header Archi
             DataClassification = CustomerContent;
             Description = 'HIS087';
         }
-        field(5025857; "HISCreated by"; Code[50])
-        {
-            Caption = 'Created by';
-            DataClassification = EndUserIdentifiableInformation;
-            Description = 'KVS001.stw';
-            Editable = false;
-            TableRelation = User."User Name";
-            //This property is currently not supported
-            //TestTableRelation = false;
-            ValidateTableRelation = false;
-        }
-        field(5025858; "HISCreated on"; Date)
-        {
-            Caption = 'Created on';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
-            Editable = false;
-        }
-        field(5025859; "HISChanged by"; Code[50])
-        {
-            Caption = 'Changed by';
-            DataClassification = EndUserIdentifiableInformation;
-            Description = 'KVS001.stw';
-            Editable = false;
-            TableRelation = User."User Name";
-            //This property is currently not supported
-            //TestTableRelation = false;
-            ValidateTableRelation = false;
-        }
-        field(5025860; "HISChanged on"; Date)
-        {
-            Caption = 'Changed by';
-            DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
-            Editable = false;
-        }
     }
 }

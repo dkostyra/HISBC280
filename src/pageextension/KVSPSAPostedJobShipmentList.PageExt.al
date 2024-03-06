@@ -14,10 +14,10 @@ pageextension 50220 "HISKVSPSAPostedJobShipmentList" extends "KVSPSAPosted Job S
     {
         addafter("Job No.")
         {
-            field("HISJob Description"; Rec."HISJob Description")
+
+            field("HISJobDescription"; Rec."HISJobDescription")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
                 DrillDown = false;
             }
         }

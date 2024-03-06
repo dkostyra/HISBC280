@@ -1,74 +1,52 @@
 pageextension 50116 "HISPurchase Quote Archive" extends "Purchase Quote Archive"
 {
-    // #1..44
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 KT1530  2021-06-17  DAKO    KT1539       New Fields "Created by", "Created on", "Changed by", "Changed on"
-    // 002 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
     layout
     {
         addafter("Interaction Exist")
         {
-            field("HISCreated by"; Rec."HISCreated by")
+            field(HISSystemCreatedBy; UserManagement.GetUserByID(Rec.SystemCreatedBy))
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+                Caption = 'Created By';
             }
-            field("HISCreated on"; Rec."HISCreated on")
+            field(HISSystemCreatedAt; Rec.SystemCreatedAt)
             {
+                Caption = 'Created On';
                 ApplicationArea = All;
-                Description = 'HIS New';
             }
-            field("HISChanged by"; Rec."HISChanged by")
+            field(HISSystemModifiedBy; UserManagement.GetUserByID(Rec.SystemModifiedBy))
             {
+                Caption = 'Last Modification By';
                 ApplicationArea = All;
-                Description = 'HIS New';
             }
-            field("HISChanged on"; Rec."HISChanged on")
+            field(HISSystemModifiedAt; Rec.SystemModifiedAt)
             {
+                Caption = 'Last Modification On';
                 ApplicationArea = All;
-                Description = 'HIS New';
             }
         }
     }
 
-    //Unsupported feature: Code Modification on "OnOpenPage".
+    trigger OnOpenPage()
+    begin
+        SetVendorFilter;
+    end;
 
-    //trigger OnOpenPage()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    IsBuyFromCountyVisible := FormatAddress.UseCounty("Buy-from Country/Region Code");
-    IsPayToCountyVisible := FormatAddress.UseCounty("Pay-to Country/Region Code");
-    IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..3
-    // HIS.DAKO++
-    SetVendorFilter;
-    // HIS.DAKO--
-    */
-    //end;
+    var
+        UserManagement: Codeunit HISUserManagement;
 
     local procedure SetVendorFilter()
     var
-        rPurchSetup: Record "Purchases & Payables Setup";
-        rUserSetup: Record "User Setup";
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+        UserSetup: Record "User Setup";
     begin
-        rUserSetup.Get(UserId);
-        if rUserSetup."HISAll Vendors visible" then
+        UserSetup.Get(UserId);
+        if UserSetup."HISAll Vendors visible" then
             exit;
-        rPurchSetup.Get();
-        if rPurchSetup."HISVendor Filter" <> '' then begin
+        PurchasesPayablesSetup.Get();
+        if PurchasesPayablesSetup."HISVendor Filter" <> '' then begin
             Rec.FilterGroup(2);
-            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            Rec.SetFilter("Buy-from Vendor No.", PurchasesPayablesSetup."HISVendor Filter");
             Rec.FilterGroup(0);
         end;
     end;

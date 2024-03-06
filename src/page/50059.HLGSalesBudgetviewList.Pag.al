@@ -23,7 +23,6 @@ page 50059 "HISHLG Sales Budget view List"
                 field("Unit Cost (LCY)"; Rec."Unit Cost (LCY)") { }
                 field("Total Cost (LCY)"; Rec."Total Cost (LCY)") { }
                 field("Unit Price (LCY)"; Rec."Unit Price (LCY)") { }
-                field("Date Filter"; Rec."Date Filter") { }
                 field("Job Budget Name"; Rec."Job Budget Name") { }
                 field("Version No."; Rec."Version No.") { }
                 field("PSP Line No."; Rec."PSP Line No.") { }

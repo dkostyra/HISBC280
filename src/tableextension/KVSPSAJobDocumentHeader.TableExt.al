@@ -88,7 +88,13 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
                 // HIS068.DAKO--
             end;
         }
-
+        field(50011; "HISJobDescription"; Text[100])
+        {
+            FieldClass = FlowField;
+            Caption = 'Job Description';
+            CalcFormula = lookup(Job.Description where("No." = field("Job No.")));
+            Editable = false;
+        }
     }
 
     //Unsupported feature: Code Modification on "GetNoSeriesCode(PROCEDURE 5025855)".

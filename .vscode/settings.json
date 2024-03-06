@@ -1,12 +1,14 @@
 {
-  "al.codeAnalyzers": [
+   "window.title": "HIS - ${dirty}${activeEditorShort}${separator}${rootName}${separator}${appName}",
+    "al.codeAnalyzers": [
     "${CodeCop}",
     "${PerTenantExtensionCop}",
     "${UICop}"
   ],
-  "al.enableCodeAnalysis": false,
+  "al.enableCodeAnalysis": true,
   "al.enableCodeActions": true,
   "al.backgroundCodeAnalysis": "Project",
+  "al.ruleSetPath": "./.CodeAnalysis/codingguide.ruleset.json",  
   "CRS.AlSubFolderName": "src",
   "CRS.FileNamePattern": "<ObjectId>.<ObjectNameShort>.<ObjectTypeShort>.al",
   "CRS.FileNamePatternExtensions": "<ObjectNameShort>.<ObjectTypeShortPascalCase>.al",
