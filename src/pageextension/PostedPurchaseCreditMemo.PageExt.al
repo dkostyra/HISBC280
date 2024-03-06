@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50057 "HISPosted Purchase Credit Memo" extends "Posted Purchase Credit Memo"
 {
     // #1..53
@@ -250,4 +249,3 @@ pageextension 50057 "HISPosted Purchase Credit Memo" extends "Posted Purchase Cr
     end;
 }
 
-#pragma implicitwith restore

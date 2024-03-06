@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50207 "HISPayroll Data Buffer List"
 {
     ApplicationArea = All;
@@ -40,4 +39,3 @@ page 50207 "HISPayroll Data Buffer List"
     }
 }
 
-#pragma implicitwith restore

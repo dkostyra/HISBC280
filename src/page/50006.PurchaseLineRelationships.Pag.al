@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50006 "HISPurchase Line Relationships"
 {
     ApplicationArea = All;
@@ -50,4 +49,3 @@ page 50006 "HISPurchase Line Relationships"
     }
 }
 
-#pragma implicitwith restore

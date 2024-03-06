@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50087 "HISInventory Setup" extends "Inventory Setup"
 {
     // #1..11
@@ -56,4 +55,3 @@ pageextension 50087 "HISInventory Setup" extends "Inventory Setup"
     }
 }
 
-#pragma implicitwith restore

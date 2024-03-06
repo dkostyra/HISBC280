@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50231 "HISKVSPSAPSPLineCopySelection" extends "KVSPSAPSP-Line Copy Selection"
 {
     // #1..18
@@ -208,4 +207,3 @@ pageextension 50231 "HISKVSPSAPSPLineCopySelection" extends "KVSPSAPSP-Line Copy
     }
 }
 
-#pragma implicitwith restore

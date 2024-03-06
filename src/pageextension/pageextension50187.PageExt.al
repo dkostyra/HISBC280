@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50187 HISpageextension50187 extends KVSPSAJobPSPLineListPart
 {
     // #1..108
@@ -239,4 +238,3 @@ pageextension 50187 HISpageextension50187 extends KVSPSAJobPSPLineListPart
     }
 }
 
-#pragma implicitwith restore

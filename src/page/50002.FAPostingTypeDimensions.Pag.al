@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50002 "HISFA Posting Type Dimensions"
 {
     ApplicationArea = All;
@@ -31,4 +30,3 @@ page 50002 "HISFA Posting Type Dimensions"
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50040 "HISCustomer References PSP"
 {
     ApplicationArea = All;
@@ -52,4 +51,3 @@ page 50040 "HISCustomer References PSP"
     end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50505 "HISJob Loss Reasons"
 {
     ApplicationArea = All;
@@ -35,4 +34,3 @@ page 50505 "HISJob Loss Reasons"
     }
 }
 
-#pragma implicitwith restore

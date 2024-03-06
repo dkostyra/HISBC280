@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
 {
     // #1..110
@@ -618,4 +617,3 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
     //Unsupported feature: Property Modification (Name) on "OnAfterCalculateCurrentShippingAndPayToOption(PROCEDURE 9).PayToOptions(Parameter 1000)".
 }
 
-#pragma implicitwith restore

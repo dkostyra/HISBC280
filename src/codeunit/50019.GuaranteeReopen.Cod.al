@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 codeunit 50019 "HISGuarantee - Reopen"
 {
     // ---------------------------------------------------------------
@@ -35,4 +34,3 @@ codeunit 50019 "HISGuarantee - Reopen"
         Text004: Label '%1 is already open.';
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50277 HISpageextension50277 extends KVSKBACommissionEntries
 {
     layout
@@ -28,4 +27,3 @@ pageextension 50277 HISpageextension50277 extends KVSKBACommissionEntries
     }
 }
 
-#pragma implicitwith restore

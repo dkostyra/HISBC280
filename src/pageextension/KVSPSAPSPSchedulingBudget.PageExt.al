@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50199 "HISKVSPSAPSP Scheduling Budget" extends "KVSPSAPSP Scheduling Budget"
 {
     // #1..17
@@ -94,4 +93,3 @@ pageextension 50199 "HISKVSPSAPSP Scheduling Budget" extends "KVSPSAPSP Scheduli
     }
 }
 
-#pragma implicitwith restore

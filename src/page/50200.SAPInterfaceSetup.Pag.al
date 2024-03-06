@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50200 "HISSAP Interface Setup"
 {
     ApplicationArea = All;
@@ -127,4 +126,3 @@ page 50200 "HISSAP Interface Setup"
     end;
 }
 
-#pragma implicitwith restore

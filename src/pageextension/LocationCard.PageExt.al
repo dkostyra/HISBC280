@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50127 "HISLocation Card" extends "Location Card"
 {
     // #1..36
@@ -42,4 +41,3 @@ pageextension 50127 "HISLocation Card" extends "Location Card"
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50282 "HISCRK Employee Card" extends "CRK Employee Card"
 {
     layout
@@ -200,4 +199,3 @@ pageextension 50282 "HISCRK Employee Card" extends "CRK Employee Card"
     //end;
 }
 
-#pragma implicitwith restore

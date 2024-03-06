@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50091 "HISPurchase Lines" extends "Purchase Lines"
 {
     layout
@@ -24,4 +23,3 @@ pageextension 50091 "HISPurchase Lines" extends "Purchase Lines"
     end;
 }
 
-#pragma implicitwith restore

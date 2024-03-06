@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50247 "HISKVSPSAZDE-Lines Subform" extends "KVSPSAZDE-Lines Subform"
 {
     // #1..32
@@ -164,4 +163,3 @@ pageextension 50247 "HISKVSPSAZDE-Lines Subform" extends "KVSPSAZDE-Lines Subfor
     end;
 }
 
-#pragma implicitwith restore

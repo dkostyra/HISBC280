@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50061 "HISPurchase Order List Edit"
 {
     ApplicationArea = All;
@@ -613,4 +612,3 @@ page 50061 "HISPurchase Order List Edit"
     end;
 }
 
-#pragma implicitwith restore

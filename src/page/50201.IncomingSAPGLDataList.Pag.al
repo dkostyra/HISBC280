@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50201 "HISIncoming SAP G/L Data List"
 {
     ApplicationArea = All;
@@ -137,4 +136,3 @@ page 50201 "HISIncoming SAP G/L Data List"
     }
 }
 
-#pragma implicitwith restore

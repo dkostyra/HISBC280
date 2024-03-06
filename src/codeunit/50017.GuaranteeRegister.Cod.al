@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 codeunit 50017 "HISGuarantee - Register"
 {
     // ---------------------------------------------------------------
@@ -124,4 +123,3 @@ codeunit 50017 "HISGuarantee - Register"
     end;
 }
 
-#pragma implicitwith restore

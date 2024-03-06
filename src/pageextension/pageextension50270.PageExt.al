@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50270 HISpageextension50270 extends KVSKBADocumentTextTranslation
 {
     // #1..11
@@ -114,4 +113,3 @@ pageextension 50270 HISpageextension50270 extends KVSKBADocumentTextTranslation
     }
 }
 
-#pragma implicitwith restore

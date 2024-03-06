@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50161 "HISPurchase Quotes" extends "Purchase Quotes"
 {
     // #1..36
@@ -191,4 +190,3 @@ pageextension 50161 "HISPurchase Quotes" extends "Purchase Quotes"
     end;
 }
 
-#pragma implicitwith restore

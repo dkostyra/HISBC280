@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50101 "HISHR Job Time Activities"
 {
     ApplicationArea = All;
@@ -248,4 +247,3 @@ page 50101 "HISHR Job Time Activities"
     end;
 }
 
-#pragma implicitwith restore

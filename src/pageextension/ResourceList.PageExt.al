@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50036 "HISResource List" extends "Resource List"
 {
     // #1..6
@@ -179,4 +178,3 @@ pageextension 50036 "HISResource List" extends "Resource List"
     }
 }
 
-#pragma implicitwith restore

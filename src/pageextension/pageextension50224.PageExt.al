@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
 {
     // #1..54
@@ -275,4 +274,3 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
     //end;
 }
 
-#pragma implicitwith restore

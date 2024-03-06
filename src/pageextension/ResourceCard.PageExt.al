@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50035 "HISResource Card" extends "Resource Card"
 {
     // #1..26
@@ -193,4 +192,3 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50802 "HISOutline Agreement Card"
 {
     ApplicationArea = All;
@@ -92,4 +91,3 @@ page 50802 "HISOutline Agreement Card"
     end;
 }
 
-#pragma implicitwith restore

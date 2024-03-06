@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50288 "HISCRK Account" extends "CRK Account"
 {
     // ToDo : Check if Object still needed
@@ -669,4 +668,3 @@ pageextension 50288 "HISCRK Account" extends "CRK Account"
     end;
 }
 
-#pragma implicitwith restore

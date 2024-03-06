@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50026 "HISLocation Document Texts"
 {
     ApplicationArea = All;
@@ -101,4 +100,3 @@ page 50026 "HISLocation Document Texts"
     }
 }
 
-#pragma implicitwith restore

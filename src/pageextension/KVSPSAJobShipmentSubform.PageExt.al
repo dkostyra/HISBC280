@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50216 "HISKVSPSAJob Shipment Subform" extends "KVSPSAJob Shipment Subform"
 {
     // #1..39
@@ -48,4 +47,3 @@ pageextension 50216 "HISKVSPSAJob Shipment Subform" extends "KVSPSAJob Shipment 
     }
 }
 
-#pragma implicitwith restore

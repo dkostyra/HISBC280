@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50028 "HISEquipment Entry SubPage"
 {
     ApplicationArea = All;
@@ -136,4 +135,3 @@ page 50028 "HISEquipment Entry SubPage"
     end;
 }
 
-#pragma implicitwith restore

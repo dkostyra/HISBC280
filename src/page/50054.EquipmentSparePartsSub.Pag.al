@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50054 "HISEquipment Spare Parts Sub"
 {
     ApplicationArea = All;
@@ -39,4 +38,3 @@ page 50054 "HISEquipment Spare Parts Sub"
     end;
 }
 
-#pragma implicitwith restore

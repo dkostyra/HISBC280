@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50227 "HISKVSPSAJob Template List" extends "KVSPSAJob Template List"
 {
     // #1..33
@@ -23,4 +22,3 @@ pageextension 50227 "HISKVSPSAJob Template List" extends "KVSPSAJob Template Lis
     }
 }
 
-#pragma implicitwith restore

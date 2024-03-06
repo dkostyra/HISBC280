@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50064 HISGuarantors
 {
     ApplicationArea = All;
@@ -63,4 +62,3 @@ page 50064 HISGuarantors
     //ECMBridge: Codeunit HISECMBridge;
 }
 
-#pragma implicitwith restore

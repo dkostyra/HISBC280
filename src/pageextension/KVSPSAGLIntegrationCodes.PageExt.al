@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50214 "HISKVSPSAG/L Integration Codes" extends "KVSPSAG/L Integration Codes"
 {
     // #1..15
@@ -48,4 +47,3 @@ pageextension 50214 "HISKVSPSAG/L Integration Codes" extends "KVSPSAG/L Integrat
     }
 }
 
-#pragma implicitwith restore

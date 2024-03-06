@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50110 "HISaWf To-Do Cockpit"
 {
     ApplicationArea = All;
@@ -92,4 +91,3 @@ page 50110 "HISaWf To-Do Cockpit"
     end;
 }
 
-#pragma implicitwith restore

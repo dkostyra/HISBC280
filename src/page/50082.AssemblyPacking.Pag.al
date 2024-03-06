@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50082 "HISAssembly Packing"
 {
     ApplicationArea = All;
@@ -27,4 +26,3 @@ page 50082 "HISAssembly Packing"
     }
 }
 
-#pragma implicitwith restore

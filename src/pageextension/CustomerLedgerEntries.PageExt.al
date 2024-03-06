@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50010 "HISCustomer Ledger Entries" extends "Customer Ledger Entries"
 {
     layout
@@ -49,4 +48,3 @@ pageextension 50010 "HISCustomer Ledger Entries" extends "Customer Ledger Entrie
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50167 "HISReleased Production Orders" extends "Released Production Orders"
 {
     // #1..6
@@ -22,4 +21,3 @@ pageextension 50167 "HISReleased Production Orders" extends "Released Production
         }
     }
 }
-#pragma implicitwith restore

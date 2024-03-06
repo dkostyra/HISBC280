@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50038 "HISAudit Help Texts"
 {
     ApplicationArea = All;
@@ -27,4 +26,3 @@ page 50038 "HISAudit Help Texts"
     }
 }
 
-#pragma implicitwith restore

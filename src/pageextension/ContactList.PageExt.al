@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50110 "HISContact List" extends "Contact List"
 {
     // #1..48
@@ -275,4 +274,3 @@ pageextension 50110 "HISContact List" extends "Contact List"
     end;
 }
 
-#pragma implicitwith restore

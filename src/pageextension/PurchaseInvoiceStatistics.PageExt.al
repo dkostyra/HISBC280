@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50081 "HISPurchase Invoice Statistics" extends "Purchase Invoice Statistics"
 {
     // 004 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
@@ -30,4 +29,3 @@ pageextension 50081 "HISPurchase Invoice Statistics" extends "Purchase Invoice S
     end;
 }
 
-#pragma implicitwith restore

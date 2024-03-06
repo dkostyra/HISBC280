@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage Line"
 {
     // #1..63
@@ -363,4 +362,3 @@ pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage
     //end;
 }
 
-#pragma implicitwith restore

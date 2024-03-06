@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50098 "HISJob Time Activities HBP"
 {
     ApplicationArea = All;
@@ -254,4 +253,3 @@ page 50098 "HISJob Time Activities HBP"
     end;
 }
 
-#pragma implicitwith restore

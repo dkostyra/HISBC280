@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50643 "HISCDCPurchInvoiceMatchSubp." extends "CDC Purch. Invoice Match Subp."
 {
     // ---------------------------------------------------------------
@@ -20,4 +19,3 @@ pageextension 50643 "HISCDCPurchInvoiceMatchSubp." extends "CDC Purch. Invoice M
     }
 }
 
-#pragma implicitwith restore

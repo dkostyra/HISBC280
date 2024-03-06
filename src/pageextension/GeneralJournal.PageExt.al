@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50019 "HISGeneral Journal" extends "General Journal"
 {
     // #1..42
@@ -135,4 +134,3 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
     }
 }
 
-#pragma implicitwith restore

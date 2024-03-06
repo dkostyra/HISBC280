@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50284 "HISCRK Voucher Type Card" extends "CRK Voucher Type Card"
 {
     layout
@@ -156,5 +155,4 @@ pageextension 50284 "HISCRK Voucher Type Card" extends "CRK Voucher Type Card"
         // }
     }
 
-#pragma implicitwith restore
 }

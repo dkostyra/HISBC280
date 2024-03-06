@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 codeunit 50013 "HISDC Find Work Package"
 {
     // HIS Ticket#200046881
@@ -61,4 +60,3 @@ codeunit 50013 "HISDC Find Work Package"
     end;
 }
 
-#pragma implicitwith restore

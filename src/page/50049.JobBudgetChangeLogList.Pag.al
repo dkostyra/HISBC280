@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50049 "HISJob Budget Change Log List"
 {
     ApplicationArea = All;
@@ -33,4 +32,3 @@ page 50049 "HISJob Budget Change Log List"
     }
 }
 
-#pragma implicitwith restore

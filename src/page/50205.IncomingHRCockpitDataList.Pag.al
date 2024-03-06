@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50205 "Incoming HR Cockpit Data List"
 {
     ApplicationArea = All;
@@ -86,4 +85,3 @@ page 50205 "Incoming HR Cockpit Data List"
     }
 }
 
-#pragma implicitwith restore

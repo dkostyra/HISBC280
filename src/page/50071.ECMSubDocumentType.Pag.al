@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50071 "HISECM-Sub Document Type"
 {
     ApplicationArea = All;
@@ -27,4 +26,3 @@ page 50071 "HISECM-Sub Document Type"
     }
 }
 
-#pragma implicitwith restore

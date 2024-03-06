@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50012 "HISVendor List" extends "Vendor List"
 {
     // #1..75
@@ -286,4 +285,3 @@ pageextension 50012 "HISVendor List" extends "Vendor List"
     end;
 }
 
-#pragma implicitwith restore

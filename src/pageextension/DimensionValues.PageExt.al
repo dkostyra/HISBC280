@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50093 "HISDimension Values" extends "Dimension Values"
 {
     // ---------------------------------------------------------------
@@ -103,4 +102,3 @@ pageextension 50093 "HISDimension Values" extends "Dimension Values"
     end;
 }
 
-#pragma implicitwith restore

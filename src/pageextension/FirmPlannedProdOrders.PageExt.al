@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50166 "HISFirm Planned Prod. Orders" extends "Firm Planned Prod. Orders"
 {
     // ---------------------------------------------------------------
@@ -21,4 +20,3 @@ pageextension 50166 "HISFirm Planned Prod. Orders" extends "Firm Planned Prod. O
     }
 }
 
-#pragma implicitwith restore

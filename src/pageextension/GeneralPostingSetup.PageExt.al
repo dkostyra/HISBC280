@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50078 "HISGeneral Posting Setup" extends "General Posting Setup"
 {
     // #1..7
@@ -86,4 +85,3 @@ pageextension 50078 "HISGeneral Posting Setup" extends "General Posting Setup"
     //end;
 }
 
-#pragma implicitwith restore

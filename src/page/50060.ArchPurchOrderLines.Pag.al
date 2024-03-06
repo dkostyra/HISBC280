@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50060 "HISArch. Purch. Order Lines"
 {
     ApplicationArea = All;
@@ -40,4 +39,3 @@ page 50060 "HISArch. Purch. Order Lines"
     }
 }
 
-#pragma implicitwith restore

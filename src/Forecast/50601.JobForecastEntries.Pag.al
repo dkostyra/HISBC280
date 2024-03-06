@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50601 "HISJob Forecast Entries"
 {
     ApplicationArea = All;
@@ -78,4 +77,3 @@ page 50601 "HISJob Forecast Entries"
     }
 }
 
-#pragma implicitwith restore

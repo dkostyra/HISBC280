@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50029 "HISEquipment Test Types"
 {
     ApplicationArea = All;
@@ -34,4 +33,3 @@ page 50029 "HISEquipment Test Types"
     end;
 }
 
-#pragma implicitwith restore

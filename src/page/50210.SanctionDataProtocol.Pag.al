@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50210 "HISSanction Data Protocol"
 {
     ApplicationArea = All;
@@ -194,4 +193,3 @@ page 50210 "HISSanction Data Protocol"
     end;
 }
 
-#pragma implicitwith restore

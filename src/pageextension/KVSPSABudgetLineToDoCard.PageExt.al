@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50226 "HISKVSPSABudgetLineTo-DoCard" extends "KVSPSABudget Line To-Do Card"
 {
     // #1..36
@@ -82,4 +81,3 @@ pageextension 50226 "HISKVSPSABudgetLineTo-DoCard" extends "KVSPSABudget Line To
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50648 "HISCDCPurchaseInvoiceArchive" extends "CDC Purchase Invoice Archive"
 {
     // ---------------------------------------------------------------
@@ -76,4 +75,3 @@ pageextension 50648 "HISCDCPurchaseInvoiceArchive" extends "CDC Purchase Invoice
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50123 "HISFixed Asset Card" extends "Fixed Asset Card"
 {
     // #1..26
@@ -80,4 +79,3 @@ pageextension 50123 "HISFixed Asset Card" extends "Fixed Asset Card"
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50236 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
 {
     // #1..18
@@ -70,4 +69,3 @@ pageextension 50236 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
     }
 }
 
-#pragma implicitwith restore

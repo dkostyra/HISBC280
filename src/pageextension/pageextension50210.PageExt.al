@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50210 HISpageextension50210 extends KVSPSAJobEvaluationTempSubform
 {
     // #1..14
@@ -51,4 +50,3 @@ pageextension 50210 HISpageextension50210 extends KVSPSAJobEvaluationTempSubform
     }
 }
 
-#pragma implicitwith restore

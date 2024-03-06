@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50058 "HISEPlan BOM Import"
 {
     ApplicationArea = All;
@@ -209,4 +208,3 @@ page 50058 "HISEPlan BOM Import"
         EplanMgt: Codeunit "HISEPlan Mgt";
 }
 
-#pragma implicitwith restore

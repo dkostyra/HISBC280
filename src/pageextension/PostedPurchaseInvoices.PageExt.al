@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50062 "HISPosted Purchase Invoices" extends "Posted Purchase Invoices"
 {
     // #1..20
@@ -151,4 +150,3 @@ pageextension 50062 "HISPosted Purchase Invoices" extends "Posted Purchase Invoi
     end;
 }
 
-#pragma implicitwith restore

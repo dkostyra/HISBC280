@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50102 "HISAssembly Orders" extends "Assembly Orders"
 {
     // ---------------------------------------------------------------
@@ -21,4 +20,3 @@ pageextension 50102 "HISAssembly Orders" extends "Assembly Orders"
     }
 }
 
-#pragma implicitwith restore

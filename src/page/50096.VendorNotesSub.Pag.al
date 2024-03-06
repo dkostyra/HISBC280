@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50096 "HISVendor Notes Sub"
 {
     ApplicationArea = All;
@@ -84,4 +83,3 @@ page 50096 "HISVendor Notes Sub"
     end;
 }
 
-#pragma implicitwith restore

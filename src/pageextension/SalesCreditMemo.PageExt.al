@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50023 "HISSales Credit Memo" extends "Sales Credit Memo"
 {
     // #1..91
@@ -189,4 +188,3 @@ pageextension 50023 "HISSales Credit Memo" extends "Sales Credit Memo"
     //end;
 }
 
-#pragma implicitwith restore

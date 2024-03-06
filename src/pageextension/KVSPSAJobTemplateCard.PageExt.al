@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50228 "HISKVSPSAJob Template Card" extends "KVSPSAJob Template Card"
 {
     // #1..51
@@ -152,4 +151,3 @@ pageextension 50228 "HISKVSPSAJob Template Card" extends "KVSPSAJob Template Car
     }
 }
 
-#pragma implicitwith restore

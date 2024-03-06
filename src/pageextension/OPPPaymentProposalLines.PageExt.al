@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50635 "HISOPP Payment Proposal Lines" extends "OPP Payment Proposal Lines"
 {
     // #1..8
@@ -48,4 +47,3 @@ pageextension 50635 "HISOPP Payment Proposal Lines" extends "OPP Payment Proposa
     //end;
 }
 
-#pragma implicitwith restore

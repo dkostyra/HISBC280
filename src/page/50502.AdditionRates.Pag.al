@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50502 "HISAddition Rates"
 {
     ApplicationArea = All;
@@ -58,4 +57,3 @@ page 50502 "HISAddition Rates"
     }
 }
 
-#pragma implicitwith restore

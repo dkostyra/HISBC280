@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50649 "HISCDCPurchaseCrMemoArchive" extends "CDC Purchase Cr. Memo Archive"
 {
     // ---------------------------------------------------------------
@@ -27,4 +26,3 @@ pageextension 50649 "HISCDCPurchaseCrMemoArchive" extends "CDC Purchase Cr. Memo
     }
 }
 
-#pragma implicitwith restore

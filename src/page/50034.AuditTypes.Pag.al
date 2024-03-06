@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50034 "HISAudit Types"
 {
     ApplicationArea = All;
@@ -135,4 +134,3 @@ page 50034 "HISAudit Types"
     end;
 }
 
-#pragma implicitwith restore

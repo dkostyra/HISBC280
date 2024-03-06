@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50633 "HISOPP Ext. G/L Account" extends "OPP Ext. G/L Account"
 {
     // #1..8
@@ -23,4 +22,3 @@ pageextension 50633 "HISOPP Ext. G/L Account" extends "OPP Ext. G/L Account"
     }
 }
 
-#pragma implicitwith restore

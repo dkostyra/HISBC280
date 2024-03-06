@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50198 "HISKVSPSAPSP Scheduling" extends "KVSPSAPSP Scheduling"
 {
     layout
@@ -114,4 +113,3 @@ pageextension 50198 "HISKVSPSAPSP Scheduling" extends "KVSPSAPSP Scheduling"
     }
 }
 
-#pragma implicitwith restore

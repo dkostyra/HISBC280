@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50111 "HISAudit Work Package Filters"
 {
     ApplicationArea = All;
@@ -23,4 +22,3 @@ page 50111 "HISAudit Work Package Filters"
     }
 }
 
-#pragma implicitwith restore

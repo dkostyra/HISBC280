@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50610 "HISJob Reporting Setup"
 {
     ApplicationArea = All;
@@ -101,4 +100,3 @@ page 50610 "HISJob Reporting Setup"
     end;
 }
 
-#pragma implicitwith restore

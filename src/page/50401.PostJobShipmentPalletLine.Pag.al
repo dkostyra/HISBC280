@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50401 "Post. Job Shipment Pallet Line"
 {
     ApplicationArea = All;
@@ -36,4 +35,3 @@ page 50401 "Post. Job Shipment Pallet Line"
     }
 }
 
-#pragma implicitwith restore

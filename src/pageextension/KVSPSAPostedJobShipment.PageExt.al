@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50217 "HISKVSPSAPosted Job Shipment" extends "KVSPSAPosted Job Shipment"
 {
     // #1..24
@@ -134,4 +133,3 @@ pageextension 50217 "HISKVSPSAPosted Job Shipment" extends "KVSPSAPosted Job Shi
     end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50211 "HISRelease Reasons"
 {
     ApplicationArea = All;
@@ -26,4 +25,3 @@ page 50211 "HISRelease Reasons"
     }
 }
 
-#pragma implicitwith restore

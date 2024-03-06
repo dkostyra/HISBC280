@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50075 "HISShip-to Address List" extends "Ship-to Address List"
 {
     var
@@ -53,4 +52,3 @@ pageextension 50075 "HISShip-to Address List" extends "Ship-to Address List"
     end;
 }
 
-#pragma implicitwith restore

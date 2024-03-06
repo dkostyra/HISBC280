@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50112 "CashPool G/L Account Mapping"
 {
     ApplicationArea = All;
@@ -75,4 +74,3 @@ page 50112 "CashPool G/L Account Mapping"
     end;
 }
 
-#pragma implicitwith restore

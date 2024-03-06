@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50083 "HISVendor Bank Account List" extends "Vendor Bank Account List"
 {
     // #1..8
@@ -17,4 +16,3 @@ pageextension 50083 "HISVendor Bank Account List" extends "Vendor Bank Account L
     end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50169 "HISPurchase Order Archives" extends "Purchase Order Archives"
 {
     // #1..11
@@ -83,4 +82,3 @@ pageextension 50169 "HISPurchase Order Archives" extends "Purchase Order Archive
     //end;
 }
 
-#pragma implicitwith restore

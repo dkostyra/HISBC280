@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50179 "HISKVSPSAJob-Time Journal" extends "KVSPSAJob-Time Journal"
 {
     // #1..117
@@ -49,4 +48,3 @@ pageextension 50179 "HISKVSPSAJob-Time Journal" extends "KVSPSAJob-Time Journal"
     }
 }
 
-#pragma implicitwith restore

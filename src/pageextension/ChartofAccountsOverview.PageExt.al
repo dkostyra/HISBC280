@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50098 "HISChart of Accounts Overview" extends "Chart of Accounts Overview"
 {
     // ---------------------------------------------------------------
@@ -21,4 +20,3 @@ pageextension 50098 "HISChart of Accounts Overview" extends "Chart of Accounts O
     }
 }
 
-#pragma implicitwith restore

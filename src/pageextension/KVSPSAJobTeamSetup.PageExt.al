@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50230 "HISKVSPSAJob Team Setup" extends "KVSPSAJob Team Setup"
 {
     // #1..15
@@ -24,4 +23,3 @@ pageextension 50230 "HISKVSPSAJob Team Setup" extends "KVSPSAJob Team Setup"
     }
 }
 
-#pragma implicitwith restore

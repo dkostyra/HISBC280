@@ -301,4 +301,3 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
     end;
 }
 
-#pragma implicitwith restore

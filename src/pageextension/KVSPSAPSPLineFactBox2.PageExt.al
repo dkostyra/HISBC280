@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50201 "HISKVSPSAPSP-Line FactBox 2" extends "KVSPSAPSP-Line FactBox 2"
 {
     // #1..8
@@ -87,4 +86,3 @@ pageextension 50201 "HISKVSPSAPSP-Line FactBox 2" extends "KVSPSAPSP-Line FactBo
     }
 }
 
-#pragma implicitwith restore

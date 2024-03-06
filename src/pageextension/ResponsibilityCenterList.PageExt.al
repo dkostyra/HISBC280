@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50130 "HISResponsibility Center List" extends "Responsibility Center List"
 {
     // ---------------------------------------------------------------
@@ -68,4 +67,3 @@ pageextension 50130 "HISResponsibility Center List" extends "Responsibility Cent
     }
 }
 
-#pragma implicitwith restore

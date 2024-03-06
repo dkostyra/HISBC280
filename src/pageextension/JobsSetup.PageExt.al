@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
 {
     // ---------------------------------------------------------------
@@ -152,4 +151,3 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50014 "HISItem Card" extends "Item Card"
 {
     // #1..109
@@ -319,7 +318,7 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                 Caption = 'Prices';
                 Image = Price;
 #pragma warning disable AL0432
-                RunObject = page "Purchase Prices"; // TODO New PRiceLogtc - vermutlich kann die Page ganze entfallen.
+                RunObject = page "Purchase Prices"; // TODO New PRiceLogic - vermutlich kann die Page ganze entfallen.
 #pragma warning restore AL0432
                 RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.");
@@ -330,7 +329,9 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                 ApplicationArea = Advanced;
                 Caption = 'Line Discounts';
                 Image = LineDiscount;
-                RunObject = page "Purchase Line Discounts";
+#pragma warning disable AL0432                
+                RunObject = page "Purchase Line Discounts"; // TODO New PRiceLogic - vermutlich kann die Page ganze entfallen.
+#pragma warning restore AL0432                
                 RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.");
                 ToolTip = 'View or set up different discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
@@ -484,4 +485,3 @@ pageextension 50014 "HISItem Card" extends "Item Card"
     //end;
 }
 
-#pragma implicitwith restore

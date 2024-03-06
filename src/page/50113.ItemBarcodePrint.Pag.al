@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50113 "HISItem Barcode Print"
 {
     ApplicationArea = All;
@@ -71,4 +70,3 @@ page 50113 "HISItem Barcode Print"
     end;
 }
 
-#pragma implicitwith restore

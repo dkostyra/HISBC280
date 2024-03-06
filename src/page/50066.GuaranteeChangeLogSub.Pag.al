@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50066 "HISGuarantee ChangeLog Sub"
 {
     ApplicationArea = All;
@@ -47,4 +46,3 @@ page 50066 "HISGuarantee ChangeLog Sub"
     }
 }
 
-#pragma implicitwith restore

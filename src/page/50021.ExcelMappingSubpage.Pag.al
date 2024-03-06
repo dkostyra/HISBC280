@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50021 "HISExcel Mapping Subpage"
 {
     ApplicationArea = All;
@@ -483,4 +482,3 @@ page 50021 "HISExcel Mapping Subpage"
     end;
 }
 
-#pragma implicitwith restore

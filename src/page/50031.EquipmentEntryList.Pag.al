@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50031 "HISEquipment Entry List"
 {
     ApplicationArea = All;
@@ -76,4 +75,3 @@ page 50031 "HISEquipment Entry List"
         bAttention: Boolean;
 }
 
-#pragma implicitwith restore

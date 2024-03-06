@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subform"
 {
     // #1..67
@@ -63,4 +62,3 @@ pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subfor
     }
 }
 
-#pragma implicitwith restore

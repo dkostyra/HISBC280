@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50090 "HISAudit Type Card"
 {
     ApplicationArea = All;
@@ -122,4 +121,3 @@ page 50090 "HISAudit Type Card"
     }
 }
 
-#pragma implicitwith restore

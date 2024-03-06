@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50400 "HISJob Shipment Pallet Line"
 {
     ApplicationArea = All;
@@ -35,4 +34,3 @@ page 50400 "HISJob Shipment Pallet Line"
     }
 }
 
-#pragma implicitwith restore

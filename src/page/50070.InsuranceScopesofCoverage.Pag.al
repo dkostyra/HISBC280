@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50070 "Insurance Scopes of Coverage"
 {
     ApplicationArea = All;
@@ -19,4 +18,3 @@ page 50070 "Insurance Scopes of Coverage"
     }
 }
 
-#pragma implicitwith restore

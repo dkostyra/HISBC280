@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50024 "HISPurchase Invoice Archives"
 {
     ApplicationArea = All;
@@ -254,4 +253,3 @@ page 50024 "HISPurchase Invoice Archives"
     end;
 }
 
-#pragma implicitwith restore

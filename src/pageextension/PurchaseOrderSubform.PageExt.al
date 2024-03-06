@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
 {
     // #1..125
@@ -330,4 +329,3 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
     //Unsupported feature: Property Modification (Name) on "OnAfterValidateShortcutDimCode(PROCEDURE 27).ShortcutDimCode(Parameter 1001)".
 }
 
-#pragma implicitwith restore

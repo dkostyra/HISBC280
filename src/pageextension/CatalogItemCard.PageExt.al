@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
 {
     // ---------------------------------------------------------------
@@ -136,4 +135,3 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
     }
 }
 
-#pragma implicitwith restore

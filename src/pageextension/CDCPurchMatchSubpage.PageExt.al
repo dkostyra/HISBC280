@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50650 "HISCDC Purch. Match Subpage" extends "CDC Purch. Match Subpage"
 {
     // ---------------------------------------------------------------
@@ -55,4 +54,3 @@ pageextension 50650 "HISCDC Purch. Match Subpage" extends "CDC Purch. Match Subp
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50003 "HISSalespersons/Purchasers" extends "Salespersons/Purchasers"
 {
     // #1..27
@@ -48,4 +47,3 @@ pageextension 50003 "HISSalespersons/Purchasers" extends "Salespersons/Purchaser
     //end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50007 "HISGeneral Ledger Entries" extends "General Ledger Entries"
 {
     // #1..9
@@ -59,4 +58,3 @@ pageextension 50007 "HISGeneral Ledger Entries" extends "General Ledger Entries"
     }
 }
 
-#pragma implicitwith restore

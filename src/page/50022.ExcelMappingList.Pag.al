@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50022 "HISExcel Mapping List"
 {
     ApplicationArea = All;
@@ -91,4 +90,3 @@ page 50022 "HISExcel Mapping List"
     }
 }
 
-#pragma implicitwith restore

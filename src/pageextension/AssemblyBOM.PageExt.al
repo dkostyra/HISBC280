@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50018 "HISAssembly BOM" extends "Assembly BOM"
 {
     // ---------------------------------------------------------------
@@ -39,4 +38,3 @@ pageextension 50018 "HISAssembly BOM" extends "Assembly BOM"
     end;
 }
 
-#pragma implicitwith restore

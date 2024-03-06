@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50638 "HISCDC Template Card" extends "CDC Template Card"
 {
     // ---------------------------------------------------------------
@@ -122,4 +121,3 @@ pageextension 50638 "HISCDC Template Card" extends "CDC Template Card"
     //end;
 }
 
-#pragma implicitwith restore

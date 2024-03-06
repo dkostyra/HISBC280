@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50115 "HIS Fields"
 {
     ApplicationArea = All;
@@ -33,4 +32,3 @@ page 50115 "HIS Fields"
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50593 HISpageextension50593 extends RoundingObjectListSelectTVX
 {
     Caption = 'Rounding Object List';
@@ -148,4 +147,3 @@ pageextension 50593 HISpageextension50593 extends RoundingObjectListSelectTVX
     //end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50591 HISpageextension50591 extends TimeGridListSelectTVX
 {
     Caption = 'Time Grid List';
@@ -96,4 +95,3 @@ pageextension 50591 HISpageextension50591 extends TimeGridListSelectTVX
     //end;
 }
 
-#pragma implicitwith restore

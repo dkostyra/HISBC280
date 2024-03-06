@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50164 "HISPurchase Credit Memos" extends "Purchase Credit Memos"
 {
     // #1..35
@@ -138,4 +137,3 @@ pageextension 50164 "HISPurchase Credit Memos" extends "Purchase Credit Memos"
     end;
 }
 
-#pragma implicitwith restore

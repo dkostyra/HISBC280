@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50213 HISpageextension50213 extends KVSPSAPostedJobEvalTemplatList
 {
     // #1..18
@@ -137,4 +136,3 @@ pageextension 50213 HISpageextension50213 extends KVSPSAPostedJobEvalTemplatList
     }
 }
 
-#pragma implicitwith restore

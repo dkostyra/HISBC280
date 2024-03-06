@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50086 "HISUser Responsibilities"
 {
     ApplicationArea = All;
@@ -32,4 +31,3 @@ page 50086 "HISUser Responsibilities"
     end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50080 "HISAssembly Spare Parts"
 {
     ApplicationArea = All;
@@ -50,4 +49,3 @@ page 50080 "HISAssembly Spare Parts"
         AssHeader: Record "Assembly Header";
 }
 
-#pragma implicitwith restore

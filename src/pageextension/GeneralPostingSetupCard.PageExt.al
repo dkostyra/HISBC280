@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50080 "HISGeneral Posting Setup Card" extends "General Posting Setup Card"
 {
     // #1..7
@@ -94,4 +93,3 @@ pageextension 50080 "HISGeneral Posting Setup Card" extends "General Posting Set
     //end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50117 "HISPurchase List Archive" extends "Purchase List Archive"
 {
     // ---------------------------------------------------------------
@@ -81,4 +80,3 @@ pageextension 50117 "HISPurchase List Archive" extends "Purchase List Archive"
     end;
 }
 
-#pragma implicitwith restore

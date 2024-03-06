@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50612 "HISEffort Ranges"
 {
     ApplicationArea = All;
@@ -37,4 +36,3 @@ page 50612 "HISEffort Ranges"
     }
 }
 
-#pragma implicitwith restore

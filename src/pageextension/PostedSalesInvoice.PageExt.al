@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 // ToDo : ECM File Plan integration, HitListByPart
 pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
 {
@@ -232,4 +231,3 @@ pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
     end;
 }
 
-#pragma implicitwith restore

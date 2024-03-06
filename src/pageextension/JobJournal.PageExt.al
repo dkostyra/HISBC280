@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50069 "HISJob Journal" extends "Job Journal"
 {
     // ---------------------------------------------------------------
@@ -100,4 +99,3 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
     }
 }
 
-#pragma implicitwith restore

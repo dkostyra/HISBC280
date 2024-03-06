@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Card"
 {
     // #1..18
@@ -269,4 +268,3 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
     end;
 }
 
-#pragma implicitwith restore

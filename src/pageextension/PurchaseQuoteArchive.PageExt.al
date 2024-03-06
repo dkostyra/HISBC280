@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50116 "HISPurchase Quote Archive" extends "Purchase Quote Archive"
 {
     // #1..44
@@ -75,4 +74,3 @@ pageextension 50116 "HISPurchase Quote Archive" extends "Purchase Quote Archive"
     end;
 }
 
-#pragma implicitwith restore

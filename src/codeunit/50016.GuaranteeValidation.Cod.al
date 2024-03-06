@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 codeunit 50016 "HISGuarantee - Validation"
 {
     // ---------------------------------------------------------------
@@ -51,4 +50,3 @@ codeunit 50016 "HISGuarantee - Validation"
         Text007: Label '%1 cannot be ''%2'' on %3 %4';
 }
 
-#pragma implicitwith restore

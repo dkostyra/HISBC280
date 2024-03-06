@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50140 "HISPhys. Inventory Recording" extends "Phys. Inventory Recording"
 {
     // ---------------------------------------------------------------
@@ -65,4 +64,3 @@ pageextension 50140 "HISPhys. Inventory Recording" extends "Phys. Inventory Reco
     }
 }
 
-#pragma implicitwith restore

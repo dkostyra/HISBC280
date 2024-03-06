@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50009 "HISCustomer List" extends "Customer List"
 {
     // #1..71
@@ -147,4 +146,3 @@ pageextension 50009 "HISCustomer List" extends "Customer List"
     //end;
 }
 
-#pragma implicitwith restore

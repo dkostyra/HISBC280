@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50050 "HISEPlan Item Im-/Export"
 {
     ApplicationArea = All;
@@ -188,4 +187,3 @@ page 50050 "HISEPlan Item Im-/Export"
         EplanMgt: Codeunit "HISEPlan Mgt";
 }
 
-#pragma implicitwith restore

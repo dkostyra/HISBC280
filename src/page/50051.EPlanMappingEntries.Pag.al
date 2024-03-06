@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50051 "HISEPlan Mapping Entries"
 {
     ApplicationArea = All;
@@ -53,4 +52,3 @@ page 50051 "HISEPlan Mapping Entries"
     end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50208 "HISKVSPSAEvaluation Template" extends "KVSPSAEvaluation Template"
 {
     // #1..14
@@ -72,4 +71,3 @@ pageextension 50208 "HISKVSPSAEvaluation Template" extends "KVSPSAEvaluation Tem
     }
 }
 
-#pragma implicitwith restore

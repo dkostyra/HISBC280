@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50007 "aWF Puchase Comments FactBox"
 {
     ApplicationArea = All;
@@ -120,4 +119,3 @@ page 50007 "aWF Puchase Comments FactBox"
     end;
 }
 
-#pragma implicitwith restore

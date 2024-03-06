@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50142 "HISPosted Phys. Invt. Order" extends "Posted Phys. Invt. Order"
 {
     // ---------------------------------------------------------------
@@ -33,4 +32,3 @@ pageextension 50142 "HISPosted Phys. Invt. Order" extends "Posted Phys. Invt. Or
     }
 }
 
-#pragma implicitwith restore

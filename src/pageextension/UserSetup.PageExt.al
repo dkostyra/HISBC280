@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50047 "HISUser Setup" extends "User Setup"
 {
     // #1..25
@@ -156,4 +155,3 @@ pageextension 50047 "HISUser Setup" extends "User Setup"
     }
 }
 
-#pragma implicitwith restore

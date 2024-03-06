@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50204 "HISIncoming HR Data Error List"
 {
     ApplicationArea = All;
@@ -44,4 +43,3 @@ page 50204 "HISIncoming HR Data Error List"
     }
 }
 
-#pragma implicitwith restore

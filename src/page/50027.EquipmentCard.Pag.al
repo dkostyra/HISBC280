@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50027 "HISEquipment Card"
 {
     ApplicationArea = All;
@@ -1248,4 +1247,3 @@ page 50027 "HISEquipment Card"
     // end;
 }
 
-#pragma implicitwith restore

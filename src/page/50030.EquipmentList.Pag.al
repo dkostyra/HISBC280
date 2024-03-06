@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50030 "HISEquipment List"
 {
     ApplicationArea = All;
@@ -817,4 +816,3 @@ page 50030 "HISEquipment List"
     end;
 }
 
-#pragma implicitwith restore

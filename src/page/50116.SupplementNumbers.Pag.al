@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50116 "HISSupplement Numbers"
 {
     ApplicationArea = All;
@@ -19,4 +18,3 @@ page 50116 "HISSupplement Numbers"
     }
 }
 
-#pragma implicitwith restore

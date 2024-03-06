@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50063 "HISGuarantee Statement List"
 {
     ApplicationArea = All;
@@ -84,4 +83,3 @@ page 50063 "HISGuarantee Statement List"
     end;
 }
 
-#pragma implicitwith restore

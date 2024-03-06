@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 /*
 // ToDo : awf New Fields
 pageextension 50623 "HISaWF - Dec. Option Set Subform" extends "aWF - Dec. Option Set Subform"
@@ -24,4 +23,3 @@ pageextension 50623 "HISaWF - Dec. Option Set Subform" extends "aWF - Dec. Optio
     }
 }
 */
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50632 "HISOPP Vendor Ledger Entries" extends "OPP Vendor Ledger Entries"
 {
     // #1..12
@@ -24,4 +23,3 @@ pageextension 50632 "HISOPP Vendor Ledger Entries" extends "OPP Vendor Ledger En
     }
 }
 
-#pragma implicitwith restore

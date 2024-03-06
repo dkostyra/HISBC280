@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50052 "HISPostedSalesCrMemoSubform" extends "Posted Sales Cr. Memo Subform"
 {
     // #1..66
@@ -27,4 +26,3 @@ pageextension 50052 "HISPostedSalesCrMemoSubform" extends "Posted Sales Cr. Memo
     }
 }
 
-#pragma implicitwith restore

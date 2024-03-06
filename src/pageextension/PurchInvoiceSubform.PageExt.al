@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
 {
     // #1..87
@@ -187,4 +186,3 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
         goDescrDecision: Option " ","Keep Description","Overwrite Description";
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50120 "HISEmployee List" extends "Employee List"
 {
     // ---------------------------------------------------------------
@@ -57,4 +56,3 @@ pageextension 50120 "HISEmployee List" extends "Employee List"
     }
 }
 
-#pragma implicitwith restore

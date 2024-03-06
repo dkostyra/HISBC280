@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50185 "HISKVSPSAPSP Lines" extends "KVSPSAPSP Lines"
 {
     // #1..18
@@ -209,4 +208,3 @@ pageextension 50185 "HISKVSPSAPSP Lines" extends "KVSPSAPSP Lines"
     }
 }
 
-#pragma implicitwith restore

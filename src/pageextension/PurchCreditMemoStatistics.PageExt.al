@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50082 "HISPurchCreditMemoStatistics" extends "Purch. Credit Memo Statistics"
 {
     // 004 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
@@ -34,4 +33,3 @@ pageextension 50082 "HISPurchCreditMemoStatistics" extends "Purch. Credit Memo S
     end;
 }
 
-#pragma implicitwith restore

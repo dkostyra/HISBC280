@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50005 "HISG/L Account Card" extends "G/L Account Card"
 {
     // #1..49
@@ -78,4 +77,3 @@ pageextension 50005 "HISG/L Account Card" extends "G/L Account Card"
     }
 }
 
-#pragma implicitwith restore

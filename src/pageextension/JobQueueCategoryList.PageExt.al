@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50099 "HISJob Queue Category List" extends "Job Queue Category List"
 {
     // ---------------------------------------------------------------
@@ -25,4 +24,3 @@ pageextension 50099 "HISJob Queue Category List" extends "Job Queue Category Lis
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50079 "HISItem Reclass. Journal" extends "Item Reclass. Journal"
 {
     // #1..21
@@ -49,4 +48,3 @@ pageextension 50079 "HISItem Reclass. Journal" extends "Item Reclass. Journal"
         HIS_UpdateBinCodeQst: Label 'Do you really want to update New Bin Code from Item Card?';
 }
 
-#pragma implicitwith restore

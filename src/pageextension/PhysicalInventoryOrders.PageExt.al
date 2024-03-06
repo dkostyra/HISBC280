@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50139 "HISPhysical Inventory Orders" extends "Physical Inventory Orders"
 {
     // ---------------------------------------------------------------
@@ -36,4 +35,3 @@ pageextension 50139 "HISPhysical Inventory Orders" extends "Physical Inventory O
     }
 }
 
-#pragma implicitwith restore

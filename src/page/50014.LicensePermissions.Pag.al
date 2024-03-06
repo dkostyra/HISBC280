@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50014 "HISLicense Permissions"
 {
     ApplicationArea = All;
@@ -33,4 +32,3 @@ page 50014 "HISLicense Permissions"
     }
 }
 
-#pragma implicitwith restore

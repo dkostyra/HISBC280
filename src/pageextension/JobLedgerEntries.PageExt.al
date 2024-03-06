@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
 {
     // #1..17
@@ -121,4 +120,3 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
     }
 }
 
-#pragma implicitwith restore

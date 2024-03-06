@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50117 "HISHLG Advance Planning Chart"
 {
     ApplicationArea = All;
@@ -1559,4 +1558,3 @@ end;
 */
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50074 "HISContact Industry Group Sub"
 {
     ApplicationArea = All;
@@ -24,4 +23,3 @@ page 50074 "HISContact Industry Group Sub"
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50202 "Incoming HR Cockpit Data Card"
 {
     ApplicationArea = All;
@@ -109,4 +108,3 @@ page 50202 "Incoming HR Cockpit Data Card"
         C_TrasferDataQst: Label 'Do you want to transfer the HR Data?';
 }
 
-#pragma implicitwith restore

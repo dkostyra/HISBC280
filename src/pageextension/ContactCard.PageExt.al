@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50109 "HISContact Card" extends "Contact Card"
 {
     // #1..76
@@ -296,4 +295,3 @@ pageextension 50109 "HISContact Card" extends "Contact Card"
     end;
 }
 
-#pragma implicitwith restore

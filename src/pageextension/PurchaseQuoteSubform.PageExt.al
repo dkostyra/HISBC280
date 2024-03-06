@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50043 "HISPurchase Quote Subform" extends "Purchase Quote Subform"
 {
     // #1..81
@@ -64,4 +63,3 @@ pageextension 50043 "HISPurchase Quote Subform" extends "Purchase Quote Subform"
     }
 }
 
-#pragma implicitwith restore

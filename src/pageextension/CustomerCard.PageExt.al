@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50008 "HISCustomer Card" extends "Customer Card"
 {
     // #1..145
@@ -210,4 +209,3 @@ pageextension 50008 "HISCustomer Card" extends "Customer Card"
     //end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50050 "HISPostedSalesInvoiceSubform" extends "Posted Sales Invoice Subform"
 {
     // #1..66
@@ -84,4 +83,3 @@ pageextension 50050 "HISPostedSalesInvoiceSubform" extends "Posted Sales Invoice
     }
 }
 
-#pragma implicitwith restore

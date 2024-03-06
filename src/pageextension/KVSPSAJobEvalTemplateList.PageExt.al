@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50212 "HISKVSPSAJobEvalTemplateList" extends "KVSPSAJob Eval. Template List"
 {
     // #1..15
@@ -877,4 +876,3 @@ pageextension 50212 "HISKVSPSAJobEvalTemplateList" extends "KVSPSAJob Eval. Temp
     end;
 }
 
-#pragma implicitwith restore

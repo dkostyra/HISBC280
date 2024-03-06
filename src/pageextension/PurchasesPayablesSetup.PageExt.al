@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payables Setup"
 {
     // #1..91
@@ -188,4 +187,3 @@ pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payable
     }
 }
 
-#pragma implicitwith restore

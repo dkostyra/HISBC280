@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50077 "HISInsurance Scope of Cov. Sub"
 {
     ApplicationArea = All;
@@ -21,4 +20,3 @@ page 50077 "HISInsurance Scope of Cov. Sub"
     }
 }
 
-#pragma implicitwith restore

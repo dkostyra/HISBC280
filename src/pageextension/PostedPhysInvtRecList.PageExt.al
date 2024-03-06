@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50145 "HISPostedPhysInvtRecList" extends "Posted Phys. Invt. Rec. List"
 {
     // ---------------------------------------------------------------
@@ -27,4 +26,3 @@ pageextension 50145 "HISPostedPhysInvtRecList" extends "Posted Phys. Invt. Rec. 
     }
 }
 
-#pragma implicitwith restore

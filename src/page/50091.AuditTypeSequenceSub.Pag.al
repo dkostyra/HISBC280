@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50091 "HISAudit Type Sequence  Sub"
 {
     ApplicationArea = All;
@@ -23,4 +22,3 @@ page 50091 "HISAudit Type Sequence  Sub"
     }
 }
 
-#pragma implicitwith restore

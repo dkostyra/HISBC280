@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet List PSA"
 {
     // #1..23
@@ -62,4 +61,3 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
     }
 }
 
-#pragma implicitwith restore

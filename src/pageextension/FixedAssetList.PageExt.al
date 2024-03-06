@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50124 "HISFixed Asset List" extends "Fixed Asset List"
 {
     // #1..21
@@ -90,4 +89,3 @@ pageextension 50124 "HISFixed Asset List" extends "Fixed Asset List"
         ExtFixedAsset: Codeunit "HISExt. Fixed Asset";
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50637 "HISCDC Document Category Card" extends "CDC Document Category Card"
 {
     // ---------------------------------------------------------------
@@ -25,4 +24,3 @@ pageextension 50637 "HISCDC Document Category Card" extends "CDC Document Catego
     }
 }
 
-#pragma implicitwith restore

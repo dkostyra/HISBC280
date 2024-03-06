@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50069 "HISHLG PSP Lines with Budget"
 {
     ApplicationArea = All;
@@ -1550,4 +1549,3 @@ end;
 */
 }
 
-#pragma implicitwith restore

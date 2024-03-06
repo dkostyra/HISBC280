@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50076 "HISPurch. Order Lines HLG"
 {
     ApplicationArea = All;

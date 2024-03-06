@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50033 "HISPurchase Orders" extends "Purchase Orders"
 {
     // ---------------------------------------------------------------
@@ -73,4 +72,3 @@ pageextension 50033 "HISPurchase Orders" extends "Purchase Orders"
     end;
 }
 
-#pragma implicitwith restore

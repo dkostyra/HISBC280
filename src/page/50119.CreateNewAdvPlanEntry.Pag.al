@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50119 HISCreateNewAdvPlanEntry
 {
     ApplicationArea = All;
@@ -141,4 +140,3 @@ end;
 */
 }
 
-#pragma implicitwith restore

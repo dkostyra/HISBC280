@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 codeunit 50020 "HISGuarantee - Show Reg. Docs."
 {
     // ---------------------------------------------------------------
@@ -20,4 +19,3 @@ codeunit 50020 "HISGuarantee - Show Reg. Docs."
     end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50611 "HISEffort Types"
 {
     ApplicationArea = All;
@@ -45,4 +44,3 @@ page 50611 "HISEffort Types"
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50640 "HISCDCDocumentListWithImage" extends "CDC Document List With Image"
 {
     // ---------------------------------------------------------------
@@ -25,4 +24,3 @@ pageextension 50640 "HISCDCDocumentListWithImage" extends "CDC Document List Wit
     }
 }
 
-#pragma implicitwith restore

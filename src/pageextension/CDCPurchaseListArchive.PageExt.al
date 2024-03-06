@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50653 "HISCDC Purchase List Archive" extends "CDC Purchase List Archive"
 {
     // ---------------------------------------------------------------
@@ -27,4 +26,3 @@ pageextension 50653 "HISCDC Purchase List Archive" extends "CDC Purchase List Ar
     }
 }
 
-#pragma implicitwith restore

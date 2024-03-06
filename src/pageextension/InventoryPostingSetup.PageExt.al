@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50136 "HISInventory Posting Setup" extends "Inventory Posting Setup"
 {
     // #2..7
@@ -68,4 +67,3 @@ pageextension 50136 "HISInventory Posting Setup" extends "Inventory Posting Setu
     //end;
 }
 
-#pragma implicitwith restore

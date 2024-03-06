@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50219 "HISKVSPSAJob Shipment List" extends "KVSPSAJob Shipment List"
 {
     // #1..16
@@ -111,4 +110,3 @@ pageextension 50219 "HISKVSPSAJob Shipment List" extends "KVSPSAJob Shipment Lis
     end;
 }
 
-#pragma implicitwith restore

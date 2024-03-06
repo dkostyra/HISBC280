@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 /*
 pageextension 50622 "HISaWF - Time of Absence" extends "aWF - Time of Absence"
 {
@@ -28,5 +27,4 @@ pageextension 50622 "HISaWF - Time of Absence" extends "aWF - Time of Absence"
     }
 }
 
-#pragma implicitwith restore
 */

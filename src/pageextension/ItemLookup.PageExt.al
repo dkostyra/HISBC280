@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50016 "HISItem Lookup" extends "Item Lookup"
 {
     layout
@@ -13,4 +12,3 @@ pageextension 50016 "HISItem Lookup" extends "Item Lookup"
     }
 }
 
-#pragma implicitwith restore

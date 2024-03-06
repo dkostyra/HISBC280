@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50254 "HISKVSPSA PSP-Line (Activity)" extends "KVSPSA PSP-Line (Activity)"
 {
     // #1..32
@@ -232,4 +231,3 @@ pageextension 50254 "HISKVSPSA PSP-Line (Activity)" extends "KVSPSA PSP-Line (Ac
     }
 }
 
-#pragma implicitwith restore

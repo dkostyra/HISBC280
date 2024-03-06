@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50015 "HISItem List" extends "Item List"
 {
     // #1..57
@@ -284,4 +283,3 @@ pageextension 50015 "HISItem List" extends "Item List"
     //end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50615 "HISTime Check Setup"
 {
     ApplicationArea = All;
@@ -80,4 +79,3 @@ page 50615 "HISTime Check Setup"
     end;
 }
 
-#pragma implicitwith restore

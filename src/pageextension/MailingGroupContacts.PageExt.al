@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50111 "HISMailing Group Contacts" extends "Mailing Group Contacts"
 {
     // HIS.DAKO  2023-09-26  New FlowFields inserted.
@@ -106,4 +105,3 @@ pageextension 50111 "HISMailing Group Contacts" extends "Mailing Group Contacts"
     }
 }
 
-#pragma implicitwith restore

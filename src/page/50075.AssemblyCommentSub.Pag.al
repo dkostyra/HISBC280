@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50075 "HISAssembly Comment Sub"
 {
     ApplicationArea = All;
@@ -37,4 +36,3 @@ page 50075 "HISAssembly Comment Sub"
     end;
 }
 
-#pragma implicitwith restore

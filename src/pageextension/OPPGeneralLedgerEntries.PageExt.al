@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50630 "HISOPP General Ledger Entries" extends "OPP General Ledger Entries"
 {
     // #1..8
@@ -23,4 +22,3 @@ pageextension 50630 "HISOPP General Ledger Entries" extends "OPP General Ledger 
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50059 "HISHLG Sales Budget view List"
 {
     ApplicationArea = All;
@@ -236,4 +235,3 @@ page 50059 "HISHLG Sales Budget view List"
     end;
 }
 
-#pragma implicitwith restore

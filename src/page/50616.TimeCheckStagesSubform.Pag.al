@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50616 "HISTime Check Stages Subform"
 {
     ApplicationArea = All;
@@ -29,4 +28,3 @@ page 50616 "HISTime Check Stages Subform"
     }
 }
 
-#pragma implicitwith restore

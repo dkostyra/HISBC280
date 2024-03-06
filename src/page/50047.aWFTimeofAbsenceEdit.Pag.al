@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50047 "HISaWF - Time of Absence Edit"
 {
     ApplicationArea = All;
@@ -57,4 +56,3 @@ page 50047 "HISaWF - Time of Absence Edit"
         UserSetup: Record "User Setup";
 }
 
-#pragma implicitwith restore

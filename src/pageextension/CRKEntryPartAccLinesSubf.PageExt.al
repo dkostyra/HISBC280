@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50309 "HISCRKEntryPartAccLinesSubf" extends "CRK Entry Part-Acc Lines Subf"
 {
     // #1..16
@@ -46,4 +45,3 @@ pageextension 50309 "HISCRKEntryPartAccLinesSubf" extends "CRK Entry Part-Acc Li
     }
 }
 
-#pragma implicitwith restore

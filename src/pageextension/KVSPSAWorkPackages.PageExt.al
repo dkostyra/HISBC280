@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50259 "HISKVSPSAWork Packages" extends "KVSPSAWork Packages"
 {
     // #1..56
@@ -80,4 +79,3 @@ pageextension 50259 "HISKVSPSAWork Packages" extends "KVSPSAWork Packages"
     }
 }
 
-#pragma implicitwith restore

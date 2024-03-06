@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50126 "HISInsurance List" extends "Insurance List"
 {
     // #1..13
@@ -114,4 +113,3 @@ pageextension 50126 "HISInsurance List" extends "Insurance List"
     }
 }
 
-#pragma implicitwith restore

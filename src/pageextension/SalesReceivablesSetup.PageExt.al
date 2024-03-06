@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50085 "HISSales & Receivables Setup" extends "Sales & Receivables Setup"
 {
     // #1..101
@@ -84,4 +83,3 @@ pageextension 50085 "HISSales & Receivables Setup" extends "Sales & Receivables 
     }
 }
 
-#pragma implicitwith restore

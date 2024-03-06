@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50137 "HISInventoryPostingSetupCard" extends "Inventory Posting Setup Card"
 {
     layout
@@ -59,4 +58,3 @@ pageextension 50137 "HISInventoryPostingSetupCard" extends "Inventory Posting Se
     //end;
 }
 
-#pragma implicitwith restore

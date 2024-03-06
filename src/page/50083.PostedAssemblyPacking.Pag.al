@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50083 "HISPosted Assembly Packing"
 {
     ApplicationArea = All;
@@ -29,4 +28,3 @@ page 50083 "HISPosted Assembly Packing"
     }
 }
 
-#pragma implicitwith restore

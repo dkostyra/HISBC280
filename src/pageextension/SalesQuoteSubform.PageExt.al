@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50041 "HISSales Quote Subform" extends "Sales Quote Subform"
 {
     // #1..98
@@ -28,4 +27,3 @@ pageextension 50041 "HISSales Quote Subform" extends "Sales Quote Subform"
     }
 }
 
-#pragma implicitwith restore

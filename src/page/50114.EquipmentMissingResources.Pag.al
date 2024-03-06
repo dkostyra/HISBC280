@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50114 "HISEquipment Missing Resources"
 {
     ApplicationArea = All;
@@ -94,4 +93,3 @@ page 50114 "HISEquipment Missing Resources"
     end;
 }
 
-#pragma implicitwith restore

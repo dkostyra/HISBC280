@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 codeunit 50022 "HISGuarantee - Val. Guarantee"
 {
     TableNo = "CDC Document Value";
@@ -19,4 +18,3 @@ codeunit 50022 "HISGuarantee - Val. Guarantee"
     end;
 }
 
-#pragma implicitwith restore

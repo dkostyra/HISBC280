@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50651 "HISCDC Get Order Lines" extends "CDC Get Order Lines"
 {
     Description = 'KVS Editable Yes';
@@ -84,4 +83,3 @@ pageextension 50651 "HISCDC Get Order Lines" extends "CDC Get Order Lines"
     }
 }
 
-#pragma implicitwith restore

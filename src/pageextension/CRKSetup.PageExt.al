@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50287 "HISCRK Setup" extends "CRK Setup"
 {
     // #1..15
@@ -317,4 +316,3 @@ pageextension 50287 "HISCRK Setup" extends "CRK Setup"
     end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50054 "HISPostedPurchaseRcptSubform" extends "Posted Purchase Rcpt. Subform"
 {
     // #1..59
@@ -27,4 +26,3 @@ pageextension 50054 "HISPostedPurchaseRcptSubform" extends "Posted Purchase Rcpt
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50184 "HISKVSPSAChart of Job Accounts" extends "KVSPSAChart of Job Accounts"
 {
     // #1..15
@@ -22,4 +21,3 @@ pageextension 50184 "HISKVSPSAChart of Job Accounts" extends "KVSPSAChart of Job
     }
 }
 
-#pragma implicitwith restore

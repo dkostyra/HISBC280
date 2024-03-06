@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50503 "HISJob Addition Rates"
 {
     ApplicationArea = All;
@@ -92,4 +91,3 @@ page 50503 "HISJob Addition Rates"
         AdditionMgt: Codeunit "HISAddition Mgt.";
 }
 
-#pragma implicitwith restore

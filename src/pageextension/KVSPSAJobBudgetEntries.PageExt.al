@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50255 "HISKVSPSA Job Budget Entries" extends "KVSPSA Job Budget Entries"
 {
     // #1..32
@@ -59,4 +58,3 @@ pageextension 50255 "HISKVSPSA Job Budget Entries" extends "KVSPSA Job Budget En
     }
 }
 
-#pragma implicitwith restore

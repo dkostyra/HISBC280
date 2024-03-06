@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50006 "HISG/L Account List" extends "G/L Account List"
 {
     // #1..30
@@ -23,4 +22,3 @@ pageextension 50006 "HISG/L Account List" extends "G/L Account List"
     }
 }
 
-#pragma implicitwith restore

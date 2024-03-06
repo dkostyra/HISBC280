@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50180 "HISKVSPSAJob-TimeLedgerEntries" extends "KVSPSAJob-Time Ledger Entries"
 {
     // #1..45
@@ -28,4 +27,3 @@ pageextension 50180 "HISKVSPSAJob-TimeLedgerEntries" extends "KVSPSAJob-Time Led
     }
 }
 
-#pragma implicitwith restore

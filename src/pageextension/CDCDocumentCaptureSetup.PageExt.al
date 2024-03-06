@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50636 "HISCDC Document Capture Setup" extends "CDC Document Capture Setup"
 {
     // ---------------------------------------------------------------
@@ -61,4 +60,3 @@ pageextension 50636 "HISCDC Document Capture Setup" extends "CDC Document Captur
     // }
 }
 
-#pragma implicitwith restore

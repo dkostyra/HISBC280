@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50000 "HISTravel Expenses fix rate"
 {
     ApplicationArea = All;
@@ -1036,4 +1035,3 @@ page 50000 "HISTravel Expenses fix rate"
     end;
 }
 
-#pragma implicitwith restore

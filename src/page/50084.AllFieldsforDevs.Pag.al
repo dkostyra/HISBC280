@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50084 "HISAll Fields for Devs"
 {
     ApplicationArea = All;
@@ -35,4 +34,3 @@ page 50084 "HISAll Fields for Devs"
     }
 }
 
-#pragma implicitwith restore

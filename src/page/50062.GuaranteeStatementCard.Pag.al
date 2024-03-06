@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50062 "HISGuarantee Statement Card"
 {
     ApplicationArea = All;
@@ -175,4 +174,3 @@ page 50062 "HISGuarantee Statement Card"
     //GeneralLib: Codeunit "ECM Management";
 }
 
-#pragma implicitwith restore

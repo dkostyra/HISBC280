@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50101 "HISAssembly Order Subform" extends "Assembly Order Subform"
 {
     // ---------------------------------------------------------------
@@ -25,4 +24,3 @@ pageextension 50101 "HISAssembly Order Subform" extends "Assembly Order Subform"
     }
 }
 
-#pragma implicitwith restore

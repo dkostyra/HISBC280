@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50150 "HISBin List" extends "Bin List"
 {
     // ---------------------------------------------------------------
@@ -71,4 +70,3 @@ pageextension 50150 "HISBin List" extends "Bin List"
     end;
 }
 
-#pragma implicitwith restore

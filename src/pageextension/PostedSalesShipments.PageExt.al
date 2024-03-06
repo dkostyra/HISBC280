@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50059 "HISPosted Sales Shipments" extends "Posted Sales Shipments"
 {
     // #1..16
@@ -33,4 +32,3 @@ pageextension 50059 "HISPosted Sales Shipments" extends "Posted Sales Shipments"
     }
 }
 
-#pragma implicitwith restore

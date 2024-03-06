@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
 {
     // #1..27
@@ -262,4 +261,3 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
     end;
 }
 
-#pragma implicitwith restore

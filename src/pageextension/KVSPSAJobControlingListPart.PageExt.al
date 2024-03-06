@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50232 "HISKVSPSAJobControlingListPart" extends "KVSPSAJob Controling List Part"
 {
     // #1..25
@@ -39,4 +38,3 @@ pageextension 50232 "HISKVSPSAJobControlingListPart" extends "KVSPSAJob Controli
     }
 }
 
-#pragma implicitwith restore

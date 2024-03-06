@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50071 "HISReq. Worksheet" extends "Req. Worksheet"
 {
     // #1..38
@@ -81,4 +80,3 @@ pageextension 50071 "HISReq. Worksheet" extends "Req. Worksheet"
     }
 }
 
-#pragma implicitwith restore
