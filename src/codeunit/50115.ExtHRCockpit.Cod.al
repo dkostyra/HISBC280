@@ -60,33 +60,35 @@ codeunit 50115 "HISExt. HR Cockpit"
             HRCockpit.County := Resource.County;
         end;
     end;
-    // ToDo : Missing Object CU 5026232
-    // [EventSubscriber(ObjectType::Codeunit, 5026232, 'OnFillFieldsFromVendor', '', false, false)]
-    // local procedure TransferOwnFieldsOnFillFieldsFromVendor(var HRCockpitVar: Record "KVSPSAHR Cockpit"; VendorPar: Record Vendor)
-    // var
-    //     ContactLoc: Record Contact;
-    // begin
-    //     if HRCockpitVar."HISEmployee Type" = HRCockpitVar."HISEmployee Type"::External then begin
-    //         if HRCockpitVar."E-Mail Business" = '' then
-    //             HRCockpitVar."E-Mail Business" := VendorPar."E-Mail";
-    //         if HRCockpitVar."Phone No. Business" = '' then
-    //             HRCockpitVar."Phone No. Business" := VendorPar."Phone No.";
-    //         if ContactLoc.Get(VendorPar."Primary Contact No.") then begin
-    //             HRCockpitVar.Validate("First Name", ContactLoc."First Name");
-    //             HRCockpitVar.Validate("Last Name", ContactLoc.Surname);
-    //             HRCockpitVar.Abbreviation := ContactLoc.Initials;
-    //             HRCockpitVar."Phone No. Business" := ContactLoc."Phone No.";
-    //             HRCockpitVar.Address := ContactLoc.Address;
-    //             HRCockpitVar."Address 2" := ContactLoc."Address 2";
-    //             HRCockpitVar."Post Code" := ContactLoc."Post Code";
-    //             HRCockpitVar.City := ContactLoc.City;
-    //             HRCockpitVar."E-Mail Business" := ContactLoc."E-Mail";
-    //             HRCockpitVar."E-Mail Private" := ContactLoc."E-Mail 2";
-    //             HRCockpitVar."Country/Region Code" := ContactLoc."Country/Region Code";
-    //             HRCockpitVar."Mobile Phone No." := ContactLoc."Mobile Phone No.";
-    //         end;
-    //     end;
-    // end;
+
+    // Todo mit PSA 23.5 oder später, nutzung von  KVSPSATCOnFillFieldsFromVendorBeforeGetVendorBankAccount2 - mit VAR 
+    [EventSubscriber(ObjectType::Table, database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsFromVendorBeforeGetVendorBankAccount, '', false, false)]
+    // local procedure TransferOwnFieldsOnFillFieldsFromVendor(Vendor: Record Vendor; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
+    local procedure TransferOwnFieldsOnFillFieldsFromVendor(Vendor: Record Vendor; KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
+    var
+        ContactLoc: Record Contact;
+    begin
+        if KVSPSAHRCockpit."HISEmployee Type" = KVSPSAHRCockpit."HISEmployee Type"::External then begin
+            if KVSPSAHRCockpit."E-Mail Business" = '' then
+                KVSPSAHRCockpit."E-Mail Business" := Vendor."E-Mail";
+            if KVSPSAHRCockpit."Phone No. Business" = '' then
+                KVSPSAHRCockpit."Phone No. Business" := Vendor."Phone No.";
+            if ContactLoc.Get(Vendor."Primary Contact No.") then begin
+                KVSPSAHRCockpit.Validate("First Name", ContactLoc."First Name");
+                KVSPSAHRCockpit.Validate("Last Name", ContactLoc.Surname);
+                KVSPSAHRCockpit.Abbreviation := ContactLoc.Initials;
+                KVSPSAHRCockpit."Phone No. Business" := ContactLoc."Phone No.";
+                KVSPSAHRCockpit.Address := ContactLoc.Address;
+                KVSPSAHRCockpit."Address 2" := ContactLoc."Address 2";
+                KVSPSAHRCockpit."Post Code" := ContactLoc."Post Code";
+                KVSPSAHRCockpit.City := ContactLoc.City;
+                KVSPSAHRCockpit."E-Mail Business" := ContactLoc."E-Mail";
+                KVSPSAHRCockpit."E-Mail Private" := ContactLoc."E-Mail 2";
+                KVSPSAHRCockpit."Country/Region Code" := ContactLoc."Country/Region Code";
+                KVSPSAHRCockpit."Mobile Phone No." := ContactLoc."Mobile Phone No.";
+            end;
+        end;
+    end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertUserSetupAfterModifySetup, '', false, false)]
     local procedure CopyCompanyLocationOnUpsertUserSetup(var HRCockpit: Record "KVSPSAHR Cockpit"; var UserSetup: Record "User Setup")
@@ -106,13 +108,10 @@ codeunit 50115 "HISExt. HR Cockpit"
         HRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
         Resource.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
         Resource.Validate("Global Dimension 2 Code", ShortCutDimArrLoc[2]);
-        // HIS240.DAKO++
         if HRCockpit."HISEmployee Type" = HRCockpit."HISEmployee Type"::External then
-            Resource.Type := Resource.Type::External;
+            Resource.Type := Enum::"Resource Type"::KVSPSAExtern;
         if HRCockpit."KVSPSATC Vendor No." <> '' then
             Resource.Validate("Vendor No.", HRCockpit."KVSPSATC Vendor No.");
-
-        // HIS240.DAKO--
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertEmployeeAfterModifyEmployee, '', false, false)]
@@ -125,52 +124,51 @@ codeunit 50115 "HISExt. HR Cockpit"
         Employee.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
         Employee.Validate("Global Dimension 2 Code", ShortCutDimArrLoc[2]);
     end;
-    // ToDo : Missing Object CU 5026232
-    // [EventSubscriber(ObjectType::Codeunit, 5026232, 'OnUpsertCRKEmployee', '', false, false)]
-    // local procedure TransferOwnFieldsOnUpsertTEEmployee(var HRCockpitVar: Record "KVSPSAHR Cockpit"; var TEEmployeeVar: Record "CRK Employee")
-    // var
-    //     ShortCutDimArrLoc: array[8] of Code[20];
-    // begin
-    //     Clear(ShortCutDimArrLoc);
-    //     HRCockpitVar.ShowShortcutDimCode(ShortCutDimArrLoc);
-    //     TEEmployeeVar.Validate("Shortcut Dimension 1 Code", ShortCutDimArrLoc[1]);
-    //     TEEmployeeVar.Validate("Shortcut Dimension 2 Code", ShortCutDimArrLoc[2]);
-    // end;
-    // ToDo : Missing Object CU 5026232
-    // [EventSubscriber(ObjectType::Codeunit, 5026232, 'OnUpsertVendor', '', false, false)]
-    // local procedure UpdateContactOnUpsertVendor(var HRCockpitVar: Record "KVSPSAHR Cockpit"; var VendorVar: Record Vendor)
-    // var
-    //     ContactLoc: Record Contact;
-    // begin
-    //     // HIS240.DAKO++
-    //     if HRCockpitVar."HISEmployee Type" = HRCockpitVar."HISEmployee Type"::External then
-    //         if HRCockpitVar."KVSPSATC Create Vendor" then begin
-    //             VendorVar.Validate(Contact, HRCockpitVar.GetFullName(50));
-    //         end;
-    //     if ContactLoc.Get(VendorVar."Primary Contact No.") then begin
-    //         ContactLoc.Validate("First Name", HRCockpitVar."First Name");
-    //         ContactLoc.Validate(Surname, HRCockpitVar."Last Name");
-    //         ContactLoc.Validate(ContactLoc.Initials, HRCockpitVar.Abbreviation);
-    //         ContactLoc."Phone No." := HRCockpitVar."Phone No. Business";
-    //         ContactLoc.Address := HRCockpitVar.Address;
-    //         ContactLoc."Address 2" := HRCockpitVar."Address 2";
-    //         ContactLoc."Post Code" := HRCockpitVar."Post Code";
-    //         ContactLoc.City := HRCockpitVar.City;
-    //         ContactLoc."E-Mail" := HRCockpitVar."E-Mail Business";
-    //         ContactLoc."E-Mail 2" := HRCockpitVar."E-Mail Private";
-    //         ContactLoc."Country/Region Code" := HRCockpitVar."Country/Region Code";
-    //         ContactLoc."Mobile Phone No." := HRCockpitVar."Mobile Phone No.";
-    //         ContactLoc.Modify(true);
-    //     end;
-    //     // HIS240.DAKO--
-    // end;
-    // ToDo : Missing Object CU 5026230
-    // [EventSubscriber(ObjectType::Codeunit, 5026230, 'OnUpsertEmployeeT', '', false, false)]
-    // local procedure FillOwnFieldsOnUpsertTVEmployee(var HRCockpitVar: Record "KVSPSAHR Cockpit"; var EmployeeTVar: Record "EmployeeTVX")
-    // begin
-    //     EmployeeTVar.Validate("Date of Birth", HRCockpitVar."Birth Date");
-    //     EmployeeTVar.Validate("Employment Date", HRCockpitVar."Employment Date");
-    // end;
+
+    // Todo mit PSA 23.5 oder später, nutzung von  KVSPSATCOnFillFieldsAfterGetCRKEmployee2 - mit VAR 
+    [EventSubscriber(ObjectType::table, Database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsAfterGetCRKEmployee, '', false, false)]
+    local procedure TransferOwnFieldsOnUpsertTEEmployee(KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; CRKEmployee: Record "CRK Employee");
+    var
+        ShortCutDimArrLoc: array[8] of Code[20];
+    begin
+        Clear(ShortCutDimArrLoc);
+        KVSPSAHRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
+        CRKEmployee.Validate("Shortcut Dimension 1 Code", ShortCutDimArrLoc[1]);
+        CRKEmployee.Validate("Shortcut Dimension 2 Code", ShortCutDimArrLoc[2]);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATC HR Cockpit", KVSPSATCOnBeforeCheckCreateVendorAndTypeIsUpdateForValidatingVendorFields, '', false, false)]
+    local procedure UpdateContactOnUpsertVendor(var Vendor: Record Vendor; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
+    var
+        Contact: Record Contact;
+    begin
+        if KVSPSAHRCockpit."HISEmployee Type" = KVSPSAHRCockpit."HISEmployee Type"::External then
+            if KVSPSAHRCockpit."KVSPSATC Create Vendor" then begin
+                Vendor.Validate(Contact, KVSPSAHRCockpit.GetFullName(50));
+            end;
+        if Contact.Get(Vendor."Primary Contact No.") then begin
+            Contact.Validate("First Name", KVSPSAHRCockpit."First Name");
+            Contact.Validate(Surname, KVSPSAHRCockpit."Last Name");
+            Contact.Validate(Contact.Initials, KVSPSAHRCockpit.Abbreviation);
+            Contact."Phone No." := KVSPSAHRCockpit."Phone No. Business";
+            Contact.Address := KVSPSAHRCockpit.Address;
+            Contact."Address 2" := KVSPSAHRCockpit."Address 2";
+            Contact."Post Code" := KVSPSAHRCockpit."Post Code";
+            Contact.City := KVSPSAHRCockpit.City;
+            Contact."E-Mail" := KVSPSAHRCockpit."E-Mail Business";
+            Contact."E-Mail 2" := KVSPSAHRCockpit."E-Mail Private";
+            Contact."Country/Region Code" := KVSPSAHRCockpit."Country/Region Code";
+            Contact."Mobile Phone No." := KVSPSAHRCockpit."Mobile Phone No.";
+            Contact.Modify(true);
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATVHRCockpitMgt", KVSPSATVOnUpsertEmployeeT, '', false, false)]
+    local procedure FillOwnFieldsOnUpsertTVEmployee(var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; var EmployeeTVX: Record EmployeeTVX)
+    begin
+        EmployeeTVX.Validate("Date of Birth", KVSPSAHRCockpit."Birth Date");
+        EmployeeTVX.Validate("Employment Date", KVSPSAHRCockpit."Employment Date");
+    end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnInitExistingEmployee, '', false, false)]
     local procedure GetAWfEmployeeOnInitExistingAWFEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var HRCockpitSetup: Record "KVSPSAHR Cockpit Setup")
@@ -247,7 +245,6 @@ codeunit 50115 "HISExt. HR Cockpit"
             exit;
         end;
         HRCockpitVar."HISaWF Employee No." := HRCockpitVar."Employee No.";
-        // Stop KVS012.LUDU
     end;
 
     local procedure UpsertAWFEmployee(var HRCockpitVar: Record "KVSPSAHR Cockpit")
@@ -256,7 +253,6 @@ codeunit 50115 "HISExt. HR Cockpit"
         HumanResourcesSetupLoc: Record "Human Resources Setup";
         CockpitSetup: Record "KVSPSAHR Cockpit Setup";
     begin
-        // Stop KVS012.LUDU
         HumanResourcesSetupLoc.Get();
         if not HumanResourcesSetupLoc."HISUse Agiles Workflow" then
             exit;
@@ -271,15 +267,12 @@ codeunit 50115 "HISExt. HR Cockpit"
                 aWFEmployeeLoc.Code := HRCockpitVar."Employee No.";
                 aWFEmployeeLoc.Insert(false);
             end;
-        // HIS.DAKO++
         if not CockpitSetup.Get(UserId) then
             if not CockpitSetup.Get('') then
                 CockpitSetup.Init();
 
         if CockpitSetup."Name Format" = CockpitSetup."Name Format"::"First Last Name" then
-            // HIS.DAKO--
             aWFEmployeeLoc.Name := HRCockpitVar."First Name" + ' ' + DelStr(HRCockpitVar."Last Name", MaxStrLen(aWFEmployeeLoc.Name) - StrLen(HRCockpitVar."First Name") + 1)
-        // HIS.DAKO++
         else
             aWFEmployeeLoc.Name := HRCockpitVar."Last Name" + ', ' + DelStr(HRCockpitVar."First Name", MaxStrLen(aWFEmployeeLoc.Name) - StrLen(HRCockpitVar."Last Name") + 1);
         aWFEmployeeLoc.Validate("E-Mail", HRCockpitVar."E-Mail Business");
@@ -291,23 +284,6 @@ codeunit 50115 "HISExt. HR Cockpit"
 
         HRCockpitVar.CopyDefaultDim(Database::"KVSPSAHR Cockpit", HRCockpitVar."Employee No.", Database::"aWF - Employee", HRCockpitVar."Employee No.");
     end;
-    // ToDo : Missing Action
-    // [EventSubscriber(ObjectType::Page, 5026204, 'OnAfterActionEvent', 'Action5025864', false, false)]
-    // local procedure FinishVendorAfterTransfer(var Rec: Record "KVSPSAHR Cockpit")
-    // var
-    //     VendorLoc: Record Vendor;
-    //     MandatoryFieldsLibLoc: Codeunit "KVSPSA Mandatory Fields Lib";
-    // begin
-    //     // Start HIS011.DAKO
-    //     if (Rec."KVSPSATC Vendor No." <> '') and
-    //        (Rec."HISVendor Background Release")
-    //     then begin
-    //         Commit;
-    //         ToDo : Missing Function FinishVend
-    //         if VendorLoc.Get(Rec."KVSPSATC Vendor No.") then begin
-    //             MandatoryFieldsLibLoc.FinishVend(VendorLoc);
-    //         end;
-    //     end;
-    //     // Stop HIS011.DAKO
-    // end;
+
+
 }

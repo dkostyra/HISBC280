@@ -65,7 +65,7 @@ page 50022 "HISExcel Mapping List"
 
                 trigger OnAction()
                 var
-                    rp50053: Report X2Excel;
+                    rp50053: Report HISX2Excel;
                 begin
                     Rec.CalcFields("Parameter Field Name");
                     rp50053.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", false, Rec."Parameter Field Value", Rec."Parameter Field Name");
@@ -80,7 +80,7 @@ page 50022 "HISExcel Mapping List"
 
                 trigger OnAction()
                 var
-                    rp50053: Report X2Excel;
+                    rp50053: Report HISX2Excel;
                 begin
                     Rec.CalcFields("Parameter Field Name");
                     rp50053.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", true, Rec."Parameter Field Value", Rec."Parameter Field Name");

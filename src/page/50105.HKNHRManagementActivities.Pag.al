@@ -1,16 +1,7 @@
-#pragma implicitwith disable
-page 50105 "HKN HR Management Activities"
+page 50105 "HISHKNHRManagementActivities"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     154          Created
-    //                         183          Redesigned for HR Management
-
-    Caption = 'Aktivitäten';
+    Caption = 'Activities';
     PageType = CardPart;
     SourceTable = "KVSPSAResource Cue";
 
@@ -21,18 +12,15 @@ page 50105 "HKN HR Management Activities"
             cuegroup(JobTimeRecording)
             {
                 Caption = 'Job Time Recording';
-                // ToDo : DrillDown TimeSheetCount
-                // field(TimeSheetCount; TimeSheetCount)
-                // {
-                //     Caption = 'Arbeitszeittabellen';
+                field(TimeSheetCount; TimeSheetCount)
+                {
+                    Caption = 'Time Sheets';
 
-                //     trigger OnDrillDown()
-                //     begin
-                //         // Start KVS001.LUDU
-                //         PAGE.Run(PAGE::"KVSPSATime Sheet List PSA", TimeSheetHeader);
-                //         // Stop KVS001.LUDU
-                //     end;
-                // }
+                    trigger OnDrillDown()
+                    begin
+                        PAGE.Run(PAGE::"KVSPSATime Sheet List PSA", TimeSheetHeader);
+                    end;
+                }
 
                 actions
                 {
@@ -74,9 +62,7 @@ page 50105 "HKN HR Management Activities"
 
                     trigger OnDrillDown()
                     begin
-                        // Start KVS001.LUDU
                         Page.Run(Page::"CRK List");
-                        // Stop KVS001.LUDU
                     end;
                 }
                 field(TEAccToApprove; TEAccToApprove)
@@ -85,9 +71,7 @@ page 50105 "HKN HR Management Activities"
 
                     trigger OnDrillDown()
                     begin
-                        // Start KVS001.LUDU
                         Page.Run(Page::"CRK Account List");
-                        // Stop KVS001.LUDU
                     end;
                 }
                 field(TEPostedAccount; TEPostedAccount)
@@ -96,9 +80,7 @@ page 50105 "HKN HR Management Activities"
 
                     trigger OnDrillDown()
                     begin
-                        // Start KVS001.LUDU
                         Page.Run(Page::"CRK Posted Account List");
-                        // Stop KVS001.LUDU
                     end;
                 }
 
@@ -114,7 +96,7 @@ page 50105 "HKN HR Management Activities"
                     action("TE New Account")
                     {
                         Caption = 'TE New Account';
-                        Image = Travel;
+                        Image = TileNew;
                         RunObject = page "CRK Entry Account Card";
                         RunPageMode = Create;
                     }
@@ -128,10 +110,11 @@ page 50105 "HKN HR Management Activities"
                     Caption = 'HR Cockpit - New';
 
                     trigger OnDrillDown()
+                    var
+                        ParameterHRCockpit: record "KVSPSAHR Cockpit";
                     begin
-                        // Start KVS001.LUDU
-                        OpenHRCockpit(0);
-                        // Stop KVS001.LUDU
+                        ParameterHRCockpit.type := ParameterHRCockpit.type::New;
+                        OpenHRCockpit(ParameterHRCockpit);
                     end;
                 }
                 field(ModifyHRCockpitCount; ModifyHRCockpitCount)
@@ -139,10 +122,11 @@ page 50105 "HKN HR Management Activities"
                     Caption = 'HR Cockpit - Update';
 
                     trigger OnDrillDown()
+                    var
+                        ParameterHRCockpit: record "KVSPSAHR Cockpit";
                     begin
-                        // Start KVS001.LUDU
-                        OpenHRCockpit(1);
-                        // Stop KVS001.LUDU
+                        ParameterHRCockpit.type := ParameterHRCockpit.type::Update;
+                        OpenHRCockpit(ParameterHRCockpit);
                     end;
                 }
                 field(ImportHRDataErrorCount; ImportHRDataErrorCount)
@@ -153,9 +137,7 @@ page 50105 "HKN HR Management Activities"
 
                     trigger OnDrillDown()
                     begin
-                        // Start KVS001.LUDU
                         Page.Run(Page::"HISIncoming HR Data Error List");
-                        // Stop KVS001.LUDU
                     end;
                 }
 
@@ -186,9 +168,7 @@ page 50105 "HKN HR Management Activities"
 
                     trigger OnDrillDown()
                     begin
-                        // Start KVS001.LUDU
                         Page.Run(Page::EmployeeListTVX, EmployeeT);
-                        // Stop KVS001.LUDU
                     end;
                 }
                 label(Control50018)
@@ -238,9 +218,7 @@ page 50105 "HKN HR Management Activities"
 
                     trigger OnDrillDown()
                     begin
-                        // Start KVS001.LUDU
                         Page.Run(Page::"HISIncoming SAP G/L Data List");
-                        // Stop KVS001.LUDU
                     end;
                 }
                 field(GLImportErrorCount; GLImportErrorCount)
@@ -249,9 +227,7 @@ page 50105 "HKN HR Management Activities"
 
                     trigger OnDrillDown()
                     begin
-                        // Start KVS001.LUDU
                         Page.Run(Page::"HISSAP Inc. G/L Data Error Log");
-                        // Stop KVS001.LUDU
                     end;
                 }
 
@@ -306,7 +282,6 @@ page 50105 "HKN HR Management Activities"
 
     var
         EmployeeT: Record EmployeeTVX;
-        HRCockpit: Record "KVSPSAHR Cockpit";
         TimeSheetHeader: Record "Time Sheet Header";
         UserSetup: Record "User Setup";
         UserHasReadPermission: Boolean;
@@ -357,6 +332,7 @@ page 50105 "HKN HR Management Activities"
 
     local procedure SetCounter()
     var
+        PSAHRCockpit: Record "KVSPSAHR Cockpit";
         TECueDevicesLoc: Record "CRK Cue";
         IncHRDataErrorLogLoc: Record "HISIncoming HR Data Error Log";
         SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
@@ -369,10 +345,10 @@ page 50105 "HKN HR Management Activities"
         TimeSheetCount := TimeSheetHeader.Count;
         TECollection := TECueDevicesLoc.CountTEAccount();
         TEPostedAccount := TECueDevicesLoc.CountTEAccountPosted();
-        HRCockpit.SetRange(Type, HRCockpit.Type::New);
-        NewHRCockpitCount := HRCockpit.Count;
-        HRCockpit.SetRange(Type, HRCockpit.Type::Update);
-        ModifyHRCockpitCount := HRCockpit.Count;
+        PSAHRCockpit.SetRange(Type, PSAHRCockpit.Type::New);
+        NewHRCockpitCount := PSAHRCockpit.Count;
+        PSAHRCockpit.SetRange(Type, PSAHRCockpit.Type::Update);
+        ModifyHRCockpitCount := PSAHRCockpit.Count;
         ImportHRDataErrorCount := IncHRDataErrorLogLoc.Count;
         EmployeeT.SetRange("All Modules Inactive", false);
         EmployeeCount := EmployeeT.Count;
@@ -381,17 +357,11 @@ page 50105 "HKN HR Management Activities"
         TEAccToApprove := TECueDevicesLoc.CountTEAccountFinishEntry();
     end;
 
-    local procedure OpenHRCockpit(TypePar: Option New,Update)
+    local procedure OpenHRCockpit(ParameterHRCockpit: record "KVSPSAHR Cockpit")
     var
-        HRCockpitLoc: Page "KVSPSAHR Cockpit";
+        PSAHRCockpit: Record "KVSPSAHR Cockpit";
     begin
-        if TypePar = TypePar::New then
-            HRCockpit.SetRange(Type, HRCockpit.Type::New)
-        else
-            HRCockpit.SetRange(Type, HRCockpit.Type::Update);
-        HRCockpitLoc.SetTableView(HRCockpit);
-        HRCockpitLoc.Run();
+        PSAHRCockpit.SetRange(Type, ParameterHRCockpit.Type);
+        page.run(Page::"KVSPSAHR Cockpit", PSAHRCockpit);
     end;
 }
-
-#pragma implicitwith restore

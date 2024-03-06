@@ -62,7 +62,7 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
             Description = 'KVS: Changed Tablerelation';
             TableRelation = if ("HISEmployee Type" = const(Internal)) Resource where(Type = filter(Person))
             else
-            if ("HISEmployee Type" = const(External)) Resource where(Type = filter(External));
+            if ("HISEmployee Type" = const(External)) Resource where(Type = filter(KVSPSAExtern));
         }
 
         //Unsupported feature: Code Modification on ""Employee No."(Field 1).OnValidate".
@@ -908,6 +908,22 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
                 Error(C_KVS_NotAllowedToInsertRec);
         end;
         // Stop KVS008.LUDU
+    end;
+
+    internal procedure HISAssistEdit(HRCockpit: Record "KVSPSAHR Cockpit"): Boolean
+    var
+        HRCockpit2: Record "KVSPSAHR Cockpit";
+        HumanResourcesSetup: Record "Human Resources Setup";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+    begin
+        HRCockpit2 := Rec;
+        HumanResourcesSetup.TestField("Employee Nos.");
+        if NoSeriesManagement.SelectSeries(HumanResourcesSetup."Employee Nos.", HRCockpit."No. Series", HRCockpit2."No. Series") then begin
+            HumanResourcesSetup.TestField("Employee Nos.");
+            NoSeriesManagement.SetSeries(HRCockpit2."Employee No.");
+            Rec := HRCockpit2;
+            exit(true);
+        end;
     end;
 
     var

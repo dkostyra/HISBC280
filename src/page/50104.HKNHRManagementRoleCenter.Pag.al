@@ -1,55 +1,39 @@
-/*
-// ToDo : Role Center HR Management KN
-page 50104 "HKN HR Management Role Center"
+page 50104 "HISHKNHR ManagementRoleCenter"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     154          Created
-    //                         183          PagePart added: TempVision Open Entries Time
-    //
-    // HIS.DAKO 2022-10-28     GoLive       New Page aWF - To-do Activities
-
     Caption = 'Role Center';
     PageType = RoleCenter;
+    ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {
         area(rolecenter)
         {
-            group(Control50005)
+            group(FirstActivitiesGroup)
             {
                 ShowCaption = false;
-                part(Control50004; "HKN HR Management Activities") { }
-                part("TempVision Open Entries Time"; "CockpitOpenEntriesTime/TM")
+                part(HKNHRManagementActivities; HISHKNHRManagementActivities) { }
+                part(CockpitOpenEntriesTime9TVX; CockpitOpenEntriesTime9TVX)
                 {
                     Caption = 'TempVision-Cockpit Open Entries Time';
                 }
             }
-            group(Control50002)
+            group(SecondActivityGroup)
             {
                 ShowCaption = false;
-                part(Control50009; "aWF - To-do Activities") { }
-                part(LastMonth; "Job Time Web Calendar")
+                part(aWFToDoActivities; "aWF - To-do Activities") { }
+                part(LastMonthJobTimeWebCalendar; "KVSPSAJob Time Web Calendar")
                 {
                     SubPageView = SORTING(Number)
                                   WHERE(Number = CONST(-1));
                 }
-                part(CurrentMonth; "Job Time Web Calendar")
+                part(CurrentMonthJobTimeWebCalendar; "KVSPSAJob Time Web Calendar")
                 {
                     SubPageView = SORTING(Number)
                                   WHERE(Number = CONST(0));
                 }
-                systempart(Control50003; MyNotes) { }
+                systempart(MyNotes; MyNotes) { }
             }
         }
     }
-
-    actions
-    {
-    }
 }
-
-*/

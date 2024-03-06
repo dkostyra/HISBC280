@@ -6,7 +6,7 @@ tableextension 50169 HISProductionBOMLine extends "Production BOM Line"
         {
             Trigger Onaftervalidate()
             begin
-                CalcCostAmountAndTotalWeight());
+                CalcCostAmountAndTotalWeight();
             end;
         }
         field(50000; "HISUnit Cost"; Decimal)

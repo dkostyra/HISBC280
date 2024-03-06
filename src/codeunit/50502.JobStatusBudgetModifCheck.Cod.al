@@ -1115,6 +1115,7 @@ codeunit 50502 HISJobStatusBudgetModifCheck
     var
         JobLossReasonLoc: Record "HISJob Loss Reason";
         UserSetupLoc: Record "User Setup";
+        C_KVS_NoAllowancetoChangeStatusErr: Label 'You have, regarding to field %1 in user setup, no allowance to change the job status.';
     begin
         if CheckActivatedBySetup() and
            not UserHasPermission()
