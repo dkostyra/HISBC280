@@ -4,25 +4,25 @@ codeunit 50012 "KDC Multiline Recognition Lib"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"CDC Template Field", 'OnAfterValidateEvent', 'Required', true, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CDC Template Field", OnAfterValidateEvent, Required, true, false)]
     local procedure UpdateReferencingMultilineFieldsTemplateFieldOnAfterValidateRequired(var Rec: Record "CDC Template Field"; var xRec: Record "CDC Template Field"; CurrFieldNo: Integer)
     begin
         UpdateReferencingMultiLineFields(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"CDC Template Field", 'OnAfterValidateEvent', 'Search for Value', true, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CDC Template Field", OnAfterValidateEvent, "Search for Value", true, false)]
     local procedure UpdateReferencingMultilineFieldsTemplateFieldOnAfterValidateSearchForValue(var Rec: Record "CDC Template Field"; var xRec: Record "CDC Template Field"; CurrFieldNo: Integer)
     begin
         UpdateReferencingMultiLineFields(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"CDC Template Field", 'OnAfterDeleteEvent', '', true, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CDC Template Field", OnAfterDeleteEvent, '', true, false)]
     local procedure UpdateReferencingMultilineFieldsTemplateFieldOnAfterDelete(var Rec: Record "CDC Template Field"; RunTrigger: Boolean)
     begin
         UpdateReferencingMultiLineFields(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Capture Management", 'OnAfterUpdateFieldValue', '', true, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Capture Management", OnAfterUpdateFieldValue, '', true, false)]
     local procedure UpdateMultiLineDataCaptureMgtOnAfterUpdateFieldValue(DocumentNo: Code[20]; PageNo: Integer; LineNo: Integer; var "Field": Record "CDC Template Field"; Word: Text[1024]; Manual: Boolean; UpdatedByUser: Boolean)
     begin
         UpdateMultilineDataAfterCapture(Field, DocumentNo, LineNo, Manual, UpdatedByUser);

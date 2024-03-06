@@ -10,8 +10,9 @@ report 50115 "Set Job Closing Invoice Date"
     {
         dataitem(SalesInv; "Sales Invoice Header")
         {
+#pragma warning disable AL0254
             DataItemTableView = sorting("KVSPSAJob No.") where("KVSADVPost ClosingInvoice" = const("Create CI"), "KVSPSAJob No." = filter(<> ''), Correction = const(false));
-
+#pragma warning restore AL0254
             trigger OnAfterGetRecord()
             var
                 Job: Record Job;

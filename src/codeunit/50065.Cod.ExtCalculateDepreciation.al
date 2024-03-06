@@ -1,6 +1,6 @@
 codeunit 50065 "HISExt. Calculate Depreciation"
 {
-    [EventSubscriber(ObjectType::Report, Report::"Calculate Depreciation", 'OnBeforeGenJnlLineInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::"Calculate Depreciation", OnBeforeGenJnlLineInsert, '', false, false)]
     local procedure AssignFAPostingDimBeforeGenJnlLineInsert(var TempGenJournalLine: Record "Gen. Journal Line" temporary; var GenJournalLine: Record "Gen. Journal Line")
     var
         FAPostingTypeDimensions: Record "HISFA Posting Type Dimensions";

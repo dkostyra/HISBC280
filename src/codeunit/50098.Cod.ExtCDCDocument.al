@@ -5,7 +5,7 @@ codeunit 50098 "HISExt. CDC Document"
         DiffInfoMsg: Label 'The %1 %2 (%3) is not the same as the %2 found in the XML Document (%4).';
         WarningTxtMsg: Label 'WARNING:';
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. - Validation", 'OnBeforeGetDocumentDate', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. - Validation", OnBeforeGetDocumentDate, '', false, false)]
     local procedure CheckCDCIBANPurchase(var Document: Record "CDC Document"; var DueDate: Date; var Handled: Boolean)
     var
         DocCategory: Record "CDC Document Category";

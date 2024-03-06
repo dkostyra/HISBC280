@@ -20,6 +20,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         DocCat: Record "CDC Document Category";
         Template: Record "CDC Template";
         UpdateMode: Option "Yes - Update Order Positions incl. Prices","Yes - Update Order Positions without Prices","Yes - Do not update Order Positions",No;
+        SelectedMode: Integer;
     begin
         // The following code is based on Codeunit 6085706 "Purch. Doc. - Register", Trigger OnRun
         Rec.ValidateDocument();
@@ -43,12 +44,13 @@ codeunit 50026 "HISOrder Confirm. - Register"
             UpdateMode := UpdateMode::"Yes - Do not update Order Positions";
 
         if not Rec.OK then begin
-            // Start KVS003.psc
-            // UpdateMode := STRMENU(SelectionMenuEnforceRegisterLbl,3,STRSUBSTNO(SelectEnforceRegisterAsk,"No.")) - 1;
-            UpdateMode := StrMenu(SelectionMenuEnforceRegisterLbl, 4, StrSubstNo(SelectEnforceRegisterAsk, Rec."No.")) - 1;
-            // Stop KVS003.psc
-            if UpdateMode in [-1, UpdateMode::No] then
+
+            SelectedMode := StrMenu(SelectionMenuEnforceRegisterLbl, 4, StrSubstNo(SelectEnforceRegisterAsk, Rec."No."));
+
+            if SelectedMode in [0, 4] then
                 Error('');
+
+            UpdateMode := SelectedMode - 1;
 
             Rec.OK := true;
             Rec.Modify(false);
@@ -444,6 +446,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         FirstLineNo: Integer;
         NextLineNo: Integer;
         LineAction: Option ReplaceLines,KeepLines;
+        EmptyPurchLine: Record "Purchase Line";
     begin
         if Field."G/L Account Field Code" <> '' then
             if TemplField2.Get(Field."Template No.", Field.Type, Field."G/L Account Field Code") then
@@ -478,8 +481,8 @@ codeunit 50026 "HISOrder Confirm. - Register"
             PurchLine.SetRange("Document No.", PurchHeader."No.");
             if PurchLine.FindLast() then
                 FirstLineNo := PurchLine."Line No.";
-
-            PurchDocMgt.ApplyAmountDistribution(PurchHeader, DataTransl."Translate to No.", LineAction::KeepLines, Amount);
+            Clear(EmptyPurchLine);
+            PurchDocMgt.ApplyAmountDistribution2(PurchHeader, EmptyPurchLine, DataTransl."Translate to No.", LineAction::KeepLines, Amount);
 
             IsHeadingLine := true;
             PurchLine.SetFilter("Line No.", '>%1', FirstLineNo);
@@ -495,9 +498,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
 
                     TransferPurchLine(PurchLine, Document, 0);
                     PurchLine.Modify(true);
-                    // Start KVS001.psc
                     CreateSingleOrderConfirmationLine(PurchLine);
-                    // Stop KVS001.psc
 
                     TransferLineDim(Document, 0, PurchLine, DataTransl);
 
@@ -589,7 +590,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         // *********************************************************************************************************************************
         Document.Description := StrSubstNo('%1 %2', PurchHeader."Document Type", PurchHeader."No.");
         Document."Created Doc. Table No." := Database::"Purchase Header";
-        Document."Created Doc. Subtype" := PurchHeader."Document Type";
+        Document."Created Doc. Subtype" := PurchHeader."Document Type".AsInteger();
         Document."Created Doc. No." := PurchHeader."No.";
         Document.Modify();
     end;

@@ -1,6 +1,6 @@
 codeunit 50116 "HISExt. Job Document Header"
 {
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Header", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Header", OnBeforeInsertEvent, '', false, false)]
     local procedure SetPurchaserBeforeInsert(var Rec: Record "KVSPSAJob Document Header"; RunTrigger: Boolean)
     var
         UserSetupLoc: Record "User Setup";
@@ -16,7 +16,7 @@ codeunit 50116 "HISExt. Job Document Header"
         Rec."HISPurchaser Code" := UserSetupLoc."Salespers./Purch. Code";
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Header", 'OnAfterValidateEvent', 'Language Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Header", OnAfterValidateEvent, "Language Code", false, false)]
     local procedure GetTranslationAfterValidateLanguageCode(var Rec: Record "KVSPSAJob Document Header"; var xRec: Record "KVSPSAJob Document Header"; CurrFieldNo: Integer)
     begin
         GetTranslation(Rec);
@@ -58,13 +58,13 @@ codeunit 50116 "HISExt. Job Document Header"
         until JobDocumentLineLoc.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Header", 'OnBeforePrint', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Header", OnBeforePrint, '', false, false)]
     local procedure UpdateUnitCostAndWeightBeforePrint(var JobDocumentHeaderVar: Record "KVSPSAJob Document Header")
     begin
         UpdateUnitCostAndWeight(JobDocumentHeaderVar);
     end;
 
-    [EventSubscriber(ObjectType::Page, Page::"KVSPSAJob Shipment", 'OnBeforeActionEvent', Print, false, false)]
+    [EventSubscriber(ObjectType::Page, Page::"KVSPSAJob Shipment", OnBeforeActionEvent, Print, false, false)]
     local procedure UpdateUnitCostAndWeightBeforeRelease(var Rec: Record "KVSPSAJob Document Header")
     begin
         Rec.TestField(Status, Rec.Status::Open);

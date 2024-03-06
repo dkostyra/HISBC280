@@ -3,8 +3,10 @@ codeunit 50080 "Update Ending Purchase Prices"
     trigger OnRun()
     var
         Item: Record Item;
-        PurchPrice: Record KVSKBAPurchasePrice; //"Purchase Price";
-        SalesPrice: Record KVSKBASalesPrice; //"Sales Price";
+#pragma warning disable AL0432
+        PurchPrice: Record KVSKBAPurchasePrice; //"Purchase Price";        // TODO NewPriceLogic
+        SalesPrice: Record KVSKBASalesPrice; //"Sales Price";        // TODO NewPriceLogic
+#pragma warning restore AL0432
         Vendor: Record Vendor;
         MyStartingDate: Date;
     begin

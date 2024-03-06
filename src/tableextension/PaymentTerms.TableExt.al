@@ -1,4 +1,4 @@
-tableextension 71150 HISPaymentTerms extends "Payment Terms"
+tableextension 50041 HISPaymentTerms extends "Payment Terms"
 {
     fields
     {

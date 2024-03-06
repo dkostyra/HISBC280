@@ -3,7 +3,7 @@
   "name": "HIS_AddOn",
   
   "publisher": "Hörmann Informationssysteme",
-  "version": "1.0.0.1",
+  "version": "1.0.0.2",
   "brief": "",
   "description": "",
   "privacyStatement": "",
@@ -178,6 +178,12 @@
     }
   
   ],
+  "idRanges": [
+    {
+      "from": 50000,
+      "to": 59999
+      }
+     ],
   "screenshots": [],
   "platform": "1.0.0.0",
   "application": "23.0.13804.0",

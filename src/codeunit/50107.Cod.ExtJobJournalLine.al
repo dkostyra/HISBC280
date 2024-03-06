@@ -3,13 +3,13 @@ codeunit 50107 "HISExt. Job Journal Line"
     var
         AdditionMgt: Codeunit "HISAddition Mgt.";
 
-    [EventSubscriber(ObjectType::Table, Database::"Job Journal Line", 'OnAfterValidateEvent', 'Job No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Job Journal Line", OnAfterValidateEvent, "Job No.", false, false)]
     local procedure UpdateUnitCostWithAdditionalRatesAfterValidateJobNo(var Rec: Record "Job Journal Line"; var xRec: Record "Job Journal Line"; CurrFieldNo: Integer)
     begin
         UpdateUnitCostWithAdditionRates(Rec, false);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Job Journal Line", 'OnAfterValidateEvent', 'Direct Unit Cost (LCY)', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Job Journal Line", OnAfterValidateEvent, "Direct Unit Cost (LCY)", false, false)]
     local procedure ValidateItemDirectUnitCostAfterValidateDirectUnitCostLCY(var Rec: Record "Job Journal Line"; var xRec: Record "Job Journal Line"; CurrFieldNo: Integer)
     var
         ItemLoc: Record Item;

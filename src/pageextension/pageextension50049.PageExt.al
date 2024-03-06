@@ -63,7 +63,7 @@ pageextension 50049 HISpageextension50049 extends "Posted Sales Invoice"
                 begin
                     // HIS140.DAKO++
                     //AuditMgt.CreateAudit(2 {Customer},"Sell-to Customer No.",6 {Posted Sales Invoice},"No.",'',"Document Date");
-                    NewAuditMgt.CreateAudit(2, Rec."Sell-to Customer No.", 6, Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
+                    NewAuditMgt.CreateAudit(2, Rec."Sell-to Customer No.", Enum::HISAuditDocumentTypes::"Posted Sales Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                     // HIS140.DAKO--
                 end;
             }

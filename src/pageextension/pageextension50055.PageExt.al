@@ -233,7 +233,7 @@ pageextension 50055 HISpageextension50055 extends "Posted Purchase Invoice"
                 begin
                     // HIS140.DAKO++
                     //AuditMgt.CreateAudit(1 {Vendor},"Buy-from Vendor No.",5 {Posted Purchase Invoice},"No.",'',"Document Date");
-                    NewAuditMgt.CreateAudit(1, Rec."Buy-from Vendor No.", 5, Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
+                    NewAuditMgt.CreateAudit(1, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Posted Purch. Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                     // HIS140.DAKO--
                 end;
             }

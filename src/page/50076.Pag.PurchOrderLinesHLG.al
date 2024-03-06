@@ -438,7 +438,8 @@ page 50076 "HISPurch. Order Lines HLG"
                     trigger OnAction()
                     begin
                         // start kfw06.MS
-                        ShowPurchDocText(0);  // 0: Beginning Text
+                        //ShowPurchDocText(0);  // 0: Beginning Text
+                        ShowPurchDocText(Enum::KVSKBATextPosition::"Previous Text");
                         // stop Kfw06.MS
                     end;
                 }
@@ -450,7 +451,8 @@ page 50076 "HISPurch. Order Lines HLG"
                     trigger OnAction()
                     begin
                         // start kfw06.MS
-                        ShowPurchDocText(1);  // 1: Ending Text
+                        //ShowPurchDocText(1);  // 1: Ending Text
+                        ShowPurchDocText(Enum::KVSKBATextPosition::"After Text");
                         // stop Kfw06.MS
                     end;
                 }
@@ -828,29 +830,24 @@ page 50076 "HISPurch. Order Lines HLG"
     //     // stop kfw02.usc, kfw08.MS
     // end;
 
-    local procedure ShowPurchDocText(positionPar: Option Beginning,Ending)
+    local procedure ShowPurchDocText(positionPar: Enum KVSKBATextPosition)
     begin
-        // Start kfw05.MS
         PurchaseProc.ShowPurchDocTextLines(
           Rec."Document Type", Rec."Document No.", Rec."Line No.",
           positionPar)
-        // Stop kfw05.MS
     end;
 
     local procedure ShowPurchPriceDiscCalc(lineTypePar: Option Price,"Line Discount")
     begin
-        // start kfw09.MS
         PurchasePrice.ShowPurchPriceDiscCalcLines(
           Rec,
           lineTypePar);
-        // stop kfw09.MS
     end;
 
     local procedure CreatePurchOrderConfirmations()
     var
         purchLineLoc: Record "Purchase Line";
     begin
-        // start KFW13.MS
         CurrPage.SetSelectionFilter(purchLineLoc);
         PurchaseProc.CreatePurchOrderConfLines(
           purchLineLoc);
@@ -858,33 +855,163 @@ page 50076 "HISPurch. Order Lines HLG"
 
     local procedure ShowPurchOrderConfirmations()
     begin
-        // stop KFW13.MS
         PurchaseProc.ShowPurchOrderConfLines(
           Rec."Document Type", Rec."Document No.", Rec."Line No.");
-        // start KFW13.MS
     end;
 
-    // local procedure NewCalcDUnitCostLineDisc()
-    // var
-    //     purchLineLoc: Record "Purchase Line";
-    //     purchPriceLibLoc: Codeunit KVSKBAPurchasePriceLib;
-    //     C_PSA001Loc: Label 'Do you want to update the Unit Price and Line Discount of marked lines?';
-    // begin
-    //     // start TKFW15.MS
-    //     if not Confirm(C_PSA001Loc, false) then
-    //         exit;
+    local procedure NewCalcDUnitCostLineDisc()
+    var
+        purchLineLoc: Record "Purchase Line";
+        C_PSA001Loc: Label 'Do you want to update the Unit Price and Line Discount of marked lines?';
+    begin
+        if not Confirm(C_PSA001Loc, false) then
+            exit;
 
-    //     CurrPage.SetSelectionFilter(purchLineLoc);
-    //     purchPriceLibLoc.NewCalcDUCostLDiscPurchLines(purchLineLoc);
+        CurrPage.SetSelectionFilter(purchLineLoc);
+        NewCalcDUCostLDiscPurchLines(purchLineLoc);
 
-    //     CurrPage.Update;
-    //     // stop TKFW15.MS
-    // end;
+        // stop TKFW15.MS
+    end;
+
+    internal procedure NewCalcDUCostLDiscPurchLines(var purchLineVar: Record "Purchase Line")
+
+    var
+
+        TempPriceCalcBufferLoc: Record KVSKBASalesPurchPriceCalcBuf temporary;
+
+        PurchHeaderLoc: Record "Purchase Header";
+
+        OldPurchLineLoc: Record "Purchase Line";
+
+        PurchSetupLoc: Record "Purchases & Payables Setup";
+
+        PurchPriceCalcLibLoc: Codeunit KVSKBAPurchPriceCalcLib;
+
+    begin
+
+        // This function is used in some subpages of table 39. It starts a new calculation of "Direct Unit Cost" and
+
+        // "Line Discount %" of the marked lines of the page (records in variable purchLineVar)
+
+        if purchLineVar.FindSet(true) then begin
+
+            PurchSetupLoc.Get();
+
+            purchLineVar.TestField("Document No.");
+
+            PurchHeaderLoc.Get(purchLineVar."Document Type", purchLineVar."Document No.");
+
+            // TempPriceCalcBufferLoc is used to collect all combinations of "Item No.", "Variant Code" etc.
+
+            // for which direct unit costs and line discounts must be updated
+
+            TempPriceCalcBufferLoc.Reset();
+
+            TempPriceCalcBufferLoc.DeleteAll();
+
+            repeat
+
+                if (purchLineVar.Type <> purchLineVar.Type::" ") and
+
+                   (purchLineVar."No." <> '') and
+
+                   (purchLineVar."Blanket Order No." = '')
+
+                then begin
+
+                    OldPurchLineLoc := purchLineVar;
+
+                    NewCalcDUCostLDiscPurchLine(purchLineVar, OldPurchLineLoc);
+
+                    purchLineVar.Modify(true);
+
+                    if PurchSetupLoc.KVSKBAImmedDirUnitCostUpdate and
+
+                       (purchLineVar.Type = purchLineVar.Type::Item) and
+
+                       (purchLineVar."No." <> '') and
+
+                       (not (purchLineVar."Document Type" in
+
+                             [purchLineVar."Document Type"::"Return Order", purchLineVar."Document Type"::"Credit Memo"]))
+
+                    then
+
+                        // Collect in TempPriceCalcBufferLoc all combinations of "Item No.", "Variant Code" etc.
+
+                        // for which direct unit costs and line discounts must be updated
+
+                        PurchPriceCalcLibLoc.CollectOtherItemsOfPurchDoc(
+
+                          PurchHeaderLoc, purchLineVar, true, // TRUE = Include combination of purchLineVar
+
+                          TempPriceCalcBufferLoc, false); // FALSE = Do not delete all buffer records
+                end;
+            until purchLineVar.Next() = 0;
+
+            TempPriceCalcBufferLoc.Reset();
+
+            if TempPriceCalcBufferLoc.FindSet() then begin
+
+                repeat
+
+                    // For the combination of "Item No.", "Variant Code" etc., update direct unit cost and
+
+                    // line discount of all document lines
+
+#pragma warning disable AL0432
+
+                    PurchPriceCalcLibLoc.UpdateItemPurchLinesDirectUnitCost(TempPriceCalcBufferLoc, PurchHeaderLoc);
+
+#pragma warning restore AL0432
+                until TempPriceCalcBufferLoc.Next() = 0;
+
+                TempPriceCalcBufferLoc.DeleteAll();
+            end;
+        end; // IF purchLineVar.FindSet()  THEN
+    end;
+
+    local procedure NewCalcDUCostLDiscPurchLine(var purchLineVar: Record "Purchase Line"; OldPurchLinePar: Record "Purchase Line")
+    var
+        purchLineLoc: Record "Purchase Line";
+    begin
+        // This function starts a new calculation of the fields "Direct Unit Cost" and "Line Discount %" of purchLineVar.
+        // Note: The function does not depend if the line is unposted or already posted (like T39."No."-OnValidate).
+        // It is used in function NewCalcDUCostLDiscPurchLines (and can also be used on other places).
+
+        purchLineLoc := purchLineVar;
+
+        purchLineLoc.KVSKBAPriceOrigin := purchLineLoc.KVSKBAPriceOrigin::" ";
+        purchLineLoc.KVSKBALineDiscountOrigin := purchLineLoc.KVSKBALineDiscountOrigin::" ";
+
+        UpdateDUnitCostByExternCall(purchLineLoc, OldPurchLinePar); // In function, xRec is temporarily set to OldPurchLinePar
+
+        purchLineVar := purchLineLoc;
+    end;
+
+    local procedure UpdateDUnitCostByExternCall(PurchaseLine: Record "Purchase Line"; OldPurchLinePar: Record "Purchase Line")
+    var
+        OriginalRecLoc: Record "Purchase Line";
+        OriginalXRecLoc: Record "Purchase Line";
+    begin
+        // This function updates the fields "Direct Unit Cost" and "Line Discount %" by an external call
+
+        OriginalRecLoc := PurchaseLine;
+        OriginalXRecLoc := xRec;
+        xRec := OldPurchLinePar;
+        PurchaseLine.UpdateDirectUnitCost(PurchaseLine.FieldNo("No."));
+
+        xRec := OriginalXRecLoc;
+
+        PurchaseLine.Description := OriginalRecLoc.Description;
+        PurchaseLine."Description 2" := OriginalRecLoc."Description 2";
+    end;
 
     local procedure PreviousTextOnPush()
     begin
         // start kfw12.sm
-        ShowPurchDocText(0);
+        //ShowPurchDocText(0);
+        ShowPurchDocText(Enum::KVSKBATextPosition::"Previous Text");
         CurrPage.Update();
         // stop kfw12.sm
     end;
@@ -892,7 +1019,8 @@ page 50076 "HISPurch. Order Lines HLG"
     local procedure AfterTextOnPush()
     begin
         // start kfw12.sm
-        ShowPurchDocText(1);
+        //ShowPurchDocText(1);
+        ShowPurchDocText(Enum::KVSKBATextPosition::"After Text");
         CurrPage.Update();
         // stop kfw12.sm
     end;

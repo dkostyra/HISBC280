@@ -143,7 +143,7 @@ pageextension 50109 HISpageextension50109 extends "Contact Card"
                 begin
                     // HIS140.DAKO++
                     //AuditMgt.CreateAudit(4 {Contact},"No.",0 {},'','',0D);
-                    AuditMgt.CreateAudit(4, Rec."No.", 0, '', '', WorkDate(), '');
+                    AuditMgt.CreateAudit(4, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', WorkDate(), '');
                     // HIS140.DAKO--
                 end;
             }

@@ -546,7 +546,8 @@ codeunit 50005 "HIS Management"
                 rJob.Get(pDocumentNo);
                 if AuditType."Job Audit" then begin
                     AuditHeader.SetRange("Job No.", rJob."No.");
-                    AuditHeader.SetRange("Job Status", rJob.Status);
+                    if not AuditHeader.IgnoreJobStatus then
+                        AuditHeader.SetRange("Job Status", rJob.Status);
                 end else
                     AuditHeader.SetRange("Job No.", rJob."No.");
             end;
@@ -589,13 +590,13 @@ codeunit 50005 "HIS Management"
         NewAuditMgt: Codeunit "HISNew Audit Management";
     begin
         if pPurchHeader."Document Type" = pPurchHeader."Document Type"::Order then begin
-            AuditType.SetRange("Document Type", AuditType."Document Type"::Order);
+            AuditType.SetRange("Document Type", AuditType."Document Type"::"Purchase Order");
             AuditType.SetRange(Mandatory, true);
             if AuditType.FindFirst() then begin
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader.KVSKBAPurchaseOrderType <> AuditType."Purchase Order Type" then
                         exit;
-                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", 8, pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
+                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", enum::HISAuditDocumentTypes::"Purchase Order", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
             end;
         end;
 
@@ -606,7 +607,7 @@ codeunit 50005 "HIS Management"
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader.KVSKBAPurchaseOrderType <> AuditType."Purchase Order Type" then
                         exit;
-                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", 2, pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
+                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", enum::HISAuditDocumentTypes::"Purchase Invoice", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
             end;
         end;
 
@@ -1008,7 +1009,7 @@ codeunit 50005 "HIS Management"
                 Error(txtEndProcess);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnBeforeVATRegistrationValidation', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Vendor, OnBeforeVATRegistrationValidation, '', false, false)]
     local procedure EvaluateVATRegNoCheck(var Vendor: Record Vendor; var IsHandled: Boolean)
     var
         PurchSetup: Record "Purchases & Payables Setup";

@@ -44,7 +44,7 @@ codeunit 50615 "HISTime Check Mgt."
     //     end;
     // end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Header", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Header", OnBeforeInsertEvent, '', false, false)]
     local procedure SetDefaultValuesInZDEHeaderInsert(var Rec: Record "KVSPSAZDE-Header"; RunTrigger: Boolean)
     var
         BreakLoc: Decimal;

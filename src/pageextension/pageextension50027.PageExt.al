@@ -432,7 +432,7 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
                     //HisMgt.CreateAudit(1 {Vendor},"Buy-from Vendor No.",2 {Purchase Invoice},"No.");
                     if Rec."HISaWF - Project No." = '' then
                         Rec."HISaWF - Project No." := Rec."KVSPSAJob No.";
-                    AuditMgt.CreateAudit(1, Rec."Buy-from Vendor No.", 8, Rec."No.", '', Rec."Document Date", Rec."HISaWF - Project No.")
+                    AuditMgt.CreateAudit(1, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Order", Rec."No.", '', Rec."Document Date", Rec."HISaWF - Project No.")
                     // HIS140.DAKO--
                 end;
             }
@@ -441,8 +441,6 @@ pageextension 50027 HISpageextension50027 extends "Purchase Order"
                 ApplicationArea = All;
                 Caption = 'Equipment';
                 Image = MaintenanceRegistrations;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = "Report";
 
                 trigger OnAction()
                 var

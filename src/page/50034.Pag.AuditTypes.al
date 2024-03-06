@@ -29,6 +29,7 @@ page 50034 "HISAudit Types"
                 field("Document No. Filter"; Rec."Document No. Filter") { }
                 field("Every Document"; Rec."Every Document") { }
                 field("Job Status"; Rec."Job Status") { }
+                field(IgnoreJobStatus; Rec.IgnoreJobStatus) { }
                 field("Job Date Reference"; Rec."Job Date Reference") { }
                 field("Job No. Filter"; Rec."Job No. Filter") { }
                 field("Timespan after Job finished"; Rec."Timespan after Job finished")
@@ -130,7 +131,7 @@ page 50034 "HISAudit Types"
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
         Rec."Relevant to Assessment" := true;
-        Rec."Job Status" := Rec."Job Status"::"not available";
+        Rec.IgnoreJobStatus := true;
     end;
 }
 

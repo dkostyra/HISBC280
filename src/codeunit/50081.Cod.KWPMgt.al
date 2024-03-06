@@ -180,8 +180,11 @@ codeunit 50081 "HISKWP Mgt"
 
     local procedure UploadPDF(pGUID: Text[250]; pFileName: Text[250]; pLineNo: Integer)
     var
+#pragma warning disable AL0432
         IncDocAttOverview: Record "Inc. Doc. Attachment Overview" temporary;
         TempIncDocAtt: Record "Inc. Doc. Attachment Overview" temporary;
+# pragma warning restore AL0432       
+
         IncomingDocument: Record "Incoming Document";
         IncomingDocumentAttachment: Record "Incoming Document Attachment";
         ImpAtt: Codeunit "Import Attachment - Inc. Doc.";

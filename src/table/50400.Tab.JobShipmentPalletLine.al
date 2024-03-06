@@ -12,11 +12,9 @@ table 50400 "HISJob Shipment Pallet Line"
 
     fields
     {
-        field(1; "Document Type"; Option)
+        field(1; "Document Type"; Enum "KVSPSAJob Document Type")
         {
             Caption = 'Document Type';
-            OptionCaption = 'Internal Job Order,Job Shipment';
-            OptionMembers = "Internal Job Order","Job Shipment";
         }
         field(2; "Document No."; Code[20])
         {

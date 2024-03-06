@@ -22,7 +22,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"CDC Purch. Doc. Match", 'OnBeforeInsertEvent', '', true, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CDC Purch. Doc. Match", OnBeforeInsertEvent, '', true, false)]
     local procedure CheckAndUpdatePurchDocMatchForOrderConfirmationPurchDocMatchOnInsert(var Rec: Record "CDC Purch. Doc. Match"; RunTrigger: Boolean)
     var
         DocumentLoc: Record "CDC Document";
@@ -62,7 +62,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
         ClearManualMatchVariables();
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", 'OnAfterSetPurchLineFilters', '', true, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnAfterSetPurchLineFilters, '', true, false)]
     local procedure AllowMatchForReceivedPurchLinesPurchDocMgtOnAfterSetPurchLineFilters(Document: Record "CDC Document"; var PurchLine: Record "Purchase Line"; PurchDocType: Option Receipt,"Return Shipment","Order","Return Order")
     begin
         IsAutoMatchForOrderConfirmation := false;
@@ -164,7 +164,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     //     ShowPOFullyReceivedAndInvoiMsg := false;
     // end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", 'OnCalculateMatchedQtyOnAfterSetFilter', '', true, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnCalculateMatchedQtyOnAfterSetFilter, '', true, false)]
     local procedure AddDocumentTypeFilterPurchDocManagementOnCalculateMatchedQtyOnAfterSetFilter(DCDocumentNo: Code[20]; MatchedToDocType: Option Receipt,"Return Shipment","Order","Return Order"; MatchedToDocNo: Code[20]; MatchedToLineNo: Integer; ForDCDocOnly: Boolean; var PurchDocMatch: Record "CDC Purch. Doc. Match")
     begin
         if DCDocumentNo <> '' then begin
@@ -191,7 +191,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     //     IsHandled := true;
     // end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", 'OnAfterAutoMatch', '', true, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnAfterAutoMatch, '', true, false)]
     local procedure UpdateSingleInstanceVariablesPurchDocManagementOnAfterAutoMatch(var Document: Record "CDC Document")
     begin
         IsAutoMatchForOrderConfirmation := false;

@@ -199,7 +199,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", 'OnAfterValidateEvent', 'Departure Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", OnAfterValidateEvent, "Departure Date", false, false)]
     local procedure CheckStartPeriodOnCRKAccount(var Rec: Record "CRK Part Account"; var xRec: Record "CRK Part Account"; CurrFieldNo: Integer)
     var
         CRKAccountLoc: Record "CRK Part Account";
@@ -231,7 +231,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
             until CRKAccountLoc.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", 'OnAfterValidateEvent', 'Arrival Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", OnAfterValidateEvent, "Arrival Date", false, false)]
     local procedure CheckEndPeriodOnCRKAccount(var Rec: Record "CRK Part Account"; var xRec: Record "CRK Part Account"; CurrFieldNo: Integer)
     var
         CRKAccountLoc: Record "CRK Part Account";

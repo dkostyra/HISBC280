@@ -114,8 +114,6 @@ table 50031 "HISEPlan BOM Import"
 
         {
             Caption = 'Direction';
-            // OptionCaption = 'Import,Export';
-            // OptionMembers = Import,Export;
         }
         field(101; Treated; Boolean)
         {

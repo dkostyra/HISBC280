@@ -4,7 +4,7 @@ codeunit 50102 "HISExt. Purchase Header"
         HISManagement: Codeunit "HIS Management";
         C_HISNoDeletionReleasedPurchOrderErr: Label 'It is not allowed to delete released Purchase Orders.';
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeDeleteEvent, '', false, false)]
     local procedure CheckPurchOrderStatusBeforeDeletePurchaseHeader(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
     begin
         if not RunTrigger then
@@ -27,7 +27,7 @@ codeunit 50102 "HISExt. Purchase Header"
     //     end;
     // end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterValidateEvent', 'Pay-to Vendor No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Pay-to Vendor No.", false, false)]
     local procedure GetPurchaserAfterValidatePayToVendorNoInPurchaseHeader(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
@@ -45,7 +45,7 @@ codeunit 50102 "HISExt. Purchase Header"
         Rec."Assigned User ID" := UserId;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterValidateEvent', 'Requested Receipt Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Requested Receipt Date", false, false)]
     local procedure FillReceiptNotLaterThanAfterValidateRequestedReceiptDate(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     begin
         // HIS399.DAKO++
@@ -53,7 +53,7 @@ codeunit 50102 "HISExt. Purchase Header"
         // HIS399.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterInitRecord', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterInitRecord, '', false, false)]
     local procedure GetDefaultPurchaseOrderTypeAfterInitRecordInPurchaseHeader(var PurchHeader: Record "Purchase Header")
     var
         PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
@@ -63,7 +63,7 @@ codeunit 50102 "HISExt. Purchase Header"
             PurchHeader.KVSKBAPurchaseOrderType := PurchasesPayablesSetupLoc."HISInitial Purchase Order Type";
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterTransferSavedFields', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterTransferSavedFields, '', false, false)]
     local procedure TransferJobFieldsAfterTransferSavedFields(var DestinationPurchaseLine: Record "Purchase Line"; SourcePurchaseLine: Record "Purchase Line")
     begin
         DestinationPurchaseLine."KVSPSAWork Package Code" := SourcePurchaseLine."KVSPSAWork Package Code";
@@ -165,7 +165,7 @@ codeunit 50102 "HISExt. Purchase Header"
     //     // STOP ECM001.stw
     // end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", 'OnBeforeManualReleasePurchaseDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnBeforeManualReleasePurchaseDoc, '', false, false)]
     local procedure ArchivePurchDocOnBeforeManualRelease(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean)
     var
         PurchSetup: Record "Purchases & Payables Setup";

@@ -174,7 +174,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         exit(not JobJournalLineLoc.IsEmpty);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Job, 'OnBeforeValidateEvent', 'Status', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeValidateEvent, Status, false, false)]
     local procedure CheckExistingAccrualsBeforeFinishingJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     var
         ExistingAccrualsLoc: Decimal;
@@ -221,7 +221,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         Error(C_KVS_OnlyAccrualsErr, OutlineAgreementSetup."Work Package Accruals", OutlineAgreementSetup."Bonus Accrual G/L Account No.");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterModifyEvent, '', false, false)]
     local procedure UpdateOutlineAgreementBonusBudgetAfterModifyPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -230,7 +230,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         UpdateOutlineAgreementBonus(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterModifyEvent, '', false, false)]
     local procedure UpdateOutlineAgreementBonusBudgetAfterDeletePSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then

@@ -4,7 +4,7 @@ codeunit 50505 "Sub Job Transfer Posting Mgt."
         C_KVS_UsageDiffQst: Label 'The value in line %1 for the transfer posting has a planned value of %2, and an actual value of %3, which makes a difference of %4. Do you want to continue?';
         C_KVS_UsageMissingErr: Label 'In PSP Line %1 the usage from the other job is missing. To continue, post this usage or correct the budgeted total cost.';
 
-    [EventSubscriber(ObjectType::Table, Database::Job, 'OnBeforeValidateEvent', 'KVSPSAClosing Invoice created', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeValidateEvent, "KVSPSAClosing Invoice created", false, false)]
     local procedure CheckPostingsFromSubJobsBeforeSetClosingIvoice(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     var
         WorkPackageLoc: Record "KVSPSAWork Package";

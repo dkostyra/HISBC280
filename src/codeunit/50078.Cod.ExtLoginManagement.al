@@ -2,7 +2,7 @@ codeunit 50078 "HISExt. LoginManagement"
 {
     Permissions = tabledata "User Setup" = rm;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::LogInManagement, 'OnLogInEndOnAfterGetUserSetupRegisterTime', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::LogInManagement, OnLogInEndOnAfterGetUserSetupRegisterTime, '', false, false)]
     local procedure LoginSelectRespCenter()
     var
 

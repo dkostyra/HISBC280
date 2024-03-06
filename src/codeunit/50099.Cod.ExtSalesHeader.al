@@ -1,6 +1,6 @@
 codeunit 50099 "HISExt. Sales Header"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterUpdateSellToCust', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterUpdateSellToCust, '', false, false)]
     local procedure OnUpdateSellToCust(var SalesHeader: Record "Sales Header"; Contact: Record Contact)
     begin
         // HIS468.DAKO++
@@ -11,7 +11,7 @@ codeunit 50099 "HISExt. Sales Header"
         // HIS468.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeSalesLineInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeSalesLineInsert, '', false, false)]
     local procedure OnCreateSalesLine(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     begin
         if SalesLine.Type = SalesLine.Type::" " then

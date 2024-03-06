@@ -306,14 +306,10 @@ table 50045 "HISAudit To-Do"
                 SetResponsible("Job No.");
             end;
         }
-        field(41; "Job Status"; Option)
-
+        field(41; "Job Status"; Enum "Job Status")
         {
             Caption = 'Job Status';
-            Description = 'KVS Extend Status with Lost';
             InitValue = Open;
-            OptionCaption = 'Planning,Quote,Open,Completed,,,,,Lost';
-            OptionMembers = Planning,Quote,Open,Completed,,,,,Lost;
         }
         field(42; "Date Begin"; Date)
         {
@@ -322,6 +318,10 @@ table 50045 "HISAudit To-Do"
         field(43; Mandatory; Boolean)
         {
             Caption = 'Mandatory';
+        }
+        field(44; IgnoreJobStatus; Boolean)
+        {
+            Caption = 'Ignore Job Status';
         }
         field(50; "Document Date"; Date)
         {

@@ -218,34 +218,34 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
         }
         field(50001; "HISOrder Line Relationship"; Integer)
         {
-            CalcFormula = count("CDC Purchase Line Relationship" where("Related Document Type" = field("Document Type"),
-                                                                        "Related Document No." = field("Document No."),
-                                                                        "Related Line No." = field("Line No.")));
+            CalcFormula = count("CDC Purchase Line Relationship" where(
+#pragma warning disable AL0603
+                "Related Document Type" = field("Document Type"),
+#pragma warning restore AL0603
+                "Related Document No." = field("Document No."),
+                "Related Line No." = field("Line No.")));
             Caption = 'Related Document Lines';
-            Description = 'HIS012.DAKO';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = "CDC Purchase Line Relationship" where("Related Document Type" = field("Document Type"),
-                                                                    "Related Document No." = field("Document No."),
-                                                                    "Related Line No." = field("Line No."));
         }
         field(50002; "HISInvoice Line Relationship"; Integer)
         {
-            CalcFormula = count("CDC Purchase Line Relationship" where("Document Type" = field("Document Type"),
-                                                                        "Document No." = field("Document No."),
-                                                                        "Document Line No." = field("Line No.")));
+            CalcFormula = count("CDC Purchase Line Relationship" where(
+#pragma warning disable AL0603
+                "Document Type" = field("Document Type"),
+#pragma warning restore AL0603
+                "Document No." = field("Document No."),
+                "Document Line No." = field("Line No.")));
             Caption = 'Related Document Lines';
             Description = 'HIS012.DAKO';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = "CDC Purchase Line Relationship" where("Document Type" = field("Document Type"),
-                                                                    "Document No." = field("Document No."),
-                                                                    "Document Line No." = field("Line No."));
         }
         field(50005; "HISPurch. Account"; Code[20])
         {
-            CalcFormula = lookup("General Posting Setup"."Purch. Account" where("Gen. Bus. Posting Group" = field("Gen. Bus. Posting Group"),
-                                                                                 "Gen. Prod. Posting Group" = field("Gen. Prod. Posting Group")));
+            CalcFormula = lookup("General Posting Setup"."Purch. Account" where(
+                "Gen. Bus. Posting Group" = field("Gen. Bus. Posting Group"),
+                "Gen. Prod. Posting Group" = field("Gen. Prod. Posting Group")));
             Caption = 'Purch. Account';
             Description = 'HIS226.DAKO';
             Editable = false;

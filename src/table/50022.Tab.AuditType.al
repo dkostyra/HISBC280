@@ -74,11 +74,9 @@ table 50022 "HISAudit Type"
         {
             Caption = 'Optional';
         }
-        //field(41; "Job Status"; Option)
-        field(41; "Job Status"; Enum HISAuditJobStatus)
+        field(41; "Job Status"; Enum "Job Status")
         {
             Caption = 'Job Status';
-            Description = 'KVS Extend Status with Lost';
         }
         field(42; "Area"; Option)
         {
@@ -89,6 +87,10 @@ table 50022 "HISAudit Type"
         field(43; "Job Audit"; Boolean)
         {
             Caption = 'Job Audit';
+        }
+        field(44; IgnoreJobStatus; Boolean)
+        {
+            Caption = 'Ignore Job Status';
         }
         field(45; "Profile Questionnaire Code"; Code[20])
         {
@@ -117,11 +119,9 @@ table 50022 "HISAudit Type"
             OptionCaption = ' ,Creation Date,Starting Date,Ending Date,Closing Date,Postings Allowed Until';
             OptionMembers = " ","Creation Date","Starting Date","Ending Date","Closing Date","Postings Allowed Until";
         }
-        field(51; "Document Type"; Option)
+        field(51; "Document Type"; Enum HISAuditDocumentTypes)
         {
             Caption = 'Document Type';
-            OptionCaption = ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice,Quote,Order';
-            OptionMembers = " ","Purchase Rcpt.","Purchase Invoice","Sales Shipment","Sales Invoice","Posted Purch. Invoice","Posted Sales Invoice",Quote,"Order";
         }
         field(52; "Document No. Filter"; Text[30])
         {

@@ -3,7 +3,7 @@ codeunit 50106 "HISExt. Job"
     var
         HISMgt: Codeunit "HIS Management";
 
-    [EventSubscriber(ObjectType::Table, Database::Job, 'OnBeforeValidateEvent', 'Status', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeValidateEvent, Status, false, false)]
     local procedure CheckUserPermissionBeforeCompleteStatusInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     var
         UserSetupLoc: Record "User Setup";
@@ -15,7 +15,7 @@ codeunit 50106 "HISExt. Job"
             end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Job, 'OnAfterValidateEvent', 'KVSPSAResponsibility Center', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, "KVSPSAResponsibility Center", false, false)]
     local procedure UpdateDocsFromJobAfterValidateResponsibilityCenterInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     var
         DefDim: Record "Default Dimension";
@@ -35,14 +35,14 @@ codeunit 50106 "HISExt. Job"
         // HIS253.DAKO--
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Job, 'OnAfterValidateEvent', 'KVSPSAClosing Invoice created', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, "KVSPSAClosing Invoice created", false, false)]
     local procedure BlockPSPAfterClosingInvoiceCreated(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     begin
         if Rec."KVSPSAClosing Invoice created" then
             BlockPSP(Rec."No.");
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACreate Job With Template", 'KVSPSAOnCopyFieldsFromTemplate', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACreate Job With Template", KVSPSAOnCopyFieldsFromTemplate, '', false, false)]
     local procedure CopyFieldsFromTemplateOnJobCreation(var Job: Record Job; var JobTemplate: Record "KVSPSAJob Template")
 
     begin

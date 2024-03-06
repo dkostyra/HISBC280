@@ -1,6 +1,6 @@
 codeunit 50109 "HISExt. Prod. Order Component"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Prod. Order Component", 'OnAfterValidateEvent', 'Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Prod. Order Component", OnAfterValidateEvent, "Item No.", false, false)]
     local procedure TransferWeightFromItemAfterValidateItem(var Rec: Record "Prod. Order Component"; var xRec: Record "Prod. Order Component"; CurrFieldNo: Integer)
     var
         ItemLoc: Record Item;
@@ -11,13 +11,13 @@ codeunit 50109 "HISExt. Prod. Order Component"
         Rec.Validate(Weight, ItemLoc."Net Weight");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Prod. Order Component", 'OnAfterValidateEvent', 'Weight', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Prod. Order Component", OnAfterValidateEvent, Weight, false, false)]
     local procedure CalcTotalWeightAfterValidateWeight(var Rec: Record "Prod. Order Component"; var xRec: Record "Prod. Order Component"; CurrFieldNo: Integer)
     begin
         CalcTotalWeight(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Prod. Order Component", 'OnAfterValidateEvent', 'Quantity per', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Prod. Order Component", OnAfterValidateEvent, "Quantity per", false, false)]
     local procedure CalcTotalWeightAfterValidateQuantityPer(var Rec: Record "Prod. Order Component"; var xRec: Record "Prod. Order Component"; CurrFieldNo: Integer)
     begin
         CalcTotalWeight(Rec);

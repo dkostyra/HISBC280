@@ -1,4 +1,4 @@
-tableextension 67420 HISExtAdvancePlanningEntry extends "KVSADVAdvance Planning Entry"
+tableextension 50000 HISExtAdvancePlanningEntry extends "KVSADVAdvance Planning Entry"
 {
     fields
     {

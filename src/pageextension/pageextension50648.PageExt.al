@@ -54,8 +54,10 @@ pageextension 50648 HISpageextension50648 extends "CDC Purchase Invoice Archive"
             {
                 ApplicationArea = All;
                 SubPageLink = "Find Documents Using" = const("Document Reference"),
-                              "Source Table No. Filter" = const(38),
+                              "Source Table No. Filter" = const(Database::"Purchase Header"),
+#pragma warning disable AL0603
                               "Source Subtype Filter" = field("Document Type"),
+#pragma warning restore AL0603
                               "Source No. Filter" = field("No.");
                 Visible = true;
             }

@@ -17,7 +17,7 @@ codeunit 50510 "HISJob Posting Approval Mgt."
             Error(C_NoPostingAllowedErr, JobNoPar, JobLoc."HISPostings Allowed Until");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterValidateEvent', 'Posting Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Posting Date", false, false)]
     local procedure CheckPostingDateApprovalOnValidatePostingDateOnPurchHeader(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         PurchaseLineLoc: Record "Purchase Line";
@@ -37,7 +37,7 @@ codeunit 50510 "HISJob Posting Approval Mgt."
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Job No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Job No.", false, false)]
     local procedure CheckPostingDateApprovalOnValidateJobNoOnPurchLine(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         PurchaseHeaderLoc: Record "Purchase Header";
@@ -50,7 +50,7 @@ codeunit 50510 "HISJob Posting Approval Mgt."
         IsJobPostingAllowed(Rec."Job No.", PurchaseHeaderLoc."Posting Date");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", 'OnAfterValidateEvent', 'Job No./Customer', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", OnAfterValidateEvent, "Job No./Customer", false, false)]
     local procedure CheckPostingDateApprovalAfterValidateJobNoOnTEPartAccLine(var Rec: Record "CRK Part Account"; var xRec: Record "CRK Part Account"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary or
@@ -64,7 +64,7 @@ codeunit 50510 "HISJob Posting Approval Mgt."
             IsJobPostingAllowed(Rec."Job No./Customer", Rec."Arrival Date");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", 'OnAfterValidateEvent', 'Arrival Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", OnAfterValidateEvent, "Arrival Date", false, false)]
     local procedure CheckPostingDateApprovalAfterValidateArrivalDateOnTEPartAccLine(var Rec: Record "CRK Part Account"; var xRec: Record "CRK Part Account"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary or
@@ -76,7 +76,7 @@ codeunit 50510 "HISJob Posting Approval Mgt."
         IsJobPostingAllowed(Rec."Job No./Customer", Rec."Arrival Date");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", 'OnAfterValidateEvent', 'Departure Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", OnAfterValidateEvent, "Departure Date", false, false)]
     local procedure CheckPostingDateApprovalAfterValidateDepatureDateOnTEPartAccLine(var Rec: Record "CRK Part Account"; var xRec: Record "CRK Part Account"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary or
@@ -103,7 +103,7 @@ codeunit 50510 "HISJob Posting Approval Mgt."
             Message(C_JobIsDeactivatedMsg, JobNoPar);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterValidateEvent', 'Posting Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Posting Date", false, false)]
     local procedure CheckJobDeactivatedOnValidatePostingDatePurchHeader(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary or
@@ -115,7 +115,7 @@ codeunit 50510 "HISJob Posting Approval Mgt."
         IsJobDeactivated(Rec."KVSPSAJob No.");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Posting Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterValidateEvent, "Posting Date", false, false)]
     local procedure CheckJobDeactivatedOnValidatePostingDateSalesHeader(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary or
