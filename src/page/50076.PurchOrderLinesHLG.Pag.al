@@ -680,7 +680,6 @@ page 50076 "HISPurch. Order Lines HLG"
         ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
         PurchaseProc: Codeunit KVSKBAPurchaseLib;
         PurchasePrice: Codeunit KVSKBAPurchasePriceLib;
-        PurchPriceCalcMgt: Codeunit "Purch. Price Calc. Mgt.";
         TransferExtendedText: Codeunit "Transfer Extended Text";
         UpdateAllowedVar: Boolean;
         VATAmount: Decimal;
@@ -771,16 +770,14 @@ page 50076 "HISPurch. Order Lines HLG"
 
     local procedure ShowPrices()
     begin
-        PurchHeader.Get(Rec."Document Type", Rec."Document No.");
-        Clear(PurchPriceCalcMgt);
-        PurchPriceCalcMgt.GetPurchLinePrice(PurchHeader, Rec);
+        Rec.PickPrice();
+        CurrPage.update();
     end;
 
     local procedure ShowLineDisc()
     begin
-        PurchHeader.Get(Rec."Document Type", Rec."Document No.");
-        Clear(PurchPriceCalcMgt);
-        PurchPriceCalcMgt.GetPurchLineLineDisc(PurchHeader, Rec);
+        Rec.PickDiscount();
+        Currpage.Update();
     end;
 
     local procedure NoOnAfterValidate()
@@ -1057,6 +1054,8 @@ page 50076 "HISPurch. Order Lines HLG"
     //     // Stop psa14.ms
     // end;
 
+
+
     local procedure GetVendorName(): Text[100]
     var
         irVend: Record Vendor;
@@ -1067,5 +1066,3 @@ page 50076 "HISPurch. Order Lines HLG"
             exit('');
     end;
 }
-
-#pragma implicitwith restore

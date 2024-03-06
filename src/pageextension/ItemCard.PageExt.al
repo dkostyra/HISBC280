@@ -44,7 +44,6 @@ pageextension 50014 "HISItem Card" extends "Item Card"
             field("HISNo. 2"; Rec."No. 2")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
             }
         }
         addafter("Common Item No.")
@@ -52,7 +51,6 @@ pageextension 50014 "HISItem Card" extends "Item Card"
             field("HISNo. of Attributes"; Rec."HISNo. of Attributes")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
             }
         }
         addafter("Shelf No.")
@@ -60,7 +58,6 @@ pageextension 50014 "HISItem Card" extends "Item Card"
             field(HISBin; Rec.HISBin)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
             }
         }
         addafter("Qty. on Asm. Component")
@@ -76,18 +73,15 @@ pageextension 50014 "HISItem Card" extends "Item Card"
 
                 trigger OnDrillDown()
                 var
-                    PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
+                    PSAJobBudgetLine: Record "KVSPSA Job Budget Line";
                 begin
-                    //start psa08.ms
-                    SetJobBudgetFilter(PSAJobBudgetLineLoc);
-                    Page.RunModal(0, PSAJobBudgetLineLoc);
-                    //stop psa08.ms
+                    SetJobBudgetFilter(PSAJobBudgetLine);
+                    Page.RunModal(0, PSAJobBudgetLine);
                 end;
             }
             field("HISQty. to Complete PSA Budget"; Rec."HISQty. to Complete PSA Budget")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
             }
         }
         addafter("Unit Price")
@@ -95,7 +89,6 @@ pageextension 50014 "HISItem Card" extends "Item Card"
             field("HISSales Price Export"; Rec."HISSales Price Export")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
             }
         }
         addafter("Application Wksh. User ID")
@@ -103,7 +96,6 @@ pageextension 50014 "HISItem Card" extends "Item Card"
             field("HISInventory Value Zero"; Rec."Inventory Value Zero")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
                 Visible = false;
             }
         }
@@ -112,7 +104,6 @@ pageextension 50014 "HISItem Card" extends "Item Card"
             field("HISDisable Job Bud. Price Finding"; Rec."HISDisableJobBudPrice Finding")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
             }
             field("HISLatest Direct Unit Cost"; Rec."HISLatest Direct Unit Cost")
             {
@@ -128,7 +119,6 @@ pageextension 50014 "HISItem Card" extends "Item Card"
             field("HISVendor Name"; Rec."HISVendor Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
                 DrillDown = false;
             }
         }
@@ -144,12 +134,10 @@ pageextension 50014 "HISItem Card" extends "Item Card"
             field("HISEPlan No."; Rec."HISEPlan No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
             }
             field("HISEPlan Manufacturer Item No."; Rec."HISEPlan Manufacturer Item No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
             }
             field(HISNoOfDuplicates; NoOfDuplicates)
             {
@@ -158,30 +146,30 @@ pageextension 50014 "HISItem Card" extends "Item Card"
 
                 trigger OnLookup(var Text: Text): Boolean
                 var
-                    rItem: Record Item;
+                    Item: Record Item;
                     ItemList: Page "Item List";
                 begin
-                    rItem.SetFilter("No.", '<>%1', Rec."No.");
+                    Item.SetFilter("No.", '<>%1', Rec."No.");
                     if Rec.Description <> '' then begin
-                        rItem.SetRange(Description, Rec.Description);
-                        if rItem.FindSet() then
+                        Item.SetRange(Description, Rec.Description);
+                        if Item.FindSet() then
                             repeat
-                                rItem.Mark(true);
-                            until rItem.Next() = 0;
-                        rItem.SetRange(Description);
+                                Item.Mark(true);
+                            until Item.Next() = 0;
+                        Item.SetRange(Description);
                     end;
                     if Rec."Vendor Item No." <> '' then begin
-                        rItem.SetRange("Vendor Item No.", Rec."Vendor Item No.");
-                        if rItem.FindSet() then
+                        Item.SetRange("Vendor Item No.", Rec."Vendor Item No.");
+                        if Item.FindSet() then
                             repeat
-                                rItem.Mark(true);
-                            until rItem.Next() = 0;
-                        rItem.SetRange("Vendor Item No.");
+                                Item.Mark(true);
+                            until Item.Next() = 0;
+                        Item.SetRange("Vendor Item No.");
                     end;
-                    rItem.MarkedOnly(true);
-                    if rItem.FindSet() then begin
-                        ItemList.SetRecord(rItem);
-                        ItemList.SetTableView(rItem);
+                    Item.MarkedOnly(true);
+                    if Item.FindSet() then begin
+                        ItemList.SetRecord(Item);
+                        ItemList.SetTableView(Item);
                         ItemList.RunModal();
                     end;
                 end;
@@ -198,22 +186,21 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                     Description = 'KVS NEw';
                 }
             }
-            // ToDo: ECM File Plan Integration
-            // part(QueryPart; HISHitlistByPart)
+            // part(QueryPart; HitlistByPart) TODO ECM TODO DMS
             // {
             //     Caption = 'DMS-Documents';
             //     Description = 'ECM';
             //     Visible = false;
             // }
         }
-        // addafter(Control1905767507)
-        // {
-        //     part(FilePlan; HISFilePlan)
-        //     {
-        //         Caption = 'File Plan';
-        //         Description = 'ECM';
-        //     }
-        // }
+        addlast(factboxes)
+        {
+            // part(FilePlan; FilePlan) TODO ECM TODO DMS
+            // {
+            //     Caption = 'File Plan';
+            //     Description = 'ECM';
+            // }
+        }
     }
     actions
     {
@@ -333,7 +320,7 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                 Image = Price;
 #pragma warning disable AL0432
                 RunObject = page "Purchase Prices"; // TODO New PRiceLogtc - vermutlich kann die Page ganze entfallen.
-#pragma warning rRestore AL0432
+#pragma warning restore AL0432
                 RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.");
                 ToolTip = 'View or set up different prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
