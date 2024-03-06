@@ -1,4 +1,4 @@
-codeunit 50502 "Job Status/Budget Modif. Check"
+codeunit 50502 HISJobStatusBudgetModifCheck
 {
     var
         IntegerTMP: Record "Integer" temporary;
@@ -12,46 +12,27 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         C_KVS_JobFinalInvoiceErr: Label 'In Job %1, the final invoice has been created. No additional purchase order must be created. Do you want to continue?';
         C_KVS_JobLinkMissingErr: Label 'All lines must have a job no.. In document %1 %2, this is not fullfilled.';
         C_KVS_NoAllowancetoChangePostingQuoteErr: Label 'You have, regarding to field "%1" in user setup, no allowance to change field "%2".';
-        C_KVS_NoAllowancetoChangeStatusErr: Label 'You have, regarding to field %1 in user setup, no allowance to change the job status.';
+
         C_KVS_PSPLineError: Label 'You are not allowed to insert or delete or PSP Line (%1) in Status Order.';
         C_KVS_PSPLineFieldError: Label 'You are not allowed to field %1 in PSP Line (%2) in Status Order.';
         C_KVS_ResetStatusQst: Label 'Do you want to reset the status to quote? %1 will be cleared.';
-        C_KVS_UseSetLostFunctionErr: Label 'Status "Lost" must only be set with Function "Set Job Lost".';
 
-    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeValidateEvent, "HISJob Posting in Quote", false, false)]
-    local procedure CheckUserPermOnJobPostingBeforeValidateInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
+    internal procedure CheckUserPermOnJobPostingBeforeValidateInJob(FieldCaptionText: Text)
     var
-        UserSetupLoc: Record "User Setup";
+        UserSetup: Record "User Setup";
     begin
-        if Rec."HISJob Posting in Quote" = xRec."HISJob Posting in Quote" then
-            exit;
-        UserSetupLoc.Get(UserId);
-        if not UserSetupLoc.HISAllowJobPostingQuoteChange then
-            Error(C_KVS_NoAllowancetoChangePostingQuoteErr, UserSetupLoc.FieldCaption(HISAllowJobPostingQuoteChange), Rec.FieldCaption("HISJob Posting in Quote"));
-    end;
+        UserSetup.Get(UserId);
+        if not UserSetup.HISAllowJobPostingQuoteChange then
+            Error(C_KVS_NoAllowancetoChangePostingQuoteErr, UserSetup.FieldCaption(HISAllowJobPostingQuoteChange), FieldCaptionText);
 
-    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeValidateEvent, Status, false, false)]
-    local procedure CheckUserPermOnJobStatusChange(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
-    var
-        UserSetupLoc: Record "User Setup";
-    begin
-        if Rec.Status = xRec.Status then
-            exit;
-
-        if (CurrFieldNo = Rec.FieldNo(Status)) and
-           (Rec.Status = Rec.Status::Lost)
-        then
-            Error(C_KVS_UseSetLostFunctionErr);
-
-        if not RecordMustBeChecked() then
-            exit;
-
-        Error(C_KVS_NoAllowancetoChangeStatusErr, UserSetupLoc.FieldCaption("HISAllow Job Status Change"));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Entry", OnBeforeInsertEvent, '', false, false)]
     local procedure CheckUserPermissionBeforeInsertBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; RunTrigger: Boolean)
     begin
+        if Rec.IsTemporary then
+            exit;
+
         if ModificationIsNotAllowedBudgetEntry(Rec) then
             Error(C_KVS_BudgetEntryError);
     end;
@@ -59,6 +40,9 @@ codeunit 50502 "Job Status/Budget Modif. Check"
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Entry", OnBeforeDeleteEvent, '', false, false)]
     local procedure CheckUserPermissionBeforeDeleteBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; RunTrigger: Boolean)
     begin
+        if Rec.IsTemporary then
+            exit;
+
         if ModificationIsNotAllowedBudgetEntry(Rec) then
             Error(C_KVS_BudgetEntryError);
     end;
@@ -294,7 +278,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
         exit(true);
     end;
 
-    local procedure RecordMustBeChecked(): Boolean
+    internal procedure RecordMustBeChecked(): Boolean
     begin
         if not CheckActivatedBySetup() then
             exit(false);
@@ -761,7 +745,7 @@ codeunit 50502 "Job Status/Budget Modif. Check"
             Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Cost Factor"), Rec.GetLineNoAndUniquePos());
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, Status, false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, PSPStatus, false, false)]
     internal procedure CheckUserPermissionBeforeValidateStatusInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
         if CurrFieldNo <> Rec.FieldNo(Rec.PSPStatus) then

@@ -914,7 +914,9 @@ page 50000 "HISTravel Expenses fix rate"
         //CRK712143_25 Start
         AccountType := AccountType::Undefined;
         if TETravel.Get(Rec."Account No", Rec."Part Account No") then
-            TETravel.Automatism(TETravel, TETravel, 1);
+#pragma warning disable AL0432
+            TETravel.Automatism(TETravel, TETravel, 1); // TODO New Version of CRK, 23.13.4.18 or more (?)
+#pragma warning restore AL0432
         for "No." := 1 to No1 do
             if TEDay.FindFirst() then begin
                 repeat

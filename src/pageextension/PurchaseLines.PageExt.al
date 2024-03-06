@@ -1,0 +1,27 @@
+#pragma implicitwith disable
+pageextension 50091 "HISPurchase Lines" extends "Purchase Lines"
+{
+    layout
+    {
+        addafter("Buy-from Vendor No.")
+        {
+            field("HISBuy-from Vendor Name"; GetVendorName())
+            {
+                ApplicationArea = All;
+                Caption = 'Buy-from Vendor Name';
+            }
+        }
+    }
+
+    local procedure GetVendorName(): Text[100]
+    var
+        irVend: Record Vendor;
+    begin
+        if irVend.Get(Rec."Buy-from Vendor No.") then
+            exit(irVend.Name)
+        else
+            exit('');
+    end;
+}
+
+#pragma implicitwith restore

@@ -7708,6 +7708,61 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJob Posting Approval Mgt. - Method IsJobPostingAllowed - NamedType C_NoPostingAllowedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 48466133 - NamedType 1031298824" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You are not allowed to insert, delete or modify a Budget Entry in Status Order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_BudgetEntryError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 48466133 - NamedType 247677946" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You are not allowed modify field %1 in a Budget Entry in Status Order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_BudgetEntryFieldError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 48466133 - NamedType 3585425066" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You are not allowed to insert or delete budget line (%1) in Status Order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_BudgetLineError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 48466133 - NamedType 4217385416" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You are not allowed to modify field %1 a budget line in Status Order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_BudgetLineFieldError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 48466133 - NamedType 1361722232" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel by User.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_CancelByUserErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 48466133 - NamedType 2961857654" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In Job %1, the final invoice has been created. No additional purchase order must be created. Do you want to continue?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_JobFinalInvoiceErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 48466133 - NamedType 706879845" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All lines must have a job no.. In document %1 %2, this is not fullfilled.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_JobLinkMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 48466133 - NamedType 2399713538" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You have, regarding to field "%1" in user setup, no allowance to change field "%2".</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_NoAllowancetoChangePostingQuoteErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 48466133 - NamedType 88609996" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You are not allowed to insert or delete or PSP Line (%1) in Status Order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_PSPLineError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 48466133 - NamedType 148119326" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You are not allowed to field %1 in PSP Line (%2) in Status Order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_PSPLineFieldError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 48466133 - NamedType 2423118078" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to reset the status to quote? %1 will be cleared.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_ResetStatusQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4041657996 - NamedType 971562659" size-unit="char" translate="yes" xml:space="preserve">
           <source>BOM %1 created.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -7972,71 +8027,6 @@
           <source>Notice, the budget line (%1 %2 %3 %4 %5) does not exist. That means, the forecast ist probably obsolete and should be recreated.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Forecast Functions Detail - NamedType C_KVS_WrongForecastBaseErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 1031298824" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You are not allowed to insert, delete or modify a Budget Entry in Status Order.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_BudgetEntryError</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 247677946" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You are not allowed modify field %1 in a Budget Entry in Status Order.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_BudgetEntryFieldError</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 3585425066" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You are not allowed to insert or delete budget line (%1) in Status Order.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_BudgetLineError</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 4217385416" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You are not allowed to modify field %1 a budget line in Status Order.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_BudgetLineFieldError</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 1361722232" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel by User.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_CancelByUserErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 2961857654" size-unit="char" translate="yes" xml:space="preserve">
-          <source>In Job %1, the final invoice has been created. No additional purchase order must be created. Do you want to continue?</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_JobFinalInvoiceErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 706879845" size-unit="char" translate="yes" xml:space="preserve">
-          <source>All lines must have a job no.. In document %1 %2, this is not fullfilled.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_JobLinkMissingErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 2399713538" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You have, regarding to field "%1" in user setup, no allowance to change field "%2".</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_NoAllowancetoChangePostingQuoteErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 3318155356" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You have, regarding to field %1 in user setup, no allowance to change the job status.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_NoAllowancetoChangeStatusErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 88609996" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You are not allowed to insert or delete or PSP Line (%1) in Status Order.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_PSPLineError</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 148119326" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You are not allowed to field %1 in PSP Line (%2) in Status Order.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_PSPLineFieldError</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 2423118078" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do you want to reset the status to quote? %1 will be cleared.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_ResetStatusQst</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 398680332 - NamedType 73332489" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Status "Lost" must only be set with Function "Set Job Lost".</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Job Status/Budget Modif. Check - NamedType C_KVS_UseSetLostFunctionErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1734171221 - Method 89717145 - NamedType 3418947806" size-unit="char" translate="yes" xml:space="preserve">
           <source>Multiline Fields are read:\Line ##1## of ##2##</source>
@@ -12143,16 +12133,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISImport TE Accounting HLG - Property Caption</note>
         </trans-unit>
-        <trans-unit id="XmlPort 2383691647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Import/Export Roles KVS</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISImport/Export Roles KVS - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="XmlPort 1726386660 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Import/Export Permissions KVS</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">XmlPort Import/Export Permissions KVS - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 4071854072 - Control 2074566947 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1797086286">
           <source>No. Filter</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -13263,16 +13243,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISpageextension50132 - Action HISUpdate Item - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 547554451 - Action 185447725 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2033306735">
-          <source>Excel Import/Export</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISpageextension50149 - Action HISExcel Export/Import - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 547554451 - Action 185447725 - Method 1377591017 - NamedType 1658081253" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 547554451">
-          <source>No Excel Import/Export Definition found</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISpageextension50149 - Action HISExcel Export/Import - Method OnAction - NamedType TextErrExcelMap</note>
-        </trans-unit>
         <trans-unit id="PageExtension 2783869171 - Action 2872216140 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1149163217">
           <source>Filter on Avail. Items</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -13847,6 +13817,16 @@
           <source>Specifies whether registering Advance Invoices leads to an update of the corresponding advance plan.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISpageextension50638 - Control HISUpdate Adv. Plan on Register - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3644652204 - Action 185447725 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2214009041">
+          <source>Excel Import/Export</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPriceListLines - Action HISExcel Export/Import - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3644652204 - Action 185447725 - Method 1377591017 - NamedType 1658081253" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3644652204">
+          <source>No Excel Import/Export Definition found</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPriceListLines - Action HISExcel Export/Import - Method OnAction - NamedType TextErrExcelMap</note>
         </trans-unit>
         <trans-unit id="PageExtension 369277540 - NamedType 540928690" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 369277540">
           <source>No Excel Mapping Definitions found.</source>
@@ -15342,6 +15322,16 @@
           <source>Warranty End Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISWarranty End Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Change 998393528 - Method 3279464882 - NamedType 73332489" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2726803303">
+          <source>Status "Lost" must only be set with Function "Set Job Lost".</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Change status - Method OnBeforeValidate - NamedType C_KVS_UseSetLostFunctionErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Change 998393528 - Method 3279464882 - NamedType 3318155356" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2726803303">
+          <source>You have, regarding to field %1 in user setup, no allowance to change the job status.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Change status - Method OnBeforeValidate - NamedType C_KVS_NoAllowancetoChangeStatusErr</note>
         </trans-unit>
         <trans-unit id="TableExtension 827517050 - Field 1413915586 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 769040136">
           <source>Open Forecasts</source>

@@ -1,4 +1,4 @@
-report 50066 HISEquip_Change_IDtoNo
+report 50066 "HISEquip_Change_IDtoNo"
 {
     ApplicationArea = All;
     Caption = 'Equip_Change_IDtoNo';

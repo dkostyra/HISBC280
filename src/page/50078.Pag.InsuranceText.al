@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 50078 "HISInsurance Text"
 {
     ApplicationArea = All;
@@ -28,20 +27,13 @@ page 50078 "HISInsurance Text"
             {
                 Caption = '&Edit';
                 Image = Edit;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
-                    // START PSA006.stw
                     Rec.EditText();
                     CurrPage.Update();
-                    // STOP PSA006.stw
                 end;
             }
         }
     }
 }
-
-#pragma implicitwith restore

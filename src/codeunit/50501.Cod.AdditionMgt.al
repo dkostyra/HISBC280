@@ -20,7 +20,7 @@ codeunit 50501 "HISAddition Mgt."
     var
         GLSetup: Record "General Ledger Setup";
         AdditionSetup: Record "HISAddition Setup";
-        JobStatusBudgetModifCheck: Codeunit "Job Status/Budget Modif. Check";
+        JobStatusBudgetModifCheck: Codeunit HISJobStatusBudgetModifCheck;
         HasGotAdditionSetup: Boolean;
         HasGotGLSetup: Boolean;
         ResponsibilityCenterCode: Code[10];

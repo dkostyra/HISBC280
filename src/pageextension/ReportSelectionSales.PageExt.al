@@ -1,4 +1,4 @@
-pageextension 50076 HISReportSelectionSales extends "Report Selection - Sales"
+pageextension 50076 "HISReport Selection - Sales" extends "Report Selection - Sales"
 {
 
 

@@ -1,4 +1,4 @@
-report 50053 X2Excel
+report 50053 HISX2Excel
 {
     ApplicationArea = All;
     // ---------------------------------------------------------------

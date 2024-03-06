@@ -516,7 +516,7 @@ page 50061 "HISPurchase Order List Edit"
                         Rec.SendToPosting(Codeunit::"Purch.-Post (Yes/No)");
                     end;
                 }
-                action(Preview)
+                action("Preview")
                 {
                     Caption = 'Preview Posting';
                     Image = ViewPostedOrder;

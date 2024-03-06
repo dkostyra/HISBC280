@@ -1,5 +1,5 @@
 #pragma implicitwith disable
-pageextension 50038 HISJobList extends "Job List"
+pageextension 50038 "HISJob List" extends "Job List"
 {
     // #1..25
     //

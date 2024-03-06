@@ -20,9 +20,9 @@ codeunit 50126 "HISExt. Production BOM Header"
             repeat
                 if ProdBOMLineLoc.Type = ProdBOMLineLoc.Type::Item then
                     if ItemLoc.Get(ProdBOMLineLoc."No.") then begin
-                        ProdBOMLineLoc.Validate("Net Weight", ItemLoc."Net Weight");
-                        ProdBOMLineLoc.Validate("Unit Cost", ItemLoc."Unit Cost");
-                        ProdBOMLineLoc.Validate("Gross Weight", ItemLoc."Gross Weight");
+                        ProdBOMLineLoc.Validate("HISNet Weight", ItemLoc."Net Weight");
+                        ProdBOMLineLoc.Validate("HISUnit Cost", ItemLoc."Unit Cost");
+                        ProdBOMLineLoc.Validate("HISGross Weight", ItemLoc."Gross Weight");
                         ProdBOMLineLoc.Modify();
                     end;
             until ProdBOMLineLoc.Next() = 0;

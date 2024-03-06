@@ -1,5 +1,5 @@
 #pragma implicitwith disable
-pageextension 50014 HISItemCard extends "Item Card"
+pageextension 50014 "HISItem Card" extends "Item Card"
 {
     // #1..109
     //
