@@ -3,5 +3,4 @@
 .vscode/launch.json
 .vscode/.alcache/*.json
 *.app
-
 .vscode/rad.json
