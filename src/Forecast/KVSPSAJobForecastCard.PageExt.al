@@ -1,24 +1,6 @@
+#pragma warning disable AL0432
 pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Card"
 {
-    // #1..18
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     50           Added Budget Line Subpage
-    //                         100          New Action to Print Job Report from Forecast
-    //                         154          Add Creation Batch, Add Delete Forecast-Action, Add New Fields with Job Infos
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSTECHNIK GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS233  2021-03-22  DAKO    HIS233       New Fields "Degree of Completion","Project Phase","Status Summary","Budget Status",
-    //                                                         "Appointment Status","Quality Status","Resource Status","Risk Status"
-    // 002 HIS315  2021-08-04  DAKO    200054352    New Field "Acceptance Date"
     layout
     {
         addafter(FCDescription)
@@ -139,7 +121,7 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
         }
         addafter(JobForecastLines)
         {
-            part(KVS_BudgetLines; "HISJob Forecast Detail Subform")
+            part(HISForecastDetails; "HISJob Forecast Detail Subform")
             {
                 ApplicationArea = All;
                 Caption = 'Budget Lines';
@@ -187,7 +169,6 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
                     irExcelMapHeader: Record "HISExcel Mapping Header";
                     iExcelMapList: Page "HISExcel Mapping List";
                 begin
-                    // HIS105.DAKO++
                     irExcelMapHeader.FilterGroup(0);
                     irExcelMapHeader.SetRange("Page ID", Page::"KVSPSAJob Forecast Card");
                     irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
@@ -196,18 +177,15 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
                         Error(C_HIS_NoExcelMappingErr);
                     iExcelMapList.SetTableView(irExcelMapHeader);
                     iExcelMapList.RunModal();
-                    // HIS105.DAKO--
                 end;
             }
-            group("Hörmann")
+            group(HISHörmann)
             {
                 Caption = 'Hörmann';
-                Description = 'KVS New';
                 action(HISJobReporting)
                 {
                     ApplicationArea = All;
                     Caption = 'Job Reporting';
-                    Description = 'KVS New';
                     Image = "Report";
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -228,34 +206,20 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
     }
 
     var
-
         C_HIS_NoExcelMappingErr: Label 'No Excel Mapping Definitions found.';
 
-        StyleAppointment: Text[50];
-        StyleBudget: Text[50];
+        StyleAppointment, StyleBudget, StyleQuality, StyleResource, StyleRisk : Text;
 
-        StyleQuality: Text[50];
+    trigger OnAfterGetRecord()
+    begin
+        StyleBudget := GetStyleText(Rec."HISBudget Status");
+        StyleAppointment := GetStyleText(Rec."HISAppointment Status");
+        StyleQuality := GetStyleText(Rec."HISQuality Status");
+        StyleResource := GetStyleText(Rec."HISResource Status");
+        StyleRisk := GetStyleText(Rec."HISRisk Status");
+    end;
 
-        StyleResource: Text[50];
-
-        StyleRisk: Text[50];
-
-    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
-
-    //trigger OnAfterGetRecord()
-    //begin
-    /*
-    // HIS.DAKO++
-    StyleBudget := GetStyleText("Budget Status");
-    StyleAppointment := GetStyleText("Appointment Status");
-    StyleQuality := GetStyleText("Quality Status");
-    StyleResource := GetStyleText("Resource Status");
-    StyleRisk := GetStyleText("Risk Status");
-    // HIS.DAKO--
-    */
-    //end;
-
-    local procedure GetStyleText(pStatus: Integer): Text[50]
+    local procedure GetStyleText(pStatus: Integer): Text
     begin
         case pStatus of
             0:
@@ -267,4 +231,4 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
         end;
     end;
 }
-
+#pragma warning restore AL0432
