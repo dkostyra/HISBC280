@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50472 HISpageextension50472 extends CreateAbsencesApplTVX
 {
     // DS01 30.10.2020 Anpassungen bzgl. Agiles Vertreter
@@ -43,4 +42,3 @@ pageextension 50472 HISpageextension50472 extends CreateAbsencesApplTVX
         GbAgiles: Boolean;
 }
 
-#pragma implicitwith restore

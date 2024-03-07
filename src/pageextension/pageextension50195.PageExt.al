@@ -74,7 +74,7 @@ pageextension 50195 HISpageextension50195 extends KVSPSATimeSheetCard
         //end;
         addafter("Resource No.")
         {
-            field("Resource Name"; Rec."Resource Name")
+            field("HISResource Name"; Rec."Resource Name")
             {
                 ApplicationArea = All;
                 Caption = 'Ressourcenname';

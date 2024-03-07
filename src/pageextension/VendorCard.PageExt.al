@@ -1,4 +1,4 @@
-pageextension 50011 HISVendorCard extends "Vendor Card"
+pageextension 50011 "HISVendor Card" extends "Vendor Card"
 {
     // #1..135
     //
@@ -301,4 +301,3 @@ pageextension 50011 HISVendorCard extends "Vendor Card"
     end;
 }
 
-#pragma implicitwith restore

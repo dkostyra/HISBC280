@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50188 HISpageextension50188 extends KVSPSAJobEntryChangeBudgetline
 {
     // #1..26
@@ -59,4 +58,3 @@ pageextension 50188 HISpageextension50188 extends KVSPSAJobEntryChangeBudgetline
     }
 }
 
-#pragma implicitwith restore

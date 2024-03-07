@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50278 HISpageextension50278 extends KVSKBACommissionJournal
 {
     layout
@@ -86,4 +85,3 @@ pageextension 50278 HISpageextension50278 extends KVSKBACommissionJournal
     // }
 }
 
-#pragma implicitwith restore

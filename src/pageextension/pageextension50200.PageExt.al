@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50200 HISpageextension50200 extends KVSPSAJobQuantityAllocated
 {
     // #1..29
@@ -87,4 +86,3 @@ pageextension 50200 HISpageextension50200 extends KVSPSAJobQuantityAllocated
     }
 }
 
-#pragma implicitwith restore

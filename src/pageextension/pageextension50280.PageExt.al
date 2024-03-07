@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50280 HISpageextension50280 extends KVSKBAUserSetupCard
 {
     // #1..27
@@ -126,4 +125,3 @@ pageextension 50280 HISpageextension50280 extends KVSKBAUserSetupCard
     }
 }
 
-#pragma implicitwith restore

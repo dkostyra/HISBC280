@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50229 HISpageextension50229 extends KVSPSAJobPSPLineTemplateSub
 {
     // #1..64
@@ -51,4 +50,3 @@ pageextension 50229 HISpageextension50229 extends KVSPSAJobPSPLineTemplateSub
     }
 }
 
-#pragma implicitwith restore

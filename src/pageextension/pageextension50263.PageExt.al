@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50263 HISpageextension50263 extends KVSPSAJobBudgetList
 {
     // #1..43
@@ -182,4 +181,3 @@ pageextension 50263 HISpageextension50263 extends KVSPSAJobBudgetList
     }
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentFromPSP
 {
     layout
@@ -231,4 +230,3 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
     end;
 }
 
-#pragma implicitwith restore

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50262 HISpageextension50262 extends KVSPSACreatePurchaseDocFromPSP
 {
     // #1..58
@@ -247,4 +246,3 @@ pageextension 50262 HISpageextension50262 extends KVSPSACreatePurchaseDocFromPSP
     //end;
 }
 
-#pragma implicitwith restore

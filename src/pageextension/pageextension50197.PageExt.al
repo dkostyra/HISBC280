@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 pageextension 50197 HISpageextension50197 extends KVSPSAPSPJobBudgetLineTemplate
 {
     // #1..20
@@ -42,4 +41,3 @@ pageextension 50197 HISpageextension50197 extends KVSPSAPSPJobBudgetLineTemplate
     }
 }
 
-#pragma implicitwith restore

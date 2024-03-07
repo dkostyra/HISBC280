@@ -1,5 +1,4 @@
-#pragma implicitwith disable
-pageextension 50038 HISJobList extends "Job List"
+pageextension 50038 "HISJob List" extends "Job List"
 {
     // #1..25
     //
@@ -786,4 +785,3 @@ pageextension 50038 HISJobList extends "Job List"
     end;
 }
 
-#pragma implicitwith restore
