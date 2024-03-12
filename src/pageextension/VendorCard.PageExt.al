@@ -22,25 +22,28 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
     // 005 HIS     2023-05-09  DAKO                  New Fields "OPP Advise..."
     // 006 HIS     2023-06-21  DAKO                  New Function "CalcNoOfAgreements"
     layout
-    {   // ToDo : Sanction Check Fields
-        // addafter(Blocked)
-        // {
-        //     field("HISSanction Check Status"; Rec."Sanction Check Status")
-        //     {
-        //     }
-        // }
+    {
+        addafter(Blocked)
+        {
+            field("HISSanction Check Status"; Rec."HISSanction Check Status")
+            {
+                ApplicationArea = All;
+            }
+            field(HISSanctionBlocked; Rec.HISSanctionBlocked)
+            {
+                ApplicationArea = All;
+            }
+        }
 
         addafter(Blocked)
         {
             field("HISNo. of Attributes"; Rec."HISNo. of Attributes")
             {
                 ApplicationArea = All;
-                Description = 'HIS';
             }
             field("HISAudit Result"; Rec."HISAudit Result")
             {
                 ApplicationArea = All;
-                Description = 'HIS';
             }
             field("HISOptional Audit Result"; Rec."HISOptional Audit Result")
             {

@@ -25,6 +25,10 @@ pageextension 50008 "HISCustomer Card" extends "Customer Card"
             {
                 ApplicationArea = All;
             }
+            field(HISSanctionBlocked; Rec.HISSanctionBlocked)
+            {
+                ApplicationArea = All;
+            }
         }
         addafter("Disable Search by Name")
         {
