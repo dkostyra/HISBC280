@@ -1111,7 +1111,7 @@ codeunit 50502 HISJobStatusBudgetModifCheck
             Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Purch. Unit Price"), Rec.GetLineNoAndUniquePos());
     end;
 
-    local procedure SetJobLost(var JobVar: Record Job)
+    internal procedure SetJobLost(var JobVar: Record Job)
     var
         JobLossReasonLoc: Record "HISJob Loss Reason";
         UserSetupLoc: Record "User Setup";
@@ -1122,16 +1122,17 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         then
             Error(C_KVS_NoAllowancetoChangeStatusErr, UserSetupLoc.FieldCaption("HISAllow Job Status Change"));
 
-        if not (JobVar.Status in [JobVar.Status::Quote, JobVar.Status::Planning, JobVar.Status::Lost]) then
+
+        if not (JobVar.Status in [JobVar.Status::Quote, JobVar.Status::Planning]) then
             JobVar.FieldError(Status);
 
         JobLossReasonLoc.Reset();
         JobLossReasonLoc.Code := JobVar."HISJob Loss Reason Code";
         if Page.RunModal(0, JobLossReasonLoc) <> Action::LookupOK then begin
-            if JobVar.Status = JobVar.Status::Lost then
+            if JobVar.HISLost then
                 if Confirm(C_KVS_ResetStatusQst, false, JobVar.FieldCaption("HISJob Loss Reason Code")) then begin
                     JobVar."HISJob Loss Reason Code" := '';
-                    JobVar.Validate(Status, JobVar.Status::Quote);
+                    JobVar.HISLost := false;
                     JobVar.Modify(true);
                     exit;
                 end;
@@ -1139,15 +1140,11 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         end;
 
         JobVar."HISJob Loss Reason Code" := JobLossReasonLoc.Code;
-        JobVar.Validate(Status, JobVar.Status::Lost);
+        jobvar.hislost := true;
+        JobVar.Validate(Status, Enum::"Job Status"::Completed);
         JobVar.Modify(true);
     end;
 
-    [EventSubscriber(ObjectType::Page, Page::"Job Card", OnAfterActionEvent, HISSetLoss, false, false)]
-    local procedure SetJobLossOnJobCard(var Rec: Record Job)
-    begin
-        SetJobLost(Rec);
-    end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "KVSPSAJob No.", false, false)]
     local procedure CheckFinalInvoiceInJobAfterValidateJobNoInPurchaseHeader(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)

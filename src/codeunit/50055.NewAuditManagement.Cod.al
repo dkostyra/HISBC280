@@ -1890,7 +1890,7 @@ codeunit 50055 "HISNew Audit Management"
         bAuditTypeSelected: Boolean;
         JobNo: Code[20];
         dDateBegin: Date;
-        JobStatus: Enum KVSPSAJobBudgetStatus; //Option Planning,Quote,Open,Completed,,,,,Lost;
+        JobStatus: Enum KVSPSAJobBudgetStatus;
     begin
         // HIS140.DAKO++
         bAuditTypeSelected := false;

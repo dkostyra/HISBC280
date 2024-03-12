@@ -10,11 +10,9 @@ codeunit 50060 "HISExt. Gen. Jnl.-Post Line"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post Line", OnAfterCalcPmtDiscPossible, '', false, false)]
     local procedure SetRemainingDiscPossibleOnPostGenJnlLine(GenJnlLine: Record "Gen. Journal Line"; var CVLedgEntryBuf: Record "CV Ledger Entry Buffer")
     begin
-        // HIS087.dako++
         if GenJnlLine."HISRemainingPmt Disc. Possible" > 0 then
             CVLedgEntryBuf."Remaining Pmt. Disc. Possible" := GenJnlLine."HISRemainingPmt Disc. Possible" * (-1);
         if GenJnlLine."HISRemainingPmt Disc. Possible" < 0 then
             CVLedgEntryBuf."Remaining Pmt. Disc. Possible" := GenJnlLine."HISRemainingPmt Disc. Possible";
-        // HIS087.dako--
     end;
 }

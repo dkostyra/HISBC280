@@ -181,7 +181,13 @@
 			"name": "Document Capture Add-On Multiline Recognition",
 			"publisher": "Kumavision AG",
 			"version": "22.0.0.0"
-		}
+		},
+    {
+      "id": "b0c41a2d-9ebe-4773-a22f-86bd69e75949",
+      "name": "ELSTER VAT Localization for Germany",
+      "publisher": "Microsoft",
+      "version": "23.1.13431.13812"
+    }
     ],
   "idRanges": [
     {
@@ -193,7 +199,10 @@
   "platform": "1.0.0.0",
   "application": "23.0.13804.0",
  
-  "features": ["TranslationFile"],
+  "features": [
+    "TranslationFile", 
+    "NoImplicitWith"
+  ],
   "resourceExposurePolicy": {"allowDebugging": true, "allowDownloadingSource": true, "includeSourceInSymbolFile": true},
   "runtime": "12.0"
 }

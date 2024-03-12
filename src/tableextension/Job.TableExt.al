@@ -684,10 +684,8 @@ tableextension 50038 HISJob extends Job
 
             trigger OnValidate()
             begin
-                // START KVS013.stw
                 if "HISFinal Invoice Created" then
                     CheckOpenPurchaseOrders();
-                // STOP KVS013.stw
             end;
         }
         field(50600; "HISJob Posting in Quote"; Boolean)
@@ -736,21 +734,25 @@ tableextension 50038 HISJob extends Job
             Editable = false;
             FieldClass = FlowField;
         }
+        field(50005; HISLost; Boolean)
+        {
+            Caption = 'Lost';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
         field(50800; "HISOutline Agreement No."; Code[20])
         {
             Caption = 'Outline Agreement No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
             TableRelation = "HISOutline Agreement";
         }
 
     }
-    //keys
-    // {
-    //     key(Key1; "KVSPSAExt. Job No.")
-    //     {
-    //     }
-    // }
+
+    keys
+    {
+        key(HISKey1; HISLost) { }
+    }
 
     //Unsupported feature: Property Deletion (Local) on "JobLedgEntryExist(PROCEDURE 5)".
 
@@ -1183,4 +1185,12 @@ tableextension 50038 HISJob extends Job
         C_KVS_IndFieldCaptionTxt: Label 'Individual Field %1';
         C_KVS_InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
         C_KVS_PurchOrdersExistMsg: Label 'There exists purchase orders which still have to be shipped.';
+
+    local procedure CheckUserPermissionJobStatus()
+    var
+        UserSetup: Record "User Setup";
+    begin
+        UserSetup.Get(UserId);
+        UserSetup.TestField("HISSet Job Status to Completed", true);
+    end;
 }

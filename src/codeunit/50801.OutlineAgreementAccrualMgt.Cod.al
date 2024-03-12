@@ -179,14 +179,15 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
     var
         ExistingAccrualsLoc: Decimal;
     begin
-        if Rec.Status in [Rec.Status::Completed, Rec.Status::Lost] then begin
-            Job := Rec;
-            GetAndCheckOutlineAgreementSetup();
-            ExistingAccrualsLoc := CalcExistingAccruals();
-            if ExistingAccrualsLoc <> 0 then
-                if not Confirm(C_KVS_DeAccrualBeforeCompletingQst, false, Rec."No.", ExistingAccrualsLoc) then
-                    Error(C_KVS_TransactionStoppedErr);
-        end;
+        if Rec.Status <> Rec.Status::Completed then
+            exit;
+
+        Job := Rec;
+        GetAndCheckOutlineAgreementSetup();
+        ExistingAccrualsLoc := CalcExistingAccruals();
+        if ExistingAccrualsLoc <> 0 then
+            if not Confirm(C_KVS_DeAccrualBeforeCompletingQst, false, Rec."No.", ExistingAccrualsLoc) then
+                Error(C_KVS_TransactionStoppedErr);
     end;
 
     internal procedure OpenJobJnl()
