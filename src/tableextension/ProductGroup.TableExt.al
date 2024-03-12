@@ -1,8 +1,6 @@
 tableextension 50096 "HISProduct Group" extends "Product Group"
 {
-    // #1..11
-    //
-    // HIS.DAKO: 2021-09-02 New Field "Item Category Description"
+
     fields
     {
         field(50000; "HISItem Category Description"; Text[100])

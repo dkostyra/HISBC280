@@ -1,11 +1,5 @@
 tableextension 50121 "HISPhys.Invt.Recording Header" extends "Phys. Invt. Recording Header"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS098  2020-08-19  DAKO    100056876    New Fields "Responsible Resource No.", "Responsible Resource Name", Recording Resource No.", "Recorded Resource Name"
     fields
     {
         field(50002; "HISResponsible Resource No."; Code[20])

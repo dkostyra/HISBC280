@@ -97,49 +97,24 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
         }
     }
 
-    //Unsupported feature: Code Modification on "GetNoSeriesCode(PROCEDURE 5025855)".
+    trigger OnInsert()
+    begin
+        //HIS376.DAKO++  // TODO: Frage, ob das noch nötig ist, war unsupported feature
+        Rec."No." := GetNoSeriesCode()
+    end;
 
-    //procedure GetNoSeriesCode();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    if "Document Type" = "Document Type"::"Internal Job Order" then
-      exit(JobSetup."Int. Order Nos.")
-    else
-      exit(JobSetup."Job Shipment Nos.");
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    // HIS376.DAKO++
-    if "No. Series" <> '' then
-      exit("No. Series");
-    // HIS376.DAKO--
-    #1..4
-    */
-    //end;
+    procedure GetNoSeriesCode(): Code[20];
+    var
 
-    //Unsupported feature: Code Modification on "PrintDocument(PROCEDURE 5025851)".
+    begin
+        //HIS376.DAKO++  // TODO: Frage, ob das noch nötig ist, war unsupported feature
+        if "No. Series" <> '' then
+            exit("No. Series");
+        //HIS376.DAKO--
 
-    //procedure PrintDocument();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    DocumentPrint.PrintJobDocuments(Rec);
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    // HIS069.DAKO++ + KVS001.stw
-    OnBeforePrint(Rec);
-    // HIS069.DAKO-- + KVS001.stw
-    DocumentPrint.PrintJobDocuments(Rec);
-    */
-    //end;
+
+    end;
+
 
     local procedure _KVSF_()
     begin

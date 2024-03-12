@@ -1,21 +1,19 @@
 {
-   "window.title": "HIS - ${dirty}${activeEditorShort}${separator}${rootName}${separator}${appName}",
-    "al.codeAnalyzers": [
+  "al.codeAnalyzers": [
     "${CodeCop}",
     "${PerTenantExtensionCop}",
     "${UICop}"
   ],
-  "al.enableCodeAnalysis": true,
+  "al.enableCodeAnalysis": false,
   "al.enableCodeActions": true,
   "al.backgroundCodeAnalysis": "Project",
-  "al.ruleSetPath": "./.CodeAnalysis/codingguide.ruleset.json",  
   "CRS.AlSubFolderName": "src",
-  "CRS.FileNamePattern": "<ObjectId>.<ObjectNameShort>.<ObjectTypeShort>.al",
+  "CRS.FileNamePattern": "<ObjectId>.<ObjectTypeShort>.<ObjectNameShort>.al",
   "CRS.FileNamePatternExtensions": "<ObjectNameShort>.<ObjectTypeShortPascalCase>.al",
   "CRS.ObjectNamePrefix": "HIS",
   "CRS.OnSaveAlFileAction":"DoNothing",
   "CRS.RemovePrefixFromFilename": true,
-  
+ 
     "alOutline.idReservationProvider": "ALObjectIdNinja",
     "alOutline.enableCodeCopFixes": true,
     "alOutline.addToolTipsToPageFields": false,

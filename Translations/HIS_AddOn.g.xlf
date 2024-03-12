@@ -15953,20 +15953,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAEvaluation Template - Field HISAddition Type - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 151159988 - Field 2515941202 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2578871878">
-          <source>Normal,Level 1,Administration,Sales,Risk,Interest,Level 2,Total With Level 2</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAEvaluation Template - Field HISAddition Type - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 151159988 - Field 188118377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2578871878">
           <source>Show in Job Evaluation</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAEvaluation Template - Field HISShow in Job Evaluation - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 151159988 - Change 2319296925 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2578871878">
-          <source>G/L Entry,Job Entry,Job Account Entry,Advances,Evaluation Template,Order Amount,Evaluation Entry,Remaining Cost,AdvanceInvoice,Progress,Forecast,Commitment,Received Not Inv.,Not Inv. Resource</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAEvaluation Template - Change SourceTable - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 4154709261 - Field 4031407415 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4195940507">
           <source>Administration Overhead (LCY)</source>
@@ -16407,11 +16397,6 @@
           <source>Resource Group Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Team Setup - Field HISResource Group Name - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1860554541 - Change 3318218501 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2601954731">
-          <source>Planning,Quote,Open,Completed,,,,,Lost</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Team Setup - Change Job Status - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3268326531 - NamedType 4275241913" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3268326531">
           <source>Internal Error. Parameter is not valid.</source>
@@ -17053,11 +17038,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISNonstock Item Setup - Field HISItem Nos. - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 3090707433 - Change 495214992 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4003827319">
-          <source>Vendor Item No.,Mfr. + Vendor Item No.,Vendor Item No. + Mfr.,Entry No.,,,Item No. Series</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISNonstock Item Setup - Change No. Format - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 4138346039 - Field 3554471278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2412684425">
           <source>Guarantee Statement No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17373,11 +17353,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPSAJobEvaluationTemplateLi - Field HISAddition Type - Property OptionCaption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 3834280328 - Change 2319296925 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4021616636">
-          <source>G/L Entry,Job Entry,Job Account Entry,Advances,Evaluation Template,Order Amount,Evaluation Entry,Remaining Cost,AdvanceInvoice,Progress,Forecast,Commitment,Received Not Inv.,Not Inv. Resource</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPSAJobEvaluationTemplateLi - Change SourceTable - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 755071351 - Field 2515941202 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 75012811">
           <source>Addition Type</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17387,11 +17362,6 @@
           <source>Normal,Level 1,Administration,Sales,Risk,Interest,Level 2,Total With Level 2</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPSAPostedJobEvalTemplateLi - Field HISAddition Type - Property OptionCaption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 755071351 - Change 2319296925 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 75012811">
-          <source>G/L Entry,Job Entry,Job Account Entry,Advances,Evaluation Template,Order Amount,Evaluation Entry,Remaining Cost,AdvanceInvoice,Progress,Forecast,Commitment,Received Not Inv., Not Inv. Resource</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPSAPostedJobEvalTemplateLi - Change SourceTable - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 4270265460 - Field 3404193981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3840408398">
           <source>Responsible Name</source>
@@ -18633,6 +18603,46 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISSanction Check Status - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Enum 2131485706 - EnumValue 1569466922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Administration</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISAdditionType - EnumValue Administration - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2131485706 - EnumValue 3604861746 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Interest</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISAdditionType - EnumValue Interest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2131485706 - EnumValue 737015633 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Level 1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISAdditionType - EnumValue Level 1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2131485706 - EnumValue 99319016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Level 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISAdditionType - EnumValue Level 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2131485706 - EnumValue 221910773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Normal</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISAdditionType - EnumValue Normal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2131485706 - EnumValue 2826198101 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Risk</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISAdditionType - EnumValue Risk - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2131485706 - EnumValue 1406942772 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISAdditionType - EnumValue Sales - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2131485706 - EnumValue 681808392 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total With Level 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISAdditionType - EnumValue Total With Level 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 1791132981 - EnumValue 1365275863 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source></source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18972,6 +18982,36 @@
           <source>Work Package</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISForecastEntryType - EnumValue WorkPackage - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 1397013065 - EnumValue 3407073525 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3976258171">
+          <source>AdvanceInvoice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISEvalTemplSourceTableType - EnumValue AdvanceInvoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 1397013065 - EnumValue 1198486909 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3976258171">
+          <source>Commitment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISEvalTemplSourceTableType - EnumValue Commitment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 1397013065 - EnumValue 3452445781 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3976258171">
+          <source>Forecast</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISEvalTemplSourceTableType - EnumValue Forecast - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 1397013065 - EnumValue 2552034940 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3976258171">
+          <source>Not Inv. Resource</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISEvalTemplSourceTableType - EnumValue Not Inv. Resource - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 1397013065 - EnumValue 4237402031 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3976258171">
+          <source>Progress</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISEvalTemplSourceTableType - EnumValue Progress - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 1397013065 - EnumValue 1713911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3976258171">
+          <source>Received Not Inv.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISEvalTemplSourceTableType - EnumValue Received Not Inv. - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 3004526179 - EnumValue 1596556440 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3318218501">
           <source>Lost</source>
