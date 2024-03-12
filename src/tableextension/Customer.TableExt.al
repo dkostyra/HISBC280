@@ -1,4 +1,4 @@
-tableextension 50006 "HISCustomer" extends Customer
+tableextension 50006 HISCustomer extends Customer
 {
     // #1..166
     //
@@ -57,13 +57,11 @@ tableextension 50006 "HISCustomer" extends Customer
             Editable = false;
             FieldClass = FlowField;
         }
-        field(91000; "HISSanction Check Status"; Option)
+        field(91000; "HISSanction Check Status"; Enum HISSanctionStatus)
         {
             Caption = 'Sanction Check Status';
             DataClassification = CustomerContent;
             Editable = false;
-            OptionCaption = 'Pending,Failed,Passed,Not Required,Skipped';
-            OptionMembers = Pending,Failed,Passed,"Not Required",Skipped;
         }
         field(91001; "HISSkip Sanction Check"; Boolean)
         {
@@ -71,13 +69,22 @@ tableextension 50006 "HISCustomer" extends Customer
             DataClassification = CustomerContent;
 
             trigger OnValidate()
+            var
+                SanctionCheckMgt: Codeunit "HISSanction Check Mgt.";
             begin
                 if Rec."HISSkip Sanction Check" <> xRec."HISSkip Sanction Check" then
-                    if Rec.KVSKBAMaintenance = Rec.KVSKBAMaintenance::"Maintenance Completed" then
+                    if Rec.KVSKBAMaintenance = Enum::KVSKBAMaintenance::"Maintenance Completed" then
                         FieldError(KVSKBAMaintenance);
-                // ToDo : Sanction Check
-                //SanctionCheckMgt.InitCustSanctionCheckStatus(Rec);
+
+                SanctionCheckMgt.InitSanctionCheckStatus(Rec);
             end;
+        }
+        field(91002; HISSanctionBlocked; Boolean)
+        {
+            Caption = 'Blocked by Sanction Check';
+            DataClassification = CustomerContent;
+            Description = 'Set by Sanction Check Mgt. Codeunit (from SAP)';
+            Editable = false;
         }
     }
 }

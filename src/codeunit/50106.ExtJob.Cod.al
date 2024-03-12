@@ -9,7 +9,7 @@ codeunit 50106 "HISExt. Job"
         UserSetupLoc: Record "User Setup";
     begin
         if Rec.Status <> xRec.Status then
-            if Rec.Status in [Rec.Status::Completed, Rec.Status::Lost] then begin
+            if Rec.Status = Rec.Status::Completed then begin
                 UserSetupLoc.Get(UserId);
                 UserSetupLoc.TestField("HISSet Job Status to Completed", true);
             end;

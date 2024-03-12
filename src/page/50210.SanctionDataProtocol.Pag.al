@@ -61,7 +61,6 @@ page 50210 "HISSanction Data Protocol"
                 {
                     Caption = 'Sanction Check Status in NAV';
                     Editable = false;
-                    OptionCaption = 'Pending,Failed,Passed,Not Required,Skipped';
                 }
                 field("Position of the audit log ID"; Rec."Position of the audit log ID")
                 {
@@ -166,7 +165,7 @@ page 50210 "HISSanction Data Protocol"
     end;
 
     var
-        SanctionStatus: Option Pending,Failed,Passed,"Not Required",Skipped;
+        SanctionStatus: Enum HISSanctionStatus;
 
     local procedure CheckStatus()
     var
@@ -192,4 +191,3 @@ page 50210 "HISSanction Data Protocol"
         end;
     end;
 }
-

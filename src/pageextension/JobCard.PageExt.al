@@ -88,6 +88,20 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         // STOP KVS001.stw
         */
         //end;
+        addafter(status)
+        {
+            field(HISLost; Rec.HISLost)
+            {
+                ApplicationArea = All;
+
+                trigger OnAssistEdit()
+                var
+                    HISJobStatusBudgetModifCheck: Codeunit HISJobStatusBudgetModifCheck;
+                begin
+                    HISJobStatusBudgetModifCheck.SetJobLost(Rec);
+                end;                
+            }
+        }
         addafter("Search Description")
         {
             field("HISPL AT"; Rec."HISPL AT")
@@ -531,7 +545,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                     Caption = 'Guarantee Statements';
                     Description = 'HIS New';
-                    Image = InsuranceRegisters;
+                                    Image = InsuranceRegisters;
                     RunObject = page "HISGuarantee Statement List";
                     RunPageLink = "Job No." = field(filter("No."));
                 }
@@ -565,7 +579,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     Enabled = false;
                     Image = LineDiscount;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
+                                    //PromotedCategory = Process;
                     RunObject = page "HISJob Addition Rates";
                     RunPageLink = "Job No." = field("No.");
                     RunPageView = sorting("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
@@ -584,6 +598,13 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     Caption = 'Enter Job Loss';
                     Description = 'KVS New';
                     Image = CloseDocument;
+
+                    trigger OnAction()
+                    var
+                        HISJobStatusBudgetModifCheck: Codeunit HISJobStatusBudgetModifCheck;
+                    begin
+                        HISJobStatusBudgetModifCheck.SetJobLost(Rec);
+                    end;
                 }
                 action(HISCopyJob)
                 {

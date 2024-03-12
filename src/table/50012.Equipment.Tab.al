@@ -355,7 +355,6 @@ table 50012 HISEquipment
             Editable = false;
             FieldClass = FlowField;
         }
-        //field(35; "Latest Test Result"; Option)
         field(35; "Latest Test Result"; Enum HISEquipmentTestResults)
         {
             CalcFormula = lookup("HISEquipment Check Entry"."Test Result" where("Equipment No." = field("Equipment No."),
@@ -365,8 +364,6 @@ table 50012 HISEquipment
             Caption = 'Latest Test Result';
             Editable = false;
             FieldClass = FlowField;
-            // OptionCaption = ' ,not applicable,blocked,okay,not okay';
-            // OptionMembers = " ","not applicable",blocked,okay,"not okay";
         }
         field(36; "Test Mandatory"; Boolean)
         {

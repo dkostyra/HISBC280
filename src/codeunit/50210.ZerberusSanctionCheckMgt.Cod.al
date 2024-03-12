@@ -1,24 +1,5 @@
 codeunit 50210 "Zerberus Sanction Check Mgt."
-{/*
-// ToDo : Zerberus Sanction Check
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     209          Created
-    //                         1344         Added Code in RunCheck
-    //                                      Set Zerberus transaction flag to SOAP Codeunit
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS022  2019-11-11  DAKO    Zerberus     Save Import to database
-    // 002 HIS043  2020-01-13  DAKO    Zerberus     FullCheck - skip already blocked Records
-    // 003 HIS123  2020-09-10  DAKO    Zerberus     Exit when no Master Data was found.
-    // 004 HIS     2022-10-17  DAKO    Zerberus     Zerberus Endpoint Address 2 added
+{
 
     TableNo = "Job Queue Entry";
 
@@ -29,8 +10,8 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         if not CheckSetupForWebservice then begin
             Error(C_InterfaceSetupError);
         end;
-        if StrPos("Parameter String", ';') > 0 then begin
-            Param := CopyStr("Parameter String", 1, StrPos("Parameter String", ';') - 1);
+        if StrPos(Rec."Parameter String", ';') > 0 then begin
+            Param := CopyStr(Rec."Parameter String", 1, StrPos(Rec."Parameter String", ';') - 1);
             case Param of
                 'OpenEntries':
                     begin
@@ -51,7 +32,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         SOAPWebServiceMgt: Codeunit "SOAP Web Service Request Mgt.";
         SAPInterfaceSetup: Record "HISSAP Interface Setup";
         XMLInStream: InStream;
-        TempBlob: Record TempBlob temporary;
         StartDateTime: DateTime;
         CurrTransactionNo: Code[20];
         HasSetup: Boolean;
@@ -60,9 +40,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         TransactionBlockArr: array[2] of Code[20];
         C_InterfaceSetupError: Label 'The SAP interface setup is not correct.';
 
-    local procedure _General_()
-    begin
-    end;
 
     local procedure CheckSetup()
     begin
@@ -92,23 +69,21 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         exit(NoSeriesMgtLoc.GetNextNo(SAPInterfaceSetup."Transation Nos.", Today, true));
     end;
 
-    local procedure __FillLogAndRunCheck__()
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAMandatoryFieldsLib, OnBeforeSetCustBlockedWhenMaintenanceComplete, '', false, false)]
+    local procedure HandleSanctionBeforeSetCustBlockedWhenMaintenanceComplete(var CustVar: Record Customer)
     begin
+        CheckCustomerOnAfterFinishModify(CustVar);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAMandatoryFieldsLib, OnBeforeSetVendBlockedWhenMaintenanceComplete, '', false, false)]
+    local procedure HandleSanctionBeforeSetVendBlockedWhenMaintenanceComplete(var VendVar: Record Vendor)
+    begin
+        CheckVendorOnAfterFinishModify(VendVar);
     end;
 
     internal procedure CheckCustomerOnAfterFinishModify(var CustVar: Record Customer)
     begin
         if not CheckSetupForWebservice then begin
-            exit;
-        end;
-        if CustVar.KVSKBAMaintenance = CustVar.KVSKBAMaintenance::"In Progress" then begin
-            if (CustVar."KVSKBABlockedBy" = CustVar."KVSKBABlockedBy"::"Checking Mandatory Fields") and
-               (CustVar.Blocked <> CustVar.Blocked::" ")
-            then begin
-                CustVar."KVSKBABlockedBy" := CustVar."KVSKBABlockedBy"::"Mandat. Fields & Sanction Check";
-                CustVar."HISSanction Check Status" := CustVar."HISSanction Check Status"::Pending;
-                CustVar.Blocked := CustVar.Blocked::All;
-            end;
             exit;
         end;
         if CustVar."HISSanction Check Status" = CustVar."HISSanction Check Status"::Pending then begin
@@ -127,16 +102,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     internal procedure CheckVendorOnAfterFinishModify(var VendVar: Record Vendor)
     begin
         if not CheckSetupForWebservice then begin
-            exit;
-        end;
-        if VendVar.KVSKBAMaintenance = VendVar.KVSKBAMaintenance::"In Progress" then begin
-            if (VendVar."KVSKBABlockedBy" = VendVar."KVSKBABlockedBy"::"Checking Mandatory Fields") and
-               (VendVar.Blocked <> VendVar.Blocked::" ")
-            then begin
-                VendVar."KVSKBABlockedBy" := VendVar."KVSKBABlockedBy"::"Mandat. Fields & Sanction Check";
-                VendVar."HISSanction Check Status" := VendVar."HISSanction Check Status"::Pending;
-                VendVar.Blocked := VendVar.Blocked::All;
-            end;
             exit;
         end;
         if VendVar."HISSanction Check Status" = VendVar."HISSanction Check Status"::Pending then begin
@@ -211,9 +176,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                 CurrTransactionNo := GetNextTransactionNo;
                 BlockCounterLoc := 0;
             end;
-            //HIS043.dako++
-            if not SkipCustomerFullCheck(CustomerPar) then begin
-                //HIS043.dako--
+            if not SkipFullCheck(CustomerPar) then begin
                 SanctionDataProtocolLoc.Init;
                 SanctionDataProtocolLoc."Transaction No." := CurrTransactionNo;
                 SanctionDataProtocolLoc.Type := SanctionDataProtocolLoc.Type::Customer;
@@ -253,7 +216,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                 BlockCounterLoc := 0;
             end;
             //HIS043.dako++
-            if not SkipVendorFullCheck(VendorPar) then begin
+            if not SkipFullCheck(VendorPar) then begin
                 //HIS043.dako--
                 SanctionDataProtocolLoc.Init;
                 SanctionDataProtocolLoc."Transaction No." := CurrTransactionNo;
@@ -299,45 +262,52 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         if StrPos(SAPInterfaceSetup."S. Check Endpoint Address", 'http://') = 1 then begin
             SOAPWebServiceMgt.DisableHttpsCheck; // Uncomment for https TODO
         end;
-        SOAPWebServiceMgt.SetZerberusTransaction(true);
-        SOAPWebServiceMgt.SetSoapAction('http://sap.com/xi/WebService/soap1.1');
-        SOAPWebServiceMgt.SetTimeout(600000);
-        SOAPWebServiceMgt.SetContentType('application/xml');
 
-        // Send and get response
+        /* TODO - HTTP Client?        
+                SOAPWebServiceMgt.SetZerberusTransaction(true);
+                SOAPWebServiceMgt.SetSoapAction('http://sap.com/xi/WebService/soap1.1');
+                SOAPWebServiceMgt.SetTimeout(600000);
+                SOAPWebServiceMgt.SetContentType('application/xml');
 
-        if SOAPWebServiceMgt.SendRequestToWebService then begin // Send Request
-            SOAPWebServiceMgt.GetResponseContent(ResponseInStreamLoc); // Get Response as InStream
-                                                                       // Save Response in Temp XML Buffer
-            TempXMLBuffer.DeleteAll(false);
-            TempXMLBuffer.Load(ResponseInStreamLoc);
 
-            if SAPInterfaceSetup."Save Response in Database" then begin
-                SanctionDataVar."Sanction Check Response".CreateOutStream(ResponseOutStreamLoc);// := TempBlob.Blob;
-                CopyStream(ResponseOutStreamLoc, ResponseInStreamLoc);
-                SanctionDataVar.Modify(false);
-            end;
-        end else begin
-            // Run Error Massage
-            SOAPWebServiceMgt.ProcessFaultResponse('');
-        end;
+
+                // Send and get response
+
+                if SOAPWebServiceMgt.SendRequestToWebService() then begin // Send Request
+                    SOAPWebServiceMgt.GetResponseContent(ResponseInStreamLoc); // Get Response as InStream
+                                                                               // Save Response in Temp XML Buffer
+                    TempXMLBuffer.DeleteAll(false);
+                    TempXMLBuffer.Load(ResponseInStreamLoc);
+
+                    if SAPInterfaceSetup."Save Response in Database" then begin
+                        SanctionDataVar."Sanction Check Response".CreateOutStream(ResponseOutStreamLoc);// := TempBlob.Blob;
+                        CopyStream(ResponseOutStreamLoc, ResponseInStreamLoc);
+                        SanctionDataVar.Modify(false);
+                    end;
+                end else begin
+                    // Run Error Massage
+                    SOAPWebServiceMgt.ProcessFaultResponse('');
+                end;
+        */  // TODO - HTTP Client?        
     end;
 
     local procedure CreateRequest(var SanctionDataVar: Record "HISSanction Data Protocol")
     var
         FileMgtLoc: Codeunit "File Management";
+
         XMLFileNameLoc: Text;
         XMLOutStreamLoc: OutStream;
         FolderLoc: Text;
     begin
         Clear(XMLInStream);
         Clear(XMLOutStreamLoc);
+        /* TODO
         TempBlob.DeleteAll(false);
         TempBlob.Init;
         // Create XML with DotNet
         BuildRequestBody(TempBlob, SanctionDataVar);
         TempBlob.Blob.CreateInStream(XMLInStream);
-
+*/ // TODO
         // Save File from XML DotNet - only for tests TODO
 
         // IF (STRPOS(USERID,'KVD') = 1) OR (STRPOS(USERID,'HIADK') <> 0) THEN BEGIN
@@ -350,18 +320,20 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         // END;
     end;
 
-    local procedure BuildRequestBody(var TempBlobVar: Record TempBlob; var SanctionDataProtocolVar: Record "HISSanction Data Protocol")
+    local procedure BuildRequestBody(var TempBlobVar: Codeunit "Temp Blob"; var SanctionDataProtocolVar: Record "HISSanction Data Protocol")
     var
         XMLMgtLoc: Codeunit "XML DOM Management";
         XMLOutStreamLoc: OutStream;
-        XMLDocLoc: DotNet XmlDocument;
-        CurrNodeLoc: DotNet XmlNode;
-        CurrNodeLoc1: DotNet XmlNode;
-        CurrNodeLoc2: DotNet XmlNode;
-        NewChildLoc: DotNet XmlNode;
+        XMLDocLoc: XmlDocument;
+        CurrNodeLoc: XmlNode;
+        CurrNodeLoc1: XmlNode;
+        CurrNodeLoc2: XmlNode;
+        NewChildLoc: XmlNode;
     begin
         // https://blogs.msdn.microsoft.com/nav/2010/03/24/how-to-createread-xml-file-from-microsoft-dynamics-nav-without-using-xmlports/
         // Create XML with DotNet
+
+        /* TODO
         XMLDocLoc := XMLDocLoc.XmlDocument;
 
         // Inclusion 1
@@ -407,24 +379,18 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                 else begin
                 end;
             end;
-            TempBlobVar.Blob.CreateOutStream(XMLOutStreamLoc);
-            XMLDocLoc.Save(XMLOutStreamLoc);
+            TempBlobVar.CreateOutStream(XMLOutStreamLoc);
+            XMLDocLoc.WriteTo(XMLOutStreamLoc);
         end;
+        // TODO
+        */
     end;
 
     internal procedure TextToBase64(TextPar: Text; var Base64TextVar: Text)
     var
-        BigTextLoc: BigText;
-        MemoryStreamLoc: DotNet MemoryStream;
-        ConvertLoc: DotNet Convert;
-        BytesLoc: DotNet Array;
+        Base64Convert: codeunit "Base64 Convert";
     begin
-        BigTextLoc.AddText(TextPar);
-        MemoryStreamLoc := MemoryStreamLoc.MemoryStream;
-        BigTextLoc.Write(MemoryStreamLoc);
-        MemoryStreamLoc.SetLength(BigTextLoc.Length);
-        BytesLoc := MemoryStreamLoc.ToArray;
-        Base64TextVar := ConvertLoc.ToBase64String(BytesLoc);
+        Base64TextVar := Base64Convert.ToBase64(textpar);
     end;
 
     internal procedure RunSingleCheckFromLog(TransactionNoPar: Code[20])
@@ -441,10 +407,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
             HandleResponse(CurrTransactionNo);
             SendMailToSCheckOfficer(TransactionNoPar);
         end;
-    end;
-
-    local procedure __HandleResponseFromWebservice__()
-    begin
     end;
 
     local procedure HandleResponse(TransactionNoPar: Code[20])
@@ -772,11 +734,15 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         TempEmailItemLoc: Record "Email Item" temporary;
         CompInfoLoc: Record "Company Information";
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
+        SanctionCheckRecordRef: Recordref;
         FileMgtLoc: Codeunit "File Management";
         MailMgtLoc: Codeunit "Mail Management";
         TransferExtendedTextLoc: Codeunit "Transfer Extended Text";
-        FileNameLoc: Text;
+        KBATransferExtendedText: Codeunit KVSKBATransferExtendedText;
+        TempBlob: Codeunit "Temp Blob";
         BodyTextLoc: Text;
+        MyOutStream: OutStream;
+        MyInStream: InStream;
         C_AttachmentName: Label 'Overview of Sanction Check of %1 %2';
     begin
         CheckSetup;
@@ -793,50 +759,45 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
             TempEmailItemLoc."From Address" := CompInfoLoc."E-Mail";
             TempEmailItemLoc."Send to" := SAPInterfaceSetup."S. Check E-Mail Recipient";
             TempEmailItemLoc.Subject := SAPInterfaceSetup."E-Mail Subject";
-            if TransferExtendedTextLoc.StandardTxtCheckifAnyText(SAPInterfaceSetup."E-Mail Body Text Code", CompInfoLoc."Country/Region Code", Today) then begin
-                TransferExtendedTextLoc.GetExtText(BodyTextLoc);
+            /* TODO
+            if KBATransferExtendedText.StandardTxtCheckifAnyText(SAPInterfaceSetup."E-Mail Body Text Code", CompInfoLoc."Country/Region Code", Today) then begin
+                KBATransferExtendedText.GetExtText(BodyTextLoc);
                 TempEmailItemLoc.SetBodyText(BodyTextLoc);
             end;
-            FileNameLoc := CopyStr(FileMgtLoc.ServerTempFileName('pdf'), 1, 250);
-            REPORT.SaveAsPdf(REPORT::"HISZerberus Sanction Check Log", FileNameLoc, SanctionDataProtocolLoc);
-            TempEmailItemLoc."Attachment File Path" := FileNameLoc;
-            TempEmailItemLoc."Attachment Name" :=
-              StrSubstNo(C_AttachmentName, SanctionDataProtocolLoc.FieldCaption("Transaction No."),
-                SanctionDataProtocolLoc.GetFilter("Transaction No.") + '.pdf');
+            */
+            tempblob.CreateOutStream(MyOutStream);
+
+            SanctionCheckRecordRef.GetTable(SanctionDataProtocolLoc);
+
+            if SanctionCheckRecordRef.GetFilters() = '' then
+                error('Transfer Filters');
+
+            REPORT.SaveAs(REPORT::"HISZerberus Sanction Check Log", '', ReportFormat::Pdf, MyOutStream, SanctionCheckRecordRef);
+            TempBlob.CreateInStream(MyInstream);
+            TempEmailItemLoc.AddAttachment(MyInstream, StrSubstNo(C_AttachmentName, SanctionDataProtocolLoc.FieldCaption("Transaction No."),
+                SanctionDataProtocolLoc.GetFilter("Transaction No.") + '.pdf'));
             TempEmailItemLoc.Insert(false);
-            MailMgtLoc.SendMailOrDownload(TempEmailItemLoc, true);
+            MailMgtLoc.SendMailOrDownload(TempEmailItemLoc, true, enum::"Email Scenario"::HISSanctionCheck);
         end;
     end;
 
-    local procedure _HandleSanctionStatusOnChangeMetadataFields_()
-    begin
-    end;
-
-    [EventSubscriber(ObjectType::Table, 18, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterInsertEvent, '', false, false)]
     local procedure CheckBlockedOnAfterInsertCustomer(var Rec: Record Customer; RunTrigger: Boolean)
-    var
-        SalesSetupLoc: Record "Sales & Receivables Setup";
     begin
         if not RunTrigger or Rec.IsTemporary then begin
             exit;
         end;
         CheckSetup;
         if SAPInterfaceSetup."Sanction check active" then begin
-            SalesSetupLoc.Get;
-            if SalesSetupLoc.KVSKBACheckMandatoryFieldsCust then begin
-                Rec."KVSKBABlockedBy" := Rec."KVSKBABlockedBy"::"Mandat. Fields & Sanction Check";
-                Rec.Blocked := Rec.Blocked::All;
-            end else begin
-                Rec."KVSKBABlockedBy" := Rec."KVSKBABlockedBy"::"Sanction Check";
-                Rec.Blocked := Rec.Blocked::All;
-            end;
+            REc.HISSanctionBlocked := true;
             Rec."HISSanction Check Status" := Rec."HISSanction Check Status"::Pending;
         end else begin
             Rec."HISSkip Sanction Check" := true;
+            REc.HISSanctionBlocked := false;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 23, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Vendor, OnAfterInsertEvent, '', false, false)]
     local procedure CheckBlockedOnAfterInsertVendor(var Rec: Record Vendor; RunTrigger: Boolean)
     var
         PurchSetupLoc: Record "Purchases & Payables Setup";
@@ -846,41 +807,22 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         end;
         CheckSetup;
         if SAPInterfaceSetup."Sanction check active" then begin
-            PurchSetupLoc.Get;
-            if PurchSetupLoc.KVSKBACheckMandFieldsVendor then begin
-                Rec."KVSKBABlockedBy" := Rec."KVSKBABlockedBy"::"Mandat. Fields & Sanction Check";
-                Rec.Blocked := Rec.Blocked::All;
-            end else begin
-                Rec."KVSKBABlockedBy" := Rec."KVSKBABlockedBy"::"Sanction Check";
-                Rec.Blocked := Rec.Blocked::All;
-            end;
+            REc.HISSanctionBlocked := true;
             Rec."HISSanction Check Status" := Rec."HISSanction Check Status"::Pending;
         end else begin
             Rec."HISSkip Sanction Check" := true;
+            REc.HISSanctionBlocked := false;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 18, 'OnBeforeModifyEvent', '', false, false)]
-    local procedure SetSanctionCheckStatusOnModifyCust(var Rec: Record Customer; var xRec: Record Customer; RunTrigger: Boolean)
-    begin
-        if Rec.IsTemporary or not RunTrigger then begin
-            exit;
-        end;
-        if (Rec.Name <> xRec.Name) or
-           (Rec.Address <> xRec.Address) or
-           (Rec.City <> xRec.City) or
-           (Rec."Country/Region Code" <> xRec."Country/Region Code") or
-           (Rec."Post Code" <> xRec."Post Code")
-        then begin
-            SetSanctionCheckStatusPendingOnCust(Rec, false);
-        end;
-    end;
+
 
     internal procedure SetSanctionCheckStatusPendingOnCust(var CustVar: Record Customer; EditRecordPar: Boolean)
     begin
         // Called in CU 5048783 Mandatory Fields Lib
         CheckSetup;
         if SAPInterfaceSetup."Sanction check active" then begin
+            CustVar.HISSanctionBlocked := true;
             if EditRecordPar then begin
                 CustVar.Blocked := CustVar.Blocked::All;
             end else begin
@@ -889,21 +831,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 23, 'OnBeforeModifyEvent', '', false, false)]
-    local procedure SetSanctionCheckStatusOnModifyVend(var Rec: Record Vendor; var xRec: Record Vendor; RunTrigger: Boolean)
-    begin
-        if Rec.IsTemporary or not RunTrigger then begin
-            exit;
-        end;
-        if (Rec.Name <> xRec.Name) or
-           (Rec.Address <> xRec.Address) or
-           (Rec.City <> xRec.City) or
-           (Rec."Country/Region Code" <> xRec."Country/Region Code") or
-           (Rec."Post Code" <> xRec."Post Code")
-        then begin
-            SetSanctionCheckStatusPendingOnVend(Rec, false);
-        end;
-    end;
+
 
     internal procedure SetSanctionCheckStatusPendingOnVend(var VendVar: Record Vendor; EditRecordPar: Boolean)
     begin
@@ -912,16 +840,13 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
             CheckSetup;
         end;
         if SAPInterfaceSetup."Sanction check active" then begin
+            VendVar.HISSanctionBlocked := true;
             if EditRecordPar then begin
                 VendVar.Blocked := VendVar.Blocked::All;
             end else begin
                 VendVar."HISSanction Check Status" := VendVar."HISSanction Check Status"::Pending;
             end;
         end;
-    end;
-
-    local procedure _JobQueue_()
-    begin
     end;
 
     local procedure CheckOpenEntriesWithJobQueue()
@@ -969,7 +894,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
         // Check if...
         // ...address has changed
-        if not CheckAddessSetHasChanged(DataProtocolVar) then begin
+        if not CheckAddressSetHasChanged(DataProtocolVar) then begin
             // ...and record has hits in sanction list and version of sanction list is equal to the current record
             SanctionDataProtocolLoc.SetRange(Type, DataProtocolVar.Type);
             SanctionDataProtocolLoc.SetRange("No.", DataProtocolVar."No.");
@@ -984,7 +909,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         exit(false);
     end;
 
-    local procedure CheckAddessSetHasChanged(SanctionDataProtocolPar: Record "HISSanction Data Protocol"): Boolean
+    local procedure CheckAddressSetHasChanged(SanctionDataProtocolPar: Record "HISSanction Data Protocol"): Boolean
     var
         FieldNoToCheckLoc: array[50] of Integer;
         ILoc: Integer;
@@ -1057,28 +982,63 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         exit(AddressHasChangedLoc);
     end;
 
-    local procedure SkipCustomerFullCheck(pCust: Record Customer): Boolean
+
+
+
+
+    #region Customer
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeModifyEvent, '', false, false)]
+    local procedure SetSanctionCheckStatusOnModifyCust(var Rec: Record Customer; var xRec: Record Customer; RunTrigger: Boolean)
     begin
-        //HIS043.dako++
-        if (pCust.Blocked = pCust.Blocked::All) and
-           (pCust."HISSanction Check Status" = pCust."HISSanction Check Status"::Failed) and
-           (pCust."KVSKBABlockedBy" = pCust."KVSKBABlockedBy"::"Sanction Check")
-        then
-            exit(true);
-        exit(false);
-        //HIS043.dako--
+        if Rec.IsTemporary or not RunTrigger then begin
+            exit;
+        end;
+        if (Rec.Name <> xRec.Name) or
+           (Rec.Address <> xRec.Address) or
+           (Rec.City <> xRec.City) or
+           (Rec."Country/Region Code" <> xRec."Country/Region Code") or
+           (Rec."Post Code" <> xRec."Post Code")
+        then begin
+            SetSanctionCheckStatusPendingOnCust(Rec, false);
+        end;
     end;
 
-    local procedure SkipVendorFullCheck(pVend: Record Vendor): Boolean
+    local procedure SkipFullCheck(Customer: Record Customer): Boolean
     begin
-        //HIS043.dako++
-        if (pVend.Blocked = pVend.Blocked::All) and
-           (pVend."HISSanction Check Status" = pVend."HISSanction Check Status"::Failed) and
-           (pVend."KVSKBABlockedBy" = pVend."KVSKBABlockedBy"::"Sanction Check")
+        if (Customer.Blocked = Customer.Blocked::All) and
+           (Customer."HISSanction Check Status" = Customer."HISSanction Check Status"::Failed) and
+           (Customer.HISSanctionBlocked)
         then
             exit(true);
         exit(false);
-        //HIS043.dako--
     end;
-    */
+    #endregion
+
+    #region Vendor
+    [EventSubscriber(ObjectType::Table, Database::Vendor, OnBeforeModifyEvent, '', false, false)]
+    local procedure SetSanctionCheckStatusOnModifyVend(var Rec: Record Vendor; var xRec: Record Vendor; RunTrigger: Boolean)
+    begin
+        if Rec.IsTemporary or not RunTrigger then begin
+            exit;
+        end;
+        if (Rec.Name <> xRec.Name) or
+           (Rec.Address <> xRec.Address) or
+           (Rec.City <> xRec.City) or
+           (Rec."Country/Region Code" <> xRec."Country/Region Code") or
+           (Rec."Post Code" <> xRec."Post Code")
+        then begin
+            SetSanctionCheckStatusPendingOnVend(Rec, false);
+        end;
+    end;
+
+    local procedure SkipFullCheck(Vendor: Record Vendor): Boolean
+    begin
+        if (Vendor.Blocked = Vendor.Blocked::All) and
+           (Vendor."HISSanction Check Status" = Vendor."HISSanction Check Status"::Failed) and
+           (Vendor.HISSanctionBlocked)
+        then
+            exit(true);
+        exit(false);
+    end;
+    #endregion
 }
