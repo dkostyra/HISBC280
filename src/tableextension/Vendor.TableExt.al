@@ -1,4 +1,4 @@
-tableextension 50008 "HISVendor" extends Vendor
+tableextension 50008 HISVendor extends Vendor
 {
     // #1..167
     //
@@ -85,32 +85,35 @@ tableextension 50008 "HISVendor" extends Vendor
             Editable = false;
             FieldClass = FlowField;
         }
-        field(91000; "HISSanction Check Status"; Option)
+        field(91000; "HISSanction Check Status"; Enum HISSanctionStatus)
         {
             Caption = 'Sanction Check Status';
             DataClassification = CustomerContent;
             Editable = false;
-            OptionCaption = 'Pending,Failed,Passed,Not Required,Skipped';
-            OptionMembers = Pending,Failed,Passed,"Not Required",Skipped;
         }
-        // ToDo : Sanction Check
-        // field(91001; "HISSkip Sanction Check"; Boolean)
-        // {
-        //     Caption = 'Skip Sanction Check';
+        field(91001; "HISSkip Sanction Check"; Boolean)
+        {
+            Caption = 'Skip Sanction Check';
+            DataClassification = CustomerContent;
 
-        //     trigger OnValidate()
-        //     var
-        //         SanctionCheckMgtLoc: Codeunit "HISSanction Check Mgt.";
-        //     begin
-        //         // START KVS001.stw
-        //         if "HISSkip Sanction Check" <> xRec."HISSkip Sanction Check" then begin
+            trigger OnValidate()
+            var
+                SanctionCheckMgtLoc: Codeunit "HISSanction Check Mgt.";
+            begin
+                if "HISSkip Sanction Check" <> xRec."HISSkip Sanction Check" then begin
 
-        //             if Rec.KVSKBAMaintenance = Rec.KVSKBAmaintenance::"maintenance completed" then
-        //                 fieldError(KVSKBAMaintenance);
-        //             SanctionCheckMgtLoc.InitVendSanctionCheckStatus(Rec);
-        //         end;
-        //         // STOP KVS001.stw
-        //     end;
-        // }
+                    if Rec.KVSKBAMaintenance = Enum::KVSKBAMaintenance::"Maintenance Completed" then
+                        FieldError(KVSKBAMaintenance);
+                    SanctionCheckMgtLoc.InitSanctionCheckStatus(Rec);
+                end;
+            end;
+        }
+        field(91002; HISSanctionBlocked; Boolean)
+        {
+            Caption = 'Blocked by Sanction Check';
+            DataClassification = CustomerContent;
+            Description = 'Set by Sanction Check Mgt. Codeunit (from SAP)';
+            Editable = false;
+        }
     }
 }
