@@ -1,24 +1,5 @@
 codeunit 50210 "Zerberus Sanction Check Mgt."
-{/*
-// ToDo : Zerberus Sanction Check
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     209          Created
-    //                         1344         Added Code in RunCheck
-    //                                      Set Zerberus transaction flag to SOAP Codeunit
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS022  2019-11-11  DAKO    Zerberus     Save Import to database
-    // 002 HIS043  2020-01-13  DAKO    Zerberus     FullCheck - skip already blocked Records
-    // 003 HIS123  2020-09-10  DAKO    Zerberus     Exit when no Master Data was found.
-    // 004 HIS     2022-10-17  DAKO    Zerberus     Zerberus Endpoint Address 2 added
+{
 
     TableNo = "Job Queue Entry";
 
@@ -29,8 +10,8 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         if not CheckSetupForWebservice then begin
             Error(C_InterfaceSetupError);
         end;
-        if StrPos("Parameter String", ';') > 0 then begin
-            Param := CopyStr("Parameter String", 1, StrPos("Parameter String", ';') - 1);
+        if StrPos(Rec."Parameter String", ';') > 0 then begin
+            Param := CopyStr(Rec."Parameter String", 1, StrPos(Rec."Parameter String", ';') - 1);
             case Param of
                 'OpenEntries':
                     begin
@@ -51,7 +32,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         SOAPWebServiceMgt: Codeunit "SOAP Web Service Request Mgt.";
         SAPInterfaceSetup: Record "HISSAP Interface Setup";
         XMLInStream: InStream;
-        TempBlob: Record TempBlob temporary;
         StartDateTime: DateTime;
         CurrTransactionNo: Code[20];
         HasSetup: Boolean;
@@ -60,9 +40,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         TransactionBlockArr: array[2] of Code[20];
         C_InterfaceSetupError: Label 'The SAP interface setup is not correct.';
 
-    local procedure _General_()
-    begin
-    end;
 
     local procedure CheckSetup()
     begin
@@ -92,23 +69,11 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         exit(NoSeriesMgtLoc.GetNextNo(SAPInterfaceSetup."Transation Nos.", Today, true));
     end;
 
-    local procedure __FillLogAndRunCheck__()
-    begin
-    end;
+
 
     internal procedure CheckCustomerOnAfterFinishModify(var CustVar: Record Customer)
     begin
         if not CheckSetupForWebservice then begin
-            exit;
-        end;
-        if CustVar.KVSKBAMaintenance = CustVar.KVSKBAMaintenance::"In Progress" then begin
-            if (CustVar."KVSKBABlockedBy" = CustVar."KVSKBABlockedBy"::"Checking Mandatory Fields") and
-               (CustVar.Blocked <> CustVar.Blocked::" ")
-            then begin
-                CustVar."KVSKBABlockedBy" := CustVar."KVSKBABlockedBy"::"Mandat. Fields & Sanction Check";
-                CustVar."HISSanction Check Status" := CustVar."HISSanction Check Status"::Pending;
-                CustVar.Blocked := CustVar.Blocked::All;
-            end;
             exit;
         end;
         if CustVar."HISSanction Check Status" = CustVar."HISSanction Check Status"::Pending then begin
