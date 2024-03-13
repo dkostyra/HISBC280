@@ -1,6 +1,6 @@
-/.alpackages
-/.snapshots
-.vscode/launch.json
-.vscode/.alcache/*.json
-*.app
-.vscode/rad.json
+app/.alpackages
+app/.snapshots
+app/.vscode/launch.json
+app/.vscode/.alcache/*.json
+app/*.app
+app/.vscode/rad.json
