@@ -4,3 +4,11 @@ app/.vscode/launch.json
 app/.vscode/.alcache/*.json
 app/*.app
 app/.vscode/rad.json
+app/Translations/*.g.xlf
+appAgiles/.alpackages
+appAgiles/.snapshots
+appAgiles/.vscode/launch.json
+appAgiles/.vscode/.alcache/*.json
+appAgiles/*.app
+appAgiles/.vscode/rad.json
+appAgiles/Translations/*.g.xlf

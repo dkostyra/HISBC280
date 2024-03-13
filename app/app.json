@@ -187,17 +187,23 @@
       "name": "ELSTER VAT Localization for Germany",
       "publisher": "Microsoft",
       "version": "23.1.13431.13812"
+    },
+    {
+      "id": "598290e2-a4b7-4545-9b5e-cd2e9b19d9db",
+      "name": "HIS_AddOn Agiles",
+      "publisher": "Hörmann Informationssysteme",
+      "version": "23.1.0.0"
     }
     ],
   "idRanges": [
     {
       "from": 50000,
-      "to": 59999
+      "to": 59949
       }
      ],
   "screenshots": [],
-  "platform": "1.0.0.0",
-  "application": "23.0.13804.0",
+  "platform": "23.0.0.0",
+  "application": "23.1.0.0",
  
   "features": [
     "TranslationFile", 
